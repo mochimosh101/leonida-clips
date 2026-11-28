@@ -1,0 +1,454 @@
+{
+  "layout": "stream",
+  "voice": "en-US-AvaNeural",
+  "date": "2026-11-27",
+  "date_label": "FRI NOV 27, 2026",
+  "style": "quiet",
+  "opening": "question",
+  "title": "Down $31 on a call. The bot didn't flinch.",
+  "description": "Black Friday half day: 3 option trades, -$25. I cut my manual put for -$48 in 3 minutes, while the bot sat through a -$31 dip on a call and trailed out green. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+  "tags": [
+    "day trading",
+    "options trading",
+    "trading bot",
+    "QQQ",
+    "half day",
+    "trailing stop"
+  ],
+  "day_pnl": {
+    "label": "TODAY \u00b7 OPTIONS",
+    "start": 0,
+    "from_scene": 1,
+    "events": [
+      [
+        1,
+        0.82,
+        -48
+      ],
+      [
+        2,
+        0.82,
+        -28
+      ],
+      [
+        3,
+        0.82,
+        -25
+      ]
+    ]
+  },
+  "screen": {
+    "big": true,
+    "tag": "",
+    "title": "Desk Trader XPRO",
+    "pages": {
+      "xpro": "ricotrader/screens/xpro-2026-11-27.png"
+    },
+    "url": "trading.sichi.me/app/xpro",
+    "fit_height": [
+      "xpro"
+    ],
+    "overlays": {
+      "xpro": {
+        "list": {
+          "box": [
+            2,
+            722,
+            458,
+            900
+          ],
+          "bg": [
+            13,
+            17,
+            25
+          ]
+        },
+        "live": {
+          "time": [
+            6.5,
+            470,
+            258.57142857142856
+          ],
+          "price": [
+            653.75,
+            240,
+            633.75,
+            845
+          ],
+          "plot": [
+            470,
+            240,
+            1375,
+            845
+          ],
+          "axis": [
+            1382,
+            1446
+          ],
+          "step": 2.5,
+          "grid": [
+            652.5,
+            650.0,
+            647.5,
+            645.0,
+            642.5,
+            640.0,
+            637.5,
+            635.0
+          ],
+          "bg": [
+            17,
+            22,
+            31
+          ]
+        }
+      }
+    },
+    "live_start": [
+      6.5,
+      645.72
+    ],
+    "blur": {}
+  },
+  "scenes": [
+    {
+      "say": "Would you hold a call that's down thirty-one dollars?",
+      "clip": "ricotrader/clips/say-2026-11-27-0.mp4",
+      "mood": "calm",
+      "screen": {
+        "page": "xpro",
+        "focus": [
+          760,
+          371,
+          1060,
+          671
+        ],
+        "from_focus": [
+          760,
+          371,
+          1060,
+          671
+        ],
+        "now": [
+          8.25361111111111,
+          644.45
+        ]
+      },
+      "clip_from": 2.8
+    },
+    {
+      "quiet": true,
+      "clip": "ricotrader/clips/idle-couch.mp4",
+      "dur": 5.0,
+      "mood": "calm",
+      "screen": {
+        "page": "xpro",
+        "focus": [
+          440,
+          533,
+          740,
+          833
+        ],
+        "now": [
+          6.918611111111111,
+          640.13
+        ],
+        "fills": [
+          {
+            "x": 556.9,
+            "y": 713.7,
+            "side": "buy",
+            "label": "BUY 632P",
+            "at": 0.1299999999999999,
+            "below": true
+          },
+          {
+            "x": 570.5,
+            "y": 652.0,
+            "side": "loss",
+            "label": "-$48",
+            "at": 0.8100000000000002,
+            "below": false
+          }
+        ],
+        "rows": [
+          {
+            "time": "6:53 AM",
+            "sym": "QQQ 632P",
+            "pnl": -48,
+            "what": "handstop",
+            "at": 0.82
+          }
+        ]
+      },
+      "pnl": {
+        "label": "QQQ 632 PUT \u00b7 1 contract \u00b7 manual",
+        "entry": 1.15,
+        "qty": 1,
+        "marks": [
+          1.04,
+          1.04,
+          0.86,
+          0.84,
+          0.76,
+          0.82,
+          0.89,
+          0.86,
+          0.79,
+          0.78,
+          0.86,
+          0.88,
+          0.99,
+          0.87,
+          0.92,
+          0.89,
+          0.81,
+          0.72,
+          0.67
+        ],
+        "start": 0,
+        "peak": 0,
+        "final": -48,
+        "t0": 0.12,
+        "t1": 0.8,
+        "tag": "LIVE P&L",
+        "levels": [],
+        "side": "right"
+      },
+      "pop": {
+        "text": "-$48",
+        "sub": "my manual put \u00b7 cut after 3 minutes",
+        "color": "red"
+      },
+      "clip_from": 3.1
+    },
+    {
+      "quiet": true,
+      "clip": "ricotrader/clips/idle-coffee.mp4",
+      "dur": 5.5,
+      "mood": "calm",
+      "screen": {
+        "page": "xpro",
+        "focus": [
+          758,
+          336,
+          1088,
+          636
+        ],
+        "now": [
+          8.618333333333334,
+          646.72
+        ],
+        "fills": [
+          {
+            "x": 835.4,
+            "y": 519.5,
+            "side": "buy",
+            "label": "BUY 659C",
+            "at": 0.12909090909090926,
+            "below": true
+          },
+          {
+            "x": 1010.0,
+            "y": 452.7,
+            "side": "sell",
+            "label": "+$20",
+            "at": 0.8090909090909093,
+            "below": false
+          }
+        ],
+        "rows": [
+          {
+            "time": "8:35 AM",
+            "sym": "QQQ 659C",
+            "pnl": 20,
+            "what": "trail",
+            "at": 0.82
+          }
+        ]
+      },
+      "pnl": {
+        "label": "QQQ 659 CALL \u00b7 1 contract \u00b7 bot",
+        "entry": 1.46,
+        "qty": 1,
+        "marks": [
+          1.44,
+          1.59,
+          1.54,
+          1.56,
+          1.56,
+          1.51,
+          1.49,
+          1.45,
+          1.53,
+          1.42,
+          1.34,
+          1.44,
+          1.45,
+          1.42,
+          1.43,
+          1.35,
+          1.43,
+          1.45,
+          1.4,
+          1.38,
+          1.4,
+          1.44,
+          1.38,
+          1.34,
+          1.26,
+          1.33,
+          1.31,
+          1.29,
+          1.28,
+          1.26,
+          1.23,
+          1.22,
+          1.22,
+          1.21,
+          1.15,
+          1.24,
+          1.25,
+          1.3,
+          1.23,
+          1.27,
+          1.29,
+          1.29,
+          1.35,
+          1.35,
+          1.42,
+          1.37,
+          1.34,
+          1.31,
+          1.37,
+          1.37,
+          1.41,
+          1.44,
+          1.44,
+          1.4,
+          1.44,
+          1.41,
+          1.54,
+          1.67,
+          1.68,
+          1.66
+        ],
+        "start": 0,
+        "peak": 24,
+        "final": 20,
+        "t0": 0.12,
+        "t1": 0.8,
+        "tag": "LIVE P&L",
+        "levels": [
+          {
+            "label": "TARGET +$87.60",
+            "val": 87.6,
+            "color": "green"
+          },
+          {
+            "label": "STOP -$51.10",
+            "val": -51.1,
+            "color": "red"
+          }
+        ],
+        "side": "right"
+      },
+      "pop": {
+        "text": "+$20",
+        "sub": "was down -$31 \u00b7 bot held 40 min \u00b7 trail exit",
+        "color": "green"
+      },
+      "clip_from": 4.0
+    },
+    {
+      "clip": "ricotrader/clips/say-2026-11-27-1.mp4",
+      "mood": "calm",
+      "screen": {
+        "page": "xpro",
+        "focus": [
+          1087,
+          299,
+          1387,
+          599
+        ],
+        "now": [
+          9.498333333333333,
+          646.945
+        ],
+        "fills": [
+          {
+            "x": 1235.8,
+            "y": 452.1,
+            "side": "buy",
+            "label": "BUY 659C",
+            "at": 0.13728149780285942,
+            "below": true
+          },
+          {
+            "x": 1237.5,
+            "y": 445.9,
+            "side": "sell",
+            "label": "+$3",
+            "at": 0.8286416611549801,
+            "below": false
+          }
+        ],
+        "rows": [
+          {
+            "time": "9:28 AM",
+            "sym": "QQQ 659C",
+            "pnl": 3,
+            "what": "trail30",
+            "at": 0.82
+          }
+        ]
+      },
+      "say": "Then a quick plus three. Half day done.",
+      "pop": {
+        "text": "+$3",
+        "sub": "659 call \u00b7 24 seconds \u00b7 trail exit",
+        "color": "green"
+      },
+      "clip_from": 2.3
+    },
+    {
+      "say": "Minus twenty-five. The bot waited. My manual put didn't.",
+      "clip": "ricotrader/clips/say-2026-11-27-2b.mp4",
+      "mood": "calm",
+      "pop": {
+        "text": "-$25",
+        "sub": "HALF DAY \u00b7 3 OPTION TRADES \u00b7 2 WINNERS",
+        "color": "red"
+      },
+      "screen": {
+        "page": "xpro",
+        "focus": [
+          440,
+          230,
+          1440,
+          880
+        ],
+        "now": [
+          9.98,
+          650.76
+        ]
+      },
+      "pnl": {
+        "label": "TODAY \u00b7 OPTIONS \u00b7 trade by trade",
+        "entry": 0,
+        "path": [
+          0,
+          -48,
+          -28,
+          -25
+        ],
+        "from_i": 3,
+        "t0": 0.08,
+        "t1": 0.8,
+        "tag": "DAY P&L"
+      },
+      "clip_from": 2.8
+    }
+  ],
+  "video_id": "5Sem5giO3ic"
+}
