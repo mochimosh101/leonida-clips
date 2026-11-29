@@ -2,7 +2,7 @@
 # Same bot as config.yaml, but Spanish-speaking GTA VI streams, a Spanish voice and Spanish host lines.
 
 game_name: "Grand Theft Auto VI"   # exact Twitch category name
-clips_per_run: 1                   # the Spanish schedule runs 2x a day (since 2026-11-26)
+clips_per_run: 1                   # the Spanish schedule runs 4x a day (back to 4 on 2026-11-29)
 lookback_hours: 24                 # only consider clips created in this window
 min_views: 150                     # skip low-traction clips
 max_duration_s: 55                 # Shorts sweet spot; longer clips are trimmed
@@ -18,12 +18,12 @@ allow_any_broadcaster: true
 broadcaster_allowlist: []          # Twitch logins, e.g. ["streamer_one", "streamer_two"]
 broadcaster_blocklist: []          # never clip these
 # Clips from these streamers jump the queue (their Twitch views count this many times more; below 1 = pushed down).
-# Growth review 2026-11-26 (views per Short): staryuuki 13.5, illojuan 7.1, djmariio 4.5, rubius 0.2, auronplay 0.
+# Growth check 2026-11-29 (views per Short): rubius 308, illojuan 213, thegrefg 122, staryuuki 58, djmariio 2, auronplay 0.
 boost_streamers:
+  rubius: 3
   illojuan: 3
-  staryuuki: 3
-  djmariio: 2
-  rubius: 0.3
+  thegrefg: 2
+  staryuuki: 2
   auronplay: 0.3
 
 # Rico Neon, the channel's AI host

@@ -5,9 +5,10 @@ on:
     # Slots run at :07/:37 past (GitHub delays top-of-hour runs). 4 Shorts a day (Mochi's "full reset",
     # 2026-11-20): new channels earn reach faster with fewer, more original Shorts. No 18+ slot.
     # Growth review 2026-11-26 (Mochi chose "shift effort"): 2 a day, effort moves to Rica + Facts.
-    # Pacific (PST): 10:07 AM tips series, 1:07 PM top-streamer clip.
+    # Growth check 2026-11-29: both slots are tips series (series Parts 7-10 got 10-15 views, clips ~1).
+    # Pacific (PST): 10:07 AM and 1:07 PM tips series.
     - cron: "7 18 * * *"   # tips series
-    - cron: "7 21 * * *"
+    - cron: "7 21 * * *"   # tips series
   workflow_dispatch:
     inputs:
       dry_run:
@@ -105,7 +106,7 @@ jobs:
           fi
           MODE="${{ inputs.mode || 'family' }}"
           case "${{ github.event.schedule }}" in
-            "7 18 * * *"|"37 22 * * *"|"7 3 * * *") MODE=series ;;
+            "7 18 * * *"|"7 21 * * *"|"37 22 * * *"|"7 3 * * *") MODE=series ;;
           esac
           python -m autoclip.main ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.clip_id && format('--clip-id {0}', inputs.clip_id) || '' }} --mode "$MODE"
 
