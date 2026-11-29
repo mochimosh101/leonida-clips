@@ -1,5 +1,6 @@
 """One-off: pull every upload's stats for one channel (uses that channel's token).
 Writes audit/<name>.json. Tries the Analytics API too (needs yt-analytics.readonly; skipped if not granted)."""
+# last run: 2026-11-29 growth check
 import json, os, sys, datetime as dt
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
