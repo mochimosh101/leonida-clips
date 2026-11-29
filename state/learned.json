@@ -1,8 +1,8 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-11-28T19:08:37Z",
-      "videos_scored": 46,
+      "updated": "2026-11-29T19:33:59Z",
+      "videos_scored": 48,
       "weights": {
         "caption_style": {
           "A": 0.333,
@@ -39,12 +39,12 @@
         "caption_style": {
           "A": 7,
           "B": 9,
-          "C": 6
+          "C": 7
         },
         "hook_style": {
           "H1": 11,
           "H2": 2,
-          "H3": 6,
+          "H3": 7,
           "H4": 2,
           "H5": 0,
           "H6": 1,
@@ -53,47 +53,47 @@
         "verdict_style": {
           "V1": 7,
           "V2": 1,
-          "V3": 2,
+          "V3": 3,
           "V4": 6,
           "V5": 0,
           "V6": 6
         },
         "title_style": {
-          "count": 14,
+          "count": 15,
           "utility": 0
         },
         "look": {
-          "clean": 4,
+          "clean": 5,
           "sticker": 10
         }
       },
       "lessons": []
     },
     "es": {
-      "updated": "2026-11-28T19:08:38Z",
-      "videos_scored": 34,
+      "updated": "2026-11-29T19:34:00Z",
+      "videos_scored": 36,
       "weights": {
         "caption_style": {
-          "A": 0.566,
-          "B": 0.081,
-          "C": 0.353
+          "A": 0.606,
+          "B": 0.082,
+          "C": 0.312
         },
         "hook_style": {
-          "H1": 0.113,
-          "H2": 0.129,
-          "H3": 0.477,
-          "H4": 0.035,
-          "H5": 0.035,
-          "H6": 0.175,
-          "H7": 0.035
+          "H1": 0.132,
+          "H2": 0.155,
+          "H3": 0.388,
+          "H4": 0.037,
+          "H5": 0.037,
+          "H6": 0.214,
+          "H7": 0.037
         },
         "verdict_style": {
           "V1": 0.073,
-          "V2": 0.076,
-          "V3": 0.174,
-          "V4": 0.27,
-          "V5": 0.255,
-          "V6": 0.153
+          "V2": 0.079,
+          "V3": 0.185,
+          "V4": 0.227,
+          "V5": 0.273,
+          "V6": 0.163
         },
         "title_style": {
           "count": 0.5,
@@ -108,12 +108,12 @@
         "caption_style": {
           "A": 15,
           "B": 8,
-          "C": 11
+          "C": 13
         },
         "hook_style": {
           "H1": 16,
           "H2": 4,
-          "H3": 7,
+          "H3": 9,
           "H4": 1,
           "H5": 1,
           "H6": 4,
@@ -123,7 +123,7 @@
           "V1": 8,
           "V2": 3,
           "V3": 9,
-          "V4": 7,
+          "V4": 9,
           "V5": 1,
           "V6": 6
         },
@@ -137,11 +137,11 @@
         }
       },
       "lessons": [
-        "Prefer H3 hooks: state a concrete setup with a twist cue (e.g. 'Ella pidió una cosa.'), not a vague '¿Qué podía hacer?' question.",
-        "Put a concrete object or stake in hook and title: coche, bóveda, 10 mil pavos, camioneta del jefe. Avoid abstract topics like 'preocupación' or 'cardio'.",
-        "Favor IlloJuan, Staryuuki and Rubius clips; deprioritize Auronplay, who scored lowest across four Shorts.",
-        "Close with V4 predictions or V3 Rico tips tied to the clip's object; avoid V1 scores, which perform only average.",
-        "Use caption style A (C as backup), never B; schedule posts at 10 AM, 6 PM or 7 AM PT."
+        "Prefer H3 hooks: state a concrete setup in two short sentences, the second teasing the twist (e.g. 'Ella pidió una cosa.'). Avoid vague H1 questions.",
+        "Name the streamer first and give a physical stake: coche abierto, bóveda, 10 mil pavos, camioneta del jefe. Skip abstract topics like 'preocupación' or 'funda'.",
+        "Favor IlloJuan, Staryuuki and Rubius clips; deprioritize Auronplay and DjMaRiiO, which keep scoring far below average.",
+        "Use V4 predictions or V3 Rico tips with a concrete consequence (seguro, tasación, checkpoint). Avoid V1 scores out of 10 unless the clip is strong.",
+        "Use caption style A by default and C as the backup, never B. Schedule uploads around 10 AM PT, with 7 AM and 6 PM PT as alternatives."
       ]
     }
   }
