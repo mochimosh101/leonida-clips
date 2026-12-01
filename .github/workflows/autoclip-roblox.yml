@@ -99,6 +99,14 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      - name: Save a preview on the work branch
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p previews/roblox && cp out/*.mp4 previews/roblox/ 2>/dev/null || exit 0
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          git add previews/roblox && git commit -m "Roblox preview" && git push
+
       - name: Save posted-clip history
         if: always() && github.event_name != 'push' && !inputs.dry_run
         run: |
