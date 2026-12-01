@@ -1,6 +1,45 @@
 {
   "queue": [
     {
+      "series": "Tecnología",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "on_screen_hook": "Un día sin internet",
+      "hook": "Un día sin internet y el mundo se pondría rarísimo.",
+      "hook_style": "H2",
+      "beats": [
+        {
+          "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
+          "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
+          "mood": "smirk"
+        },
+        {
+          "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
+          "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
+          "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
+          "mood": "think"
+        }
+      ],
+      "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
+      "fact_mood": "mindblown",
+      "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
+      "ending_style": "E1",
+      "title": "Qué pasaría si internet se apagara",
+      "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
+      "tags": [
+        "internet",
+        "apagón de internet",
+        "tecnología",
+        "cables submarinos",
+        "sin wifi",
+        "qué pasaría si",
+        "curiosidades"
+      ]
+    },
+    {
       "series": "Cotidiano",
       "premise": "¿Y si desaparecieran todos los relojes?",
       "on_screen_hook": "¿Un mundo sin relojes?",
@@ -36,45 +75,6 @@
         "ferrocarriles",
         "hora solar",
         "cotidiano",
-        "qué pasaría si"
-      ]
-    },
-    {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si dejaras de dormir?",
-      "on_screen_hook": "¿Y si dejaras de dormir?",
-      "hook": "Veinticuatro horas sin dormir, y tu cerebro empieza a fallar.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primero, te costaría concentrarte y recordar cosas, como si tu cerebro tuviera demasiadas pestañas abiertas.",
-          "image_prompt": "Photo-real vertical image of a cluttered desk late at night with scattered sticky notes without writing, cold coffee and a glowing lamp, no people",
-          "mood": "think"
-        },
-        {
-          "line": "Luego, a los pocos días, tu cerebro tomaría microsiestas de segundos sin pedirte permiso, incluso con los ojos abiertos.",
-          "image_prompt": "Photo-real vertical image of a bus window at night with blurred city lights and a person's head resting on the glass, face hidden by hood",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más raro: empezarías a ver cosas que no están, como sombras moviéndose en las esquinas.",
-          "image_prompt": "Photo-real vertical dim hallway at night with soft blurry shadows on the walls, dreamlike gentle atmosphere, not scary",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: en 1964, el estudiante Randy Gardner pasó unos once días sin dormir, y es uno de los casos más estudiados.",
-      "fact_mood": "shock",
-      "ending": "¿Cuánto aguantarías tú? Dímelo antes de irte a dormir.",
-      "ending_style": "E1",
-      "title": "Qué le pasa a tu cerebro sin dormir",
-      "description": "Sonia explora qué le pasaría a tu cerebro si dejaras de dormir, y el famoso caso real de Randy Gardner.",
-      "tags": [
-        "sueño",
-        "dormir",
-        "cerebro",
-        "privación de sueño",
-        "randy gardner",
-        "cuerpo humano",
         "qué pasaría si"
       ]
     },
@@ -194,50 +194,12 @@
         "datos curiosos",
         "qué pasaría si"
       ]
-    },
-    {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "Un día sin internet",
-      "hook": "Un día sin internet y el mundo se pondría rarísimo.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
-          "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
-          "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
-          "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
-          "mood": "think"
-        }
-      ],
-      "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
-      "fact_mood": "mindblown",
-      "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
-      "ending_style": "E1",
-      "title": "Qué pasaría si internet se apagara",
-      "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
-      "tags": [
-        "internet",
-        "apagón de internet",
-        "tecnología",
-        "cables submarinos",
-        "sin wifi",
-        "qué pasaría si",
-        "curiosidades"
-      ]
     }
   ],
   "done": [
     "¿Y si la Tierra girara al revés?",
-    "¿Y si el asteroide nunca hubiera chocado con la Tierra?"
+    "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
+    "¿Y si dejaras de dormir?"
   ],
   "posted": [],
   "skipped": [
@@ -261,6 +223,18 @@
         "Frame 8: the caption \"UN\" is a lone, fragmentary word, which suggests the caption timing or splitting is poor."
       ],
       "at": "2026-12-01T03:29:11.584848+00:00"
+    },
+    {
+      "premise": "¿Y si dejaras de dormir?",
+      "problems": [
+        "The brief describes Sonia as wearing a denim jacket, but in every frame she wears a black off-the-shoulder top, so the character does not match the description.",
+        "The neon sign behind the host is garbled in several frames. In frame 1 it is cropped and partly hidden behind the title, and in frame 7 it reads \"¿Y SI 2\" with a broken question mark instead of \"¿Y SI...?\".",
+        "The frame 2 b-roll (sticky notes on a desk with coffee) only vaguely relates to the premise of not sleeping, and the single caption \"COSAS\" gives it no context.",
+        "The host is shown with exaggerated, unnatural expressions, such as the grimace in frame 4, the shocked face in frame 6 and the pout in frame 8. Together with the AI-generated look, these may read as jarring or uncanny.",
+        "The captions are single isolated words (\"LOS\", \"ESTÁN\", \"COSAS\", \"ANTES\"). Frames 3 and 4 show the same word \"LOS\" over a dark hooded figure. The captions give no readable sentence and are hard to follow.",
+        "The \"DATO REAL\" label with the figure \"1964\" gives a factual claim with no visible context or source. It needs verification before posting."
+      ],
+      "at": "2026-12-01T04:43:23.602965+00:00"
     }
   ]
 }
