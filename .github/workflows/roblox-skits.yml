@@ -85,7 +85,7 @@ jobs:
           [ -f state/roblox-skits.json ] && git add state/roblox-skits.json   # keep written episodes (don't pay twice)
           git config user.name "autoclip-bot"
           git config user.email "autoclip-bot@users.noreply.github.com"
-          git add previews/roblox && git commit -m "Roblox skit preview" && git push
+          git add previews/roblox && git commit -m "Roblox skit preview" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push
 
       - name: Save the episode queue and posted history
         if: always() && github.event_name != 'push' && !inputs.dry_run
