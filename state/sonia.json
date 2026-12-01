@@ -1,240 +1,266 @@
 {
-  "queue": [
+ "queue": [
+  {
+   "series": "Cuerpo humano",
+   "premise": "¿Y si dejaras de dormir?",
+   "on_screen_hook": "¿Y si dejaras de dormir?",
+   "hook": "Veinticuatro horas sin dormir, y tu cerebro empieza a fallar.",
+   "hook_style": "H4",
+   "beats": [
     {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "Un día sin internet",
-      "hook": "Un día sin internet y el mundo se pondría rarísimo.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
-          "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
-          "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
-          "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
-          "mood": "think"
-        }
-      ],
-      "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
-      "fact_mood": "mindblown",
-      "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
-      "ending_style": "E1",
-      "title": "Qué pasaría si internet se apagara",
-      "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
-      "tags": [
-        "internet",
-        "apagón de internet",
-        "tecnología",
-        "cables submarinos",
-        "sin wifi",
-        "qué pasaría si",
-        "curiosidades"
-      ]
+     "line": "Primero, te costaría concentrarte y recordar cosas, como si tu cerebro tuviera demasiadas pestañas abiertas.",
+     "image_prompt": "Photo-real vertical image of a cluttered desk late at night with scattered sticky notes without writing, cold coffee and a glowing lamp, no people",
+     "mood": "think"
     },
     {
-      "series": "Cotidiano",
-      "premise": "¿Y si desaparecieran todos los relojes?",
-      "on_screen_hook": "¿Un mundo sin relojes?",
-      "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
-          "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
-          "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
-          "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
-      "fact_mood": "think",
-      "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
-      "ending_style": "E3",
-      "title": "Un mundo sin relojes sería un caos",
-      "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
-      "tags": [
-        "relojes",
-        "husos horarios",
-        "historia del tiempo",
-        "ferrocarriles",
-        "hora solar",
-        "cotidiano",
-        "qué pasaría si"
-      ]
+     "line": "Luego, a los pocos días, tu cerebro tomaría microsiestas de segundos sin pedirte permiso, incluso con los ojos abiertos.",
+     "image_prompt": "Photo-real vertical image of a bus window at night with blurred city lights and a person's head resting on the glass, face hidden by hood",
+     "mood": "yikes"
     },
     {
-      "series": "Espacio",
-      "premise": "¿Y si la Luna desapareciera mañana?",
-      "on_screen_hook": "¿Y si la Luna desapareciera?",
-      "hook": "Sin la Luna, tus noches serían mucho más que oscuras.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, las mareas se volverían pequeñitas; solo quedaría el empujoncito del Sol moviendo el océano.",
-          "image_prompt": "Photo-real vertical shot of a calm beach at dusk with an unusually flat, still sea and a night sky without a moon, soft natural light, cinematic",
-          "mood": "shock"
-        },
-        {
-          "line": "Luego, las noches serían negrísimas, y muchos animales que cazan o se orientan con luz de luna quedarían confundidos.",
-          "image_prompt": "Photo-real vertical image of an owl on a branch in a pitch-dark forest under a starry moonless sky, eyes reflecting faint starlight",
-          "mood": "think"
-        },
-        {
-          "line": "Y lo peor: sin su abrazo gravitacional, el eje de la Tierra podría tambalearse y desordenar las estaciones.",
-          "image_prompt": "Photo-real vertical view of planet Earth from space visibly tilted, half covered in snow and half in summer green, dramatic sunlight, no moon in frame",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: la Luna ya se está yendo; se aleja de nosotros casi cuatro centímetros cada año.",
-      "fact_mood": "mindblown",
-      "ending": "¿Tú la extrañarías más por las noches o por la playa?",
-      "ending_style": "E1",
-      "title": "Qué pasaría si la Luna desapareciera",
-      "description": "Sonia imagina un mundo sin Luna: mareas diminutas, noches negrísimas y estaciones descontroladas.",
-      "tags": [
-        "luna",
-        "qué pasaría si",
-        "espacio",
-        "mareas",
-        "astronomía",
-        "sistema solar",
-        "ciencia curiosa"
-      ]
-    },
-    {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si los humanos tuviéramos cola?",
-      "on_screen_hook": "¿Y si tuviéramos cola?",
-      "hook": "Si tuviéramos cola, el mundo entero tendría que rediseñarse.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, sentarte sería todo un drama: sillas con agujero, pantalones con ranura y autobuses rediseñados.",
-          "image_prompt": "Photo-real vertical image of a modern office chair with a round hole in the backrest at seat level, in a bright minimalist office, no people",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, la cola hablaría por ti: mentir sería imposible si se mueve sola cuando estás feliz.",
-          "image_prompt": "Photo-real vertical shot from behind of a person in jeans with a furry human-colored tail wagging, at a birthday party, face not visible, motion blur on the tail",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más loco: podrías usarla para equilibrarte, colgarte o sostener tu café mientras escribes.",
-          "image_prompt": "Photo-real vertical close-up of a long flexible tail curling around a coffee cup next to a laptop on a wooden desk, warm morning light, no faces",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Lo curioso es que todos tuvimos cola: los embriones humanos la desarrollan unas semanas, y el coxis es lo que queda.",
-      "fact_mood": "mindblown",
-      "ending": "Mañana, parte 2: ¿y si tuviéramos alas?",
-      "ending_style": "E2",
-      "title": "Si los humanos tuviéramos cola",
-      "description": "Sillas con agujero, colas que delatan tus emociones y un dato real sobre el coxis que todos llevamos.",
-      "tags": [
-        "cola humana",
-        "cuerpo humano",
-        "coxis",
-        "evolución",
-        "qué pasaría si",
-        "biología",
-        "datos curiosos"
-      ]
-    },
-    {
-      "series": "Animales",
-      "premise": "¿Y si pudieras dormir con medio cerebro?",
-      "on_screen_hook": "¿Dormir con medio cerebro?",
-      "hook": "¿Y si pudieras dormir con solo medio cerebro?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Primero, una mitad descansaría mientras la otra sigue despierta. Adiós a dormirte en clase.",
-          "image_prompt": "Photo-real vertical image of a classroom desk with an open notebook and pencil in soft daylight, empty chair, cozy atmosphere",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, podrías mantener un ojo abierto toda la noche, vigilando tu cuarto como guardia de seguridad.",
-          "image_prompt": "Photo-real vertical dark bedroom at night with moonlight through the window, a cat on the bed with one eye open and one closed",
-          "mood": "think"
-        },
-        {
-          "line": "Y lo más raro: nunca dormirías del todo ni despertarías del todo. Siempre a medias, como un lunes.",
-          "image_prompt": "Photo-real vertical image of a messy bed at dawn with a steaming coffee mug and an alarm clock without visible numbers, sleepy blue light",
-          "mood": "yikes"
-        }
-      ],
-      "fact": "Y lo más loco: los delfines hacen esto de verdad; duermen con un hemisferio cerebral a la vez para seguir respirando.",
-      "fact_mood": "mindblown",
-      "ending": "Así que ya sabes, si pudieras dormir con medio cerebro...",
-      "ending_style": "E3",
-      "title": "Dormir con medio cerebro como un delfín",
-      "description": "Sonia imagina dormir con un hemisferio a la vez, igual que los delfines en el océano.",
-      "tags": [
-        "delfines",
-        "sueño",
-        "medio cerebro",
-        "animales",
-        "sueño unihemisférico",
-        "datos curiosos",
-        "qué pasaría si"
-      ]
+     "line": "Y lo más raro: empezarías a ver cosas que no están, como sombras moviéndose en las esquinas.",
+     "image_prompt": "Photo-real vertical dim hallway at night with soft blurry shadows on the walls, dreamlike gentle atmosphere, not scary",
+     "mood": "shock"
     }
-  ],
-  "done": [
-    "¿Y si la Tierra girara al revés?",
-    "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
-    "¿Y si dejaras de dormir?"
-  ],
-  "posted": [],
-  "skipped": [
+   ],
+   "fact": "Dato real: en 1964, el estudiante Randy Gardner pasó unos once días sin dormir, y es uno de los casos más estudiados.",
+   "fact_mood": "shock",
+   "ending": "¿Cuánto aguantarías tú? Dímelo antes de irte a dormir.",
+   "ending_style": "E1",
+   "title": "Qué le pasa a tu cerebro sin dormir",
+   "description": "Sonia explora qué le pasaría a tu cerebro si dejaras de dormir, y el famoso caso real de Randy Gardner.",
+   "tags": [
+    "sueño",
+    "dormir",
+    "cerebro",
+    "privación de sueño",
+    "randy gardner",
+    "cuerpo humano",
+    "qué pasaría si"
+   ]
+  },
+  {
+   "series": "Tecnología",
+   "premise": "¿Y si internet se apagara un día entero?",
+   "on_screen_hook": "Un día sin internet",
+   "hook": "Un día sin internet y el mundo se pondría rarísimo.",
+   "hook_style": "H2",
+   "beats": [
     {
-      "premise": "¿Y si la Tierra girara al revés?",
-      "problems": [
-        "no answer from reviewer"
-      ],
-      "at": "2026-12-01T03:26:03.431819+00:00"
+     "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
+     "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
+     "mood": "smirk"
     },
     {
-      "premise": "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
-      "problems": [
-        "Frame 1: the title says \"¿Y SI EL ASTEROIDE FALLABA?\" but the premise is that the asteroid never hit Earth, so the title wording is ambiguous and doesn't match it exactly.",
-        "Frame 1: the neon sign behind the host is garbled and reads like \"ȹ?\" with cut-off characters, so the background text is visibly broken.",
-        "Frame 7: the neon sign reads \"¿YSI..2\" with distorted, merged characters, which looks like an AI text artifact.",
-        "Frames 2-6: the host's picture is shrunk into a small inset over a heavily blurred copy of herself. The main area is a large empty blur and the layout feels unfinished. Several frames also have no caption, so the video looks sparse.",
-        "Frame 1: the extreme laughing grimace looks distorted, and the hair and jacket have an uncanny AI texture that comes across as jarring.",
-        "Across the frames: none of the visuals show asteroids, dinosaurs, or Earth. The only imagery is the presenter reacting, so nothing visually supports the premise.",
-        "Frame 7: the \"DATO REAL\" label and the caption \"PALOMA\" make no sense in context. The caption appears to be a mis-transcribed word, since it has no connection to the topic.",
-        "Frame 8: the caption \"UN\" is a lone, fragmentary word, which suggests the caption timing or splitting is poor."
-      ],
-      "at": "2026-12-01T03:29:11.584848+00:00"
+     "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
+     "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
+     "mood": "yikes"
     },
     {
-      "premise": "¿Y si dejaras de dormir?",
-      "problems": [
-        "The brief describes Sonia as wearing a denim jacket, but in every frame she wears a black off-the-shoulder top, so the character does not match the description.",
-        "The neon sign behind the host is garbled in several frames. In frame 1 it is cropped and partly hidden behind the title, and in frame 7 it reads \"¿Y SI 2\" with a broken question mark instead of \"¿Y SI...?\".",
-        "The frame 2 b-roll (sticky notes on a desk with coffee) only vaguely relates to the premise of not sleeping, and the single caption \"COSAS\" gives it no context.",
-        "The host is shown with exaggerated, unnatural expressions, such as the grimace in frame 4, the shocked face in frame 6 and the pout in frame 8. Together with the AI-generated look, these may read as jarring or uncanny.",
-        "The captions are single isolated words (\"LOS\", \"ESTÁN\", \"COSAS\", \"ANTES\"). Frames 3 and 4 show the same word \"LOS\" over a dark hooded figure. The captions give no readable sentence and are hard to follow.",
-        "The \"DATO REAL\" label with the figure \"1964\" gives a factual claim with no visible context or source. It needs verification before posting."
-      ],
-      "at": "2026-12-01T04:43:23.602965+00:00"
+     "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
+     "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
+     "mood": "think"
     }
-  ]
+   ],
+   "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
+   "fact_mood": "mindblown",
+   "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
+   "ending_style": "E1",
+   "title": "Qué pasaría si internet se apagara",
+   "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
+   "tags": [
+    "internet",
+    "apagón de internet",
+    "tecnología",
+    "cables submarinos",
+    "sin wifi",
+    "qué pasaría si",
+    "curiosidades"
+   ]
+  },
+  {
+   "series": "Cotidiano",
+   "premise": "¿Y si desaparecieran todos los relojes?",
+   "on_screen_hook": "¿Un mundo sin relojes?",
+   "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
+   "hook_style": "H3",
+   "beats": [
+    {
+     "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
+     "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
+     "mood": "smirk"
+    },
+    {
+     "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
+     "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
+     "mood": "yikes"
+    },
+    {
+     "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
+     "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
+     "mood": "mindblown"
+    }
+   ],
+   "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
+   "fact_mood": "think",
+   "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
+   "ending_style": "E3",
+   "title": "Un mundo sin relojes sería un caos",
+   "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
+   "tags": [
+    "relojes",
+    "husos horarios",
+    "historia del tiempo",
+    "ferrocarriles",
+    "hora solar",
+    "cotidiano",
+    "qué pasaría si"
+   ]
+  },
+  {
+   "series": "Espacio",
+   "premise": "¿Y si la Luna desapareciera mañana?",
+   "on_screen_hook": "¿Y si la Luna desapareciera?",
+   "hook": "Sin la Luna, tus noches serían mucho más que oscuras.",
+   "hook_style": "H2",
+   "beats": [
+    {
+     "line": "Primero, las mareas se volverían pequeñitas; solo quedaría el empujoncito del Sol moviendo el océano.",
+     "image_prompt": "Photo-real vertical shot of a calm beach at dusk with an unusually flat, still sea and a night sky without a moon, soft natural light, cinematic",
+     "mood": "shock"
+    },
+    {
+     "line": "Luego, las noches serían negrísimas, y muchos animales que cazan o se orientan con luz de luna quedarían confundidos.",
+     "image_prompt": "Photo-real vertical image of an owl on a branch in a pitch-dark forest under a starry moonless sky, eyes reflecting faint starlight",
+     "mood": "think"
+    },
+    {
+     "line": "Y lo peor: sin su abrazo gravitacional, el eje de la Tierra podría tambalearse y desordenar las estaciones.",
+     "image_prompt": "Photo-real vertical view of planet Earth from space visibly tilted, half covered in snow and half in summer green, dramatic sunlight, no moon in frame",
+     "mood": "mindblown"
+    }
+   ],
+   "fact": "Dato real: la Luna ya se está yendo; se aleja de nosotros casi cuatro centímetros cada año.",
+   "fact_mood": "mindblown",
+   "ending": "¿Tú la extrañarías más por las noches o por la playa?",
+   "ending_style": "E1",
+   "title": "Qué pasaría si la Luna desapareciera",
+   "description": "Sonia imagina un mundo sin Luna: mareas diminutas, noches negrísimas y estaciones descontroladas.",
+   "tags": [
+    "luna",
+    "qué pasaría si",
+    "espacio",
+    "mareas",
+    "astronomía",
+    "sistema solar",
+    "ciencia curiosa"
+   ]
+  },
+  {
+   "series": "Cuerpo humano",
+   "premise": "¿Y si los humanos tuviéramos cola?",
+   "on_screen_hook": "¿Y si tuviéramos cola?",
+   "hook": "Si tuviéramos cola, el mundo entero tendría que rediseñarse.",
+   "hook_style": "H2",
+   "beats": [
+    {
+     "line": "Primero, sentarte sería todo un drama: sillas con agujero, pantalones con ranura y autobuses rediseñados.",
+     "image_prompt": "Photo-real vertical image of a modern office chair with a round hole in the backrest at seat level, in a bright minimalist office, no people",
+     "mood": "smirk"
+    },
+    {
+     "line": "Luego, la cola hablaría por ti: mentir sería imposible si se mueve sola cuando estás feliz.",
+     "image_prompt": "Photo-real vertical shot from behind of a person in jeans with a furry human-colored tail wagging, at a birthday party, face not visible, motion blur on the tail",
+     "mood": "yikes"
+    },
+    {
+     "line": "Y lo más loco: podrías usarla para equilibrarte, colgarte o sostener tu café mientras escribes.",
+     "image_prompt": "Photo-real vertical close-up of a long flexible tail curling around a coffee cup next to a laptop on a wooden desk, warm morning light, no faces",
+     "mood": "mindblown"
+    }
+   ],
+   "fact": "Lo curioso es que todos tuvimos cola: los embriones humanos la desarrollan unas semanas, y el coxis es lo que queda.",
+   "fact_mood": "mindblown",
+   "ending": "Mañana, parte 2: ¿y si tuviéramos alas?",
+   "ending_style": "E2",
+   "title": "Si los humanos tuviéramos cola",
+   "description": "Sillas con agujero, colas que delatan tus emociones y un dato real sobre el coxis que todos llevamos.",
+   "tags": [
+    "cola humana",
+    "cuerpo humano",
+    "coxis",
+    "evolución",
+    "qué pasaría si",
+    "biología",
+    "datos curiosos"
+   ]
+  },
+  {
+   "series": "Animales",
+   "premise": "¿Y si pudieras dormir con medio cerebro?",
+   "on_screen_hook": "¿Dormir con medio cerebro?",
+   "hook": "¿Y si pudieras dormir con solo medio cerebro?",
+   "hook_style": "H1",
+   "beats": [
+    {
+     "line": "Primero, una mitad descansaría mientras la otra sigue despierta. Adiós a dormirte en clase.",
+     "image_prompt": "Photo-real vertical image of a classroom desk with an open notebook and pencil in soft daylight, empty chair, cozy atmosphere",
+     "mood": "smirk"
+    },
+    {
+     "line": "Luego, podrías mantener un ojo abierto toda la noche, vigilando tu cuarto como guardia de seguridad.",
+     "image_prompt": "Photo-real vertical dark bedroom at night with moonlight through the window, a cat on the bed with one eye open and one closed",
+     "mood": "think"
+    },
+    {
+     "line": "Y lo más raro: nunca dormirías del todo ni despertarías del todo. Siempre a medias, como un lunes.",
+     "image_prompt": "Photo-real vertical image of a messy bed at dawn with a steaming coffee mug and an alarm clock without visible numbers, sleepy blue light",
+     "mood": "yikes"
+    }
+   ],
+   "fact": "Y lo más loco: los delfines hacen esto de verdad; duermen con un hemisferio cerebral a la vez para seguir respirando.",
+   "fact_mood": "mindblown",
+   "ending": "Así que ya sabes, si pudieras dormir con medio cerebro...",
+   "ending_style": "E3",
+   "title": "Dormir con medio cerebro como un delfín",
+   "description": "Sonia imagina dormir con un hemisferio a la vez, igual que los delfines en el océano.",
+   "tags": [
+    "delfines",
+    "sueño",
+    "medio cerebro",
+    "animales",
+    "sueño unihemisférico",
+    "datos curiosos",
+    "qué pasaría si"
+   ]
+  }
+ ],
+ "done": [
+  "¿Y si la Tierra girara al revés?",
+  "¿Y si el asteroide nunca hubiera chocado con la Tierra?"
+ ],
+ "posted": [],
+ "skipped": [
+  {
+   "premise": "¿Y si la Tierra girara al revés?",
+   "problems": [
+    "no answer from reviewer"
+   ],
+   "at": "2026-12-01T03:26:03.431819+00:00"
+  },
+  {
+   "premise": "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
+   "problems": [
+    "Frame 1: the title says \"¿Y SI EL ASTEROIDE FALLABA?\" but the premise is that the asteroid never hit Earth, so the title wording is ambiguous and doesn't match it exactly.",
+    "Frame 1: the neon sign behind the host is garbled and reads like \"ȹ?\" with cut-off characters, so the background text is visibly broken.",
+    "Frame 7: the neon sign reads \"¿YSI..2\" with distorted, merged characters, which looks like an AI text artifact.",
+    "Frames 2-6: the host's picture is shrunk into a small inset over a heavily blurred copy of herself. The main area is a large empty blur and the layout feels unfinished. Several frames also have no caption, so the video looks sparse.",
+    "Frame 1: the extreme laughing grimace looks distorted, and the hair and jacket have an uncanny AI texture that comes across as jarring.",
+    "Across the frames: none of the visuals show asteroids, dinosaurs, or Earth. The only imagery is the presenter reacting, so nothing visually supports the premise.",
+    "Frame 7: the \"DATO REAL\" label and the caption \"PALOMA\" make no sense in context. The caption appears to be a mis-transcribed word, since it has no connection to the topic.",
+    "Frame 8: the caption \"UN\" is a lone, fragmentary word, which suggests the caption timing or splitting is poor."
+   ],
+   "at": "2026-12-01T03:29:11.584848+00:00"
+  }
+ ]
 }

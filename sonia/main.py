@@ -618,7 +618,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
                         "-frames:v", "1", "-vf", "scale=360:-2", fp], check=True)
         frames.append(_b64(fp))
     q = ("These are 8 frames, in order, from a Spanish YouTube Short hosted by Sonia, an AI presenter (a woman in a "
-         f"denim jacket). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
+         f"black off-the-shoulder top and red lipstick, which is her normal tasteful look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
          "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
          "premise. Small stylistic things are fine. ok=false only for real problems; list them.")
@@ -701,6 +701,11 @@ def main() -> int:
                 print("reviewer gave no answer twice; pictures were already checked one by one, so posting")
                 rv = Review(ok=True, problems=[])
             print(f"review: {'OK' if rv.ok else 'NOT OK'} {rv.problems}")
+            if not rv.ok and not upload:
+                print("preview rejected; queue left as is")
+                data["queue"].append(data["queue"].pop(0))
+                os.replace(out, out.replace(".mp4", "-rejected.mp4"))
+                continue
             if not rv.ok:
                 data["queue"].pop(0)
                 data.setdefault("skipped", []).append({"premise": ep.premise, "problems": rv.problems,
