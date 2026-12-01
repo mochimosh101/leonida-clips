@@ -97,6 +97,8 @@ def _to_clips(token: str, raw: list[dict]) -> list[Clip]:
 def eligible(clip: Clip, cfg: dict, posted: set[str]) -> bool:
     if clip.id in posted or clip.view_count < cfg["min_views"]:
         return False
+    if clip.duration < cfg.get("min_duration_s", 0):  # too short to say anything (Roblox: loading-screen clips)
+        return False
     if cfg["languages"] and clip.language not in cfg["languages"]:
         return False
     login = clip.broadcaster_login.lower()

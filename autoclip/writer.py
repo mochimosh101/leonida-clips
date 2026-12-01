@@ -54,6 +54,7 @@ class ShortCopy(BaseModel):
     verdict_style: str = Field(description="V1-V6")
     spoiler: bool = Field(description="True if mainly a cutscene or a story spoiler")
     adult: bool = Field(description="True if the clip involves nudity or sexual content")
+    skip_reason: str = Field(default="", description="Non-empty only if this clip isn't worth posting (e.g. mostly a loading screen)")
 
 
 def write_copy(model: str, clip_title: str, streamer: str, transcript: str,

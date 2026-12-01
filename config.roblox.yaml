@@ -13,6 +13,8 @@ clips_per_run: 1
 lookback_hours: 48
 min_views: 150                     # keeps us on established streamers (tune after the first week)
 max_duration_s: 50
+min_duration_s: 20                 # shorter Roblox clips are often just a loading screen
+hook_bgr: "DC7D2E"                 # banner in Barry's apron blue (#2E7DDC), not Leonida pink
 languages: ["en"]
 channel_key: "roblox"              # its own section in state/stats.json and state/learned.json
 state_file: "state/posted-roblox.json"
@@ -77,6 +79,8 @@ writer_system: |
   - description: one line of Barry's take on the moment.
   - tags: 5 to 10 search tags specific to this clip (include "roblox clips" and the game's name).
   - spoiler: always false. adult: true if the clip has nudity, sexual content or the streamer is clearly a child.
+  - skip_reason: leave empty normally. Fill it (a few words) if the frames show mostly a loading screen, menus,
+    a black screen or nothing happening, or if there's no real moment to react to. We'd rather post nothing.
   Base everything on the clip title, frames and transcript. Don't invent events that aren't there.
 
 adult_clips: "skip"                # family-friendly only (also skips clips where the streamer is clearly a child)

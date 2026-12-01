@@ -47,6 +47,9 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
     if copy is None:
         print(f"skip {clip.id}: writer declined")
         return None
+    if copy.skip_reason:
+        print(f"skip {clip.id}: {copy.skip_reason}")
+        return None
     if copy.spoiler or SPOILER_WORDS.search(clip.title):
         print(f"skip {clip.id}: cutscene/story spoiler (Rockstar takedown risk)")
         return None
@@ -74,6 +77,7 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
     ass = captions.build_ass(
         [w for w in words if w.start < dur], copy.on_screen_hook, os.path.join(work, "caps.ass"),
         credit=f"twitch.tv/{clip.broadcaster_login}", duration=dur, style=caption_style,
+        hook_bgr=cfg.get("hook_bgr", ""),  # a sister channel's own banner colour
     )
     out_dir = os.path.join(ROOT, "out")
     os.makedirs(out_dir, exist_ok=True)
