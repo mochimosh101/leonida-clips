@@ -337,7 +337,7 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
     prompt = beat.image_prompt + style
     for attempt in range(3):
         try:
-            r = requests.post(url, json={"prompt": prompt, "steps": 6},
+            r = requests.post(url, json={"prompt": prompt, "steps": int(cfg.get("image_steps", 6))},
                               headers={"Authorization": f"Bearer {tok}"}, timeout=120)
         except requests.RequestException as e:
             print(f"scene {i}: picture maker error {type(e).__name__}")
