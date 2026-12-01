@@ -1,5 +1,57 @@
 {
-  "queue": [
+  "queue": [],
+  "done": [
+    "¿Y si la Tierra girara al revés?",
+    "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
+    "¿Y si desaparecieran todos los relojes?"
+  ],
+  "posted": [
+    {
+      "video_id": "Fug-HcDIUW8",
+      "episode": 1,
+      "title": "Un mundo sin relojes sería un caos",
+      "premise": "¿Y si desaparecieran todos los relojes?",
+      "series": "Cotidiano",
+      "hook_style": "H3",
+      "ending_style": "E3",
+      "duration": 34.9,
+      "moods": [
+        "hook",
+        "smirk",
+        "yikes",
+        "mindblown",
+        "think",
+        "smirk"
+      ],
+      "format": "sonia-ysi",
+      "photos": [],
+      "posted_at": "2026-12-01T05:07:15Z"
+    }
+  ],
+  "skipped": [
+    {
+      "premise": "¿Y si la Tierra girara al revés?",
+      "problems": [
+        "no answer from reviewer"
+      ],
+      "at": "2026-12-01T03:26:03.431819+00:00"
+    },
+    {
+      "premise": "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
+      "problems": [
+        "Frame 1: the title says \"¿Y SI EL ASTEROIDE FALLABA?\" but the premise is that the asteroid never hit Earth, so the title wording is ambiguous and doesn't match it exactly.",
+        "Frame 1: the neon sign behind the host is garbled and reads like \"ȹ?\" with cut-off characters, so the background text is visibly broken.",
+        "Frame 7: the neon sign reads \"¿YSI..2\" with distorted, merged characters, which looks like an AI text artifact.",
+        "Frames 2-6: the host's picture is shrunk into a small inset over a heavily blurred copy of herself. The main area is a large empty blur and the layout feels unfinished. Several frames also have no caption, so the video looks sparse.",
+        "Frame 1: the extreme laughing grimace looks distorted, and the hair and jacket have an uncanny AI texture that comes across as jarring.",
+        "Across the frames: none of the visuals show asteroids, dinosaurs, or Earth. The only imagery is the presenter reacting, so nothing visually supports the premise.",
+        "Frame 7: the \"DATO REAL\" label and the caption \"PALOMA\" make no sense in context. The caption appears to be a mis-transcribed word, since it has no connection to the topic.",
+        "Frame 8: the caption \"UN\" is a lone, fragmentary word, which suggests the caption timing or splitting is poor."
+      ],
+      "at": "2026-12-01T03:29:11.584848+00:00"
+    }
+  ],
+  "old_queue_v1": [
     {
       "series": "Espacio",
       "premise": "¿Y si pudieras escuchar el Sol?",
