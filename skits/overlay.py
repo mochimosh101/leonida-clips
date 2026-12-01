@@ -24,6 +24,9 @@ def make_overlay(cid: str, lines: list[tuple[float, str, str]], dur: float, out:
     for i in range(n):
         t = i / FPS
         speaking, env_v, mouth, beat, expr = False, 0.0, 0, 0, idle_expr
+        done = [e for start, env, e in envs if t > start + len(env) / FPS]
+        if done and done[-1] != "shocked":
+            expr = done[-1]          # keeps the look of his last line (a smug hook stays smug while he watches)
         for start, env, e in envs:
             k = int((t - start) * FPS)
             if 0 <= k < len(env) + 6:
