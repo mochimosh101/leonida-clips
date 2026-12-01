@@ -1,6 +1,84 @@
 {
   "queue": [
     {
+      "series": "Cotidiano",
+      "premise": "¿Y si desaparecieran todos los relojes?",
+      "on_screen_hook": "¿Un mundo sin relojes?",
+      "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
+      "hook_style": "H3",
+      "beats": [
+        {
+          "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
+          "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
+          "mood": "smirk"
+        },
+        {
+          "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
+          "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
+          "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
+          "mood": "mindblown"
+        }
+      ],
+      "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
+      "fact_mood": "think",
+      "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
+      "ending_style": "E3",
+      "title": "Un mundo sin relojes sería un caos",
+      "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
+      "tags": [
+        "relojes",
+        "husos horarios",
+        "historia del tiempo",
+        "ferrocarriles",
+        "hora solar",
+        "cotidiano",
+        "qué pasaría si"
+      ]
+    },
+    {
+      "series": "Espacio",
+      "premise": "¿Y si la Luna desapareciera mañana?",
+      "on_screen_hook": "¿Y si la Luna desapareciera?",
+      "hook": "Sin la Luna, tus noches serían mucho más que oscuras.",
+      "hook_style": "H2",
+      "beats": [
+        {
+          "line": "Primero, las mareas se volverían pequeñitas; solo quedaría el empujoncito del Sol moviendo el océano.",
+          "image_prompt": "Photo-real vertical shot of a calm beach at dusk with an unusually flat, still sea and a night sky without a moon, soft natural light, cinematic",
+          "mood": "shock"
+        },
+        {
+          "line": "Luego, las noches serían negrísimas, y muchos animales que cazan o se orientan con luz de luna quedarían confundidos.",
+          "image_prompt": "Photo-real vertical image of an owl on a branch in a pitch-dark forest under a starry moonless sky, eyes reflecting faint starlight",
+          "mood": "think"
+        },
+        {
+          "line": "Y lo peor: sin su abrazo gravitacional, el eje de la Tierra podría tambalearse y desordenar las estaciones.",
+          "image_prompt": "Photo-real vertical view of planet Earth from space visibly tilted, half covered in snow and half in summer green, dramatic sunlight, no moon in frame",
+          "mood": "mindblown"
+        }
+      ],
+      "fact": "Dato real: la Luna ya se está yendo; se aleja de nosotros casi cuatro centímetros cada año.",
+      "fact_mood": "mindblown",
+      "ending": "¿Tú la extrañarías más por las noches o por la playa?",
+      "ending_style": "E1",
+      "title": "Qué pasaría si la Luna desapareciera",
+      "description": "Sonia imagina un mundo sin Luna: mareas diminutas, noches negrísimas y estaciones descontroladas.",
+      "tags": [
+        "luna",
+        "qué pasaría si",
+        "espacio",
+        "mareas",
+        "astronomía",
+        "sistema solar",
+        "ciencia curiosa"
+      ]
+    },
+    {
       "series": "Cuerpo humano",
       "premise": "¿Y si los humanos tuviéramos cola?",
       "on_screen_hook": "¿Y si tuviéramos cola?",
@@ -154,84 +232,6 @@
         "sin wifi",
         "qué pasaría si",
         "curiosidades"
-      ]
-    },
-    {
-      "series": "Cotidiano",
-      "premise": "¿Y si desaparecieran todos los relojes?",
-      "on_screen_hook": "¿Un mundo sin relojes?",
-      "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
-          "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
-          "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
-          "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
-      "fact_mood": "think",
-      "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
-      "ending_style": "E3",
-      "title": "Un mundo sin relojes sería un caos",
-      "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
-      "tags": [
-        "relojes",
-        "husos horarios",
-        "historia del tiempo",
-        "ferrocarriles",
-        "hora solar",
-        "cotidiano",
-        "qué pasaría si"
-      ]
-    },
-    {
-      "series": "Espacio",
-      "premise": "¿Y si la Luna desapareciera mañana?",
-      "on_screen_hook": "¿Y si la Luna desapareciera?",
-      "hook": "Sin la Luna, tus noches serían mucho más que oscuras.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, las mareas se volverían pequeñitas; solo quedaría el empujoncito del Sol moviendo el océano.",
-          "image_prompt": "Photo-real vertical shot of a calm beach at dusk with an unusually flat, still sea and a night sky without a moon, soft natural light, cinematic",
-          "mood": "shock"
-        },
-        {
-          "line": "Luego, las noches serían negrísimas, y muchos animales que cazan o se orientan con luz de luna quedarían confundidos.",
-          "image_prompt": "Photo-real vertical image of an owl on a branch in a pitch-dark forest under a starry moonless sky, eyes reflecting faint starlight",
-          "mood": "think"
-        },
-        {
-          "line": "Y lo peor: sin su abrazo gravitacional, el eje de la Tierra podría tambalearse y desordenar las estaciones.",
-          "image_prompt": "Photo-real vertical view of planet Earth from space visibly tilted, half covered in snow and half in summer green, dramatic sunlight, no moon in frame",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: la Luna ya se está yendo; se aleja de nosotros casi cuatro centímetros cada año.",
-      "fact_mood": "mindblown",
-      "ending": "¿Tú la extrañarías más por las noches o por la playa?",
-      "ending_style": "E1",
-      "title": "Qué pasaría si la Luna desapareciera",
-      "description": "Sonia imagina un mundo sin Luna: mareas diminutas, noches negrísimas y estaciones descontroladas.",
-      "tags": [
-        "luna",
-        "qué pasaría si",
-        "espacio",
-        "mareas",
-        "astronomía",
-        "sistema solar",
-        "ciencia curiosa"
       ]
     }
   ],
