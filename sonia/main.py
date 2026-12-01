@@ -56,7 +56,7 @@ WHITE = "&H00FFFFFF"
 # ---------- scripts ----------
 
 class Beat(BaseModel):
-    line: str = Field(description="What Sonia says over this picture: 12 to 24 words, Spanish")
+    line: str = Field(description="What Sonia says over this picture: 7 to 10 words, Spanish, spoken naturally")
     image_prompt: str = Field(description="English prompt for ONE photo-real picture of this moment of the "
                                           "scenario, vertical, no text or letters in the picture, no real "
                                           "people's faces, nothing gory or sexual. Keep it simple: one clear subject; avoid close-up hands, signs, screens, maps, books and clock faces (AI pictures garble them)")
@@ -68,15 +68,15 @@ class Episode(BaseModel):
     premise: str = Field(description="The question, e.g. '¿Y si la Luna desapareciera mañana?'")
     on_screen_hook: str = Field(description="Big banner for the first seconds, max 30 characters, Spanish, "
                                             "can be the premise shortened")
-    hook: str = Field(description="Sonia's spoken first line, 5 to 12 words: start mid-thought with the premise "
+    hook: str = Field(description="Sonia's spoken first line, 5 to 9 words: start mid-thought with the premise "
                                   "or its stakes; no greeting, no channel name, no 'hola'")
     hook_style: str = Field(description="H1 direct question, H2 bold claim, H3 'you think X, but', H4 countdown/stakes")
     beats: list[Beat] = Field(description="Exactly 3 escalating beats: what happens first, then worse/weirder, then the wildest")
-    fact: str = Field(description="12 to 26 words: a REAL, well-established fact that the premise is built on "
+    fact: str = Field(description="9 to 13 words: a REAL, well-established fact that the premise is built on "
                                   "(science, history, biology). Starts like 'Y lo más loco:' / 'Dato real:' / "
                                   "'Lo curioso es que'. Never invented, never a number you are unsure of")
     fact_mood: str = Field(description="mindblown, think or shock")
-    ending: str = Field(description="6 to 14 words. In character, either asks viewers to pick/answer in the comments, "
+    ending: str = Field(description="4 to 7 words. In character, either asks viewers to pick/answer in the comments, "
                                     "or promises 'parte 2 mañana' for a follow-up premise, or calls back to the hook so "
                                     "the video loops. Vary it; never just 'suscríbete'")
     ending_style: str = Field(description="E1 comment question, E2 part 2 tomorrow, E3 loop callback")
@@ -94,7 +94,8 @@ SYSTEM = """Escribes guiones para "Sonia ¿Y si...?", un canal de YouTube Shorts
 Sonia es una presentadora creada con IA: ingeniosa, curiosa, un poco teatral, cálida y con humor.
 Habla como una amiga lista que te cuenta algo alucinante, frases cortas, tuteo, nada de lenguaje de libro.
 Cada Short toma UNA premisa absurda pero fascinante ("¿Y si...?") y la escala en tres golpes rápidos, y termina
-con un dato real que la sostiene. Total hablado: 65 a 95 palabras (unos 25-35 segundos).
+con un dato real que la sostiene. Total hablado: 45 a 60 palabras (unos 22-28 segundos).
+Sonia lo dice ella misma a cámara, como una streamer relajada: natural, nada exagerado, frases que se dicen fácil.
 
 Reglas (de nuestra investigación de Shorts 2026):
 - El primer segundo decide: el hook empieza a mitad de idea con la premisa o lo que está en juego. Nada de "hola",
@@ -607,6 +608,101 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
             "moods": [p["mood"] for p in plan], "credits": credits}
 
 
+class NotReady(Exception):
+    """The episode's speaking clips aren't all there (or one must be retaken)."""
+    def __init__(self, missing: list[str], retake: list[str]):
+        super().__init__(f"missing {missing}, retake {retake}")
+        self.missing, self.retake = missing, retake
+
+
+def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: bool = True) -> dict:
+    """v2: Sonia says the episode herself in 3 grok.com clips (her voice, lip sync); pictures behind her box."""
+    from sonia import say
+    got, missing, retake = {}, [], []
+    for k, line, n1 in say.parts(ep):
+        name = say.clip_name(e, k)
+        path = say.fetch(name, work)
+        if not path:
+            missing.append(k)
+            continue
+        ok, ratio, heard = say.check(path, line)
+        print(f"clip {k}: {name} says the script {ratio:.0%}" + ("" if ok else " -> retake"))
+        if not ok:
+            retake.append(k)
+            continue
+        got[k] = (path, line, n1, heard)
+    if missing or retake:
+        raise NotReady(missing, retake)
+
+    plan, credits, used_images = [], [], []
+    scene_no = 0
+    for k in ("a", "b", "c"):
+        path, line, n1, heard = got[k]
+        clip_len = probe(path)
+        t0 = max(0.0, heard[0][0] - 0.2) if heard else 1.5
+        t1 = min(clip_len, heard[-1][1] + (0.5 if k == "c" else 0.25)) if heard else clip_len
+        toks = line.split()
+        cut = say.split_point(heard, n1, len(toks), t0, t1)
+        halves = [(t0, cut, " ".join(toks[:n1])), (cut, t1, " ".join(toks[n1:]))]
+        kinds = {"a": ["hook", "scene"], "b": ["scene", "scene"], "c": ["fact", "end"]}[k]
+        for (a0, a1, text), kind in zip(halves, kinds):
+            words = [(x - a0, y - a0, w) for x, y, w in say.times_for(text, heard, a0, a1)]
+            plan.append({"kind": kind, "clip": path, "ss": a0, "dur": a1 - a0, "text": text, "words": words,
+                         "mood": "talk", "beat": ep.beats[scene_no] if kind == "scene" else None})
+            if kind == "scene":
+                scene_no += 1
+
+    t = 0.0
+    seg_files = []
+    for i, p in enumerate(plan):
+        p["start"] = t
+        t += p["dur"]
+        seg = os.path.join(work, f"s{i}.mp4")
+        if p["kind"] == "scene":
+            img, credit = scene_image(cfg, p["beat"], work, i, use_check, {c["id"] for c in credits},
+                                       slug(ep.premise))
+            if credit:
+                credits.append(credit)
+            if os.path.basename(img).startswith("card"):
+                p["kind"] = "host"
+                say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=1.06)
+            else:
+                used_images.append(os.path.basename(img))
+                say.seg_pip(img, p["clip"], p["ss"], p["dur"], seg)
+        else:
+            say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=random.choice([1.0, 1.04]))
+        seg_files.append(seg)
+    dur = t
+
+    lst = os.path.join(work, "segs.txt")
+    with open(lst, "w") as f:
+        f.writelines(f"file '{x}'\n" for x in seg_files)
+    joined = os.path.join(work, "joined.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined],
+                   check=True)
+    ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
+    ass_f = ass.replace("\\", "/").replace(":", "\\:")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
+                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+                    "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
+                    out], check=True)
+    return {"duration": round(dur, 1), "spoken": " ".join(p["text"] for p in plan), "images": used_images,
+            "moods": [p["kind"] for p in plan], "credits": credits}
+
+
+def write_jobs(cfg: dict, data: dict) -> None:
+    """state/sonia-jobs.json: the speaking clips the daily grok.com session still has to make."""
+    from sonia import say
+    j = say.jobs(data, cfg.get("clips_ahead", 4))
+    path = os.path.join(ROOT, "state", "sonia-jobs.json")
+    with open(path, "w") as f:
+        json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "base_post": say.BASE_POST, "jobs": j}, f, indent=2, ensure_ascii=False)
+    print(f"{len(j)} speaking clips still to make (state/sonia-jobs.json)")
+
+
 class Review(BaseModel):
     ok: bool
     problems: list[str]
@@ -623,7 +719,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
                         "-frames:v", "1", "-vf", "scale=360:-2", fp], check=True)
         frames.append(_b64(fp))
     q = ("These are 8 frames, in order, from a Spanish YouTube Short hosted by Sonia, an AI presenter (a woman in a "
-         f"black off-the-shoulder top and red lipstick, which is her normal tasteful look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
+         f"white sports crop top and an open pink hoodie, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
          "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
          "premise. Small stylistic things are fine. ok=false only for real problems; list them.")
@@ -656,12 +752,13 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--start", type=int, default=0, help="dry runs only: begin at this queue position")
+    ap.add_argument("--jobs", action="store_true", help="only top up the queue and list the clips to make")
     ap.add_argument("--no-check", action="store_true", help="skip Claude's picture and video checks")
     a = ap.parse_args()
     with open(os.path.join(ROOT, a.config)) as f:
         cfg = yaml.safe_load(f)
     upload = not a.dry_run
-    if upload and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+    if upload and not a.jobs and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
         print("Sonia's channel is not connected yet (secret YOUTUBE_REFRESH_TOKEN_SONIA missing); skipping")
         return 0
     state_path = os.path.join(ROOT, cfg["state_file"])
@@ -671,6 +768,15 @@ def main() -> int:
     if a.dry_run and a.start and data["queue"]:
         k = a.start % len(data["queue"])
         data["queue"] = data["queue"][k:] + data["queue"][:k]
+    if a.jobs:
+        if len(data["queue"]) < cfg.get("clips_ahead", 4):
+            eps = write_batch(cfg, data["done"] + [e["premise"] for e in data["queue"]], cfg.get("episodes_per_batch", 8))
+            data["queue"] += [e.model_dump() for e in eps]
+            save_state(state_path, data)
+            for e in eps:
+                print(f"  - [{e.series}] {e.premise}")
+        write_jobs(cfg, data)
+        return 0
     made = 0
     tries = 0
     while made < a.count and tries < a.count + 2:
@@ -685,11 +791,31 @@ def main() -> int:
             save_state(state_path, data)
             for e in eps:
                 print(f"  - [{e.series}] {e.premise}")
-        ep = Episode(**data["queue"][0])
         ep_no = len(data["posted"]) + 1 + (made if a.dry_run else 0)
         work = tempfile.mkdtemp(prefix="sonia-")
         out = os.path.join(ROOT, "out", f"sonia-{ep_no}.mp4")
-        info = make(cfg, ep, ep_no, work, out, use_check=not a.no_check)
+        if cfg.get("mode") == "say":
+            info = None
+            for idx in range(min(len(data["queue"]), cfg.get("clips_ahead", 4))):
+                e = data["queue"][idx]
+                ep = Episode(**{k: v for k, v in e.items() if k in Episode.model_fields})
+                try:
+                    info = make_say(cfg, e, ep, ep_no, work, out, use_check=not a.no_check)
+                except NotReady as nr:
+                    print(f"not ready: {ep.premise} ({nr})")
+                    for k in nr.retake:
+                        e.setdefault("takes", {})[k] = e.get("takes", {}).get(k, 0) + 1
+                    if nr.retake:
+                        save_state(state_path, data)
+                    continue
+                data["queue"].insert(0, data["queue"].pop(idx))
+                break
+            if info is None:
+                print("no episode has all of Sonia's speaking clips yet; skipping this slot")
+                break
+        else:
+            ep = Episode(**data["queue"][0])
+            info = make(cfg, ep, ep_no, work, out, use_check=not a.no_check)
         print(f"made {out} ({info['duration']}s): {ep.premise}")
 
         if not a.no_check:
@@ -739,12 +865,14 @@ def main() -> int:
         data["done"].append(ep.premise)
         data["posted"].append({"video_id": vid, "episode": ep_no, "title": title, "premise": ep.premise,
                                "series": ep.series, "hook_style": ep.hook_style, "ending_style": ep.ending_style,
-                               "duration": info["duration"], "moods": info["moods"], "format": "sonia-ysi",
+                               "duration": info["duration"], "moods": info["moods"], "format": "sonia-say" if cfg.get("mode") == "say" else "sonia-ysi",
                                "photos": [c["id"] for c in info["credits"]],
                                "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         save_state(state_path, data)
         made += 1
     save_state(state_path, data)
+    if cfg.get("mode") == "say":
+        write_jobs(cfg, data)
     return 0
 
 
