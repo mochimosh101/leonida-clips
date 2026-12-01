@@ -56,7 +56,7 @@ WHITE = "&H00FFFFFF"
 # ---------- scripts ----------
 
 class Beat(BaseModel):
-    line: str = Field(description="What Sonia says over this picture: 7 to 10 words, Spanish, spoken naturally")
+    line: str = Field(description="On-screen text over this picture (Sonia stays silent): 5 to 9 words, Spanish, punchy")
     image_prompt: str = Field(description="English prompt for ONE photo-real picture of this moment of the "
                                           "scenario, vertical, no text or letters in the picture, no real "
                                           "people's faces, nothing gory or sexual. Keep it simple: one clear subject; avoid close-up hands, signs, screens, maps, books and clock faces (AI pictures garble them)")
@@ -68,15 +68,15 @@ class Episode(BaseModel):
     premise: str = Field(description="The question, e.g. '¿Y si la Luna desapareciera mañana?'")
     on_screen_hook: str = Field(description="Big banner for the first seconds, max 30 characters, Spanish, "
                                             "can be the premise shortened")
-    hook: str = Field(description="Sonia's spoken first line, 5 to 9 words: start mid-thought with the premise "
+    hook: str = Field(description="The ONLY line Sonia says at the start, 4 to 8 words: start mid-thought with the premise "
                                   "or its stakes; no greeting, no channel name, no 'hola'")
     hook_style: str = Field(description="H1 direct question, H2 bold claim, H3 'you think X, but', H4 countdown/stakes")
     beats: list[Beat] = Field(description="Exactly 3 escalating beats: what happens first, then worse/weirder, then the wildest")
-    fact: str = Field(description="9 to 13 words: a REAL, well-established fact that the premise is built on "
+    fact: str = Field(description="On-screen text, 8 to 14 words: a REAL, well-established fact that the premise is built on "
                                   "(science, history, biology). Starts like 'Y lo más loco:' / 'Dato real:' / "
                                   "'Lo curioso es que'. Never invented, never a number you are unsure of")
     fact_mood: str = Field(description="mindblown, think or shock")
-    ending: str = Field(description="4 to 7 words. In character, either asks viewers to pick/answer in the comments, "
+    ending: str = Field(description="The only other line Sonia says, at the end, 3 to 7 words. In character, either asks viewers to pick/answer in the comments, "
                                     "or promises 'parte 2 mañana' for a follow-up premise, or calls back to the hook so "
                                     "the video loops. Vary it; never just 'suscríbete'")
     ending_style: str = Field(description="E1 comment question, E2 part 2 tomorrow, E3 loop callback")
@@ -94,8 +94,7 @@ SYSTEM = """Escribes guiones para "Sonia ¿Y si...?", un canal de YouTube Shorts
 Sonia es una presentadora creada con IA: ingeniosa, curiosa, un poco teatral, cálida y con humor.
 Habla como una amiga lista que te cuenta algo alucinante, frases cortas, tuteo, nada de lenguaje de libro.
 Cada Short toma UNA premisa absurda pero fascinante ("¿Y si...?") y la escala en tres golpes rápidos, y termina
-con un dato real que la sostiene. Total hablado: 45 a 60 palabras (unos 22-28 segundos).
-Sonia lo dice ella misma a cámara, como una streamer relajada: natural, nada exagerado, frases que se dicen fácil.
+con un dato real que la sostiene. Sonia habla MUY poco (misterio): solo dice el hook al inicio y una frase final. Los tres golpes y el dato van como texto en pantalla sobre imágenes, mientras ella reacciona en silencio. Video total de 18 a 26 segundos.
 
 Reglas (de nuestra investigación de Shorts 2026):
 - El primer segundo decide: el hook empieza a mitad de idea con la premisa o lo que está en juego. Nada de "hola",
@@ -635,22 +634,36 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
         raise NotReady(missing, retake)
 
     plan, credits, used_images = [], [], []
-    scene_no = 0
-    for k in ("a", "b", "c"):
-        path, line, n1, heard = got[k]
+
+    def spoken(k, kind):
+        path, line, _, heard = got[k]
         clip_len = probe(path)
-        t0 = max(0.0, heard[0][0] - 0.2) if heard else 1.5
-        t1 = min(clip_len, heard[-1][1] + (0.5 if k == "c" else 0.25)) if heard else clip_len
-        toks = line.split()
-        cut = say.split_point(heard, n1, len(toks), t0, t1)
-        halves = [(t0, cut, " ".join(toks[:n1])), (cut, t1, " ".join(toks[n1:]))]
-        kinds = {"a": ["hook", "scene"], "b": ["scene", "scene"], "c": ["fact", "end"]}[k]
-        for (a0, a1, text), kind in zip(halves, kinds):
-            words = [(x - a0, y - a0, w) for x, y, w in say.times_for(text, heard, a0, a1)]
-            plan.append({"kind": kind, "clip": path, "ss": a0, "dur": a1 - a0, "text": text, "words": words,
-                         "mood": "talk", "beat": ep.beats[scene_no] if kind == "scene" else None})
-            if kind == "scene":
-                scene_no += 1
+        t0 = max(0.0, heard[0][0] - 0.3) if heard else 1.5
+        t1 = min(clip_len, heard[-1][1] + 0.45) if heard else clip_len
+        words = [(x - t0, y - t0, w) for x, y, w in say.times_for(line, heard, t0, t1)]
+        return {"kind": kind, "clip": path, "ss": t0, "dur": t1 - t0, "text": line, "words": words,
+                "mood": "say", "vol": 1.0}
+
+    idles = [os.path.join(CLIPS, f) for f in say.IDLE if os.path.exists(os.path.join(CLIPS, f))] or \
+        [os.path.join(CLIPS, "idle-listen.mp4")]
+    random.shuffle(idles)
+
+    def silent(kind, text, n, lo, hi, per_word, beat=None):
+        d = max(lo, min(hi, 1.0 + per_word * len(text.split())))
+        clip = idles[n % len(idles)]
+        ss = random.uniform(0.6, max(0.7, probe(clip) - d - 0.2))
+        toks = text.split()
+        step = (d - 0.4) / max(1, len(toks))
+        words = [(0.2 + i * step, 0.2 + (i + 1) * step, t) for i, t in enumerate(toks)]
+        return {"kind": kind, "clip": clip, "ss": ss, "dur": d, "text": text, "words": words,
+                "mood": "silent", "vol": 0.6, "beat": beat}
+
+    # quiet style: hook (spoken) -> 3 beats as text over pictures, Sonia silent in her box -> fact (text) -> end (spoken)
+    plan.append(spoken("a", "hook"))
+    for n, b in enumerate(ep.beats[:3]):
+        plan.append(silent("scene", b.line, n, 2.6, 4.2, 0.32, beat=b))
+    plan.append(silent("fact", ep.fact, 3, 3.4, 5.6, 0.30))
+    plan.append(spoken("c", "end"))
 
     t = 0.0
     seg_files = []
@@ -665,12 +678,12 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
                 credits.append(credit)
             if os.path.basename(img).startswith("card"):
                 p["kind"] = "host"
-                say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=1.06)
+                say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=1.06, vol=p["vol"])
             else:
                 used_images.append(os.path.basename(img))
-                say.seg_pip(img, p["clip"], p["ss"], p["dur"], seg)
+                say.seg_pip(img, p["clip"], p["ss"], p["dur"], seg, vol=p["vol"])
         else:
-            say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=random.choice([1.0, 1.04]))
+            say.seg_full(p["clip"], p["ss"], p["dur"], seg, push=random.choice([1.0, 1.04]), vol=p["vol"])
         seg_files.append(seg)
     dur = t
 
@@ -683,7 +696,10 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
     ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
     ass_f = ass.replace("\\", "/").replace(":", "\\:")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
-                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+                    "-i", say.make_bed(os.path.join(work, "bed.wav"), dur),
+                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[1:a]volume=0.22[bed];"
+                    "[0:a][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+                    "loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
                     "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
