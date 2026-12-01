@@ -58,7 +58,7 @@ class ShortCopy(BaseModel):
 
 def write_copy(model: str, clip_title: str, streamer: str, transcript: str,
                frames: list[str] | None = None, recent: list[dict] | None = None,
-               language: str = "", notes: str = "") -> ShortCopy | None:
+               language: str = "", notes: str = "", system: str = "") -> ShortCopy | None:
     recent_txt = "\n".join(
         f"- [{r.get('hook_style', '?')}/{r.get('verdict_style', '?')}] hook: {r.get('hook')} | verdict: {r.get('verdict')}"
         for r in (recent or []) if r.get("hook")
@@ -74,7 +74,7 @@ def write_copy(model: str, clip_title: str, streamer: str, transcript: str,
         model=model,
         max_tokens=16000,
         output_config={"effort": "low"},
-        system=SYSTEM + (f"\n\nLANGUAGE: {language}" if language else ""),
+        system=(system or SYSTEM) + (f"\n\nLANGUAGE: {language}" if language else ""),
         messages=[{
             "role": "user",
             "content": images + [{"type": "text", "text": (

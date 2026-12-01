@@ -49,6 +49,17 @@ jobs:
           if [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then echo "Spanish channel not connected; skipping."; exit 0; fi
           python -m autoclip.review --config config.es.yaml
 
+      - name: Review Roblox channel (Spawn Point)
+        if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          if [ -z "$YOUTUBE_REFRESH_TOKEN" ] || [ ! -f state/posted-roblox.json ]; then echo "Roblox channel not live yet; skipping."; exit 0; fi
+          python -m autoclip.review --config config.roblox.yaml
+
       - name: Save the review
         if: always() && github.ref == 'refs/heads/main'
         run: |

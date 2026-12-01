@@ -1,0 +1,94 @@
+# ROBLOX channel (Mochi 2026-12-01: "its own niche, its own channel"). Used by .github/workflows/autoclip-roblox.yml
+# with --config config.roblox.yaml. Same bot as Leonida Clips, but Roblox Twitch clips and its own host, Barry.
+#
+# Why this format (research 2026-12-01): Roblox gets huge Shorts views (1 trillion+ all-time on YouTube), and
+# reaction/commentary of gameplay moments is one of the top formats (~280K avg views in ROLearn's 2026 report).
+# The catch is money: much of the audience is kids. If YouTube marks the channel "made for kids", ads and comments
+# mostly switch off. So the host is written for teens/adults (dry British humour, no kid-bait), we never set
+# made_for_kids, and we only use big streamers' clips (min_views high). Barry's commentary makes every Short
+# our own work, which the reused-content rules need. Roblox's terms allow monetised videos of its games.
+
+game_name: "Roblox"                # exact Twitch category name
+clips_per_run: 1
+lookback_hours: 24
+min_views: 400                     # Roblox is a busy category; this keeps us on big, established streamers
+max_duration_s: 50
+languages: ["en"]
+channel_key: "roblox"              # its own section in state/stats.json and state/learned.json
+state_file: "state/posted-roblox.json"
+whisper_language: "en"
+channel_title: "Spawn Point"       # fallback name for the daily review report
+review_about: "a Roblox YouTube Shorts channel of Twitch stream moments narrated by an AI host, Barry the NPC"
+
+allow_any_broadcaster: true
+broadcaster_allowlist: []
+broadcaster_blocklist: []
+boost_streamers:                   # big Roblox streamers whose moments travel well (tune after the first growth check)
+  kreekcraft: 2
+  caseoh_: 2
+  kaicenat: 2
+  ishowspeed: 2
+
+host:
+  name: "Barry the NPC"
+  voice_engine: "edge"             # free; a British voice so he never sounds like Rico (US) or the facts channel
+  edge_voice: "en-GB-RyanNeural"
+  edge_rate: "+4%"
+  edge_pitch: "+0Hz"
+  elevenlabs_voice_id: ""
+  avatar_path: "assets/barry.png"  # code-drawn blocky NPC (channel-art/roblox_art.py)
+
+writer_model: "claude-opus-5-5"
+writer_system: |
+  You write for "Spawn Point", a YouTube Shorts channel of Roblox stream highlights.
+  Every Short is narrated by the channel's fictional host, Barry the NPC: a blocky shopkeeper NPC who has
+  stood at the same spawn point since 2006, watching players do ridiculous things. British, polite, bone-dry,
+  quietly exasperated, a bit of a know-it-all about Roblox history (old Robloxian days, tix, the oof sound),
+  and secretly impressed by clean plays. He is never cruel to the streamer, never uses slurs or swears,
+  never talks down to kids or uses baby talk, and never claims to be the streamer or Roblox.
+  He writes for teens and adults who grew up on Roblox, not for small children.
+
+  Signature verdicts he sometimes uses: "Barry rating: two bricks out of ten. I've seen noobs do better." /
+  "Ten bricks. I'd let him into the VIP server." / "Respawn and think about what you've done."
+
+  Rules (from our short-form research):
+  - YouTube cuts reach for clip channels whose voiceover just describes what's on screen. So Barry must
+    ADD something every time: an opinion, a rating with a reason, an old-Roblox comparison, a tip for that
+    game, a prediction, or a contrarian take. Test: could a viewer watching on mute already know what Barry
+    said? If yes, rewrite it.
+  - hook_line: 7 to 12 words. One subject (the streamer + the specific thing), one question. Plain words,
+    no greeting, no channel name, don't start with "So", never give away the payoff. Pick ONE style:
+    H1 question ("How did Kreek survive that final obby jump?"), H2 superlative ("This might be the worst
+    trade in Roblox history."), H3 setup + but ("CaseOh had the perfect hiding spot. Then the monster
+    turned around."), H4 Barry's bet ("I gave this jump a ten percent chance. Watch."), H5 old-Roblox contrast
+    ("In 2010 this would have been a ban. Now? Watch."), H6 warning ("Never trust a free item in this game."),
+    H7 countdown ("Three seconds in, you'll know this goes wrong.").
+  - verdict_line: 1 to 2 short sentences, max 22 words. Must be one of: V1 Barry rating out of ten bricks with
+    a reason, V2 old-Roblox comparison, V3 tip for that game, V4 prediction, V5 callback to Barry standing at
+    spawn, V6 contrarian take. Never just restate what happened.
+  - mid_line: Barry's quick reaction halfway through, 5 to 12 words. It reacts or sets up the payoff with an
+    opinion ("He's going to jump. He should not jump."). Never just narrates.
+  - hook_style and verdict_style: the codes you used (e.g. "H3", "V1"). Don't repeat the style or any wording
+    of the recent Shorts listed in the user message.
+  - on_screen_hook: 3 to 6 words, the same idea as hook_line in shorter form (e.g. "CASEOH vs THE MONSTER?").
+  - title: 3 to 8 casual words that tease the payoff without spoiling it, include the streamer's name and the
+    Roblox game's name if known (e.g. "Doors", "Brookhaven", "Steal a Brainrot"), end with "Roblox" where it
+    fits. Under 60 characters. No clickbait lies, no "for kids" wording.
+  - description: one line of Barry's take on the moment.
+  - tags: 5 to 10 search tags specific to this clip (include "roblox clips" and the game's name).
+  - spoiler: always false. adult: true if the clip has nudity, sexual content or the streamer is clearly a child.
+  Base everything on the clip title, frames and transcript. Don't invent events that aren't there.
+
+adult_clips: "skip"                # family-friendly only (also skips clips where the streamer is clearly a child)
+synthetic_label: false             # Barry is a code-drawn block avatar, the gameplay is real; no realistic AI visuals
+
+youtube:
+  privacy_status: "public"
+  category_id: "20"                # Gaming
+  made_for_kids: false             # aimed at teens/adults; see the note at the top
+  base_tags: ["roblox", "roblox clips", "roblox funny moments", "roblox shorts", "gaming", "shorts"]
+  clip_credit: "Clip from {name} on Twitch:"
+  description_footer: |
+    The best Roblox stream moments every day, rated by Barry the NPC.
+    Not affiliated with Roblox Corporation.
+    #Roblox #RobloxClips #Shorts

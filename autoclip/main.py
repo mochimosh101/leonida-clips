@@ -42,7 +42,8 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
     transcript, words = captions.transcribe(src, language=cfg.get("whisper_language"))
     frames = edit.sample_frames(src, work)  # lets Claude spot nudity that isn't in the words
     copy = writer.write_copy(cfg["writer_model"], clip.title, clip.broadcaster_name, transcript, frames,
-                             recent, cfg.get("writer_language", ""), learned.writer_notes(cfg))
+                             recent, cfg.get("writer_language", ""), learned.writer_notes(cfg),
+                             cfg.get("writer_system", ""))  # a sister channel can bring its own host
     if copy is None:
         print(f"skip {clip.id}: writer declined")
         return None
