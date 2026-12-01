@@ -1,0 +1,22 @@
+# SONIA "¿Y si...?" channel (5th channel, Dec 2026): Spanish what-if Shorts hosted by Sonia, an AI presenter.
+# Used by .github/workflows/sonia.yml (python -m sonia.main). See sonia/main.py for the layout.
+channel_key: "sonia"
+state_file: "state/sonia.json"
+writer_model: "claude-opus-5-5"
+check_model: "claude-sonnet-5-5"     # looks at each picture and the finished Short before posting
+episodes_per_batch: 8
+
+voice:                               # free Microsoft Edge voice (warm Latin American Spanish)
+  edge_voice: "es-MX-DaliaNeural"
+  edge_rate: "+6%"
+  edge_pitch: "+0Hz"
+  fallback_voices: ["es-US-PalomaNeural", "es-MX-DaliaNeural", "es-CO-SalomeNeural"]
+
+# Sonia is a realistic AI person, so YouTube's altered/synthetic label is on (pending Mochi's final word).
+synthetic_label: true
+
+youtube:
+  privacy_status: "public"
+  category_id: "27"                  # Education
+  made_for_kids: false
+  base_tags: ["y si", "que pasaria si", "curiosidades", "datos curiosos", "ciencia", "sonia", "shorts"]

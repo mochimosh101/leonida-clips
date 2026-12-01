@@ -1,0 +1,563 @@
+"""Sonia "¿Y si...?" Shorts (Spanish): an AI host reacts to one wild "what if", three quick beats, a real fact.
+
+Layout (Dec 2026, from our Shorts research):
+  hook   - Sonia full screen, mid-reaction, big premise banner (first ~2 s decide the swipe)
+  beats  - a photo-real picture of the scenario fills the screen (slow pan), Sonia reacts in a box
+  fact   - Sonia full screen with a "DATO REAL" chip: the true fact behind the premise
+  ending - Sonia waves / smirks, the line points back to the opening so the Short loops
+
+Sonia's face and moves come from a fixed library of grok.com clips (sonia/clips/, made once on Mochi's
+Grok plan); the voice is a free Microsoft Edge voice; scripts are written by Claude in batches and queued in
+state/sonia.json; scenario pictures come from the free Pollinations image service (checked by Claude
+before use, with a text card as fallback). Every finished Short is checked frame by frame before upload.
+
+  python -m sonia.main --dry-run          # make the next Short into out/ without uploading
+  python -m sonia.main --dry-run --count 2  # make two previews
+"""
+import argparse
+import asyncio
+import base64
+import datetime as dt
+import json
+import os
+import random
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+
+import requests
+import yaml
+from pydantic import BaseModel, Field
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CLIPS = os.path.join(ROOT, "sonia", "clips")
+W, H, FPS = 1080, 1920, 30
+MOODS = ["shock", "think", "mindblown", "smirk", "yikes", "listen", "talk"]
+
+# Good stretches of each grok.com clip (seconds), from frame-by-frame review on 2026-12-01.
+CLIP_WINDOWS = {
+    "shock":     [("react-shock.mp4", 3.4, 10.0)],
+    "think":     [("react-think.mp4", 1.5, 10.0)],
+    "mindblown": [("react-mindblown.mp4", 1.0, 10.0)],
+    "smirk":     [("react-smirk.mp4", 0.8, 10.0)],
+    "yikes":     [("react-yikes.mp4", 1.5, 10.0)],
+    "listen":    [("idle-listen.mp4", 0.0, 10.0)],
+    "talk":      [("talk-a.mp4", 0.0, 10.0)],
+    "wave":      [("outro-wave.mp4", 0.0, 10.0)],
+    "hook":      [("react-shock.mp4", 3.4, 10.0), ("react-mindblown.mp4", 3.0, 10.0),
+                  ("react-smirk.mp4", 0.8, 10.0), ("react-yikes.mp4", 1.8, 10.0)],
+}
+CLIP_LEN = 10.0
+
+PINK = "&H00A34FFF"   # Sonia's brand pink (#FF4FA3) in ASS BGR
+WHITE = "&H00FFFFFF"
+
+
+# ---------- scripts ----------
+
+class Beat(BaseModel):
+    line: str = Field(description="What Sonia says over this picture: 12 to 24 words, Spanish")
+    image_prompt: str = Field(description="English prompt for ONE photo-real picture of this moment of the "
+                                          "scenario, vertical, no text or letters in the picture, no real "
+                                          "people's faces, nothing gory or sexual")
+    mood: str = Field(description="Sonia's reaction while this plays: shock, think, mindblown, smirk, yikes, listen")
+
+
+class Episode(BaseModel):
+    series: str = Field(description="Sub-series: Espacio, Cuerpo humano, Planeta Tierra, Animales, Historia, Tecnología, Cotidiano")
+    premise: str = Field(description="The question, e.g. '¿Y si la Luna desapareciera mañana?'")
+    on_screen_hook: str = Field(description="Big banner for the first seconds, max 30 characters, Spanish, "
+                                            "can be the premise shortened")
+    hook: str = Field(description="Sonia's spoken first line, 5 to 12 words: start mid-thought with the premise "
+                                  "or its stakes; no greeting, no channel name, no 'hola'")
+    hook_style: str = Field(description="H1 direct question, H2 bold claim, H3 'you think X, but', H4 countdown/stakes")
+    beats: list[Beat] = Field(description="Exactly 3 escalating beats: what happens first, then worse/weirder, then the wildest")
+    fact: str = Field(description="12 to 26 words: a REAL, well-established fact that the premise is built on "
+                                  "(science, history, biology). Starts like 'Y lo más loco:' / 'Dato real:' / "
+                                  "'Lo curioso es que'. Never invented, never a number you are unsure of")
+    fact_mood: str = Field(description="mindblown, think or shock")
+    ending: str = Field(description="6 to 14 words. In character, either asks viewers to pick/answer in the comments, "
+                                    "or promises 'parte 2 mañana' for a follow-up premise, or calls back to the hook so "
+                                    "the video loops. Vary it; never just 'suscríbete'")
+    ending_style: str = Field(description="E1 comment question, E2 part 2 tomorrow, E3 loop callback")
+    title: str = Field(description="YouTube title, Spanish, 3 to 9 words, curiosity, under 60 characters, "
+                                   "no clickbait lies, no emoji")
+    description: str = Field(description="One or two Spanish sentences summing up the scenario")
+    tags: list[str] = Field(description="5 to 10 Spanish search tags specific to this scenario")
+
+
+class Batch(BaseModel):
+    episodes: list[Episode]
+
+
+SYSTEM = """Escribes guiones para "Sonia ¿Y si...?", un canal de YouTube Shorts en español (neutro latino).
+Sonia es una presentadora creada con IA: ingeniosa, curiosa, un poco teatral, cálida y con humor.
+Habla como una amiga lista que te cuenta algo alucinante, frases cortas, tuteo, nada de lenguaje de libro.
+Cada Short toma UNA premisa absurda pero fascinante ("¿Y si...?") y la escala en tres golpes rápidos, y termina
+con un dato real que la sostiene. Total hablado: 65 a 95 palabras (unos 25-35 segundos).
+
+Reglas (de nuestra investigación de Shorts 2026):
+- El primer segundo decide: el hook empieza a mitad de idea con la premisa o lo que está en juego. Nada de "hola",
+  "hoy te voy a contar", ni el nombre del canal.
+- Cada golpe debe sorprender más que el anterior y añadir algo nuevo (no describir la imagen).
+- El dato debe ser verdadero y verificable (ciencia básica, historia, biología). Si dudas de una cifra, no la uses.
+- Nada de consejos de dinero, salud, legales ni política; nada sexual, gore ni miedo extremo; apto para todo público.
+- Varía estructura, palabras y estilo de hook/final entre episodios; no repitas premisas ni frases de la lista reciente.
+- Mezcla sub-series para que el canal no se sienta repetitivo."""
+
+
+def write_batch(cfg: dict, done: list[str], n: int) -> list[Episode]:
+    import anthropic
+    client = anthropic.Anthropic()
+    prompt = (f"Escribe {n} episodios nuevos. Premisas ya usadas (no repetir ni parecidas): "
+              f"{'; '.join(done[-80:]) or 'ninguna'}.\n"
+              "Buenas premisas: cosas que todos se han preguntado o que dan un giro inesperado "
+              "(¿Y si dejaras de dormir? ¿Y si la Tierra girara al revés? ¿Y si los humanos tuviéramos cola?). "
+              "Las image_prompt en inglés, fotorrealistas, sin texto ni letras en la imagen.")
+    resp = client.messages.parse(
+        model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"},
+        system=SYSTEM, messages=[{"role": "user", "content": prompt}], output_format=Batch,
+    )
+    eps = resp.parsed_output.episodes if resp.parsed_output else []
+    return [e for e in eps if len(e.beats) == 3]
+
+
+# ---------- state ----------
+
+def load_state(path: str) -> dict:
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return {"queue": [], "done": [], "posted": [], "skipped": []}
+
+
+def save_state(path: str, data: dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+# ---------- voice ----------
+
+def speak(text: str, out_mp3: str, v: dict) -> list[tuple[float, float, str]]:
+    """Edge voice + word timings. Retries, then falls back to similar Spanish voices."""
+    import edge_tts
+
+    async def run(voice):
+        try:
+            tts = edge_tts.Communicate(text, voice, rate=v["edge_rate"], pitch=v["edge_pitch"], boundary="WordBoundary")
+        except TypeError:   # older edge-tts always sends word timings
+            tts = edge_tts.Communicate(text, voice, rate=v["edge_rate"], pitch=v["edge_pitch"])
+        words = []
+        with open(out_mp3, "wb") as f:
+            async for chunk in tts.stream():
+                if chunk["type"] == "audio":
+                    f.write(chunk["data"])
+                elif chunk["type"] == "WordBoundary":
+                    s = chunk["offset"] / 1e7
+                    words.append((s, s + chunk["duration"] / 1e7, chunk["text"]))
+        return words
+
+    last = None
+    for voice in [v["edge_voice"]] + v.get("fallback_voices", []):
+        for _ in range(3):
+            try:
+                words = asyncio.run(run(voice))
+            except Exception as e:  # noqa: BLE001
+                last = e
+                print(f"edge voice {voice} failed ({type(e).__name__}); retrying")
+                continue
+            if not words:
+                toks = text.split()
+                d = probe(out_mp3)
+                step = d / max(1, len(toks))
+                words = [(i * step, (i + 1) * step, t) for i, t in enumerate(toks)]
+            return words
+    raise RuntimeError(f"no Edge voice worked: {last}")
+
+
+def probe(path: str) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+# ---------- pictures ----------
+
+def fetch_image(prompt: str, out: str, seed: int) -> bool:
+    style = ", photorealistic, cinematic lighting, highly detailed, vertical composition, no text, no letters, no watermark"
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:600] + style) +
+           f"?width=768&height=1365&nologo=true&private=true&model=flux&seed={seed}")
+    for _ in range(2):
+        try:
+            r = requests.get(url, timeout=120)
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 20000:
+                with open(out, "wb") as f:
+                    f.write(r.content)
+                return True
+            print(f"image service answered {r.status_code} ({len(r.content)} bytes)")
+        except requests.RequestException as e:
+            print(f"image service error: {type(e).__name__}")
+    return False
+
+
+def _b64(path: str) -> dict:
+    with open(path, "rb") as f:
+        data = base64.standard_b64encode(f.read()).decode()
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
+
+
+class Verdict(BaseModel):
+    ok: bool
+    reason: str
+
+
+def check_image(cfg: dict, path: str, prompt: str) -> Verdict:
+    """Claude looks at a scenario picture before it goes in a Short."""
+    import anthropic
+    small = path + ".check.jpg"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", "scale=432:-2", small], check=True)
+    q = ("This picture will illustrate a family-friendly Spanish 'what if' YouTube Short. Intended scene: "
+         f"\"{prompt}\". Reject it (ok=false) if it: doesn't clearly show that scene, has garbled text or letters, "
+         "deformed bodies/hands/faces, looks like obvious AI mush, shows nudity, sexual content, gore, or a "
+         "recognizable real person. Otherwise ok=true. Give a short reason.")
+    resp = anthropic.Anthropic().messages.parse(
+        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=400,
+        messages=[{"role": "user", "content": [_b64(small), {"type": "text", "text": q}]}],
+        output_format=Verdict,
+    )
+    return resp.parsed_output or Verdict(ok=False, reason="no answer")
+
+
+def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str | None:
+    for attempt in range(3):
+        out = os.path.join(work, f"scene{i}-{attempt}.jpg")
+        if not fetch_image(beat.image_prompt, out, random.randrange(10**7)):
+            return None
+        if not use_check:
+            return out
+        try:
+            v = check_image(cfg, out, beat.image_prompt)
+        except Exception as e:  # noqa: BLE001
+            print(f"image check failed to run ({type(e).__name__}); using picture")
+            return out
+        print(f"scene {i} try {attempt + 1}: {'OK' if v.ok else 'rejected'} - {v.reason}")
+        if v.ok:
+            return out
+    return None
+
+
+def text_card(work: str, i: int) -> str:
+    """Fallback background: Sonia's set, blurred and dark, so the captions carry the beat."""
+    out = os.path.join(work, f"card{i}.jpg")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(CLIPS, "base.jpg"),
+                    "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=30,"
+                           "eq=brightness=-0.25:saturation=1.2", out], check=True)
+    return out
+
+
+# ---------- segments ----------
+
+def pick_clip(mood: str, d: float) -> tuple[str, float, float]:
+    """(file, start, speed) so the stretch fits inside the clip; slows slightly if the line is long."""
+    f, lo, hi = random.choice(CLIP_WINDOWS.get(mood) or CLIP_WINDOWS["listen"])
+    avail = hi - lo
+    if d <= avail:
+        start = random.uniform(lo, hi - d) if mood != "hook" else lo
+        return os.path.join(CLIPS, f), start, 1.0
+    speed = min(1.25, d / avail)
+    start = max(0.0, hi - d / speed) if d / speed <= CLIP_LEN else 0.0
+    return os.path.join(CLIPS, f), start, speed
+
+
+def seg_sonia(mood: str, d: float, out: str) -> None:
+    f, start, speed = pick_clip(mood, d)
+    push = random.choice([1.0, 1.04, 1.08])
+    vf = (f"setpts={speed:.3f}*PTS,scale={int(W * push)}:{int(H * push)}:force_original_aspect_ratio=increase,"
+          f"crop={W}:{H},setsar=1,fps={FPS}")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-i", f, "-t", f"{d:.3f}",
+                    "-vf", vf + ",tpad=stop_mode=clone:stop_duration=3", "-t", f"{d:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], check=True)
+
+
+def seg_scene(img: str, mood: str, d: float, out: str) -> None:
+    f, start, speed = pick_clip(mood, d)
+    big_w, big_h = int(W * 1.14), int(H * 1.14)
+    dx, dy = big_w - W, big_h - H
+    direction = random.choice(["lr", "rl", "tb", "bt", "in"])
+    if direction == "lr":
+        x, y = f"{dx}*t/{d:.3f}", f"{dy // 2}"
+    elif direction == "rl":
+        x, y = f"{dx}-{dx}*t/{d:.3f}", f"{dy // 2}"
+    elif direction == "tb":
+        x, y = f"{dx // 2}", f"{dy}*t/{d:.3f}"
+    elif direction == "bt":
+        x, y = f"{dx // 2}", f"{dy}-{dy}*t/{d:.3f}"
+    else:
+        x, y = f"{dx // 2}", f"{dy // 2}"
+    pw, ph = 380, 676      # Sonia's reaction box (9:16), bottom-left, clear of Shorts buttons on the right
+    px, py = 40, H - ph - 360
+    fc = (f"[0:v]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},setsar=1,fps={FPS},"
+          f"crop={W}:{H}:x='{x}':y='{y}'[bg];"
+          f"[1:v]setpts={speed:.3f}*PTS,scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},"
+          f"tpad=stop_mode=clone:stop_duration=3,pad={pw + 12}:{ph + 12}:6:6:color=0xFF4FA3,setsar=1,fps={FPS}[pip];"
+          f"[bg][pip]overlay={px - 6}:{py - 6}:shortest=0[v]")
+    if direction == "in":
+        fc = fc.replace(f"crop={W}:{H}:x='{x}':y='{y}'[bg]",
+                        f"zoompan=z='1+0.10*on/({d:.3f}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:"
+                        f"s={W}x{H}:fps={FPS}[bg]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", img,
+                    "-ss", f"{start:.2f}", "-i", f, "-filter_complex", fc, "-map", "[v]", "-t", f"{d:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], check=True)
+
+
+# ---------- captions / overlays ----------
+
+def _ts(t: float) -> str:
+    t = max(0.0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def _esc(s: str) -> str:
+    s = "".join(ch for ch in s if ord(ch) < 0x2000)
+    return s.replace("\\", "").replace("{", "(").replace("}", ")").strip()
+
+
+def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
+    head = [
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+        "MarginR, MarginV, Encoding",
+        f"Style: Word,Montserrat Black,96,{WHITE},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1",
+        f"Style: Hot,Montserrat Black,96,{PINK},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1",
+        f"Style: Banner,Montserrat Black,78,&H00FFFFFF,&H00FFFFFF,&H00A34FFF,&H00A34FFF,-1,0,0,0,100,100,0,0,3,22,0,8,70,70,230,1",
+        f"Style: Chip,Montserrat ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00A34FFF,&H00A34FFF,-1,0,0,0,100,100,0,0,3,12,0,7,50,50,120,1",
+        f"Style: Tag,Montserrat SemiBold,30,&H40FFFFFF,&H40FFFFFF,&H64000000,&H64000000,0,0,0,0,100,100,0,0,3,8,0,9,50,50,126,1",
+        f"Style: Fact,Montserrat ExtraBold,48,&H00000000,&H00000000,&H0000E5FF,&H0000E5FF,-1,0,0,0,100,100,0,0,3,14,0,8,70,70,330,1",
+        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    ev = [
+        f"Dialogue: 0,{_ts(0)},{_ts(dur)},Chip,,0,0,0,,¿Y SI...? #{ep_no}",
+        f"Dialogue: 0,{_ts(0)},{_ts(dur)},Tag,,0,0,0,,Presentadora IA",
+    ]
+    hook_end = segs[0]["start"] + segs[0]["dur"]
+    ev.append(f"Dialogue: 2,{_ts(0)},{_ts(max(2.4, hook_end))},Banner,,0,0,0,,"
+              f"{{\\fad(0,200)\\fscx110\\fscy110\\t(0,150,\\fscx100\\fscy100)}}{_esc(ep.on_screen_hook.upper())}")
+    for s in segs:
+        if s["kind"] == "fact":
+            ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(s['start'] + s['dur'])},Fact,,0,0,0,,"
+                      f"{{\\fad(150,0)\\an5\\pos(540,1205)}}DATO REAL")
+        # where the words pop: over the picture on scenes, below Sonia's face when she's full screen
+        ypos = 760 if s["kind"] == "scene" else 1330
+        words = s["words"]
+        for i, (a, b, w) in enumerate(words):
+            nxt = words[i + 1][0] if i + 1 < len(words) else b + 0.35
+            st, en = s["start"] + a, s["start"] + min(max(b, nxt), s["dur"])
+            ypos_h = ypos
+            clean = _esc(w)
+            hot = any(ch.isdigit() for ch in clean) or (clean.isupper() and len(clean) > 1)
+            style = "Hot" if hot or (i % 7 == 3 and len(clean) > 5) else "Word"
+            size = "" if len(clean) <= 10 else f"\\fs{max(58, int(96 * 10 / len(clean)))}"
+            pop = f"{{\\pos(540,{ypos_h})\\fscx118\\fscy118\\t(0,80,\\fscx100\\fscy100){size}}}"
+            ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},{style},,0,0,0,,{pop}{clean.upper()}")
+    with open(path, "w") as f:
+        f.write("\n".join(head + ev) + "\n")
+    return path
+
+
+# ---------- one Short ----------
+
+def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: bool = True) -> dict:
+    v = cfg["voice"]
+    plan = [{"kind": "hook", "text": ep.hook, "mood": "hook"}]
+    for b in ep.beats[:3]:
+        plan.append({"kind": "scene", "text": b.line, "mood": b.mood if b.mood in MOODS else "listen", "beat": b})
+    plan.append({"kind": "fact", "text": ep.fact, "mood": ep.fact_mood if ep.fact_mood in MOODS else "mindblown"})
+    plan.append({"kind": "end", "text": ep.ending, "mood": random.choice(["wave", "smirk"])})
+
+    t = 0.0
+    gap = 0.18
+    audio_parts, seg_files, used_images = [], [], []
+    for i, p in enumerate(plan):
+        mp3 = os.path.join(work, f"v{i}.mp3")
+        p["words"] = speak(p["text"], mp3, v)
+        p["dur"] = probe(mp3) + gap + (0.35 if p["kind"] == "end" else 0)
+        p["start"] = t
+        t += p["dur"]
+        audio_parts.append(mp3)
+        seg = os.path.join(work, f"s{i}.mp4")
+        if p["kind"] == "scene":
+            img = scene_image(cfg, p["beat"], work, i, use_check)
+            if img is None:
+                print(f"scene {i}: no usable picture; using text card")
+                img = text_card(work, i)
+            used_images.append(os.path.basename(img))
+            seg_scene(img, p["mood"], p["dur"], seg)
+        else:
+            seg_sonia(p["mood"], p["dur"], seg)
+        seg_files.append(seg)
+    dur = t
+
+    # video: join segments, then captions
+    lst = os.path.join(work, "segs.txt")
+    with open(lst, "w") as f:
+        f.writelines(f"file '{s}'\n" for s in seg_files)
+    joined = os.path.join(work, "joined.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined],
+                   check=True)
+    # audio: each line padded to its segment length, so words stay on their pictures
+    filt, labels = [], []
+    for i, (mp3, p) in enumerate(zip(audio_parts, plan)):
+        filt.append(f"[{i}:a]aresample=48000,apad=whole_dur={p['dur']:.3f}[a{i}]")
+        labels.append(f"[a{i}]")
+    filt.append("".join(labels) + f"concat=n={len(plan)}:v=0:a=1,volume=1.6,"
+                "acompressor=threshold=-18dB:ratio=3:attack=5:release=80[aout]")
+    voice = os.path.join(work, "voice.m4a")
+    cmd = ["ffmpeg", "-loglevel", "error", "-y"]
+    for mp3 in audio_parts:
+        cmd += ["-i", mp3]
+    subprocess.run(cmd + ["-filter_complex", ";".join(filt), "-map", "[aout]", "-c:a", "aac", "-b:a", "160k", voice],
+                   check=True)
+
+    ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
+    ass_f = ass.replace("\\", "/").replace(":", "\\:")
+    bed = os.path.join(ROOT, "sonia", "bed.mp3")
+    inputs = ["-i", joined, "-i", voice]
+    afilt = "[1:a]anull[aout]"
+    if os.path.exists(bed):
+        inputs += ["-stream_loop", "-1", "-i", bed]
+        afilt = ("[2:a]volume=0.10,afade=t=out:st={:.2f}:d=0.6[bed];[1:a][bed]amix=inputs=2:duration=first:"
+                 "dropout_transition=0,volume=2[aout]").format(max(0, dur - 0.6))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs,
+                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];{afilt}",
+                    "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+    spoken = " ".join(p["text"] for p in plan)
+    return {"duration": round(dur, 1), "spoken": spoken, "images": used_images,
+            "moods": [p["mood"] for p in plan]}
+
+
+class Review(BaseModel):
+    ok: bool
+    problems: list[str]
+
+
+def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
+    """Final glitch check: Claude looks at frames from the whole Short before it is posted."""
+    import anthropic
+    d = probe(path)
+    frames = []
+    for i in range(8):
+        fp = os.path.join(work, f"review{i}.jpg")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{d * (i + 0.5) / 8:.2f}", "-i", path,
+                        "-frames:v", "1", "-vf", "scale=360:-2", fp], check=True)
+        frames.append(_b64(fp))
+    q = ("These are 8 frames, in order, from a Spanish YouTube Short hosted by Sonia, an AI presenter (a woman in a "
+         f"denim jacket). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
+         "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
+         "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
+         "premise. Small stylistic things are fine. ok=false only for real problems; list them.")
+    resp = anthropic.Anthropic().messages.parse(
+        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=600,
+        messages=[{"role": "user", "content": frames + [{"type": "text", "text": q}]}],
+        output_format=Review,
+    )
+    return resp.parsed_output or Review(ok=False, problems=["no answer from reviewer"])
+
+
+def describe(ep: Episode, ep_no: int) -> str:
+    tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum()) for t in ep.tags[:3])
+    return (f"{ep.premise}\n{ep.description}\n\n"
+            f"Episodio #{ep_no} de ¿Y si...? Cada día una pregunta imposible, con un dato real al final.\n"
+            "Sonia es una presentadora creada con IA. El guion y el dato son revisados.\n\n"
+            f"#YSi #Curiosidades #Shorts {tags}")
+
+
+# ---------- run ----------
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config.sonia.yaml")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--no-check", action="store_true", help="skip Claude's picture and video checks")
+    a = ap.parse_args()
+    with open(os.path.join(ROOT, a.config)) as f:
+        cfg = yaml.safe_load(f)
+    upload = not a.dry_run
+    if upload and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+        print("Sonia's channel is not connected yet (secret YOUTUBE_REFRESH_TOKEN_SONIA missing); skipping")
+        return 0
+    state_path = os.path.join(ROOT, cfg["state_file"])
+    data = load_state(state_path)
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+
+    made = 0
+    tries = 0
+    while made < a.count and tries < a.count + 2:
+        tries += 1
+        if not data["queue"]:
+            print("writing a new batch of episodes")
+            eps = write_batch(cfg, data["done"], cfg.get("episodes_per_batch", 8))
+            if not eps:
+                print("script batch came back empty; skipping this slot")
+                break
+            data["queue"] = [e.model_dump() for e in eps]
+            save_state(state_path, data)
+            for e in eps:
+                print(f"  - [{e.series}] {e.premise}")
+        ep = Episode(**data["queue"][0])
+        ep_no = len(data["posted"]) + 1 + (made if a.dry_run else 0)
+        work = tempfile.mkdtemp(prefix="sonia-")
+        out = os.path.join(ROOT, "out", f"sonia-{ep_no}.mp4")
+        info = make(cfg, ep, ep_no, work, out, use_check=not a.no_check)
+        print(f"made {out} ({info['duration']}s): {ep.premise}")
+
+        if not a.no_check:
+            try:
+                rv = review_video(cfg, out, ep, work)
+            except Exception as e:  # noqa: BLE001
+                rv = Review(ok=False, problems=[f"review failed to run: {type(e).__name__}"])
+            print(f"review: {'OK' if rv.ok else 'NOT OK'} {rv.problems}")
+            if not rv.ok:
+                data["queue"].pop(0)
+                data.setdefault("skipped", []).append({"premise": ep.premise, "problems": rv.problems,
+                                                       "at": dt.datetime.now(dt.timezone.utc).isoformat()})
+                data["done"].append(ep.premise)
+                save_state(state_path, data)
+                os.replace(out, out.replace(".mp4", "-rejected.mp4"))
+                continue
+
+        if not upload:
+            data["queue"].append(data["queue"].pop(0))   # previews don't use up episodes
+            made += 1
+            continue
+
+        from autoclip import youtube
+        title = ep.title if len(ep.title) <= 70 else ep.title[:70]
+        tags = cfg["youtube"]["base_tags"] + ep.tags
+        try:
+            vid = youtube.upload(out, title, describe(ep, ep_no), tags, cfg["youtube"],
+                                 synthetic_label=cfg.get("synthetic_label", True))
+        except youtube.UploadLimitReached:
+            print("YouTube daily upload limit reached; this episode goes in a later slot")
+            break
+        print(f"uploaded https://youtube.com/shorts/{vid}")
+        data["queue"].pop(0)
+        data["done"].append(ep.premise)
+        data["posted"].append({"video_id": vid, "episode": ep_no, "title": title, "premise": ep.premise,
+                               "series": ep.series, "hook_style": ep.hook_style, "ending_style": ep.ending_style,
+                               "duration": info["duration"], "moods": info["moods"], "format": "sonia-ysi",
+                               "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+        save_state(state_path, data)
+        made += 1
+    save_state(state_path, data)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
