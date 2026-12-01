@@ -1,0 +1,426 @@
+"""Barry's Shop: an animated Roblox-style skit series for the Spawn Point channel.
+
+Each episode is a 25-45 second cartoon with a recurring cast (Barry the NPC shopkeeper, kevin2013 the noob,
+xX_SLAYER_Xx the tryhard, MiaTradez the trader), drawn entirely by code (skits/draw.py), voiced by free
+Microsoft Edge voices with lip sync and gestures (skits/anim.py), and written by Claude in numbered batches
+so the series has running jokes and "Part N" episodes.
+
+  python -m skits.main --dry-run           # make the next episode into out/ without uploading
+  python -m skits.main --dry-run --count 2
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+import yaml
+from PIL import Image
+from pydantic import BaseModel, Field
+
+from . import anim, draw
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = anim.FPS
+CAST_IDS = list(draw.CAST)
+EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
+ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
+SCENES = ["shop", "obby", "spawn", "trade"]
+
+
+class Line(BaseModel):
+    who: str = Field(description="barry | kevin | slayer | mia")
+    text: str = Field(description="What they say, 3 to 16 words, spoken English")
+    expr: str = Field(description="neutral | happy | angry | sad | shocked | smug")
+    action: str = Field(default="", description="'' or jump | fall | shake | dance | wave | facepalm | spin | "
+                                                "walk_in (enters now) | walk_out (leaves after the line)")
+
+
+class Episode(BaseModel):
+    title: str = Field(description="YouTube title, under 60 chars, ends with 'Roblox' or a Roblox game word, no 'Part'")
+    hook: str = Field(description="3 to 6 word banner for the first 2.5 seconds, teases the conflict")
+    scene: str = Field(description="shop | obby | spawn | trade")
+    start_cast: list[str] = Field(description="1 or 2 characters on stage at the start")
+    lines: list[Line] = Field(description="6 to 10 lines")
+    description: str
+    tags: list[str]
+
+
+class Batch(BaseModel):
+    episodes: list[Episode]
+
+
+SYSTEM = """You write "Barry's Shop", an animated Roblox-style comedy skit series for YouTube Shorts (channel:
+Spawn Point). Every episode is 25 to 45 seconds, 6 to 10 lines, one location, one clear joke with a punchline.
+
+Cast (always in character):
+- barry: Barry the NPC. Blocky shopkeeper NPC who has stood at spawn since 2006. British, polite, bone-dry,
+  quietly exasperated, knows ancient Roblox history. The straight man. Catchphrase sometimes: "I'm an NPC.
+  I've seen things."
+- kevin: kevin2013, the eternal noob with the default look. Sweet, overconfident, falls for every scam, thinks
+  he's a pro. Says "bro" a lot. Not a little kid: a clueless teen.
+- slayer: xX_SLAYER_Xx, the sweaty tryhard. Takes every obby like the world championship, rage-quits, brags
+  about his win streak, secretly bad at simple things.
+- mia: MiaTradez, the smooth trader. Always pitching a "totally fair" trade or a "limited" item. Charming, sly.
+
+Comedy rules:
+- Built on Roblox player life everyone knows: obbies and lava, laggy servers, "free robux" scams, trading,
+  tycoons, pet trading, roleplay towns, tryhards vs noobs, admin commands, rare items, update day, getting
+  stuck on a spawn, AFK grinding, the default avatar, "it's not a scam I promise".
+- First line is the hook: a conflict or a weird situation in the first 2 seconds. Last line is the punchline
+  or a twist (ideally a line that loops back to the start).
+- Short punchy lines. Real jokes, not descriptions. Barry reacts dryly to chaos.
+- Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
+  walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
+- Running gags across episodes (callbacks to earlier parts) make it a series. Keep continuity with the
+  episode list given.
+- Clean humour for teens and adults: no swearing, no slurs, nothing sexual, no bullying a real person, no real
+  usernames, brands or games other than generic Roblox stuff. Never write as if for small children (no baby talk).
+- title: like a viewer would search ("The noob tried to scam Barry 💀 Roblox"). No "Part" (we add it).
+- tags: 6 to 10 (include "roblox skit", "roblox funny", "roblox animation")."""
+
+
+# ---------- state ----------
+
+def load_state(path):
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return {"queue": [], "posted": [], "next_part": 1}
+
+
+def save_state(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2)
+
+
+def write_batch(cfg, state) -> list[dict]:
+    import anthropic
+    done = [f"Part {p['part']}: {p['title']} | {p['hook']}" for p in state["posted"][-30:]]
+    queued = [f"(queued) {e['title']}" for e in state["queue"]]
+    notes = cfg.get("skit_notes", "")
+    resp = anthropic.Anthropic().messages.parse(
+        model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"}, system=SYSTEM,
+        messages=[{"role": "user", "content":
+                   f"Write {cfg.get('skits_per_batch', 6)} new episodes. Vary the scene and who stars.\n"
+                   f"Episodes so far:\n" + ("\n".join(done + queued) or "(none: this batch starts the series, "
+                   "so episode 1 should introduce Barry's shop and kevin)") + (f"\n\nWhat's working:\n{notes}" if notes else "")}],
+        output_format=Batch)
+    out = []
+    for e in (resp.parsed_output.episodes if resp.parsed_output else []):
+        d = e.model_dump()
+        d["scene"] = d["scene"] if d["scene"] in SCENES else "spawn"
+        d["start_cast"] = [c for c in d["start_cast"] if c in CAST_IDS][:2] or ["barry"]
+        d["lines"] = [l for l in d["lines"] if l["who"] in CAST_IDS and l["text"].strip()]
+        for l in d["lines"]:
+            l["expr"] = l["expr"] if l["expr"] in EXPRS else "neutral"
+            l["action"] = l["action"] if l["action"] in ACTIONS else ""
+        if 4 <= len(d["lines"]) <= 12:
+            out.append(d)
+    return out
+
+
+# ---------- voices ----------
+
+def speak(text, out_mp3, v):
+    """Edge voice + the time each word is spoken. Retries, then similar voices; even spacing if no timings."""
+    import asyncio
+    import edge_tts
+
+    async def run(voice):
+        tts = edge_tts.Communicate(text, voice, rate=v["edge_rate"], pitch=v["edge_pitch"], boundary="WordBoundary")
+        words = []
+        with open(out_mp3, "wb") as f:
+            async for chunk in tts.stream():
+                if chunk["type"] == "audio":
+                    f.write(chunk["data"])
+                elif chunk["type"] == "WordBoundary":
+                    st = chunk["offset"] / 1e7
+                    words.append((st, st + chunk["duration"] / 1e7, chunk["text"]))
+        return words
+
+    last = None
+    for voice in [v["edge_voice"]] + v.get("fallback_voices", []) + ["en-US-AndrewNeural"]:
+        for _ in range(2):
+            try:
+                words = asyncio.run(run(voice))
+            except Exception as e:  # noqa: BLE001
+                last = e
+                continue
+            if not words:
+                toks = text.split()
+                step = probe(out_mp3) / max(1, len(toks))
+                words = [(i * step, (i + 1) * step, t) for i, t in enumerate(toks)]
+            return words
+    raise RuntimeError(f"no Edge voice worked: {last}")
+
+
+def probe(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                capture_output=True, text=True).stdout.strip() or 0)
+
+
+def sfx(kind: str, out: str):
+    """Tiny synth sound effects made by code (no samples): boing, whoosh, pop, bonk."""
+    sr = 44100
+    if kind == "boing":
+        t = np.linspace(0, 0.35, int(sr * 0.35), False)
+        a = np.sin(2 * np.pi * (220 + 500 * t) * t) * np.exp(-t * 7)
+    elif kind == "whoosh":
+        t = np.linspace(0, 0.8, int(sr * 0.8), False)
+        a = np.random.default_rng(1).normal(0, 1, t.size) * np.sin(np.pi * t / 0.8) * 0.35
+        a = np.convolve(a, np.ones(40) / 40, "same") * 3 + np.sin(2 * np.pi * (600 - 500 * t) * t) * 0.3 * (1 - t / 0.8)
+    elif kind == "bonk":
+        t = np.linspace(0, 0.25, int(sr * 0.25), False)
+        a = np.sin(2 * np.pi * 140 * t) * np.exp(-t * 18) + np.sin(2 * np.pi * 420 * t) * np.exp(-t * 30) * 0.4
+    else:  # pop
+        t = np.linspace(0, 0.1, int(sr * 0.1), False)
+        a = np.sin(2 * np.pi * (900 - 3000 * t) * t) * np.exp(-t * 40)
+    pcm = (np.clip(a, -1, 1) * 0.5 * 32767).astype(np.int16).tobytes()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-", out],
+                   input=pcm, check=True)
+    return out
+
+
+def music(out: str, dur: float, seed: int = 0):
+    """A quiet, bouncy chiptune loop made by code (no samples), so the skits aren't silent between lines."""
+    sr = 44100
+    rng = np.random.default_rng(seed)
+    bpm = 112
+    beat = 60 / bpm
+    scale = [0, 2, 4, 7, 9, 12, 14, 16]
+    root = 261.63 * 2 ** (rng.integers(-3, 3) / 12)
+    prog = [0, 5, 3, 4]  # I vi IV V roots (scale indices)
+    n = int(sr * dur)
+    a = np.zeros(n, np.float32)
+    steps = int(dur / (beat / 2)) + 1
+    for k in range(steps):
+        t0 = k * beat / 2
+        i0 = int(t0 * sr)
+        bar = int(t0 / (beat * 4)) % 4
+        L = int(sr * beat / 2 * 0.9)
+        tt = np.arange(L) / sr
+        env = np.exp(-tt * 6)
+        deg = prog[bar] + [0, 2, 4, 2, 5, 4, 2, 0][k % 8] if k % 2 == 0 or rng.random() < 0.6 else None
+        if deg is not None:
+            f = root * 2 ** (scale[deg % 8] / 12) * (2 if deg >= 8 else 1)
+            note = np.sign(np.sin(2 * np.pi * f * tt)) * 0.06 * env
+            a[i0:i0 + L] += note[: max(0, min(L, n - i0))]
+        if k % 2 == 0:  # bass on the beat
+            fb = root / 2 * 2 ** (scale[prog[bar] % 8] / 12)
+            bass = (2 * ((fb * tt) % 1) - 1) * 0.07 * np.exp(-tt * 3)
+            a[i0:i0 + L] += bass[: max(0, min(L, n - i0))]
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                    "-af", "lowpass=f=3500", out], input=pcm, check=True)
+    return out
+
+
+# ---------- render ----------
+
+def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
+    voices = cfg["skit_voices"]
+    lead = 0.6
+    t = lead
+    timeline = []                      # per line: start, dur, words, env, mp3
+    for i, l in enumerate(ep["lines"]):
+        mp3 = os.path.join(work, f"l{i}.mp3")
+        words = speak(l["text"], mp3, voices[l["who"]])
+        d = probe(mp3)
+        start = t + (0.5 if l["action"] == "walk_in" else 0)
+        timeline.append(dict(start=start, dur=d, words=words, env=anim.envelope(mp3), mp3=mp3, **l))
+        t = start + d + (0.9 if l["action"] in ("fall", "jump", "walk_out") else 0.3)
+    total = t + 0.8
+
+    # who is on stage when: enter on walk_in, leave after walk_out / fall
+    on_stage = {c: (0.0 if c in ep["start_cast"] else None) for c in CAST_IDS}
+    leave = {c: None for c in CAST_IDS}
+    for ln in timeline:
+        if ln["action"] == "walk_in" and on_stage[ln["who"]] is None:
+            on_stage[ln["who"]] = ln["start"] - 0.5
+        if on_stage[ln["who"]] is None:
+            on_stage[ln["who"]] = ln["start"] - 0.5
+            ln["action"] = ln["action"] or "walk_in"
+        if ln["action"] in ("walk_out", "fall"):
+            leave[ln["who"]] = ln["start"] + ln["dur"] + (0.0 if ln["action"] == "walk_out" else 0.0)
+    order = [c for c in CAST_IDS if on_stage[c] is not None]
+    order.sort(key=lambda c: (on_stage[c], CAST_IDS.index(c)))
+    floor = draw.FLOOR_Y
+    LAYOUT = {1: [540], 2: [310, 770], 3: [220, 540, 860]}
+    SCALE = {1: 1.05, 2: 1.0, 3: 0.8}
+    pos = {}                         # smoothed x per character
+    cur_scale = [None]
+
+    def present_at(tt):
+        return [c for c in order if on_stage[c] <= tt and (leave[c] is None or tt <= leave[c] + 1.2)]
+
+    bg = draw.backdrop(ep["scene"])
+    seeds = {c: i * 5 + 1 for i, c in enumerate(CAST_IDS)}
+    proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                             "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
+    n = int(total * FPS)
+    for fi in range(n):
+        tt = fi / FPS
+        frame = bg.copy().convert("RGBA")
+        cur = next((ln for ln in timeline if ln["start"] <= tt < ln["start"] + ln["dur"] + 0.15), None)
+        here = present_at(tt)
+        # stay in a stable left-to-right order; leavers keep their spot until they're gone
+        targets = dict(zip(here, LAYOUT[min(3, max(1, len(here)))]))
+        want = SCALE[min(3, max(1, len(here)))]
+        cur_scale[0] = want if cur_scale[0] is None else cur_scale[0] + (want - cur_scale[0]) * 0.12
+        scale = cur_scale[0]
+        for c in here:
+            pos[c] = targets[c] if c not in pos else pos[c] + (targets[c] - pos[c]) * 0.12
+        slots = {c: int(pos[c]) for c in here}
+        for c in here:
+            mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
+            last = mine[-1] if mine else None
+            speaking = cur is not None and cur["who"] == c
+            env_v, mouth, beat = 0.0, 0, 0
+            if speaking:
+                k = int((tt - cur["start"]) * FPS)
+                env_v = float(cur["env"][k]) if k < len(cur["env"]) else 0.0
+                mouth = anim.mouth_level(cur["env"], k)
+                beat = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            expr = last["expr"] if last else "neutral"
+            if cur is not None and not speaking and cur["expr"] in ("shocked", "angry") and c == "barry":
+                expr = "neutral"
+            action, at = "", 0.0
+            if last and last["action"]:
+                action = last["action"]
+                at = tt - (last["start"] - (0.5 if action == "walk_in" else 0))
+                if action in ("walk_out", "fall"):
+                    at = tt - (last["start"] + last["dur"] - (0.4 if action == "fall" else 0.0))
+                    if at < 0:
+                        action = ""
+            p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
+            look = 0.0
+            if cur is not None and not speaking:
+                look = 1.0 if slots.get(cur["who"], 540) > slots[c] else -1.0
+            img = draw.character(c, expr, mouth, arm_l=p["arm_l"], arm_r=p["arm_r"], leg=p["leg"],
+                                 head_tilt=p["head_tilt"], head_dy=p["head_dy"], blink=anim.blink(tt, seeds[c]),
+                                 look=look, scale=scale)
+            if p["squash"] < 0.99:
+                img = img.resize((max(8, int(img.width * max(p["squash"], 0.08))), img.height))
+            if p["rot"]:
+                img = img.rotate(-p["rot"], resample=Image.BILINEAR, expand=True)
+            x = int(slots[c] + p["dx"] * (1 if slots[c] >= 540 else -1))   # enter/leave from the nearest side
+            y = int(floor + p["dy"])
+            if y - img.height < draw.H:
+                frame.paste(img, (x - img.width // 2, y - img.height), img)
+            if not p["rot"]:
+                draw.name_tag(frame, c, x, y - int(820 * scale) + int(40 * scale))
+        draw.foreground(ep["scene"], frame)
+        if cur is not None:
+            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            hx = slots.get(cur["who"], 540)
+            draw.bubble(frame, cur["text"], hx, floor - int(820 * scale) - 10, spoken,
+                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)))
+        for ln in timeline:     # comic words for big moments
+            if ln["action"] == "jump":
+                draw.pop_text(frame, "BOING!", slots.get(ln["who"], 540), floor - 900, tt - ln["start"])
+            if ln["action"] == "fall":
+                draw.pop_text(frame, "NOOO!", slots.get(ln["who"], 540), floor - 700,
+                              tt - (ln["start"] + ln["dur"] - 0.3))
+        draw.banner(frame, ep["hook"], part, alpha=1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4))
+        proc.stdin.write(frame.convert("RGB").tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("video encode failed")
+
+    # audio: lines + sound effects + quiet music
+    ins, parts = [], []
+    k = 0
+    for ln in timeline:
+        ins += ["-i", ln["mp3"]]
+        ms = int(ln["start"] * 1000)
+        parts.append(f"[{k}:a]adelay={ms}|{ms},volume=1.5[a{k}]")
+        k += 1
+        kind = {"jump": "boing", "fall": "whoosh", "facepalm": "bonk", "shake": "bonk", "spin": "pop", "walk_in": "pop"}.get(ln["action"])
+        if kind:
+            ins += ["-i", sfx(kind, os.path.join(work, f"sfx{k}.wav"))]
+            at = ln["start"] + (ln["dur"] - 0.3 if ln["action"] == "fall" else 0) - (0.5 if ln["action"] == "walk_in" else 0)
+            ms = int(max(0, at) * 1000)
+            parts.append(f"[{k}:a]adelay={ms}|{ms}[a{k}]")
+            k += 1
+    ins += ["-i", music(os.path.join(work, "music.wav"), total, seed=part)]
+    parts.append(f"[{k}:a]volume=0.55[a{k}]")
+    k += 1
+    mix = "".join(f"[a{i}]" for i in range(k))
+    fc = ";".join(parts) + f";{mix}amix=inputs={k}:normalize=0:duration=longest[aout]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "video.mp4"), *ins,
+                    "-filter_complex", _shift(fc, 1),
+                    "-map", "0:v", "-map", "[aout]", "-t", f"{total:.2f}", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+    return out
+
+
+def _shift(fc: str, by: int) -> str:
+    """Audio inputs start at index 1 because the video is input 0."""
+    import re
+    return re.sub(r"\[(\d+):a\]", lambda m: f"[{int(m.group(1)) + by}:a]", fc)
+
+
+# ---------- run ----------
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--config", default="config.roblox.yaml")
+    args = ap.parse_args()
+    with open(os.path.join(ROOT, args.config)) as f:
+        cfg = yaml.safe_load(f)
+    path = os.path.join(ROOT, cfg.get("skit_state_file", "state/roblox-skits.json"))
+    state = load_state(path)
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    for _ in range(args.count):
+        if not state["queue"]:
+            state["queue"] = write_batch(cfg, state)
+            save_state(path, state)  # keep written episodes even if this run fails (don't pay twice)
+            if not state["queue"]:
+                print("writer returned no usable episodes; skipping")
+                return 0
+        ep = state["queue"][0]
+        part = state.get("next_part", 1)
+        out = os.path.join(ROOT, "out", f"skit-part{part}.mp4")
+        with tempfile.TemporaryDirectory() as work:
+            render(ep, part, cfg, work, out)
+        title = f"{ep['title'][:48]} (Part {part})"
+        print(f"made {out} | {title}")
+        if args.dry_run:
+            state["queue"].append(state["queue"].pop(0)) if args.count > 1 else None
+            continue
+        if not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+            print("Roblox channel not connected yet; not uploading")
+            return 0
+        from autoclip import youtube
+        yt = cfg["youtube"]
+        description = (f"{ep['description']}\n\nBarry's Shop, Part {part}. A new episode most days.\n"
+                       "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxSkit #Shorts")
+        tags = list(dict.fromkeys(ep["tags"] + ["roblox skit", "roblox animation", "barry's shop"] + yt["base_tags"]))
+        try:
+            vid = youtube.upload(out, title, description, tags, yt, synthetic_label=False)
+        except Exception as e:  # noqa: BLE001
+            if type(e).__name__ == "UploadLimitReached":
+                print("YouTube daily upload limit reached; this episode posts in a later slot")
+                return 0
+            raise
+        state["queue"].pop(0)
+        state["posted"].append({"part": part, "title": title, "hook": ep["hook"], "youtube_id": vid,
+                                "format": "skit", "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+        state["next_part"] = part + 1
+        save_state(path, state)
+        print(f"uploaded https://youtube.com/shorts/{vid}")
+    if not args.dry_run:
+        save_state(path, state)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

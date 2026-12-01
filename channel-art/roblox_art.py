@@ -32,25 +32,13 @@ def block(d, box, fill, shade, r=0):
 
 
 def barry(size=512) -> Image.Image:
-    """Head and shoulders of Barry: square head, glasses, moustache, shop apron, name tag."""
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    s = size / 512
-    S = lambda *v: tuple(int(x * s) for x in v)
-    block(d, S(96, 330, 416, 512), SHIRT, (205, 205, 205), int(18 * s))          # shoulders
-    block(d, S(150, 340, 362, 512), APRON, APRON_D, int(10 * s))                  # apron
-    d.rounded_rectangle(S(286, 380, 346, 412), int(6 * s), fill=ACCENT, outline=INK, width=int(4 * s))  # name tag
-    d.text(S(316, 396), "B", font=font(int(26 * s)), fill=INK, anchor="mm")
-    block(d, S(206, 300, 306, 350), SKIN_D, SKIN_D)                               # neck
-    block(d, S(126, 70, 386, 320), SKIN, SKIN_D, int(34 * s))                     # head
-    d.rectangle(S(126, 70, 386, 112), fill=(110, 78, 50), outline=INK, width=int(6 * s))  # flat hair
-    for x in (170, 272):                                                          # square glasses
-        d.rectangle(S(x, 150, x + 70, 205), fill=(255, 255, 255), outline=INK, width=int(8 * s))
-        d.rectangle(S(x + 26, 168, x + 46, 190), fill=INK)
-    d.line(S(240, 170, 272, 170), fill=INK, width=int(8 * s))
-    d.polygon([S(186, 240)[0:2], S(326, 240)[0:2], S(306, 262)[0:2], S(206, 262)[0:2]], fill=(110, 78, 50))  # moustache
-    d.line(S(222, 288, 290, 284), fill=INK, width=int(7 * s))                     # unimpressed mouth
-    return im
+    """Head and shoulders of Barry, cut from the same 3D-toy figure the videos use (skits/draw.py)."""
+    import sys
+    sys.path.insert(0, ROOT)
+    from skits import draw
+    full = draw.character("barry", "smug", 0, arm_l=6, arm_r=6, look=0.3)
+    crop = full.crop((40, 60, 600, 620))
+    return crop.resize((size, size), Image.LANCZOS)
 
 
 def gradient(w, h):
@@ -79,7 +67,7 @@ def main():
     bn.alpha_composite(barry(520), (720, 470))                                    # inside the 1546x423 safe area
     d = ImageDraw.Draw(bn)
     d.text((1300, 640), "SPAWN POINT", font=font(130), fill=(255, 255, 255), anchor="lm")
-    d.text((1306, 770), "Roblox moments, rated by Barry the NPC", font=font(46), fill=ACCENT, anchor="lm")
+    d.text((1306, 770), "Roblox moments and Barry's Shop skits", font=font(46), fill=ACCENT, anchor="lm")
     bn.convert("RGB").save(os.path.join(OUT, "banner.png"))
     print("saved assets/barry.png and channel-art/roblox/avatar.png, banner.png")
 

@@ -2,13 +2,13 @@ name: Auto-clip Roblox Shorts (Spawn Point)
 
 on:
   schedule:
-    # 3 Shorts a day to start (Mochi 2026-12-01, new Roblox channel). GitHub often starts scheduled runs late,
+    # 2 clip Shorts a day (Mochi 2026-12-01, new Roblox channel; 2 more slots go to the animated skits). GitHub often starts scheduled runs late,
     # so it wakes every 2 hours from 8 AM to 8 PM Pacific and posts only when the last Roblox Short is 4+ hours
-    # old and fewer than 3 went up in the last 24 hours. Minutes are :41 so it never starts with the other bots.
+    # old and fewer than 2 went up in the last 24 hours. Minutes are :41 so it never starts with the other bots.
     - cron: "41 16,18,20,22,0,2,4 * * *"
   push:
     branches: ["claude/**"]
-    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml"]
+    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -85,7 +85,7 @@ jobs:
                   for p in posted if p.get("posted_at")]
           recent = [a for a in ages if a < 24]
           print(f"last Roblox Short {min(ages):.1f} h ago, {len(recent)} in 24 h" if ages else "no Roblox Shorts yet")
-          sys.exit(0 if (not ages or min(ages) >= 4) and len(recent) < 3 else 1)
+          sys.exit(0 if (not ages or min(ages) >= 4) and len(recent) < 2 else 1)
           PY
           fi
           python -m autoclip.main --config config.roblox.yaml $DRY ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.clip_id && format('--clip-id {0}', inputs.clip_id) || '' }} --mode family

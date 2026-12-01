@@ -85,7 +85,8 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
 
     def _render(source, name):
         return edit.render(source, ass, hook_mp3, verdict_mp3, os.path.join(out_dir, name),
-                           cfg["max_duration_s"], avatar, mid_mp3=mid_mp3, mid_at=mid_at)
+                           cfg["max_duration_s"], avatar, mid_mp3=mid_mp3, mid_at=mid_at,
+                           host_cartoon=host.get("cartoon", ""))
 
     if not copy.adult:
         return copy, [(_render(src, f"{clip.id}.mp4"), "normal")]
