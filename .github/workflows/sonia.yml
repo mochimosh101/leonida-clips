@@ -115,6 +115,7 @@ jobs:
           git config user.name "autoclip-bot"
           git config user.email "autoclip-bot@users.noreply.github.com"
           [ -f state/sonia.json ] && git add state/sonia.json
+          [ -f state/sonia-jobs.json ] && git add state/sonia-jobs.json
           git diff --cached --quiet || git commit -m "Record posted Sonia Shorts"
           git pull --rebase origin main
           git push
