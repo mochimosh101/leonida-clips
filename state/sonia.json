@@ -1,6 +1,45 @@
 {
   "queue": [
     {
+      "series": "Cotidiano",
+      "premise": "¿Y si desaparecieran todos los relojes?",
+      "on_screen_hook": "¿Un mundo sin relojes?",
+      "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
+      "hook_style": "H3",
+      "beats": [
+        {
+          "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
+          "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
+          "mood": "smirk"
+        },
+        {
+          "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
+          "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
+          "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
+          "mood": "mindblown"
+        }
+      ],
+      "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
+      "fact_mood": "think",
+      "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
+      "ending_style": "E3",
+      "title": "Un mundo sin relojes sería un caos",
+      "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
+      "tags": [
+        "relojes",
+        "husos horarios",
+        "historia del tiempo",
+        "ferrocarriles",
+        "hora solar",
+        "cotidiano",
+        "qué pasaría si"
+      ]
+    },
+    {
       "series": "Espacio",
       "premise": "¿Y si la Luna desapareciera mañana?",
       "on_screen_hook": "¿Y si la Luna desapareciera?",
@@ -118,84 +157,6 @@
       ]
     },
     {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "Un día sin internet",
-      "hook": "Un día sin internet y el mundo se pondría rarísimo.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
-          "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
-          "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
-          "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
-          "mood": "think"
-        }
-      ],
-      "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
-      "fact_mood": "mindblown",
-      "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
-      "ending_style": "E1",
-      "title": "Qué pasaría si internet se apagara",
-      "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
-      "tags": [
-        "internet",
-        "apagón de internet",
-        "tecnología",
-        "cables submarinos",
-        "sin wifi",
-        "qué pasaría si",
-        "curiosidades"
-      ]
-    },
-    {
-      "series": "Cotidiano",
-      "premise": "¿Y si desaparecieran todos los relojes?",
-      "on_screen_hook": "¿Un mundo sin relojes?",
-      "hook": "Crees que sin relojes llegarías tarde, pero sería peor.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Primero, cada quien calcularía la hora mirando el Sol. Tu almuerzo dependería de tu sombra.",
-          "image_prompt": "Photo-real vertical image of a long human shadow cast on a sunny plaza pavement at midday, person not visible, strong sunlight",
-          "mood": "smirk"
-        },
-        {
-          "line": "Luego, los trenes y aviones serían un caos: nadie sabría cuándo salir ni cuándo llegar.",
-          "image_prompt": "Photo-real vertical image of a crowded old train station platform with steam trains and confused travelers seen from behind, blank departure board",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y lo más loco: el pueblo de al lado tendría otra hora distinta a la tuya.",
-          "image_prompt": "Photo-real vertical aerial view of two small neighboring villages at golden hour, one in sunlight and one in shadow, rolling hills",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: así era antes; los ferrocarriles del siglo diecinueve impulsaron los husos horarios para acabar con ese desorden.",
-      "fact_mood": "think",
-      "ending": "Y ahora sí: ¿seguro que solo llegarías tarde sin relojes?",
-      "ending_style": "E3",
-      "title": "Un mundo sin relojes sería un caos",
-      "description": "Sin relojes, cada pueblo tendría su propia hora. Así era antes de que los trenes trajeran los husos horarios.",
-      "tags": [
-        "relojes",
-        "husos horarios",
-        "historia del tiempo",
-        "ferrocarriles",
-        "hora solar",
-        "cotidiano",
-        "qué pasaría si"
-      ]
-    },
-    {
       "series": "Cuerpo humano",
       "premise": "¿Y si dejaras de dormir?",
       "on_screen_hook": "¿Y si dejaras de dormir?",
@@ -232,6 +193,45 @@
         "randy gardner",
         "cuerpo humano",
         "qué pasaría si"
+      ]
+    },
+    {
+      "series": "Tecnología",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "on_screen_hook": "Un día sin internet",
+      "hook": "Un día sin internet y el mundo se pondría rarísimo.",
+      "hook_style": "H2",
+      "beats": [
+        {
+          "line": "Primero, nada de mensajes ni videos. Tendrías que tocar la puerta de tu amiga para chismear.",
+          "image_prompt": "Photo-real vertical shot of a hand knocking on a colorful wooden front door in a sunny neighborhood, no faces",
+          "mood": "smirk"
+        },
+        {
+          "line": "Luego, muchos pagos con tarjeta, mapas y pedidos dejarían de funcionar. Volveríamos a preguntar direcciones en la calle.",
+          "image_prompt": "Photo-real vertical image of a person holding an unfolded paper map on a busy city street, seen from behind, blank screen phone in other hand",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y lo más raro: miles de millones de personas aburridas descubrirían juegos de mesa, libros y vecinos.",
+          "image_prompt": "Photo-real vertical overhead view of a board game on a table surrounded by hands, books and lemonade, warm afternoon light, no faces",
+          "mood": "think"
+        }
+      ],
+      "fact": "Lo curioso es que internet no está en el cielo: casi todo viaja por cables gigantes en el fondo del mar.",
+      "fact_mood": "mindblown",
+      "ending": "¿Qué harías tú primero sin internet? Cuéntamelo... cuando vuelva.",
+      "ending_style": "E1",
+      "title": "Qué pasaría si internet se apagara",
+      "description": "Un día entero sin internet: sin mensajes, sin mapas y con un dato real sobre los cables del fondo del mar.",
+      "tags": [
+        "internet",
+        "apagón de internet",
+        "tecnología",
+        "cables submarinos",
+        "sin wifi",
+        "qué pasaría si",
+        "curiosidades"
       ]
     }
   ],

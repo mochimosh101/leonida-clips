@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: sonia-${{ github.ref }}
@@ -76,8 +77,9 @@ jobs:
           PY
           fi
           DRY="${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}"
-          COUNT="${{ github.event_name == 'push' && '2' || inputs.count || '1' }}"
-          python -m sonia.main $DRY --count "$COUNT"
+          COUNT="${{ github.event_name == 'push' && '3' || inputs.count || '1' }}"
+          START="${{ github.event_name == 'push' && '1' || '0' }}"
+          python -m sonia.main $DRY --count "$COUNT" --start "$START"
 
       - name: Keep the rendered Shorts for 7 days
         if: always()
