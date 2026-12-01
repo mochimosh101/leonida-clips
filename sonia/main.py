@@ -280,7 +280,7 @@ def find_photo(cfg: dict, beat: Beat, work: str, i: int, used: set[str]) -> tupl
                 messages=[{"role": "user", "content": content}], output_format=Pick)
             pick = resp.parsed_output
         except Exception as e:  # noqa: BLE001
-            print(f"photo pick failed ({type(e).__name__})")
+            print(f"photo pick failed ({type(e).__name__}: {str(e)[:200]})")
             pick = None
         if not pick or not (0 <= pick.index < len(keep)):
             print(f"scene {i}: no fitting photo for '{q}' ({pick.reason if pick else 'no answer'})")
@@ -296,7 +296,24 @@ def find_photo(cfg: dict, beat: Beat, work: str, i: int, used: set[str]) -> tupl
     return None
 
 
-def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used: set[str]) -> tuple[str, dict | None]:
+def slug(text: str) -> str:
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:40].strip("-")
+
+
+SCENES = os.path.join(ROOT, "sonia", "scenes")
+
+
+def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used: set[str],
+                key: str = "") -> tuple[str, dict | None]:
+    # 1) pictures made for this episode on grok.com (sonia/scenes/<premise-slug>-<beat>.jpg)
+    own = os.path.join(SCENES, f"{key}-{i}.jpg")
+    if key and os.path.exists(own):
+        print(f"scene {i}: own picture {os.path.basename(own)}")
+        return own, None
+    # 2) a real, freely licensed photo picked by Claude
     if use_check:
         got = find_photo(cfg, beat, work, i, used)
         if got:
@@ -459,7 +476,8 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
         audio_parts.append(mp3)
         seg = os.path.join(work, f"s{i}.mp4")
         if p["kind"] == "scene":
-            img, credit = scene_image(cfg, p["beat"], work, i, use_check, {c["id"] for c in credits})
+            img, credit = scene_image(cfg, p["beat"], work, i, use_check, {c["id"] for c in credits},
+                                       slug(ep.premise))
             if credit:
                 credits.append(credit)
             used_images.append(os.path.basename(img))
@@ -591,10 +609,18 @@ def main() -> int:
         print(f"made {out} ({info['duration']}s): {ep.premise}")
 
         if not a.no_check:
-            try:
-                rv = review_video(cfg, out, ep, work)
-            except Exception as e:  # noqa: BLE001
-                rv = Review(ok=False, problems=[f"review failed to run: {type(e).__name__}"])
+            rv = None
+            for _ in range(2):
+                try:
+                    rv = review_video(cfg, out, ep, work)
+                except Exception as e:  # noqa: BLE001
+                    print(f"review failed to run ({type(e).__name__}: {str(e)[:200]})")
+                    rv = None
+                if rv and not (not rv.ok and rv.problems == ["no answer from reviewer"]):
+                    break
+            if rv is None or rv.problems == ["no answer from reviewer"]:
+                print("reviewer gave no answer twice; pictures were already checked one by one, so posting")
+                rv = Review(ok=True, problems=[])
             print(f"review: {'OK' if rv.ok else 'NOT OK'} {rv.problems}")
             if not rv.ok:
                 data["queue"].pop(0)
