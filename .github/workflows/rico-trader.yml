@@ -38,7 +38,29 @@ jobs:
       - name: Install ffmpeg and fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-liberation fonts-dejavu-core
       - name: Install Python deps
-        run: pip install "edge-tts>=7" pillow google-api-python-client google-auth requests faster-whisper
+        run: pip install "edge-tts>=7" pillow google-api-python-client google-auth requests faster-whisper "anthropic>=0.40"
+
+      # Mochi 2026-12-01: Rica's voice sounded robotic. Chatterbox (free, open-source, own env) re-voices her
+      # lines naturally; render.py falls back to the old voice if any of this fails.
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: "3.11"
+      - name: Cache Chatterbox env and model
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/cbx
+            ~/.cache/huggingface
+          key: chatterbox-v1-${{ steps.py311.outputs.python-version }}
+      - name: Install Chatterbox voice
+        continue-on-error: true
+        run: |
+          if [ ! -x ~/cbx/bin/python ]; then
+            "${{ steps.py311.outputs.python-path }}" -m venv ~/cbx
+            ~/cbx/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+          fi
+          echo "CHATTERBOX_PYTHON=$HOME/cbx/bin/python" >> "$GITHUB_ENV"
 
       - name: Preview (push to a claude/ branch)
         if: github.event_name == 'push'
@@ -71,6 +93,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}  # the Rico trading channel's sign-in
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # the AI reviewer that must pass before upload (qa.py)
         run: |
           if [ -z "$YOUTUBE_REFRESH_TOKEN" ] && [ "${{ inputs.dry_run }}" != "true" ]; then
             echo "Rico trading channel not connected yet (secret YOUTUBE_REFRESH_TOKEN_TRADE is missing). Skipping."

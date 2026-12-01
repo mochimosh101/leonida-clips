@@ -97,6 +97,91 @@ async def _tts(text, voice, path, rate="+6%", pitch="+0Hz"):
     return words
 
 
+_CBX_REF = {}
+CBX_REF_LINE = ("Hey guys, welcome back to the stream. So today was a wild one in the market, and honestly I have a "
+                "lot to tell you, so grab a coffee and let's go through every single trade together.")
+
+
+def _cbx_line(text, voice, out_mp3):
+    """Mochi 2026-12-01: the Edge voice sounded robotic. Chatterbox (free, open-source) copies the Edge voice's
+    sound but speaks with natural emotion. Returns the mp3 path, or None to keep the Edge take."""
+    py = os.environ.get("CHATTERBOX_PYTHON")
+    if not py or not os.path.exists(py) or os.environ.get("RICO_FAKE_TTS"):
+        return None
+    if voice not in _CBX_REF:
+        d = os.path.dirname(out_mp3)
+        ref_mp3, ref_wav = os.path.join(d, "cbx-ref.mp3"), os.path.join(d, "cbx-ref.wav")
+        asyncio.run(_tts(CBX_REF_LINE, voice, ref_mp3, "+0%", "+0Hz"))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ref_mp3, "-ar", "24000", "-ac", "1", ref_wav], check=True)
+        _CBX_REF[voice] = ref_wav
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "cbx_tts.py")
+    expected = max(1, len(text.split())) / 2.6
+    for seed in (7, 21):
+        wav = out_mp3 + ".wav"
+        try:
+            subprocess.run([py, script, "--ref", _CBX_REF[voice], "--out", wav, "--text", text,
+                            "--exaggeration", "0.55", "--cfg", "0.45", "--seed", str(seed)], check=True, timeout=600)
+            dur = probe_duration(wav)
+        except Exception as e:  # noqa: BLE001
+            print(f"chatterbox failed ({e}); keeping the Edge voice for this line")
+            return None
+        if 0.55 * expected <= dur <= 2.2 * expected + 1.5:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "160k", out_mp3], check=True)
+            return out_mp3
+        print(f"chatterbox gave {dur:.1f}s for ~{expected:.1f}s of text (seed {seed}); retrying")
+    return None
+
+
+def _cbx_ref(voice, work):
+    """A natural Chatterbox reading of the reference line in this voice (used as the target for conversion)."""
+    key = ("nat", voice)
+    if key in _CBX_REF:
+        return _CBX_REF[key]
+    out = _cbx_line(CBX_REF_LINE, voice, os.path.join(work, "cbx-nat-ref.mp3"))
+    if not out:
+        return None
+    wav = os.path.join(work, "cbx-nat-ref.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-ar", "24000", "-ac", "1", wav], check=True)
+    _CBX_REF[key] = wav
+    return wav
+
+
+def revoice(wav_in, work, voice="en-US-AvaMultilingualNeural"):
+    """Mochi 2026-12-01: Rica's voice from the Grok clips sounded robotic. Convert it to the natural voice,
+    keeping the timing so lip-sync holds. Returns the new wav path, or wav_in if conversion isn't available."""
+    py = os.environ.get("CHATTERBOX_PYTHON")
+    if not py or not os.path.exists(py) or os.environ.get("RICA_REVOICE", "1") == "0":
+        return wav_in
+    ref = _cbx_ref(voice, work)
+    if not ref:
+        return wav_in
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "cbx_vc.py")
+    out = wav_in.replace(".wav", ".vc.wav")
+    try:
+        subprocess.run([py, script, "--src", wav_in, "--ref", ref, "--out", out], check=True, timeout=600)
+        if abs(probe_duration(out) - probe_duration(wav_in)) > 0.6:
+            print("voice conversion changed the length; keeping the clip's own voice")
+            return wav_in
+        fixed = wav_in.replace(".wav", ".nat.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-ar", "48000", "-ac", "1",
+                        "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", fixed], check=True)
+        return fixed
+    except Exception as e:  # noqa: BLE001
+        print(f"voice conversion failed ({e}); keeping the clip's own voice")
+        return wav_in
+
+
+def speak_line(text, voice, mp3, rate="+0%", pitch="+0Hz"):
+    """Edge first (also the fallback), then the natural Chatterbox take with Whisper word timings."""
+    ws = asyncio.run(_tts(text, voice, mp3, rate, pitch))
+    nat = _cbx_line(text, voice, mp3 + ".cbx.mp3")
+    if nat:
+        s0, e0 = _speech_span(nat)
+        os.replace(nat, mp3)
+        return _clip_words(mp3, text, s0, e0)
+    return ws
+
+
 def fill_sound(work, voice="en-US-JennyNeural", speak=True):
     """Our own order-filled alert: a quick two-note chime, then a short 'Order filled.' in an app-alert voice."""
     chime = os.path.join(work, "chime.wav")
@@ -152,7 +237,7 @@ def build_audio(scenes, voice, work):
         mp3 = os.path.join(work, f"s{i}.mp3")
         rate, pitch, gap = style.get(sc.get("mood", "calm"), style["calm"])
         rate, pitch, gap = sc.get("rate", rate), sc.get("pitch", pitch), sc.get("pause", gap)
-        ws = asyncio.run(_tts(sc["say"], voice, mp3, rate, pitch))
+        ws = speak_line(sc["say"], voice, mp3, rate, pitch)
         dur = probe_duration(mp3)
         timeline.append((t, t + dur))
         words += [{**w, "t": w["t"] + t, "scene": i} for w in ws]
@@ -303,6 +388,7 @@ def build_audio_clips(scenes, work):
         wav_i = os.path.join(work, f"c{i}.wav")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{cf:.3f}", "-i", sc["clip"], "-vn", "-t", f"{end:.3f}", "-ac", "1",
                         "-ar", "48000", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,afade=t=out:st=%.3f:d=0.12" % max(0, end - 0.12), wav_i], check=True)
+        wav_i = revoice(wav_i, work)
         timeline.append((t, t + end))
         words += [{**w, "t": w["t"] - cf + t, "scene": i} for w in _clip_words(sc["clip"], sc["say"], s0, e0)]
         parts.append((wav_i, t))

@@ -3,6 +3,10 @@
   - Rica's look drifts in any frame (hair/face colours far from her locked look) -> different-looking woman
   - a hard pose jump at a cut (big frame-to-frame change in the webcam strip)
   - numbers disagree (big result number vs the trade's real P&L, ending number vs the day's last total)
+  - (Mochi 2026-12-01) any scene uses a phone clip: Grok draws the phone screen mirrored/upside down
+  - an AI reviewer (Claude, looking at frames + the script) scores the video; anything under 8/10 or with a
+    visible glitch (mirrored/upside-down screens or text, warped hands/face, garbled captions) is blocked.
+    If the reviewer can't run, the video is blocked too (fail closed).
 Always writes a contact sheet next to the video (<video>.qa.png) to look at.
 
   python -m ricotrader.qa episode.json video.mp4
@@ -107,10 +111,59 @@ def check(ep, mp4):
         errs.append(f"hard jump(s) in the webcam at {jumps[:5]}")
     notes.append(f"frames {len(fr)}, median dark-hair share {med:.2f}, biggest cam change "
                  f"{max((sum(abs(a - b) for a, b in zip(fr[i], fr[i - 1])) / len(fr[i]) for i in range(1, len(fr))), default=0):.0f}")
-    # 4) contact sheet
+    # 4) banned clips: Grok renders phone screens mirrored and upside down
+    for i, sc in enumerate(ep["scenes"]):
+        if "phone" in os.path.basename(sc.get("clip", "")).lower():
+            errs.append(f"scene {i}: uses a phone clip ({os.path.basename(sc['clip'])}); phone screens render backwards")
+    # 5) AI reviewer
+    try:
+        score, issues, summary = ai_review(ep, mp4)
+        notes.append(f"AI review: {score}/10. {summary}")
+        if score < 8 or issues:
+            errs.append(f"AI review {score}/10: " + "; ".join(issues or [summary]))
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"AI review could not run ({str(e)[:150]}), so not posting")
+    # 6) contact sheet
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vf", "fps=1,scale=216:-1,tile=10x5", "-frames:v", "1",
                     mp4 + ".qa.png"], check=False)
     return errs, notes
+
+
+REVIEW_PROMPT = """You are the last quality check before this YouTube Short is posted publicly. It shows Rica, an AI
+streamer host (top webcam strip), and a trading app screen recording with captions (bottom). The frames below
+are evenly spaced through the video. Be strict: the owner was embarrassed by a clip where Rica's phone screen
+was mirrored and upside down. Fail it for ANY of: mirrored or backwards text/UI anywhere, upside-down screens,
+phone/monitor screens with garbled or impossible content, warped/extra fingers or hands, melting or changing
+face, a different-looking woman between frames, captions with typos or cut-off words, overlapping or unreadable
+text, numbers on screen that contradict each other, anything that looks fake or broken.
+Script (what she says): {script}
+Reply with JSON only: {{"score": 1-10 overall polish, "issues": ["short description with the frame number", ...] (empty if none), "summary": "one sentence"}}"""
+
+
+def ai_review(ep, mp4, n=12):
+    """Claude looks at n frames of the finished Short. Returns (score, issues, summary)."""
+    import base64
+    import tempfile
+    import anthropic
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                         "csv=p=0", mp4], text=True).strip())
+    d = tempfile.mkdtemp(prefix="rica-review-")
+    content = []
+    for k in range(n):
+        t = dur * (k + 0.5) / n
+        f = os.path.join(d, f"f{k}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
+                        "-vf", "scale=540:-1", "-q:v", "4", f], check=True)
+        content += [{"type": "text", "text": f"Frame {k + 1} at {t:.1f}s"},
+                    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                 "data": base64.b64encode(open(f, "rb").read()).decode()}}]
+    script = " ".join(sc.get("say", "") for sc in ep["scenes"])
+    content.append({"type": "text", "text": REVIEW_PROMPT.format(script=script)})
+    msg = anthropic.Anthropic().messages.create(model=os.environ.get("RICA_REVIEW_MODEL", "claude-sonnet-5-5"),
+                                                max_tokens=700, messages=[{"role": "user", "content": content}])
+    txt = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+    data = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+    return int(data.get("score", 0)), [str(x) for x in data.get("issues", [])], str(data.get("summary", ""))
 
 
 if __name__ == "__main__":
