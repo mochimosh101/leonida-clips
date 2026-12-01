@@ -776,7 +776,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
                         "-frames:v", "1", "-vf", "scale=360:-2", fp], check=True)
         frames.append(_b64(fp))
     q = ("These are 8 frames, in order, from a Spanish YouTube Short hosted by Sonia, an AI presenter (a woman in a "
-         f"white sports crop top and an open pink hoodie, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
+         f"white sports crop top and an open pink hoodie, with a small fine-line flower tattoo on her shoulder, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
          "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
          "premise. Small stylistic things are fine (the banner may word the premise differently, overlay chips "
