@@ -391,7 +391,10 @@ def main() -> int:
         out = os.path.join(ROOT, "out", f"skit-part{part}.mp4")
         with tempfile.TemporaryDirectory() as work:
             render(ep, part, cfg, work, out)
-        title = f"{ep['title'][:48]} (Part {part})"
+        base = ep["title"]
+        while len(base) > 52 and " " in base:   # trim whole words so " (Part N)" fits under YouTube's sweet spot
+            base = base.rsplit(" ", 1)[0]
+        title = f"{base} (Part {part})"
         print(f"made {out} | {title}")
         if args.dry_run:
             state["queue"].append(state["queue"].pop(0)) if args.count > 1 else None
