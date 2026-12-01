@@ -10,8 +10,8 @@
 
 game_name: "Roblox"                # exact Twitch category name
 clips_per_run: 1
-lookback_hours: 24
-min_views: 400                     # Roblox is a busy category; this keeps us on big, established streamers
+lookback_hours: 48
+min_views: 150                     # keeps us on established streamers (tune after the first week)
 max_duration_s: 50
 languages: ["en"]
 channel_key: "roblox"              # its own section in state/stats.json and state/learned.json

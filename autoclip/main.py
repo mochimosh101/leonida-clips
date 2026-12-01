@@ -128,7 +128,10 @@ def main() -> int:
     if args.clip_id:
         candidates = twitch.clips_by_id([c.strip() for c in args.clip_id.split(",") if c.strip()])
     else:
-        candidates = [c for c in twitch.top_clips(cfg) if twitch.eligible(c, cfg, posted)]
+        raw = twitch.top_clips(cfg)
+        print(f"{len(raw)} clips from Twitch; top: " + ", ".join(
+            f"{c.broadcaster_login} {c.view_count}v {c.language}" for c in raw[:5]))
+        candidates = [c for c in raw if twitch.eligible(c, cfg, posted)]
         # Lean toward streamers whose Shorts get the most views (config boost_streamers).
         boost = {k.lower(): float(v) for k, v in (cfg.get("boost_streamers") or {}).items()}
         if boost:
