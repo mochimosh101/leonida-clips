@@ -337,13 +337,13 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
     prompt = beat.image_prompt + style
     for attempt in range(3):
         try:
-            r = requests.post(url, json={"prompt": prompt, "steps": 8},
+            r = requests.post(url, json={"prompt": prompt, "steps": 6},
                               headers={"Authorization": f"Bearer {tok}"}, timeout=120)
         except requests.RequestException as e:
             print(f"scene {i}: picture maker error {type(e).__name__}")
             return None
         if r.status_code != 200 or len(r.content) < 8000:
-            print(f"scene {i}: picture maker answered {r.status_code}")
+            print(f"scene {i}: picture maker answered {r.status_code} {r.text[:200] if r.status_code != 200 else ''}")
             return None
         out = os.path.join(work, f"gen{i}-{attempt}.jpg")
         with open(out, "wb") as f:
@@ -555,8 +555,13 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
                                        slug(ep.premise))
             if credit:
                 credits.append(credit)
-            used_images.append(os.path.basename(img))
-            seg_scene(img, p["mood"], p["dur"], seg)
+            if os.path.basename(img).startswith("card"):
+                # no good picture: Sonia carries this beat full screen (looks better than a blurred card)
+                p["kind"] = "host"
+                seg_sonia(p["mood"], p["dur"], seg)
+            else:
+                used_images.append(os.path.basename(img))
+                seg_scene(img, p["mood"], p["dur"], seg)
         else:
             seg_sonia(p["mood"], p["dur"], seg)
         seg_files.append(seg)
