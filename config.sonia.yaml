@@ -3,6 +3,8 @@
 channel_key: "sonia"
 state_file: "state/sonia.json"
 writer_model: "claude-opus-5-5"
+# free picture maker on Mochi's Cloudflare (Workers AI, FLUX schnell); only answers this repo's GitHub Actions
+image_maker_url: "https://sonia-img.potato-mosh.workers.dev"
 check_model: "claude-sonnet-5-5"     # looks at each picture and the finished Short before posting
 episodes_per_batch: 8
 

@@ -306,6 +306,67 @@ def slug(text: str) -> str:
 SCENES = os.path.join(ROOT, "sonia", "scenes")
 
 
+class ImgOK(BaseModel):
+    ok: bool = Field(description="true only if the picture is usable as-is")
+    reason: str
+
+
+def _oidc_token() -> str | None:
+    """GitHub Actions' own signed token; the picture maker only answers this repo's workflows."""
+    url, tok = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not url or not tok:
+        return None
+    try:
+        r = requests.get(url + "&audience=sonia-img", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        return r.json().get("value") if r.status_code == 200 else None
+    except (requests.RequestException, ValueError):
+        return None
+
+
+def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str | None:
+    """A picture made for this beat by our free Cloudflare picture maker (FLUX schnell), checked by Claude."""
+    url = cfg.get("image_maker_url")
+    tok = _oidc_token() if url else None
+    if not tok:
+        return None
+    prompt = (f"{beat.image_prompt}. Photorealistic, cinematic lighting, vivid, sharp detail, vertical composition, "
+              "family friendly. No text, no letters, no logos, no watermark.")
+    for attempt in range(2):
+        try:
+            r = requests.post(url, json={"prompt": prompt, "steps": 8},
+                              headers={"Authorization": f"Bearer {tok}"}, timeout=120)
+        except requests.RequestException as e:
+            print(f"scene {i}: picture maker error {type(e).__name__}")
+            return None
+        if r.status_code != 200 or len(r.content) < 8000:
+            print(f"scene {i}: picture maker answered {r.status_code}")
+            return None
+        out = os.path.join(work, f"gen{i}-{attempt}.jpg")
+        with open(out, "wb") as f:
+            f.write(r.content)
+        if not use_check:
+            return out
+        try:
+            import anthropic
+            resp = anthropic.Anthropic().messages.parse(
+                model=cfg.get("check_model", cfg["writer_model"]), max_tokens=300,
+                messages=[{"role": "user", "content": [_b64(out), {"type": "text", "text":
+                    "This picture will illustrate one moment of a family-friendly Spanish 'what if' Short. "
+                    f"Moment: {beat.image_prompt}. Narration: {beat.line}. Is it usable? Say no if it has "
+                    "gibberish text or letters, warped faces or hands, melted or broken objects, obvious AI "
+                    "glitches, anything sexual, gory or disturbing, or if it doesn't show the moment."}]}],
+                output_format=ImgOK)
+            v = resp.parsed_output
+        except Exception as e:  # noqa: BLE001
+            print(f"scene {i}: picture check failed ({type(e).__name__})")
+            v = None
+        if v and v.ok:
+            print(f"scene {i}: made picture ok - {v.reason}")
+            return out
+        print(f"scene {i}: made picture rejected ({v.reason if v else 'no answer'})")
+    return None
+
+
 def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used: set[str],
                 key: str = "") -> tuple[str, dict | None]:
     # 1) pictures made for this episode on grok.com (sonia/scenes/<premise-slug>-<beat>.jpg)
@@ -313,7 +374,11 @@ def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used:
     if key and os.path.exists(own):
         print(f"scene {i}: own picture {os.path.basename(own)}")
         return own, None
-    # 2) a real, freely licensed photo picked by Claude
+    # 2) a picture made for this beat by our free Cloudflare picture maker
+    made = gen_image(cfg, beat, work, i, use_check)
+    if made:
+        return made, None
+    # 3) a real, freely licensed photo picked by Claude
     if use_check:
         got = find_photo(cfg, beat, work, i, used)
         if got:
@@ -575,6 +640,7 @@ def main() -> int:
     ap.add_argument("--config", default="config.sonia.yaml")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--start", type=int, default=0, help="dry runs only: begin at this queue position")
     ap.add_argument("--no-check", action="store_true", help="skip Claude's picture and video checks")
     a = ap.parse_args()
     with open(os.path.join(ROOT, a.config)) as f:
@@ -587,6 +653,9 @@ def main() -> int:
     data = load_state(state_path)
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
 
+    if a.dry_run and a.start and data["queue"]:
+        k = a.start % len(data["queue"])
+        data["queue"] = data["queue"][k:] + data["queue"][:k]
     made = 0
     tries = 0
     while made < a.count and tries < a.count + 2:
