@@ -722,7 +722,8 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
          f"white sports crop top and an open pink hoodie, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
          "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
-         "premise. Small stylistic things are fine. ok=false only for real problems; list them.")
+         "premise. Small stylistic things are fine (the banner may word the premise differently, overlay chips "
+         "may move). ok=false only for real problems a viewer would notice; list them.")
     resp = anthropic.Anthropic().messages.parse(
         model=cfg.get("check_model", cfg["writer_model"]), max_tokens=600,
         messages=[{"role": "user", "content": frames + [{"type": "text", "text": q}]}],
