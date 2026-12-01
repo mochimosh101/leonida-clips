@@ -1,162 +1,6 @@
 {
   "queue": [
     {
-      "series": "Historia",
-      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "on_screen_hook": "¿Un mundo sin perros?",
-      "hook": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Los primeros cazadores perderían a su mejor guardián nocturno.",
-          "image_prompt": "Photorealistic vertical image of a prehistoric campfire at night in a forest, silhouettes of people around it seen from a distance, no dogs, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Sin pastores de cuatro patas, cuidar rebaños sería un caos.",
-          "image_prompt": "Photorealistic vertical image of a scattered flock of sheep running across green hills under a cloudy sky, chaotic scene, no text",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y hoy, millones de sofás estarían vacíos y sin pelos.",
-          "image_prompt": "Photorealistic vertical image of an empty cozy living room sofa with a lonely dog leash on it, warm afternoon light, no text",
-          "mood": "smirk"
-        }
-      ],
-      "fact": "Dato real: el perro fue el primer animal domesticado por humanos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Perro o gato? Cuéntame en comentarios.",
-      "ending_style": "E1",
-      "title": "¿Y si nunca hubiéramos domesticado al perro?",
-      "description": "El perro fue nuestro primer animal domesticado. Sin él, la historia humana habría sido muy distinta.",
-      "tags": [
-        "perros",
-        "historia",
-        "domesticación",
-        "prehistoria",
-        "animales",
-        "y si",
-        "mejor amigo del hombre"
-      ]
-    },
-    {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "24 horas sin internet",
-      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
-          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
-          "mood": "shock"
-        },
-        {
-          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
-          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
-          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
-          "mood": "listen"
-        }
-      ],
-      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si internet se apagara un día?",
-      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
-      "tags": [
-        "internet",
-        "apagón",
-        "tecnología",
-        "cables submarinos",
-        "un día sin internet",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
-      "series": "Cotidiano",
-      "premise": "¿Y si no existieran los espejos?",
-      "on_screen_hook": "¿Un mundo sin espejos?",
-      "hook": "Crees que conoces tu cara, pero sin espejos...",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Solo te verías en charcos, cucharas y ventanas.",
-          "image_prompt": "Photorealistic vertical image of a rain puddle on a city street reflecting a blurry silhouette and the sky, moody evening light, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Las fotos serían tu única pista de cómo eres.",
-          "image_prompt": "Photorealistic vertical image of an old film camera resting on a wooden table in soft window light, nostalgic mood, no text",
-          "mood": "listen"
-        },
-        {
-          "line": "Y lo raro: te sorprendería tu propia cara al verla.",
-          "image_prompt": "Photorealistic vertical image of a person seen from behind looking at their faint reflection in a dark window at night, mysterious mood, no text",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: los bebés se reconocen en el espejo hacia los dos años.",
-      "fact_mood": "think",
-      "ending": "¿Te reconocerías en la calle? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si no existieran los espejos?",
-      "description": "Sin espejos, casi no sabrías cómo es tu cara. Hasta los bebés tardan cerca de dos años en reconocerse.",
-      "tags": [
-        "espejos",
-        "reflejo",
-        "cotidiano",
-        "bebés",
-        "psicología",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
-      "series": "Espacio",
-      "premise": "¿Y si la Tierra tuviera anillos como Saturno?",
-      "on_screen_hook": "¿La Tierra con anillos?",
-      "hook": "Si la Tierra tuviera anillos, el cielo sería otro.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Verías un arco brillante cruzando el cielo de día.",
-          "image_prompt": "Photorealistic vertical image of a wide desert landscape under a blue sky with a giant pale planetary ring arc stretching across the sky, surreal, no text",
-          "mood": "mindblown"
-        },
-        {
-          "line": "De noche, brillaría tanto que casi no harían falta faroles.",
-          "image_prompt": "Photorealistic vertical image of a quiet village at night lit by a glowing ring arc in the starry sky, silver light on rooftops, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y su sombra enfriaría regiones enteras durante meses.",
-          "image_prompt": "Photorealistic vertical image of a snowy landscape under a dim sky with a huge dark ring shadow band across the horizon, cold atmosphere, no text",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: los anillos de Saturno son casi todo hielo de agua.",
-      "fact_mood": "mindblown",
-      "ending": "¿Los querrías en tu cielo? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si la Tierra tuviera anillos?",
-      "description": "Unos anillos como los de Saturno harían el cielo espectacular, pero también cambiarían el clima. Y los de Saturno son casi puro hielo.",
-      "tags": [
-        "anillos",
-        "saturno",
-        "tierra con anillos",
-        "espacio",
-        "astronomía",
-        "y si",
-        "cielo"
-      ]
-    },
-    {
       "series": "Espacio",
       "premise": "¿Y si pudieras escuchar el Sol?",
       "on_screen_hook": "¿Y si oyeras el Sol?",
@@ -310,6 +154,162 @@
         "y si",
         "océano",
         "ciencia"
+      ]
+    },
+    {
+      "series": "Historia",
+      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
+      "on_screen_hook": "¿Un mundo sin perros?",
+      "hook": "¿Y si nadie hubiera domesticado nunca al perro?",
+      "hook_style": "H1",
+      "beats": [
+        {
+          "line": "Los primeros cazadores perderían a su mejor guardián nocturno.",
+          "image_prompt": "Photorealistic vertical image of a prehistoric campfire at night in a forest, silhouettes of people around it seen from a distance, no dogs, no text",
+          "mood": "think"
+        },
+        {
+          "line": "Sin pastores de cuatro patas, cuidar rebaños sería un caos.",
+          "image_prompt": "Photorealistic vertical image of a scattered flock of sheep running across green hills under a cloudy sky, chaotic scene, no text",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y hoy, millones de sofás estarían vacíos y sin pelos.",
+          "image_prompt": "Photorealistic vertical image of an empty cozy living room sofa with a lonely dog leash on it, warm afternoon light, no text",
+          "mood": "smirk"
+        }
+      ],
+      "fact": "Dato real: el perro fue el primer animal domesticado por humanos.",
+      "fact_mood": "mindblown",
+      "ending": "¿Perro o gato? Cuéntame en comentarios.",
+      "ending_style": "E1",
+      "title": "¿Y si nunca hubiéramos domesticado al perro?",
+      "description": "El perro fue nuestro primer animal domesticado. Sin él, la historia humana habría sido muy distinta.",
+      "tags": [
+        "perros",
+        "historia",
+        "domesticación",
+        "prehistoria",
+        "animales",
+        "y si",
+        "mejor amigo del hombre"
+      ]
+    },
+    {
+      "series": "Tecnología",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "on_screen_hook": "24 horas sin internet",
+      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
+      "hook_style": "H4",
+      "beats": [
+        {
+          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
+          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
+          "mood": "shock"
+        },
+        {
+          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
+          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
+          "mood": "smirk"
+        },
+        {
+          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
+          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
+          "mood": "listen"
+        }
+      ],
+      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
+      "fact_mood": "mindblown",
+      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
+      "ending_style": "E3",
+      "title": "¿Qué pasaría si internet se apagara un día?",
+      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
+      "tags": [
+        "internet",
+        "apagón",
+        "tecnología",
+        "cables submarinos",
+        "un día sin internet",
+        "y si",
+        "curiosidades"
+      ]
+    },
+    {
+      "series": "Cotidiano",
+      "premise": "¿Y si no existieran los espejos?",
+      "on_screen_hook": "¿Un mundo sin espejos?",
+      "hook": "Crees que conoces tu cara, pero sin espejos...",
+      "hook_style": "H3",
+      "beats": [
+        {
+          "line": "Solo te verías en charcos, cucharas y ventanas.",
+          "image_prompt": "Photorealistic vertical image of a rain puddle on a city street reflecting a blurry silhouette and the sky, moody evening light, no text",
+          "mood": "think"
+        },
+        {
+          "line": "Las fotos serían tu única pista de cómo eres.",
+          "image_prompt": "Photorealistic vertical image of an old film camera resting on a wooden table in soft window light, nostalgic mood, no text",
+          "mood": "listen"
+        },
+        {
+          "line": "Y lo raro: te sorprendería tu propia cara al verla.",
+          "image_prompt": "Photorealistic vertical image of a person seen from behind looking at their faint reflection in a dark window at night, mysterious mood, no text",
+          "mood": "mindblown"
+        }
+      ],
+      "fact": "Dato real: los bebés se reconocen en el espejo hacia los dos años.",
+      "fact_mood": "think",
+      "ending": "¿Te reconocerías en la calle? Comenta.",
+      "ending_style": "E1",
+      "title": "¿Y si no existieran los espejos?",
+      "description": "Sin espejos, casi no sabrías cómo es tu cara. Hasta los bebés tardan cerca de dos años en reconocerse.",
+      "tags": [
+        "espejos",
+        "reflejo",
+        "cotidiano",
+        "bebés",
+        "psicología",
+        "y si",
+        "curiosidades"
+      ]
+    },
+    {
+      "series": "Espacio",
+      "premise": "¿Y si la Tierra tuviera anillos como Saturno?",
+      "on_screen_hook": "¿La Tierra con anillos?",
+      "hook": "Si la Tierra tuviera anillos, el cielo sería otro.",
+      "hook_style": "H2",
+      "beats": [
+        {
+          "line": "Verías un arco brillante cruzando el cielo de día.",
+          "image_prompt": "Photorealistic vertical image of a wide desert landscape under a blue sky with a giant pale planetary ring arc stretching across the sky, surreal, no text",
+          "mood": "mindblown"
+        },
+        {
+          "line": "De noche, brillaría tanto que casi no harían falta faroles.",
+          "image_prompt": "Photorealistic vertical image of a quiet village at night lit by a glowing ring arc in the starry sky, silver light on rooftops, no text",
+          "mood": "smirk"
+        },
+        {
+          "line": "Y su sombra enfriaría regiones enteras durante meses.",
+          "image_prompt": "Photorealistic vertical image of a snowy landscape under a dim sky with a huge dark ring shadow band across the horizon, cold atmosphere, no text",
+          "mood": "shock"
+        }
+      ],
+      "fact": "Dato real: los anillos de Saturno son casi todo hielo de agua.",
+      "fact_mood": "mindblown",
+      "ending": "¿Los querrías en tu cielo? Comenta.",
+      "ending_style": "E1",
+      "title": "¿Y si la Tierra tuviera anillos?",
+      "description": "Unos anillos como los de Saturno harían el cielo espectacular, pero también cambiarían el clima. Y los de Saturno son casi puro hielo.",
+      "tags": [
+        "anillos",
+        "saturno",
+        "tierra con anillos",
+        "espacio",
+        "astronomía",
+        "y si",
+        "cielo"
       ]
     }
   ],
