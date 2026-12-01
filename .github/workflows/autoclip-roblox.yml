@@ -8,7 +8,7 @@ on:
     - cron: "41 16,18,20,22,0,2,4 * * *"
   push:
     branches: ["claude/**"]
-    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py"]
+    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py", "requirements.txt"]
   workflow_dispatch:
     inputs:
       dry_run:
