@@ -49,6 +49,9 @@ jobs:
           YOUTUBE_CLIENT_ID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
           YOUTUBE_CLIENT_SECRET_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
           YOUTUBE_REFRESH_TOKEN_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          YOUTUBE_CLIENT_ID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          YOUTUBE_CLIENT_SECRET_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+          YOUTUBE_REFRESH_TOKEN_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
         run: |
           export RUNS_JSON="$(gh api "repos/${{ github.repository }}/actions/runs?per_page=100" --jq '[.workflow_runs[] | {name, status, conclusion, updated_at}]')"
           python scripts/social_stats.py data/social.json data/history.json

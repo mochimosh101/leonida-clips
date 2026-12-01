@@ -18,6 +18,7 @@ CHANNELS = [  # key, secret suffix, workflow name
     ("facts", "_FACTS", "Split-screen facts Shorts"),
     ("sonia", "_SONIA", "Sonia ¿Y si...? Shorts"),
     ("trade", "_TRADE", "Rico trading Shorts"),
+    ("roblox", "_ROBLOX", "Auto-clip Roblox Shorts (Spawn Point)"),
 ]
 OUT, HIST = sys.argv[1], sys.argv[2]
 now = dt.datetime.now(dt.timezone.utc)
