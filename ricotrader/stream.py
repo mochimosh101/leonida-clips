@@ -386,6 +386,7 @@ def pop(img, v, p, y):
     if v.get("count"):                    # live P&L ticking up like the app's position card
         a, b = v["count"]
         val = a + (b - a) * R.ease((p - 0.05) / 0.45)
+        val = round(val) or 0
         text = ("+$" if val >= 0 else "-$") + f"{abs(val):.0f}"
     size = int(130 * (0.7 + 0.3 * k) + 14 * max(0.0, 1 - abs(p - 0.1) / 0.1))
     d.text((W // 2, y), text, font=font("black", size), fill=col, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
@@ -430,6 +431,7 @@ def pnl_card(img, v, p, y0):
     y = y0 + (1 - k) * 40
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
+    cur = round(cur) or 0             # never show "-$0"
     col = GREEN if cur >= 0 else RED
     d.rounded_rectangle([x0, y, x1, y + h], radius=22, fill=(12, 15, 24, int(230 * k)), outline=col + (int(255 * k),), width=4)
     d.text((x0 + 24, y + 30), v.get("label", "POSITION"), font=font("bold", 24), fill=(200, 205, 225, int(255 * k)), anchor="lm")
@@ -499,6 +501,7 @@ def day_chip(img, ep, scenes, si, p, y):
         a, b = when[1], when[1] + 0.12
         shown = prev + (total - prev) * R.ease((p - a) / max(0.01, b - a))
     d = ImageDraw.Draw(img)
+    shown = round(shown) or 0
     col = GREEN if shown >= 0 else RED
     x1 = W - 30
     d.rounded_rectangle([x1 - 330, y, x1, y + 96], radius=20, fill=(12, 15, 24), outline=col, width=4)
