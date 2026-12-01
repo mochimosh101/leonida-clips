@@ -21,7 +21,7 @@ CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
 BASE_POST = "93c32645-4226-462e-8574-fd7be2932655"   # grok.com post of Sonia's look (sports crop top, pink hoodie)
 W, H, FPS = 1080, 1920, 30
-MAX_WORDS = 21          # what she can say in a 10 s clip after a ~2 s natural start
+MAX_WORDS = 9           # quiet style: one short line per spoken clip
 
 # calm, natural openings so no two clips start the same way (Rica lesson: never the same pose/smile)
 OPENERS = [
@@ -45,27 +45,24 @@ def slug(text: str) -> str:
 
 
 def parts(ep) -> list[tuple[str, str, int]]:
-    """(key, full line, words in the first half) for the 3 clips."""
-    b = ep.beats
-    out = []
-    for k, first, second in (("a", ep.hook, b[0].line), ("b", b[1].line, b[2].line), ("c", ep.fact, ep.ending)):
-        out.append((k, f"{first.strip()} {second.strip()}", len(first.split())))
-    return out
+    """Quiet style (Mochi, Dec 1: "talk barely like Rica, keep the mystery"): she only says the hook (a)
+    and the last line (c). The beats and the fact are on-screen text over pictures and silent reactions."""
+    return [("a", ep.hook.strip(), 0), ("c", ep.ending.strip(), 0)]
 
 
 def clip_name(ep_dict: dict, k: str) -> str:
     takes = ep_dict.get("takes", {}).get(k, 0)
-    return f"sonia-say-{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
+    return f"sonia-q-{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
 
 
 def prompt_for(line: str, k: str, seed: str) -> str:
     rnd = random.Random(seed + k)
     opener = rnd.choice(OPENERS)
-    tone = {"a": "curious and a little playful, like she is about to tell a friend something wild",
-            "b": "animated but natural, telling the story, small hand gestures",
+    tone = {"a": "low and intriguing, like a secret, a little playful",
             "c": "calm and confident, a slight smile at the end"}[k]
-    return (f"Static webcam shot, camera never moves. {opener} and talks naturally like a relaxed streamer, {tone}. "
-            "Small natural head movements, normal blinking, no exaggerated faces, no big gestures. "
+    return (f"Static webcam shot, camera never moves. {opener} and after about two seconds says one short line, {tone}. "
+            "Small natural head movements, normal blinking, no exaggerated faces, no big gestures; after the line "
+            "she stays quiet with a small natural expression. "
             f"She speaks Spanish with a Mexican accent. She says exactly: \"{line}\" No music, just her voice.")
 
 
@@ -148,14 +145,14 @@ _ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv
         "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "160k"]
 
 
-def seg_full(clip: str, ss: float, d: float, out: str, push: float = 1.0) -> None:
+def seg_full(clip: str, ss: float, d: float, out: str, push: float = 1.0, vol: float = 1.0) -> None:
     vf = (f"scale={int(W * push)}:{int(H * push)}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
           "tpad=stop_mode=clone:stop_duration=2")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.3f}", "-i", clip, "-t", f"{d:.3f}",
-                    "-vf", vf, "-af", "apad", "-t", f"{d:.3f}", *_ENC, out], check=True)
+                    "-vf", vf, "-af", f"volume={vol},apad", "-t", f"{d:.3f}", *_ENC, out], check=True)
 
 
-def seg_pip(img: str, clip: str, ss: float, d: float, out: str) -> None:
+def seg_pip(img: str, clip: str, ss: float, d: float, out: str, vol: float = 1.0) -> None:
     big_w, big_h = int(W * 1.14), int(H * 1.14)
     direction = random.choice(["lr", "rl", "tb", "bt"])
     x, y = {"lr": (f"(iw-ow)*t/{d:.3f}", "(ih-oh)/2"), "rl": (f"(iw-ow)*(1-t/{d:.3f})", "(ih-oh)/2"),
@@ -166,7 +163,22 @@ def seg_pip(img: str, clip: str, ss: float, d: float, out: str) -> None:
           f"crop={W}:{H}:x='{x}':y='{y}'[bg];"
           f"[1:v]scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},"
           f"tpad=stop_mode=clone:stop_duration=2,pad={pw + 12}:{ph + 12}:6:6:color=0xFF4FA3,setsar=1,fps={FPS}[pip];"
-          f"[bg][pip]overlay={px - 6}:{py - 6}:shortest=0[v];[1:a]apad[a]")
+          f"[bg][pip]overlay={px - 6}:{py - 6}:shortest=0[v];[1:a]volume={vol},apad[a]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", img,
                     "-ss", f"{ss:.3f}", "-i", clip, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
                     "-t", f"{d:.3f}", *_ENC, out], check=True)
+
+
+IDLE = ["idle-phone.mp4", "idle-coffee.mp4", "idle-listen.mp4", "idle-smirk.mp4"]
+
+
+def make_bed(path: str, dur: float) -> str:
+    """Soft ambient pad (made here, no licensing): a slow minor-7 chord, gently pulsing, low in the mix."""
+    notes = [220.0, 261.63, 329.63, 392.0, 110.0]
+    expr = "+".join(f"0.18*sin(2*PI*{f}*t)" for f in notes)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                    f"aevalsrc='({expr})*(0.75+0.25*sin(2*PI*0.25*t))':s=48000:d={dur + 1:.2f}",
+                    "-af", f"lowpass=f=1200,aecho=0.8:0.7:60|120:0.3|0.2,afade=t=in:d=1,"
+                           f"afade=t=out:st={max(0, dur - 1.2):.2f}:d=1.2,volume=0.5",
+                    "-ac", "2", path], check=True)
+    return path
