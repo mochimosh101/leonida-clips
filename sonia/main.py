@@ -59,7 +59,7 @@ class Beat(BaseModel):
     line: str = Field(description="What Sonia says over this picture: 12 to 24 words, Spanish")
     image_prompt: str = Field(description="English prompt for ONE photo-real picture of this moment of the "
                                           "scenario, vertical, no text or letters in the picture, no real "
-                                          "people's faces, nothing gory or sexual")
+                                          "people's faces, nothing gory or sexual. Keep it simple: one clear subject; avoid close-up hands, signs, screens, maps, books and clock faces (AI pictures garble them)")
     mood: str = Field(description="Sonia's reaction while this plays: shock, think, mindblown, smirk, yikes, listen")
 
 
@@ -309,6 +309,9 @@ SCENES = os.path.join(ROOT, "sonia", "scenes")
 class ImgOK(BaseModel):
     ok: bool = Field(description="true only if the picture is usable as-is")
     reason: str
+    better_prompt: str = Field(default="", description="if not ok: a simpler English picture prompt for the same "
+                               "moment that avoids what went wrong (no hands, no readable text, signs, screens, "
+                               "maps or clock numbers; one clear subject)")
 
 
 def _oidc_token() -> str | None:
@@ -329,9 +332,10 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
     tok = _oidc_token() if url else None
     if not tok:
         return None
-    prompt = (f"{beat.image_prompt}. Photorealistic, cinematic lighting, vivid, sharp detail, vertical composition, "
-              "family friendly. No text, no letters, no logos, no watermark.")
-    for attempt in range(2):
+    style = (". Photorealistic, cinematic lighting, vivid colors, sharp detail, one clear subject, family friendly. "
+             "No people's hands or fingers in close-up, no text, no letters, no signs, no logos, no watermark.")
+    prompt = beat.image_prompt + style
+    for attempt in range(3):
         try:
             r = requests.post(url, json={"prompt": prompt, "steps": 8},
                               headers={"Authorization": f"Bearer {tok}"}, timeout=120)
@@ -351,10 +355,13 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
             resp = anthropic.Anthropic().messages.parse(
                 model=cfg.get("check_model", cfg["writer_model"]), max_tokens=300,
                 messages=[{"role": "user", "content": [_b64(out), {"type": "text", "text":
-                    "This picture will illustrate one moment of a family-friendly Spanish 'what if' Short. "
-                    f"Moment: {beat.image_prompt}. Narration: {beat.line}. Is it usable? Say no if it has "
-                    "gibberish text or letters, warped faces or hands, melted or broken objects, obvious AI "
-                    "glitches, anything sexual, gory or disturbing, or if it doesn't show the moment."}]}],
+                    "This picture will illustrate one moment of a family-friendly Spanish 'what if' Short "
+                    "(shown for about 3 seconds behind captions, with a slow pan). "
+                    f"Moment: {beat.image_prompt}. Narration: {beat.line}. Is it usable? It only needs to fit "
+                    "the idea of the moment; ignore that it is square and ignore small missing details. Say no "
+                    "only for: clearly visible gibberish text or letters, warped or extra faces, hands or limbs, "
+                    "melted or broken objects, anything sexual, gory or disturbing, or a picture unrelated to "
+                    "the moment. If no, write better_prompt."}]}],
                 output_format=ImgOK)
             v = resp.parsed_output
         except Exception as e:  # noqa: BLE001
@@ -364,6 +371,9 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
             print(f"scene {i}: made picture ok - {v.reason}")
             return out
         print(f"scene {i}: made picture rejected ({v.reason if v else 'no answer'})")
+        if v and v.better_prompt:
+            prompt = v.better_prompt + style
+            print(f"scene {i}: retrying with: {v.better_prompt[:160]}")
     return None
 
 
