@@ -6,6 +6,8 @@ on:
     # GitHub starts scheduled runs late, so it wakes several times and posts only if the last Sonia Short is 6+ h old.
     - cron: "17 18,19,20 * * *"
     - cron: "17 1,2,3 * * *"
+    # daily: top up the episode queue and list the speaking clips the grok.com session should make
+    - cron: "5 14 * * *"
   push:
     branches: ["claude/**"]
     paths: ["sonia/**", "config.sonia.yaml", ".github/workflows/sonia.yml"]
@@ -18,6 +20,10 @@ on:
       count:
         description: "How many Shorts to make"
         default: "1"
+      jobs:
+        description: "Only top up the queue and list Sonia's speaking clips to make"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -53,7 +59,7 @@ jobs:
           fc-cache -f >/dev/null; fc-list | grep -ci montserrat || true
 
       - name: Install Python deps
-        run: pip install anthropic pydantic pyyaml requests edge-tts google-api-python-client google-auth
+        run: pip install anthropic pydantic pyyaml requests edge-tts google-api-python-client google-auth faster-whisper "av>=15,<17"
 
       - name: Make (and post) the next Sonia Short
         env:
@@ -62,6 +68,9 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
         run: |
+          if [ "${{ inputs.jobs }}" = "true" ] || [ "${{ github.event.schedule }}" = "5 14 * * *" ]; then
+            python -m sonia.main --jobs; exit 0
+          fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             python - <<'PY' || { echo "Not time for a new Sonia Short yet; skipping."; exit 0; }
           import json, datetime as dt, sys
@@ -94,7 +103,8 @@ jobs:
         if: github.event_name == 'push'
         run: |
           mkdir -p previews && cp out/sonia-*.mp4 previews/ 2>/dev/null || exit 0
-          [ -f state/sonia.json ] && git add state/sonia.json   # keep written scripts so they aren't paid for twice
+          [ -f state/sonia.json ] && git add state/sonia.json
+          [ -f state/sonia-jobs.json ] && git add state/sonia-jobs.json   # keep written scripts so they aren't paid for twice
           git config user.name "autoclip-bot"
           git config user.email "autoclip-bot@users.noreply.github.com"
           git add previews && git commit -m "Sonia preview" && git pull --rebase -X theirs origin ${{ github.ref_name }} && git push

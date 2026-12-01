@@ -8,6 +8,9 @@ image_maker_url: "https://sonia-img.potato-mosh.workers.dev"
 image_steps: 6                       # ~230 free neurons per picture; free allowance is 10k a day
 check_model: "claude-sonnet-5-5"     # looks at each picture and the finished Short before posting
 episodes_per_batch: 8
+# v2 (Dec 1): Sonia says each episode herself in 3 grok.com clips (sonia/say.py); no TTS voice, no stock reactions
+mode: "say"
+clips_ahead: 4                     # keep speaking clips ready for this many queued episodes
 
 voice:                               # free Microsoft Edge voice (warm Latin American Spanish)
   edge_voice: "es-MX-DaliaNeural"
