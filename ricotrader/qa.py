@@ -160,9 +160,12 @@ def ai_review(ep, mp4, n=12):
     script = " ".join(sc.get("say", "") for sc in ep["scenes"])
     content.append({"type": "text", "text": REVIEW_PROMPT.format(script=script)})
     msg = anthropic.Anthropic().messages.create(model=os.environ.get("RICA_REVIEW_MODEL", "claude-sonnet-5-5"),
-                                                max_tokens=700, messages=[{"role": "user", "content": content}])
+                                                max_tokens=900, messages=[{"role": "user", "content": content}])
     txt = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-    data = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+    m = re.search(r"\{.*\}", txt, re.S)
+    if not m:
+        raise ValueError(f"reviewer gave no JSON (stop={msg.stop_reason}): {txt[:300]!r}")
+    data = json.loads(m.group(0))
     return int(data.get("score", 0)), [str(x) for x in data.get("issues", [])], str(data.get("summary", ""))
 
 
