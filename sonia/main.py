@@ -21,6 +21,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -486,6 +487,22 @@ def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")").strip()
 
 
+def _plain(t: str) -> str:
+    return re.sub(r"\{[^}]*\}", "", t)
+
+
+def _wrap(toks: list[str], width: int = 18) -> list[int]:
+    """Indexes where a new line starts when the words are wrapped at about width characters."""
+    breaks, n = [], 0
+    for j, w in enumerate(toks):
+        if n and n + len(w) + 1 > width:
+            breaks.append(j)
+            n = len(w)
+        else:
+            n = n + len(w) + (1 if n else 0)
+    return breaks
+
+
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
     head = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
@@ -495,6 +512,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         "MarginR, MarginV, Encoding",
         f"Style: Word,Montserrat Black,96,{WHITE},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1",
         f"Style: Hot,Montserrat Black,96,{PINK},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1",
+        f"Style: Line,Montserrat Black,72,{WHITE},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1",
         f"Style: Banner,Montserrat Black,78,&H00FFFFFF,&H00FFFFFF,&H00A34FFF,&H00A34FFF,-1,0,0,0,100,100,0,0,3,22,0,8,70,70,230,1",
         f"Style: Chip,Montserrat ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00A34FFF,&H00A34FFF,-1,0,0,0,100,100,0,0,3,12,0,7,50,50,120,1",
         f"Style: Tag,Montserrat SemiBold,30,&H40FFFFFF,&H40FFFFFF,&H64000000,&H64000000,0,0,0,0,100,100,0,0,3,8,0,9,50,50,126,1",
@@ -509,11 +527,34 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
               f"{{\\fad(0,200)\\fscx110\\fscy110\\t(0,150,\\fscx100\\fscy100)}}{_esc(ep.on_screen_hook.upper())}")
     for s in segs:
         if s["kind"] == "fact":
+            n_lines = 1 + len(_wrap([w for _, _, w in s["words"]])) if s.get("mood") == "silent" else 1
+            tag_y = 1205 if s.get("mood") != "silent" else int(1330 - n_lines * 43 - 20)
             ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(s['start'] + s['dur'])},Fact,,0,0,0,,"
-                      f"{{\\fad(150,0)\\an5\\pos(540,1205)}}DATO REAL")
+                      f"{{\\fad(150,0)\\an5\\pos(540,{tag_y})}}DATO REAL")
         # where the words pop: over the picture on scenes, below Sonia's face when she's full screen
         ypos = 760 if s["kind"] == "scene" else 1330
         words = s["words"]
+        if s.get("mood") == "silent":
+            # she says nothing here: the line builds up on screen as a readable block, then holds
+            toks = [_esc(w).upper() for _, _, w in words]
+            reveal = min(0.16, s["dur"] * 0.45 / max(1, len(toks)))
+            for i in range(len(toks)):
+                st = s["start"] + 0.15 + i * reveal
+                en = s["start"] + 0.15 + (i + 1) * reveal if i + 1 < len(toks) else s["start"] + s["dur"]
+                breaks = _wrap(toks)
+                lines, cur = [], ""
+                for j, w in enumerate(toks):
+                    piece = (f"{{\\c&HA34FFF&}}{w}{{\\c&HFFFFFF&}}" if any(ch.isdigit() for ch in w) else w)
+                    if j > i:
+                        piece = f"{{\\alpha&HFF&}}{w}{{\\alpha&H00&}}"
+                    if j in breaks:
+                        lines.append(cur)
+                        cur = piece
+                    else:
+                        cur = (cur + " " + piece) if cur else piece
+                lines.append(cur)
+                ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},Line,,0,0,0,,{{\\an5\\pos(540,{ypos})}}" + "\\N".join(lines))
+            continue
         for i, (a, b, w) in enumerate(words):
             nxt = words[i + 1][0] if i + 1 < len(words) else b + 0.35
             st, en = s["start"] + a, s["start"] + min(max(b, nxt), s["dur"])
@@ -651,7 +692,7 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
     def silent(kind, text, n, lo, hi, per_word, beat=None):
         d = max(lo, min(hi, 1.0 + per_word * len(text.split())))
         clip = idles[n % len(idles)]
-        ss = random.uniform(0.6, max(0.7, probe(clip) - d - 0.2))
+        ss = random.uniform(2.0, max(2.1, probe(clip) - d - 0.2))   # skip the opening (props pop in there)
         toks = text.split()
         step = (d - 0.4) / max(1, len(toks))
         words = [(0.2 + i * step, 0.2 + (i + 1) * step, t) for i, t in enumerate(toks)]
@@ -662,7 +703,7 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
     plan.append(spoken("a", "hook"))
     for n, b in enumerate(ep.beats[:3]):
         plan.append(silent("scene", b.line, n, 2.6, 4.2, 0.32, beat=b))
-    plan.append(silent("fact", ep.fact, 3, 3.4, 5.6, 0.30))
+    plan.append(silent("fact", re.sub(r"^\s*dato real\s*:\s*", "", ep.fact, flags=re.I), 3, 3.4, 5.6, 0.30))
     plan.append(spoken("c", "end"))
 
     t = 0.0
