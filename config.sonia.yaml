@@ -12,8 +12,9 @@ voice:                               # free Microsoft Edge voice (warm Latin Ame
   edge_pitch: "+0Hz"
   fallback_voices: ["es-US-PalomaNeural", "es-MX-DaliaNeural", "es-CO-SalomeNeural"]
 
-# Sonia is a realistic AI person, so YouTube's altered/synthetic label is on (pending Mochi's final word).
-synthetic_label: true
+# Mochi 2026-12-01: "Just don't put AI" -> YouTube AI label OFF and no on-screen AI tag (same as Rica's label choice).
+# One plain line in the description still says Sonia is an AI presenter (policy safety net).
+synthetic_label: false
 
 youtube:
   privacy_status: "public"

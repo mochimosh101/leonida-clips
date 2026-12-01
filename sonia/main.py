@@ -24,7 +24,6 @@ import random
 import subprocess
 import sys
 import tempfile
-import urllib.parse
 
 import requests
 import yaml
@@ -185,21 +184,8 @@ def probe(path: str) -> float:
 
 # ---------- pictures ----------
 
-def fetch_image(prompt: str, out: str, seed: int) -> bool:
-    style = ", photorealistic, cinematic lighting, highly detailed, vertical composition, no text, no letters, no watermark"
-    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:600] + style) +
-           f"?width=768&height=1365&nologo=true&private=true&model=flux&seed={seed}")
-    for _ in range(2):
-        try:
-            r = requests.get(url, timeout=120)
-            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 20000:
-                with open(out, "wb") as f:
-                    f.write(r.content)
-                return True
-            print(f"image service answered {r.status_code} ({len(r.content)} bytes)")
-        except requests.RequestException as e:
-            print(f"image service error: {type(e).__name__}")
-    return False
+OPENVERSE = "https://api.openverse.org/v1/images/"
+UA = {"User-Agent": "sonia-shorts-bot/1.0 (automated YouTube Shorts maker)"}
 
 
 def _b64(path: str) -> dict:
@@ -208,44 +194,116 @@ def _b64(path: str) -> dict:
     return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
 
 
-class Verdict(BaseModel):
-    ok: bool
+class Queries(BaseModel):
+    queries: list[str] = Field(description="2 or 3 short English photo-search queries, 1 to 4 words each, most specific first")
+
+
+class Pick(BaseModel):
+    index: int = Field(description="Number of the best photo, or -1 if none fits")
     reason: str
 
 
-def check_image(cfg: dict, path: str, prompt: str) -> Verdict:
-    """Claude looks at a scenario picture before it goes in a Short."""
+def _queries(cfg: dict, beat: Beat) -> list[str]:
     import anthropic
-    small = path + ".check.jpg"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", "scale=432:-2", small], check=True)
-    q = ("This picture will illustrate a family-friendly Spanish 'what if' YouTube Short. Intended scene: "
-         f"\"{prompt}\". Reject it (ok=false) if it: doesn't clearly show that scene, has garbled text or letters, "
-         "deformed bodies/hands/faces, looks like obvious AI mush, shows nudity, sexual content, gore, or a "
-         "recognizable real person. Otherwise ok=true. Give a short reason.")
     resp = anthropic.Anthropic().messages.parse(
-        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=400,
-        messages=[{"role": "user", "content": [_b64(small), {"type": "text", "text": q}]}],
-        output_format=Verdict,
+        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=300,
+        messages=[{"role": "user", "content":
+                   "Give stock-photo search queries for a real photo that would illustrate this moment of a "
+                   f"'what if' video. Scene idea: {beat.image_prompt}. Sonia says: {beat.line}"}],
+        output_format=Queries,
     )
-    return resp.parsed_output or Verdict(ok=False, reason="no answer")
+    return (resp.parsed_output.queries if resp.parsed_output else [])[:3]
 
 
-def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str | None:
-    for attempt in range(3):
-        out = os.path.join(work, f"scene{i}-{attempt}.jpg")
-        if not fetch_image(beat.image_prompt, out, random.randrange(10**7)):
-            return None
-        if not use_check:
-            return out
+def _search(q: str) -> list[dict]:
+    try:
+        r = requests.get(OPENVERSE, headers=UA, timeout=40, params={
+            "q": q, "license": "cc0,pdm,by", "page_size": 20, "mature": "false"})
+        if r.status_code != 200:
+            print(f"photo search answered {r.status_code}")
+            return []
+        res = r.json().get("results", [])
+    except (requests.RequestException, ValueError) as e:
+        print(f"photo search error: {type(e).__name__}")
+        return []
+    # big enough to fill a vertical screen after a slow pan
+    return [x for x in res if (x.get("height") or 0) >= 700 and (x.get("width") or 0) >= 700][:8]
+
+
+def _get(url: str, out: str, min_bytes: int = 8000) -> bool:
+    try:
+        r = requests.get(url, headers=UA, timeout=60)
+        if r.status_code == 200 and len(r.content) >= min_bytes:
+            tmp = out + ".raw"
+            with open(tmp, "wb") as f:
+                f.write(r.content)
+            p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-frames:v", "1",
+                                "-vf", "scale='min(2400,iw)':-2", out], capture_output=True)
+            os.remove(tmp)
+            return p.returncode == 0 and os.path.exists(out)
+    except requests.RequestException:
+        pass
+    return False
+
+
+def find_photo(cfg: dict, beat: Beat, work: str, i: int, used: set[str]) -> tuple[str, dict] | None:
+    """A real, freely licensed photo (Openverse: CC0 / public domain / CC BY) chosen by Claude."""
+    import anthropic
+    try:
+        queries = _queries(cfg, beat)
+    except Exception as e:  # noqa: BLE001
+        print(f"query writing failed ({type(e).__name__})")
+        queries = []
+    for q in queries:
+        cands = [c for c in _search(q) if c.get("id") not in used]
+        thumbs, keep = [], []
+        for k, c in enumerate(cands):
+            tp = os.path.join(work, f"th{i}-{len(keep)}.jpg")
+            if _get(c.get("thumbnail") or c["url"], tp, 2000):
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tp, "-vf", "scale=320:-2", tp + ".s.jpg"])
+                thumbs.append(tp + ".s.jpg")
+                keep.append(c)
+        if not keep:
+            continue
+        content = []
+        for k, tp in enumerate(thumbs):
+            content += [{"type": "text", "text": f"Photo {k}:"}, _b64(tp)]
+        content.append({"type": "text", "text":
+                        "Pick the photo that best illustrates this moment of a family-friendly Spanish 'what if' "
+                        f"Short. Moment: {beat.image_prompt}. Narration: {beat.line}. It will fill a vertical phone "
+                        "screen with a slow pan, so prefer clear, striking, high-quality photos. Reject (-1) if none "
+                        "fits. Never pick: photos with big text/logos/watermarks, recognizable people's faces as the "
+                        "subject, anything sexual, gory or disturbing, diagrams, screenshots or low-quality images."})
         try:
-            v = check_image(cfg, out, beat.image_prompt)
+            resp = anthropic.Anthropic().messages.parse(
+                model=cfg.get("check_model", cfg["writer_model"]), max_tokens=300,
+                messages=[{"role": "user", "content": content}], output_format=Pick)
+            pick = resp.parsed_output
         except Exception as e:  # noqa: BLE001
-            print(f"image check failed to run ({type(e).__name__}); using picture")
-            return out
-        print(f"scene {i} try {attempt + 1}: {'OK' if v.ok else 'rejected'} - {v.reason}")
-        if v.ok:
-            return out
+            print(f"photo pick failed ({type(e).__name__})")
+            pick = None
+        if not pick or not (0 <= pick.index < len(keep)):
+            print(f"scene {i}: no fitting photo for '{q}' ({pick.reason if pick else 'no answer'})")
+            continue
+        c = keep[pick.index]
+        out = os.path.join(work, f"scene{i}.jpg")
+        if _get(c["url"], out):
+            print(f"scene {i}: '{q}' -> {c.get('title', '')[:60]} ({c.get('license')}) - {pick.reason}")
+            credit = {"id": c.get("id"), "title": (c.get("title") or "foto")[:80], "creator": c.get("creator") or "",
+                      "license": f"{(c.get('license') or '').upper()} {c.get('license_version') or ''}".strip(),
+                      "url": c.get("foreign_landing_url") or c.get("url")}
+            return out, credit
     return None
+
+
+def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used: set[str]) -> tuple[str, dict | None]:
+    if use_check:
+        got = find_photo(cfg, beat, work, i, used)
+        if got:
+            return got
+    print(f"scene {i}: no usable photo; using text card")
+    return text_card(work, i), None
+
 
 
 def text_card(work: str, i: int) -> str:
@@ -281,31 +339,43 @@ def seg_sonia(mood: str, d: float, out: str) -> None:
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], check=True)
 
 
+def _size(path: str) -> tuple[int, int]:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+    try:
+        return int(out[0]), int(out[1])
+    except (ValueError, IndexError):
+        return W, H
+
+
 def seg_scene(img: str, mood: str, d: float, out: str) -> None:
     f, start, speed = pick_clip(mood, d)
     big_w, big_h = int(W * 1.14), int(H * 1.14)
     dx, dy = big_w - W, big_h - H
     direction = random.choice(["lr", "rl", "tb", "bt", "in"])
+    iw, ih = _size(img)
+    if iw / max(1, ih) > W / H * 1.15:          # wide photo: pan sideways across it
+        direction = random.choice(["lr", "rl"])
     if direction == "lr":
-        x, y = f"{dx}*t/{d:.3f}", f"{dy // 2}"
+        x, y = f"(iw-ow)*t/{d:.3f}", "(ih-oh)/2"
     elif direction == "rl":
-        x, y = f"{dx}-{dx}*t/{d:.3f}", f"{dy // 2}"
+        x, y = f"(iw-ow)*(1-t/{d:.3f})", "(ih-oh)/2"
     elif direction == "tb":
-        x, y = f"{dx // 2}", f"{dy}*t/{d:.3f}"
+        x, y = "(iw-ow)/2", f"(ih-oh)*t/{d:.3f}"
     elif direction == "bt":
-        x, y = f"{dx // 2}", f"{dy}-{dy}*t/{d:.3f}"
+        x, y = "(iw-ow)/2", f"(ih-oh)*(1-t/{d:.3f})"
     else:
-        x, y = f"{dx // 2}", f"{dy // 2}"
+        x, y = "(iw-ow)/2", "(ih-oh)/2"
     pw, ph = 380, 676      # Sonia's reaction box (9:16), bottom-left, clear of Shorts buttons on the right
     px, py = 40, H - ph - 360
-    fc = (f"[0:v]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},setsar=1,fps={FPS},"
+    fc = (f"[0:v]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,setsar=1,fps={FPS},"
           f"crop={W}:{H}:x='{x}':y='{y}'[bg];"
           f"[1:v]setpts={speed:.3f}*PTS,scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},"
           f"tpad=stop_mode=clone:stop_duration=3,pad={pw + 12}:{ph + 12}:6:6:color=0xFF4FA3,setsar=1,fps={FPS}[pip];"
           f"[bg][pip]overlay={px - 6}:{py - 6}:shortest=0[v]")
     if direction == "in":
         fc = fc.replace(f"crop={W}:{H}:x='{x}':y='{y}'[bg]",
-                        f"zoompan=z='1+0.10*on/({d:.3f}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:"
+                        f"crop={big_w}:{big_h},zoompan=z='1+0.10*on/({d:.3f}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:"
                         f"s={W}x{H}:fps={FPS}[bg]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", img,
                     "-ss", f"{start:.2f}", "-i", f, "-filter_complex", fc, "-map", "[v]", "-t", f"{d:.3f}", "-an",
@@ -341,7 +411,6 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
     ]
     ev = [
         f"Dialogue: 0,{_ts(0)},{_ts(dur)},Chip,,0,0,0,,¿Y SI...? #{ep_no}",
-        f"Dialogue: 0,{_ts(0)},{_ts(dur)},Tag,,0,0,0,,Presentadora IA",
     ]
     hook_end = segs[0]["start"] + segs[0]["dur"]
     ev.append(f"Dialogue: 2,{_ts(0)},{_ts(max(2.4, hook_end))},Banner,,0,0,0,,"
@@ -380,7 +449,7 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
 
     t = 0.0
     gap = 0.18
-    audio_parts, seg_files, used_images = [], [], []
+    audio_parts, seg_files, used_images, credits = [], [], [], []
     for i, p in enumerate(plan):
         mp3 = os.path.join(work, f"v{i}.mp3")
         p["words"] = speak(p["text"], mp3, v)
@@ -390,10 +459,9 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
         audio_parts.append(mp3)
         seg = os.path.join(work, f"s{i}.mp4")
         if p["kind"] == "scene":
-            img = scene_image(cfg, p["beat"], work, i, use_check)
-            if img is None:
-                print(f"scene {i}: no usable picture; using text card")
-                img = text_card(work, i)
+            img, credit = scene_image(cfg, p["beat"], work, i, use_check, {c["id"] for c in credits})
+            if credit:
+                credits.append(credit)
             used_images.append(os.path.basename(img))
             seg_scene(img, p["mood"], p["dur"], seg)
         else:
@@ -438,7 +506,7 @@ def make(cfg: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: boo
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
     spoken = " ".join(p["text"] for p in plan)
     return {"duration": round(dur, 1), "spoken": spoken, "images": used_images,
-            "moods": [p["mood"] for p in plan]}
+            "moods": [p["mood"] for p in plan], "credits": credits}
 
 
 class Review(BaseModel):
@@ -469,11 +537,16 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
     return resp.parsed_output or Review(ok=False, problems=["no answer from reviewer"])
 
 
-def describe(ep: Episode, ep_no: int) -> str:
+def describe(ep: Episode, ep_no: int, credits: list[dict] | None = None) -> str:
     tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum()) for t in ep.tags[:3])
+    fotos = ""
+    if credits:
+        fotos = "\n\nFotos:\n" + "\n".join(
+            f"- \"{c['title']}\"{' de ' + c['creator'] if c['creator'] else ''} ({c['license']}) {c['url']}"
+            for c in credits)
     return (f"{ep.premise}\n{ep.description}\n\n"
             f"Episodio #{ep_no} de ¿Y si...? Cada día una pregunta imposible, con un dato real al final.\n"
-            "Sonia es una presentadora creada con IA. El guion y el dato son revisados.\n\n"
+            f"Sonia es una presentadora creada con IA.{fotos}\n\n"
             f"#YSi #Curiosidades #Shorts {tags}")
 
 
@@ -541,8 +614,8 @@ def main() -> int:
         title = ep.title if len(ep.title) <= 70 else ep.title[:70]
         tags = cfg["youtube"]["base_tags"] + ep.tags
         try:
-            vid = youtube.upload(out, title, describe(ep, ep_no), tags, cfg["youtube"],
-                                 synthetic_label=cfg.get("synthetic_label", True))
+            vid = youtube.upload(out, title, describe(ep, ep_no, info['credits']), tags, cfg["youtube"],
+                                 synthetic_label=cfg.get("synthetic_label", False))
         except youtube.UploadLimitReached:
             print("YouTube daily upload limit reached; this episode goes in a later slot")
             break
@@ -552,6 +625,7 @@ def main() -> int:
         data["posted"].append({"video_id": vid, "episode": ep_no, "title": title, "premise": ep.premise,
                                "series": ep.series, "hook_style": ep.hook_style, "ending_style": ep.ending_style,
                                "duration": info["duration"], "moods": info["moods"], "format": "sonia-ysi",
+                               "photos": [c["id"] for c in info["credits"]],
                                "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         save_state(state_path, data)
         made += 1
