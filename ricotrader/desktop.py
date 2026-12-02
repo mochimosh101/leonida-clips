@@ -312,7 +312,7 @@ class ScreenCam:
         k = ease((p - click_at) / 0.18) if click else ease(p / 0.15)
         box = lerp_box(box_prev, box_cur, k)
         # slow push-in after arriving
-        push = 1 - 0.04 * ease((p - 0.4) / 0.6)
+        push = 1 if self.cfg.get("still") else 1 - 0.04 * ease((p - 0.4) / 0.6)   # still: no push-in (no jump at cuts)
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         bw, bh = (box[2] - box[0]) * push, (box[3] - box[1]) * push
         box = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2]

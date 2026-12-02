@@ -379,6 +379,10 @@ def pop(img, v, p, y):
     """Big number caption (e.g. +$28) that punches in at the start of a scene."""
     if not v:
         return
+    p0 = v.get("at", 0.0)                 # optional: punch in later (e.g. when the trade closes / the line is said)
+    if p < p0:
+        return
+    p = (p - p0) / max(0.05, 1 - p0) if p0 else p
     d = ImageDraw.Draw(img)
     k = R.ease(p / 0.12)
     col = R.COLORS.get(v.get("color", ""), WHITE)
