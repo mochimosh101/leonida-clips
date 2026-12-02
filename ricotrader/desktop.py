@@ -227,6 +227,8 @@ class ScreenCam:
         while v >= p1 - 0.01:
             d.text((X(ax0 + 8), Y(py(v))), f"{v:.2f}", font=f, fill=(150, 156, 172), anchor="lm")
             v -= L.get("step", 2.5)
+        if self.cfg.get("still"):                       # still recap chart: no ticking 'live' price tag
+            return
         price = now[1] + math.sin(t * 7.3) * 0.06 + math.sin(t * 2.9) * 0.05
         yy = Y(py(price))
         x = X(a0)
