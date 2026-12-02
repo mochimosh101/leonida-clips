@@ -149,8 +149,8 @@ def ai_review(ep, mp4, n=12):
                                          "csv=p=0", mp4], text=True).strip())
     d = tempfile.mkdtemp(prefix="rica-review-")
     content = []
-    for k in range(n):
-        t = dur * (k + 0.5) / n
+    times = [0.4, 1.2, 2.0] + [dur * (k + 0.5) / n for k in range(n)]   # extra frames on the opening (phone shots)
+    for k, t in enumerate(times):
         f = os.path.join(d, f"f{k}.jpg")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
                         "-vf", "scale=540:-1", "-q:v", "4", f], check=True)
