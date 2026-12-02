@@ -167,6 +167,8 @@ def draw_fill(d, x, y, side, label, k, a, up=None, stem=34, left=False):
     ty = y + (stem if up else -stem) * k
     d.line([x, y + (r if up else -r), x, ty + (-12 if up else 12) * k], fill=col, width=max(2, int(2 * k)))
     tx = x - tw / 2 - 8 * k if left else x          # "left": tag sits left of the marker (fills near the right edge)
+    iw = d.im.size[0]                                # keep the whole tag on screen
+    tx = min(max(tx, tw / 2 + 14 * k), iw - tw / 2 - 14 * k)
     d.rounded_rectangle([tx - tw / 2 - 10 * k, ty - 14 * k, tx + tw / 2 + 10 * k, ty + 14 * k], radius=int(6 * k), fill=col)
     d.text((tx, ty), label, font=f, fill=(10, 12, 18), anchor="mm")
 

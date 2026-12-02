@@ -16,24 +16,6 @@
   "stop loss"
  ],
  "toasts": false,
- "day_pnl": {
-  "label": "TODAY \u00b7 CLOSED",
-  "start": 3,
-  "from_scene": 2,
-  "in_cam": true,
-  "events": [
-   [
-    1,
-    0.82,
-    -152
-   ],
-   [
-    2,
-    0.82,
-    -119
-   ]
-  ]
- },
  "screen": {
   "big": true,
   "tag": "",
@@ -234,7 +216,7 @@
     ]
    },
    "pnl": {
-    "label": "4 BOT PUTS \u00b7 5 contracts",
+    "label": "4 PUT TRADES \u00b7 5 contracts total",
     "entry": 0,
     "path": [
      0,
@@ -389,10 +371,10 @@
    },
    "pop": {
     "text": "+$7",
-    "sub": "best win \u00b7 10 small wins = +$36",
+    "sub": "top of 10 small wins \u00b7 all 10 = +$36",
     "color": "green"
    },
-   "note": "12:41 PM \u00b7 the best win"
+   "note": "12:41 PM \u00b7 top small win"
   },
   {
    "say": "Ten wins made thirty-six. Four stops took one fifty-five.",
