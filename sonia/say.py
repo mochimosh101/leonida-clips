@@ -19,7 +19,7 @@ import requests
 
 CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
-BASE_POST = "93c32645-4226-462e-8574-fd7be2932655"   # grok.com post of Sonia's look (sports crop top, pink hoodie)
+BASE_POST = "70455cdb-4ac6-44f6-92cf-1792bb79bf83"   # grok.com post of Sonia v3 look (Dec 1 evening: new face, sports crop top, pink hoodie, small fine-line flower tattoo)
 W, H, FPS = 1080, 1920, 30
 MAX_WORDS = 9           # quiet style: one short line per spoken clip
 
@@ -52,7 +52,7 @@ def parts(ep) -> list[tuple[str, str, int]]:
 
 def clip_name(ep_dict: dict, k: str) -> str:
     takes = ep_dict.get("takes", {}).get(k, 0)
-    return f"sonia-q-{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
+    return f"sonia-q2-{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
 
 
 def prompt_for(line: str, k: str, seed: str) -> str:
