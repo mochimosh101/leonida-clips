@@ -445,7 +445,7 @@ def pnl_card(img, v, p, y0):
     d.text((x0 + 24, y + 92), ("+$" if cur >= 0 else "-$") + f"{abs(cur):.0f}", font=font("black", 84),
            fill=col + (int(255 * k),), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0, int(255 * k)))
     # the P&L line so far, with a zero line
-    gx0, gx1, gy0, gy1 = x0 + 24, x1 - 24, y + 150, y + h - 22
+    gx0, gx1, gy0, gy1 = x0 + 24, x1 - 24, y + 150, y + h - 22 - (30 if v.get("low") is not None else 0)   # room for the low label
     levels = v.get("levels", [])  # real exit rules: TP / SL in dollars, from the playbook
     trail = v.get("trail", [])    # [[index, dollars], ...] where the trailing stop sat
     allv = vals + [lv["val"] for lv in levels] + [t[1] for t in trail]
@@ -681,6 +681,10 @@ def render_stream(ep, out_path, work=None):
             if p >= pa:
                 pop(img, sc.get("pop"), (p - pa) / max(0.05, 1 - pa) if pa else p, CAM_H + SCR_H + (440 if below else 100))
             R.captions(img, words, t)
+            if sc.get("note") and not any(w["t"] <= t <= w["t"] + w["d"] + 0.9 for w in words):
+                # quiet scenes: a short on-screen label (not speech) where the captions sit
+                ImageDraw.Draw(img).text((W // 2, R.CAPTION_Y[0]), sc["note"].upper(), font=font("black", 56), fill=(225, 228, 238),
+                                         anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
         elif typ == "quote":
             R.draw_quote(img, vis, p, mood, words, t, si)
         else:
