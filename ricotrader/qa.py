@@ -113,7 +113,8 @@ def check(ep, mp4):
                  f"{max((sum(abs(a - b) for a, b in zip(fr[i], fr[i - 1])) / len(fr[i]) for i in range(1, len(fr))), default=0):.0f}")
     # 4) banned clips: Grok renders phone screens mirrored and upside down
     for i, sc in enumerate(ep["scenes"]):
-        if "phone" in os.path.basename(sc.get("clip", "")).lower():
+        b = os.path.basename(sc.get("clip", "")).lower()
+        if "phone" in b or b == "idle-couch.mp4":   # idle-couch also ends holding a phone overhead
             errs.append(f"scene {i}: uses a phone clip ({os.path.basename(sc['clip'])}); phone screens render backwards")
     # 5) AI reviewer
     try:

@@ -1,0 +1,519 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-12-01",
+ "date_label": "TUE DEC 1, 2026",
+ "style": "quiet",
+ "opening": "notebook-close",
+ "title": "My bot lost $47. My own trade lost $62.",
+ "description": "Tuesday Dec 1: three bot calls stopped out in the first minutes (-$79), my own manual 665 put lost $62 in two minutes, then the bot trailed a 675 call for +$24 and a 676 call for +$8. Day: -$109 on options. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "options trading",
+  "trading bot",
+  "QQQ",
+  "manual trading",
+  "trading losses"
+ ],
+ "day_pnl": {
+  "label": "TODAY \u00b7 OPTIONS",
+  "start": 0,
+  "from_scene": 1,
+  "events": [
+   [
+    1,
+    0.3,
+    -26
+   ],
+   [
+    1,
+    0.82,
+    -79
+   ],
+   [
+    2,
+    0.82,
+    -141
+   ],
+   [
+    3,
+    0.82,
+    -117
+   ],
+   [
+    3,
+    0.88,
+    -109
+   ]
+  ]
+ },
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-12-01.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      673.75,
+      240,
+      656.25,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      672.5,
+      670.0,
+      667.5,
+      665.0,
+      662.5,
+      660.0,
+      657.5
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   6.5,
+   661.37
+  ],
+  "blur": {}
+ },
+ "scenes": [
+  {
+   "say": "My worst trade today was mine, not the bot's.",
+   "clip": "ricotrader/clips/say-2026-12-01-0.mp4",
+   "mood": "pain",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     511,
+     318,
+     811,
+     652
+    ],
+    "from_focus": [
+     511,
+     318,
+     811,
+     652
+    ],
+    "now": [
+     7.958888888888889,
+     667.605
+    ]
+   }
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/idle-stretch.mp4",
+   "dur": 5.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     440,
+     435,
+     740,
+     735
+    ],
+    "now": [
+     7.150277777777777,
+     663.22
+    ],
+    "fills": [
+     {
+      "x": 544.6,
+      "y": 566.7,
+      "side": "buy",
+      "label": "BUY 672C x2",
+      "at": 0.12,
+      "below": false
+     },
+     {
+      "x": 556.4,
+      "y": 604.0,
+      "side": "loss",
+      "label": "-$40",
+      "at": 0.8,
+      "below": true
+     }
+    ],
+    "rows": [
+     {
+      "time": "7:03 AM",
+      "sym": "QQQ 673C",
+      "pnl": -26,
+      "what": "stop",
+      "at": 0.3
+     },
+     {
+      "time": "7:07 AM",
+      "sym": "QQQ 672C x2",
+      "pnl": -40,
+      "what": "noprog",
+      "at": 0.82
+     },
+     {
+      "time": "7:07 AM",
+      "sym": "QQQ 674C",
+      "pnl": -13,
+      "what": "noprog",
+      "at": 0.86
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 672 CALL \u00b7 2 contracts \u00b7 bot",
+    "entry": 1.31,
+    "qty": 2,
+    "marks": [
+     1.33,
+     1.28,
+     1.2,
+     1.14,
+     1.12,
+     1.1,
+     1.05,
+     1.04,
+     1.08,
+     1.09,
+     1,
+     1.03,
+     0.98,
+     0.98,
+     1.04,
+     1.08,
+     1.15,
+     1.16,
+     1.16,
+     1.14,
+     1.15,
+     1.19,
+     1.11,
+     1.12,
+     1.1,
+     1.1,
+     1.05,
+     1.05,
+     1.1,
+     1.11
+    ],
+    "start": 0,
+    "peak": 4,
+    "final": -40,
+    "t0": 0.12,
+    "t1": 0.8,
+    "tag": "LIVE P&L",
+    "levels": [
+     {
+      "label": "TARGET +$157.20",
+      "val": 157.2,
+      "color": "green"
+     },
+     {
+      "label": "STOP -$91.70",
+      "val": -91.7,
+      "color": "red"
+     }
+    ],
+    "side": "right"
+   },
+   "pop": {
+    "text": "-$40",
+    "sub": "3 calls in 5 min: -$79",
+    "color": "red"
+   }
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/idle-coffee.mp4",
+   "dur": 5.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     518,
+     335,
+     818,
+     635
+    ],
+    "now": [
+     7.968888888888889,
+     667.605
+    ],
+    "fills": [
+     {
+      "x": 665.8,
+      "y": 516.9,
+      "side": "buy",
+      "label": "BUY 665P",
+      "at": 0.12,
+      "below": true
+     },
+     {
+      "x": 670.3,
+      "y": 452.4,
+      "side": "loss",
+      "label": "-$62",
+      "at": 0.8,
+      "below": false
+     }
+    ],
+    "rows": [
+     {
+      "time": "7:56 AM",
+      "sym": "QQQ 665P",
+      "pnl": -62,
+      "what": "handstop",
+      "at": 0.82
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 665 PUT \u00b7 1 contract \u00b7 MY manual trade",
+    "entry": 1.68,
+    "qty": 1,
+    "marks": [
+     1.68,
+     1.69,
+     1.73,
+     1.67,
+     1.7,
+     1.56,
+     1.47,
+     1.26,
+     1.18,
+     1.22,
+     1.11,
+     1.06
+    ],
+    "start": 0,
+    "peak": 5,
+    "final": -62,
+    "t0": 0.12,
+    "t1": 0.8,
+    "tag": "LIVE P&L",
+    "levels": []
+   },
+   "pop": {
+    "text": "-$62",
+    "sub": "my manual put \u00b7 2 minutes",
+    "color": "red"
+   }
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-2.mp4",
+   "dur": 5.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     1032,
+     245,
+     1332,
+     545
+    ],
+    "now": [
+     11.825833333333332,
+     669.46
+    ],
+    "fills": [
+     {
+      "x": 1157.2,
+      "y": 401.4,
+      "side": "buy",
+      "label": "BUY 675C x2",
+      "at": 0.12,
+      "below": true
+     },
+     {
+      "x": 1207.3,
+      "y": 388.3,
+      "side": "sell",
+      "label": "+$24",
+      "at": 0.8,
+      "below": false
+     }
+    ],
+    "rows": [
+     {
+      "time": "11:47 AM",
+      "sym": "QQQ 675C x2",
+      "pnl": 24,
+      "what": "trail",
+      "at": 0.82
+     },
+     {
+      "time": "12:00 PM",
+      "sym": "QQQ 676C",
+      "pnl": 8,
+      "what": "knife",
+      "at": 0.88
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 675 CALL \u00b7 2 contracts \u00b7 bot",
+    "entry": 1.23,
+    "qty": 2,
+    "marks": [
+     1.23,
+     1.25,
+     1.25,
+     1.24,
+     1.25,
+     1.27,
+     1.23,
+     1.22,
+     1.27,
+     1.28,
+     1.3,
+     1.29,
+     1.23,
+     1.25,
+     1.3,
+     1.32,
+     1.33,
+     1.31,
+     1.26,
+     1.26,
+     1.26,
+     1.26,
+     1.3,
+     1.32,
+     1.3,
+     1.28,
+     1.34,
+     1.39,
+     1.31,
+     1.33,
+     1.34,
+     1.31,
+     1.31,
+     1.28,
+     1.27,
+     1.3,
+     1.33,
+     1.38,
+     1.32,
+     1.39,
+     1.42,
+     1.37,
+     1.36,
+     1.35
+    ],
+    "start": 0,
+    "peak": 38,
+    "final": 24,
+    "t0": 0.12,
+    "t1": 0.8,
+    "tag": "LIVE P&L",
+    "levels": [
+     {
+      "label": "TARGET +$147.60",
+      "val": 147.6,
+      "color": "green"
+     },
+     {
+      "label": "STOP -$86.10",
+      "val": -86.1,
+      "color": "red"
+     }
+    ],
+    "trail": [
+     [
+      118,
+      13
+     ]
+    ]
+   },
+   "pop": {
+    "text": "+$24",
+    "sub": "peak +$38 \u00b7 676 call +$8 too",
+    "color": "green"
+   }
+  },
+  {
+   "say": "Down one oh nine. The bot clawed back thirty-two.",
+   "clip": "ricotrader/clips/say-2026-12-01-1.mp4",
+   "mood": "calm",
+   "pop": {
+    "text": "-$109",
+    "sub": "6 OPTION TRADES \u00b7 2 WINNERS",
+    "color": "red"
+   },
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     440,
+     230,
+     1440,
+     880
+    ],
+    "now": [
+     12.98,
+     670.01
+    ]
+   },
+   "pnl": {
+    "label": "TUE DEC 1 \u00b7 OPTIONS \u00b7 trade by trade",
+    "entry": 0,
+    "path": [
+     0,
+     -26,
+     -66,
+     -79,
+     -141,
+     -117,
+     -109
+    ],
+    "from_i": 6,
+    "t0": 0.08,
+    "t1": 0.8,
+    "tag": "DAY P&L"
+   }
+  }
+ ]
+}

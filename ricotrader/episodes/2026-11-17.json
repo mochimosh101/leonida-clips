@@ -1,0 +1,411 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-11-17",
+ "date_label": "TUE NOV 17, 2026",
+ "style": "quiet",
+ "opening": "hair-tie",
+ "title": "10 winners, 4 losers... still down $119",
+ "description": "Tuesday Nov 17: my bot won 10 of 14 option trades and still lost $119. Ten small trail exits made $36, four puts hit their stops in five minutes for -$155. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "options trading",
+  "trading bot",
+  "QQQ",
+  "win rate",
+  "stop loss"
+ ],
+ "day_pnl": {
+  "label": "TUE NOV 17 \u00b7 OPTIONS",
+  "start": 3,
+  "from_scene": 1,
+  "events": [
+   [
+    1,
+    0.4,
+    -31
+   ],
+   [
+    1,
+    0.55,
+    -63
+   ],
+   [
+    1,
+    0.7,
+    -108
+   ],
+   [
+    1,
+    0.84,
+    -152
+   ],
+   [
+    2,
+    0.82,
+    -119
+   ]
+  ]
+ },
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-11-17.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      666.25,
+      240,
+      643.75,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      665.0,
+      662.5,
+      660.0,
+      657.5,
+      655.0,
+      652.5,
+      650.0,
+      647.5,
+      645.0
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   6.5,
+   663.05
+  ],
+  "blur": {}
+ },
+ "scenes": [
+  {
+   "say": "Ten winners. Four losers. And I still lost money.",
+   "clip": "ricotrader/clips/say-2026-11-17-0.mp4",
+   "mood": "pain",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     440,
+     230,
+     1440,
+     880
+    ],
+    "from_focus": [
+     440,
+     230,
+     1440,
+     880
+    ],
+    "now": [
+     12.98,
+     657.03
+    ]
+   }
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/idle-phone.mp4",
+   "dur": 6.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     445,
+     828,
+     771
+    ],
+    "now": [
+     8.071666666666665,
+     654.91
+    ],
+    "fills": [
+     {
+      "x": 672.3,
+      "y": 670.8,
+      "side": "buy",
+      "label": "BUY 625P",
+      "at": 0.12,
+      "below": true
+     },
+     {
+      "x": 684.6,
+      "y": 544.9,
+      "side": "loss",
+      "label": "-$45",
+      "at": 0.8,
+      "below": false
+     }
+    ],
+    "rows": [
+     {
+      "time": "8:01 AM",
+      "sym": "QQQ 624P",
+      "pnl": -34,
+      "what": "stop",
+      "at": 0.4
+     },
+     {
+      "time": "8:02 AM",
+      "sym": "QQQ 623P",
+      "pnl": -32,
+      "what": "stop",
+      "at": 0.55
+     },
+     {
+      "time": "8:02 AM",
+      "sym": "QQQ 625P",
+      "pnl": -45,
+      "what": "stop",
+      "at": 0.7
+     },
+     {
+      "time": "8:06 AM",
+      "sym": "QQQ 611P \u00d72",
+      "pnl": -44,
+      "what": "stop",
+      "at": 0.84
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 625 PUT \u00b7 1 contract \u00b7 bot",
+    "entry": 1.47,
+    "qty": 1,
+    "marks": [
+     1.43,
+     1.46,
+     1.43,
+     1.36,
+     1.4,
+     1.45,
+     1.4,
+     1.41,
+     1.39,
+     1.41,
+     1.42,
+     1.44,
+     1.39,
+     1.37,
+     1.34,
+     1.35,
+     1.31,
+     1.27,
+     1.23,
+     1.19,
+     1.23,
+     1.28,
+     1.27,
+     1.25,
+     1.12,
+     1.11,
+     1.11,
+     1.09,
+     1.06,
+     1.02
+    ],
+    "start": 0,
+    "peak": 1,
+    "final": -45,
+    "t0": 0.12,
+    "t1": 0.8,
+    "tag": "LIVE P&L",
+    "levels": [
+     {
+      "label": "TARGET +$88.20",
+      "val": 88.2,
+      "color": "green"
+     },
+     {
+      "label": "STOP -$44.10",
+      "val": -44.1,
+      "color": "red"
+     }
+    ]
+   },
+   "pop": {
+    "text": "-$45",
+    "sub": "4 puts stopped in 5 minutes: -$155",
+    "color": "red"
+   }
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/idle-couch.mp4",
+   "dur": 5.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     1140,
+     414,
+     1440,
+     714
+    ],
+    "now": [
+     12.742777777777777,
+     654.52
+    ],
+    "fills": [
+     {
+      "x": 1331.5,
+      "y": 572.8,
+      "side": "buy",
+      "label": "BUY 669C",
+      "at": 0.12,
+      "below": true
+     },
+     {
+      "x": 1335.0,
+      "y": 555.4,
+      "side": "sell",
+      "label": "+$7",
+      "at": 0.8,
+      "below": false
+     }
+    ],
+    "rows": [
+     {
+      "time": "12:42 PM",
+      "sym": "QQQ 669C",
+      "pnl": 7,
+      "what": "trail30",
+      "at": 0.82
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 669 CALL \u00b7 1 contract \u00b7 bot",
+    "entry": 1.37,
+    "qty": 1,
+    "marks": [
+     1.4,
+     1.39,
+     1.43,
+     1.44,
+     1.46,
+     1.45,
+     1.45,
+     1.45,
+     1.46,
+     1.44
+    ],
+    "start": 0,
+    "peak": 10,
+    "final": 7,
+    "t0": 0.12,
+    "t1": 0.8,
+    "tag": "LIVE P&L",
+    "levels": [
+     {
+      "label": "TARGET +$82.20",
+      "val": 82.2,
+      "color": "green"
+     },
+     {
+      "label": "STOP -$41.10",
+      "val": -41.1,
+      "color": "red"
+     }
+    ]
+   },
+   "pop": {
+    "text": "+$7",
+    "sub": "best win all day \u00b7 10 wins = +$36",
+    "color": "green"
+   }
+  },
+  {
+   "say": "Ten wins made thirty-six. Four stops took one fifty-five.",
+   "clip": "ricotrader/clips/say-2026-11-17-1.mp4",
+   "mood": "calm",
+   "pop": {
+    "text": "-$119",
+    "sub": "14 OPTION TRADES \u00b7 10 WINNERS",
+    "color": "red"
+   },
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     440,
+     230,
+     1440,
+     880
+    ],
+    "now": [
+     12.98,
+     657.03
+    ]
+   },
+   "pnl": {
+    "label": "TUE NOV 17 \u00b7 OPTIONS \u00b7 trade by trade",
+    "entry": 0,
+    "path": [
+     0,
+     3,
+     -31,
+     -63,
+     -108,
+     -152,
+     -149,
+     -146,
+     -142,
+     -138,
+     -136,
+     -133,
+     -129,
+     -122,
+     -119
+    ],
+    "from_i": 14,
+    "t0": 0.08,
+    "t1": 0.8,
+    "tag": "DAY P&L"
+   }
+  }
+ ]
+}
