@@ -16,11 +16,16 @@
   "trading losses"
  ],
  "day_pnl": {
-  "label": "TODAY \u00b7 OPTIONS",
+  "label": "TODAY \u00b7 CLOSED",
   "start": 0,
   "from_scene": 1,
   "in_cam": true,
   "events": [
+   [
+    1,
+    0.26,
+    -26
+   ],
    [
     1,
     0.82,
@@ -115,7 +120,9 @@
   ],
   "blur": {},
   "no_pointer": true,
-  "still": true
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
  },
  "toasts": false,
  "scenes": [
@@ -127,15 +134,15 @@
     "page": "xpro",
     "focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "from_focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "now": [
      6.95,
@@ -152,9 +159,9 @@
     "page": "xpro",
     "focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "now": [
      7.150277777777777,
@@ -247,8 +254,7 @@
    "pop": {
     "text": "-$79",
     "sub": "3 bot calls \u00b7 5 minutes",
-    "color": "red",
-    "at": 0.82
+    "color": "red"
    }
   },
   {
@@ -260,9 +266,9 @@
     "page": "xpro",
     "focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "now": [
      7.968888888888889,
@@ -326,8 +332,7 @@
    "pop": {
     "text": "-$62",
     "sub": "my manual put \u00b7 2 minutes",
-    "color": "red",
-    "at": 0.82
+    "color": "red"
    },
    "force_side": true
   },
@@ -340,9 +345,9 @@
     "page": "xpro",
     "focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "now": [
      11.825833333333332,
@@ -469,8 +474,7 @@
    "pop": {
     "text": "+$24",
     "sub": "peak +$38 \u00b7 676 call +$8 too",
-    "color": "green",
-    "at": 0.82
+    "color": "green"
    }
   },
   {
@@ -487,9 +491,9 @@
     "page": "xpro",
     "focus": [
      532,
-     186,
+     398,
      1390,
-     1014
+     906
     ],
     "now": [
      12.98,

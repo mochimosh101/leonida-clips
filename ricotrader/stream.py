@@ -432,6 +432,8 @@ def pnl_card(img, v, p, y0):
     x0, x1, h = 30, 560, 320
     if v.get("side") == "right":                  # keep fills on the left of the chart visible
         x0, x1 = W - 560, W - 30
+    elif v.get("side") == "center":               # card sits under the screen, centred
+        x0, x1 = W / 2 - 330, W / 2 + 330
     y = y0 + (1 - k) * 40
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
@@ -600,9 +602,13 @@ def render_stream(ep, out_path, work=None):
         from ricotrader.desktop import ScreenCam
         big = ep["screen"].get("big", False)
         SCR_H = 1000 if big else 608     # big: the screen fills most of the Short; numbers become pop captions
+        SCR_H = ep["screen"].get("scr_h", SCR_H)   # optional shorter strip: shows only the chart, no cut-off app text
+        below = ep["screen"].get("cards_below", False)   # P&L card under the screen instead of over the chart
         screen = ScreenCam(ep, W, SCR_H)
         R.PANEL[:] = [40, CAM_H + SCR_H + 40, W - 40, CAM_H + SCR_H + 490]
         R.CAPTION_Y[0] = CAM_H + SCR_H + 290 if big else CAM_H + SCR_H + 580
+        if below:
+            R.CAPTION_Y[0] = CAM_H + SCR_H + 650
         chrome = screen_chrome(ep, CAM_H + SCR_H)
     else:
         chrome = app_chrome(ep)
@@ -656,7 +662,8 @@ def render_stream(ep, out_path, work=None):
             if live and ep.get("toasts", True):        # only the newest alert, never two stacked; brief so it never looks stale
                 filled_toast(img, CAM_H + 26, (t - max(live)) / 1.2)
             ImageDraw.Draw(img).line([0, CAM_H, W, CAM_H], fill=PINK, width=4)
-            pnl_card(img, sc.get("pnl"), p, CAM_H + SCR_H - 350)
+            pnl_card(img, dict(sc["pnl"], side="center") if below and sc.get("pnl") else sc.get("pnl"), p,
+                     CAM_H + SCR_H + 24 if below else CAM_H + SCR_H - 350)
             day_chip(img, ep, scenes, si, p, CAM_H - 116 if ep.get("day_pnl", {}).get("in_cam") else CAM_H + 110)
         else:
             tiles(img, ep, t)
@@ -667,7 +674,7 @@ def render_stream(ep, out_path, work=None):
             ex = [f_.get("at", 0) for f_ in sc.get("screen", {}).get("fills", []) if f_.get("side") in ("sell", "loss")]
             pa = max(ex) if ex else 0.0                # the result shows when the trade closes, not before
             if p >= pa:
-                pop(img, sc.get("pop"), (p - pa) / max(0.05, 1 - pa) if pa else p, CAM_H + SCR_H + 100)
+                pop(img, sc.get("pop"), (p - pa) / max(0.05, 1 - pa) if pa else p, CAM_H + SCR_H + (440 if below else 100))
             R.captions(img, words, t)
         elif typ == "quote":
             R.draw_quote(img, vis, p, mood, words, t, si)
