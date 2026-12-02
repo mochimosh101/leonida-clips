@@ -137,6 +137,11 @@ was mirrored and upside down. Fail it for ANY of: mirrored or backwards text/UI 
 phone/monitor screens with garbled or impossible content, warped/extra fingers or hands, melting or changing
 face, a different-looking woman between frames, captions with typos or cut-off words, overlapping or unreadable
 text, numbers on screen that contradict each other, anything that looks fake or broken.
+Normal for this show (owner-approved Dec 2; do NOT mark these down): the app recording is zoomed in, so its edges
+are cropped; the P&L card, TODAY box, ORDER FILLED banner and fill tags deliberately sit on top of the chart and
+banners linger a moment; running totals animate (count up) between values, so a frame can catch an in-between
+number. The day total includes every trade, so a single trade's tag need not equal the day's change. Quiet scenes
+show Rica idle (resting, sipping, arms folded).
 Script (what she says): {script}
 Reply with JSON only: {{"score": 1-10 overall polish, "issues": ["short description with the frame number", ...] (empty if none), "summary": "one sentence"}}"""
 
@@ -150,7 +155,7 @@ def ai_review(ep, mp4, n=12):
                                          "csv=p=0", mp4], text=True).strip())
     d = tempfile.mkdtemp(prefix="rica-review-")
     content = []
-    times = [0.4, 1.2, 2.0] + [dur * (k + 0.5) / n for k in range(n)]   # extra frames on the opening (phone shots)
+    times = sorted([0.4, 1.2, 2.0] + [dur * (k + 0.5) / n for k in range(n)])   # extra opening frames; keep time order
     for k, t in enumerate(times):
         f = os.path.join(d, f"f{k}.jpg")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
