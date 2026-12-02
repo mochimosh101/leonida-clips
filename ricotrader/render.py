@@ -633,7 +633,7 @@ def captions(img, words, t):
         return
     if "c" not in words[0]:
         # chunks that never cross a scene or a sentence/comma break; a clause of up to 5 words stays whole
-        # (no orphan "NINE." fragments), longer clauses split into even chunks of about 3
+        # (no orphan "NINE." fragments), longer clauses split into even chunks of about 4
         clauses, cur = [], []
         for i, w in enumerate(words):
             if cur and (w.get("scene") != words[i - 1].get("scene")
@@ -644,7 +644,7 @@ def captions(img, words, t):
             clauses.append(cur)
         cid = 0
         for cl in clauses:
-            k = 1 if len(cl) <= 5 else -(-len(cl) // 3)
+            k = 1 if len(cl) <= 5 else -(-len(cl) // 4)
             for j, w in enumerate(cl):
                 w["c"] = cid + j * k // len(cl)
             cid += k

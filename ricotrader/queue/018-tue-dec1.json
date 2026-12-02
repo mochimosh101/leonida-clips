@@ -4,8 +4,8 @@
  "date": "2026-12-01",
  "date_label": "TUE DEC 1, 2026",
  "style": "quiet",
- "opening": "notebook-close",
- "title": "My bot lost $47. My own trade lost $62.",
+ "opening": "three-fingers",
+ "title": "3 bot calls lost $79 in 5 minutes",
  "description": "Tuesday Dec 1: three bot calls stopped out in the first minutes (-$79), my own manual 665 put lost $62 in two minutes, then the bot trailed a 675 call for +$24 and a 676 call for +$8. Day: -$109 on options. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
  "tags": [
   "day trading",
@@ -18,14 +18,9 @@
  "day_pnl": {
   "label": "TODAY \u00b7 CLOSED",
   "start": 0,
-  "from_scene": 1,
+  "from_scene": 2,
   "in_cam": true,
   "events": [
-   [
-    1,
-    0.26,
-    -26
-   ],
    [
     1,
     0.82,
@@ -115,8 +110,8 @@
    }
   },
   "live_start": [
-   7.115555555555555,
-   662.76
+   12.84,
+   670.04
   ],
   "blur": {},
   "no_pointer": true,
@@ -127,9 +122,8 @@
  "toasts": false,
  "scenes": [
   {
-   "say": "My worst trade today was mine, not the bot's.",
-   "clip": "ricotrader/clips/say-2026-12-01-0.mp4",
-   "clip_from": 3.4,
+   "say": "Three bot calls lost seventy-nine in five minutes.",
+   "clip": "ricotrader/clips/say-2026-12-01-4.mp4",
    "mood": "pain",
    "screen": {
     "page": "xpro",
@@ -146,8 +140,8 @@
      904
     ],
     "now": [
-     7.115555555555555,
-     662.76
+     12.84,
+     670.04
     ]
    }
   },
@@ -165,8 +159,8 @@
      904
     ],
     "now": [
-     7.150277777777777,
-     663.22
+     12.84,
+     670.04
     ],
     "fills": [
      {
@@ -272,8 +266,8 @@
      904
     ],
     "now": [
-     7.968888888888889,
-     667.605
+     12.84,
+     670.04
     ],
     "fills": [
      {
@@ -351,8 +345,8 @@
      904
     ],
     "now": [
-     11.825833333333332,
-     669.46
+     12.84,
+     670.04
     ],
     "fills": [
      {
@@ -479,8 +473,8 @@
    }
   },
   {
-   "say": "Down one oh nine. The bot clawed back thirty-two.",
-   "clip": "ricotrader/clips/say-2026-12-01-1.mp4",
+   "say": "Down one oh nine today. Two winners out of six.",
+   "clip": "ricotrader/clips/say-2026-12-01-5.mp4",
    "mood": "calm",
    "pop": {
     "text": "-$109",
