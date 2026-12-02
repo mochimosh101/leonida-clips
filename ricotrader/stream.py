@@ -63,7 +63,7 @@ class MoodCam:
                 if c.get("to"):
                     args += ["-t", str(c["to"] - c.get("from", 0))]
                 sh = int(W * 9 / 16) // 2 * 2
-                args += ["-vf", f"fps={FPS},scale={W}:{sh}:flags=lanczos,crop={W}:{CAM_H}:0:(ih-{CAM_H})*0.35,"
+                args += ["-vf", f"fps={FPS},scale={W}:{sh}:flags=lanczos,crop={W}:{CAM_H}:0:(ih-{CAM_H})*0.2,"
                          "unsharp=5:5:0.5", "-q:v", "2", os.path.join(out, "%05d.jpg")]
                 subprocess.run(args, check=True)
                 cache[key] = (out, len(os.listdir(out)))
@@ -77,7 +77,7 @@ class MoodCam:
             os.makedirs(out, exist_ok=True)
             sh = int(W * 9 / 16) // 2 * 2
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-vf",
-                            f"fps={FPS},scale={W}:{sh}:flags=lanczos,crop={W}:{CAM_H}:0:(ih-{CAM_H})*0.35,"
+                            f"fps={FPS},scale={W}:{sh}:flags=lanczos,crop={W}:{CAM_H}:0:(ih-{CAM_H})*0.2,"
                             "unsharp=5:5:0.5", "-q:v", "2", os.path.join(out, "%05d.jpg")], check=True)
             self.clips[key] = (out, len(os.listdir(out)))
         out, n = self.clips[key]
