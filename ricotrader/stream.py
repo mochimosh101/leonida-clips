@@ -499,7 +499,7 @@ def day_chip(img, ep, scenes, si, p, y):
         return
     shown = total
     if when and when[0] == si and prev is not None:
-        a, b = when[1], when[1] + 0.12
+        a, b = when[1], when[1] + 0.025          # snap to the new total (a long count-up shows in-between numbers)
         shown = prev + (total - prev) * R.ease((p - a) / max(0.01, b - a))
     d = ImageDraw.Draw(img)
     shown = round(shown) or 0
@@ -648,9 +648,9 @@ def render_stream(ep, out_path, work=None):
         cam_overlay(img, real=bool(mcam))
         if screen:
             img.alpha_composite(screen.frame(scenes, si, p, t, timeline), (0, CAM_H))
-            live = [ft for ft in fill_times if ft <= t < ft + 1.8]
-            if live:                                   # only the newest alert, never two stacked
-                filled_toast(img, CAM_H + 26, (t - max(live)) / 1.8)
+            live = [ft for ft in fill_times if ft <= t < ft + 1.2]
+            if live:                                   # only the newest alert, never two stacked; brief so it never looks stale
+                filled_toast(img, CAM_H + 26, (t - max(live)) / 1.2)
             ImageDraw.Draw(img).line([0, CAM_H, W, CAM_H], fill=PINK, width=4)
             pnl_card(img, sc.get("pnl"), p, CAM_H + SCR_H - 350)
             day_chip(img, ep, scenes, si, p, CAM_H + 110)
