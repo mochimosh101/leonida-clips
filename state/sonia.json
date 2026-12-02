@@ -1,45 +1,6 @@
 {
   "queue": [
     {
-      "series": "Planeta Tierra",
-      "premise": "¿Y si los océanos fueran de agua dulce?",
-      "on_screen_hook": "¿Mar de agua dulce?",
-      "hook": "Si el mar fuera agua dulce, todo cambiaría.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Podrías beber directo de la playa, sin plantas desalinizadoras.",
-          "image_prompt": "Photorealistic vertical image of a calm turquoise beach with crystal clear water and gentle waves, sunny day, no people, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Pero flotarías menos; el agua salada te sostiene mejor.",
-          "image_prompt": "Photorealistic vertical image of a swimmer seen from far above floating in deep blue sea water, peaceful, no visible face, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Y casi toda la vida marina moriría de golpe.",
-          "image_prompt": "Photorealistic vertical underwater image of a colorful coral reef with tropical fish and a sea turtle, sun rays from above, no text",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Lo curioso es que casi toda el agua de la Tierra es salada.",
-      "fact_mood": "think",
-      "ending": "¿Mar salado o dulce? Elige abajo.",
-      "ending_style": "E1",
-      "title": "¿Y si el mar fuera de agua dulce?",
-      "description": "Un océano de agua dulce parece un sueño, hasta que piensas en la vida marina. Casi toda el agua del planeta es salada por algo.",
-      "tags": [
-        "océano",
-        "agua dulce",
-        "agua salada",
-        "planeta tierra",
-        "vida marina",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
       "series": "Animales",
       "premise": "¿Y si los pulpos vivieran tanto como nosotros?",
       "on_screen_hook": "¿Pulpos que viven 80 años?",
@@ -240,7 +201,8 @@
     "¿Y si el asteroide nunca hubiera chocado con la Tierra?",
     "¿Y si desaparecieran todos los relojes?",
     "¿Y si pudieras escuchar el Sol?",
-    "¿Y si dejáramos de parpadear?"
+    "¿Y si dejáramos de parpadear?",
+    "¿Y si los océanos fueran de agua dulce?"
   ],
   "posted": [
     {
@@ -307,6 +269,27 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-02T15:09:32Z"
+    },
+    {
+      "video_id": "ptg2HSTqmW0",
+      "episode": 4,
+      "title": "¿Y si el mar fuera de agua dulce?",
+      "premise": "¿Y si los océanos fueran de agua dulce?",
+      "series": "Planeta Tierra",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "duration": 23.4,
+      "moods": [
+        "hook",
+        "scene",
+        "host",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-02T22:44:48Z"
     }
   ],
   "skipped": [
