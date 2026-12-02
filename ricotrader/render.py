@@ -649,7 +649,8 @@ def captions(img, words, t):
             clauses.append(cur)
         cid = 0
         for cl in clauses:
-            k = 1 if len(cl) <= 5 else -(-len(cl) // 4)
+            wide = sum(len(w["w"]) + 1 for w in cl) > 20          # long words: split so the line never spans edge to edge
+            k = 1 if len(cl) <= 5 and not wide else max(2, -(-len(cl) // 4))
             for j, w in enumerate(cl):
                 w["c"] = cid + j * k // len(cl)
             cid += k
