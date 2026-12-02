@@ -649,11 +649,11 @@ def render_stream(ep, out_path, work=None):
         if screen:
             img.alpha_composite(screen.frame(scenes, si, p, t, timeline), (0, CAM_H))
             live = [ft for ft in fill_times if ft <= t < ft + 1.2]
-            if live:                                   # only the newest alert, never two stacked; brief so it never looks stale
+            if live and ep.get("toasts", True):        # only the newest alert, never two stacked; brief so it never looks stale
                 filled_toast(img, CAM_H + 26, (t - max(live)) / 1.2)
             ImageDraw.Draw(img).line([0, CAM_H, W, CAM_H], fill=PINK, width=4)
             pnl_card(img, sc.get("pnl"), p, CAM_H + SCR_H - 350)
-            day_chip(img, ep, scenes, si, p, CAM_H + 110)
+            day_chip(img, ep, scenes, si, p, CAM_H - 116 if ep.get("day_pnl", {}).get("in_cam") else CAM_H + 110)
         else:
             tiles(img, ep, t)
             trade_log(img, ep, t)

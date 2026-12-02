@@ -335,5 +335,6 @@ class ScreenCam:
         if click and click_at <= p < click_at + 0.08:
             ripple = (p - click_at) / 0.08
         img = img.convert("RGBA")
-        draw_pointer(img, ox, oy, pressed=ripple > 0, ripple=ripple)
+        if not self.cfg.get("no_pointer"):           # optional: no mouse pointer over the chart labels
+            draw_pointer(img, ox, oy, pressed=ripple > 0, ripple=ripple)
         return img
