@@ -279,6 +279,11 @@ def _clip_words(path, text, s0, e0):
         audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
         segs, _ = _WHISPER.transcribe(audio, word_timestamps=True, initial_prompt=text)
         ws = [{"t": w.start, "d": max(0.1, w.end - w.start), "w": w.word.strip()} for sg in segs for w in sg.words]
+        for i in range(len(ws) - 1, 0, -1):      # whisper splits "thirty-six" into "thirty" + "-six": join them back
+            if ws[i]["w"].startswith("-") or ws[i - 1]["w"].endswith("-"):
+                a, b = ws[i - 1], ws.pop(i)
+                a["w"] = a["w"].rstrip("-") + "-" + b["w"].lstrip("-")
+                a["d"] = max(0.1, b["t"] + b["d"] - a["t"])
         import difflib
         norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower().replace("-", " ")).split()
         heard, want = norm(" ".join(w["w"] for w in ws)), norm(text)
