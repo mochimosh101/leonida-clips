@@ -480,7 +480,8 @@ def pnl_card(img, v, p, y0):
         if j <= fi:
             px, py = X(j), Y(v["peak"])
             px = min(max(px, gx0 + 70), gx1 - 70)
-            d.text((px, py - 16), f"peak +${v['peak']:.0f}", font=font("bold", 22), fill=(235, 238, 245, int(255 * k)), anchor="mb")
+            if v["peak"] >= 10:                          # a tiny peak sits right under the big number: no label
+                d.text((px, max(py - 16, gy0 + 26)), f"peak +${v['peak']:.0f}", font=font("bold", 22), fill=(235, 238, 245, int(255 * k)), anchor="mb")
     img.alpha_composite(lay)
 
 
