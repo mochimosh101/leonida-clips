@@ -1,0 +1,473 @@
+{
+  "queue": [
+    {
+      "title": "The noob got scammed before entering Barry's Shop \ud83d\udc80 Roblox",
+      "hook": "Kevin wants the best sword",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I'll take your best sword. I'm basically a pro.",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "Welcome to Barry's Shop. Open since 2006. That's 400 robux.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I had 400 robux, then a site gave me free robux.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "And how many robux do you have now?",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Zero. But they arrive in three to five business years.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": "facepalm"
+        },
+        {
+          "who": "kevin",
+          "text": "Wait, so do you sell free robux or not?",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "No. Nobody sells free robux. That's the whole point.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, then this shop is a scam.",
+          "expr": "angry",
+          "action": "walk_out"
+        },
+        {
+          "who": "barry",
+          "text": "Twenty years at spawn. First one-star review.",
+          "expr": "sad",
+          "action": ""
+        }
+      ],
+      "description": "Meet Barry, the NPC shopkeeper who has stood at spawn since 2006, and kevin2013, the noob who just got 'free robux'. Barry's Shop, a Roblox comedy skit series.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox noob",
+        "free robux scam",
+        "roblox npc",
+        "roblox shorts",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Tryhard can't beat the easiest obby stage \ud83d\udc80 Roblox",
+      "hook": "Stage 1. Attempt 47.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage one. Attempt forty-seven. This lava is literally hacking.",
+          "expr": "angry",
+          "action": "jump"
+        },
+        {
+          "who": "barry",
+          "text": "It's a single jump, mate. It's the tutorial.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I have a 300 win streak. I'm just warming up.",
+          "expr": "smug",
+          "action": "spin"
+        },
+        {
+          "who": "slayer",
+          "text": "Watch the pro. Three, two, one...",
+          "expr": "shocked",
+          "action": "fall"
+        },
+        {
+          "who": "barry",
+          "text": "Attempt forty-eight. Shall I fetch you a chair?",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, is this the way to Barry's shop?",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "kevin",
+          "text": "Oh wait, I think I just finished the whole obby.",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "He has the default avatar! That doesn't count as a win!",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "barry",
+          "text": "Congratulations, Kevin. You now have a longer win streak than him.",
+          "expr": "smug",
+          "action": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx has a 300 win streak... and has never beaten stage one. Then kevin2013 shows up. Barry's Shop, a Roblox comedy skit.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox obby",
+        "tryhard vs noob",
+        "roblox lava",
+        "roblox shorts",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Trader sold the noob a LIMITED rock \ud83d\udc80 Roblox",
+      "hook": "Only one rock exists",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Kevin, this is a limited Galaxy Rock. Only one exists.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it looks exactly like a regular rock.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "That's what makes it rare. Regular rocks are everywhere.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I'll pay robux. They arrive in three to five business years.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Hmm. What about your head instead? Totally fair trade.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Kevin, that rock is from my shop. It's a free sample.",
+          "expr": "neutral",
+          "action": "walk_in"
+        },
+        {
+          "who": "mia",
+          "text": "Barry, it's not a scam, I promise.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "You said that in 2009. I'm still waiting for my sword.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Too late, bro! Traded my head for it!",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Not this.",
+          "expr": "shocked",
+          "action": "facepalm"
+        }
+      ],
+      "description": "MiaTradez has a totally fair trade for kevin2013. Barry has seen this one before. Barry's Shop, a Roblox comedy skit.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox trading",
+        "roblox limited",
+        "roblox scam",
+        "roblox noob",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
+      "hook": "Stuck on spawn for hours",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I've been stuck on this spawn for three hours.",
+          "expr": "sad",
+          "action": "shake"
+        },
+        {
+          "who": "barry",
+          "text": "Have you tried pressing jump?",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Yeah. I go up, then I teleport right back here.",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "barry",
+          "text": "Server lag. Happened in 2007. We called it Tuesday.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Move, noob! I need that spawn for my speedrun!",
+          "expr": "angry",
+          "action": "walk_in"
+        },
+        {
+          "who": "slayer",
+          "text": "Why can't I move? My ping says nine thousand!",
+          "expr": "shocked",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, now we're both stuck. Spawn buddies!",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "slayer",
+          "text": "This is the worst day of my entire win streak.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Welcome, lads. I've been stuck here since 2006.",
+          "expr": "smug",
+          "action": ""
+        }
+      ],
+      "description": "A laggy server traps kevin2013 and xX_SLAYER_Xx on spawn. Barry has been stuck there for twenty years. Barry's Shop, a Roblox comedy skit.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox lag",
+        "stuck on spawn",
+        "roblox tryhard",
+        "roblox shorts",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Update day gave the NPC admin \ud83d\udc80 Roblox",
+      "hook": "Update day changed Barry",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, it's update day! Barry, did you get anything new?",
+          "expr": "shocked",
+          "action": "jump"
+        },
+        {
+          "who": "barry",
+          "text": "Yes. A second facial expression. It's this one.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "That's it? Twenty years and you got a smile?",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Last update gave me a fourth leg. They patched it out.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Barry, updated shop, updated price. I'll buy it for 10 robux.",
+          "expr": "smug",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "It's not for sale, Mia.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. Ten robux plus a limited Galaxy Rock.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, take it! I traded my head for one!",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "The update also gave me one admin command. Semicolon kick Mia.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. I already sold your shop sign anyway.",
+          "expr": "smug",
+          "action": "walk_out"
+        }
+      ],
+      "description": "Update day finally reaches Barry the NPC. MiaTradez wants to buy the shop. Barry's Shop, a Roblox comedy skit.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox update",
+        "admin commands",
+        "roblox npc",
+        "roblox trading",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "The noob bought ADMIN from a trader \ud83d\udc80 Roblox",
+      "hook": "Kevin bought admin commands",
+      "scene": "obby",
+      "start_cast": [
+        "kevin",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I bought admin from Mia. I basically own the game now.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Admin isn't for sale, noob. Nothing she sells is real.",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Watch this. Semicolon fly!",
+          "expr": "happy",
+          "action": "fall"
+        },
+        {
+          "who": "barry",
+          "text": "He's been doing that since Tuesday. That's twelve lavas.",
+          "expr": "neutral",
+          "action": "walk_in"
+        },
+        {
+          "who": "slayer",
+          "text": "Fake admin. Real pros just jump. Like this.",
+          "expr": "smug",
+          "action": "fall"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, lava buddies! Okay, real command. Semicolon kick slayer.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Wait, no, no, not my win streak!",
+          "expr": "shocked",
+          "action": "walk_out"
+        },
+        {
+          "who": "barry",
+          "text": "Mia sold something real. Now I've truly seen everything.",
+          "expr": "shocked",
+          "action": "facepalm"
+        }
+      ],
+      "description": "kevin2013 bought admin commands from MiaTradez. xX_SLAYER_Xx says it's fake. Barry is not ready for what happens. Barry's Shop, a Roblox comedy skit.",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox admin",
+        "roblox obby",
+        "roblox noob",
+        "tryhard vs noob",
+        "barrys shop"
+      ]
+    }
+  ],
+  "posted": [],
+  "next_part": 1
+}

@@ -26,7 +26,7 @@ def has_audio(path: str) -> bool:
 
 def render(src: str, ass_path: str, hook_mp3: str, verdict_mp3: str, out: str,
            max_duration: float, avatar: str | None = None,
-           mid_mp3: str | None = None, mid_at: float | None = None) -> str:
+           mid_mp3: str | None = None, mid_at: float | None = None, host_cartoon: str = "") -> str:
     dur = min(probe_duration(src), max_duration)
     hook_len = probe_duration(hook_mp3)
     verdict_len = probe_duration(verdict_mp3)
@@ -42,8 +42,17 @@ def render(src: str, ass_path: str, hook_mp3: str, verdict_mp3: str, out: str,
     if use_mid:
         inputs += ["-i", mid_mp3]
     av_idx = 4 if use_mid else 3
+    if host_cartoon:  # draw the cartoon host talking in time with each line (Roblox channel's Barry)
+        from skits.overlay import make_overlay
+        lines = [(0.2, hook_mp3, "smug"), (verdict_at, verdict_mp3, "happy")]
+        if use_mid:
+            lines.insert(1, (mid_at, mid_mp3, "shocked"))
+        avatar = make_overlay(host_cartoon, lines, dur, out + ".host.mov")
     use_avatar = bool(avatar and os.path.exists(avatar))
-    if use_avatar:
+    animated = bool(use_avatar and avatar.endswith(".mov"))  # cartoon host that talks and moves (skits/overlay.py)
+    if animated:
+        inputs += ["-i", avatar]
+    elif use_avatar:
         inputs += ["-loop", "1", "-t", f"{dur:.2f}", "-i", avatar]
 
     ass = ass_path.replace("\\", "/").replace(":", "\\:")
@@ -53,7 +62,11 @@ def render(src: str, ass_path: str, hook_mp3: str, verdict_mp3: str, out: str,
         f"[b]scale=-2:{FG_H},crop={W}:{FG_H}[fg];"
         f"[bg][fg]overlay=0:{FG_Y}[base];"
     )
-    if use_avatar:
+    if animated:
+        v += (f"[{av_idx}:v]format=rgba[av];"
+              f"[base][av]overlay=W-w:H-h-30:eof_action=pass[base2];"
+              f"[base2]ass='{ass}'[vout]")
+    elif use_avatar:
         on = f"between(t,0,{hook_len + 0.4:.2f})+between(t,{verdict_at:.2f},{dur:.2f})"
         if use_mid:
             on += f"+between(t,{mid_at:.2f},{mid_at + mid_len + 0.3:.2f})"
@@ -94,6 +107,8 @@ def render(src: str, ass_path: str, hook_mp3: str, verdict_mp3: str, out: str,
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out],
         check=True,
     )
+    if host_cartoon and os.path.exists(out + ".host.mov"):
+        os.remove(out + ".host.mov")
     return out
 
 

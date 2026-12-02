@@ -42,9 +42,13 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
     transcript, words = captions.transcribe(src, language=cfg.get("whisper_language"))
     frames = edit.sample_frames(src, work)  # lets Claude spot nudity that isn't in the words
     copy = writer.write_copy(cfg["writer_model"], clip.title, clip.broadcaster_name, transcript, frames,
-                             recent, cfg.get("writer_language", ""), learned.writer_notes(cfg))
+                             recent, cfg.get("writer_language", ""), learned.writer_notes(cfg),
+                             cfg.get("writer_system", ""))  # a sister channel can bring its own host
     if copy is None:
         print(f"skip {clip.id}: writer declined")
+        return None
+    if copy.skip_reason:
+        print(f"skip {clip.id}: {copy.skip_reason}")
         return None
     if copy.spoiler or SPOILER_WORDS.search(clip.title):
         print(f"skip {clip.id}: cutscene/story spoiler (Rockstar takedown risk)")
@@ -73,6 +77,7 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
     ass = captions.build_ass(
         [w for w in words if w.start < dur], copy.on_screen_hook, os.path.join(work, "caps.ass"),
         credit=f"twitch.tv/{clip.broadcaster_login}", duration=dur, style=caption_style,
+        hook_bgr=cfg.get("hook_bgr", ""),  # a sister channel's own banner colour
     )
     out_dir = os.path.join(ROOT, "out")
     os.makedirs(out_dir, exist_ok=True)
@@ -80,7 +85,8 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
 
     def _render(source, name):
         return edit.render(source, ass, hook_mp3, verdict_mp3, os.path.join(out_dir, name),
-                           cfg["max_duration_s"], avatar, mid_mp3=mid_mp3, mid_at=mid_at)
+                           cfg["max_duration_s"], avatar, mid_mp3=mid_mp3, mid_at=mid_at,
+                           host_cartoon=host.get("cartoon", ""))
 
     if not copy.adult:
         return copy, [(_render(src, f"{clip.id}.mp4"), "normal")]
@@ -127,7 +133,10 @@ def main() -> int:
     if args.clip_id:
         candidates = twitch.clips_by_id([c.strip() for c in args.clip_id.split(",") if c.strip()])
     else:
-        candidates = [c for c in twitch.top_clips(cfg) if twitch.eligible(c, cfg, posted)]
+        raw = twitch.top_clips(cfg)
+        print(f"{len(raw)} clips from Twitch; top: " + ", ".join(
+            f"{c.broadcaster_login} {c.view_count}v {c.language}" for c in raw[:5]))
+        candidates = [c for c in raw if twitch.eligible(c, cfg, posted)]
         # Lean toward streamers whose Shorts get the most views (config boost_streamers).
         boost = {k.lower(): float(v) for k, v in (cfg.get("boost_streamers") or {}).items()}
         if boost:

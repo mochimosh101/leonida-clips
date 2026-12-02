@@ -64,10 +64,13 @@ WHITE = r"{\c&HFFFFFF&}"
 
 def build_ass(words: list[Word], hook_text: str, out_path: str,
               offset: float = 0.0, per_line: int = 3, caption_y: int = 1290,
-              credit: str = "", duration: float = 60.0, style: str = "A") -> str:
+              credit: str = "", duration: float = 60.0, style: str = "A", hook_bgr: str = "") -> str:
     color, per_line, size, pop = CAPTION_STYLES.get(style, CAPTION_STYLES["A"])
     """Captions in 3-word chunks; the word being spoken turns pink. Hook banner on top for 3s."""
-    lines = [HEADER.replace("Style: Cap,Montserrat ExtraBold,86,", f"Style: Cap,Montserrat ExtraBold,{size},")]
+    header = HEADER.replace("Style: Cap,Montserrat ExtraBold,86,", f"Style: Cap,Montserrat ExtraBold,{size},")
+    if hook_bgr:  # e.g. "DC7D2E" (blue) for the Roblox channel instead of Leonida pink
+        header = header.replace("&H00B414FF,&H00B414FF", f"&H00{hook_bgr},&H00{hook_bgr}")
+    lines = [header]
     if hook_text:
         lines.append(f"Dialogue: 1,{_ts(0)},{_ts(3.0)},Hook,,0,0,0,,{_esc(hook_text)}")
     if credit:

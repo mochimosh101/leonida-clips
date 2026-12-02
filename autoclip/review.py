@@ -179,7 +179,7 @@ def lessons_from_claude(cfg: dict, scored: list[dict], tables: dict) -> tuple[li
     best = "\n".join(fmt(r) for r in ranked[:6])
     worst = "\n".join(fmt(r) for r in ranked[-6:])
     prompt = (
-        "You review a GTA 6 YouTube Shorts channel narrated by an AI host, Rico Neon. Below are its best and "
+        f"You review {cfg.get('review_about', 'a GTA 6 YouTube Shorts channel narrated by an AI host, Rico Neon')}. Below are its best and "
         "worst Shorts by views at 48 hours (relative to similar Shorts on the channel), and the A/B test "
         "tables. Find patterns in the wording, subjects, streamers and styles that separate winners from "
         "losers, and turn them into rules the script writer can follow. Be specific (e.g. 'name the streamer "
@@ -308,7 +308,7 @@ def main() -> int:
 
 def render_report(key, cfg, rows, scored, missing, tables, weights, old_weights, lessons, summary,
                   channel, history, enough=True) -> str:
-    name = channel.get("title") or ("Leonida Clips en Español" if key == "es" else "Leonida Clips")
+    name = channel.get("title") or cfg.get("channel_title") or ("Leonida Clips en Español" if key == "es" else "Leonida Clips")
     today = now_utc().astimezone(PT).strftime("%a %b %-d, %Y")
     L = [f"# Daily Shorts review: {name}", f"_{today}. {len(rows)} Shorts posted, "
          f"{len(scored)} old enough to judge (about 48 hours of views)._", ""]
