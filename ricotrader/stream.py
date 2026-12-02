@@ -393,6 +393,8 @@ def pop(img, v, p, y):
         val = round(val) or 0
         text = ("+$" if val >= 0 else "-$") + f"{abs(val):.0f}"
     size = int(130 * (0.7 + 0.3 * k) + 14 * max(0.0, 1 - abs(p - 0.1) / 0.1))
+    if v.get("still"):                    # no punch-in: the number sits at full size from the first frame
+        size = 130
     d.text((W // 2, y), text, font=font("black", size), fill=col, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
     if v.get("sub"):
         d.text((W // 2, y + 95), v["sub"], font=font("bold", 40), fill=(200, 205, 225), anchor="mm",

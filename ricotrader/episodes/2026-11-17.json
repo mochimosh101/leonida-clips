@@ -102,8 +102,10 @@
    "pop": {
     "text": "-$119",
     "sub": "10 winners \u00b7 4 losers",
-    "color": "red"
+    "color": "red",
+    "still": true
    },
+   "note": "Tue Nov 17 \u00b7 my real trades",
    "pnl": {
     "label": "TUE NOV 17 \u00b7 OPTIONS \u00b7 trade by trade",
     "entry": 0,
@@ -352,9 +354,9 @@
     "start": 0,
     "peak": 10,
     "final": 7,
-    "t0": 0.12,
-    "t1": 0.8,
-    "tag": "LIVE P&L",
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
     "levels": [
      {
       "label": "TARGET +$82.20",
@@ -367,7 +369,7 @@
       "color": "red"
      }
     ],
-    "from_i": 1
+    "from_i": 9
    },
    "pop": {
     "text": "+$7",
@@ -383,7 +385,8 @@
    "pop": {
     "text": "-$119",
     "sub": "+$36 from wins \u00b7 -$155 from stops",
-    "color": "red"
+    "color": "red",
+    "still": true
    },
    "screen": {
     "page": "xpro",
