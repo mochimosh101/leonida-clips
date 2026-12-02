@@ -49,7 +49,11 @@ def main():
         errs, notes = check(ep, mp4)
         print("\n".join(notes))
         if errs:                                  # never post a video that could look glitched or wrong
-            raise SystemExit("QA FAILED, not uploading:\n- " + "\n- ".join(errs))
+            # A QA hold is the safety check doing its job, not a broken run: report it and end green, so
+            # GitHub doesn't email Mochi "All jobs have failed" (Mochi 2026-12-02 hates those emails).
+            print("QA FAILED, not uploading:\n- " + "\n- ".join(errs))
+            print("::warning title=Rico QA hold::Short held back by the quality check; see the log for why")
+            return
     if a.dry_run:
         return
     from autoclip.youtube import upload
