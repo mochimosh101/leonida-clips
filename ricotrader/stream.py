@@ -488,6 +488,11 @@ def pnl_card(img, v, p, y0):
             px = min(max(px, gx0 + 70), gx1 - 70)
             if v["peak"] >= 10:                          # a tiny peak sits right under the big number: no label
                 d.text((px, max(py - 16, gy0 + 26)), f"peak +${v['peak']:.0f}", font=font("bold", 22), fill=(235, 238, 245, int(255 * k)), anchor="mb")
+    if v.get("low") is not None and min(vals) == v["low"]:   # optional: label the worst point (live dip below the close)
+        j = vals.index(v["low"])
+        if j <= fi:
+            px = min(max(X(j), gx0 + 70), gx1 - 70)
+            d.text((px, Y(v["low"]) + 14), f"low -${abs(v['low']):.0f}", font=font("bold", 22), fill=(235, 238, 245, int(255 * k)), anchor="mt")
     img.alpha_composite(lay)
 
 

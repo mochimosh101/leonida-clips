@@ -123,7 +123,7 @@
  "scenes": [
   {
    "say": "Three bot calls lost seventy-nine in five minutes.",
-   "clip": "ricotrader/clips/say-2026-12-01-4.mp4",
+   "clip": "ricotrader/clips/say-2026-12-01-8.mp4",
    "mood": "pain",
    "screen": {
     "page": "xpro",
@@ -143,6 +143,54 @@
      12.84,
      670.04
     ]
+   },
+   "pnl": {
+    "label": "MORNING BOT CALLS \u00b7 3 trades",
+    "entry": 0,
+    "path": [
+     0,
+     2,
+     -14,
+     -40,
+     -53,
+     -69,
+     -78,
+     -94,
+     -94,
+     -90,
+     -86,
+     -109,
+     -101,
+     -114,
+     -115,
+     -97,
+     -86,
+     -68,
+     -66,
+     -67,
+     -71,
+     -61,
+     -58,
+     -78,
+     -76,
+     -85,
+     -85,
+     -97,
+     -94,
+     -81,
+     -79
+    ],
+    "from_i": 30,
+    "low": -115,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "LIVE P&L",
+    "side": "right"
+   },
+   "pop": {
+    "text": "-$79",
+    "sub": "3 bot calls \u00b7 7:02 to 7:07 AM",
+    "color": "red"
    }
   },
   {
@@ -240,7 +288,8 @@
      -81,
      -79
     ],
-    "from_i": 0,
+    "from_i": 2,
+    "low": -115,
     "t0": 0.12,
     "t1": 0.8,
     "tag": "LIVE P&L",
@@ -248,7 +297,7 @@
    },
    "pop": {
     "text": "-$79",
-    "sub": "3 bot calls \u00b7 5 minutes",
+    "sub": "dipped to -$115 \u00b7 closed -$79",
     "color": "red"
    }
   },
@@ -322,6 +371,7 @@
     "t1": 0.8,
     "tag": "LIVE P&L",
     "levels": [],
+    "from_i": 2,
     "side": "right"
    },
    "pop": {
@@ -464,7 +514,8 @@
       118,
       13
      ]
-    ]
+    ],
+    "from_i": 2
    },
    "pop": {
     "text": "+$24",
