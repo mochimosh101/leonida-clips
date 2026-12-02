@@ -632,13 +632,22 @@ def captions(img, words, t):
     if idx < 0 or t > words[idx]["t"] + words[idx]["d"] + 0.9:
         return
     if "c" not in words[0]:
-        # chunks of up to 3 words that never cross a scene or a sentence/comma break
-        cid, n = 0, 0
+        # chunks that never cross a scene or a sentence/comma break; a clause of up to 5 words stays whole
+        # (no orphan "NINE." fragments), longer clauses split into even chunks of about 3
+        clauses, cur = [], []
         for i, w in enumerate(words):
-            if i and (n >= 3 or w.get("scene") != words[i - 1].get("scene")
-                      or words[i - 1]["w"].rstrip().endswith((".", ",", "!", "?", ":", ";"))):
-                cid, n = cid + 1, 0
-            w["c"], n = cid, n + 1
+            if cur and (w.get("scene") != words[i - 1].get("scene")
+                        or words[i - 1]["w"].rstrip().endswith((".", ",", "!", "?", ":", ";"))):
+                clauses.append(cur); cur = []
+            cur.append(w)
+        if cur:
+            clauses.append(cur)
+        cid = 0
+        for cl in clauses:
+            k = 1 if len(cl) <= 5 else -(-len(cl) // 3)
+            for j, w in enumerate(cl):
+                w["c"] = cid + j * k // len(cl)
+            cid += k
     chunk = [w for w in words if w["c"] == words[idx]["c"]]
     f = font("black", 88)
     d = ImageDraw.Draw(img)
