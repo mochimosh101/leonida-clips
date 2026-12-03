@@ -15,29 +15,6 @@
   "trading losses",
   "red day"
  ],
- "day_pnl": {
-  "label": "TODAY \u00b7 CLOSED",
-  "start": 0,
-  "from_scene": 2,
-  "in_cam": true,
-  "events": [
-   [
-    1,
-    0.82,
-    -154
-   ],
-   [
-    2,
-    0.82,
-    -194
-   ],
-   [
-    3,
-    0.82,
-    -234
-   ]
-  ]
- },
  "screen": {
   "big": true,
   "tag": "",
@@ -189,7 +166,7 @@
       "x": 505.3,
       "y": 543.0,
       "side": "buy",
-      "label": "BUY 2 PUTS",
+      "label": "BUY 655P + 654P x2",
       "at": 0.03,
       "below": true
      },
@@ -220,7 +197,7 @@
     ]
    },
    "pnl": {
-    "label": "2 PUT TRADES \u00b7 3 contracts total",
+    "label": "QQQ 655P + 654P x2 \u00b7 2 bot trades",
     "entry": 0,
     "path": [
      0,
@@ -247,15 +224,15 @@
      -152,
      -154
     ],
-    "from_i": 1,
-    "t0": 0.12,
-    "t1": 0.8,
-    "tag": "TRADE REPLAY",
+    "from_i": 22,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
     "side": "center"
    },
    "pop": {
     "text": "-$154",
-    "sub": "655 put -$54 \u00b7 654 puts -$100",
+    "sub": "655P -$54 \u00b7 654P x2 -$100",
     "color": "red"
    }
   },
@@ -286,7 +263,7 @@
       "x": 629.0,
       "y": 606.9,
       "side": "buy",
-      "label": "BUY 654P",
+      "label": "BUY 654P again",
       "at": 0.03,
       "below": true
      },
@@ -310,7 +287,7 @@
     ]
    },
    "pnl": {
-    "label": "QQQ 654 PUT \u00b7 1 contract \u00b7 bot",
+    "label": "QQQ 654 PUT \u00b7 2nd try \u00b7 1 contract",
     "entry": 1.36,
     "qty": 1,
     "marks": [
@@ -417,11 +394,11 @@
     ],
     "start": 0,
     "final": -40,
-    "t0": 0.12,
-    "t1": 0.8,
-    "tag": "TRADE REPLAY",
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
     "levels": [],
-    "from_i": 1,
+    "from_i": 99,
     "side": "center"
    },
    "pop": {
@@ -517,11 +494,11 @@
     ],
     "start": 0,
     "final": -40,
-    "t0": 0.12,
-    "t1": 0.8,
-    "tag": "TRADE REPLAY",
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
     "levels": [],
-    "from_i": 1,
+    "from_i": 28,
     "side": "center"
    },
    "pop": {
