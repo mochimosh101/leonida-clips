@@ -1,0 +1,488 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-11-20",
+ "date_label": "THU NOV 20, 2026",
+ "style": "quiet",
+ "opening": "question",
+ "title": "QQQ fell all day... my 12 trades made +$39",
+ "description": "Thursday Nov 20: QQQ dropped all session. My own 663 call made +$20 at the open, a bot 594 put rode 42 minutes for +$28, and a call credit spread hit its stop for -$30. 12 option trades, 9 winners, +$39 for the day (+$91 from wins, -$52 from losses). Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "options trading",
+  "trading bot",
+  "QQQ",
+  "green day",
+  "puts"
+ ],
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-11-20.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      646.25,
+      240,
+      603.75,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      645.0,
+      642.5,
+      640.0,
+      637.5,
+      635.0,
+      632.5,
+      630.0,
+      627.5,
+      625.0,
+      622.5,
+      620.0,
+      617.5,
+      615.0,
+      612.5,
+      610.0,
+      607.5,
+      605.0
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   12.84,
+   609.94
+  ],
+  "blur": {},
+  "no_pointer": true,
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
+ },
+ "toasts": false,
+ "scenes": [
+  {
+   "say": "QQQ fell all day. Guess how I did?",
+   "clip": "ricotrader/clips/say-2026-11-20-0.mp4",
+   "clip_from": 2.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "now": [
+     12.84,
+     609.94
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU NOV 20 \u00b7 OPTIONS \u00b7 trade by trade",
+    "entry": 0,
+    "path": [
+     0,
+     20,
+     25,
+     32,
+     47,
+     75,
+     45,
+     38,
+     43,
+     28,
+     30,
+     34,
+     39
+    ],
+    "from_i": 12,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L"
+   },
+   "pop": {
+    "text": "+$39",
+    "sub": "12 option trades \u00b7 9 winners",
+    "color": "green",
+    "still": true
+   },
+   "note": "Thu Nov 20 \u00b7 my real trades"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-11-20-1.mp4",
+   "dur": 5.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "now": [
+     12.84,
+     609.94
+    ],
+    "fills": [
+     {
+      "x": 533.9,
+      "y": 305.1,
+      "side": "buy",
+      "label": "BUY 663C x2",
+      "at": 0.03,
+      "below": true,
+      "right": true,
+      "stem": 30
+     },
+     {
+      "x": 540.0,
+      "y": 290.4,
+      "side": "sell",
+      "label": "+$20",
+      "at": 0.06,
+      "below": true,
+      "right": true,
+      "stem": 76
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "QQQ 663 CALL \u00b7 2 contracts \u00b7 my own",
+    "entry": 1.41,
+    "qty": 2,
+    "marks": [
+     1.4,
+     1.36,
+     1.39,
+     1.38,
+     1.25,
+     1.3,
+     1.36,
+     1.36,
+     1.35,
+     1.36,
+     1.32,
+     1.34,
+     1.34,
+     1.4,
+     1.37,
+     1.52,
+     1.51
+    ],
+    "start": 0,
+    "final": 20,
+    "levels": [],
+    "from_i": 16,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$20",
+    "sub": "my own call \u00b7 6:57 to 7:00 AM",
+    "color": "green",
+    "still": true
+   },
+   "note": "6:57 AM \u00b7 my own call"
+  },
+  {
+   "say": "This put rode forty minutes. Plus twenty-eight.",
+   "clip": "ricotrader/clips/say-2026-11-20-2.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "now": [
+     12.84,
+     609.94
+    ],
+    "fills": [
+     {
+      "x": 798.1,
+      "y": 570.0,
+      "side": "buy",
+      "label": "BUY 594P",
+      "at": 0.03,
+      "below": false
+     },
+     {
+      "x": 895.0,
+      "y": 588.2,
+      "side": "sell",
+      "label": "+$28",
+      "at": 0.06,
+      "below": true
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "QQQ 594 PUT \u00b7 1 contract \u00b7 bot",
+    "entry": 1.5,
+    "qty": 1,
+    "marks": [
+     1.51,
+     1.58,
+     1.63,
+     1.67,
+     1.61,
+     1.66,
+     1.52,
+     1.61,
+     1.62,
+     1.55,
+     1.4,
+     1.38,
+     1.29,
+     1.53,
+     1.69,
+     1.83,
+     1.91,
+     2.07,
+     2.06,
+     2.14,
+     1.99,
+     1.86,
+     1.91,
+     1.89,
+     1.74,
+     1.64,
+     1.69,
+     1.72,
+     1.62,
+     1.76,
+     1.84,
+     2.01,
+     2.06,
+     2.02,
+     2.11,
+     2.07,
+     2.04,
+     2,
+     2.07,
+     1.99,
+     2.09,
+     2.03,
+     2.02,
+     2.07,
+     2.12,
+     2.06,
+     2.11,
+     1.96,
+     2.03,
+     2.04,
+     2.09,
+     2.13,
+     2.11,
+     2.13,
+     2.08,
+     2.05,
+     1.92,
+     1.88,
+     1.84,
+     1.77,
+     1.78
+    ],
+    "start": 0,
+    "final": 28,
+    "levels": [],
+    "from_i": 60,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$28",
+    "sub": "best win \u00b7 8:51 to 9:33 AM",
+    "color": "green",
+    "still": true
+   },
+   "note": "8:51 AM \u00b7 bot put"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-11-20-3.mp4",
+   "dur": 5.0,
+   "mood": "pain",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "now": [
+     12.84,
+     609.94
+    ],
+    "fills": [],
+    "rows": [
+     {
+      "time": "10:21 AM",
+      "sym": "QQQ 622 call spread",
+      "pnl": -30,
+      "what": "stop",
+      "at": 0.08
+     }
+    ]
+   },
+   "pnl": {
+    "label": "QQQ 622 CALL SPREAD \u00b7 1 \u00b7 bot",
+    "entry": 0,
+    "path": [
+     0,
+     -30
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "-$30",
+    "sub": "biggest loss \u00b7 spread hit its stop",
+    "color": "red",
+    "still": true
+   },
+   "note": "10:21 AM \u00b7 call spread"
+  },
+  {
+   "say": "Nine wins made ninety-one. Three losses took fifty-two.",
+   "clip": "ricotrader/clips/say-2026-11-20-4.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1380,
+     904
+    ],
+    "now": [
+     12.84,
+     609.94
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU NOV 20 \u00b7 OPTIONS \u00b7 trade by trade",
+    "entry": 0,
+    "path": [
+     0,
+     20,
+     25,
+     32,
+     47,
+     75,
+     45,
+     38,
+     43,
+     28,
+     30,
+     34,
+     39
+    ],
+    "from_i": 12,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L"
+   },
+   "pop": {
+    "text": "+$39",
+    "sub": "+$91 from 9 wins \u00b7 -$52 from 3 losses",
+    "color": "green",
+    "still": true
+   },
+   "note": "Thu Nov 20 \u00b7 final"
+  }
+ ]
+}
