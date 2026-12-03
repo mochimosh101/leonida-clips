@@ -831,7 +831,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
          "premise. Small stylistic things are fine (the banner may word the premise differently, overlay chips "
          "may move). ok=false only for real problems a viewer would notice; list them.")
     resp = anthropic.Anthropic().messages.parse(
-        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=600,
+        model=cfg.get("check_model", cfg["writer_model"]), max_tokens=4000,
         messages=[{"role": "user", "content": frames + [{"type": "text", "text": q}]}],
         output_format=Review,
     )
