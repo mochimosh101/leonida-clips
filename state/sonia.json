@@ -1,123 +1,6 @@
 {
   "queue": [
     {
-      "series": "Animales",
-      "premise": "¿Y si los pulpos vivieran tanto como nosotros?",
-      "on_screen_hook": "¿Pulpos que viven 80 años?",
-      "hook": "Si los pulpos vivieran tanto como nosotros, cuidado.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Ya abren frascos y se escapan de acuarios.",
-          "image_prompt": "Photorealistic vertical image of an octopus climbing over the edge of an aquarium tank, curious eyes, soft blue lighting, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Con décadas para aprender, enseñarían trucos a sus crías.",
-          "image_prompt": "Photorealistic vertical underwater image of a large octopus next to a tiny baby octopus on a rocky seabed, gentle light, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Y en siglos, ciudades submarinas construidas con conchas.",
-          "image_prompt": "Photorealistic vertical underwater scene of a seabed covered with arranged seashells and stones forming small dome shelters, an octopus in front, magical lighting, no text",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: la mayoría de los pulpos vive apenas uno o dos años.",
-      "fact_mood": "shock",
-      "ending": "Mañana, parte dos: ¿y si hablaran?",
-      "ending_style": "E2",
-      "title": "¿Y si los pulpos vivieran como nosotros?",
-      "description": "Los pulpos son genios del mar, pero viven muy poco. ¿Qué pasaría si tuvieran décadas para aprender?",
-      "tags": [
-        "pulpos",
-        "animales inteligentes",
-        "vida marina",
-        "curiosidades de animales",
-        "y si",
-        "océano",
-        "ciencia"
-      ]
-    },
-    {
-      "series": "Historia",
-      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "on_screen_hook": "¿Un mundo sin perros?",
-      "hook": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Los primeros cazadores perderían a su mejor guardián nocturno.",
-          "image_prompt": "Photorealistic vertical image of a prehistoric campfire at night in a forest, silhouettes of people around it seen from a distance, no dogs, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Sin pastores de cuatro patas, cuidar rebaños sería un caos.",
-          "image_prompt": "Photorealistic vertical image of a scattered flock of sheep running across green hills under a cloudy sky, chaotic scene, no text",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y hoy, millones de sofás estarían vacíos y sin pelos.",
-          "image_prompt": "Photorealistic vertical image of an empty cozy living room sofa with a lonely dog leash on it, warm afternoon light, no text",
-          "mood": "smirk"
-        }
-      ],
-      "fact": "Dato real: el perro fue el primer animal domesticado por humanos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Perro o gato? Cuéntame en comentarios.",
-      "ending_style": "E1",
-      "title": "¿Y si nunca hubiéramos domesticado al perro?",
-      "description": "El perro fue nuestro primer animal domesticado. Sin él, la historia humana habría sido muy distinta.",
-      "tags": [
-        "perros",
-        "historia",
-        "domesticación",
-        "prehistoria",
-        "animales",
-        "y si",
-        "mejor amigo del hombre"
-      ]
-    },
-    {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "24 horas sin internet",
-      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
-          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
-          "mood": "shock"
-        },
-        {
-          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
-          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
-          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
-          "mood": "listen"
-        }
-      ],
-      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si internet se apagara un día?",
-      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
-      "tags": [
-        "internet",
-        "apagón",
-        "tecnología",
-        "cables submarinos",
-        "un día sin internet",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
       "series": "Cotidiano",
       "premise": "¿Y si no existieran los espejos?",
       "on_screen_hook": "¿Un mundo sin espejos?",
@@ -273,6 +156,123 @@
         "astronomía",
         "y si",
         "cielo"
+      ]
+    },
+    {
+      "series": "Animales",
+      "premise": "¿Y si los pulpos vivieran tanto como nosotros?",
+      "on_screen_hook": "¿Pulpos que viven 80 años?",
+      "hook": "Si los pulpos vivieran tanto como nosotros, cuidado.",
+      "hook_style": "H4",
+      "beats": [
+        {
+          "line": "Ya abren frascos y se escapan de acuarios.",
+          "image_prompt": "Photorealistic vertical image of an octopus climbing over the edge of an aquarium tank, curious eyes, soft blue lighting, no text",
+          "mood": "smirk"
+        },
+        {
+          "line": "Con décadas para aprender, enseñarían trucos a sus crías.",
+          "image_prompt": "Photorealistic vertical underwater image of a large octopus next to a tiny baby octopus on a rocky seabed, gentle light, no text",
+          "mood": "think"
+        },
+        {
+          "line": "Y en siglos, ciudades submarinas construidas con conchas.",
+          "image_prompt": "Photorealistic vertical underwater scene of a seabed covered with arranged seashells and stones forming small dome shelters, an octopus in front, magical lighting, no text",
+          "mood": "mindblown"
+        }
+      ],
+      "fact": "Dato real: la mayoría de los pulpos vive apenas uno o dos años.",
+      "fact_mood": "shock",
+      "ending": "Mañana, parte dos: ¿y si hablaran?",
+      "ending_style": "E2",
+      "title": "¿Y si los pulpos vivieran como nosotros?",
+      "description": "Los pulpos son genios del mar, pero viven muy poco. ¿Qué pasaría si tuvieran décadas para aprender?",
+      "tags": [
+        "pulpos",
+        "animales inteligentes",
+        "vida marina",
+        "curiosidades de animales",
+        "y si",
+        "océano",
+        "ciencia"
+      ]
+    },
+    {
+      "series": "Historia",
+      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
+      "on_screen_hook": "¿Un mundo sin perros?",
+      "hook": "¿Y si nadie hubiera domesticado nunca al perro?",
+      "hook_style": "H1",
+      "beats": [
+        {
+          "line": "Los primeros cazadores perderían a su mejor guardián nocturno.",
+          "image_prompt": "Photorealistic vertical image of a prehistoric campfire at night in a forest, silhouettes of people around it seen from a distance, no dogs, no text",
+          "mood": "think"
+        },
+        {
+          "line": "Sin pastores de cuatro patas, cuidar rebaños sería un caos.",
+          "image_prompt": "Photorealistic vertical image of a scattered flock of sheep running across green hills under a cloudy sky, chaotic scene, no text",
+          "mood": "yikes"
+        },
+        {
+          "line": "Y hoy, millones de sofás estarían vacíos y sin pelos.",
+          "image_prompt": "Photorealistic vertical image of an empty cozy living room sofa with a lonely dog leash on it, warm afternoon light, no text",
+          "mood": "smirk"
+        }
+      ],
+      "fact": "Dato real: el perro fue el primer animal domesticado por humanos.",
+      "fact_mood": "mindblown",
+      "ending": "¿Perro o gato? Cuéntame en comentarios.",
+      "ending_style": "E1",
+      "title": "¿Y si nunca hubiéramos domesticado al perro?",
+      "description": "El perro fue nuestro primer animal domesticado. Sin él, la historia humana habría sido muy distinta.",
+      "tags": [
+        "perros",
+        "historia",
+        "domesticación",
+        "prehistoria",
+        "animales",
+        "y si",
+        "mejor amigo del hombre"
+      ]
+    },
+    {
+      "series": "Tecnología",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "on_screen_hook": "24 horas sin internet",
+      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
+      "hook_style": "H4",
+      "beats": [
+        {
+          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
+          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
+          "mood": "shock"
+        },
+        {
+          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
+          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
+          "mood": "smirk"
+        },
+        {
+          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
+          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
+          "mood": "listen"
+        }
+      ],
+      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
+      "fact_mood": "mindblown",
+      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
+      "ending_style": "E3",
+      "title": "¿Qué pasaría si internet se apagara un día?",
+      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
+      "tags": [
+        "internet",
+        "apagón",
+        "tecnología",
+        "cables submarinos",
+        "un día sin internet",
+        "y si",
+        "curiosidades"
       ]
     }
   ],
