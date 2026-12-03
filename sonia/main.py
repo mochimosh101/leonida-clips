@@ -327,6 +327,27 @@ def _oidc_token() -> str | None:
         return None
 
 
+def _hist(path: str) -> list[float]:
+    """Coarse colour histogram (64 bins, ffmpeg only), to spot two scenes that look the same."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", "scale=48:48,format=rgb24",
+                          "-f", "rawvideo", "-"], capture_output=True).stdout
+    h = [0] * 64
+    for k in range(0, len(raw) - 2, 3):
+        h[(raw[k] >> 6) * 16 + (raw[k + 1] >> 6) * 4 + (raw[k + 2] >> 6)] += 1
+    n = sum(h) or 1
+    return [x / n for x in h]
+
+
+def _too_similar(path: str, earlier: list[str]) -> bool:
+    """Same-looking picture (e.g. the Sun twice): colour histograms overlap 60%+ (Sun vs Sun 0.6-0.8, Sun vs dog 0.2)."""
+    h = _hist(path)
+    return any(sum(min(x, y) for x, y in zip(h, _hist(e))) >= 0.6 for e in earlier)
+
+
+# Mochi 2026-12-03: "shit keeps repeating". Two beats got almost the same picture (e.g. the Sun twice).
+SHORT_PICS: list[str] = []
+
+
 def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str | None:
     """A picture made for this beat by our free Cloudflare picture maker (FLUX schnell), checked by Claude."""
     url = cfg.get("image_maker_url")
@@ -349,6 +370,11 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
         out = os.path.join(work, f"gen{i}-{attempt}.jpg")
         with open(out, "wb") as f:
             f.write(r.content)
+        if _too_similar(out, SHORT_PICS):
+            print(f"scene {i}: picture looks like an earlier scene in this Short; making a different one")
+            prompt = (beat.image_prompt + ". Show a clearly different subject and setting from a close-up of "
+                      "the main object: a wide scene with people or animals reacting, different colors" + style)
+            continue
         if not use_check:
             return out
         try:
@@ -361,8 +387,8 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
                     f"Moment: {beat.image_prompt}. Narration: {beat.line}. Is it usable? It only needs to fit "
                     "the idea of the moment; ignore that it is square and ignore small missing details. Say no "
                     "only for: clearly visible gibberish text or letters, warped or extra faces, hands or limbs, "
-                    "melted or broken objects, anything sexual, gory or disturbing, or a picture unrelated to "
-                    "the moment. If no, write better_prompt."}]}],
+                    "melted or broken objects, anything sexual, gory or disturbing, a creepy or uncanny face or "
+                    "stare, a plastic-looking obviously fake AI picture, or a picture unrelated to the moment. If no, write better_prompt."}]}],
                 output_format=ImgOK)
             v = resp.parsed_output
         except Exception as e:  # noqa: BLE001
@@ -388,6 +414,7 @@ def scene_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool, used:
     # 2) a picture made for this beat by our free Cloudflare picture maker
     made = gen_image(cfg, beat, work, i, use_check)
     if made:
+        SHORT_PICS.append(made)
         return made, None
     # 3) a real, freely licensed photo picked by Claude
     if use_check:
@@ -689,6 +716,7 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
         raise NotReady(missing, retake)
 
     plan, credits, used_images = [], [], []
+    SHORT_PICS.clear()
 
     def spoken(k, kind):
         path, line, _, heard = got[k]
