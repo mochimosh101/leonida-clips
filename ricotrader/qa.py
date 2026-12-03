@@ -4,7 +4,7 @@
   - a hard pose jump at a cut (big frame-to-frame change in the webcam strip)
   - numbers disagree (big result number vs the trade's real P&L, ending number vs the day's last total)
   - (Mochi 2026-12-01) any scene uses a phone clip: Grok draws the phone screen mirrored/upside down
-  - an AI reviewer (Claude, looking at frames + the script) scores the video; anything under 8/10 or with a
+  - an AI reviewer (Claude, looking at frames + the script) scores the video; anything under 9/10 or with a
     visible glitch (mirrored/upside-down screens or text, warped hands/face, garbled captions) is blocked.
     If the reviewer can't run, the video is blocked too (fail closed).
 Always writes a contact sheet next to the video (<video>.qa.png) to look at.
@@ -120,7 +120,7 @@ def check(ep, mp4):
     try:
         score, issues, summary = ai_review(ep, mp4)
         notes.append(f"AI review: {score}/10. {summary}")
-        if score < 8 or issues:
+        if score < 9 or issues:   # Mochi 2026-12-03: 9/10 or better
             errs.append(f"AI review {score}/10: " + "; ".join(issues or [summary]))
     except Exception as e:  # noqa: BLE001
         errs.append(f"AI review could not run ({str(e)[:150]}), so not posting")

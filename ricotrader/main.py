@@ -42,12 +42,37 @@ def main():
     ep = json.load(open(path))
     os.makedirs("out", exist_ok=True)
     mp4 = os.path.join("out", "rico-" + os.path.basename(path).replace(".json", ".mp4"))
-    (render_stream if ep.get("layout") == "stream" else render)(ep, mp4)
-    print("rendered", mp4)
-    if ep.get("layout") == "stream":
+    # Mochi 2026-12-03: a rejected Short must be re-made until the reviewer passes it (9/10), not skipped.
+    # Each retry renders a cleaner variant: chart-only screen strip (no cut-off app text), cards under the
+    # screen, then no pop-up toasts / reaction punch-ins.
+    import copy as _copy
+    variants = [{}, {"scr_h": 520, "cards_below": True}, {"scr_h": 520, "cards_below": True, "_calm": True}]
+    errs = []
+    for vi, var in enumerate(variants if ep.get("layout") == "stream" else [{}]):
+        e2 = _copy.deepcopy(ep)
+        for sc in e2.get("scenes", []):    # phone clips are banned (Grok draws the screen backwards): use an idle one
+            c = sc.get("clip", "")
+            if "phone" in os.path.basename(c).lower():
+                alt = next((x for x in ("idle-listen.mp4", "idle-coffee.mp4", "idle-smirk.mp4")
+                            if os.path.exists(os.path.join(os.path.dirname(c), x))), None)
+                if alt:
+                    sc["clip"] = os.path.join(os.path.dirname(c), alt)
+        if var and e2.get("screen"):
+            e2["screen"].update({k: v for k, v in var.items() if not k.startswith("_")})
+        if var.get("_calm"):
+            e2["toasts"], e2["reactions"] = False, False
+        (render_stream if e2.get("layout") == "stream" else render)(e2, mp4)
+        print("rendered", mp4, f"(version {vi + 1})")
+        if e2.get("layout") != "stream":
+            break
         from ricotrader.qa import check
-        errs, notes = check(ep, mp4)
+        errs, notes = check(e2, mp4)
         print("\n".join(notes))
+        if not errs:
+            ep = e2
+            break
+        print(f"version {vi + 1} rejected: " + "; ".join(errs)[:400])
+    if ep.get("layout") == "stream":
         if errs:                                  # never post a video that could look glitched or wrong
             # A QA hold is the safety check doing its job, not a broken run: report it and end green, so
             # GitHub doesn't email Mochi "All jobs have failed" (Mochi 2026-12-02 hates those emails).
