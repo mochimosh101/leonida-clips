@@ -29,6 +29,7 @@ CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
 SCENES = ["shop", "obby", "spawn", "trade"]
+LAST_RENDER: dict = {}
 
 
 class Line(BaseModel):
@@ -260,9 +261,12 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
 
     seeds = {c: i * 5 + 1 for i, c in enumerate(CAST_IDS)}
     made = False
+    LAST_RENDER.clear()
+    LAST_RENDER.update(style="2d", layout_issues=[])
     if cfg.get("skit_style", "3d") == "3d":
         try:
-            _video_3d(ep, part, timeline, total, present_at, order, seeds, work)
+            LAST_RENDER["layout_issues"] = _video_3d(ep, part, timeline, total, present_at, order, seeds, work)
+            LAST_RENDER["style"] = "3d"
             made = True
         except Exception as e:  # noqa: BLE001
             print(f"3D render failed ({e}); falling back to the 2D look")
@@ -375,8 +379,9 @@ def _frame_line(timeline, tt):
 def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
     bubbles, name tags and the title banner drawn on top with Pillow."""
-    LAYOUT = {1: [540], 2: [320, 760], 3: [200, 540, 880]}
-    ZOOM = {1: 1.15, 2: 1.0, 3: 0.86}
+    # stage positions keep everyone inside the safe area (clear of YouTube's buttons on the right)
+    LAYOUT = {1: [draw.SAFE_CX], 2: [330, 660], 3: [215, 495, 775]}
+    ZOOM = {1: 1.22, 2: 1.0, 3: 0.78}
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
     pos, sm, turn = {}, {}, {}
     zoom, focus = None, 540.0
@@ -392,7 +397,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         zoom = want if zoom is None else zoom + (want - zoom) * 0.06
         for c in here:
             pos[c] = targets[c] if c not in pos else pos[c] + (targets[c] - pos[c]) * 0.12
-        fwant = 540 + (pos[cur["who"]] - 540) * 0.22 if cur is not None and cur["who"] in pos and k > 1 else 540
+        fwant = 540 + (pos[cur["who"]] - draw.SAFE_CX) * 0.15 if cur is not None and cur["who"] in pos and k > 1 else 540
         focus += (fwant - focus) * 0.05
         chars, rots = [], {}
         for c in here:
@@ -438,7 +443,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
                               nod=round(-env_v * 4, 1) if speaking else 0))
-        states.append(dict(scene=ep["scene"], zoom=round(zoom, 4), focus_px=round(focus, 1),
+        states.append(dict(scene=ep["scene"], zoom=round(zoom, 4), focus_px=round(focus, 1), floor_frac=0.73,
                            sway_x=round(0.05 * np.sin(tt * 0.7), 3), sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3),
                            chars=chars))
         meta.append((cur, here, rots))
@@ -459,24 +464,21 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                             "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
     size = draw.W * draw.H * 3
+    layout_issues = []
     for fi in range(n):
         raw = dec.stdout.read(size)
         if len(raw) < size:
             break
         frame = Image.frombytes("RGB", (draw.W, draw.H), raw).convert("RGBA")
+        boxes = []
         tt = fi / FPS
         cur, here, rots = meta[fi]
         an = anchors[fi] if fi < len(anchors) else {}
         for c in here:
             a = an.get(c)
-            if a and not rots.get(c) and -200 < a["x"] < draw.W + 200:
-                draw.name_tag(frame, c, a["x"], a["top"] - 52)
-        if cur is not None and cur["who"] in an:
-            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
-            tops = [an[c]["top"] for c in here if c in an]
-            hx = max(90, min(draw.W - 90, an[cur["who"]]["x"]))
-            draw.bubble(frame, cur["text"], hx, min(tops) - 64, spoken,
-                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)))
+            if a and not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
+                draw.name_tag(frame, c, a["x"], a["top"] - 50, boxes)
+
         for ln in timeline:
             a = an.get(ln["who"])
             if not a:
@@ -485,12 +487,24 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                 draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
             if ln["action"] == "fall":
                 draw.pop_text(frame, "NOOO!", a["x"], a["top"] - 60, tt - (ln["start"] + ln["dur"] - 0.3))
-        draw.banner(frame, ep["hook"], part, alpha=1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4))
+        alpha = 1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4)
+        draw.banner(frame, ep["hook"], part, alpha=alpha, boxes=boxes)
+        min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
+        if cur is not None and cur["who"] in an:
+            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            tops = [an[c]["top"] for c in here if c in an]
+            hx = an[cur["who"]]["x"]
+            draw.bubble(frame, cur["text"], hx, min(tops) - 58, spoken,
+                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)
+        for kind, (x0, y0, x1, y1) in boxes:
+            if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
+                layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
         enc.stdin.write(frame.convert("RGB").tobytes())
     enc.stdin.close()
     dec.wait()
     if enc.wait() != 0:
         raise RuntimeError("video encode failed")
+    return layout_issues
 
 
 def _shift(fc: str, by: int) -> str:
@@ -529,6 +543,24 @@ def main() -> int:
             base = base.rsplit(" ", 1)[0]
         title = f"{base} (Part {part})"
         print(f"made {out} | {title}")
+        # pre-upload check: layout rules + an AI reviewer that looks at the frames like a viewer would
+        problems = []
+        if LAST_RENDER.get("style") != "3d" and cfg.get("skit_style", "3d") == "3d":
+            problems.append("3D renderer failed (2D fallback is not posted)")
+        problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
+        from autoclip.visual_qa import review
+        ok, report = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
+                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"))
+        print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report}")
+        if not ok:
+            problems.append(report)
+        if problems:
+            print("::warning title=Skit held by QA::" + " | ".join(problems)[:900])
+            if not args.dry_run:
+                state.setdefault("rejected", []).append({**state["queue"].pop(0), "qa": problems,
+                                                         "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+                save_state(path, state)
+                continue
         if args.dry_run:
             state["queue"].append(state["queue"].pop(0)) if args.count > 1 else None
             continue

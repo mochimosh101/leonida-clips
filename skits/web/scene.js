@@ -397,10 +397,9 @@ function buildSet(name) {
         }
       }
     }
-    const sign = block(9.6, 2.0, 0.4, [40, 118, 222], 0.2); sign.position.set(0, 16.3, -6.4); g.add(sign);
-    const st = decal(9.2, 1.9, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); st.position.set(0, 16.3, -6.18); g.add(st);
     const counter = block(18, 2.6, 2.2, [150, 100, 60], 0.12); counter.position.set(0, 1.3, -3.4); g.add(counter);
     const ctop = block(18.4, 0.3, 2.5, [184, 130, 84], 0.08); ctop.position.set(0, 2.72, -3.4); g.add(ctop);
+    const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); g.add(sign);
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
     const regs = block(1.3, 0.5, 0.1, [120, 230, 140], 0.04, { emissive: [80, 200, 110], ei: 0.6 }); regs.position.set(5.5, 3.6, -2.82); g.add(regs);
     const lamp = new THREE.PointLight(0xffd9a0, 60, 30, 1.6); lamp.position.set(0, 13, 2); g.add(lamp);
@@ -439,8 +438,9 @@ function buildSet(name) {
       }
       for (let k = 0; k < 3; k++) { const it = block(0.9, 0.9, 0.9, [[250, 200, 40], [120, 204, 80], [180, 100, 230]][k], 0.15); it.position.set(x - 1.5 + k * 1.5, 3.45, -6); g.add(it); }
     }
-    const sign = block(10, 2, 0.4, [255, 198, 0], 0.2); sign.position.set(0, 13, -14); g.add(sign);
-    const st = decal(9.6, 1.9, signTex("TRADING PLAZA", [255, 198, 0], [28, 26, 30]), 0); st.position.set(0, 13, -13.78); g.add(st);
+    for (const x of [-8.5, 8.5]) {
+      const st = decal(4.6, 1.0, signTex("TRADE", [255, 198, 0], [28, 26, 30], 600, 130), 0); st.position.set(x, 1.6, -4.49); g.add(st);
+    }
     g.add(tree(-16, -18, 1.4), tree(16, -20, 1.5));
     fog = new THREE.Fog(0xffe2c4, 40, 110);
   } else {
