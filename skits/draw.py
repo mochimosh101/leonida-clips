@@ -17,7 +17,7 @@ SLOTS = [250, 540, 830]   # x positions on stage
 # Where text may go on a YouTube Short: phones crop ~100 px off each side, the top bar covers the top ~220 px,
 # the like/comment buttons cover the right ~180 px from the middle down, and the title/channel block covers
 # the bottom ~28%. Everything readable (bubbles, banners, name tags) stays inside this box.
-SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 100, 230, 890, 1380
+SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 120, 230, 880, 1380
 SAFE_CX = (SAFE_X0 + SAFE_X1) // 2
 
 

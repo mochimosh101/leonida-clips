@@ -399,18 +399,25 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         cur = _frame_line(timeline, tt)
         here = present_at(tt)
         xs = {c: slot[c] for c in here}
-        # pick the shot
-        if cur is not None and cur["who"] in xs:
-            who = cur["who"]
-            prev = [ln["who"] for ln in timeline if ln["start"] < cur["start"] and ln["who"] != who and ln["who"] in xs]
-            mate = prev[-1] if prev else min((c for c in xs if c != who), key=lambda c: abs(xs[c] - xs[who]), default=None)
+        # pick the shot a beat early so the camera is already on the speaker when they start talking
+        nxt = _frame_line(timeline, tt + 0.35) or cur
+        if nxt is not None and nxt["who"] in xs:
+            who = nxt["who"]
+            prev = [ln["who"] for ln in timeline if ln["start"] < nxt["start"] and ln["who"] != who and ln["who"] in xs]
+            mate = prev[-1] if prev else None
+            if mate is None or abs(xs[mate] - xs[who]) > GAP * 1.5:
+                # never a wide shot: frame the speaker with the neighbour on the listener's side (or nearest)
+                side = (xs[mate] - xs[who]) if mate else 0
+                near = [c for c in xs if c != who and abs(xs[c] - xs[who]) <= GAP * 1.5]
+                near.sort(key=lambda c: (0 if side == 0 or (xs[c] - xs[who]) * side > 0 else 1, abs(xs[c] - xs[who])))
+                mate = near[0] if near else None
             pair = [who] + ([mate] if mate else [])
         pair = [c for c in pair if c in xs] or list(xs)[:2]
         lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
-        want_w = min(20.0, max(8.5, (hi - lo + 4.0) / 0.80))
+        want_w = min(14.0, max(8.0, (hi - lo + 4.0) / 0.84))
         want_x = (lo + hi) / 2
-        cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.07
-        cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.07
+        cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.14
+        cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.14
         pxu = draw.W / cam_w
         chars, rots = [], {}
         for c in here:
