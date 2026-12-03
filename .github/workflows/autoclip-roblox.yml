@@ -11,6 +11,10 @@ on:
     paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py", "requirements.txt"]
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: "Timer start (the hourly starter on VM 141 sets this): only post if a slot is due"
+        type: boolean
+        default: false
       dry_run:
         description: "Make the Short but don't upload"
         type: boolean
@@ -73,7 +77,7 @@ jobs:
             echo "Roblox channel not connected yet (secret YOUTUBE_REFRESH_TOKEN_ROBLOX is missing). Skipping."
             exit 0
           fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
             python - <<'PY' || { echo "Not time for a new Roblox Short yet; skipping."; exit 0; }
           import json, datetime as dt, sys
           try:
