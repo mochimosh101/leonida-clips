@@ -156,7 +156,7 @@ def _to_desk(page_path, x, y):
     return CONTENT[0] + x * k, CONTENT[1] + y * k
 
 
-def draw_fill(d, x, y, side, label, k, a, up=None, stem=34, left=False):
+def draw_fill(d, x, y, side, label, k, a, up=None, stem=34, left=False, right=False):
     """App-style fill marker: arrow + tag. (x, y) already in crop coords; k = page->desktop scale."""
     col = (38, 214, 120) if side == "buy" else (255, 77, 106) if side == "loss" else (255, 196, 40)
     r = 9 * k * (0.6 + 0.4 * a)
@@ -167,6 +167,8 @@ def draw_fill(d, x, y, side, label, k, a, up=None, stem=34, left=False):
     ty = y + (stem if up else -stem) * k
     d.line([x, y + (r if up else -r), x, ty + (-12 if up else 12) * k], fill=col, width=max(2, int(2 * k)))
     tx = x - tw / 2 - 8 * k if left else x          # "left": tag sits left of the marker (fills near the right edge)
+    if right:                                        # "right": tag starts at the marker (fills near the left edge)
+        tx = x + tw / 2 - 6 * k
     iw = d.im.size[0]                                # keep the whole tag on screen
     tx = min(max(tx, tw / 2 + 14 * k), iw - tw / 2 - 14 * k)
     d.rounded_rectangle([tx - tw / 2 - 10 * k, ty - 14 * k, tx + tw / 2 + 10 * k, ty + 14 * k], radius=int(6 * k), fill=col)
@@ -286,7 +288,7 @@ class ScreenCam:
                 d.text((dx1 - ib[0] - 22 * k, ry + 20 * k), txt, font=font("black", int(17 * k)), fill=col, anchor="rm")
         for f, a in fills:
             x, y = _to_desk(path, f["x"], f["y"])
-            draw_fill(d, x - ib[0], y - ib[1], f.get("side", "buy"), f["label"], k, a, f.get("below"), f.get("stem", 34), f.get("left", False))
+            draw_fill(d, x - ib[0], y - ib[1], f.get("side", "buy"), f["label"], k, a, f.get("below"), f.get("stem", 34), f.get("left", False), f.get("right", False))
 
     def frame(self, scenes, si, p, t, timeline):
         """Return an RGB image (out_w x out_h) plus the pointer position in output coords."""
