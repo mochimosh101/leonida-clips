@@ -641,7 +641,7 @@ def captions(img, words, t):
     if nxt and nxt.get("scene") == words[idx].get("scene"):      # a pause inside one line: keep the caption up until the next word
         hold = max(hold, min(3.0, nxt["t"] - words[idx]["t"] - words[idx]["d"]))
     if t > words[idx]["t"] + words[idx]["d"] + hold:
-        return
+        return False
     if "c" not in words[0]:
         # chunks that never cross a scene or a sentence/comma break; a clause of up to 5 words stays whole
         # (no orphan "NINE." fragments), longer clauses split into even chunks of about 4
@@ -688,6 +688,7 @@ def captions(img, words, t):
             d.text((x, y), texts[i], font=f, fill=YELLOW if active else WHITE, anchor="lm",
                    stroke_width=9, stroke_fill=(0, 0, 0))
             x += widths[i] + space
+    return True
 
 
 PANEL = [60, 1130, 1020, 1580]   # stream layout moves these
