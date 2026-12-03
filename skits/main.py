@@ -380,10 +380,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
     bubbles, name tags and the title banner drawn on top with Pillow."""
     # stage positions keep everyone inside the safe area (clear of YouTube's buttons on the right)
-    LAYOUT = {1: [draw.SAFE_CX], 2: [330, 660], 3: [215, 495, 775]}
-    ZOOM = {1: 1.22, 2: 1.0, 3: 0.78}
+    LAYOUT = {1: [draw.SAFE_CX], 2: [325, 665], 3: [228, 495, 762]}
+    ZOOM = {1: 1.22, 2: 0.98, 3: 0.72}
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
-    pos, sm, turn = {}, {}, {}
+    pos, sm, turn, zs = {}, {}, {}, {}
     zoom, focus = None, 540.0
     n = int(total * FPS)
     states, meta = [], []
@@ -437,7 +437,9 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             turn[c] = turn.get(c, 0.0) + (tw - turn.get(c, 0.0)) * 0.15
             x = pos[c] + p["dx"] * (1 if pos[c] >= 540 else -1)
             rots[c] = bool(p["rot"])
-            chars.append(dict(id=c, x_px=round(x, 1), dy_px=round(p["dy"], 1), rot=round(p["rot"], 1),
+            zt = -1.4 if k == 3 and targets.get(c) == LAYOUT[3][1] else 0.0
+            zback = zs[c] = zs.get(c, zt) + (zt - zs.get(c, zt)) * 0.12
+            chars.append(dict(id=c, z=round(zback, 3), x_px=round(x, 1), dy_px=round(p["dy"], 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), arm_l=round(s["arm_l"], 1), arm_r=round(s["arm_r"], 1),
                               leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
                               head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
@@ -474,10 +476,12 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         tt = fi / FPS
         cur, here, rots = meta[fi]
         an = anchors[fi] if fi < len(anchors) else {}
-        for c in here:
-            a = an.get(c)
-            if a and not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
-                draw.name_tag(frame, c, a["x"], a["top"] - 50, boxes)
+        ordered = sorted([c for c in here if c in an], key=lambda c: an[c]["x"])
+        for i, c in enumerate(ordered):
+            a = an[c]
+            if not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
+                lift = 34 if len(ordered) >= 3 and i % 2 == 1 else 0     # stagger neighbours so tags never touch
+                draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=28 if len(ordered) >= 3 else 32)
 
         for ln in timeline:
             a = an.get(ln["who"])

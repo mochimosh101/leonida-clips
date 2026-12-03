@@ -265,12 +265,12 @@ def character(cid: str, expr: str = "neutral", mouth: int = 0, arm_l: float = 0,
     return im
 
 
-def name_tag(img: Image.Image, cid: str, x: int, y_top: int, boxes: list | None = None):
+def name_tag(img: Image.Image, cid: str, x: int, y_top: int, boxes: list | None = None, size: int = 32):
     d = ImageDraw.Draw(img)
-    f = font(32, "Bold") if font(32, "Bold") else font(32)
+    f = font(size, "Bold") if font(size, "Bold") else font(size)
     t = CAST[cid]["name"]
     w = d.textlength(t, font=f)
-    x0 = max(SAFE_X0, min(SAFE_X1 - w, x - w / 2))
+    x0 = max(SAFE_X0 + 12, min(SAFE_X1 - 12 - w, x - w / 2))
     y_top = max(SAFE_Y0, min(SAFE_Y1 - 40, y_top))
     d.text((x0, y_top), t, font=f, fill=(255, 255, 255), stroke_width=5, stroke_fill=(20, 18, 24))
     if boxes is not None:

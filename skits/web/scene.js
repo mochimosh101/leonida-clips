@@ -292,8 +292,8 @@ class Toy {
     const D = Math.PI / 180;
     // arms: positive = raised; swing out to the side and a bit forward so it reads from the front
     const al = (p.arm_l || 0) * D, ar = (p.arm_r || 0) * D;
-    this.arms[0].rotation.set(-al * 0.6, 0, -al * 0.5);
-    this.arms[1].rotation.set(-ar * 0.6, 0, ar * 0.5);
+    this.arms[0].rotation.set(-al * 0.75, 0, -al * 0.3);
+    this.arms[1].rotation.set(-ar * 0.75, 0, ar * 0.3);
     const lg = (p.leg || 0) * D;
     this.legs[0].rotation.x = lg; this.legs[1].rotation.x = -lg;
     this.head.rotation.set((p.nod || 0) * D, (p.look || 0) * 0.22, -(p.head_tilt || 0) * D);
