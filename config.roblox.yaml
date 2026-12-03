@@ -104,6 +104,7 @@ youtube:
 # (code-drawn cast and sets, free voices, code-made music), so no copyright claims and better pay than clips.
 skit_state_file: "state/roblox-skits.json"
 skits_per_batch: 6
+qa_attempts: 4                # episodes tried per slot until one passes the 9/10 reviewer
 skit_voices:                       # free Edge voices, one per character
   barry:  {edge_voice: "en-GB-RyanNeural", edge_rate: "+4%", edge_pitch: "+0Hz", fallback_voices: ["en-GB-ThomasNeural"]}
   kevin:  {edge_voice: "en-US-AndrewNeural", edge_rate: "+12%", edge_pitch: "+6Hz", fallback_voices: ["en-US-GuyNeural"]}

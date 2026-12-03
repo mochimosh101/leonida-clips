@@ -548,7 +548,12 @@ def main() -> int:
     path = os.path.join(ROOT, cfg.get("skit_state_file", "state/roblox-skits.json"))
     state = load_state(path)
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
-    for _ in range(args.count):
+    # Mochi 2026-12-03: a rejection must never leave the slot empty. If the reviewer blocks an episode it is set
+    # aside and the next one (or a freshly written batch) is made and reviewed, until one passes.
+    posted, tries = 0, 0
+    max_tries = args.count * int(cfg.get("qa_attempts", 4))
+    while posted < args.count and tries < max_tries:
+        tries += 1
         if not state["queue"]:
             state["queue"] = write_batch(cfg, state)
             save_state(path, state)  # keep written episodes even if this run fails (don't pay twice)
@@ -584,6 +589,7 @@ def main() -> int:
                 save_state(path, state)
                 continue
         if args.dry_run:
+            posted += 1
             state["queue"].append(state["queue"].pop(0)) if args.count > 1 else None
             continue
         if not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
@@ -607,8 +613,11 @@ def main() -> int:
         state["next_part"] = part + 1
         save_state(path, state)
         print(f"uploaded https://youtube.com/shorts/{vid}")
+        posted += 1
     if not args.dry_run:
         save_state(path, state)
+        if posted < args.count:
+            print(f"::warning title=Skit slot unfilled::{tries} episodes tried, none passed the reviewer; the next slot tries again")
     return 0
 
 
