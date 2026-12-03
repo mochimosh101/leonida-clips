@@ -29,6 +29,7 @@ CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
 SCENES = ["shop", "obby", "spawn", "trade"]
+LAST_RENDER: dict = {}
 
 
 class Line(BaseModel):
@@ -258,12 +259,22 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
     def present_at(tt):
         return [c for c in order if on_stage[c] <= tt and (leave[c] is None or tt <= leave[c] + 1.2)]
 
-    bg = draw.backdrop(ep["scene"])
     seeds = {c: i * 5 + 1 for i, c in enumerate(CAST_IDS)}
-    proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+    made = False
+    LAST_RENDER.clear()
+    LAST_RENDER.update(style="2d", layout_issues=[])
+    if cfg.get("skit_style", "3d") == "3d":
+        try:
+            LAST_RENDER["layout_issues"] = _video_3d(ep, part, timeline, total, present_at, order, seeds, work)
+            LAST_RENDER["style"] = "3d"
+            made = True
+        except Exception as e:  # noqa: BLE001
+            print(f"3D render failed ({e}); falling back to the 2D look")
+    bg = draw.backdrop(ep["scene"])
+    proc = None if made else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                              "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
-    n = int(total * FPS)
+    n = 0 if made else int(total * FPS)
     for fi in range(n):
         tt = fi / FPS
         frame = bg.copy().convert("RGBA")
@@ -329,9 +340,10 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
                               tt - (ln["start"] + ln["dur"] - 0.3))
         draw.banner(frame, ep["hook"], part, alpha=1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4))
         proc.stdin.write(frame.convert("RGB").tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        raise RuntimeError("video encode failed")
+    if proc is not None:
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise RuntimeError("video encode failed")
 
     # audio: lines + sound effects + quiet music
     ins, parts = [], []
@@ -358,6 +370,163 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
                     "-map", "0:v", "-map", "[aout]", "-t", f"{total:.2f}", "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "160k", "-movflags", "+faststart", out], check=True)
     return out
+
+
+def _frame_line(timeline, tt):
+    return next((ln for ln in timeline if ln["start"] <= tt < ln["start"] + ln["dur"] + 0.15), None)
+
+
+def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
+    """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
+    bubbles, name tags and the title banner drawn on top with Pillow.
+
+    Staging works like a cartoon camera: the cast stands well apart on a wide set and each line gets a
+    two-shot of the speaker and whoever they're talking to (a single shot when one is on stage), with an
+    eased pan between shots. Characters never crowd or clip into each other and stay big on a phone."""
+    GAP = 5.5                        # studs between neighbours (the third actor ends up just off-frame)
+    SAFE_FRAC = (draw.SAFE_X1 - draw.SAFE_X0) / draw.W
+    OFFSET_PX = 540 - draw.SAFE_CX    # centre shots in the safe area, not the raw frame
+    SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
+    sm, turn = {}, {}
+    # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
+    slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
+    cam_x, cam_w = None, None
+    pair = []
+    n = int(total * FPS)
+    states, meta = [], []
+    for fi in range(n):
+        tt = fi / FPS
+        cur = _frame_line(timeline, tt)
+        here = present_at(tt)
+        xs = {c: slot[c] for c in here}
+        # pick the shot a beat early so the camera is already on the speaker when they start talking
+        nxt = _frame_line(timeline, tt + 0.35) or cur
+        if nxt is not None and nxt["who"] in xs:
+            who = nxt["who"]
+            prev = [ln["who"] for ln in timeline if ln["start"] < nxt["start"] and ln["who"] != who and ln["who"] in xs]
+            mate = prev[-1] if prev else None
+            if mate is None or abs(xs[mate] - xs[who]) > GAP * 1.5:
+                # never a wide shot: frame the speaker with the neighbour on the listener's side (or nearest)
+                side = (xs[mate] - xs[who]) if mate else 0
+                near = [c for c in xs if c != who and abs(xs[c] - xs[who]) <= GAP * 1.5]
+                near.sort(key=lambda c: (0 if side == 0 or (xs[c] - xs[who]) * side > 0 else 1, abs(xs[c] - xs[who])))
+                mate = near[0] if near else None
+            pair = [who] + ([mate] if mate else [])
+        pair = [c for c in pair if c in xs] or list(xs)[:2]
+        lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
+        want_w = min(14.0, max(8.0, (hi - lo + 4.0) / 0.84))
+        want_x = (lo + hi) / 2
+        cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.14
+        cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.14
+        pxu = draw.W / cam_w
+        chars, rots = [], {}
+        for c in here:
+            mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
+            last = mine[-1] if mine else None
+            speaking = cur is not None and cur["who"] == c
+            env_v, mouth, beat = 0.0, 0, 0
+            if speaking:
+                kk = int((tt - cur["start"]) * FPS)
+                env_v = float(cur["env"][kk]) if kk < len(cur["env"]) else 0.0
+                mouth = anim.mouth_level(cur["env"], kk)
+                beat = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            expr = last["expr"] if last else "neutral"
+            if cur is not None and not speaking and cur["expr"] in ("shocked", "angry") and c == "barry":
+                expr = "neutral"
+            action, at = "", 0.0
+            if last and last["action"]:
+                action = last["action"]
+                at = tt - (last["start"] - (0.5 if action == "walk_in" else 0))
+                if action in ("walk_out", "fall"):
+                    at = tt - (last["start"] + last["dur"] - (0.4 if action == "fall" else 0.0))
+                    if at < 0:
+                        action = ""
+            p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
+            big = action in ("jump", "fall", "dance", "spin") and (action == "dance" or 0 <= at < 1.2)
+            s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
+            for kk in SMOOTH:
+                s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
+            look, tw = 0.0, 0.0
+            if cur is not None and cur["who"] in xs and cur["who"] != c:
+                side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
+                look, tw = side, 22 * side
+            elif speaking and len(pair) > 1:
+                other = pair[1] if pair[0] == c else pair[0]
+                tw = 14.0 if xs[other] > xs[c] else -14.0
+            turn[c] = turn.get(c, 0.0) + (tw - turn.get(c, 0.0)) * 0.15
+            side_out = 1 if xs[c] >= cam_x else -1           # enter/leave on the nearest side of the shot
+            wx = xs[c] + p["dx"] / 90.0 * side_out
+            rots[c] = bool(p["rot"])
+            chars.append(dict(id=c, x_st=round(wx, 3), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=round(p["rot"], 1),
+                              squash=round(p["squash"], 3), arm_l=round(s["arm_l"], 1), arm_r=round(s["arm_r"], 1),
+                              leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
+                              head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
+                              blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
+                              nod=round(-env_v * 4, 1) if speaking else 0))
+        states.append(dict(scene=ep["scene"], frame_w=round(cam_w, 3), floor_frac=0.70,
+                           cam_x_st=round(cam_x + OFFSET_PX / pxu + 0.04 * np.sin(tt * 0.7), 3),
+                           sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
+        meta.append((cur, here, rots))
+    jl = os.path.join(work, "states.jsonl")
+    scene_mp4 = os.path.join(work, "scene.mp4")
+    anchors_path = os.path.join(work, "anchors.json")
+    with open(jl, "w") as f:
+        f.write(json.dumps(dict(fps=FPS, anchors=anchors_path, ffmpeg_out=[
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene_mp4])) + "\n")
+        for st in states:
+            f.write(json.dumps(st, separators=(",", ":")) + "\n")
+    subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=3600)
+    with open(anchors_path) as f:
+        anchors = json.load(f)
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene_mp4, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                            "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
+    size = draw.W * draw.H * 3
+    layout_issues = []
+    for fi in range(n):
+        raw = dec.stdout.read(size)
+        if len(raw) < size:
+            break
+        frame = Image.frombytes("RGB", (draw.W, draw.H), raw).convert("RGBA")
+        boxes = []
+        tt = fi / FPS
+        cur, here, rots = meta[fi]
+        an = anchors[fi] if fi < len(anchors) else {}
+        ordered = sorted([c for c in here if c in an], key=lambda c: an[c]["x"])
+        for i, c in enumerate(ordered):
+            a = an[c]
+            if not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
+                lift = 34 if len(ordered) >= 3 and i % 2 == 1 else 0     # stagger neighbours so tags never touch
+                draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=28 if len(ordered) >= 3 else 32)
+
+        for ln in timeline:
+            a = an.get(ln["who"])
+            if not a:
+                continue
+            if ln["action"] == "jump":
+                draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
+            if ln["action"] == "fall":
+                draw.pop_text(frame, "NOOO!", a["x"], a["top"] - 60, tt - (ln["start"] + ln["dur"] - 0.3))
+        alpha = 1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4)
+        draw.banner(frame, ep["hook"], part, alpha=alpha, boxes=boxes)
+        min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
+        if cur is not None and cur["who"] in an:
+            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
+            hx = an[cur["who"]]["x"]
+            draw.bubble(frame, cur["text"], hx, min(tops) - 58, spoken,
+                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)
+        for kind, (x0, y0, x1, y1) in boxes:
+            if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
+                layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
+        enc.stdin.write(frame.convert("RGB").tobytes())
+    enc.stdin.close()
+    dec.wait()
+    if enc.wait() != 0:
+        raise RuntimeError("video encode failed")
+    return layout_issues
 
 
 def _shift(fc: str, by: int) -> str:
@@ -396,6 +565,24 @@ def main() -> int:
             base = base.rsplit(" ", 1)[0]
         title = f"{base} (Part {part})"
         print(f"made {out} | {title}")
+        # pre-upload check: layout rules + an AI reviewer that looks at the frames like a viewer would
+        problems = []
+        if LAST_RENDER.get("style") != "3d" and cfg.get("skit_style", "3d") == "3d":
+            problems.append("3D renderer failed (2D fallback is not posted)")
+        problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
+        from autoclip.visual_qa import review
+        ok, report = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
+                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"))
+        print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report}")
+        if not ok:
+            problems.append(report)
+        if problems:
+            print("::warning title=Skit held by QA::" + " | ".join(problems)[:900])
+            if not args.dry_run:
+                state.setdefault("rejected", []).append({**state["queue"].pop(0), "qa": problems,
+                                                         "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+                save_state(path, state)
+                continue
         if args.dry_run:
             state["queue"].append(state["queue"].pop(0)) if args.count > 1 else None
             continue

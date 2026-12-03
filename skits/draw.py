@@ -14,6 +14,11 @@ W, H = 1080, 1920
 INK = (28, 26, 30)
 FLOOR_Y = 1640            # feet line on most sets
 SLOTS = [250, 540, 830]   # x positions on stage
+# Where text may go on a YouTube Short: phones crop ~100 px off each side, the top bar covers the top ~220 px,
+# the like/comment buttons cover the right ~180 px from the middle down, and the title/channel block covers
+# the bottom ~28%. Everything readable (bubbles, banners, name tags) stays inside this box.
+SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 120, 230, 880, 1380
+SAFE_CX = (SAFE_X0 + SAFE_X1) // 2
 
 
 @lru_cache(maxsize=None)
@@ -260,13 +265,16 @@ def character(cid: str, expr: str = "neutral", mouth: int = 0, arm_l: float = 0,
     return im
 
 
-def name_tag(img: Image.Image, cid: str, x: int, y_top: int):
+def name_tag(img: Image.Image, cid: str, x: int, y_top: int, boxes: list | None = None, size: int = 32):
     d = ImageDraw.Draw(img)
-    f = font(34, "Bold") if font(34, "Bold") else font(34)
+    f = font(size, "Bold") if font(size, "Bold") else font(size)
     t = CAST[cid]["name"]
     w = d.textlength(t, font=f)
-    d.text((x - w / 2 + 2, y_top + 2), t, font=f, fill=(0, 0, 0))
-    d.text((x - w / 2, y_top), t, font=f, fill=(255, 255, 255))
+    x0 = max(SAFE_X0 + 12, min(SAFE_X1 - 12 - w, x - w / 2))
+    y_top = max(SAFE_Y0, min(SAFE_Y1 - 40, y_top))
+    d.text((x0, y_top), t, font=f, fill=(255, 255, 255), stroke_width=5, stroke_fill=(20, 18, 24))
+    if boxes is not None:
+        boxes.append(("name", (x0 - 12, y_top - 4, x0 + w + 12, y_top + 42)))
 
 
 # ---------- sets ----------
@@ -368,51 +376,72 @@ def wrap(text: str, f, max_w: int, d) -> list[str]:
     return lines
 
 
-def bubble(img: Image.Image, text: str, x: int, y_bottom: int, spoken: int, color=(46, 125, 220)):
-    """Speech bubble ending above (x, y_bottom); the first `spoken` words are already said (highlighted)."""
+def bubble(img: Image.Image, text: str, x: int, y_bottom: int, spoken: int, color=(46, 125, 220),
+           boxes: list | None = None, min_top: int = SAFE_Y0):
+    """Speech bubble whose tail points down at (x, y_bottom); the first `spoken` words are highlighted.
+    Always fits inside the safe area: the font shrinks for long lines instead of running off screen."""
     d = ImageDraw.Draw(img)
-    f = font(54)
-    lines = wrap(text.upper(), f, 760, d)
-    lh = 70
-    bw = max(d.textlength(l, font=f) for l in lines) + 70
-    bh = lh * len(lines) + 46
-    bx = min(max(x - bw / 2, 30), W - 30 - bw)
-    by = y_bottom - bh - 40
-    d.polygon([(x - 26, by + bh - 6), (x + 26, by + bh - 6), (x, by + bh + 40)], fill="white", outline=INK)
-    d.rounded_rectangle((bx, by, bx + bw, by + bh), 30, fill="white", outline=INK, width=7)
-    d.rectangle((x - 22, by + bh - 10, x + 22, by + bh), fill="white")
+    max_w = SAFE_X1 - SAFE_X0 - 64
+    for size in (52, 48, 44, 40, 36, 32):
+        f = font(size)
+        lines = wrap(text.upper(), f, max_w, d)
+        widest = max(d.textlength(l, font=f) for l in lines)
+        lh = int(size * 1.3)
+        bh = lh * len(lines) + 40
+        if widest <= max_w and y_bottom - 40 - bh >= min_top:
+            break
+    bw = widest + 64
+    bx = min(max(x - bw / 2, SAFE_X0), SAFE_X1 - bw)
+    by = max(min_top, y_bottom - bh - 40)
+    tx = max(bx + 40, min(bx + bw - 40, x))
+    tail_y = min(by + bh + 36, y_bottom)
+    d.polygon([(tx - 24, by + bh - 6), (tx + 24, by + bh - 6), (tx, tail_y)], fill="white", outline=INK)
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), 28, fill="white", outline=INK, width=6)
+    d.rectangle((tx - 20, by + bh - 9, tx + 20, by + bh), fill="white")
     k = 0
     for i, l in enumerate(lines):
         lx = bx + (bw - d.textlength(l, font=f)) / 2
         for w in l.split():
             col = color if k < spoken else INK
-            d.text((lx, by + 26 + i * lh), w, font=f, fill=col)
+            d.text((lx, by + 22 + i * lh), w, font=f, fill=col)
             lx += d.textlength(w + " ", font=f)
             k += 1
+    if boxes is not None:
+        boxes.append(("bubble", (bx, by, bx + bw, tail_y)))
 
 
-def banner(img: Image.Image, text: str, part: int | None, alpha: float = 1.0):
+def banner(img: Image.Image, text: str, part: int | None, alpha: float = 1.0, boxes: list | None = None):
+    """Episode hook at the top (below YouTube's top bar), with a PART N pill. Shrinks to fit the safe width."""
     if alpha <= 0:
         return
-    layer = Image.new("RGBA", (W, 400), (0, 0, 0, 0))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f = font(76)
-    lines = wrap(text.upper(), f, 900, d)
-    y = 150
-    for l in lines:
-        w = d.textlength(l, font=f)
-        d.rounded_rectangle((540 - w / 2 - 28, y - 10, 540 + w / 2 + 28, y + 88), 14, fill=(46, 125, 220))
-        d.text((540 - w / 2, y), l, font=f, fill="white")
-        y += 104
+    max_w = SAFE_X1 - SAFE_X0 - 56
+    for size in (72, 64, 58, 52):
+        f = font(size)
+        lines = wrap(text.upper(), f, max_w, d)
+        if max(d.textlength(l, font=f) for l in lines) <= max_w and len(lines) <= 2:
+            break
+    y = SAFE_Y0 + 6
     if part:
         t = f"PART {part}"
-        fp = font(44)
+        fp = font(40)
         w = d.textlength(t, font=fp)
-        d.rounded_rectangle((540 - w / 2 - 22, 70, 540 + w / 2 + 22, 132), 12, fill=(255, 196, 0), outline=INK, width=5)
-        d.text((540 - w / 2, 76), t, font=fp, fill=INK)
+        d.rounded_rectangle((SAFE_CX - w / 2 - 22, y, SAFE_CX + w / 2 + 22, y + 58), 14, fill=(255, 196, 0), outline=INK, width=5)
+        d.text((SAFE_CX, y + 29), t, font=fp, fill=INK, anchor="mm")
+        y += 72
+    top = y
+    lh = int(size * 1.32)
+    for l in lines:
+        w = d.textlength(l, font=f)
+        d.rounded_rectangle((SAFE_CX - w / 2 - 26, y, SAFE_CX + w / 2 + 26, y + lh), 16, fill=(46, 125, 220), outline=INK, width=5)
+        d.text((SAFE_CX, y + lh / 2), l, font=f, fill="white", anchor="mm")
+        y += lh + 10
     if alpha < 1:
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
-    img.paste(layer, (0, 0), layer)
+    img.alpha_composite(layer)
+    if boxes is not None:
+        boxes.append(("banner", (SAFE_CX - max_w / 2, SAFE_Y0, SAFE_CX + max_w / 2, y)))
 
 
 def pop_text(img: Image.Image, text: str, x: int, y: int, t: float):
@@ -422,4 +451,6 @@ def pop_text(img: Image.Image, text: str, x: int, y: int, t: float):
     s = min(1.0, t / 0.12)
     f = font(int(90 * (0.6 + 0.4 * s)))
     d = ImageDraw.Draw(img)
+    x = max(SAFE_X0 + 160, min(SAFE_X1 - 160, x))
+    y = max(SAFE_Y0 + 120, min(SAFE_Y1 - 60, y))
     d.text((x, y - t * 60), text, font=f, fill=(255, 196, 0), anchor="mm", stroke_width=8, stroke_fill=INK)

@@ -8,7 +8,7 @@ on:
     - cron: "41 16,18,20,22,0,2,4 * * *"
   push:
     branches: ["claude/**"]
-    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py", "requirements.txt"]
+    paths: ["config.roblox.yaml", ".github/workflows/autoclip-roblox.yml", "skits/overlay.py", "skits/draw.py", "skits/anim.py", "skits/web/**", "skits/render3d.mjs", "requirements.txt"]
   workflow_dispatch:
     inputs:
       scheduled:
@@ -62,6 +62,11 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small
+
+      - name: Install the 3D renderer (headless Chromium + three.js)
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1.49.1
+          npx playwright install --with-deps chromium >/dev/null || echo "::warning::3D renderer install failed; the 2D look will be used"
 
       - name: Run pipeline
         env:
