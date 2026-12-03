@@ -634,7 +634,13 @@ def captions(img, words, t):
     if not words:
         return
     idx = max([i for i, w in enumerate(words) if w["t"] <= t + 0.05] or [-1])
-    if idx < 0 or t > words[idx]["t"] + words[idx]["d"] + 0.9:
+    if idx < 0:
+        return
+    nxt = words[idx + 1] if idx + 1 < len(words) else None
+    hold = 0.9
+    if nxt and nxt.get("scene") == words[idx].get("scene"):      # a pause inside one line: keep the caption up until the next word
+        hold = max(hold, min(3.0, nxt["t"] - words[idx]["t"] - words[idx]["d"]))
+    if t > words[idx]["t"] + words[idx]["d"] + hold:
         return
     if "c" not in words[0]:
         # chunks that never cross a scene or a sentence/comma break; a clause of up to 5 words stays whole
