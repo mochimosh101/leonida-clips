@@ -681,7 +681,7 @@ def captions(img, words, t):
             f = font("black", f.size - 4)
             widths = [d.textlength(s, font=f) for s in texts]
     for li, ln in enumerate(lines):
-        y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - 0.5) * (f.size + 18))
+        y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - 0.25) * (f.size + 14))
         x = (W - (sum(widths[i] for i in ln) + space * (len(ln) - 1))) / 2
         for i in ln:
             active = chunk[i] is words[idx]
