@@ -655,6 +655,20 @@ class NotReady(Exception):
         self.missing, self.retake = missing, retake
 
 
+def _loudnorm_linear(wav: str) -> str:
+    """Two-pass loudnorm in linear mode: one steady gain for the whole Short, so quiet parts are never pumped up."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    try:
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        return ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+                f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+                f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    except (ValueError, KeyError):
+        return "loudnorm=I=-14:TP=-1.5:LRA=11"
+
+
 def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: bool = True) -> dict:
     """v2: Sonia says the episode herself in 3 grok.com clips (her voice, lip sync); pictures behind her box."""
     from sonia import say
@@ -728,19 +742,26 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
         seg_files.append(seg)
     dur = t
 
+    # Audio (Dec 3 fix, Mochi: "Sonia's sound is broken"): no synthetic music bed (loudnorm pumped it into a loud
+    # drone during the quiet parts), and the segments' audio is joined decoded (no AAC clicks at the cuts).
     lst = os.path.join(work, "segs.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{x}'\n" for x in seg_files)
     joined = os.path.join(work, "joined.mp4")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined],
-                   check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-an", "-c", "copy",
+                    joined], check=True)
+    wav = os.path.join(work, "voice.wav")
+    ins = [a for x in seg_files for a in ("-i", x)]
+    fc = "".join(f"[{i}:a]atrim=0:{p['dur']:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,"
+                 f"afade=t=out:st={max(0.0, p['dur'] - 0.05):.3f}:d=0.05[a{i}];" for i, p in enumerate(plan))
+    fc += "".join(f"[a{i}]" for i in range(len(plan))) + f"concat=n={len(plan)}:v=0:a=1,highpass=f=70[a]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex", fc, "-map", "[a]",
+                    "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", wav], check=True)
+    afilt = _loudnorm_linear(wav)
     ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
     ass_f = ass.replace("\\", "/").replace(":", "\\:")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
-                    "-i", say.make_bed(os.path.join(work, "bed.wav"), dur),
-                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[1:a]volume=0.22[bed];"
-                    "[0:a][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
-                    "loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined, "-i", wav,
+                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[1:a]{afilt}[aout]",
                     "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
