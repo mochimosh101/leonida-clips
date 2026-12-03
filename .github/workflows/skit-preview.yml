@@ -1,0 +1,92 @@
+name: Skit preview (work branch)
+
+on:
+  push:
+    branches: ["claude/barry-3d"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skit-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  skit:
+    if: contains(github.event.head_commit.message, '[preview]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p ~/.fonts
+          for f in ExtraBold Bold; do
+            curl -sfL -o ~/.fonts/Montserrat-$f.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$f.ttf" || true
+          done
+          fc-cache -f >/dev/null
+
+      - name: Install Python deps
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" numpy pillow "google-api-python-client>=2.100" "google-auth>=2.23"
+
+      - name: Install the 3D renderer (headless Chromium + three.js)
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1.49.1
+          npx playwright install --with-deps chromium >/dev/null || echo "::warning::3D renderer install failed; the 2D look will be used"
+
+      - name: Make (and post) the next episode
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          DRY="${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}"
+          if [ -z "$YOUTUBE_REFRESH_TOKEN" ] && [ -z "$DRY" ]; then
+            echo "Roblox channel not connected yet (YOUTUBE_REFRESH_TOKEN_ROBLOX missing). Skipping."; exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
+            python - <<'PY' || { echo "Not time for a new episode yet; skipping."; exit 0; }
+          import json, datetime as dt, sys
+          try:
+              posted = json.load(open("state/roblox-skits.json")).get("posted", [])
+          except FileNotFoundError:
+              posted = []
+          now = dt.datetime.now(dt.timezone.utc)
+          ages = [(now - dt.datetime.strptime(p["posted_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+                  for p in posted if p.get("posted_at")]
+          recent = [a for a in ages if a < 24]
+          print(f"last episode {min(ages):.1f} h ago, {len(recent)} in 24 h" if ages else "no episodes yet")
+          sys.exit(0 if (not ages or min(ages) >= 5) and len(recent) < 2 else 1)
+          PY
+          fi
+          python -m skits.main $DRY
+
+      - name: Save a preview on the work branch
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p previews/roblox && cp out/skit-*.mp4 previews/roblox/ 2>/dev/null || exit 0
+          [ -f state/roblox-skits.json ] && git add state/roblox-skits.json   # keep written episodes (don't pay twice)
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          git add previews/roblox && git commit -m "Roblox skit preview" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+
+      - name: Save the episode queue and posted history
+        if: always() && github.event_name != 'push' && !inputs.dry_run
+        run: |
+          [ -f state/roblox-skits.json ] || exit 0
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          git add state/roblox-skits.json
+          git diff --cached --quiet || git commit -m "Record Roblox skit episodes"
+          git pull --rebase origin main
+          git push
