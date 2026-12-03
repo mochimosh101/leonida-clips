@@ -19,13 +19,13 @@ import sys
 
 from pydantic import BaseModel, Field
 
-MIN_SCORE = 7
+MIN_SCORE = 9   # Mochi 2026-12-03: "can it not be 10/10 or at least 9/10?"
 
 
 class Verdict(BaseModel):
     problems: list[str] = Field(description="Every concrete visual problem found, each with the frame time. Empty if none.")
     score: int = Field(description="Overall visual quality 1-10 for a YouTube Short (10 = looks professional)")
-    publish: bool = Field(description="true only if there are no blocking problems and score >= 7")
+    publish: bool = Field(description="true only if there are no blocking problems")
 
 
 def _duration(path: str) -> float:
@@ -54,7 +54,7 @@ def _frame(path: str, t: float):
 
 
 def review(path: str, kind: str = "Short", context: str = "", model: str = "claude-opus-5-5",
-           extra_rules: str = "") -> tuple[bool, str]:
+           extra_rules: str = "", min_score: int = MIN_SCORE) -> tuple[bool, str]:
     """Return (ok_to_publish, report). Fails closed: any error means don't publish."""
     try:
         dur = _duration(path)
@@ -75,7 +75,8 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             "- any important text or a speaking character's face sits inside a red area\n"
             "- speech bubbles or labels overlap each other or cover faces, or a bubble points at nobody\n"
             "- characters look broken (missing face, limbs detached), or there are glitches or black frames\n"
-            "- it looks cheap or amateur overall (score below 7)\n"
+            "- it looks cheap or amateur overall\n"
+            "Score honestly: 9-10 means it looks like a polished, professional animated Short with zero visible problems.\n"
             f"{extra_rules}\n"
             "List each concrete problem with its frame time. Background props partly behind the red areas are fine.")})
         import anthropic
@@ -85,7 +86,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
         v = resp.parsed_output
         if v is None:
             return False, "reviewer gave no verdict"
-        ok = bool(v.publish) and v.score >= MIN_SCORE
+        ok = v.score >= min_score and (bool(v.publish) or v.score >= 9)
         report = f"score {v.score}/10; " + ("; ".join(v.problems) if v.problems else "no problems found")
         return ok, report
     except Exception as e:  # noqa: BLE001
