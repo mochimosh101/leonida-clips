@@ -10,7 +10,9 @@ Mochi (Nov 25): Rica should talk less, and the openings must not all look the sa
   Idle clips (same locked look): idle-phone, idle-couch, idle-coffee. Add a new idle variant some nights
   (stretching, texting, lying back, eating a snack, spinning the chair) so they don't repeat; never use the
   same idle clip twice in a row inside one Short.
-Alternate styles night by night using the last entry in style-log.json. Put `"style"` and `"opening"` in the episode JSON.
+A/B result (Dec 3, YouTube views): **quiet won**. Quiet avg ~210 views/Short (5 Shorts: 395, 258, 170, 137, 89) vs talk ~125 (5 Shorts: 183, 131, 125, 108, 80).
+Best openings: question (395), headphones-off (258), lean-in (170). From Dec 3 on, use **quiet** every night (no more alternating);
+keep rotating openings (never one of the last 5) and lean toward question / reaction-style openings. Put `"style"` and `"opening"` in the episode JSON.
 
 ## Openings (pick one NOT used in the last 5 entries of style-log.json)
 Each opening = the first clip's action (Grok prompt) + the first screen + the line pattern. Always tie it to that day's real trades.
