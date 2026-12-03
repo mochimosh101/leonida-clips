@@ -258,12 +258,19 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
     def present_at(tt):
         return [c for c in order if on_stage[c] <= tt and (leave[c] is None or tt <= leave[c] + 1.2)]
 
-    bg = draw.backdrop(ep["scene"])
     seeds = {c: i * 5 + 1 for i, c in enumerate(CAST_IDS)}
-    proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+    made = False
+    if cfg.get("skit_style", "3d") == "3d":
+        try:
+            _video_3d(ep, part, timeline, total, present_at, order, seeds, work)
+            made = True
+        except Exception as e:  # noqa: BLE001
+            print(f"3D render failed ({e}); falling back to the 2D look")
+    bg = draw.backdrop(ep["scene"])
+    proc = None if made else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                              "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
-    n = int(total * FPS)
+    n = 0 if made else int(total * FPS)
     for fi in range(n):
         tt = fi / FPS
         frame = bg.copy().convert("RGBA")
@@ -329,9 +336,10 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
                               tt - (ln["start"] + ln["dur"] - 0.3))
         draw.banner(frame, ep["hook"], part, alpha=1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4))
         proc.stdin.write(frame.convert("RGB").tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        raise RuntimeError("video encode failed")
+    if proc is not None:
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise RuntimeError("video encode failed")
 
     # audio: lines + sound effects + quiet music
     ins, parts = [], []
@@ -358,6 +366,131 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
                     "-map", "0:v", "-map", "[aout]", "-t", f"{total:.2f}", "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "160k", "-movflags", "+faststart", out], check=True)
     return out
+
+
+def _frame_line(timeline, tt):
+    return next((ln for ln in timeline if ln["start"] <= tt < ln["start"] + ln["dur"] + 0.15), None)
+
+
+def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
+    """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
+    bubbles, name tags and the title banner drawn on top with Pillow."""
+    LAYOUT = {1: [540], 2: [320, 760], 3: [200, 540, 880]}
+    ZOOM = {1: 1.15, 2: 1.0, 3: 0.8}
+    SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
+    pos, sm, turn = {}, {}, {}
+    zoom, focus = None, 540.0
+    n = int(total * FPS)
+    states, meta = [], []
+    for fi in range(n):
+        tt = fi / FPS
+        cur = _frame_line(timeline, tt)
+        here = present_at(tt)
+        k = min(3, max(1, len(here)))
+        targets = dict(zip(here, LAYOUT[k]))
+        want = ZOOM[k] * (1.05 if cur is not None and k > 1 else 1.0)
+        zoom = want if zoom is None else zoom + (want - zoom) * 0.06
+        for c in here:
+            pos[c] = targets[c] if c not in pos else pos[c] + (targets[c] - pos[c]) * 0.12
+        fwant = 540 + (pos[cur["who"]] - 540) * 0.22 if cur is not None and cur["who"] in pos and k > 1 else 540
+        focus += (fwant - focus) * 0.05
+        chars, rots = [], {}
+        for c in here:
+            mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
+            last = mine[-1] if mine else None
+            speaking = cur is not None and cur["who"] == c
+            env_v, mouth, beat = 0.0, 0, 0
+            if speaking:
+                kk = int((tt - cur["start"]) * FPS)
+                env_v = float(cur["env"][kk]) if kk < len(cur["env"]) else 0.0
+                mouth = anim.mouth_level(cur["env"], kk)
+                beat = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            expr = last["expr"] if last else "neutral"
+            if cur is not None and not speaking and cur["expr"] in ("shocked", "angry") and c == "barry":
+                expr = "neutral"
+            action, at = "", 0.0
+            if last and last["action"]:
+                action = last["action"]
+                at = tt - (last["start"] - (0.5 if action == "walk_in" else 0))
+                if action in ("walk_out", "fall"):
+                    at = tt - (last["start"] + last["dur"] - (0.4 if action == "fall" else 0.0))
+                    if at < 0:
+                        action = ""
+            p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
+            # ease the gesture changes instead of snapping (big one-shot actions stay crisp)
+            big = action in ("jump", "fall", "dance", "spin") and (action == "dance" or 0 <= at < 1.2)
+            s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
+            for kk in SMOOTH:
+                s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
+            look = 0.0
+            tw = 0.0
+            if cur is not None and cur["who"] in pos and c in pos and cur["who"] != c:
+                side = 1.0 if pos[cur["who"]] > pos[c] else -1.0
+                look, tw = side, 18 * side
+            elif speaking and len(here) > 1:
+                tw = 8.0 if pos[c] < 540 else -8.0
+            turn[c] = turn.get(c, 0.0) + (tw - turn.get(c, 0.0)) * 0.15
+            x = pos[c] + p["dx"] * (1 if pos[c] >= 540 else -1)
+            rots[c] = bool(p["rot"])
+            chars.append(dict(id=c, x_px=round(x, 1), dy_px=round(p["dy"], 1), rot=round(p["rot"], 1),
+                              squash=round(p["squash"], 3), arm_l=round(s["arm_l"], 1), arm_r=round(s["arm_r"], 1),
+                              leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
+                              head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
+                              blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
+                              nod=round(-env_v * 4, 1) if speaking else 0))
+        states.append(dict(scene=ep["scene"], zoom=round(zoom, 4), focus_px=round(focus, 1),
+                           sway_x=round(0.05 * np.sin(tt * 0.7), 3), sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3),
+                           chars=chars))
+        meta.append((cur, here, rots))
+    jl = os.path.join(work, "states.jsonl")
+    scene_mp4 = os.path.join(work, "scene.mp4")
+    anchors_path = os.path.join(work, "anchors.json")
+    with open(jl, "w") as f:
+        f.write(json.dumps(dict(fps=FPS, anchors=anchors_path, ffmpeg_out=[
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene_mp4])) + "\n")
+        for st in states:
+            f.write(json.dumps(st, separators=(",", ":")) + "\n")
+    subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=3600)
+    with open(anchors_path) as f:
+        anchors = json.load(f)
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene_mp4, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                            "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
+    size = draw.W * draw.H * 3
+    for fi in range(n):
+        raw = dec.stdout.read(size)
+        if len(raw) < size:
+            break
+        frame = Image.frombytes("RGB", (draw.W, draw.H), raw).convert("RGBA")
+        tt = fi / FPS
+        cur, here, rots = meta[fi]
+        an = anchors[fi] if fi < len(anchors) else {}
+        for c in here:
+            a = an.get(c)
+            if a and not rots.get(c) and -200 < a["x"] < draw.W + 200:
+                draw.name_tag(frame, c, a["x"], a["top"] - 52)
+        if cur is not None and cur["who"] in an:
+            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+            tops = [an[c]["top"] for c in here if c in an]
+            hx = max(90, min(draw.W - 90, an[cur["who"]]["x"]))
+            draw.bubble(frame, cur["text"], hx, min(tops) - 64, spoken,
+                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)))
+        for ln in timeline:
+            a = an.get(ln["who"])
+            if not a:
+                continue
+            if ln["action"] == "jump":
+                draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
+            if ln["action"] == "fall":
+                draw.pop_text(frame, "NOOO!", a["x"], a["top"] - 60, tt - (ln["start"] + ln["dur"] - 0.3))
+        draw.banner(frame, ep["hook"], part, alpha=1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4))
+        enc.stdin.write(frame.convert("RGB").tobytes())
+    enc.stdin.close()
+    dec.wait()
+    if enc.wait() != 0:
+        raise RuntimeError("video encode failed")
 
 
 def _shift(fc: str, by: int) -> str:
