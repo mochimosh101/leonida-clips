@@ -78,6 +78,7 @@ def make_short(clip: twitch.Clip, cfg: dict, work: str, recent: list[dict] | Non
         [w for w in words if w.start < dur], copy.on_screen_hook, os.path.join(work, "caps.ass"),
         credit=f"twitch.tv/{clip.broadcaster_login}", duration=dur, style=caption_style,
         hook_bgr=cfg.get("hook_bgr", ""),  # a sister channel's own banner colour
+        safe_layout=bool(cfg.get("safe_layout", False)),
     )
     out_dir = os.path.join(ROOT, "out")
     os.makedirs(out_dir, exist_ok=True)

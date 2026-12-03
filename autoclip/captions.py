@@ -64,12 +64,19 @@ WHITE = r"{\c&HFFFFFF&}"
 
 def build_ass(words: list[Word], hook_text: str, out_path: str,
               offset: float = 0.0, per_line: int = 3, caption_y: int = 1290,
-              credit: str = "", duration: float = 60.0, style: str = "A", hook_bgr: str = "") -> str:
+              credit: str = "", duration: float = 60.0, style: str = "A", hook_bgr: str = "",
+              safe_layout: bool = False) -> str:
     color, per_line, size, pop = CAPTION_STYLES.get(style, CAPTION_STYLES["A"])
     """Captions in 3-word chunks; the word being spoken turns pink. Hook banner on top for 3s."""
     header = HEADER.replace("Style: Cap,Montserrat ExtraBold,86,", f"Style: Cap,Montserrat ExtraBold,{size},")
     if hook_bgr:  # e.g. "DC7D2E" (blue) for the Roblox channel instead of Leonida pink
         header = header.replace("&H00B414FF,&H00B414FF", f"&H00{hook_bgr},&H00{hook_bgr}")
+    if safe_layout:
+        # keep text clear of YouTube's top bar and bottom title block; credit is a readable pill above the UI
+        header = header.replace(
+            "Style: Credit,Montserrat ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,0,2,60,60,120,1",
+            "Style: Credit,Montserrat ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&HA0000000,&HA0000000,-1,0,0,0,100,100,0,0,3,12,0,8,120,120,356,1")
+        header = header.replace(",0,0,3,4,0,8,60,60,170,1", ",0,0,3,4,0,8,120,120,250,1")
     lines = [header]
     if hook_text:
         lines.append(f"Dialogue: 1,{_ts(0)},{_ts(3.0)},Hook,,0,0,0,,{_esc(hook_text)}")

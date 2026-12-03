@@ -15,6 +15,7 @@ min_views: 150                     # keeps us on established streamers (tune aft
 max_duration_s: 50
 min_duration_s: 20                 # shorter Roblox clips are often just a loading screen
 hook_bgr: "DC7D2E"                 # banner in Barry's apron blue (#2E7DDC), not Leonida pink
+safe_layout: true          # text clear of YouTube UI; credit as a readable pill (Mochi 2026-12-03)
 languages: ["en"]
 channel_key: "roblox"              # its own section in state/stats.json and state/learned.json
 state_file: "state/posted-roblox.json"
