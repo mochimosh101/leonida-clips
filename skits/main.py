@@ -376,7 +376,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
     bubbles, name tags and the title banner drawn on top with Pillow."""
     LAYOUT = {1: [540], 2: [320, 760], 3: [200, 540, 880]}
-    ZOOM = {1: 1.15, 2: 1.0, 3: 0.8}
+    ZOOM = {1: 1.15, 2: 1.0, 3: 0.86}
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
     pos, sm, turn = {}, {}, {}
     zoom, focus = None, 540.0
