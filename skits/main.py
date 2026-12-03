@@ -378,27 +378,40 @@ def _frame_line(timeline, tt):
 
 def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
-    bubbles, name tags and the title banner drawn on top with Pillow."""
-    # stage positions keep everyone inside the safe area (clear of YouTube's buttons on the right)
-    LAYOUT = {1: [draw.SAFE_CX], 2: [325, 665], 3: [228, 495, 762]}
-    ZOOM = {1: 1.22, 2: 0.98, 3: 0.72}
+    bubbles, name tags and the title banner drawn on top with Pillow.
+
+    Staging works like a cartoon camera: the cast stands well apart on a wide set and each line gets a
+    two-shot of the speaker and whoever they're talking to (a single shot when one is on stage), with an
+    eased pan between shots. Characters never crowd or clip into each other and stay big on a phone."""
+    GAP = 5.5                        # studs between neighbours (the third actor ends up just off-frame)
+    SAFE_FRAC = (draw.SAFE_X1 - draw.SAFE_X0) / draw.W
+    OFFSET_PX = 540 - draw.SAFE_CX    # centre shots in the safe area, not the raw frame
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
-    pos, sm, turn, zs = {}, {}, {}, {}
-    zoom, focus = None, 540.0
+    sm, turn = {}, {}
+    # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
+    slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
+    cam_x, cam_w = None, None
+    pair = []
     n = int(total * FPS)
     states, meta = [], []
     for fi in range(n):
         tt = fi / FPS
         cur = _frame_line(timeline, tt)
         here = present_at(tt)
-        k = min(3, max(1, len(here)))
-        targets = dict(zip(here, LAYOUT[k]))
-        want = ZOOM[k] * (1.05 if cur is not None and k > 1 else 1.0)
-        zoom = want if zoom is None else zoom + (want - zoom) * 0.06
-        for c in here:
-            pos[c] = targets[c] if c not in pos else pos[c] + (targets[c] - pos[c]) * 0.12
-        fwant = 540 + (pos[cur["who"]] - draw.SAFE_CX) * 0.15 if cur is not None and cur["who"] in pos and k > 1 else 540
-        focus += (fwant - focus) * 0.05
+        xs = {c: slot[c] for c in here}
+        # pick the shot
+        if cur is not None and cur["who"] in xs:
+            who = cur["who"]
+            prev = [ln["who"] for ln in timeline if ln["start"] < cur["start"] and ln["who"] != who and ln["who"] in xs]
+            mate = prev[-1] if prev else min((c for c in xs if c != who), key=lambda c: abs(xs[c] - xs[who]), default=None)
+            pair = [who] + ([mate] if mate else [])
+        pair = [c for c in pair if c in xs] or list(xs)[:2]
+        lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
+        want_w = min(20.0, max(8.5, (hi - lo + 4.0) / 0.80))
+        want_x = (lo + hi) / 2
+        cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.07
+        cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.07
+        pxu = draw.W / cam_w
         chars, rots = [], {}
         for c in here:
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
@@ -422,32 +435,30 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                     if at < 0:
                         action = ""
             p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
-            # ease the gesture changes instead of snapping (big one-shot actions stay crisp)
             big = action in ("jump", "fall", "dance", "spin") and (action == "dance" or 0 <= at < 1.2)
             s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
             for kk in SMOOTH:
                 s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
-            look = 0.0
-            tw = 0.0
-            if cur is not None and cur["who"] in pos and c in pos and cur["who"] != c:
-                side = 1.0 if pos[cur["who"]] > pos[c] else -1.0
-                look, tw = side, 18 * side
-            elif speaking and len(here) > 1:
-                tw = 8.0 if pos[c] < 540 else -8.0
+            look, tw = 0.0, 0.0
+            if cur is not None and cur["who"] in xs and cur["who"] != c:
+                side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
+                look, tw = side, 22 * side
+            elif speaking and len(pair) > 1:
+                other = pair[1] if pair[0] == c else pair[0]
+                tw = 14.0 if xs[other] > xs[c] else -14.0
             turn[c] = turn.get(c, 0.0) + (tw - turn.get(c, 0.0)) * 0.15
-            x = pos[c] + p["dx"] * (1 if pos[c] >= 540 else -1)
+            side_out = 1 if xs[c] >= cam_x else -1           # enter/leave on the nearest side of the shot
+            wx = xs[c] + p["dx"] / 90.0 * side_out
             rots[c] = bool(p["rot"])
-            zt = -1.4 if k == 3 and targets.get(c) == LAYOUT[3][1] else 0.0
-            zback = zs[c] = zs.get(c, zt) + (zt - zs.get(c, zt)) * 0.12
-            chars.append(dict(id=c, z=round(zback, 3), x_px=round(x, 1), dy_px=round(p["dy"], 1), rot=round(p["rot"], 1),
+            chars.append(dict(id=c, x_st=round(wx, 3), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), arm_l=round(s["arm_l"], 1), arm_r=round(s["arm_r"], 1),
                               leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
                               head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
                               nod=round(-env_v * 4, 1) if speaking else 0))
-        states.append(dict(scene=ep["scene"], zoom=round(zoom, 4), focus_px=round(focus, 1), floor_frac=0.73,
-                           sway_x=round(0.05 * np.sin(tt * 0.7), 3), sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3),
-                           chars=chars))
+        states.append(dict(scene=ep["scene"], frame_w=round(cam_w, 3), floor_frac=0.70,
+                           cam_x_st=round(cam_x + OFFSET_PX / pxu + 0.04 * np.sin(tt * 0.7), 3),
+                           sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
     jl = os.path.join(work, "states.jsonl")
     scene_mp4 = os.path.join(work, "scene.mp4")
@@ -496,7 +507,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
         if cur is not None and cur["who"] in an:
             spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
-            tops = [an[c]["top"] for c in here if c in an]
+            tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
             hx = an[cur["who"]]["x"]
             draw.bubble(frame, cur["text"], hx, min(tops) - 58, spoken,
                         color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)

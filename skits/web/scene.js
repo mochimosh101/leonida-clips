@@ -483,8 +483,9 @@ window.renderFrame = function (st) {
   const dist = baseW / frameWidthAt(1);
   cam.dist = dist;
   const fw = frameWidthAt(dist);
+  if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
-  const camX = ((st.focus_px ?? 540) - 540) / (W / fw);
+  const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
   const camY = st.cam_y ?? (dist * 0.30 + 1.0);
   camera.position.set(camX + (st.sway_x || 0), camY + (st.sway_y || 0), dist);
   // aim so the floor line lands near y=FLOOR (85% down) like the 2D layout
@@ -505,7 +506,8 @@ window.renderFrame = function (st) {
     seen.add(ch.id);
     const sc = ch.size || 1;
     t.root.scale.setScalar(sc);
-    t.root.position.set(((ch.x_px ?? 540) - 540) / (W / fw), -(ch.dy_px || 0) / (W / fw), ch.z || 0);
+    const wx = ch.x_st ?? ((ch.x_px ?? 540) - 540) / (W / fw);
+    t.root.position.set(wx, -(ch.dy_px || 0) / (W / fw), ch.z || 0);
     t.pose(ch);
     // anchors: head top and feet in screen pixels
     t.root.updateMatrixWorld(true);
