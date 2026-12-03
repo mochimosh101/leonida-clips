@@ -75,7 +75,7 @@ def build_ass(words: list[Word], hook_text: str, out_path: str,
         # keep text clear of YouTube's top bar and bottom title block; credit is a readable pill above the UI
         header = header.replace(
             "Style: Credit,Montserrat ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,0,2,60,60,120,1",
-            "Style: Credit,Montserrat ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&HA0000000,&HA0000000,-1,0,0,0,100,100,0,0,3,12,0,8,120,120,356,1")
+            "Style: Credit,Montserrat ExtraBold,54,&H00FFFFFF,&H00FFFFFF,&HA0000000,&HA0000000,-1,0,0,0,100,100,0,0,3,12,0,8,120,120,356,1")
         header = header.replace(",0,0,3,4,0,8,60,60,170,1", ",0,0,3,4,0,8,120,120,250,1")
     lines = [header]
     if hook_text:
