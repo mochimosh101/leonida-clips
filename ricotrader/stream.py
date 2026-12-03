@@ -682,7 +682,7 @@ def render_stream(ep, out_path, work=None):
             pa = max(ex) if ex else 0.0                # the result shows when the trade closes, not before
             if p >= pa:
                 pop(img, sc.get("pop"), (p - pa) / max(0.05, 1 - pa) if pa else p, CAM_H + SCR_H + (440 if below else 100))
-            shown = R.captions(img, words, t)
+            shown = R.captions(img, [w for w in words if w.get("scene", si) == si], t)
             if sc.get("note") and not shown:
                 # quiet scenes: a short on-screen label (not speech) where the captions sit
                 ImageDraw.Draw(img).text((W // 2, R.CAPTION_Y[0]), sc["note"].upper(), font=font("black", 56), fill=(225, 228, 238),
@@ -694,7 +694,7 @@ def render_stream(ep, out_path, work=None):
              "lesson": R.draw_lesson, "outro": R.draw_outro}.get(typ, lambda *x: None)(img, vis, p, mood)
             if not screen:
                 cursor(img, t, (760, R.PANEL[1] + 200))
-            R.captions(img, words, t)
+            R.captions(img, [w for w in words if w.get("scene", si) == si], t)
         ff.stdin.write(img.convert("RGB").tobytes())
     ff.stdin.close()
     if ff.wait() != 0:

@@ -6,7 +6,7 @@
  "style": "quiet",
  "opening": "question",
  "title": "QQQ fell all day... my 12 trades made +$39",
- "description": "Thursday Nov 20: QQQ dropped all session. My own 663 call made +$20 at the open, a bot 594 put rode 42 minutes for +$28, and a call credit spread hit its stop for -$30. 12 option trades, 9 winners, +$39 for the day (+$91 from wins, -$52 from losses). Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "description": "Thursday Nov 20: QQQ dropped all session. My own call made +$20 at the open, a bot put rode 42 minutes for +$28, and a call credit spread hit its stop for -$30. 12 option trades, 9 winners, +$39 for the day (+$91 from wins, -$52 from losses). Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
  "tags": [
   "day trading",
   "options trading",
@@ -112,15 +112,15 @@
     "page": "xpro",
     "focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "from_focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "now": [
      12.84,
@@ -169,15 +169,15 @@
     "page": "xpro",
     "focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "from_focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "now": [
      12.84,
@@ -188,11 +188,11 @@
       "x": 533.9,
       "y": 305.1,
       "side": "buy",
-      "label": "BUY 663C x2",
+      "label": "BUY CALL x2",
       "at": 0.03,
       "below": true,
       "right": true,
-      "stem": 30
+      "stem": 34
      },
      {
       "x": 540.0,
@@ -200,15 +200,15 @@
       "side": "sell",
       "label": "+$20",
       "at": 0.06,
-      "below": true,
+      "below": false,
       "right": true,
-      "stem": 76
+      "stem": 34
      }
     ],
     "rows": []
    },
    "pnl": {
-    "label": "QQQ 663 CALL \u00b7 2 contracts \u00b7 my own",
+    "label": "QQQ CALL \u00b7 2 contracts \u00b7 my own",
     "entry": 1.41,
     "qty": 2,
     "marks": [
@@ -255,15 +255,15 @@
     "page": "xpro",
     "focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "from_focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "now": [
      12.84,
@@ -274,7 +274,7 @@
       "x": 798.1,
       "y": 570.0,
       "side": "buy",
-      "label": "BUY 594P",
+      "label": "BUY PUT",
       "at": 0.03,
       "below": false
      },
@@ -290,7 +290,7 @@
     "rows": []
    },
    "pnl": {
-    "label": "QQQ 594 PUT \u00b7 1 contract \u00b7 bot",
+    "label": "QQQ PUT \u00b7 1 contract \u00b7 bot",
     "entry": 1.5,
     "qty": 1,
     "marks": [
@@ -382,25 +382,34 @@
     "page": "xpro",
     "focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "from_focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "now": [
      12.84,
      609.94
     ],
-    "fills": [],
+    "fills": [
+     {
+      "x": 1007.4,
+      "y": 582.6,
+      "side": "loss",
+      "label": "-$30 spread",
+      "at": 0.06,
+      "below": true
+     }
+    ],
     "rows": [
      {
       "time": "10:21 AM",
-      "sym": "QQQ 622 call spread",
+      "sym": "QQQ call spread",
       "pnl": -30,
       "what": "stop",
       "at": 0.08
@@ -408,7 +417,7 @@
     ]
    },
    "pnl": {
-    "label": "QQQ 622 CALL SPREAD \u00b7 1 \u00b7 bot",
+    "label": "QQQ CALL CREDIT SPREAD \u00b7 1 \u00b7 bot",
     "entry": 0,
     "path": [
      0,
@@ -436,15 +445,15 @@
     "page": "xpro",
     "focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "from_focus": [
      528,
-     400,
+     340,
      1380,
-     904
+     844
     ],
     "now": [
      12.84,
