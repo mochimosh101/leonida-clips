@@ -108,7 +108,11 @@ def main() -> int:
     ap.add_argument("--client-json")
     ap.add_argument("--suffix", default="ES", help="secret name suffix, e.g. ES")
     ap.add_argument("--expect", default="", help="text the channel name must contain")
+    ap.add_argument("--comments", action="store_true",
+                    help="also allow replying to comments (youtube.force-ssl), for the comment replier")
     args = ap.parse_args()
+    if args.comments:
+        SCOPES.append("https://www.googleapis.com/auth/youtube.force-ssl")
 
     creds, client_id, client_secret = sign_in(find_client_json(args.client_json))
     title = channel_title(creds)

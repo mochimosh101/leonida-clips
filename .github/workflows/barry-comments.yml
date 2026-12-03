@@ -1,0 +1,65 @@
+name: Barry replies to comments (Spawn Point)
+
+on:
+  schedule:
+    # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
+    # Reads new comments a few times a day; config.roblox.yaml caps replies per day and skips anything sketchy.
+    - cron: "17 17,21,1,4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Write the replies but don't post them"
+        type: boolean
+        default: false
+      scheduled:
+        description: "Timer start (ignored here; the daily cap does the pacing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: barry-comments
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python deps
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23"
+
+      - name: Read comments and reply as Barry
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          if [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
+            echo "Roblox channel not connected yet. Skipping."; exit 0
+          fi
+          python -m autoclip.comments --config config.roblox.yaml ${{ inputs.dry_run && '--dry-run' || '' }} \
+            || echo "::warning title=Barry comments::reply run hit an error; will try again next run"
+
+      - name: Save reply log
+        if: ${{ !inputs.dry_run }}
+        run: |
+          [ -f state/comments-roblox.json ] || exit 0
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          git add state/comments-roblox.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Barry comment replies log [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done || true

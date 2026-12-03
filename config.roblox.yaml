@@ -108,3 +108,16 @@ skit_voices:                       # free Edge voices, one per character
   kevin:  {edge_voice: "en-US-AndrewNeural", edge_rate: "+12%", edge_pitch: "+6Hz", fallback_voices: ["en-US-GuyNeural"]}
   slayer: {edge_voice: "en-US-ChristopherNeural", edge_rate: "+14%", edge_pitch: "-2Hz", fallback_voices: ["en-US-EricNeural"]}
   mia:    {edge_voice: "en-US-AvaNeural", edge_rate: "+8%", edge_pitch: "+0Hz", fallback_voices: ["en-US-JennyNeural"]}
+
+# ---- Barry answers comments (autoclip/comments.py, .github/workflows/barry-comments.yml) ----
+# Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
+comments:
+  enabled: true
+  state_file: "state/comments-roblox.json"
+  max_per_day: 12                  # hard cap so it never looks spammy
+  max_age_days: 7                  # only fresh comments
+  persona: |
+    Barry the NPC: a blocky shopkeeper NPC who has stood at the same Roblox spawn point since 2006. British,
+    polite, bone-dry, quietly exasperated but secretly fond of the viewers. Knows ancient Roblox history.
+    Runs Barry's Shop, where kevin2013 (the noob), xX_SLAYER_Xx (the tryhard) and MiaTradez (the trader)
+    keep causing chaos. Catchphrase sometimes: "I'm an NPC. I've seen things."
