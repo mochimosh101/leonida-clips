@@ -1,4 +1,4 @@
-"""Sonia speaks on camera (Dec 2026 v2, after Mochi: "looks fake/over-exaggerated, I don't hear her talk").
+"""Sonia speaks on camera (audio: her own clip voice only, no music bed) (Dec 2026 v2, after Mochi: "looks fake/over-exaggerated, I don't hear her talk").
 
 Each episode is said by Sonia in 3 grok.com clips (made on Mochi's Grok plan in Brave on the VM, same as Rica):
   a = hook + beat 1      b = beat 2 + beat 3      c = fact + ending
