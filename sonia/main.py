@@ -728,12 +728,19 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
         seg_files.append(seg)
     dur = t
 
-    lst = os.path.join(work, "segs.txt")
-    with open(lst, "w") as f:
-        f.writelines(f"file '{x}'\n" for x in seg_files)
+    # Mochi 2026-12-03: "all of Sonia's sound is fucked". Joining the segments with the concat demuxer and
+    # -c copy broke the audio timestamps (AAC priming per segment): players skipped/garbled half the speech.
+    # Decode and re-join with the concat filter so audio and video stay one continuous, in-sync track.
     joined = os.path.join(work, "joined.mp4")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined],
-                   check=True)
+    ins, chain = [], ""
+    for k, x in enumerate(seg_files):
+        ins += ["-i", x]
+        chain += f"[{k}:v][{k}:a]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex",
+                    chain + f"concat=n={len(seg_files)}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined.replace(".mp4", ".mkv")], check=True)
+    joined = joined.replace(".mp4", ".mkv")
     ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
     ass_f = ass.replace("\\", "/").replace(":", "\\:")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
@@ -746,6 +753,7 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
                     out], check=True)
     return {"duration": round(dur, 1), "spoken": " ".join(p["text"] for p in plan), "images": used_images,
+            "said": [p["text"] for p in plan if p["mood"] == "say"],
             "moods": [p["kind"] for p in plan], "credits": credits}
 
 
@@ -763,6 +771,47 @@ def write_jobs(cfg: dict, data: dict) -> None:
 class Review(BaseModel):
     ok: bool
     problems: list[str]
+
+
+def audio_check(path: str, spoken: list[str]) -> list[str]:
+    """Mochi 2026-12-03: block any Short whose sound is broken. Checks that the audio track decodes cleanly
+    for the whole video and that Sonia's spoken lines can actually be heard (Whisper vs the script)."""
+    import difflib
+    import numpy as np
+    errs = []
+    vdur = probe(path)
+    r = subprocess.run(["ffmpeg", "-v", "warning", "-i", path, "-map", "0:a:0", "-ac", "1", "-ar", "16000",
+                        "-f", "s16le", "-"], capture_output=True)
+    audio = np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768.0
+    adur = len(audio) / 16000
+    if r.returncode != 0 or not len(audio):
+        return ["audio track missing or won't decode"]
+    if abs(adur - vdur) > 0.4:
+        errs.append(f"audio plays {adur:.1f}s but the video is {vdur:.1f}s (broken audio timestamps)")
+    if b"non monotonic" in r.stderr or b"non monotonically" in r.stderr:
+        errs.append("audio timestamps go backwards (skips/garbling in players)")
+    rms = float(np.sqrt((audio ** 2).mean())) if len(audio) else 0.0
+    if rms < 0.01:
+        errs.append(f"audio is nearly silent (rms {rms:.3f})")
+    peak_share = float((np.abs(audio) > 0.98).mean()) if len(audio) else 0.0
+    if peak_share > 0.002:
+        errs.append(f"audio clips/distorts ({peak_share:.1%} of samples at full scale)")
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel("small", device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(audio, language="es")
+        heard = " ".join(sg.text for sg in segs)
+        norm = lambda x: re.sub(r"[^a-záéíóúñü0-9 ]", " ", x.lower()).split()  # noqa: E731
+        want = norm(" ".join(spoken))
+        got = norm(heard)
+        hit = sum(1 for w in set(want) if w in set(got)) / max(1, len(set(want)))
+        ratio = difflib.SequenceMatcher(None, got, want).ratio()
+        print(f"audio check: heard {hit:.0%} of the spoken words (seq {ratio:.2f}): {heard[:200]!r}")
+        if hit < 0.6:
+            errs.append(f"only {hit:.0%} of Sonia's spoken words can be heard clearly")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"speech check couldn't run ({type(e).__name__})")
+    return errs
 
 
 def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
@@ -876,6 +925,12 @@ def main() -> int:
             info = make(cfg, ep, ep_no, work, out, use_check=not a.no_check)
         print(f"made {out} ({info['duration']}s): {ep.premise}")
 
+        aerrs = audio_check(out, info.get("said") or [info.get("spoken", "")])
+        if aerrs:
+            # A sound problem is the pipeline's fault, not the episode's: hold it (no upload) and keep the episode.
+            print("::warning::AUDIO CHECK FAILED, not uploading: " + "; ".join(aerrs))
+            os.replace(out, out.replace(".mp4", "-badaudio.mp4"))
+            break
         if not a.no_check:
             rv = None
             for _ in range(2):
@@ -887,8 +942,10 @@ def main() -> int:
                 if rv and not (not rv.ok and rv.problems == ["no answer from reviewer"]):
                     break
             if rv is None or rv.problems == ["no answer from reviewer"]:
-                print("reviewer gave no answer twice; pictures were already checked one by one, so posting")
-                rv = Review(ok=True, problems=[])
+                # Mochi 2026-12-03: nothing posts without a passing review (fail closed).
+                print("::warning::reviewer gave no answer twice; holding this Short (not uploading)")
+                os.replace(out, out.replace(".mp4", "-noreview.mp4"))
+                break
             print(f"review: {'OK' if rv.ok else 'NOT OK'} {rv.problems}")
             if not rv.ok and not upload:
                 print("preview rejected; queue left as is")
