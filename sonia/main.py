@@ -655,6 +655,20 @@ class NotReady(Exception):
         self.missing, self.retake = missing, retake
 
 
+def _loudnorm_linear(src: str) -> str:
+    """Two-pass loudnorm in linear mode: measure the whole Short, then apply one steady gain."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-map", "0:a:0", "-af",
+                        "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    try:
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        return ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+                f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+                f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    except (ValueError, KeyError):
+        return "loudnorm=I=-14:TP=-1.5:LRA=11"
+
+
 def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, use_check: bool = True) -> dict:
     """v2: Sonia says the episode herself in 3 grok.com clips (her voice, lip sync); pictures behind her box."""
     from sonia import say
@@ -743,11 +757,11 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
     joined = joined.replace(".mp4", ".mkv")
     ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
     ass_f = ass.replace("\\", "/").replace(":", "\\:")
+    # No synthetic music bed (Dec 3): in the quiet parts loudnorm pumped it into a flat drone as loud as her voice.
+    # One steady gain for the whole Short (two-pass loudnorm, linear), so quiet parts stay quiet.
+    afilt = "highpass=f=70," + _loudnorm_linear(joined)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
-                    "-i", say.make_bed(os.path.join(work, "bed.wav"), dur),
-                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[1:a]volume=0.22[bed];"
-                    "[0:a][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
-                    "loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[0:a]{afilt}[aout]",
                     "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
