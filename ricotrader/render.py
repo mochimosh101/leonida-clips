@@ -655,8 +655,7 @@ def captions(img, words, t):
             clauses.append(cur)
         cid = 0
         for cl in clauses:
-            wide = sum(len(w["w"]) + 1 for w in cl) > 24          # long words: split so the line never spans edge to edge
-            k = 1 if len(cl) <= 5 and not wide else max(2, -(-len(cl) // 4))
+            k = 1 if len(cl) <= 8 else -(-len(cl) // 6)          # whole clause on screen (wide ones wrap to two lines)
             for j, w in enumerate(cl):
                 w["c"] = cid + j * k // len(cl)
             cid += k
@@ -672,13 +671,23 @@ def captions(img, words, t):
         f = font("black", int(88 * scale_cap))
         widths = [d.textlength(s, font=f) for s in texts]
         total = sum(widths) + space * (len(texts) - 1)
-    x = (W - total) / 2
-    for w, s, wd in zip(chunk, texts, widths):
-        active = w is words[idx]
-        pop = 1.0
-        d.text((x, CAPTION_Y[0]), s, font=f, fill=YELLOW if active else WHITE, anchor="lm",
-               stroke_width=9, stroke_fill=(0, 0, 0))
-        x += wd + space
+    lines = [list(range(len(chunk)))]
+    if sum(len(s) + 1 for s in texts) > 24 and len(chunk) > 1:     # long clause: two balanced lines, never edge to edge
+        f = font("black", 80)
+        widths = [d.textlength(s, font=f) for s in texts]
+        best = min(range(1, len(chunk)), key=lambda j: abs(sum(widths[:j]) - sum(widths[j:])))
+        lines = [list(range(best)), list(range(best, len(chunk)))]
+        while max(sum(widths[i] for i in ln) + space * (len(ln) - 1) for ln in lines) > W - 80:
+            f = font("black", f.size - 4)
+            widths = [d.textlength(s, font=f) for s in texts]
+    for li, ln in enumerate(lines):
+        y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - 0.5) * (f.size + 18))
+        x = (W - (sum(widths[i] for i in ln) + space * (len(ln) - 1))) / 2
+        for i in ln:
+            active = chunk[i] is words[idx]
+            d.text((x, y), texts[i], font=f, fill=YELLOW if active else WHITE, anchor="lm",
+                   stroke_width=9, stroke_fill=(0, 0, 0))
+            x += widths[i] + space
 
 
 PANEL = [60, 1130, 1020, 1580]   # stream layout moves these
