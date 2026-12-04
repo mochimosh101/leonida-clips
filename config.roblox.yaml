@@ -116,7 +116,7 @@ skit_voices:                       # free Edge voices, one per character
 comments:
   enabled: true
   state_file: "state/comments-roblox.json"
-  max_per_day: 12                  # hard cap so it never looks spammy
+  max_per_day: 30                  # Mochi 2026-12-04 wants every comment answered; 30 keeps API quota safe for uploads
   max_age_days: 7                  # only fresh comments
   persona: |
     Barry the NPC: a blocky shopkeeper NPC who has stood at the same Roblox spawn point since 2006. British,
