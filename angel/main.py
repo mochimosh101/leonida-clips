@@ -527,6 +527,8 @@ def placement(clip: str, ss: float, dur: float, shrink: bool = False) -> tuple[f
         # a closer shot (she runs off the bottom of the picture): only her head and sides need to be clear
         z = max(0.6, min(1.0, (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l) / 1.05))
         x = (SAFE_LEFT + SAFE_RIGHT) / 2 - z * (l + r) / 2
+        if z >= 1.0:                    # full width: never leave a strip of the blurred copy at a side
+            x = min(max(x, W - z * W), 0)
         return z, int(x), int(min(200, max(SAFE_TOP + 20 - z * t, H - z * H)))
     if shrink:
         # stills: scale the picture down until all of her (fingertips included) sits inside the safe area; the
@@ -576,7 +578,8 @@ def _wrap_lines(text: str, width: int) -> str:
         n_lines += 1
 
 
-def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
+def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, caps: list | None = None) -> str:
+    caps = caps or []
     # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-980 (right rail x>900 from y 940),
     # y 220-1380. The panel sits at y 236-~380; her head starts around y 430.
     head = [
@@ -587,6 +590,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         "MarginR, MarginV, Encoding",
         f"Style: Banner,Montserrat Black,78,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
         f"Style: Fix,Montserrat Black,68,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
+        f"Style: Cap,Montserrat Black,70,{WHITE},{WHITE},&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
 
@@ -610,6 +614,19 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
     fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
     ev += panel(right["start"], dur, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
                 1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
+    # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
+    # (bottom of the text at y 1330, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
+    for words in caps:
+        for i in range(0, len(words), 3):
+            chunk = words[i:i + 3]
+            c0 = chunk[0][0]
+            c1 = words[i + 3][0] if i + 3 < len(words) else chunk[-1][1] + 0.35
+            for j, (w0, w1, _) in enumerate(chunk):
+                e0 = c0 if j == 0 else w0
+                e1 = chunk[j + 1][0] if j + 1 < len(chunk) else c1
+                txt = " ".join(("{\\c&H3CDCFF&}" + _esc(w.upper()) + "{\\c&HFFFFFF&}")
+                               if k == j else _esc(w.upper()) for k, (_, _, w) in enumerate(chunk))
+                ev.append(f"Dialogue: 3,{_ts(e0)},{_ts(e1)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},1330)}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -771,7 +788,9 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
                     "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined], check=True)
-    ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur).replace("\\", "/").replace(":", "\\:")
+    caps = [[(x - ta0, y - ta0, w) for x, y, w in times_for(ep.hook, got["a"][2], ta0, ta1)],
+            [(x - tb0 + segs[1]["start"], y - tb0 + segs[1]["start"], w) for x, y, w in times_for(ep.cue, got["b"][2], tb0, tb1)]]
+    ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur, caps).replace("\\", "/").replace(":", "\\:")
     afilt = "highpass=f=70," + loudnorm_linear(joined)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
                     "-filter_complex", f"[0:v]ass='{ass}'[vout];[0:a]{afilt}[aout]",
