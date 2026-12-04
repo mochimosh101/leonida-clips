@@ -625,10 +625,6 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
                     "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
     # (bottom of the text at y 1360, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
-    # the last beat: captions leave and a comment prompt pops in (reviewer: closing felt flat, Dec 4)
-    last_w = caps[1][-1][1] if len(caps) > 1 and caps[1] else dur
-    outro = min(max(last_w + 0.3, dur - 1.6), dur - 0.5)
-    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fad(150,0)\\c&H3CDCFF&}}TELL ME BELOW")
     for words, group_end in zip(caps, (talk_a["dur"], dur)):
         g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
@@ -636,7 +632,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
             c0 = g0 if i == 0 else chunk[0][0]
             last = i + 3 >= len(words)
             c1 = words[i + 3][0] if not last else (group_end + 0.04 if group_end == talk_a["dur"]
-                                                    else min(chunk[-1][1] + 0.3, outro))
+                                                    else group_end + 0.04)
             for j, (w0, w1, _) in enumerate(chunk):
                 e0 = c0 if j == 0 else w0
                 e1 = chunk[j + 1][0] if j + 1 < len(chunk) else c1
@@ -674,15 +670,14 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str, labels: l
     col = (80, 224, 112) if good else (240, 64, 64)
     sh = (sh[0], sh[1] - 0.16 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
     if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
-        x0 = (ear[0] + sh[0]) / 2
-        ear, sh = (x0, ear[1]), (x0, sh[1])
+        sh = (ear[0], sh[1])      # plumb line straight down from the ear; no shoulder dot to nitpick (reviewer, Dec 4)
     top = ear[1] - 0.45 * (sh[1] - ear[1])
     y = top
     while y < sh[1] + 0.35 * (sh[1] - ear[1]):                            # dashed plumb line through the shoulder
         d.line((sh[0], y, sh[0], y + 18), fill=(255, 255, 255), width=5)
         y += 34
     d.line((sh[0], sh[1], ear[0], ear[1]), fill=col, width=9)
-    for x_, y_ in (ear, sh):
+    for x_, y_ in ((ear,) if good else (ear, sh)):
         d.ellipse((x_ - 15, y_ - 15, x_ + 15, y_ + 15), fill=col, outline=(255, 255, 255), width=4)
     if labels:   # name the cue's points on the picture (reviewer: chin tuck / open chest weren't called out)
         from PIL import ImageFont
