@@ -60,6 +60,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ANGEL || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ANGEL || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ANGEL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ inputs.jobs }}" = "true" ] || [ "${{ github.event.schedule }}" = "5 15 * * *" ]; then
             python -m angel.main --jobs; exit 0

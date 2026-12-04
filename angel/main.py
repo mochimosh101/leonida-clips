@@ -264,19 +264,36 @@ def video_prompt(e: dict, k: str) -> str:
             "English in a warm, relaxed voice. No music, just her voice and very quiet room sound.")
 
 
+API = "https://api.github.com/repos/mochimosh101/leonida-clips/contents/ricotrader/clips/"
+
+
+def _get(name: str, head: bool = False) -> requests.Response | None:
+    """raw.githubusercontent.com first; the GitHub API (workflow token) if raw refuses or rate-limits the runner."""
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    tries = [(RAW + name + ".mp4", {})]
+    if tok:
+        tries.append((f"{API}{name}.mp4?ref={CLIP_BRANCH}",
+                      {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw"}))
+    for url, hdr in tries:
+        for _ in range(2):
+            try:
+                r = (requests.head if head else requests.get)(url, headers=hdr, timeout=120, allow_redirects=True)
+            except requests.RequestException:
+                continue
+            if r.status_code == 200:
+                return r
+            if r.status_code == 404:
+                break
+    return None
+
+
 def _exists(name: str) -> bool:
-    try:
-        return requests.head(RAW + name + ".mp4", timeout=20, allow_redirects=True).status_code == 200
-    except requests.RequestException:
-        return False
+    return _get(name, head=True) is not None
 
 
 def _fetch(name: str, work: str) -> str | None:
-    try:
-        r = requests.get(RAW + name + ".mp4", timeout=120)
-    except requests.RequestException:
-        return None
-    if r.status_code != 200 or len(r.content) < 100_000:
+    r = _get(name)
+    if r is None or len(r.content) < 100_000:
         return None
     out = os.path.join(work, name + ".mp4")
     with open(out, "wb") as f:
