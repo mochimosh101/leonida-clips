@@ -43,7 +43,7 @@ WHITE = "&H00FFFFFF"
 
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
 # full-length leggings, no "short shorts", nothing that reads as suggestive).
-LOOK = ("a friendly yoga and mobility coach, woman in her late 20s, blonde hair in a high messy bun, light freckles, "
+LOOK = ("a friendly yoga and mobility coach, woman in her late 20s, golden blonde hair in a high messy bun, light freckles, "
         "golden-brown eyes, natural skin with a light healthy glow, fitted pink ribbed sports top and full-length "
         "black yoga leggings, bare feet or plain white sneakers")
 SCENES = [
@@ -51,7 +51,7 @@ SCENES = [
     "a calm yoga studio with plants, mats rolled along the wall, soft daylight",
     "a home living-room corner with a yoga mat, a sofa and warm lamp light",
     "an outdoor wooden deck with trees behind, soft golden-hour light",
-    "a clean gym stretching area with foam rollers and a mirror wall",
+    "a clean gym stretching area with a mirror wall",
     "a rooftop terrace with a city skyline, overcast soft light",
     "a minimalist white studio with a large window and a single plant",
     "a park lawn on a yoga mat, trees and a path in the background, morning",
@@ -97,9 +97,10 @@ squats? Push them out." 727 views, 3% likes; "Don't dump into your back." 1,024 
 me how your ___ feels." got the only comments. Repeats, vague hooks and captions that didn't match the hook flopped.
 
 Rules:
-- Pick moves an AI video can show clearly: simple, large, slow, full-body motions (squats, lunges, hinges, planks,
-  bridges, classic yoga poses, simple stretches). No equipment heavier than a mat or a light band. No jumps, no
-  inversions, no flips, no hands-close-up moves.
+- Pick moves an AI video can show clearly in a VERTICAL frame: she must stay upright (standing or kneeling) so her
+  whole body fills the tall frame: squats, lunges, hip hinges, standing or kneeling stretches, standing yoga poses
+  (warrior, chair, tree, triangle), wall moves, shoulder and neck mobility. No lying-down or all-fours moves (she
+  ends up tiny and sideways), no equipment beyond a mat, no jumps, inversions, flips or hand close-ups.
 - The mistake must be big and visible from a full-body camera (caving knees, rounded back, shrugged shoulders...).
 - Safe, mainstream fitness advice only. No medical claims, no injury diagnosis, no weight loss promises.
 - Plain, friendly wording. No innuendo, no comments about bodies or looks, nothing suggestive.
@@ -158,11 +159,14 @@ def setting(e: dict) -> tuple[str, str]:
 
 
 def image_prompt(e: dict) -> str:
+    # Grok Imagine (Quality mode) frames close-ups unless the shot distance is spelled out first (tested 2026-12-04).
     scene, cam = setting(e)
-    return (f"Photorealistic vertical 9:16 photo, {cam}, of {LOOK}, on a yoga mat in {scene}, in the starting "
-            f"position of a {e['move'].lower()}, face clearly visible toward the camera with a relaxed natural "
-            "smile. Whole body in frame with empty space in the top quarter of the picture above her. Natural "
-            "proportions, realistic hands and feet, modest athletic framing, no text, no logos.")
+    return (f"Full-length photorealistic vertical 9:16 photo taken from about three meters away, camera at chest "
+            f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, stands centered on a yoga mat in {scene}, in the starting "
+            f"position of a {e['move'].lower()}, face toward the camera with a relaxed natural smile. Her whole body "
+            "from head to feet fills the middle of the frame, centered with space on both sides and empty wall in "
+            "the top quarter above her head. Natural documentary fitness photo, realistic proportions, realistic "
+            "hands and feet, no props, no text, no logos.")
 
 
 def video_prompt(e: dict, k: str) -> str:
@@ -174,7 +178,7 @@ def video_prompt(e: dict, k: str) -> str:
     else:
         action = (f"She demonstrates a {ep.move.lower()} the RIGHT way, slowly and clearly: {ep.fix}. Then she looks "
                   f"into the camera and says, calm and confident with a small smile: \"{ep.cue}\"")
-    return (f"Static camera, {cam}, whole body stays in frame the entire time. {action} Natural realistic human "
+    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, hair stays golden blonde. {action} Natural realistic human "
             "motion and anatomy, steady breathing, no sudden moves, no camera cuts. She speaks clear American "
             "English in a warm, relaxed voice. No music, just her voice and very quiet room sound.")
 
