@@ -211,7 +211,7 @@ def build(cfg: dict, out: str) -> str:
         lead = 0.25
         voice_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
                                          capture_output=True, text=True).stdout.strip() or 5)
-        total = lead + voice_len + 0.7
+        total = lead + voice_len + 0.5
         # when each on-screen line pops: at the first spoken word that matches its cue word
         lines_at = []
         for txt, cue in o["lines"]:
