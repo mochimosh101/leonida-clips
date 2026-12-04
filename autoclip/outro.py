@@ -68,25 +68,41 @@ def _card(d, im, cx, cy, s, draw):
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
 
+def _confetti(d, t):
+    """A light shower of confetti behind the text, kept out of the screen edges."""
+    import random
+    rnd = random.Random(7)
+    cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
+    for _ in range(46):
+        x0, sp, ph = rnd.uniform(140, 860), rnd.uniform(160, 300), rnd.uniform(0, 1400)
+        y = 200 + (ph + t * sp) % 1300
+        x = x0 + 18 * math.sin(t * 2 + ph)
+        a = t * 4 + ph
+        w, h = 14 * abs(math.cos(a)) + 3, 9
+        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=rnd.choice(cols))
+
+
 def _overlay(frame, t, g, words, draw):
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
+    if t > 0.2:
+        _confetti(d, t)
     o = g["outro"]
     cx = draw.SAFE_CX
     # title pill
     k = _pop(t, 0.0)
     if k > 0.15:
         f = draw.font(int(104 * k))
-        d.text((cx, 330), o.get("title", "GIVEAWAY!"), font=f, fill=(255, 214, 40), anchor="mm",
+        d.text((cx, 310), o.get("title", "GIVEAWAY!"), font=f, fill=(255, 214, 40), anchor="mm",
                stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 560, _pop(t, 0.35), draw)
+    _card(d, frame, cx, 520, _pop(t, 0.35), draw)
     # detail lines appear as Barry reaches them
-    y = 760
+    y = 735
     for i, (txt, at) in enumerate(o["lines_at"]):
         k = _pop(t, at)
         if k < 0.15:
             continue
-        size = 50 if i < len(o["lines_at"]) - 1 else 40
+        size = 46 if i < len(o["lines_at"]) - 1 else 38
         f = draw.font(int(size * k))
         tw = d.textlength(txt, font=f)
         pad = 22
@@ -94,7 +110,7 @@ def _overlay(frame, t, g, words, draw):
         fill = (46, 125, 220) if i < len(o["lines_at"]) - 1 else (255, 255, 255)
         d.rounded_rectangle(box, 18, fill=fill, outline=(17, 17, 17), width=5)
         d.text((cx, y), txt, font=f, fill=(255, 255, 255) if fill != (255, 255, 255) else (17, 17, 17), anchor="mm")
-        y += int(size * 1.85)
+        y += int(size * 1.75)
 
 
 def build(cfg: dict, out: str) -> str:
@@ -121,7 +137,7 @@ def build(cfg: dict, out: str) -> str:
         n = int(total * anim.FPS)
         jl = os.path.join(work, "s.jsonl")
         scene = os.path.join(work, "scene.mp4")
-        frame_w, floor = 8.6, 0.80
+        frame_w, floor = 9.0, 0.86
         pxu = draw.W / frame_w
         with open(jl, "w") as f:
             f.write(json.dumps(dict(fps=anim.FPS, ffmpeg_out=["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
@@ -133,13 +149,14 @@ def build(cfg: dict, out: str) -> str:
                 speaking = 0 <= k < len(env)
                 env_v = float(env[k]) if speaking else 0.0
                 beat = sum(1 for w in words if w[0] <= t - lead)
-                action, at = ("wave", t) if t < 1.1 else ("", 0.0)
+                action, at = "", 0.0
                 p = anim.pose(t, 3, speaking, env_v, beat, action, at, "happy")
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
-                if t >= 1.1:
-                    sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 95), min(sm["arm_r"], 95)
-                f.write(json.dumps(dict(scene="shop", frame_w=frame_w, floor_frac=floor,
+                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 80), min(sm["arm_r"], 80)
+                fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
+                pxu = draw.W / fw
+                f.write(json.dumps(dict(scene=o.get("scene", "spawn"), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round((540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
                                         chars=[dict(id="barry", x_st=0.0, dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,

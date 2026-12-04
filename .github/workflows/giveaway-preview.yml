@@ -2,6 +2,8 @@ name: Giveaway card preview (temporary)
 on:
   push:
     branches: ["claude/giveaway"]
+permissions:
+  contents: write
 jobs:
   card:
     runs-on: ubuntu-latest
@@ -27,6 +29,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           OUTRO_KEEP=out/parts python -m autoclip.outro --out out/giveaway-card.mp4
-          python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" || true
-      - uses: actions/upload-artifact@v4
-        with: {name: giveaway-card, path: out/}
+          python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" | tee out/review.txt || true
+      - name: Publish preview to a side branch (artifacts can't be downloaded from the agent)
+        run: |
+          cd out && git init -q && git checkout -q -b previews/giveaway && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews/giveaway
