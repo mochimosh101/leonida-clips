@@ -261,18 +261,38 @@ def video_prompt(e: dict, k: str) -> str:
 
 
 def _exists(name: str) -> bool:
+    if name in _clip_urls():
+        return True
     try:
         return requests.head(RAW + name + ".mp4", timeout=20, allow_redirects=True).status_code == 200
     except requests.RequestException:
         return False
 
 
-def _fetch(name: str, work: str) -> str | None:
+CLIP_URLS = os.path.join(ROOT, "state", "angel-clips.json")   # clip name -> grok asset URL (no VM uploader needed)
+
+
+def _clip_urls() -> dict:
     try:
-        r = requests.get(RAW + name + ".mp4", timeout=120)
-    except requests.RequestException:
-        return None
-    if r.status_code != 200 or len(r.content) < 100_000:
+        with open(CLIP_URLS) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _fetch(name: str, work: str) -> str | None:
+    r = None
+    for url in (RAW + name + ".mp4", _clip_urls().get(name)):
+        if not url:
+            continue
+        try:
+            r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+        except requests.RequestException:
+            continue
+        if r.status_code == 200 and len(r.content) >= 100_000:
+            break
+        r = None
+    if r is None:
         return None
     out = os.path.join(work, name + ".mp4")
     with open(out, "wb") as f:
