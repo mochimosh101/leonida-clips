@@ -25,6 +25,8 @@ MIN_SCORE = 9   # Mochi 2026-12-03: "can it not be 10/10 or at least 9/10?"
 class Verdict(BaseModel):
     problems: list[str] = Field(description="Every concrete visual problem found, each with the frame time. Empty if none.")
     score: int = Field(description="Overall visual quality 1-10 for a YouTube Short (10 = looks professional)")
+    missing_for_9: list[str] = Field(default_factory=list, description="If the score is under 9: the specific, "
+                                     "concrete changes that would raise it to 9-10 (not generic advice). Empty if 9+.")
     publish: bool = Field(description="true only if there are no blocking problems")
 
 
@@ -78,7 +80,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             "- it looks cheap or amateur overall\n"
             "Score honestly: 9-10 means it looks like a polished, professional animated Short with zero visible problems.\n"
             f"{extra_rules}\n"
-            "List each concrete problem with its frame time. Not problems: background props, hands, arms or feet reaching into the red areas, as long as every face and all text stay clear. Judge the whole video as a viewer would.")})
+            "List each concrete problem with its frame time. If you score under 9, say exactly what would make it a 9.  Not problems: background props, hands, arms or feet reaching into the red areas, as long as every face and all text stay clear. Judge the whole video as a viewer would.")})
         import anthropic
         resp = anthropic.Anthropic().messages.parse(
             model=model, max_tokens=4000, output_config={"effort": "medium"},
@@ -88,6 +90,8 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             return False, "reviewer gave no verdict"
         ok = v.score >= min_score and (bool(v.publish) or v.score >= 9)
         report = f"score {v.score}/10; " + ("; ".join(v.problems) if v.problems else "no problems found")
+        if v.score < 9 and v.missing_for_9:
+            report += " | to reach 9: " + "; ".join(v.missing_for_9)
         return ok, report
     except Exception as e:  # noqa: BLE001
         return False, f"reviewer error: {e}"
