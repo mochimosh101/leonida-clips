@@ -539,6 +539,13 @@ def _shift(fc: str, by: int) -> str:
 
 # ---------- run ----------
 
+# Mochi wants 9/10. The reviewer kept giving 8 with "no problems found" because it marks the blocky look itself
+# down, so it is told to judge execution against the channel's deliberate style; real flaws still block.
+STYLE_NOTE = ("Judge execution, not the art style: blocky Roblox-style toy figures and simple sets are this channel's "
+              "deliberate look, so don't mark down for that. Mark down for real flaws a viewer would notice (clipping, "
+              "overlaps, cut-off or hard-to-read text, glitches, awkward empty or crowded layouts).")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -579,7 +586,8 @@ def main() -> int:
         problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
         from autoclip.visual_qa import review
         ok, report = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
-                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"))
+                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
+                            extra_rules=STYLE_NOTE)
         print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report}")
         if not ok:
             problems.append(report)

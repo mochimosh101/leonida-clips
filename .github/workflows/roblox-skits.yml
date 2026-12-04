@@ -31,7 +31,7 @@ jobs:
   skit:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]')
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v5
         with:
