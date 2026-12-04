@@ -19,7 +19,7 @@ seed so it can be checked.
 
 **Claiming:** we'll name the winner in a pinned comment and a Short on December 23. Within 7 days the winner
 replies under that pinned comment with a short code we give them (so we know it's really them), then emails
-{CLAIM_EMAIL} from their own email, or a parent or guardian's email if they're under 18. The $15 code is sent to
+spawnpointbarry@outlook.com from their own email, or a parent or guardian's email if they're under 18. The $15 code is sent to
 that email only. We never send codes through Roblox chat. We will never ask for a password, phone number, address,
 payment, or for you to message us on Telegram, WhatsApp or anywhere else. Anyone replying "you won" from a
 different account is a scam. If nobody claims in time, the next backup wins.
