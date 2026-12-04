@@ -1,0 +1,47 @@
+name: Spawn Point timer
+
+# GitHub's own timer rarely fires for this repo (the skits ran once in a day and posted nothing), so this run stays
+# awake for ~5.5 hours, nudges the clip and skit workflows every 30 minutes (each one only posts when its slot is
+# due: scheduled=true), then starts the next timer run itself. The cron below only restarts the chain if it stops.
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: roblox-scheduler
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Nudge the Spawn Point workflows every 30 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          end=$(( $(date +%s) + 19800 ))
+          while :; do
+            for wf in roblox-skits.yml autoclip-roblox.yml; do
+              busy=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+              queued=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?status=queued&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+              if [ "$busy" = "0" ] && [ "$queued" = "0" ]; then
+                gh workflow run $wf --ref main -R ${{ github.repository }} -f scheduled=true && echo "nudged $wf" || true
+              else
+                echo "$wf already running"
+              fi
+            done
+            [ $(date +%s) -ge $end ] && break
+            sleep 1800
+          done
+
+      - name: Start the next timer run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run roblox-scheduler.yml --ref main -R ${{ github.repository }} || true
