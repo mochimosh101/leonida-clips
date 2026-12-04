@@ -1,36 +1,12 @@
 {
   "queue": [
     {
-      "id": 9,
-      "topic": "hinge-round-back",
-      "move": "Bodyweight hip hinge",
-      "body_area": "lower back",
-      "mistake": "bent forward at the waist with her back rounded like a hunched cat, shoulders slumped, head hanging down, knees locked straight",
-      "camera": "side view",
-      "fix": "hinged forward from the hips with a perfectly flat back in one straight line from head to hips, hips pushed back, knees softly bent, hands on her thighs",
-      "on_screen_hook": "BACK ROUNDING?",
-      "hook": "Hunching like a cat on hinges? Look.",
-      "fix_text": "Flat back, hips back",
-      "cue": "Hips back, back flat. Try this and tell me how your lower back feels.",
-      "title": "Your Hip Hinge Looks Like This?",
-      "description": "Rounding forward from the waist turns a hinge into a slouch. Push your hips back, soften your knees and keep one flat line from head to hips.",
-      "tags": [
-        "hip hinge",
-        "hip hinge form",
-        "flat back",
-        "lower back",
-        "mobility",
-        "beginner workout",
-        "form check"
-      ]
-    },
-    {
       "id": 10,
       "topic": "squat-heels-up",
       "move": "Bodyweight squat",
       "body_area": "ankles",
       "mistake": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
-      "camera": "side view",
+      "camera": "three-quarter front view",
       "fix": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward",
       "on_screen_hook": "ON YOUR TOES?",
       "hook": "Tipping onto your toes in squats? Watch this.",
@@ -45,7 +21,8 @@
         "ankle mobility",
         "squat tips",
         "form check"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 11,
@@ -68,7 +45,8 @@
         "standing posture",
         "posture tips",
         "mobility"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 12,
@@ -91,7 +69,8 @@
         "core bracing",
         "posture",
         "mobility"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 13,
@@ -99,7 +78,7 @@
       "move": "Forward lunge",
       "body_area": "knees",
       "mistake": "in a deep forward lunge with her torso collapsed far forward over the front thigh and her front heel lifted off the floor",
-      "camera": "side view",
+      "camera": "three-quarter front view",
       "fix": "in a forward lunge with her torso upright, front shin vertical, front foot flat, back knee hovering just above the floor",
       "on_screen_hook": "CHEST COLLAPSING?",
       "hook": "Folding over your front thigh on lunges?",
@@ -114,7 +93,8 @@
         "lunge tips",
         "leg workout",
         "form check"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 14,
@@ -122,7 +102,7 @@
       "move": "Chair pose",
       "body_area": "knees",
       "mistake": "in chair pose with her knees pushed far forward past her toes, heels lifted, lower back arched, arms overhead",
-      "camera": "side view",
+      "camera": "three-quarter front view",
       "fix": "in chair pose with her hips sitting far back, weight in her heels, knees behind her toes, arms reaching up in line with her torso",
       "on_screen_hook": "KNEES TOO FAR?",
       "hook": "Knees racing past your toes in chair pose?",
@@ -137,7 +117,8 @@
         "knees",
         "yoga for beginners",
         "form check"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 15,
@@ -160,7 +141,8 @@
         "stretching",
         "mobility",
         "flexibility"
-      ]
+      ],
+      "take": 0
     },
     {
       "id": 16,
@@ -183,7 +165,8 @@
         "hips",
         "yoga for beginners",
         "form check"
-      ]
+      ],
+      "take": 0
     }
   ],
   "done": [],
@@ -384,6 +367,31 @@
         "form check"
       ],
       "retired": "format change 2026-12-04: curated pose topics"
+    },
+    {
+      "id": 9,
+      "topic": "hinge-round-back",
+      "move": "Bodyweight hip hinge",
+      "body_area": "lower back",
+      "mistake": "bent forward at the waist with her back rounded like a hunched cat, shoulders slumped, head hanging down, knees locked straight",
+      "camera": "side view",
+      "fix": "hinged forward from the hips with a perfectly flat back in one straight line from head to hips, hips pushed back, knees softly bent, hands on her thighs",
+      "on_screen_hook": "BACK ROUNDING?",
+      "hook": "Hunching like a cat on hinges? Look.",
+      "fix_text": "Flat back, hips back",
+      "cue": "Hips back, back flat. Try this and tell me how your lower back feels.",
+      "title": "Your Hip Hinge Looks Like This?",
+      "description": "Rounding forward from the waist turns a hinge into a slouch. Push your hips back, soften your knees and keep one flat line from head to hips.",
+      "tags": [
+        "hip hinge",
+        "hip hinge form",
+        "flat back",
+        "lower back",
+        "mobility",
+        "beginner workout",
+        "form check"
+      ],
+      "retired": "topic dropped 2026-12-04 (bent-over side view read as suggestive)"
     }
   ],
   "next_id": 17
