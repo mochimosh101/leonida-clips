@@ -132,10 +132,8 @@ def _sparkles(frame, t, cx, cy):
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
     for i, (dx, dy, ph) in enumerate(((-268, -40, 0.0), (268, -60, 0.9), (272, 60, 1.7), (-272, 75, 2.4))):
-        k = max(0.0, math.sin(t * 2.6 + ph))
-        if k < 0.1:
-            continue
-        r, x, y = 26 * k, cx + dx, cy + dy
+        k = 0.7 + 0.3 * math.sin(t * 3.0 + ph)
+        r, x, y = 34 * k, cx + dx, cy + dy
         d.polygon([(x, y - r), (x + r * 0.28, y - r * 0.28), (x + r, y), (x + r * 0.28, y + r * 0.28),
                    (x, y + r), (x - r * 0.28, y + r * 0.28), (x - r, y), (x - r * 0.28, y - r * 0.28)],
                   fill=(255, 245, 190), outline=(17, 17, 17), width=2)
@@ -213,8 +211,15 @@ def _overlay(frame, t, g, words, draw):
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
         f = draw.font(int(92 * k))
         title = o.get("title", "GIVEAWAY!")
-        d.text((cx + 5, 344), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-        d.text((cx, 339), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        # letters ride a little wave that runs across the word, so the title is always visibly alive
+        sw = int(12 * k)
+        widths = [d.textlength(ch, font=f) for ch in title]
+        x = cx - sum(widths) / 2
+        for i, (ch, w) in enumerate(zip(title, widths)):
+            yo = -14 * max(0.0, math.sin(t * 5.0 - i * 0.55)) if t > 0.4 else 0
+            d.text((x + w / 2 + 5, 344 + yo), ch, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=sw, stroke_fill=(17, 17, 17))
+            d.text((x + w / 2, 339 + yo), ch, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=sw, stroke_fill=(17, 17, 17))
+            x += w
     # the card spins in big at the start, then bobs gently (never up against the title)
     ke = min(1.0, max(0.0, (t - 0.1) / 0.8))
     ease = 1 - (1 - ke) ** 3
@@ -226,8 +231,6 @@ def _overlay(frame, t, g, words, draw):
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
-    if 0.25 < t < 1.35:
-        _confetti(frame, t - 0.25, cx, 540)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -318,7 +321,7 @@ def build(cfg: dict, out: str) -> str:
                 if wv and wv[0] <= t <= wv[1]:
                     up = min(1.0, (t - wv[0]) / 0.25, (wv[1] - t) / 0.25)
                     sm["arm_l"] = sm["arm_l"] + (o.get("wave_angle", 160) + 14 * math.sin((t - wv[0]) * 10) - sm["arm_l"]) * up
-                fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
+                fw = frame_w - 0.9 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
