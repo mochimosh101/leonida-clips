@@ -49,7 +49,7 @@ def _card(d, im, cx, cy, s, draw):
     """A generic gift card (no logos): tilted rounded card with $15 and a ribbon."""
     from PIL import Image, ImageDraw
     w, h = int(420 * s), int(260 * s)
-    if w < 8:
+    if s < 0.15:
         return
     c = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
     cd = ImageDraw.Draw(c)
@@ -75,7 +75,7 @@ def _overlay(frame, t, g, words, draw):
     cx = draw.SAFE_CX
     # title pill
     k = _pop(t, 0.0)
-    if k:
+    if k > 0.15:
         f = draw.font(int(104 * k))
         d.text((cx, 330), o.get("title", "GIVEAWAY!"), font=f, fill=(255, 214, 40), anchor="mm",
                stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
@@ -84,7 +84,7 @@ def _overlay(frame, t, g, words, draw):
     y = 760
     for i, (txt, at) in enumerate(o["lines_at"]):
         k = _pop(t, at)
-        if not k:
+        if k < 0.15:
             continue
         size = 50 if i < len(o["lines_at"]) - 1 else 40
         f = draw.font(int(size * k))
@@ -150,6 +150,13 @@ def build(cfg: dict, out: str) -> str:
                                                     blink=bool(anim.blink(t, 3)), look=0.0, turn=0.0,
                                                     nod=round(-env_v * 4, 1))]), separators=(",", ":")) + "\n")
         subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=1800)
+        keep = os.environ.get("OUTRO_KEEP")
+        if keep:
+            import shutil
+            os.makedirs(keep, exist_ok=True)
+            shutil.copy(scene, keep)
+            shutil.copy(mp3, keep)
+            json.dump({"words": words, "lines_at": lines_at, "lead": lead}, open(os.path.join(keep, "meta.json"), "w"))
         from PIL import Image
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)

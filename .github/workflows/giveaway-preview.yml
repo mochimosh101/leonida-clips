@@ -26,7 +26,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          python -m autoclip.outro --out out/giveaway-card.mp4
+          OUTRO_KEEP=out/parts python -m autoclip.outro --out out/giveaway-card.mp4
           python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" || true
       - uses: actions/upload-artifact@v4
-        with: {name: giveaway-card, path: out/giveaway-card.mp4}
+        with: {name: giveaway-card, path: out/}
