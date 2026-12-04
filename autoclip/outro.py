@@ -75,18 +75,29 @@ def _card(d, im, cx, cy, s, draw, shine=-1.0, tilt=-6.0):
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
 
-def _confetti(d, t):
-    """A light shower of confetti behind the text, kept out of the screen edges."""
+def _confetti(frame, t):
+    """A short burst of confetti falling from the top at the start, fading out by ~2.4 s."""
     import random
+    from PIL import Image, ImageDraw
     rnd = random.Random(7)
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
-    for _ in range(46):
-        x0, sp, ph = rnd.uniform(140, 860), rnd.uniform(160, 300), rnd.uniform(0, 1400)
-        y = 150 + (ph + t * sp) % 760          # stays above Barry's head
-        x = x0 + 18 * math.sin(t * 2 + ph)
-        a = t * 4 + ph
-        w, h = 14 * abs(math.cos(a)) + 3, 9
-        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=rnd.choice(cols))
+    layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    fade = max(0.0, min(1.0, (2.4 - t) / 0.6))
+    for _ in range(40):
+        x0, sp, delay = rnd.uniform(120, 960), rnd.uniform(420, 700), rnd.uniform(0, 0.5)
+        tt = t - delay
+        if tt < 0:
+            continue
+        y = 230 + tt * sp
+        if y > 1500:
+            continue
+        x = x0 + 26 * math.sin(tt * 3 + x0)
+        a = tt * 6 + x0
+        w, h = 18 * abs(math.cos(a)) + 4, 12
+        c = rnd.choice(cols)
+        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (int(255 * fade),), outline=(17, 17, 17, int(200 * fade)))
+    frame.alpha_composite(layer)
 
 
 _BOARD = {}
@@ -117,7 +128,7 @@ def _sparkles(frame, t, cx, cy):
     """Little four-point stars that twinkle around the gift card."""
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
-    for i, (dx, dy, ph) in enumerate(((-250, -80, 0.0), (240, -110, 0.9), (265, 70, 1.7), (-235, 95, 2.4), (0, -150, 3.1))):
+    for i, (dx, dy, ph) in enumerate(((-268, -40, 0.0), (268, -60, 0.9), (272, 60, 1.7), (-272, 75, 2.4))):
         k = max(0.0, math.sin(t * 2.6 + ph))
         if k < 0.1:
             continue
@@ -180,6 +191,8 @@ def _overlay(frame, t, g, words, draw):
         _BOARD["feather"] = fm
     frame.paste(soft, zone[:2], _BOARD["feather"])
     _bunting(frame, t)
+    if 0.15 < t < 2.6:      # confetti falls behind the board, so it never covers any text
+        _confetti(frame, t - 0.15)
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -201,10 +214,16 @@ def _overlay(frame, t, g, words, draw):
         title = o.get("title", "GIVEAWAY!")
         d.text((cx + 5, 344), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
         d.text((cx, 339), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 528 + 10 * math.sin(t * 2.4), 0.80 * kc * (1 + 0.04 * math.sin(t * 4.1) + 0.14 * max(0.0, 1 - abs(t - 2.2) / 0.25)), draw,
-          shine=(t - 0.9) % 2.6, tilt=-6 + 5 * math.sin(t * 1.9))
-    if kc > 0.9:
-        _sparkles(frame, t, cx, 528)
+    # the card spins in big at the start, then bobs gently (never up against the title)
+    ke = min(1.0, max(0.0, (t - 0.1) / 0.8))
+    ease = 1 - (1 - ke) ** 3
+    spin = -6 - 34 * (1 - ease)
+    scale = 0.80 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.80
+    scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max(0.0, 1 - abs(t - 2.2) / 0.25)
+    _card(d, frame, cx, 540 + 5 * math.sin(t * 2.4), scale, draw,
+          shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
+    if ke >= 1:
+        _sparkles(frame, t, cx, 540)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -232,9 +251,15 @@ def _overlay(frame, t, g, words, draw):
     y = top + 15
     for li, ((txt, at), fo, sz, col) in enumerate(zip(lines, fonts, sizes, colors + [colors[-1]] * 9)):
         a = 1.0
-        if li == 0:     # the call to action gently pulses (and bumps when Barry says it)
+        if li == 0:     # the call to action gently pulses, and a highlighter swipes under it when Barry says it
             puls = 1 + 0.05 * math.sin(t * 4.2) + 0.10 * max(0.0, 1 - abs(t - at) / 0.25)
             fo = draw.font(int(sz * puls))
+            hk = max(0.0, min(1.0, (t - at + 0.15) / 0.35))
+            if hk > 0:
+                tw = d.textlength(txt, font=fo)
+                hy = y + int(sz * 1.45) // 2
+                d.rounded_rectangle((cx - tw / 2 - 12, hy - sz * 0.5, cx - tw / 2 - 12 + (tw + 24) * hk, hy + sz * 0.5),
+                                    12, fill=(255, 226, 90))
         y += int(sz * 1.45) // 2
         if a > 0:
             c = tuple(int(255 + (cc - 255) * a) for cc in col)
