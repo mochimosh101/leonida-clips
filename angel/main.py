@@ -621,9 +621,10 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
     # (bottom of the text at y 1330, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
     for words, group_end in zip(caps, (segs[0]["dur"], dur)):
+        g0 = 0.0 if group_end == segs[0]["dur"] else segs[0]["dur"]     # no caption gap at the cut
         for i in range(0, len(words), 3):
             chunk = words[i:i + 3]
-            c0 = chunk[0][0]
+            c0 = g0 if i == 0 else chunk[0][0]
             c1 = words[i + 3][0] if i + 3 < len(words) else max(chunk[-1][1] + 0.35, group_end - 0.05)
             for j, (w0, w1, _) in enumerate(chunk):
                 e0 = c0 if j == 0 else w0
@@ -660,6 +661,7 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
     sh = (p[side + 4].x * W, p[side + 4].y * H)                           # 7->11, 8->12 (same side shoulder)
     d = ImageDraw.Draw(pic)
     col = (80, 224, 112) if good else (240, 64, 64)
+    sh = (sh[0], sh[1] - 0.12 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
     if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
         x0 = (ear[0] + sh[0]) / 2
         ear, sh = (x0, ear[1]), (x0, sh[1])
