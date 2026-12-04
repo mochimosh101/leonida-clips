@@ -620,19 +620,19 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     if cta < dur - 0.3:     # the closing ask gets its own panel (THE FIX over 'tell me...' didn't match, reviewer)
         ev += panel(cta, dur, "TRY IT TODAY", "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
-    # (bottom of the text at y 1330, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
+    # (bottom of the text at y 1360, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
     for words, group_end in zip(caps, (talk_a["dur"], dur)):
         g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
             chunk = words[i:i + 3]
             c0 = g0 if i == 0 else chunk[0][0]
-            c1 = words[i + 3][0] if i + 3 < len(words) else max(chunk[-1][1] + 0.35, group_end - 0.05)
+            c1 = words[i + 3][0] if i + 3 < len(words) else max(chunk[-1][1] + 0.35, group_end + 0.04)
             for j, (w0, w1, _) in enumerate(chunk):
                 e0 = c0 if j == 0 else w0
                 e1 = chunk[j + 1][0] if j + 1 < len(chunk) else c1
                 txt = " ".join(("{\\c&H3CDCFF&}" + _esc(w.upper()) + "{\\c&HFFFFFF&}")
                                if k == j else _esc(w.upper()) for k, (_, _, w) in enumerate(chunk))
-                ev.append(f"Dialogue: 3,{_ts(e0)},{_ts(e1)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},1330)}}{txt}")
+                ev.append(f"Dialogue: 3,{_ts(e0)},{_ts(e1)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},1360)}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -788,7 +788,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
         {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": (ta1 - ta0) * 0.55, "audio": got["a"][0],
          "audio_ss": ta0, "zoom": (1.0, 1.03)},
         {"name": "talk a close", "clip": got["a"][0], "ss": ta0 + (ta1 - ta0) * 0.55, "dur": (ta1 - ta0) * 0.45,
-         "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.35, 1.38)},
+         "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.25, 1.28)},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
