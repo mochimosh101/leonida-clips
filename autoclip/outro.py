@@ -146,15 +146,15 @@ def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
     if k < 0.15 or not a:
         return
     d = ImageDraw.Draw(frame)
-    sz = int(40 * k)
+    sz = int(36 * k * (1 + 0.06 * max(0.0, math.sin(t * 4.0))))
     f = draw.font(sz)
     w = max(d.textlength(l, font=f) for l in text) + 44
     h = len(text) * int(sz * 1.25) + 30
-    x1 = a["x"] - 170                               # left of Barry's head (the right side is YouTube's buttons)
+    x1 = a["x"] - 195                               # left of Barry's head (the right side is YouTube's buttons)
     x0 = max(draw.SAFE_X0 + 8, x1 - w)
     x1 = x0 + w
-    y0 = a["top"] + 10 + 4 * math.sin(t * 3.0)
-    mx, my = a["x"] - 125, a["top"] + 175           # just off Barry's cheek, by his mouth
+    y0 = a["top"] - 10 + 4 * math.sin(t * 3.0)
+    mx, my = a["x"] - 105, a["top"] + 205           # just off Barry's cheek, by his mouth
     d.polygon([(x1 - 4, y0 + h - 46), (x1 - 4, y0 + h - 14), (mx, my)], fill="white", outline=(17, 17, 17))
     d.rounded_rectangle((x0, y0, x1, y0 + h), 24, fill="white", outline=(17, 17, 17), width=5)
     d.rectangle((x1 - 8, y0 + h - 44, x1, y0 + h - 16), fill="white")
@@ -352,7 +352,7 @@ def build(cfg: dict, out: str) -> str:
                 fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
-                                        cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
+                                        cam_x_st=round(o.get("stage_x", 0.0) - o.get("cam_dx", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
                                         chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), z=o.get("stage_z", 0.0), dy_px=round(p["dy"] * pxu / 90.0 - o.get("lift", 0.0) * pxu, 1), rot=0,
                                                     squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
