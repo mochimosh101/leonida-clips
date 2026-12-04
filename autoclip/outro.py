@@ -146,9 +146,9 @@ def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
     if k < 0.15 or not a:
         return
     d = ImageDraw.Draw(frame)
-    sz = int(44 * k * (1 + 0.06 * max(0.0, math.sin(t * 4.0))))
+    sz = int(40 * k * (1 + 0.06 * max(0.0, math.sin(t * 4.0))))
     f = draw.font(sz)
-    w = max(d.textlength(l, font=f) for l in text) + 44
+    w = max(d.textlength(l, font=f) for l in text) + 72
     h = len(text) * int(sz * 1.25) + 30
     x1 = a["x"] - 195                               # left of Barry's head (the right side is YouTube's buttons)
     x0 = max(draw.SAFE_X0 + 34, x1 - w)
@@ -247,7 +247,7 @@ def _overlay(frame, t, g, words, draw):
     ke = min(1.0, max(0.0, (t - 0.1) / 0.8))
     ease = 1 - (1 - ke) ** 3
     spin = -6 - 34 * (1 - ease)
-    scale = 0.84 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.84
+    scale = 0.80 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.80
     beats = [2.2] + [at for _, at in o.get("lines_at", [])] + [o.get("end_beat", 6.2)]
     scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max([0.0] + [1 - abs(t - b) / 0.25 for b in beats])
     _card(d, frame, cx, 530 + 3 * math.sin(t * 2.4), scale, draw,
