@@ -74,7 +74,7 @@ TOPICS = [
     {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
-    {"key": "posture-tech-neck", "move": "Standing posture", "body_area": "neck", "camera": "side view",
+    {"key": "posture-tech-neck", "closeup": True, "move": "Standing posture", "body_area": "neck", "camera": "side view",
      "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
      "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
@@ -245,6 +245,19 @@ def image_prompt(e: dict, k: str) -> str:
                 f"framing, and her feet stay exactly where they are. Change only what's needed to show this common "
                 f"mistake, clearly visible but still obviously the same {e['move']}, just done sloppily: "
                 f"{e['mistake']}.")
+    closeup = any(t["key"] == e.get("topic") and t.get("closeup") for t in TOPICS)
+    if k == "right" and closeup:
+        # head/neck topics read better waist-up (full-length posture shots were too small to judge, reviewer Dec 4):
+        # made as an edit of the TALK picture, so the order is talk -> right -> wrong
+        return ("Keep the same woman, face, hair, outfit, place, lighting, camera distance and framing from the "
+                "waist up. Change only her orientation: she turns 90 degrees to stand in exact side profile facing "
+                f"the right edge of the picture, looking straight ahead, {e['fix']}, arms by her sides.")
+    if k == "talk" and closeup:
+        scene, _ = setting(e)
+        return (f"Photorealistic vertical 9:16 medium shot from the waist up, camera at chest height about two meters "
+                f"away. {LOOK[0].upper() + LOOK[1:]}, standing relaxed in {scene}, arms down, facing the camera with "
+                "a friendly natural expression, her head in the upper-middle of the picture with plain background "
+                "above her bun. Natural documentary photo, no text, no logos.")
     if k == "talk":
         return ("Keep the same woman, face, hair, outfit, room and lighting. Zoom the camera in: a closer medium shot "
                 "framed from her waist up, she stands relaxed with her arms down facing the camera with a friendly "
@@ -335,6 +348,9 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
                 "A re-roll can't reuse a name already sent (the VM uploader skips it): leave it for the next take.",
             ],
             "pictures": {k: image_prompt(e, k) for k in ("right", "wrong", "talk")},
+            "order": "talk, then right (edit of talk), then wrong (edit of right)"
+                     if any(t["key"] == e.get("topic") and t.get("closeup") for t in TOPICS)
+                     else "right, then wrong and talk (both edits of right)",
             "downloads": {k: f"rica-{clip_name(e, k)}.{PARTS[k]}" for k in need},
             "clips": {k: {"line": ep.hook if k == "a" else ep.cue, "prompt": video_prompt(e, k)}
                       for k in ("a", "b") if k in need},
@@ -507,6 +523,11 @@ def placement(clip: str, ss: float, dur: float, shrink: bool = False) -> tuple[f
             x = min(max(W / 2 - z * (l + r) / 2, x_lo), x_hi)
             return z, int(x), int((y_lo + y_hi) / 2)
         z -= 0.02
+    if shrink and b > H - 60:
+        # a closer shot (she runs off the bottom of the picture): only her head and sides need to be clear
+        z = max(0.6, min(1.0, (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l) / 1.05))
+        x = (SAFE_LEFT + SAFE_RIGHT) / 2 - z * (l + r) / 2
+        return z, int(x), int(min(200, max(SAFE_TOP + 20 - z * t, H - z * H)))
     if shrink:
         # stills: scale the picture down until all of her (fingertips included) sits inside the safe area; the
         # blurred copy of the same picture fills around it with soft edges (Warrior II hands hit the side zones)
