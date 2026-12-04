@@ -247,10 +247,10 @@ def _overlay(frame, t, g, words, draw):
     ke = min(1.0, max(0.0, (t - 0.1) / 0.8))
     ease = 1 - (1 - ke) ** 3
     spin = -6 - 34 * (1 - ease)
-    scale = 0.88 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.88
+    scale = 0.84 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.84
     beats = [2.2] + [at for _, at in o.get("lines_at", [])] + [o.get("end_beat", 6.2)]
     scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max([0.0] + [1 - abs(t - b) / 0.25 for b in beats])
-    _card(d, frame, cx, 538 + 4 * math.sin(t * 2.4), scale, draw,
+    _card(d, frame, cx, 530 + 3 * math.sin(t * 2.4), scale, draw,
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
