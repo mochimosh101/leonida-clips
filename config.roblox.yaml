@@ -138,6 +138,12 @@ giveaway:
   roblox_account: "Barry_Spawnpoint"
   outro:                           # end card on every Short while the giveaway runs (autoclip/outro.py)
     title: "GIVEAWAY!"
+    scene: "shop"                  # Barry behind his counter
+    stage_x: -1.2                  # centred on the BARRY'S SHOP sign
+    stage_z: -5.0
+    frame_w: 7.6
+    floor_frac: 1.0
+    hide_sign: true                # the counter sign would sit under YouTube's caption area
     line: "I'm giving away a fifteen dollar Roblox gift card! Comment on three of my Shorts before December twenty second to enter. Rules are in the description."
     lines:                         # [on-screen text, spoken word that makes it pop in]
       - ["Comment on 3 Shorts", "Comment"]

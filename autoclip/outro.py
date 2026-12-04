@@ -82,7 +82,7 @@ def _confetti(d, t):
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
     for _ in range(46):
         x0, sp, ph = rnd.uniform(140, 860), rnd.uniform(160, 300), rnd.uniform(0, 1400)
-        y = 200 + (ph + t * sp) % 660          # stays above Barry's head
+        y = 200 + (ph + t * sp) % 600          # stays above Barry's head
         x = x0 + 18 * math.sin(t * 2 + ph)
         a = t * 4 + ph
         w, h = 14 * abs(math.cos(a)) + 3, 9
@@ -92,8 +92,8 @@ def _confetti(d, t):
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     # soft focus on the backdrop above Barry so the text pops (fades out before his head)
-    top = frame.crop((0, 0, frame.width, 900)).filter(ImageFilter.GaussianBlur(7))
-    mask = Image.linear_gradient("L").rotate(180).resize((frame.width, 900))     # 255 at top -> 0 at bottom
+    top = frame.crop((0, 0, frame.width, 820)).filter(ImageFilter.GaussianBlur(6))
+    mask = Image.linear_gradient("L").rotate(180).resize((frame.width, 820))     # 255 at top -> 0 at bottom
     mask = mask.point(lambda v: min(255, int(v * 1.6)))
     frame.paste(top, (0, 0), mask)
     d = ImageDraw.Draw(frame)
@@ -105,7 +105,7 @@ def _overlay(frame, t, g, words, draw):
     kc = _pop(t, 0.35)
     if kc > 0.15:
         glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((cx - 250 * kc, 478 - 150 * kc, cx + 250 * kc, 478 + 150 * kc), fill=(255, 230, 120, 120))
+        ImageDraw.Draw(glow).ellipse((cx - 250 * kc, 440 - 150 * kc, cx + 250 * kc, 440 + 150 * kc), fill=(255, 230, 120, 120))
         frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
     # title with a drop shadow
     k = _pop(t, 0.0)
@@ -113,9 +113,9 @@ def _overlay(frame, t, g, words, draw):
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
         f = draw.font(int(108 * k))
         title = o.get("title", "GIVEAWAY!")
-        d.text((cx + 6, 291), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-        d.text((cx, 285), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 478 + 7 * math.sin(t * 2.4), 0.8 * kc, draw, shine=(t - 0.9) % 2.6)
+        d.text((cx + 6, 266), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        d.text((cx, 260), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 440 + 7 * math.sin(t * 2.4), 0.8 * kc, draw, shine=(t - 0.9) % 2.6)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -133,7 +133,7 @@ def _overlay(frame, t, g, words, draw):
     for (txt, at), sz in zip(lines, sizes):
         ph += int(sz * 1.45) * max(0.0, min(1.0, (t - at + 0.12) / 0.18))
     ph = max(ph, 30 + int(sizes[0] * 1.45) * min(1.0, kp))
-    top = 640
+    top = 588
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
     pd.rounded_rectangle((8, 12, pw + 8, ph + 12), 30, fill=(0, 0, 0, 70))
@@ -161,7 +161,13 @@ def build(cfg: dict, out: str) -> str:
     v = (cfg.get("skit_voices") or {}).get("barry") or {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"}
     with tempfile.TemporaryDirectory() as work:
         mp3 = os.path.join(work, "line.mp3")
-        words = speak(o["line"], mp3, v)
+        reuse = os.environ.get("OUTRO_VOICE")     # local re-renders: reuse a saved voice line (dir with line.mp3 + meta.json)
+        if reuse:
+            import shutil
+            shutil.copy(os.path.join(reuse, "line.mp3"), mp3)
+            words = [tuple(w) for w in json.load(open(os.path.join(reuse, "meta.json")))["words"]]
+        else:
+            words = speak(o["line"], mp3, v)
         lead = 0.25
         voice_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
                                          capture_output=True, text=True).stdout.strip() or 5)
@@ -177,7 +183,7 @@ def build(cfg: dict, out: str) -> str:
         n = int(total * anim.FPS)
         jl = os.path.join(work, "s.jsonl")
         scene = os.path.join(work, "scene.mp4")
-        frame_w, floor = 9.0, 0.86
+        frame_w, floor = o.get("frame_w", 9.4), o.get("floor_frac", 0.80)
         pxu = draw.W / frame_w
         with open(jl, "w") as f:
             f.write(json.dumps(dict(fps=anim.FPS, ffmpeg_out=["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
@@ -194,12 +200,12 @@ def build(cfg: dict, out: str) -> str:
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
                 sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 80), min(sm["arm_r"], 80)
-                fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
+                fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
-                f.write(json.dumps(dict(scene=o.get("scene", "spawn"), frame_w=round(fw, 3), floor_frac=floor,
+                f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
-                                        chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
+                                        chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), z=o.get("stage_z", 0.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
                                                     squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
                                                     leg=round(sm["leg"], 1), head_tilt=round(sm["head_tilt"], 1),
                                                     head_dy=round(sm["head_dy"], 1), expr="happy",
