@@ -82,40 +82,81 @@ def _confetti(d, t):
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
     for _ in range(46):
         x0, sp, ph = rnd.uniform(140, 860), rnd.uniform(160, 300), rnd.uniform(0, 1400)
-        y = 200 + (ph + t * sp) % 600          # stays above Barry's head
+        y = 150 + (ph + t * sp) % 760          # stays above Barry's head
         x = x0 + 18 * math.sin(t * 2 + ph)
         a = t * 4 + ph
         w, h = 14 * abs(math.cos(a)) + 3, 9
         d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=rnd.choice(cols))
 
 
+_BOARD = {}
+
+
+def _backboard(k, t, draw):
+    """Rounded blue gradient board with slowly turning light rays (cached base, rays redrawn)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    x0, y0, x1, y1 = 150, 240, 850, 912
+    w, h = x1 - x0, y1 - y0
+    if "base" not in _BOARD:
+        grad = Image.new("RGBA", (w, h))
+        gd = ImageDraw.Draw(grad)
+        for yy in range(h):
+            f = yy / h
+            gd.line((0, yy, w, yy), fill=(int(40 - 18 * f), int(92 - 50 * f), int(200 - 90 * f), 255))
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), 44, fill=255)
+        _BOARD["base"], _BOARD["mask"] = grad, m
+    board = _BOARD["base"].copy()
+    rays = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    cxr, cyr = w / 2, 250
+    for i in range(12):
+        a0 = t * 0.25 + i * math.pi / 6
+        pts = [(cxr, cyr)] + [(cxr + 1200 * math.cos(a0 + da), cyr + 1200 * math.sin(a0 + da)) for da in (0, 0.18)]
+        rd.polygon(pts, fill=(255, 255, 255, 22))
+    board.alpha_composite(rays.filter(ImageFilter.GaussianBlur(3)))
+    out = Image.new("RGBA", (draw.W, draw.H), (0, 0, 0, 0))
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 90))
+    out.paste(sh, (x0 + 10, y0 + 14), _BOARD["mask"])
+    out.paste(board, (x0, y0), _BOARD["mask"])
+    od = ImageDraw.Draw(out)
+    od.rounded_rectangle((x0, y0, x1 - 1, y1 - 1), 44, outline=(17, 17, 17), width=7)
+    if k != 1:
+        cxp, cyp = (x0 + x1) / 2, (y0 + y1) / 2
+        sm = out.crop((x0 - 4, y0 - 4, x1 + 16, y1 + 20))
+        sm = sm.resize((max(1, int(sm.width * k)), max(1, int(sm.height * k))))
+        out = Image.new("RGBA", (draw.W, draw.H), (0, 0, 0, 0))
+        out.alpha_composite(sm, (int(cxp - sm.width / 2), int(cyp - sm.height / 2)))
+    return out
+
+
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
-    # soft focus on the backdrop above Barry so the text pops (fades out before his head)
-    top = frame.crop((0, 0, frame.width, 820)).filter(ImageFilter.GaussianBlur(6))
-    mask = Image.linear_gradient("L").rotate(180).resize((frame.width, 820))     # 255 at top -> 0 at bottom
-    mask = mask.point(lambda v: min(255, int(v * 1.6)))
-    frame.paste(top, (0, 0), mask)
     d = ImageDraw.Draw(frame)
     if t > 0.2:
         _confetti(d, t)
+    # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
+    kb = _pop(t, 0.0, 0.22)
+    if kb > 0.05:
+        frame.alpha_composite(_backboard(kb, t, draw))
+    d = ImageDraw.Draw(frame)
     o = g["outro"]
     cx = draw.SAFE_CX
     # soft glow behind the card
     kc = _pop(t, 0.35)
     if kc > 0.15:
         glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((cx - 230 * kc, 486 - 135 * kc, cx + 230 * kc, 486 + 135 * kc), fill=(255, 230, 120, 120))
+        ImageDraw.Draw(glow).ellipse((cx - 230 * kc, 506 - 135 * kc, cx + 230 * kc, 506 + 135 * kc), fill=(255, 230, 120, 120))
         frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
     # title with a drop shadow
     k = _pop(t, 0.0)
     if k > 0.15:
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
-        f = draw.font(int(100 * k))
+        f = draw.font(int(92 * k))
         title = o.get("title", "GIVEAWAY!")
-        d.text((cx + 6, 300), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-        d.text((cx, 294), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 486 + 6 * math.sin(t * 2.4), 0.70 * kc, draw, shine=(t - 0.9) % 2.6)
+        d.text((cx + 5, 322), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        d.text((cx, 317), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 506 + 6 * math.sin(t * 2.4), 0.70 * kc, draw, shine=(t - 0.9) % 2.6)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -133,7 +174,7 @@ def _overlay(frame, t, g, words, draw):
     for (txt, at), sz in zip(lines, sizes):
         ph += int(sz * 1.45) * max(0.0, min(1.0, (t - at + 0.12) / 0.18))
     ph = max(ph, 30 + int(sizes[0] * 1.45) * min(1.0, kp))
-    top = 630
+    top = 646
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
     pd.rounded_rectangle((8, 12, pw + 8, ph + 12), 30, fill=(0, 0, 0, 70))
@@ -199,7 +240,7 @@ def build(cfg: dict, out: str) -> str:
                 p = anim.pose(t, 3, speaking, env_v, beat, action, at, "happy")
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
-                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 55), min(sm["arm_r"], 55)
+                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 28), min(sm["arm_r"], 28)
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), frame_w=round(fw, 3), floor_frac=floor,
