@@ -247,12 +247,12 @@ def video_prompt(e: dict, k: str) -> str:
     ep = ep_of(e)
     _, cam = setting(e)
     if k == "a":
-        action = (f"She HOLDS this exact wrong position the whole time ({ep.mistake}), only breathing and making tiny "
-                  f"natural adjustments. After about two seconds she turns her head to the camera and says, calm and "
+        action = (f"She stays in this exact wrong position the whole time ({ep.mistake}), keeping the mistake clearly "
+                  f"visible, gently pulsing a few centimeters deeper and back like a real person holding it. After about two seconds she turns her head to the camera and says, calm and "
                   f"a little teasing: \"{ep.hook}\"")
     else:
-        action = (f"She HOLDS this exact correct position the whole time ({ep.fix}), steady and controlled, only "
-                  f"breathing. After about two seconds she turns her head to the camera and says, calm and confident "
+        action = (f"She stays in this exact correct position the whole time ({ep.fix}), steady and controlled, "
+                  f"gently pulsing a few centimeters deeper and back like a real person holding it. After about two seconds she turns her head to the camera and says, calm and confident "
                   f"with a small smile: \"{ep.cue}\"")
     return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, her pose "
             f"does not change, hair stays light ash-blonde the whole time. {action} Natural realistic human "
@@ -444,30 +444,28 @@ def person_box(clip: str, ss: float, dur: float) -> tuple[float, float, float, f
 
 
 def placement(clip: str, ss: float, dur: float) -> tuple[float, int, int]:
-    """(scale, x, y) for the clip (as a 1080x1920 frame) so her box sits inside the safe area."""
+    """(scale, x, y) for the clip (as a 1080x1920 frame) so her box sits inside the safe area. Always full-bleed
+    (a card in one half and full-bleed in the other looked cheap and inconsistent, reviewer Dec 4): the clip may
+    shift down to 200 px (top strip hides under YouTube's top bar) or up until 300 px of the bottom shows (under
+    the title block); those strips get the blurred copy with a soft edge."""
     box = person_box(clip, ss, dur)
     if not box:
-        return 0.72, (W - int(W * 0.72) // 2 * 2) // 2, 150
+        return 1.0, 0, 0
     l, t, r, b = box
-    zmax = min(1.3, (SAFE_BOTTOM - SAFE_TOP) / max(1, b - t), (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l))
+    zmax = max(1.0, min(1.3, (SAFE_BOTTOM - SAFE_TOP) / max(1, b - t), (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l)))
     z = zmax
-    while z >= 1.0:          # biggest full-bleed zoom where her box fits without showing the frame edges
-        y_lo, y_hi = max(z * b - SAFE_BOTTOM, 0), min(z * t - SAFE_TOP, (z - 1) * H)
-        x_lo, x_hi = max(z * r - SAFE_RIGHT, 0), min(z * l - SAFE_LEFT, (z - 1) * W)
+    while z >= 1.0:
+        y_lo = max(SAFE_TOP - z * t, H - 300 - z * H)
+        y_hi = min(SAFE_BOTTOM - z * b, 200)
+        x_lo, x_hi = max(SAFE_LEFT - z * l, W - z * W), min(SAFE_RIGHT - z * r, 0)
         if y_lo <= y_hi and x_lo <= x_hi:
-            oy = (y_lo + y_hi) / 2
-            ox = min(max(z * (l + r) / 2 - W / 2, x_lo), x_hi)
-            return z, -int(ox), -int(oy)
+            x = min(max(W / 2 - z * (l + r) / 2, x_lo), x_hi)
+            return z, int(x), int((y_lo + y_hi) / 2)
         z -= 0.02
-    z = min(zmax, 1.0)       # doesn't fit full-bleed: biggest card (may run off the top/bottom edge)
-    oy = (SAFE_TOP + SAFE_BOTTOM) / 2 - z * (t + b) / 2
-    ox = W / 2 - z * (l + r) / 2
-    fw = int(W * z) // 2 * 2
-    if fw < W:               # a narrower card stays fully on screen sideways
-        ox = min(max(ox, 0), W - fw)
-    else:
-        ox = min(max(ox, W - fw), 0)
-    return z, int(ox), int(oy)
+    # can't fit everything: keep her head clear of the panel first, let her feet dip toward the title block
+    z = 1.0
+    y = min(max(SAFE_TOP - t, H - 300 - H), 200)
+    return z, 0, int(y)
 
 
 class NotReady(Exception):
