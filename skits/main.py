@@ -422,8 +422,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         if close:
             pair = [nxt["who"]]
         lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
-        want_w = 6.4 if close else min(14.0, max(8.5, (hi - lo + 4.8) / 0.80))
-        want_fl = 0.97 if close else 0.70                  # close-ups frame from the knees up, face mid-screen
+        want_w = 6.4 if close else min(13.0, max(8.0, (hi - lo + 4.4) / 0.84))
+        want_fl = 0.97 if close else 0.80                  # close-ups frame from the knees up, face mid-screen
         want_x = (lo + hi) / 2
         if fi == 0 or close != was_close:      # cut (not pan) into and out of close-ups, like a cartoon edit
             cam_x, cam_w, cam_fl = want_x, want_w, want_fl
@@ -517,7 +517,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             a = an[c]
             if not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
                 lift = 34 if len(ordered) >= 3 and i % 2 == 1 else 0     # stagger neighbours so tags never touch
-                draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=28 if len(ordered) >= 3 else 32)
+                draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=30 if len(ordered) >= 3 else 34)
 
         for ln in timeline:
             a = an.get(ln["who"])
