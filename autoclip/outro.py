@@ -111,7 +111,7 @@ def _bunting(frame, t):
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
     cols = [(232, 52, 60), (255, 214, 40), (46, 125, 220), (80, 200, 120), (255, 140, 30)]
-    for row, (y0, sag, n) in enumerate(((1705, 60, 9), (1810, 50, 8))):
+    for row, (y0, sag, n) in enumerate(((1665, 60, 9), (1775, 50, 8))):
         pts = []
         for i in range(n + 1):
             x = 20 + i * (1040 / n)
@@ -151,7 +151,7 @@ def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
     w = max(d.textlength(l, font=f) for l in text) + 44
     h = len(text) * int(sz * 1.25) + 30
     x1 = a["x"] - 195                               # left of Barry's head (the right side is YouTube's buttons)
-    x0 = max(draw.SAFE_X0 + 8, x1 - w)
+    x0 = max(draw.SAFE_X0 + 34, x1 - w)
     x1 = x0 + w
     y0 = a["top"] - 10 + 4 * math.sin(t * 3.0)
     mx, my = a["x"] - 105, a["top"] + 205           # just off Barry's cheek, by his mouth
@@ -204,7 +204,7 @@ def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
     # the whole shelf wall above Barry's head goes soft and a little darker, so no prop competes with the board
-    zone = (0, 0, draw.W, 1075)
+    zone = (0, 0, draw.W, 1015)
     soft = frame.crop(zone).filter(ImageFilter.GaussianBlur(14))
     soft = Image.blend(soft, Image.new("RGBA", soft.size, (40, 26, 16, 255)), 0.30)
     if "feather" not in _BOARD:

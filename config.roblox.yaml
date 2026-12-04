@@ -142,13 +142,13 @@ giveaway:
     stage_x: -1.2                  # centred on the BARRY'S SHOP sign
     stage_z: -5.0
     frame_w: 6.6
-    floor_frac: 1.16
+    floor_frac: 1.13
     gifts: true                    # wrapped gifts on the counter
-    rate: "+18%"                  # quicker than his skit voice so the card stays ~4 seconds
+    rate: "+24%"                  # quicker than his skit voice so the card stays ~4 seconds
     hide_sign: true                # the counter sign would sit under YouTube's caption area
     lift: 0.6                      # Barry stands on a step so his shirt and arms show above the counter
     cam_dx: 0.6                    # Barry a little right of centre, leaving room for his speech bubble
-    line: "Giveaway! Win a fifteen dollar Roblox gift card. Comment on three Shorts to enter."
+    line: "Giveaway! Comment on three Shorts to win a fifteen dollar gift card!"
     lines:                         # [on-screen text, spoken word that makes it pop in]
       - ["Comment on 3 Shorts", "Comment"]
       - ["Ends Dec 22", "Shorts"]
