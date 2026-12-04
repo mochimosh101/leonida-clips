@@ -331,7 +331,8 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
                 "Save each file as its download_as from a FRESH tab (Brave allows one script download per tab): open "
                 "the post URL in a new tab, fetch the <video> src (generated_video.mp4) or the full-size <img> src, "
                 "click an <a download> link, close the tab. The VM uploader pushes it to the clips branch in ~1 min.",
-                "Re-roll anything where her face changes, limbs warp, the pose is wrong, or she doesn't say the line.",
+                "Re-roll anything where her face changes, limbs warp, the pose is wrong, or she doesn't say the line. "
+                "A re-roll can't reuse a name already sent (the VM uploader skips it): leave it for the next take.",
             ],
             "pictures": {k: image_prompt(e, k) for k in ("right", "wrong", "talk")},
             "downloads": {k: f"rica-{clip_name(e, k)}.{PARTS[k]}" for k in need},
