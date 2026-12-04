@@ -74,6 +74,7 @@ Comedy rules:
 - First line is the hook: a conflict or a weird situation in the first 2 seconds. Last line is the punchline
   or a twist (ideally a line that loops back to the start).
 - Short punchy lines. Real jokes, not descriptions. Barry reacts dryly to chaos.
+- Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
   walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
 - Running gags across episodes (callbacks to earlier parts) make it a series. Keep continuity with the
@@ -233,7 +234,8 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
         words = speak(l["text"], mp3, voices[l["who"]])
         d = probe(mp3)
         start = t + (0.5 if l["action"] == "walk_in" else 0)
-        timeline.append(dict(start=start, dur=d, words=words, env=anim.envelope(mp3), mp3=mp3, **l))
+        timeline.append(dict(start=start, dur=d, words=words, env=anim.envelope(mp3), mp3=mp3, idx=i,
+                             last=i == len(ep["lines"]) - 1, **l))
         t = start + d + (0.9 if l["action"] in ("fall", "jump", "walk_out") else 0.3)
     total = t + 0.8
 
@@ -391,6 +393,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
     cam_x, cam_w = None, None
+    was_close = False
     pair = []
     n = int(total * FPS)
     states, meta = [], []
@@ -413,14 +416,27 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                 mate = near[0] if near else None
             pair = [who] + ([mate] if mate else [])
         pair = [c for c in pair if c in xs] or list(xs)[:2]
+        # punch in on the speaker for punchlines and big reactions so the skit isn't one flat two-shot
+        close = (nxt is not None and nxt["who"] in xs and not nxt.get("action")
+                 and (nxt.get("last") or nxt["expr"] in ("shocked", "angry") or nxt.get("idx", 0) % 3 == 2))
+        if close:
+            pair = [nxt["who"]]
         lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
-        want_w = min(14.0, max(8.5, (hi - lo + 4.8) / 0.80))
+        want_w = 6.4 if close else min(14.0, max(8.5, (hi - lo + 4.8) / 0.80))
+        want_fl = 0.97 if close else 0.70                  # close-ups frame from the knees up, face mid-screen
         want_x = (lo + hi) / 2
-        cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.14
-        cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.14
+        if fi == 0 or close != was_close:      # cut (not pan) into and out of close-ups, like a cartoon edit
+            cam_x, cam_w, cam_fl = want_x, want_w, want_fl
+        else:
+            cam_x = cam_x + (want_x - cam_x) * 0.14
+            cam_w = cam_w + (want_w - cam_w) * 0.14
+            cam_fl = cam_fl + (want_fl - cam_fl) * 0.14
+        was_close = close
         pxu = draw.W / cam_w
         chars, rots = [], {}
         for c in here:
+            if close and c not in pair:    # off-frame in a close-up; drop them so no stray arm pokes in at the edge
+                continue
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
             last = mine[-1] if mine else None
             speaking = cur is not None and cur["who"] == c
@@ -465,7 +481,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
                               nod=round(-env_v * 4, 1) if speaking else 0))
-        states.append(dict(scene=ep["scene"], frame_w=round(cam_w, 3), floor_frac=0.70,
+        states.append(dict(scene=ep["scene"], frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
                            cam_x_st=round(cam_x + OFFSET_PX / pxu + 0.04 * np.sin(tt * 0.7), 3),
                            sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
@@ -514,6 +530,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         alpha = 1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4)
         draw.banner(frame, ep["hook"], part, alpha=alpha, boxes=boxes)
         min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
+        if cur is None:   # short pause between lines: keep the last line's bubble up (fully spoken)
+            prev = [ln for ln in timeline if ln["start"] + ln["dur"] <= tt < ln["start"] + ln["dur"] + 1.6]
+            if prev and prev[-1]["who"] in an and prev[-1]["who"] in here:
+                cur = dict(prev[-1], words=[(0.0, 0.0, w[2]) for w in prev[-1]["words"]], start=tt)
         if cur is not None and cur["who"] in an:
             spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
             tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
