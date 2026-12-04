@@ -45,8 +45,6 @@ WHITE = "&H00FFFFFF"
 # block; 85% still hid her feet and the captions crossed her hips. Now the clip is a 776 px wide rounded card,
 # placed so a standing full-body shot (head ~20%, feet ~85% of the frame) lands inside y 430-1350,
 # over a blurred copy of itself. One text panel only, in the empty space above her head; no captions over her body.
-FG_SCALE = 0.72             # of the full 1080x1920 frame -> 776x1382 card with rounded corners
-FG_Y = 150
 PANEL_Y = 236
 
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
@@ -231,13 +229,23 @@ def setting(e: dict) -> tuple[str, str]:
     return rnd.choice(SCENES), f"full-body {cam}" if "full-body" not in cam else cam
 
 
+# Parts of an episode (Dec 4 format, after Grok video kept drifting out of held poses):
+#   wrong  (jpg) full-length picture of the mistake            -> shown still, slow push-in, "THE MISTAKE"
+#   right  (jpg) edit of the wrong picture: same woman/room, correct form   -> shown still under her cue
+#   talk   (jpg, clip maker only) edit of the wrong picture: same woman, medium shot facing the camera
+#   a, b   (mp4) talking-head videos made from the talk picture: a says the hook, b says the cue + CTA
+PARTS = {"a": "mp4", "b": "mp4", "wrong": "jpg", "right": "jpg"}
+
+
 def image_prompt(e: dict, k: str) -> str:
-    """a: a new picture of the wrong pose. b: an EDIT of picture a (same woman, room and camera; only the pose
-    changes), because two separate pictures gave two different-looking women (reviewer, Dec 4)."""
-    if k == "b":
+    if k == "right":
         return (f"Keep everything in this picture exactly the same: the same woman, face, hair, outfit, room, "
-                f"lighting, camera position and framing. Change only her pose: she is now doing the "
-                f"{e['move'].lower()} with textbook correct form: {e['fix']}.")
+                f"lighting, camera position and framing, and her feet stay on the mat. Change only her pose: she "
+                f"is now doing the {e['move'].lower()} with textbook correct form: {e['fix']}.")
+    if k == "talk":
+        return ("Keep the same woman, face, hair, outfit, room and lighting. Change the shot: she now stands "
+                "relaxed and faces the camera with a friendly expression, medium shot from the hips up, camera at "
+                "chest height about two meters away, her head in the middle of the frame with plain wall above it.")
     # Grok Imagine (Quality mode) frames close-ups unless the shot distance is spelled out first (tested 2026-12-04).
     scene, cam = setting(e)
     return (f"Wide full-length photorealistic vertical 9:16 photo taken from about five meters away, camera at hip "
@@ -250,30 +258,24 @@ def image_prompt(e: dict, k: str) -> str:
 
 def video_prompt(e: dict, k: str) -> str:
     ep = ep_of(e)
-    _, cam = setting(e)
-    if k == "a":
-        action = (f"She stays in this exact wrong position the whole time ({ep.mistake}), keeping the mistake clearly "
-                  f"visible, gently pulsing a few centimeters deeper and back like a real person holding it. After about two seconds she turns her head to the camera and says, calm and "
-                  f"a little teasing: \"{ep.hook}\"")
-    else:
-        action = (f"She stays in this exact correct position the whole time ({ep.fix}), steady and controlled, "
-                  f"gently pulsing a few centimeters deeper and back like a real person holding it. After about two seconds she turns her head to the camera and says, calm and confident "
-                  f"with a small smile: \"{ep.cue}\"")
-    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, her pose "
-            f"does not change, hair stays light ash-blonde the whole time. {action} Natural realistic human "
-            "motion and anatomy, steady breathing, no sudden moves, no camera cuts. She speaks clear American "
-            "English in a warm, relaxed voice. No music, just her voice and very quiet room sound.")
+    line, tone = (ep.hook, "calm and a little teasing, like sharing a secret") if k == "a" else \
+        (ep.cue, "warm and confident, with a small smile at the end")
+    return ("Static camera, medium shot, she stays centered in frame the whole time, hair stays light ash-blonde. "
+            "She looks into the camera with small natural head movements and normal blinking, then says, "
+            f"{tone}: \"{line}\" Natural realistic face and lip sync, no exaggerated expressions, no big "
+            "gestures, no camera cuts. She speaks clear American English in a warm, relaxed voice. No music, just "
+            "her voice and very quiet room sound.")
 
 
 API = "https://api.github.com/repos/mochimosh101/leonida-clips/contents/ricotrader/clips/"
 
 
-def _get(name: str, head: bool = False) -> requests.Response | None:
+def _get(name: str, head: bool = False, ext: str = "mp4") -> requests.Response | None:
     """raw.githubusercontent.com first; the GitHub API (workflow token) if raw refuses or rate-limits the runner."""
     tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    tries = [(RAW + name + ".mp4", {})]
+    tries = [(f"{RAW}{name}.{ext}", {})]
     if tok:
-        tries.append((f"{API}{name}.mp4?ref={CLIP_BRANCH}",
+        tries.append((f"{API}{name}.{ext}?ref={CLIP_BRANCH}",
                       {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw"}))
     for url, hdr in tries:
         for _ in range(2):
@@ -288,48 +290,52 @@ def _get(name: str, head: bool = False) -> requests.Response | None:
     return None
 
 
-def _exists(name: str) -> bool:
-    return _get(name, head=True) is not None
+def _exists(name: str, ext: str = "mp4") -> bool:
+    return _get(name, head=True, ext=ext) is not None
 
 
-def _fetch(name: str, work: str) -> str | None:
-    r = _get(name)
-    if r is None or len(r.content) < 100_000:
+def _fetch(name: str, work: str, ext: str = "mp4") -> str | None:
+    r = _get(name, ext=ext)
+    if r is None or len(r.content) < (100_000 if ext == "mp4" else 20_000):
         return None
-    out = os.path.join(work, name + ".mp4")
+    out = os.path.join(work, f"{name}.{ext}")
     with open(out, "wb") as f:
         f.write(r.content)
     return out
 
 
 def write_jobs(cfg: dict, data: dict) -> list[dict]:
-    """state/angel-jobs.json: the episodes whose grok.com clips still have to be made (one picture, two videos)."""
+    """state/angel-jobs.json: the episodes whose pictures / talking clips still have to be made on grok.com."""
     jobs = []
     for e in data["queue"][:cfg.get("clips_ahead", 3)]:
-        need = [k for k in ("a", "b") if not _exists(clip_name(e, k))]
+        need = [k for k, ext in PARTS.items() if not _exists(clip_name(e, k), ext)]
         if not need:
             continue
+        ep = ep_of(e)
         jobs.append({
-            "episode_id": e["id"], "move": e["move"],
-            "note": "Browser 2 (VM 141) only. Clip a: Image mode (Quality, 9:16), make a picture from its image_prompt "
-                    "and open the one where the mistake is clearest with her whole body in frame. Clip b: on that "
-                    "picture's page type b's image_prompt in 'Describe your edit' (same woman and room, correct "
-                    "pose). For each picture: on its page click the video icon under the prompt box (720p, 10s), "
-                    "type the clip prompt, press Enter, wait ~25 s. Save each video as download_as from a FRESH "
-                    "tab (Brave only allows one script download per tab): open the video's post URL in a new tab, "
-                    "fetch the generated_video.mp4 src and click an <a download> link; close the tab after. The VM "
-                    "uploader pushes it to the clips branch within a minute. Re-roll if her face changes, limbs "
-                    "warp, the pose is wrong, or she doesn't say the line.",
-            "clips": [{"part": k, "name": clip_name(e, k), "download_as": f"rica-{clip_name(e, k)}.mp4",
-                       "line": ep_of(e).hook if k == "a" else ep_of(e).cue, "image_prompt": image_prompt(e, k),
-                       "prompt": video_prompt(e, k)}
-                      for k in need],
+            "episode_id": e["id"], "move": e["move"], "need": need,
+            "steps": [
+                "Browser 2 (VM 141) only. grok.com/imagine, Image mode (Quality, 9:16): make the WRONG picture from "
+                "pictures.wrong and open the one where the mistake is clearest with her whole body in frame.",
+                "On that picture's page, type pictures.right in 'Describe your edit' -> the RIGHT picture (same woman "
+                "and room, correct pose). Back on the WRONG picture, type pictures.talk -> the TALK picture.",
+                "On the TALK picture's page click the video icon under the prompt box (720p, 10s), type clips.a.prompt, "
+                "Enter, wait ~25 s; then the same from the TALK picture with clips.b.prompt.",
+                "Save each file as its download_as from a FRESH tab (Brave allows one script download per tab): open "
+                "the post URL in a new tab, fetch the <video> src (generated_video.mp4) or the full-size <img> src, "
+                "click an <a download> link, close the tab. The VM uploader pushes it to the clips branch in ~1 min.",
+                "Re-roll anything where her face changes, limbs warp, the pose is wrong, or she doesn't say the line.",
+            ],
+            "pictures": {k: image_prompt(e, k) for k in ("wrong", "right", "talk")},
+            "downloads": {k: f"rica-{clip_name(e, k)}.{PARTS[k]}" for k in need},
+            "clips": {k: {"line": ep.hook if k == "a" else ep.cue, "prompt": video_prompt(e, k)}
+                      for k in ("a", "b") if k in need},
         })
     with open(os.path.join(ROOT, "state", "angel-jobs.json"), "w") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "jobs": jobs},
                   f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"{sum(len(j['clips']) for j in jobs)} Angel clips still to make (state/angel-jobs.json)")
+    print(f"{sum(len(j['need']) for j in jobs)} Angel files still to make (state/angel-jobs.json)")
     return jobs
 
 
@@ -530,7 +536,7 @@ def _wrap_lines(text: str, width: int) -> str:
 
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
     # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-980 (right rail x>900 from y 940),
-    # y 220-1380. The panel sits at y 236-~380; her head starts around y 440.
+    # y 220-1380. The panel sits at y 236-~380; her head starts around y 430.
     head = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
         "[V4+ Styles]",
@@ -541,9 +547,9 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         f"Style: Fix,Montserrat Black,68,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    a, b = segs
-    # One clean panel at a time (Mochi hates clutter), in the empty space above her head: the hook during the
-    # mistake, "THE FIX" + the fix during the fix. No word captions: they had to cross her body (reviewer, Dec 4).
+
+    # One clean panel at a time (Mochi hates clutter), in the empty space above her head. No word captions:
+    # they had to cross her body (reviewer, Dec 4).
     def panel(t0: float, t1: float, text: str, style: str, n_lines: int, line_h: float, accent: str) -> list[str]:
         """One even-width dark panel (drawn shape) with centered text on top: no ragged per-line boxes."""
         h = int(n_lines * line_h + 36)
@@ -555,19 +561,80 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos({W // 2 + 5},{PANEL_Y + 18})\\fad(120,0)}}{text}")
         return [box, bar, txt]
 
+    talk_a, wrong, right, _talk_b = segs
     hook = _wrap_lines(_esc(ep.on_screen_hook.upper()), 20)
-    ev = panel(0, a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
+    ev = panel(0, talk_a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
+    red, green = "&H4040F0&", "&H50E070&"
+    ev += panel(wrong["start"], right["start"], "{\\c" + red + "}THE MISTAKE", "Banner", 1, 78 * 1.18, red)
     fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
-    ev += panel(b["start"], dur, "{\\fs46\\c&H50E070&}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
-                1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, "&H50E070&")
+    ev += panel(right["start"], dur, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
+                1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
 
 
+def still_clip(img: str, work: str, name: str, dur: float) -> str:
+    """A silent 1080x1920 video of a picture, so the framing code treats it like a clip."""
+    out = os.path.join(work, f"{name}-still.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-i", img, "-t", f"{dur + 0.5:.2f}",
+                    "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", out], check=True)
+    return out
+
+
+def render_seg(s: dict, i: int, work: str) -> str:
+    """One segment: clip (or still) placed full-bleed over a blurred copy of itself, with the given audio."""
+    from PIL import Image, ImageDraw
+    seg = os.path.join(work, f"s{i}.mkv")
+    z, ox, oy = placement(s["clip"], s["ss"], s["dur"])
+    fw, fh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
+    mask = Image.new("L", (fw, fh), 255)
+    for k in range(60):        # soften the top/bottom edge where it shows on screen
+        a_ = int(255 * k / 60)
+        if oy > 0:
+            ImageDraw.Draw(mask).line((0, k, fw, k), fill=a_)
+        if oy + fh < H:
+            ImageDraw.Draw(mask).line((0, fh - 1 - k, fw, fh - 1 - k), fill=a_)
+    mask_png = os.path.join(work, f"mask{i}.png")
+    mask.save(mask_png)
+    # stills get a slow push-in (4%) around her, so they don't feel frozen
+    box = person_box(s["clip"], s["ss"], s["dur"]) if s.get("push") else None
+    push = ""
+    if s.get("push"):
+        cx = ox + z * ((box[0] + box[2]) / 2 if box else W / 2)
+        cy = oy + z * ((box[1] + box[3]) / 2 if box else H / 2)
+        cx, cy = min(max(cx, 0), W), min(max(cy, 0), H)
+        D = max(0.5, s["dur"])
+        zz = f"(1+0.04*t/{D:.2f})"
+        push = (f",scale=w='2*trunc({W}*{zz}/2)':h='2*trunc({H}*{zz}/2)':eval=frame:flags=bicubic,"
+                f"crop={W}:{H}:x='{cx:.0f}*(iw/{W}-1)':y='{cy:.0f}*(ih/{H}-1)'")
+    print(f"  segment {i} ({s['name']}): scale {z:.2f}, at ({ox},{oy})" + (", push-in" if push else ""))
+    fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
+          f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=34:2,"
+          "eq=brightness=-0.16:saturation=0.85,setsar=1[bg];"
+          f"[b]scale={fw}:{fh}:flags=lanczos,unsharp=5:5:0.4,setsar=1,format=rgba[fg0];"
+          "[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
+          f"[bg][fg]overlay={ox}:{oy}:shortest=1{push},setsar=1,format=yuv420p[v]")
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"], "-loop", "1", "-i", mask_png]
+    if s.get("audio"):
+        cmd += ["-ss", f"{s['audio_ss']:.3f}", "-i", s["audio"]]
+        amap = ["-map", "2:a", "-af", "apad"]
+    else:   # silence
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+        amap = ["-map", "2:a"]
+    subprocess.run(cmd + ["-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]"] + amap +
+                   ["-t", f"{s['dur']:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                    "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", seg], check=True)
+    return seg
+
+
 def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
+    """Angel says the hook on camera -> still picture of the mistake -> still of the correct form while she starts
+    the cue -> back on camera for the rest of the cue. Talking heads and stills because Grok video can't hold a
+    pose steadily (Warrior II drifted into a star pose, reviewer Dec 4)."""
     ep = ep_of(e)
-    got, missing, retake = {}, [], []
+    got, pics, missing, retake = {}, {}, [], []
     for k, line in (("a", ep.hook), ("b", ep.cue)):
         path = _fetch(clip_name(e, k), work)
         if not path:
@@ -583,72 +650,47 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
             retake.append(k)
             continue
         got[k] = (path, line, heard)
+    for k in ("wrong", "right"):
+        path = _fetch(clip_name(e, k), work, "jpg")
+        if path:
+            pics[k] = path
+        else:
+            missing.append(k)
     if missing or retake:
         raise NotReady(missing, retake)
 
-    segs, t = [], 0.0
-    for k in ("a", "b"):
-        path, line, heard = got[k]
+    def span(k: str) -> tuple[float, float, float]:
+        path, _, heard = got[k]
         clen = probe(path)
-        speech0 = heard[0][0] if heard else 0.0
-        speech1 = heard[-1][1] if heard else clen
-        if k == "a":
-            # keep the demonstration before the line (that's the mistake), end just after she finishes speaking
-            t0 = max(0.0, speech0 - 2.5)       # she holds the pose from the first frame
-            t1 = min(clen, speech1 + 0.6)
-        else:
-            t0 = max(0.0, speech0 - 2.5)
-            t1 = min(clen, speech1 + 1.0)
-        words = [(x - t0, y - t0, w) for x, y, w in times_for(line, heard, t0, t1)]
-        segs.append({"clip": path, "ss": t0, "dur": t1 - t0, "start": t, "words": words, "text": line})
-        t += t1 - t0
-    dur = t
+        return clen, (heard[0][0] if heard else 0.0), (heard[-1][1] if heard else clen)
 
-    files = []
-    from PIL import Image, ImageDraw, ImageFilter
-    for i, s in enumerate(segs):
-        seg = os.path.join(work, f"s{i}.mkv")
-        z, ox, oy = placement(s["clip"], s["ss"], s["dur"])
-        fw, fh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
-        card = fw < W        # narrower than the screen: a rounded card with a soft shadow; else full-bleed
-        mask = Image.new("L", (fw, fh), 0)
-        if card:
-            ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=40, fill=255)
-        else:                # full width: only soften the top/bottom edge if it shows on screen
-            ImageDraw.Draw(mask).rectangle((0, 0, fw, fh), fill=255)
-            for k in range(60):
-                a_ = int(255 * k / 60)
-                if oy > 0:
-                    ImageDraw.Draw(mask).line((0, k, fw, k), fill=a_)
-                if oy + fh < H:
-                    ImageDraw.Draw(mask).line((0, fh - 1 - k, fw, fh - 1 - k), fill=a_)
-        mask_png = os.path.join(work, f"mask{i}.png")
-        mask.save(mask_png)
-        shadow = Image.new("L", (W, H), 0)
-        if card:
-            ImageDraw.Draw(shadow).rounded_rectangle((ox, oy + 14, ox + fw, oy + fh + 14), radius=40, fill=150)
-            shadow = shadow.filter(ImageFilter.GaussianBlur(24))
-        shadow_png = os.path.join(work, f"shadow{i}.png")
-        Image.merge("RGBA", (Image.new("L", (W, H), 0),) * 3 + (shadow,)).save(shadow_png)
-        print(f"  segment {i}: scale {z:.2f}, at ({ox},{oy}), {'card' if card else 'full-bleed'}")
-        fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
-              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=34:2,"
-              "eq=brightness=-0.16:saturation=0.85,setsar=1[bg0];"
-              "[bg0][2:v]overlay=0:0[bg];"
-              f"[b]scale={fw}:{fh}:flags=lanczos,unsharp=5:5:0.4,setsar=1,format=rgba[fg0];"
-              "[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
-              f"[bg][fg]overlay={ox}:{oy}:shortest=1,format=yuv420p[v]")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"],
-                        "-loop", "1", "-i", mask_png, "-loop", "1", "-i", shadow_png,
-                        "-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
-                        "-af", "apad", "-t", f"{s['dur']:.3f}",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
-                        "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", seg], check=True)
-        files.append(seg)
+    clen_a, a0, a1 = span("a")
+    clen_b, b0, b1 = span("b")
+    ta0, ta1 = max(0.0, a0 - 0.35), min(clen_a, a1 + 0.45)
+    tb0, tb1 = max(0.0, b0 - 0.25), min(clen_b, b1 + 0.9)
+    wrong_dur = float(cfg.get("mistake_seconds", 2.2))
+    right_dur = min(3.0, max(1.8, 0.5 * (b1 - b0)))
+    segs = [
+        {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": ta1 - ta0, "audio": got["a"][0], "audio_ss": ta0},
+        {"name": "wrong", "clip": still_clip(pics["wrong"], work, "wrong", wrong_dur), "ss": 0.0, "dur": wrong_dur,
+         "push": True},
+        {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
+         "push": True, "audio": got["b"][0], "audio_ss": tb0},
+        {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
+         "audio": got["b"][0], "audio_ss": tb0 + right_dur},
+    ]
+    t = 0.0
+    for s in segs:
+        s["start"] = t
+        t += s["dur"]
+    dur = t
+    files = [render_seg(s, i, work) for i, s in enumerate(segs)]
     joined = os.path.join(work, "joined.mkv")
     # concat FILTER (not -c copy): keeps one continuous audio track (Sonia's garbled-sound lesson, Dec 3)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", files[0], "-i", files[1], "-filter_complex",
-                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+    ins = sum((["-i", f] for f in files), [])
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y"] + ins + ["-filter_complex",
+                    "".join(f"[{i}:v][{i}:a]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=1[v][a]",
+                    "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined], check=True)
     ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur).replace("\\", "/").replace(":", "\\:")
@@ -659,16 +701,20 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
                     out], check=True)
-    return {"duration": round(dur, 1), "said": [s["text"] for s in segs]}
+    return {"duration": round(dur, 1), "said": [ep.hook, ep.cue]}
 
 
 REVIEW_RULES = (
     "This is a fitness form-tip Short hosted by Angel, an AI-generated coach (blonde messy bun, pink long-sleeve top, "
-    "black leggings). Also block it if:\n"
+    "black leggings). Its format, on purpose: she says the hook to camera; then a STILL photo of her doing the move "
+    "wrong (red 'THE MISTAKE' panel, slow push-in, no speech); then a STILL photo of the correct form while her voice "
+    "starts the cue (green 'THE FIX' panel); then back to her talking to camera. The stills are intentional, not a "
+    "frozen video. Also block it if:\n"
     "- her face, hands, feet or limbs warp, melt, merge, duplicate or bend impossibly in any frame\n"
-    "- her face or outfit clearly changes between the first and second half\n"
-    "- the move shown doesn't match the topic, or the 'fix' half doesn't look like better form than the first half\n"
-    "- the camera framing is suggestive or lingers on her body instead of showing the whole movement\n"
+    "- she looks like a different woman in any part, or her outfit changes\n"
+    "- the mistake photo doesn't clearly show the named mistake, or the fix photo doesn't clearly show better form\n"
+    "  of the same move\n"
+    "- the camera framing is suggestive or lingers on her body\n"
     "- the top panel covers her face or head\n"
     "Score 9-10 only if it looks like a real, polished fitness creator's Short."
 )
@@ -677,8 +723,9 @@ REVIEW_RULES = (
 def review(cfg: dict, path: str, e: dict) -> tuple[bool, str]:
     from autoclip.visual_qa import review as vqa
     ep = ep_of(e)
-    ctx = (f"Topic: {ep.move}. First half shows the common mistake ({ep.mistake}) with the banner "
-           f"'{ep.on_screen_hook}'; second half shows the fix ({ep.fix}) with the text '{ep.fix_text}'.")
+    ctx = (f"Topic: {ep.move}. Hook banner '{ep.on_screen_hook}' while she says: \"{ep.hook}\". Mistake photo "
+           f"shows: {ep.mistake}. Fix photo shows: {ep.fix}, with the text '{ep.fix_text}'. She then says: "
+           f"\"{ep.cue}\".")
     rep = ""
     for _ in range(2):
         ok, rep = vqa(path, kind="live-action fitness tip with an AI-generated presenter", context=ctx,
