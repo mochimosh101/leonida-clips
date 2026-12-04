@@ -28,8 +28,8 @@ jobs:
           end=$(( $(date +%s) + 19800 ))
           while :; do
             for wf in roblox-skits.yml autoclip-roblox.yml; do
-              busy=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
-              queued=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?status=queued&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+              busy=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?branch=main&status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+              queued=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?branch=main&status=queued&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
               if [ "$busy" = "0" ] && [ "$queued" = "0" ]; then
                 gh workflow run $wf --ref main -R ${{ github.repository }} -f scheduled=true && echo "nudged $wf" || true
               else
