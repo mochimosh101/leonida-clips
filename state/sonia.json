@@ -1,45 +1,6 @@
 {
   "queue": [
     {
-      "series": "Historia",
-      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "on_screen_hook": "¿Un mundo sin perros?",
-      "hook": "¿Y si nadie hubiera domesticado nunca al perro?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Los primeros cazadores perderían a su mejor guardián nocturno.",
-          "image_prompt": "Photorealistic vertical image of a prehistoric campfire at night in a forest, silhouettes of people around it seen from a distance, no dogs, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Sin pastores de cuatro patas, cuidar rebaños sería un caos.",
-          "image_prompt": "Photorealistic vertical image of a scattered flock of sheep running across green hills under a cloudy sky, chaotic scene, no text",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y hoy, millones de sofás estarían vacíos y sin pelos.",
-          "image_prompt": "Photorealistic vertical image of an empty cozy living room sofa with a lonely dog leash on it, warm afternoon light, no text",
-          "mood": "smirk"
-        }
-      ],
-      "fact": "Dato real: el perro fue el primer animal domesticado por humanos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Perro o gato? Cuéntame en comentarios.",
-      "ending_style": "E1",
-      "title": "¿Y si nunca hubiéramos domesticado al perro?",
-      "description": "El perro fue nuestro primer animal domesticado. Sin él, la historia humana habría sido muy distinta.",
-      "tags": [
-        "perros",
-        "historia",
-        "domesticación",
-        "prehistoria",
-        "animales",
-        "y si",
-        "mejor amigo del hombre"
-      ]
-    },
-    {
       "series": "Tecnología",
       "premise": "¿Y si internet se apagara un día entero?",
       "on_screen_hook": "24 horas sin internet",
@@ -245,7 +206,8 @@
     "¿Y si dejáramos de parpadear?",
     "¿Y si los océanos fueran de agua dulce?",
     "¿Y si pudieras escuchar el Sol?",
-    "¿Y si los pulpos vivieran tanto como nosotros?"
+    "¿Y si los pulpos vivieran tanto como nosotros?",
+    "¿Y si nadie hubiera domesticado nunca al perro?"
   ],
   "posted": [
     {
@@ -375,6 +337,27 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-04T04:22:32Z"
+    },
+    {
+      "video_id": "9gaA67twyz8",
+      "episode": 7,
+      "title": "¿Y si nunca hubiéramos domesticado al perro?",
+      "premise": "¿Y si nadie hubiera domesticado nunca al perro?",
+      "series": "Historia",
+      "hook_style": "H1",
+      "ending_style": "E1",
+      "duration": 22.9,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-04T20:44:24Z"
     }
   ],
   "skipped": [
