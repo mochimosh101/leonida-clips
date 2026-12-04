@@ -45,7 +45,7 @@ def _pop(t, t0, dur=0.28):
     return 1 + 0.08 * math.sin(x * math.pi) if x >= 1 else x * 1.08
 
 
-def _card(d, im, cx, cy, s, draw, shine=-1.0):
+def _card(d, im, cx, cy, s, draw, shine=-1.0, tilt=-6.0):
     """A generic gift card (no logos): tilted rounded card with $15 and a ribbon."""
     from PIL import Image, ImageDraw
     w, h = int(420 * s), int(260 * s)
@@ -71,7 +71,7 @@ def _card(d, im, cx, cy, s, draw, shine=-1.0):
         m = Image.new("L", c.size, 0)
         ImageDraw.Draw(m).rounded_rectangle((14, 14, w + 14, h + 14), int(30 * s), fill=255)
         c.paste(Image.alpha_composite(c, band), (0, 0), m)
-    c = c.rotate(-6, resample=Image.BICUBIC, expand=True)
+    c = c.rotate(tilt, resample=Image.BICUBIC, expand=True)
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
 
@@ -154,7 +154,8 @@ def _overlay(frame, t, g, words, draw):
         title = o.get("title", "GIVEAWAY!")
         d.text((cx + 5, 322), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
         d.text((cx, 317), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 506 + 6 * math.sin(t * 2.4), 0.70 * kc, draw, shine=(t - 0.9) % 2.6)
+    _card(d, frame, cx, 506 + 12 * math.sin(t * 2.4), 0.70 * kc * (1 + 0.05 * math.sin(t * 4.1)), draw,
+          shine=(t - 0.9) % 2.6, tilt=-6 + 5 * math.sin(t * 1.9))
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -162,8 +163,8 @@ def _overlay(frame, t, g, words, draw):
     kp = _pop(t, 0.2)
     if kp < 0.15:
         return
-    sizes = [52, 46, 36][:len(lines)] + [36] * max(0, len(lines) - 3)
-    colors = [(46, 125, 220), (30, 30, 36), (70, 70, 80)]
+    sizes = [52, 46, 40][:len(lines)] + [40] * max(0, len(lines) - 3)
+    colors = [(46, 125, 220), (30, 30, 36), (17, 17, 17)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
     pw = max(widths) + 70
@@ -194,7 +195,7 @@ def build(cfg: dict, out: str) -> str:
     from skits.main import speak
     g = cfg["giveaway"]
     o = dict(g["outro"])
-    v = (cfg.get("skit_voices") or {}).get("barry") or {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"}
+    v = dict((cfg.get("skit_voices") or {}).get("barry") or {}, **({"edge_rate": o["rate"]} if o.get("rate") else {})) or {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"}
     with tempfile.TemporaryDirectory() as work:
         mp3 = os.path.join(work, "line.mp3")
         reuse = os.environ.get("OUTRO_VOICE")     # local re-renders: reuse a saved voice line (dir with line.mp3 + meta.json)
@@ -238,7 +239,7 @@ def build(cfg: dict, out: str) -> str:
                 sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 28), min(sm["arm_r"], 28)
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
-                f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), frame_w=round(fw, 3), floor_frac=floor,
+                f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
                                         chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), z=o.get("stage_z", 0.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,

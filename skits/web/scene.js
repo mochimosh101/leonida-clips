@@ -401,6 +401,16 @@ function buildSet(name) {
     const ctop = block(18.4, 0.3, 2.5, [184, 130, 84], 0.08); ctop.position.set(0, 2.72, -3.4); g.add(ctop);
     const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); sign.name = "shop_sign"; g.add(sign);
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
+    // wrapped gifts on the counter (shown only when a frame asks for them, e.g. the giveaway end card)
+    const gifts = new THREE.Group(); gifts.name = "shop_gifts"; gifts.visible = false;
+    for (const [x, sz, col, rib] of [[-3.7, 1.15, [232, 52, 60], [255, 214, 40]], [-2.75, 0.75, [46, 125, 220], [255, 255, 255]],
+                                    [1.15, 0.9, [80, 190, 110], [232, 52, 60]], [1.95, 0.6, [255, 190, 40], [46, 125, 220]]]) {
+      const b = block(sz, sz, sz, col, 0.08); b.position.set(x, 2.87 + sz / 2, -3.1); gifts.add(b);
+      const r1 = block(sz + 0.04, sz + 0.04, sz * 0.2, rib, 0.02); r1.position.copy(b.position); gifts.add(r1);
+      const r2 = block(sz * 0.2, sz + 0.04, sz + 0.04, rib, 0.02); r2.position.copy(b.position); gifts.add(r2);
+      const bow = block(sz * 0.45, sz * 0.22, sz * 0.25, rib, 0.06); bow.position.set(x, 2.87 + sz + sz * 0.1, -3.1); gifts.add(bow);
+    }
+    g.add(gifts);
     const regs = block(1.3, 0.5, 0.1, [120, 230, 140], 0.04, { emissive: [80, 200, 110], ei: 0.6 }); regs.position.set(5.5, 3.6, -2.82); g.add(regs);
     const lamp = new THREE.PointLight(0xffd9a0, 60, 30, 1.6); lamp.position.set(0, 13, 2); g.add(lamp);
     fog = new THREE.Fog(0x5a4030, 30, 80);
@@ -483,7 +493,8 @@ window.renderFrame = function (st) {
   const dist = baseW / frameWidthAt(1);
   cam.dist = dist;
   const fw = frameWidthAt(dist);
-  { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign; }
+  { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign;
+    const gf = scene.getObjectByName("shop_gifts"); if (gf) gf.visible = !!st.gifts; }
   if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
   const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
