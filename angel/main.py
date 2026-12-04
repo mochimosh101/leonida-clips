@@ -234,7 +234,8 @@ def setting(e: dict) -> tuple[str, str]:
 #   right  (jpg) edit of the wrong picture: same woman/room, correct form   -> shown still under her cue
 #   talk   (jpg, clip maker only) edit of the wrong picture: same woman, medium shot facing the camera
 #   a, b   (mp4) talking-head videos made from the talk picture: a says the hook, b says the cue + CTA
-PARTS = {"a": "mp4", "b": "mp4", "wrong": "jpg", "right": "jpg"}
+# Dec 4: fix-only (Mochi picked it): Grok can't draw a clear "wrong" pose, every before/after scored 4-6/10
+PARTS = {"a": "mp4", "b": "mp4", "right": "jpg"}
 
 
 def image_prompt(e: dict, k: str) -> str:
@@ -335,9 +336,8 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
                 "VM 141 Brave only (deviceId 91e9a14a...). grok.com/imagine, Image mode (Quality, 9:16): make the "
                 "RIGHT picture from pictures.right and open the one with the clearest correct form, whole body in "
                 "frame, arms and feet well inside the picture edges.",
-                "On that picture's page type pictures.wrong in 'Describe your edit' -> the WRONG picture (re-edit if "
-                "the move no longer reads as the same exercise). Back on the RIGHT picture, type pictures.talk -> "
-                "the TALK picture.",
+                "On the RIGHT picture's page type pictures.talk in 'Describe your edit' -> the TALK picture (for "
+                "close-up topics follow 'order' instead: TALK first, RIGHT as an edit of it).",
                 "Open the TALK picture at /imagine/post/<id>?scope=asset, click the edit box, click the video icon "
                 "(720p, 10s), type clips.a.prompt, Enter, wait ~25 s; then the same from the TALK picture with "
                 "clips.b.prompt.",
@@ -347,10 +347,10 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
                 "Re-roll anything where her face changes, limbs warp, the pose is wrong, or she doesn't say the line. "
                 "A re-roll can't reuse a name already sent (the VM uploader skips it): leave it for the next take.",
             ],
-            "pictures": {k: image_prompt(e, k) for k in ("right", "wrong", "talk")},
+            "pictures": {k: image_prompt(e, k) for k in ("right", "talk")},
             "order": "talk, then right (edit of talk), then wrong (edit of right)"
                      if any(t["key"] == e.get("topic") and t.get("closeup") for t in TOPICS)
-                     else "right, then wrong and talk (both edits of right)",
+                     else "right, then talk (edit of right)",
             "downloads": {k: f"rica-{clip_name(e, k)}.{PARTS[k]}" for k in need},
             "clips": {k: {"line": ep.hook if k == "a" else ep.cue, "prompt": video_prompt(e, k)}
                       for k in ("a", "b") if k in need},
@@ -603,11 +603,10 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos({W // 2 + 5},{PANEL_Y + 18})\\fad(120,0)}}{text}")
         return [box, bar, txt]
 
-    talk_a, wrong, right, _talk_b = segs
+    talk_a, right, _talk_b = segs
     hook = _wrap_lines(_esc(ep.on_screen_hook.upper()), 20)
     ev = panel(0, talk_a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
-    red, green = "&H4040F0&", "&H50E070&"
-    ev += panel(wrong["start"], right["start"], "{\\c" + red + "}THE MISTAKE", "Banner", 1, 78 * 1.18, red)
+    green = "&H50E070&"
     fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
     ev += panel(right["start"], dur, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
                 1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
@@ -732,11 +731,10 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
             retake.append(k)
             continue
         got[k] = (path, line, heard)
-    guide = next((t.get("guide", "") for t in TOPICS if t["key"] == e.get("topic")), "")
-    for k in ("wrong", "right"):
+    for k in ("right",):
         path = _fetch(clip_name(e, k), work, "jpg")
         if path:
-            pics[k] = draw_guide(path, guide, k == "right", work, k) if guide else path
+            pics[k] = path
         else:
             missing.append(k)
     if missing or retake:
@@ -751,12 +749,9 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     clen_b, b0, b1 = span("b")
     ta0, ta1 = max(0.0, a0 - 0.35), min(clen_a, a1 + 0.45)
     tb0, tb1 = max(0.0, b0 - 0.25), min(clen_b, b1 + 0.9)
-    wrong_dur = float(cfg.get("mistake_seconds", 2.2))
-    right_dur = min(3.0, max(1.8, 0.5 * (b1 - b0)))
+    right_dur = min(4.0, max(2.5, 0.6 * (b1 - b0)))   # the correct form on screen while she gives the cue
     segs = [
         {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": ta1 - ta0, "audio": got["a"][0], "audio_ss": ta0},
-        {"name": "wrong", "clip": still_clip(pics["wrong"], work, "wrong", wrong_dur), "ss": 0.0, "dur": wrong_dur,
-         "push": True},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
@@ -789,14 +784,13 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
 
 REVIEW_RULES = (
     "This is a fitness form-tip Short hosted by Angel, an AI-generated coach (blonde messy bun, pink long-sleeve top, "
-    "black leggings). Its format, on purpose: she says the hook to camera; then a STILL photo of her doing the move "
-    "wrong (red 'THE MISTAKE' panel, slow push-in, no speech); then a STILL photo of the correct form while her voice "
-    "starts the cue (green 'THE FIX' panel); then back to her talking to camera. The stills are intentional, not a "
-    "frozen video. Some stills carry drawn alignment lines (white dashed plumb line, red line on the mistake, green on the fix) on purpose, like coaching apps use. Also block it if:\n"
+    "black leggings). Its format, on purpose: she names a common mistake to camera (the hook); then a STILL photo of "
+    "her doing the move with correct form while her voice gives the cue (green 'THE FIX' panel, slow push-in); then "
+    "back to her talking to camera. The mistake is only described in words, never shown. The still is intentional, "
+    "not a frozen video. Also block it if:\n"
     "- her face, hands, feet or limbs warp, melt, merge, duplicate or bend impossibly in any frame\n"
     "- she looks like a different woman in any part, or her outfit changes\n"
-    "- the mistake photo doesn't clearly show the named mistake, or the fix photo doesn't clearly show better form\n"
-    "  of the same move\n"
+    "- the photo doesn't clearly show correct form of the named move, matching her cue\n"
     "- the camera framing is suggestive or lingers on her body\n"
     "- the top panel covers her face or head\n"
     "Score 9-10 only if it looks like a real, polished fitness creator's Short."
@@ -806,8 +800,8 @@ REVIEW_RULES = (
 def review(cfg: dict, path: str, e: dict) -> tuple[bool, str]:
     from autoclip.visual_qa import review as vqa
     ep = ep_of(e)
-    ctx = (f"Topic: {ep.move}. Hook banner '{ep.on_screen_hook}' while she says: \"{ep.hook}\". Mistake photo "
-           f"shows: {ep.mistake}. Fix photo shows: {ep.fix}, with the text '{ep.fix_text}'. She then says: "
+    ctx = (f"Topic: {ep.move}. Hook banner '{ep.on_screen_hook}' while she says: \"{ep.hook}\". The mistake "
+           f"(described, not shown): {ep.mistake}. The photo shows: {ep.fix}, with the text '{ep.fix_text}'. She then says: "
            f"\"{ep.cue}\".")
     rep = ""
     for _ in range(2):
