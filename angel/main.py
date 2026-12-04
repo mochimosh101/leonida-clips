@@ -612,15 +612,19 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     ev = panel(0, talk_a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     green = "&H50E070&"
     fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
-    ev += panel(right["start"], dur, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
+    cta = next((w0 for w0, _, w in (caps[1] if len(caps) > 1 else []) if w.lower().strip(".,!") == "try"), dur)
+    cta = min(max(cta, right["start"] + right["dur"]), dur)
+    ev += panel(right["start"], cta, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
                 1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
+    if cta < dur - 0.3:     # the closing ask gets its own panel (THE FIX over 'tell me...' didn't match, reviewer)
+        ev += panel(cta, dur, "TRY IT TODAY", "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
     # (bottom of the text at y 1330, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
-    for words in caps:
+    for words, group_end in zip(caps, (segs[0]["dur"], dur)):
         for i in range(0, len(words), 3):
             chunk = words[i:i + 3]
             c0 = chunk[0][0]
-            c1 = words[i + 3][0] if i + 3 < len(words) else chunk[-1][1] + 0.35
+            c1 = words[i + 3][0] if i + 3 < len(words) else max(chunk[-1][1] + 0.35, group_end - 0.05)
             for j, (w0, w1, _) in enumerate(chunk):
                 e0 = c0 if j == 0 else w0
                 e1 = chunk[j + 1][0] if j + 1 < len(chunk) else c1
@@ -656,6 +660,9 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
     sh = (p[side + 4].x * W, p[side + 4].y * H)                           # 7->11, 8->12 (same side shoulder)
     d = ImageDraw.Draw(pic)
     col = (80, 224, 112) if good else (240, 64, 64)
+    if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
+        x0 = (ear[0] + sh[0]) / 2
+        ear, sh = (x0, ear[1]), (x0, sh[1])
     top = ear[1] - 0.45 * (sh[1] - ear[1])
     y = top
     while y < sh[1] + 0.35 * (sh[1] - ear[1]):                            # dashed plumb line through the shoulder
@@ -696,15 +703,21 @@ def render_seg(s: dict, i: int, work: str) -> str:
     mask = Image.fromarray((m * 255).astype("uint8"), "L")
     mask_png = os.path.join(work, f"mask{i}.png")
     mask.save(mask_png)
-    # stills get a slow push-in (4%) around her, so they don't feel frozen
-    box = person_box(s["clip"], s["ss"], s["dur"]) if s.get("push") else None
+    # slow push-ins so nothing feels frozen or template-like (reviewer Dec 4): stills 1.00->1.04 around her,
+    # talking shots on her face, and the second talking shot starts tighter so it reads as a new camera angle
+    zoom = s.get("zoom") or ((1.0, 1.04) if s.get("push") else None)
     push = ""
-    if s.get("push"):
-        cx = ox + z * ((box[0] + box[2]) / 2 if box else W / 2)
-        cy = oy + z * ((box[1] + box[3]) / 2 if box else H / 2)
+    if zoom:
+        box = person_box(s["clip"], s["ss"], s["dur"])
+        if s.get("push"):
+            cx = ox + z * ((box[0] + box[2]) / 2 if box else W / 2)
+            cy = oy + z * ((box[1] + box[3]) / 2 if box else H / 2)
+        else:                       # her face: a fifth of the way down her box
+            cx = ox + z * ((box[0] + box[2]) / 2 if box else W / 2)
+            cy = oy + z * ((box[1] + 0.2 * (min(box[3], H) - box[1])) if box else H * 0.35)
         cx, cy = min(max(cx, 0), W), min(max(cy, 0), H)
         D = max(0.5, s["dur"])
-        zz = f"(1+0.04*t/{D:.2f})"
+        zz = f"({zoom[0]:.3f}+{zoom[1] - zoom[0]:.3f}*t/{D:.2f})"
         push = (f",scale=w='2*trunc({W}*{zz}/2)':h='2*trunc({H}*{zz}/2)':eval=frame:flags=bicubic,"
                 f"crop={W}:{H}:x='{cx:.0f}*(iw/{W}-1)':y='{cy:.0f}*(ih/{H}-1)'")
     print(f"  segment {i} ({s['name']}): scale {z:.2f}, at ({ox},{oy})" + (", push-in" if push else ""))
@@ -748,10 +761,11 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
             retake.append(k)
             continue
         got[k] = (path, line, heard)
+    guide = next((t.get("guide", "") for t in TOPICS if t["key"] == e.get("topic")), "")
     for k in ("right",):
         path = _fetch(clip_name(e, k), work, "jpg")
         if path:
-            pics[k] = path
+            pics[k] = draw_guide(path, guide, True, work, k) if guide else path
         else:
             missing.append(k)
     if missing or retake:
@@ -768,11 +782,12 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     tb0, tb1 = max(0.0, b0 - 0.25), min(clen_b, b1 + 0.9)
     right_dur = min(4.0, max(2.5, 0.6 * (b1 - b0)))   # the correct form on screen while she gives the cue
     segs = [
-        {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": ta1 - ta0, "audio": got["a"][0], "audio_ss": ta0},
+        {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": ta1 - ta0, "audio": got["a"][0], "audio_ss": ta0,
+         "zoom": (1.0, 1.05)},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
-         "audio": got["b"][0], "audio_ss": tb0 + right_dur},
+         "audio": got["b"][0], "audio_ss": tb0 + right_dur, "zoom": (1.12, 1.16)},
     ]
     t = 0.0
     for s in segs:
