@@ -105,17 +105,17 @@ def _overlay(frame, t, g, words, draw):
     kc = _pop(t, 0.35)
     if kc > 0.15:
         glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((cx - 250 * kc, 440 - 150 * kc, cx + 250 * kc, 440 + 150 * kc), fill=(255, 230, 120, 120))
+        ImageDraw.Draw(glow).ellipse((cx - 230 * kc, 486 - 135 * kc, cx + 230 * kc, 486 + 135 * kc), fill=(255, 230, 120, 120))
         frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
     # title with a drop shadow
     k = _pop(t, 0.0)
     if k > 0.15:
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
-        f = draw.font(int(108 * k))
+        f = draw.font(int(100 * k))
         title = o.get("title", "GIVEAWAY!")
-        d.text((cx + 6, 266), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-        d.text((cx, 260), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 440 + 7 * math.sin(t * 2.4), 0.8 * kc, draw, shine=(t - 0.9) % 2.6)
+        d.text((cx + 6, 300), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        d.text((cx, 294), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 486 + 6 * math.sin(t * 2.4), 0.70 * kc, draw, shine=(t - 0.9) % 2.6)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -124,7 +124,7 @@ def _overlay(frame, t, g, words, draw):
     if kp < 0.15:
         return
     sizes = [52, 46, 36][:len(lines)] + [36] * max(0, len(lines) - 3)
-    colors = [(46, 125, 220), (30, 30, 36), (110, 110, 120)]
+    colors = [(46, 125, 220), (30, 30, 36), (70, 70, 80)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
     pw = max(widths) + 70
@@ -133,7 +133,7 @@ def _overlay(frame, t, g, words, draw):
     for (txt, at), sz in zip(lines, sizes):
         ph += int(sz * 1.45) * max(0.0, min(1.0, (t - at + 0.12) / 0.18))
     ph = max(ph, 30 + int(sizes[0] * 1.45) * min(1.0, kp))
-    top = 588
+    top = 630
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
     pd.rounded_rectangle((8, 12, pw + 8, ph + 12), 30, fill=(0, 0, 0, 70))
@@ -199,7 +199,7 @@ def build(cfg: dict, out: str) -> str:
                 p = anim.pose(t, 3, speaking, env_v, beat, action, at, "happy")
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
-                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 80), min(sm["arm_r"], 80)
+                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 55), min(sm["arm_r"], 55)
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), frame_w=round(fw, 3), floor_frac=floor,
