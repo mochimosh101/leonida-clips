@@ -414,7 +414,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             pair = [who] + ([mate] if mate else [])
         pair = [c for c in pair if c in xs] or list(xs)[:2]
         lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
-        want_w = min(14.0, max(8.0, (hi - lo + 4.0) / 0.84))
+        want_w = min(14.0, max(8.5, (hi - lo + 4.8) / 0.80))
         want_x = (lo + hi) / 2
         cam_x = want_x if cam_x is None else cam_x + (want_x - cam_x) * 0.14
         cam_w = want_w if cam_w is None else cam_w + (want_w - cam_w) * 0.14
@@ -446,6 +446,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
             for kk in SMOOTH:
                 s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
+            if not big:   # big sideways arm raises read as a stiff T-pose on blocky figures
+                s["arm_l"], s["arm_r"] = min(s["arm_l"], 95), min(s["arm_r"], 95)
             look, tw = 0.0, 0.0
             if cur is not None and cur["who"] in xs and cur["who"] != c:
                 side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
