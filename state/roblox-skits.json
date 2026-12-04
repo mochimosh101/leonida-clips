@@ -1,74 +1,6 @@
 {
   "queue": [
     {
-      "title": "Noob beat the tryhard's obby first try \ud83d\udc80 Roblox",
-      "hook": "Stage 1. Attempt 48.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Attempt forty-eight. Stage one. Today, I am unstoppable.",
-          "expr": "angry",
-          "action": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Jump timing perfect. Wind speed calculated. Here we go.",
-          "expr": "smug",
-          "action": "fall"
-        },
-        {
-          "who": "slayer",
-          "text": "LAG! That was LAG! This server hates me!",
-          "expr": "angry",
-          "action": "shake"
-        },
-        {
-          "who": "kevin",
-          "text": "Yo bro, is this the easy obby?",
-          "expr": "happy",
-          "action": "walk_in"
-        },
-        {
-          "who": "kevin",
-          "text": "Oh wait, I'm already on stage two. Nice.",
-          "expr": "happy",
-          "action": "jump"
-        },
-        {
-          "who": "slayer",
-          "text": "Impossible. You're a default. You don't even have a gaming chair.",
-          "expr": "shocked",
-          "action": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Did you try pressing space, bro?",
-          "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "slayer",
-          "text": "...Attempt forty-nine starts now. Nobody saw that.",
-          "expr": "sad",
-          "action": "facepalm"
-        }
-      ],
-      "description": "xX_SLAYER_Xx is still stuck on stage 1. Then kevin2013 walks in. #roblox #obby #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox funny",
-        "roblox animation",
-        "roblox obby",
-        "tryhard vs noob",
-        "roblox lag",
-        "roblox rage quit"
-      ]
-    },
-    {
       "title": "Trader bought back the limited rock \ud83d\udc80 Roblox",
       "hook": "The rock is back",
       "scene": "trade",
@@ -1221,6 +1153,79 @@
         "score 4/10; All frames (1.0s\u201340.7s): a lighter, mismatched rectangular backdrop panel (about x 50\u2013490, y 110\u2013690) sits on top of the darker sky and ground. Its hard edges and the notch at lower right (around y 470) look like a compositing or render glitch, and the scene reads as two mismatched layers.; All frames: kevin's shadow runs past the panel's right edge onto the darker ground, which makes the layer mismatch more obvious.; All frames: a debug timestamp ('t=1.0s', 't=5.2s', etc.) is burned into the top-left corner.; 25.8s: Barry's raised arm sticks out stiffly sideways and looks partly detached from his shoulder.; 40.7s: the final frame has no dialogue or punchline, just two idle characters, so the ending feels flat and empty."
       ],
       "at": "2026-12-04T21:45:27Z"
+    },
+    {
+      "title": "Noob beat the tryhard's obby first try \ud83d\udc80 Roblox",
+      "hook": "Stage 1. Attempt 48.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Attempt forty-eight. Stage one. Today, I am unstoppable.",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Jump timing perfect. Wind speed calculated. Here we go.",
+          "expr": "smug",
+          "action": "fall"
+        },
+        {
+          "who": "slayer",
+          "text": "LAG! That was LAG! This server hates me!",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "Yo bro, is this the easy obby?",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "kevin",
+          "text": "Oh wait, I'm already on stage two. Nice.",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "Impossible. You're a default. You don't even have a gaming chair.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Did you try pressing space, bro?",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "...Attempt forty-nine starts now. Nobody saw that.",
+          "expr": "sad",
+          "action": "facepalm"
+        }
+      ],
+      "description": "xX_SLAYER_Xx is still stuck on stage 1. Then kevin2013 walks in. #roblox #obby #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox obby",
+        "tryhard vs noob",
+        "roblox lag",
+        "roblox rage quit"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "score 3/10; Throughout (1.0s\u201338.4s): the light-blue sky panel is a mismatched rectangle that doesn't fill the frame, with an odd stepped notch on the right edge around y\u2248470. Clouds hang half off its edge, so it looks like a broken background layer.; 1.0s: the title 'STAGE 1. ATTEMPT 48.' wraps badly, leaving '48.' alone in a separate pill under the main banner.; 1.0s\u201334.1s: the green health/stage bar under the name tag is mostly hidden behind the character's head, so it reads as a stray green rectangle.; 14.6s: no character on screen at all. The 'LAG! THAT WAS LAG!' bubble points at nobody, with only floating green and yellow bars where the player should be.; 29.2s: the line 'IMPOSSIBLE. YOU'RE A DEFAULT...' clearly belongs to xX_SLAYER_Xx, but the bubble points at a smiling kevin2013, so the speaker is wrong.; 34.1s: '...ATTEMPT FORTY-NINE STARTS NOW. NOBODY SAW THAT.' is also Slayer's line but is attributed to kevin2013. The two characters are never shown together, so the dialogue is confusing.; 1.0s\u201338.4s: the characters stand in the gap between the red and blue platforms instead of on one, so they appear to float above lava.; 38.4s: the ending is a static, empty shot with no bubble, caption or payoff, so the video feels like it just stops. | to reach 9: Make the sky background fill the full frame, or give it a clean intentional shape, and remove the notch and the clouds cut by the panel edge.; Fit the hook title on one line or a balanced two-line layout inside a single banner.; Place the health bar fully visible above the name tag, not tucked behind the head.; At 14.6s, show Slayer falling or respawning, or point the bubble at a visible character. Never leave a bubble pointing at empty space.; Show both characters on screen together for the dialogue exchange, with each bubble's tail on the correct speaker (Slayer for the 'Impossible' and 'Attempt forty-nine' lines).; Put the characters' feet on a platform, not over the gap.; End on a clear punchline frame, for example Slayer's reaction plus an 'ATTEMPT 49' card, instead of an empty idle shot."
+      ],
+      "at": "2026-12-04T21:47:56Z"
     }
   ]
 }
