@@ -216,7 +216,8 @@ def _norm(s: str) -> list[str]:
 
 
 def slug(text: str) -> str:
-    return "-".join(_norm(text.replace("'", "")))[:32].strip("-")
+    # raw words (not _norm: clip names must not change when the number-word mapping does)
+    return "-".join(re.findall(r"[a-z0-9']+", text.replace("'", "").lower()))[:32].strip("-")
 
 
 def clip_name(e: dict, k: str) -> str:
