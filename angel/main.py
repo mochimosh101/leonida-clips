@@ -74,7 +74,7 @@ TOPICS = [
     {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
-    {"key": "posture-tech-neck", "closeup": True, "move": "Standing posture", "body_area": "neck", "camera": "side view",
+    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "move": "Standing posture", "body_area": "neck", "camera": "side view",
      "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
      "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
@@ -616,6 +616,42 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
     return path
 
 
+def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
+    """Alignment lines like real form-check creators draw: a dashed plumb line through the joint the cue is about
+    and a red (mistake) or green (fix) line between the landmarks, so a subtle difference reads at a glance
+    (posture stills scored 5/10 for 'too subtle', Dec 4). Returns the 1080x1920 picture to use."""
+    from PIL import Image, ImageDraw
+    pic = Image.open(img).convert("RGB")
+    sc = max(W / pic.width, H / pic.height)
+    pic = pic.resize((round(pic.width * sc), round(pic.height * sc)), Image.LANCZOS)
+    pic = pic.crop(((pic.width - W) // 2, (pic.height - H) // 2, (pic.width - W) // 2 + W, (pic.height - H) // 2 + H))
+    out = os.path.join(work, f"{name}-guide.png")
+    pic.save(out)
+    if guide != "ear-shoulder" or _POSE is None and person_box(still_clip(out, work, name + "-probe", 0.5), 0, 0.5) is None:
+        return out
+    import mediapipe as mp
+    import numpy as np
+    res = _POSE.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(pic).copy()))
+    if not res.pose_landmarks:
+        return out
+    p = res.pose_landmarks[0]
+    side = 7 if p[7].visibility >= p[8].visibility else 8                # ear nearest the camera
+    ear = (p[side].x * W, p[side].y * H)
+    sh = (p[side + 4].x * W, p[side + 4].y * H)                           # 7->11, 8->12 (same side shoulder)
+    d = ImageDraw.Draw(pic)
+    col = (80, 224, 112) if good else (240, 64, 64)
+    top = ear[1] - 0.45 * (sh[1] - ear[1])
+    y = top
+    while y < sh[1] + 0.35 * (sh[1] - ear[1]):                            # dashed plumb line through the shoulder
+        d.line((sh[0], y, sh[0], y + 18), fill=(255, 255, 255), width=5)
+        y += 34
+    d.line((sh[0], sh[1], ear[0], ear[1]), fill=col, width=9)
+    for x_, y_ in (ear, sh):
+        d.ellipse((x_ - 15, y_ - 15, x_ + 15, y_ + 15), fill=col, outline=(255, 255, 255), width=4)
+    pic.save(out)
+    return out
+
+
 def still_clip(img: str, work: str, name: str, dur: float) -> str:
     """A silent 1080x1920 video of a picture, so the framing code treats it like a clip."""
     out = os.path.join(work, f"{name}-still.mp4")
@@ -696,10 +732,11 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
             retake.append(k)
             continue
         got[k] = (path, line, heard)
+    guide = next((t.get("guide", "") for t in TOPICS if t["key"] == e.get("topic")), "")
     for k in ("wrong", "right"):
         path = _fetch(clip_name(e, k), work, "jpg")
         if path:
-            pics[k] = path
+            pics[k] = draw_guide(path, guide, k == "right", work, k) if guide else path
         else:
             missing.append(k)
     if missing or retake:
@@ -755,7 +792,7 @@ REVIEW_RULES = (
     "black leggings). Its format, on purpose: she says the hook to camera; then a STILL photo of her doing the move "
     "wrong (red 'THE MISTAKE' panel, slow push-in, no speech); then a STILL photo of the correct form while her voice "
     "starts the cue (green 'THE FIX' panel); then back to her talking to camera. The stills are intentional, not a "
-    "frozen video. Also block it if:\n"
+    "frozen video. Some stills carry drawn alignment lines (white dashed plumb line, red line on the mistake, green on the fix) on purpose, like coaching apps use. Also block it if:\n"
     "- her face, hands, feet or limbs warp, melt, merge, duplicate or bend impossibly in any frame\n"
     "- she looks like a different woman in any part, or her outfit changes\n"
     "- the mistake photo doesn't clearly show the named mistake, or the fix photo doesn't clearly show better form\n"
