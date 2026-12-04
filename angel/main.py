@@ -74,7 +74,7 @@ TOPICS = [
     {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
-    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "move": "Standing posture", "body_area": "neck", "camera": "side view",
+    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "labels": ["CHIN TUCKED", "CHEST OPEN"], "move": "Standing posture", "body_area": "neck", "camera": "side view",
      "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
      "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
@@ -578,6 +578,9 @@ def _wrap_lines(text: str, width: int) -> str:
         n_lines += 1
 
 
+CAP_Y = 1300     # bottom of the caption box: 80 px clear of YouTube's title block (reviewer wanted more margin)
+
+
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, caps: list | None = None) -> str:
     caps = caps or []
     # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-980 (right rail x>900 from y 940),
@@ -618,27 +621,35 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     ev += panel(right["start"], cta, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
                 1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
     if cta < dur - 0.3:     # the closing ask gets its own panel (THE FIX over 'tell me...' didn't match, reviewer)
-        ev += panel(cta, dur, "TRY IT TODAY", "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
+        ev += panel(cta, dur, "{\\fscx70\\fscy70\\t(0,200,\\fscx108\\fscy108)\\t(200,320,\\fscx100\\fscy100)}TRY IT TODAY",
+                    "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
     # (bottom of the text at y 1360, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
+    # the last beat: captions leave and a comment prompt pops in (reviewer: closing felt flat, Dec 4)
+    last_w = caps[1][-1][1] if len(caps) > 1 and caps[1] else dur
+    outro = min(max(last_w + 0.3, dur - 1.6), dur - 0.5)
+    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fscx40\\fscy40"
+              f"\\t(0,180,\\fscx112\\fscy112)\\t(180,300,\\fscx100\\fscy100)\\4c&H9A50F0&\\4a&H10&}}COMMENT HOW IT FELT")
     for words, group_end in zip(caps, (talk_a["dur"], dur)):
         g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
             chunk = words[i:i + 3]
             c0 = g0 if i == 0 else chunk[0][0]
-            c1 = words[i + 3][0] if i + 3 < len(words) else max(chunk[-1][1] + 0.35, group_end + 0.04)
+            last = i + 3 >= len(words)
+            c1 = words[i + 3][0] if not last else (group_end + 0.04 if group_end == talk_a["dur"]
+                                                    else min(chunk[-1][1] + 0.3, outro))
             for j, (w0, w1, _) in enumerate(chunk):
                 e0 = c0 if j == 0 else w0
                 e1 = chunk[j + 1][0] if j + 1 < len(chunk) else c1
                 txt = " ".join(("{\\c&H3CDCFF&}" + _esc(w.upper()) + "{\\c&HFFFFFF&}")
                                if k == j else _esc(w.upper()) for k, (_, _, w) in enumerate(chunk))
-                ev.append(f"Dialogue: 3,{_ts(e0)},{_ts(e1)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},1360)}}{txt}")
+                ev.append(f"Dialogue: 3,{_ts(e0)},{_ts(e1)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
 
 
-def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
+def draw_guide(img: str, guide: str, good: bool, work: str, name: str, labels: list | None = None) -> str:
     """Alignment lines like real form-check creators draw: a dashed plumb line through the joint the cue is about
     and a red (mistake) or green (fix) line between the landmarks, so a subtle difference reads at a glance
     (posture stills scored 5/10 for 'too subtle', Dec 4). Returns the 1080x1920 picture to use."""
@@ -662,7 +673,7 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
     sh = (p[side + 4].x * W, p[side + 4].y * H)                           # 7->11, 8->12 (same side shoulder)
     d = ImageDraw.Draw(pic)
     col = (80, 224, 112) if good else (240, 64, 64)
-    sh = (sh[0], sh[1] - 0.12 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
+    sh = (sh[0], sh[1] - 0.22 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
     if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
         x0 = (ear[0] + sh[0]) / 2
         ear, sh = (x0, ear[1]), (x0, sh[1])
@@ -674,6 +685,23 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str) -> str:
     d.line((sh[0], sh[1], ear[0], ear[1]), fill=col, width=9)
     for x_, y_ in (ear, sh):
         d.ellipse((x_ - 15, y_ - 15, x_ + 15, y_ + 15), fill=col, outline=(255, 255, 255), width=4)
+    if labels:   # name the cue's points on the picture (reviewer: chin tuck / open chest weren't called out)
+        from PIL import ImageFont
+        try:
+            font = ImageFont.truetype(os.path.expanduser("~/.fonts/Montserrat-Black.ttf"), 44)
+        except OSError:
+            font = ImageFont.load_default()
+        face = 1 if p[0].x * W > ear[0] else -1                       # which way she faces (nose vs ear)
+        gap = sh[1] - ear[1]
+        for text, (ax, ay) in zip(labels, ((ear[0] + face * 0.95 * gap, ear[1] + 0.8 * gap),
+                                           (sh[0] + face * 0.55 * gap, sh[1] + 0.8 * gap))):
+            l, t, r, b = d.textbbox((0, 0), text, font=font)
+            tw, th = r - l, b - t
+            x = ax if face > 0 else ax - tw - 40
+            x = min(max(x, 110), 970 - tw - 40)
+            y = min(max(ay - th / 2 - 14, 400), 1250)
+            d.rounded_rectangle((x, y, x + tw + 40, y + th + 28), radius=18, fill=(20, 20, 20), outline=col, width=5)
+            d.text((x + 20 - l, y + 14 - t), text, font=font, fill=(255, 255, 255))
     pic.save(out)
     return out
 
@@ -764,11 +792,12 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
             retake.append(k)
             continue
         got[k] = (path, line, heard)
-    guide = next((t.get("guide", "") for t in TOPICS if t["key"] == e.get("topic")), "")
+    topic = next((t for t in TOPICS if t["key"] == e.get("topic")), {})
+    guide = topic.get("guide", "")
     for k in ("right",):
         path = _fetch(clip_name(e, k), work, "jpg")
         if path:
-            pics[k] = draw_guide(path, guide, True, work, k) if guide else path
+            pics[k] = draw_guide(path, guide, True, work, k, topic.get("labels")) if guide else path
         else:
             missing.append(k)
     if missing or retake:
