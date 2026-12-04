@@ -628,7 +628,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     # the last beat: captions leave and a comment prompt pops in (reviewer: closing felt flat, Dec 4)
     last_w = caps[1][-1][1] if len(caps) > 1 and caps[1] else dur
     outro = min(max(last_w + 0.3, dur - 1.6), dur - 0.5)
-    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fad(150,0)\\4c&H9A50F0&\\4a&H10&}}COMMENT HOW IT FELT")
+    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fad(150,0)\\c&H3CDCFF&}}TELL ME BELOW")
     for words, group_end in zip(caps, (talk_a["dur"], dur)):
         g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
@@ -672,7 +672,7 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str, labels: l
     sh = (p[side + 4].x * W, p[side + 4].y * H)                           # 7->11, 8->12 (same side shoulder)
     d = ImageDraw.Draw(pic)
     col = (80, 224, 112) if good else (240, 64, 64)
-    sh = (sh[0], sh[1] - 0.22 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
+    sh = (sh[0], sh[1] - 0.16 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
     if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
         x0 = (ear[0] + sh[0]) / 2
         ear, sh = (x0, ear[1]), (x0, sh[1])
@@ -814,14 +814,22 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     right_dur = min(4.0, max(2.5, 0.6 * (b1 - b0)))   # the correct form on screen while she gives the cue
     segs = [
         {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": (ta1 - ta0) * 0.55, "audio": got["a"][0],
-         "audio_ss": ta0, "zoom": (1.0, 1.03)},
+         "audio_ss": ta0, "zoom": (1.0, 1.06)},
         {"name": "talk a close", "clip": got["a"][0], "ss": ta0 + (ta1 - ta0) * 0.55, "dur": (ta1 - ta0) * 0.45,
          "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.25, 1.28)},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
-         "audio": got["b"][0], "audio_ss": tb0 + right_dur, "zoom": (1.12, 1.16)},
+         "audio": got["b"][0], "audio_ss": tb0 + right_dur, "zoom": (1.08, 1.12)},
     ]
+    # cut to a tight shot on her face for the closing ask, so the outro isn't one static shot (reviewer, Dec 4)
+    t3 = segs[3]
+    try_t = next((w0 for w0, _, w in got["b"][2] if w.lower().strip(".,!?") == "try"), None)
+    cut = try_t - 0.05 if try_t is not None and t3["ss"] + 0.8 < try_t - 0.05 < tb1 - 0.8 else t3["ss"] + t3["dur"] / 2
+    if t3["dur"] >= 1.6:
+        segs.append({"name": "talk b close", "clip": t3["clip"], "ss": cut, "dur": t3["ss"] + t3["dur"] - cut,
+                     "audio": t3["clip"], "audio_ss": cut, "zoom": (1.3, 1.34)})
+        t3["dur"] = cut - t3["ss"]
     t = 0.0
     for s in segs:
         s["start"] = t
