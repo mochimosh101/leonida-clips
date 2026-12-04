@@ -3,8 +3,10 @@ name: Barry replies to comments (Spawn Point)
 on:
   schedule:
     # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
-    # Reads new comments a few times a day; config.roblox.yaml caps replies per day and skips anything sketchy.
-    - cron: "17 17,21,1,4 * * *"
+    # Mochi 2026-12-04: replies were ~7 hours late because GitHub's timer rarely fires here. Now each run keeps
+    # watching for ~5.5 hours (a check every 5 minutes), then starts the next run itself, so Barry answers
+    # within minutes around the clock. The timer below only restarts the chain if it ever stops.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: barry-comments
@@ -26,7 +29,7 @@ concurrency:
 jobs:
   reply:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
         with:
@@ -40,7 +43,7 @@ jobs:
       - name: Install Python deps
         run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23"
 
-      - name: Read comments and reply as Barry
+      - name: Watch comments and reply as Barry (every 5 minutes for ~5.5 hours)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
@@ -50,16 +53,26 @@ jobs:
           if [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
             echo "Roblox channel not connected yet. Skipping."; exit 0
           fi
-          python -m autoclip.comments --config config.roblox.yaml ${{ inputs.dry_run && '--dry-run' || '' }} \
-            || echo "::warning title=Barry comments::reply run hit an error; will try again next run"
-
-      - name: Save reply log
-        if: ${{ !inputs.dry_run }}
-        run: |
-          [ -f state/comments-roblox.json ] || exit 0
           git config user.name "leonida-clips-bot"
           git config user.email "leonida-clips-bot@users.noreply.github.com"
-          git add state/comments-roblox.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Barry comment replies log [skip ci]"
-          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done || true
+          end=$(( $(date +%s) + ${{ inputs.dry_run && '60' || '19800' }} ))
+          while :; do
+            git pull -q --rebase origin main || true
+            python -m autoclip.comments --config config.roblox.yaml ${{ inputs.dry_run && '--dry-run' || '' }} \
+              || echo "::warning title=Barry comments::reply run hit an error; trying again in 5 minutes"
+            if [ "${{ inputs.dry_run }}" != "true" ] && [ -f state/comments-roblox.json ]; then
+              git add state/comments-roblox.json
+              if ! git diff --cached --quiet; then
+                git commit -qm "Barry comment replies log [skip ci]"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done || true
+              fi
+            fi
+            [ $(date +%s) -ge $end ] && break
+            sleep 300
+          done
+
+      - name: Start the next watch
+        if: ${{ !inputs.dry_run && always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run barry-comments.yml --ref main -R ${{ github.repository }} || true

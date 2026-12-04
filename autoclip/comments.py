@@ -86,7 +86,12 @@ def main() -> int:
         top = th["snippet"]["topLevelComment"]
         sn = top["snippet"]
         cid = top["id"]
-        if cid in state["replied"] or cid in state["skipped"]:
+        if cid in state["replied"]:
+            fu = _follow_up(th, my_id, state, cutoff)
+            if fu:
+                fresh.append(fu)
+            continue
+        if cid in state["skipped"]:
             continue
         if sn.get("authorChannelId", {}).get("value") == my_id:
             continue
@@ -101,7 +106,7 @@ def main() -> int:
         if LINK.search(text) or len(text.strip()) < 2:
             state["skipped"][cid] = {"at": today, "why": "link or empty"}
             continue
-        fresh.append({"id": cid, "video": sn.get("videoId"), "author": sn.get("authorDisplayName", ""),
+        fresh.append({"id": cid, "parent": cid, "video": sn.get("videoId"), "author": sn.get("authorDisplayName", ""),
                       "text": text[:500], "likes": sn.get("likeCount", 0)})
     if not fresh:
         print("no new comments to answer")
@@ -115,14 +120,21 @@ def main() -> int:
     fresh = fresh[: max(left * 2, 5)]
 
     import anthropic
-    listing = "\n".join(f'[{c["id"]}] on "{titles.get(c["video"], "?")}" from {c["author"]}: {c["text"]}' for c in fresh)
+    listing = "\n".join(f'[{c["id"]}] on "{titles.get(c["video"], "?")}" from {c["author"]}: {c["text"]}'
+                        + (f'  (this is a follow-up to your earlier reply: "{c["context"]}")' if c.get("context") else "")
+                        for c in fresh)
     prompt = (
         f"You answer YouTube comments for the channel {cfg.get('channel_title', '')} as its host. The host's "
         f"character and voice:\n{cc.get('persona') or cfg.get('writer_system', '')}\n\n"
         "Decide for EACH comment whether to reply. Skip (reply=false) anything that is spam, a link, self-promo, "
-        "a request for robux/money/giveaways/collabs, hateful, sexual, creepy, mean-spirited bait, political, "
+        "a request for robux/money/collabs, hateful, sexual, creepy, mean-spirited bait, political, "
         "someone sharing personal info (age, school, address, socials), someone who seems to be a young child, "
         "or anything you're not sure about. Skip plain emoji-only comments unless a tiny in-character reply fits.\n"
+        + (f"There is a giveaway running ({(cfg.get('giveaway') or {}).get('prize', '')}). If someone asks about it, "
+           "reply briefly that the rules are in the video description; never pick, promise or hint at winners, "
+           "and never ask anyone to message you anywhere.\n" if (cfg.get("giveaway") or {}).get("start") else "")
+        + "For a follow-up to your earlier reply, answer naturally as a short back-and-forth; skip it if the "
+        "conversation has run its course (a plain 'lol' or 'ok' doesn't need an answer).\n"
         "Reply rules: in character, 1-2 short sentences (max 200 characters), answer what they actually said, "
         "warm and funny, never rude to the viewer, no links, never ask for personal info, never promise "
         "anything, no hashtags, and at most one in three replies may tease the next episode. Never claim to "
@@ -147,7 +159,8 @@ def main() -> int:
         print(f"reply {d.id}: {by_id[d.id]['text'][:60]!r} -> {txt!r}")
         if not args.dry_run:
             try:
-                yt.comments().insert(part="snippet", body={"snippet": {"parentId": d.id, "textOriginal": txt}}).execute()
+                yt.comments().insert(part="snippet", body={"snippet": {"parentId": by_id[d.id]["parent"],
+                                                                        "textOriginal": txt}}).execute()
             except HttpError as e:
                 if e.status_code in (401, 403):
                     print("the channel's YouTube sign-in can't post replies yet (needs the comment permission); "
@@ -162,6 +175,33 @@ def main() -> int:
     print(f"{sent} replies {'drafted' if args.dry_run else 'posted'}")
     _save(state_path, state)
     return 0
+
+
+def _follow_up(th, my_id, state, cutoff):
+    """A viewer's newest reply in a thread Barry already answered, if it came after Barry's last reply.
+    Barry answers at most 2 follow-ups per thread so it never turns into an endless chat."""
+    reps = sorted((th.get("replies") or {}).get("comments", []), key=lambda r: r["snippet"]["publishedAt"])
+    mine = [r for r in reps if r["snippet"].get("authorChannelId", {}).get("value") == my_id]
+    if not mine or len(mine) > 2:
+        return None
+    last_mine = mine[-1]["snippet"]["publishedAt"]
+    later = [r for r in reps if r["snippet"]["publishedAt"] > last_mine
+             and r["snippet"].get("authorChannelId", {}).get("value") != my_id]
+    if not later:
+        return None
+    r = later[-1]
+    sn = r["snippet"]
+    if r["id"] in state["replied"] or r["id"] in state["skipped"]:
+        return None
+    if dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")) < cutoff:
+        return None
+    text = sn.get("textOriginal") or sn.get("textDisplay") or ""
+    if LINK.search(text) or len(text.strip()) < 2:
+        state["skipped"][r["id"]] = {"at": sn["publishedAt"][:10], "why": "link or empty"}
+        return None
+    return {"id": r["id"], "parent": th["id"], "video": th["snippet"].get("videoId"),
+            "author": sn.get("authorDisplayName", ""), "text": text[:500], "likes": sn.get("likeCount", 0),
+            "context": (mine[-1]["snippet"].get("textOriginal") or "")[:200]}
 
 
 def _save(path, state):
