@@ -133,8 +133,6 @@ def _backboard(k, t, draw):
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
-    if t > 0.2:
-        _confetti(d, t)
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -161,7 +159,7 @@ def _overlay(frame, t, g, words, draw):
     lines = o["lines_at"]
     if not lines:
         return
-    kp = _pop(t, lines[0][1] - 0.1)
+    kp = _pop(t, 0.5)
     if kp < 0.15:
         return
     sizes = [52, 46, 36][:len(lines)] + [36] * max(0, len(lines) - 3)
@@ -170,10 +168,7 @@ def _overlay(frame, t, g, words, draw):
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
     pw = max(widths) + 70
     # the panel grows as each line arrives, so it never shows empty space
-    ph = 30
-    for (txt, at), sz in zip(lines, sizes):
-        ph += int(sz * 1.45) * max(0.0, min(1.0, (t - at + 0.12) / 0.18))
-    ph = max(ph, 30 + int(sizes[0] * 1.45) * min(1.0, kp))
+    ph = 30 + sum(int(sz * 1.45) for sz in sizes)
     top = 646
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
@@ -186,7 +181,7 @@ def _overlay(frame, t, g, words, draw):
         return
     y = top + 15
     for (txt, at), fo, sz, col in zip(lines, fonts, sizes, colors + [colors[-1]] * 9):
-        a = max(0.0, min(1.0, (t - at - 0.04) / 0.18))
+        a = 1.0
         y += int(sz * 1.45) // 2
         if a > 0:
             c = tuple(int(255 + (cc - 255) * a) for cc in col)
