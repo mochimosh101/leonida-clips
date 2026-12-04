@@ -29,6 +29,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           OUTRO_KEEP=out/parts python -m autoclip.outro --out out/giveaway-card.mp4
+          git fetch -q origin previews/sample && git show FETCH_HEAD:sample.mp4 > /tmp/sample.mp4
+          python - <<'PY'
+          import yaml, shutil, datetime as dt
+          from autoclip import outro
+          cfg = yaml.safe_load(open("config.roblox.yaml"))
+          cfg["giveaway"]["start"] = "2026-01-01T00:00:00Z"
+          shutil.copy("out/giveaway-card.mp4", outro.card_path(cfg))
+          print(outro.maybe_append("/tmp/sample.mp4", cfg))
+          PY
+          cp /tmp/sample-gw.mp4 out/sample-with-card.mp4
+          python -m autoclip.visual_qa out/sample-with-card.mp4 "animated Roblox-style comedy skit with speech bubbles, ending with a giveaway end card" | tee out/review-full.txt || true
           python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" | tee out/review.txt || true
       - name: Publish preview to a side branch (artifacts can't be downloaded from the agent)
         run: |

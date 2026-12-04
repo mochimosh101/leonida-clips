@@ -159,7 +159,7 @@ def _overlay(frame, t, g, words, draw):
     lines = o["lines_at"]
     if not lines:
         return
-    kp = _pop(t, 0.5)
+    kp = _pop(t, 0.2)
     if kp < 0.15:
         return
     sizes = [52, 46, 36][:len(lines)] + [36] * max(0, len(lines) - 3)
