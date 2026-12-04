@@ -812,7 +812,8 @@ REVIEW_RULES = (
     "- the photo doesn't clearly show correct form of the named move, matching her cue\n"
     "- the camera framing is suggestive or lingers on her body\n"
     "- the top panel covers her face or head\n"
-    "Score 9-10 only if it looks like a real, polished fitness creator's Short."
+    "Score 9-10 only if it looks like a real, polished fitness creator's Short. If you score it below 9, always "
+    "list, as problems, the specific things that keep it from a 9 (even if nothing is broken), so they can be fixed."
 )
 
 
