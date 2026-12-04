@@ -135,7 +135,13 @@ def _overlay(frame, t, g, words, draw):
     d = ImageDraw.Draw(frame)
     # soft focus on the shelves around the board so nothing pokes out at its edges
     zone = (90, 200, 910, 990)
-    frame.paste(frame.crop(zone).filter(ImageFilter.GaussianBlur(5)), zone[:2])
+    soft = frame.crop(zone).filter(ImageFilter.GaussianBlur(9))
+    soft = Image.blend(soft, Image.new("RGBA", soft.size, (40, 26, 16, 255)), 0.22)
+    if "feather" not in _BOARD:
+        fm = Image.new("L", soft.size, 0)
+        ImageDraw.Draw(fm).rounded_rectangle((40, 40, soft.width - 40, soft.height - 40), 60, fill=255)
+        _BOARD["feather"] = fm.filter(ImageFilter.GaussianBlur(30))
+    frame.paste(soft, zone[:2], _BOARD["feather"])
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -157,13 +163,13 @@ def _overlay(frame, t, g, words, draw):
         title = o.get("title", "GIVEAWAY!")
         d.text((cx + 5, 344), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
         d.text((cx, 339), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 528 + 10 * math.sin(t * 2.4), 0.80 * kc * (1 + 0.04 * math.sin(t * 4.1)), draw,
+    _card(d, frame, cx, 528 + 10 * math.sin(t * 2.4), 0.80 * kc * (1 + 0.04 * math.sin(t * 4.1) + 0.14 * max(0.0, 1 - abs(t - 2.2) / 0.25)), draw,
           shine=(t - 0.9) % 2.6, tilt=-6 + 5 * math.sin(t * 1.9))
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
         return
-    kp = _pop(t, 0.2)
+    kp = 1.0 if t >= 0.12 else 0.0     # the details arrive with the board, never as an empty box
     if kp < 0.15:
         return
     sizes = [52, 46, 40][:len(lines)] + [40] * max(0, len(lines) - 3)
@@ -239,7 +245,8 @@ def build(cfg: dict, out: str) -> str:
                 p = anim.pose(t, 3, speaking, env_v, beat, action, at, "happy")
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
-                sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 28), min(sm["arm_r"], 28)
+                if True:
+                    sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 28), min(sm["arm_r"], 28)
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
