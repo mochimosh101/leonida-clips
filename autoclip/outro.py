@@ -95,7 +95,7 @@ _BOARD = {}
 def _backboard(k, t, draw):
     """Rounded blue gradient board with slowly turning light rays (cached base, rays redrawn)."""
     from PIL import Image, ImageDraw, ImageFilter
-    x0, y0, x1, y1 = 150, 240, 850, 912
+    x0, y0, x1, y1 = 150, 262, 850, 934
     w, h = x1 - x0, y1 - y0
     if "base" not in _BOARD:
         grad = Image.new("RGBA", (w, h))
@@ -133,6 +133,9 @@ def _backboard(k, t, draw):
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
+    # soft focus on the shelves around the board so nothing pokes out at its edges
+    zone = (90, 200, 910, 990)
+    frame.paste(frame.crop(zone).filter(ImageFilter.GaussianBlur(5)), zone[:2])
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -141,10 +144,10 @@ def _overlay(frame, t, g, words, draw):
     o = g["outro"]
     cx = draw.SAFE_CX
     # soft glow behind the card
-    kc = _pop(t, 0.35)
+    kc = _pop(t, 0.05, 0.2)
     if kc > 0.15:
         glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((cx - 230 * kc, 506 - 135 * kc, cx + 230 * kc, 506 + 135 * kc), fill=(255, 230, 120, 120))
+        ImageDraw.Draw(glow).ellipse((cx - 260 * kc, 528 - 150 * kc, cx + 260 * kc, 528 + 150 * kc), fill=(255, 230, 120, 120))
         frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
     # title with a drop shadow
     k = _pop(t, 0.0)
@@ -152,9 +155,9 @@ def _overlay(frame, t, g, words, draw):
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
         f = draw.font(int(92 * k))
         title = o.get("title", "GIVEAWAY!")
-        d.text((cx + 5, 322), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-        d.text((cx, 317), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 506 + 12 * math.sin(t * 2.4), 0.70 * kc * (1 + 0.05 * math.sin(t * 4.1)), draw,
+        d.text((cx + 5, 344), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        d.text((cx, 339), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 528 + 10 * math.sin(t * 2.4), 0.80 * kc * (1 + 0.04 * math.sin(t * 4.1)), draw,
           shine=(t - 0.9) % 2.6, tilt=-6 + 5 * math.sin(t * 1.9))
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
@@ -170,7 +173,7 @@ def _overlay(frame, t, g, words, draw):
     pw = max(widths) + 70
     # the panel grows as each line arrives, so it never shows empty space
     ph = 30 + sum(int(sz * 1.45) for sz in sizes)
-    top = 646
+    top = 670
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
     pd.rounded_rectangle((8, 12, pw + 8, ph + 12), 30, fill=(0, 0, 0, 70))
