@@ -75,7 +75,7 @@ def _confetti(d, t):
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
     for _ in range(46):
         x0, sp, ph = rnd.uniform(140, 860), rnd.uniform(160, 300), rnd.uniform(0, 1400)
-        y = 200 + (ph + t * sp) % 1300
+        y = 200 + (ph + t * sp) % 660          # stays above Barry's head
         x = x0 + 18 * math.sin(t * 2 + ph)
         a = t * 4 + ph
         w, h = 14 * abs(math.cos(a)) + 3, 9
@@ -83,34 +83,56 @@ def _confetti(d, t):
 
 
 def _overlay(frame, t, g, words, draw):
-    from PIL import ImageDraw
+    from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
     if t > 0.2:
         _confetti(d, t)
     o = g["outro"]
     cx = draw.SAFE_CX
-    # title pill
+    # soft glow behind the card
+    kc = _pop(t, 0.35)
+    if kc > 0.15:
+        glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((cx - 250 * kc, 478 - 150 * kc, cx + 250 * kc, 478 + 150 * kc), fill=(255, 230, 120, 120))
+        frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+    # title with a drop shadow
     k = _pop(t, 0.0)
     if k > 0.15:
-        f = draw.font(int(104 * k))
-        d.text((cx, 310), o.get("title", "GIVEAWAY!"), font=f, fill=(255, 214, 40), anchor="mm",
-               stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 520, _pop(t, 0.35), draw)
-    # detail lines appear as Barry reaches them
-    y = 735
-    for i, (txt, at) in enumerate(o["lines_at"]):
-        k = _pop(t, at)
-        if k < 0.15:
-            continue
-        size = 46 if i < len(o["lines_at"]) - 1 else 38
-        f = draw.font(int(size * k))
-        tw = d.textlength(txt, font=f)
-        pad = 22
-        box = (cx - tw / 2 - pad, y - size * 0.75, cx + tw / 2 + pad, y + size * 0.75)
-        fill = (46, 125, 220) if i < len(o["lines_at"]) - 1 else (255, 255, 255)
-        d.rounded_rectangle(box, 18, fill=fill, outline=(17, 17, 17), width=5)
-        d.text((cx, y), txt, font=f, fill=(255, 255, 255) if fill != (255, 255, 255) else (17, 17, 17), anchor="mm")
-        y += int(size * 1.75)
+        f = draw.font(int(108 * k))
+        title = o.get("title", "GIVEAWAY!")
+        d.text((cx + 6, 291), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+        d.text((cx, 285), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 478, 0.8 * kc, draw)
+    # one panel holds the details; each line fades in as Barry says it
+    lines = o["lines_at"]
+    if not lines:
+        return
+    kp = _pop(t, lines[0][1] - 0.1)
+    if kp < 0.15:
+        return
+    sizes = [52, 46, 36][:len(lines)] + [36] * max(0, len(lines) - 3)
+    colors = [(46, 125, 220), (30, 30, 36), (110, 110, 120)]
+    fonts = [draw.font(sz) for sz in sizes]
+    widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
+    pw, ph = max(widths) + 70, sum(int(sz * 1.45) for sz in sizes) + 30
+    top = 640
+    panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panel)
+    pd.rounded_rectangle((8, 12, pw + 8, ph + 12), 30, fill=(0, 0, 0, 70))
+    pd.rounded_rectangle((0, 0, pw, ph), 30, fill=(255, 255, 255, 238), outline=(17, 17, 17), width=6)
+    if kp != 1:
+        panel = panel.resize((max(1, int(panel.width * kp)), max(1, int(panel.height * kp))))
+    frame.alpha_composite(panel, (int(cx - panel.width / 2 + 4), int(top + (ph - panel.height) / 2)))
+    if kp < 0.95:
+        return
+    y = top + 15
+    for (txt, at), fo, sz, col in zip(lines, fonts, sizes, colors + [colors[-1]] * 9):
+        a = max(0.0, min(1.0, (t - at) / 0.2))
+        y += int(sz * 1.45) // 2
+        if a > 0:
+            c = tuple(int(255 + (cc - 255) * a) for cc in col)
+            d.text((cx, y), txt, font=fo, fill=c, anchor="mm")
+        y += int(sz * 1.45) - int(sz * 1.45) // 2
 
 
 def build(cfg: dict, out: str) -> str:
@@ -174,6 +196,14 @@ def build(cfg: dict, out: str) -> str:
             shutil.copy(scene, keep)
             shutil.copy(mp3, keep)
             json.dump({"words": words, "lines_at": lines_at, "lead": lead}, open(os.path.join(keep, "meta.json"), "w"))
+        compose(scene, mp3, words, lead, g, out)
+    return out
+
+
+def compose(scene, mp3, words, lead, g, out):
+    """Draw the giveaway text over the rendered 3D scene and add Barry's voice."""
+    from skits import anim, draw
+    with tempfile.TemporaryDirectory() as work:
         from PIL import Image
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
@@ -182,7 +212,7 @@ def build(cfg: dict, out: str) -> str:
                                 "-r", str(anim.FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                                 "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
         size = draw.W * draw.H * 3
-        for i in range(n):
+        for i in range(100000):
             raw = dec.stdout.read(size)
             if len(raw) < size:
                 break
@@ -198,7 +228,7 @@ def build(cfg: dict, out: str) -> str:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", mp3, "-i", pop,
                         "-filter_complex", f"[1:a]adelay={int(lead*1000)}:all=1,volume=1.6[v];[2:a]volume=0.8[p];"
-                        "[v][p]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo[a]",
+                        "[v][p]amix=inputs=2:normalize=0,apad,aformat=sample_rates=44100:channel_layouts=stereo[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
                        check=True)
     return out
