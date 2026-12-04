@@ -62,7 +62,7 @@ def _card(d, im, cx, cy, s, draw, shine=-1.0, tilt=-6.0):
     f = draw.font(max(8, int(118 * s)))
     cd.text((14 + int(w * 0.36), 14 + int(h * 0.44)), "$15", font=f, fill=(255, 214, 40), anchor="mm",
             stroke_width=max(1, int(6 * s)), stroke_fill=(17, 17, 17))
-    f2 = draw.font(max(8, int(34 * s)))
+    f2 = draw.font(max(8, int(46 * s)))
     cd.text((14 + int(w * 0.36), 14 + int(h * 0.80)), "GIFT CARD", font=f2, fill=(255, 255, 255), anchor="mm")
     if 0 <= shine < 0.6:                       # a glint sweeps across the card now and then
         band = Image.new("RGBA", c.size, (0, 0, 0, 0))
@@ -90,6 +90,41 @@ def _confetti(d, t):
 
 
 _BOARD = {}
+
+
+def _bunting(frame, t):
+    """Party flags strung along the counter front (fills the empty counter and keeps a little motion)."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(frame)
+    cols = [(232, 52, 60), (255, 214, 40), (46, 125, 220), (80, 200, 120), (255, 140, 30)]
+    for row, (y0, sag, n) in enumerate(((1585, 70, 9), (1700, 60, 8))):
+        pts = []
+        for i in range(n + 1):
+            x = 20 + i * (1040 / n)
+            u = i / n
+            pts.append((x, y0 + sag * 4 * u * (1 - u) + 6 * math.sin(t * 2.2 + row)))
+        d.line(pts, fill=(250, 240, 220), width=5, joint="curve")
+        for i in range(n):
+            (xa, ya), (xb, yb) = pts[i], pts[i + 1]
+            for j in (0.25, 0.75):
+                x, y = xa + (xb - xa) * j, ya + (yb - ya) * j
+                sw = 8 * math.sin(t * 3.1 + i * 1.3 + j * 4 + row)
+                d.polygon([(x - 26, y), (x + 26, y), (x + sw, y + 62)], fill=cols[(i * 2 + int(j * 2) + row) % len(cols)],
+                          outline=(17, 17, 17), width=3)
+
+
+def _sparkles(frame, t, cx, cy):
+    """Little four-point stars that twinkle around the gift card."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(frame)
+    for i, (dx, dy, ph) in enumerate(((-250, -80, 0.0), (240, -110, 0.9), (265, 70, 1.7), (-235, 95, 2.4), (0, -150, 3.1))):
+        k = max(0.0, math.sin(t * 2.6 + ph))
+        if k < 0.1:
+            continue
+        r, x, y = 26 * k, cx + dx, cy + dy
+        d.polygon([(x, y - r), (x + r * 0.28, y - r * 0.28), (x + r, y), (x + r * 0.28, y + r * 0.28),
+                   (x, y + r), (x - r * 0.28, y + r * 0.28), (x - r, y), (x - r * 0.28, y - r * 0.28)],
+                  fill=(255, 245, 190), outline=(17, 17, 17), width=2)
 
 
 def _backboard(k, t, draw):
@@ -133,15 +168,18 @@ def _backboard(k, t, draw):
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
-    # soft focus on the shelves around the board so nothing pokes out at its edges
-    zone = (90, 200, 910, 990)
-    soft = frame.crop(zone).filter(ImageFilter.GaussianBlur(9))
-    soft = Image.blend(soft, Image.new("RGBA", soft.size, (40, 26, 16, 255)), 0.22)
+    # the whole shelf wall above Barry's head goes soft and a little darker, so no prop competes with the board
+    zone = (0, 0, draw.W, 1010)
+    soft = frame.crop(zone).filter(ImageFilter.GaussianBlur(14))
+    soft = Image.blend(soft, Image.new("RGBA", soft.size, (40, 26, 16, 255)), 0.30)
     if "feather" not in _BOARD:
-        fm = Image.new("L", soft.size, 0)
-        ImageDraw.Draw(fm).rounded_rectangle((40, 40, soft.width - 40, soft.height - 40), 60, fill=255)
-        _BOARD["feather"] = fm.filter(ImageFilter.GaussianBlur(30))
+        fm = Image.new("L", soft.size, 255)
+        fd = ImageDraw.Draw(fm)
+        for yy in range(soft.height - 70, soft.height):
+            fd.line((0, yy, soft.width, yy), fill=int(255 * (soft.height - yy) / 70))
+        _BOARD["feather"] = fm
     frame.paste(soft, zone[:2], _BOARD["feather"])
+    _bunting(frame, t)
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -165,6 +203,8 @@ def _overlay(frame, t, g, words, draw):
         d.text((cx, 339), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
     _card(d, frame, cx, 528 + 10 * math.sin(t * 2.4), 0.80 * kc * (1 + 0.04 * math.sin(t * 4.1) + 0.14 * max(0.0, 1 - abs(t - 2.2) / 0.25)), draw,
           shine=(t - 0.9) % 2.6, tilt=-6 + 5 * math.sin(t * 1.9))
+    if kc > 0.9:
+        _sparkles(frame, t, cx, 528)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -190,8 +230,11 @@ def _overlay(frame, t, g, words, draw):
     if kp < 0.95:
         return
     y = top + 15
-    for (txt, at), fo, sz, col in zip(lines, fonts, sizes, colors + [colors[-1]] * 9):
+    for li, ((txt, at), fo, sz, col) in enumerate(zip(lines, fonts, sizes, colors + [colors[-1]] * 9)):
         a = 1.0
+        if li == 0:     # the call to action gently pulses (and bumps when Barry says it)
+            puls = 1 + 0.05 * math.sin(t * 4.2) + 0.10 * max(0.0, 1 - abs(t - at) / 0.25)
+            fo = draw.font(int(sz * puls))
         y += int(sz * 1.45) // 2
         if a > 0:
             c = tuple(int(255 + (cc - 255) * a) for cc in col)
@@ -246,7 +289,7 @@ def build(cfg: dict, out: str) -> str:
                 keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
                 if True:
-                    sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 28), min(sm["arm_r"], 28)
+                    sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 7), min(sm["arm_r"], 7)
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,

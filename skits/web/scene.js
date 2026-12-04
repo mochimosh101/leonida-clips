@@ -403,8 +403,8 @@ function buildSet(name) {
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
     // wrapped gifts on the counter (shown only when a frame asks for them, e.g. the giveaway end card)
     const gifts = new THREE.Group(); gifts.name = "shop_gifts"; gifts.visible = false;
-    for (const [x, sz, col, rib] of [[-3.7, 1.15, [232, 52, 60], [255, 214, 40]], [-2.75, 0.75, [46, 125, 220], [255, 255, 255]],
-                                    [1.15, 0.9, [80, 190, 110], [232, 52, 60]], [1.95, 0.6, [255, 190, 40], [46, 125, 220]]]) {
+    for (const [x, sz, col, rib] of [[-3.95, 1.0, [232, 52, 60], [255, 214, 40]], [-2.6, 1.15, [46, 125, 220], [255, 255, 255]],
+                                    [0.2, 1.15, [80, 190, 110], [232, 52, 60]], [1.35, 0.75, [255, 190, 40], [46, 125, 220]]]) {
       const b = block(sz, sz, sz, col, 0.08); b.position.set(x, 2.87 + sz / 2, -3.1); gifts.add(b);
       const r1 = block(sz + 0.04, sz + 0.04, sz * 0.2, rib, 0.02); r1.position.copy(b.position); gifts.add(r1);
       const r2 = block(sz * 0.2, sz + 0.04, sz + 0.04, rib, 0.02); r2.position.copy(b.position); gifts.add(r2);
