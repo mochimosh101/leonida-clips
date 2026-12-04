@@ -78,7 +78,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             "- it looks cheap or amateur overall\n"
             "Score honestly: 9-10 means it looks like a polished, professional animated Short with zero visible problems.\n"
             f"{extra_rules}\n"
-            "List each concrete problem with its frame time. Background props partly behind the red areas are fine.")})
+            "List each concrete problem with its frame time. Not problems: background props, hands, arms or feet reaching into the red areas, as long as every face and all text stay clear. Judge the whole video as a viewer would.")})
         import anthropic
         resp = anthropic.Anthropic().messages.parse(
             model=model, max_tokens=4000, output_config={"effort": "medium"},
