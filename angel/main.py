@@ -184,10 +184,12 @@ def video_prompt(e: dict, k: str) -> str:
     ep = ep_of(e)
     _, cam = setting(e)
     if k == "a":
-        action = (f"She demonstrates a {ep.move.lower()} the common WRONG way: {ep.mistake}. After a couple of slow "
-                  f"reps she pauses, looks into the camera and says, calm and a little teasing: \"{ep.hook}\"")
+        action = (f"She does ONE slow {ep.move.lower()} the common WRONG way, clearly exaggerated so the mistake is "
+                  f"obvious at a glance: {ep.mistake}. She holds the wrong position for two seconds, then comes back up, "
+                  f"looks into the camera and says, calm and a little teasing: \"{ep.hook}\"")
     else:
-        action = (f"She demonstrates a {ep.move.lower()} the RIGHT way, slowly and clearly: {ep.fix}. Then she looks "
+        action = (f"She does ONE slow, controlled {ep.move.lower()} with perfect form, clearly different from the "
+                  f"common mistake: {ep.fix}. She holds the correct position for two seconds, then comes back up, looks "
                   f"into the camera and says, calm and confident with a small smile: \"{ep.cue}\"")
     return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, hair stays light ash-blonde the whole time. {action} Natural realistic human "
             "motion and anatomy, steady breathing, no sudden moves, no camera cuts. She speaks clear American "
@@ -369,18 +371,28 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
         f"Style: Word,Montserrat Black,62,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1",
-        f"Style: Banner,Montserrat Black,66,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
-        f"Style: Fix,Montserrat Black,58,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
+        f"Style: Banner,Montserrat Black,66,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
+        f"Style: Fix,Montserrat Black,58,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     a, b = segs
     # Two clean overlays only (Mochi hates clutter): the hook during the mistake, the fix during the fix.
     # Both sit in the top band (y 250+) in a dark box so they stay readable over any background; the
     # generated picture leaves space above her head for them.
-    ev = [f"Dialogue: 2,{_ts(0)},{_ts(a['dur'])},Banner,,0,0,0,,{{\\pos(540,236)\\fad(0,200)\\fscx106\\fscy106"
-          f"\\t(0,150,\\fscx100\\fscy100)}}{_wrap_lines(_esc(ep.on_screen_hook.upper()), 22)}"]
-    ev.append(f"Dialogue: 2,{_ts(b['start'])},{_ts(dur)},Fix,,0,0,0,,{{\\pos(540,236)\\fad(150,0)}}"
-              f"{_wrap_lines('THE FIX: ' + _esc(ep.fix_text.upper()), 24)}")
+    def panel(t0: float, t1: float, text: str, style: str, size: int, accent: str = "") -> list[str]:
+        """One even-width dark panel (drawn shape) with centered text on top: no ragged per-line boxes."""
+        n = text.count("\\N") + 1
+        h = int(n * size * 1.18 + 34)
+        box = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos(140,226)\\bord0\\shad0"
+               f"\\1c&H141414&\\1a&H38&\\p1}}m 0 0 l 800 0 l 800 {h} l 0 {h}{{\\p0}}")
+        bar = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos(140,226)\\bord0\\shad0"
+               f"\\1c{accent or '&HB469FF&'}\\p1}}m 0 0 l 10 0 l 10 {h} l 0 {h}{{\\p0}}")
+        txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos(545,{226 + 17})\\fad(120,0)}}{text}")
+        return [box, bar, txt]
+
+    ev = panel(0, a["dur"], _wrap_lines(_esc(ep.on_screen_hook.upper()), 20), "Banner", 66)
+    ev += panel(b["start"], dur, "{\\c&H50E070&}THE FIX{\\c&HFFFFFF&}\\N" + _wrap_lines(_esc(ep.fix_text.upper()), 22),
+                "Fix", 58, accent="&H50E070&")
     for s in segs:
         words = s["words"]
         # short phrases (max 3 words / 16 characters) read better than single flashing words
@@ -393,12 +405,20 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
             cur.append((x, y, w))
         if cur:
             groups.append(cur)
+        merged = []
+        for g in groups:      # fold a lone trailing word ("TOE.", "LATER.") into the phrase before it
+            if merged and len(g) == 1 and len(merged[-1]) < 4 and \
+                    len(" ".join(c[2] for c in merged[-1] + g)) <= 22:
+                merged[-1] = merged[-1] + g
+            else:
+                merged.append(g)
+        groups = merged
         for gi, g in enumerate(groups):
             nxt = groups[gi + 1][0][0] if gi + 1 < len(groups) else g[-1][1] + 0.5
             st, en = s["start"] + g[0][0], s["start"] + min(max(g[-1][1], nxt), s["dur"])
             txt = " ".join(_esc(w).upper() for _, _, w in g)
             ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},Word,,0,0,0,,"
-                      f"{{\\pos(540,1330)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+                      f"{{\\pos(540,1300)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -483,7 +503,7 @@ REVIEW_RULES = (
     "- her face or outfit clearly changes between the first and second half\n"
     "- the move shown doesn't match the topic, or the 'fix' half doesn't look like better form than the first half\n"
     "- the camera framing is suggestive or lingers on her body instead of showing the whole movement\n"
-    "- the hook banner, the green 'THE FIX' chip or the captions overlap each other or cover her face\n"
+    "- the top panel or the captions overlap each other or cover her face\n"
     "Score 9-10 only if it looks like a real, polished fitness creator's Short."
 )
 
