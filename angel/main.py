@@ -590,7 +590,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
         "MarginR, MarginV, Encoding",
         f"Style: Banner,Montserrat Black,78,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
         f"Style: Fix,Montserrat Black,68,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
-        f"Style: Cap,Montserrat Black,70,{WHITE},{WHITE},&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,0,0,0,1",
+        f"Style: Cap,Montserrat Black,66,{WHITE},{WHITE},&H00000000,&H40141414,-1,0,0,0,100,100,0,0,4,14,0,2,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
 
@@ -607,7 +607,8 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
         txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos({W // 2 + 5},{PANEL_Y + 18})\\fad(120,0)}}{text}")
         return [box, bar, txt]
 
-    talk_a, right, _talk_b = segs
+    talk_a = {"dur": segs[0]["dur"] + segs[1]["dur"]}       # wide + close shot of the hook
+    right, _talk_b = segs[2], segs[3]
     hook = _wrap_lines(_esc(ep.on_screen_hook.upper()), 20)
     ev = panel(0, talk_a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     green = "&H50E070&"
@@ -620,8 +621,8 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
         ev += panel(cta, dur, "TRY IT TODAY", "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
     # word captions like every talking-head creator: 2-3 words at a time, low on her torso, inside the safe area
     # (bottom of the text at y 1330, above YouTube's title block), the current word in warm yellow (pink vanished on her pink top)
-    for words, group_end in zip(caps, (segs[0]["dur"], dur)):
-        g0 = 0.0 if group_end == segs[0]["dur"] else segs[0]["dur"]     # no caption gap at the cut
+    for words, group_end in zip(caps, (talk_a["dur"], dur)):
+        g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
             chunk = words[i:i + 3]
             c0 = g0 if i == 0 else chunk[0][0]
@@ -784,8 +785,10 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     tb0, tb1 = max(0.0, b0 - 0.25), min(clen_b, b1 + 0.9)
     right_dur = min(4.0, max(2.5, 0.6 * (b1 - b0)))   # the correct form on screen while she gives the cue
     segs = [
-        {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": ta1 - ta0, "audio": got["a"][0], "audio_ss": ta0,
-         "zoom": (1.0, 1.05)},
+        {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": (ta1 - ta0) * 0.55, "audio": got["a"][0],
+         "audio_ss": ta0, "zoom": (1.0, 1.03)},
+        {"name": "talk a close", "clip": got["a"][0], "ss": ta0 + (ta1 - ta0) * 0.55, "dur": (ta1 - ta0) * 0.45,
+         "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.35, 1.38)},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
@@ -806,7 +809,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined], check=True)
     caps = [[(x - ta0, y - ta0, w) for x, y, w in times_for(ep.hook, got["a"][2], ta0, ta1)],
-            [(x - tb0 + segs[1]["start"], y - tb0 + segs[1]["start"], w) for x, y, w in times_for(ep.cue, got["b"][2], tb0, tb1)]]
+            [(x - tb0 + segs[2]["start"], y - tb0 + segs[2]["start"], w) for x, y, w in times_for(ep.cue, got["b"][2], tb0, tb1)]]
     ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur, caps).replace("\\", "/").replace(":", "\\:")
     afilt = "highpass=f=70," + loudnorm_linear(joined)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
