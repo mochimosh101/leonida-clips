@@ -439,12 +439,13 @@ def pnl_card(img, v, p, y0):
     y = y0 + (1 - k) * 40
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    cur = round(cur) or 0             # never show "-$0"
+    cents = abs(cur) < 10 and abs(round(cur, 2) - round(cur)) >= 0.005   # small days: show +$1.90, not +$2
+    cur = (round(cur, 2) if cents else round(cur)) or 0             # never show "-$0"
     col = GREEN if cur >= 0 else RED
     d.rounded_rectangle([x0, y, x1, y + h], radius=22, fill=(12, 15, 24, int(230 * k)), outline=col + (int(255 * k),), width=4)
     d.text((x0 + 24, y + 30), v.get("label", "POSITION"), font=font("bold", 24), fill=(200, 205, 225, int(255 * k)), anchor="lm")
     d.text((x1 - 24, y + 92), v.get("tag", "LIVE P&L"), font=font("bold", 26), fill=col + (int(255 * k),), anchor="rm")
-    d.text((x0 + 24, y + 92), ("+$" if cur >= 0 else "-$") + f"{abs(cur):.0f}", font=font("black", 84),
+    d.text((x0 + 24, y + 92), ("+$" if cur >= 0 else "-$") + (f"{abs(cur):.2f}" if cents else f"{abs(cur):.0f}"), font=font("black", 84),
            fill=col + (int(255 * k),), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0, int(255 * k)))
     # the P&L line so far, with a zero line
     gx0, gx1, gy0, gy1 = x0 + 24, x1 - 24, y + 150, y + h - 22 - (30 if v.get("low") is not None else 0)   # room for the low label
