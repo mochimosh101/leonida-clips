@@ -114,7 +114,12 @@ def _overlay(frame, t, g, words, draw):
     colors = [(46, 125, 220), (30, 30, 36), (110, 110, 120)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
-    pw, ph = max(widths) + 70, sum(int(sz * 1.45) for sz in sizes) + 30
+    pw = max(widths) + 70
+    # the panel grows as each line arrives, so it never shows empty space
+    ph = 30
+    for (txt, at), sz in zip(lines, sizes):
+        ph += int(sz * 1.45) * max(0.0, min(1.0, (t - at + 0.12) / 0.18))
+    ph = max(ph, 30 + int(sizes[0] * 1.45) * min(1.0, kp))
     top = 640
     panel = Image.new("RGBA", (int(pw) + 20, int(ph) + 20), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
@@ -127,7 +132,7 @@ def _overlay(frame, t, g, words, draw):
         return
     y = top + 15
     for (txt, at), fo, sz, col in zip(lines, fonts, sizes, colors + [colors[-1]] * 9):
-        a = max(0.0, min(1.0, (t - at) / 0.2))
+        a = max(0.0, min(1.0, (t - at - 0.04) / 0.18))
         y += int(sz * 1.45) // 2
         if a > 0:
             c = tuple(int(255 + (cc - 255) * a) for cc in col)
@@ -179,9 +184,9 @@ def build(cfg: dict, out: str) -> str:
                 fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), frame_w=round(fw, 3), floor_frac=floor,
-                                        cam_x_st=round((540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
+                                        cam_x_st=round(o.get("stage_x", -3.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
-                                        chars=[dict(id="barry", x_st=0.0, dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
+                                        chars=[dict(id="barry", x_st=o.get("stage_x", -3.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
                                                     squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
                                                     leg=round(sm["leg"], 1), head_tilt=round(sm["head_tilt"], 1),
                                                     head_dy=round(sm["head_dy"], 1), expr="happy",
