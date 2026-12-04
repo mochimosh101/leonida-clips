@@ -74,7 +74,7 @@ TOPICS = [
     {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
-    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "move": "Standing posture", "body_area": "neck", "camera": "side view",
+    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "sub": "CHIN TUCKED · CHEST OPEN", "move": "Standing posture", "body_area": "neck", "camera": "side view",
      "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
      "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
@@ -581,7 +581,15 @@ def _wrap_lines(text: str, width: int) -> str:
 CAP_Y = 1300     # bottom of the caption box: 80 px clear of YouTube's title block (reviewer wanted more margin)
 
 
-def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, caps: list | None = None) -> str:
+def _rrect(w: float, h: float, r: float) -> str:
+    """ASS drawing of a rounded rectangle (premium-looking panels instead of plain boxes, reviewer Dec 4)."""
+    k = r * 0.45
+    return (f"m {r} 0 l {w - r} 0 b {w - k} 0 {w} {k} {w} {r} l {w} {h - r} b {w} {h - k} {w - k} {h} {w - r} {h} "
+            f"l {r} {h} b {k} {h} 0 {h - k} 0 {h - r} l 0 {r} b 0 {k} {k} 0 {r} 0")
+
+
+def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, caps: list | None = None,
+              sub: str = "") -> str:
     caps = caps or []
     # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-980 (right rail x>900 from y 940),
     # y 220-1380. The panel sits at y 236-~380; her head starts around y 430.
@@ -604,9 +612,9 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
         h = int(n_lines * line_h + 36)
         pw, px = 800, 140
         box = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
-               f"\\1c&H141414&\\1a&H30&\\p1}}m 0 0 l {pw} 0 l {pw} {h} l 0 {h}{{\\p0}}")
+               f"\\1c&H141414&\\1a&H28&\\p1}}{_rrect(pw, h, 24)}{{\\p0}}")
         bar = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
-               f"\\1c{accent}\\p1}}m 0 0 l 10 0 l 10 {h} l 0 {h}{{\\p0}}")
+               f"\\1c{accent}\\p1}}{_rrect(10, h - 36, 5)}{{\\p0}}").replace(f"\\pos({px},{PANEL_Y})", f"\\pos({px + 18},{PANEL_Y + 18})")
         txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos({W // 2 + 5},{PANEL_Y + 18})\\fad(120,0)}}{text}")
         return [box, bar, txt]
 
@@ -618,8 +626,9 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
     cta = next((w0 for w0, _, w in (caps[1] if len(caps) > 1 else []) if w.lower().strip(".,!") == "try"), dur)
     cta = min(max(cta, right["start"] + right["dur"]), dur)
-    ev += panel(right["start"], cta, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
-                1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, green)
+    subl = ("\\N{\\fs40\\c" + green + "}" + _esc(sub.upper())) if sub else ""   # the cue's other points, inside the panel
+    ev += panel(right["start"], cta, "{\\fs46\\c" + green + "}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix + subl, "Fix",
+                1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18 + (40 * 1.25 if sub else 0), green)
     if cta < dur - 0.3:     # the closing ask gets its own panel (THE FIX over 'tell me...' didn't match, reviewer)
         ev += panel(cta, dur, "{\\fscx70\\fscy70\\t(0,200,\\fscx108\\fscy108)\\t(200,320,\\fscx100\\fscy100)}TRY IT TODAY",
                     "Banner", 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
@@ -670,10 +679,10 @@ def draw_guide(img: str, guide: str, good: bool, work: str, name: str, labels: l
     col = (80, 224, 112) if good else (240, 64, 64)
     sh = (sh[0], sh[1] - 0.16 * (sh[1] - ear[1]))   # MediaPipe's shoulder point sits low on the upper arm
     if good:     # the fix: one straight plumb line through ear and shoulder ("ears over shoulders")
-        sh = (ear[0], sh[1])      # plumb line straight down from the ear; no shoulder dot to nitpick (reviewer, Dec 4)
+        sh = (ear[0], ear[1] + 0.8 * (sh[1] - ear[1]))      # shortened, clear of the captions; plumb line straight down from the ear; no shoulder dot to nitpick (reviewer, Dec 4)
     top = ear[1] - 0.45 * (sh[1] - ear[1])
     y = top
-    while y < sh[1] + 0.35 * (sh[1] - ear[1]):                            # dashed plumb line through the shoulder
+    while y < sh[1] + 0.08 * (sh[1] - ear[1]):                            # dashed plumb line through the shoulder
         d.line((sh[0], y, sh[0], y + 18), fill=(255, 255, 255), width=5)
         y += 34
     d.line((sh[0], sh[1], ear[0], ear[1]), fill=col, width=9)
@@ -811,7 +820,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
         {"name": "talk a", "clip": got["a"][0], "ss": ta0, "dur": (ta1 - ta0) * 0.55, "audio": got["a"][0],
          "audio_ss": ta0, "zoom": (1.0, 1.06)},
         {"name": "talk a close", "clip": got["a"][0], "ss": ta0 + (ta1 - ta0) * 0.55, "dur": (ta1 - ta0) * 0.45,
-         "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.25, 1.28)},
+         "audio": got["a"][0], "audio_ss": ta0 + (ta1 - ta0) * 0.55, "zoom": (1.16, 1.19)},
         {"name": "right", "clip": still_clip(pics["right"], work, "right", right_dur), "ss": 0.0, "dur": right_dur,
          "push": True, "audio": got["b"][0], "audio_ss": tb0},
         {"name": "talk b", "clip": got["b"][0], "ss": tb0 + right_dur, "dur": tb1 - tb0 - right_dur,
@@ -823,7 +832,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     cut = try_t - 0.05 if try_t is not None and t3["ss"] + 0.8 < try_t - 0.05 < tb1 - 0.8 else t3["ss"] + t3["dur"] / 2
     if t3["dur"] >= 1.6:
         segs.append({"name": "talk b close", "clip": t3["clip"], "ss": cut, "dur": t3["ss"] + t3["dur"] - cut,
-                     "audio": t3["clip"], "audio_ss": cut, "zoom": (1.3, 1.34)})
+                     "audio": t3["clip"], "audio_ss": cut, "zoom": (1.2, 1.23)})
         t3["dur"] = cut - t3["ss"]
     t = 0.0
     for s in segs:
@@ -841,7 +850,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined], check=True)
     caps = [[(x - ta0, y - ta0, w) for x, y, w in times_for(ep.hook, got["a"][2], ta0, ta1)],
             [(x - tb0 + segs[2]["start"], y - tb0 + segs[2]["start"], w) for x, y, w in times_for(ep.cue, got["b"][2], tb0, tb1)]]
-    ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur, caps).replace("\\", "/").replace(":", "\\:")
+    ass = build_ass(os.path.join(work, "words.ass"), segs, ep_no, ep, dur, caps, topic.get("sub", "")).replace("\\", "/").replace(":", "\\:")
     afilt = "highpass=f=70," + loudnorm_linear(joined)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
                     "-filter_complex", f"[0:v]ass='{ass}'[vout];[0:a]{afilt}[aout]",
