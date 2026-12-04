@@ -40,10 +40,15 @@ CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
 PINK = "&H00B469FF"     # Angel's brand pink (#FF69B4) in ASS BGR
 WHITE = "&H00FFFFFF"
+# Framed layout (2026-12-04, after the reviewer blocked full-bleed: her head ran into the top UI and the banner
+# covered her face). The clip sits in a centered frame fully inside the Shorts safe area, over a blurred copy of
+# itself; text lives above her head (top band) and over her lower legs (captions).
+FG_H = 1080                 # foreground clip height -> y 300..1380
+FG_Y = 300
 
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
 # full-length leggings, no "short shorts", nothing that reads as suggestive).
-LOOK = ("a friendly yoga and mobility coach, woman in her late 20s, golden blonde hair in a high messy bun, light freckles, "
+LOOK = ("a friendly yoga and mobility coach, woman in her late 20s, light ash-blonde hair in a high messy bun, light freckles, "
         "golden-brown eyes, natural skin with a light healthy glow, fitted pink ribbed sports top and full-length "
         "black yoga leggings, bare feet or plain white sneakers")
 SCENES = [
@@ -178,7 +183,7 @@ def video_prompt(e: dict, k: str) -> str:
     else:
         action = (f"She demonstrates a {ep.move.lower()} the RIGHT way, slowly and clearly: {ep.fix}. Then she looks "
                   f"into the camera and says, calm and confident with a small smile: \"{ep.cue}\"")
-    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, hair stays golden blonde. {action} Natural realistic human "
+    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, hair stays light ash-blonde the whole time. {action} Natural realistic human "
             "motion and anatomy, steady breathing, no sudden moves, no camera cuts. She speaks clear American "
             "English in a warm, relaxed voice. No music, just her voice and very quiet room sound.")
 
@@ -357,31 +362,40 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
-        f"Style: Word,Montserrat Black,88,{WHITE},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,0,0,0,1",
+        f"Style: Word,Montserrat Black,62,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1",
         f"Style: Hot,Montserrat Black,88,{PINK},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,0,0,0,1",
-        f"Style: Banner,Montserrat Black,84,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
-        f"Style: Fix,Montserrat Black,66,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
+        f"Style: Banner,Montserrat Black,66,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
+        f"Style: Fix,Montserrat Black,58,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     a, b = segs
     # Two clean overlays only (Mochi hates clutter): the hook during the mistake, the fix during the fix.
     # Both sit in the top band (y 250+) in a dark box so they stay readable over any background; the
     # generated picture leaves space above her head for them.
-    ev = [f"Dialogue: 2,{_ts(0)},{_ts(a['dur'])},Banner,,0,0,0,,{{\\pos(540,250)\\fad(0,200)\\fscx106\\fscy106"
-          f"\\t(0,150,\\fscx100\\fscy100)}}{_wrap_lines(_esc(ep.on_screen_hook.upper()), 16)}"]
-    ev.append(f"Dialogue: 2,{_ts(b['start'])},{_ts(dur)},Fix,,0,0,0,,{{\\pos(540,250)\\fad(150,0)}}"
-              f"{{\\c&H50E070&}}THE FIX{{\\c&HFFFFFF&}}\\N{_wrap_lines(_esc(ep.fix_text.upper()), 18)}")
-    hot_words = set(_norm(ep.body_area)) | {"knees", "back", "hips", "shoulders", "core", "neck", "chest", "glutes"}
+    ev = [f"Dialogue: 2,{_ts(0)},{_ts(a['dur'])},Banner,,0,0,0,,{{\\pos(540,236)\\fad(0,200)\\fscx106\\fscy106"
+          f"\\t(0,150,\\fscx100\\fscy100)}}{_wrap_lines(_esc(ep.on_screen_hook.upper()), 22)}"]
+    ev.append(f"Dialogue: 2,{_ts(b['start'])},{_ts(dur)},Fix,,0,0,0,,{{\\pos(540,236)\\fad(150,0)}}"
+              f"{{\\c&H50E070&}}THE FIX{{\\c&HFFFFFF&}}\\N{_wrap_lines(_esc(ep.fix_text.upper()), 24)}")
+    hot_words = set(_norm(ep.body_area)) | {"knees", "knee", "back", "hips", "shoulders", "core", "neck", "chest", "glutes"}
     for s in segs:
         words = s["words"]
-        for i, (x, y, w) in enumerate(words):
-            nxt = words[i + 1][0] if i + 1 < len(words) else y + 0.4
-            st, en = s["start"] + x, s["start"] + min(max(y, nxt), s["dur"])
-            clean = _esc(w)
-            style = "Hot" if set(_norm(clean)) & hot_words else "Word"
-            size = "" if len(clean) <= 9 else f"\\fs{max(56, int(88 * 9 / len(clean)))}"
-            ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},{style},,0,0,0,,"
-                      f"{{\\pos(520,1320)\\fscx116\\fscy116\\t(0,80,\\fscx100\\fscy100){size}}}{clean.upper()}")
+        # short phrases (max 3 words / 16 characters) read better than single flashing words
+        groups, cur = [], []
+        for x, y, w in words:
+            if cur and (len(cur) == 3 or len(" ".join(c[2] for c in cur + [(x, y, w)])) > 16):
+                groups.append(cur)
+                cur = []
+            cur.append((x, y, w))
+        if cur:
+            groups.append(cur)
+        for gi, g in enumerate(groups):
+            nxt = groups[gi + 1][0][0] if gi + 1 < len(groups) else g[-1][1] + 0.5
+            st, en = s["start"] + g[0][0], s["start"] + min(max(g[-1][1], nxt), s["dur"])
+            txt = " ".join(
+                (f"{{\\c&HB469FF&}}{_esc(w).upper()}{{\\c&HFFFFFF&}}"
+                 if set(_norm(w)) & hot_words else _esc(w).upper()) for _, _, w in g)
+            ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},Word,,0,0,0,,"
+                      f"{{\\pos(540,1300)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -429,10 +443,15 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     files = []
     for i, s in enumerate(segs):
         seg = os.path.join(work, f"s{i}.mkv")
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,fps={FPS},"
-              "unsharp=5:5:0.4,tpad=stop_mode=clone:stop_duration=2")
+        fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,"
+              "eq=brightness=-0.12:saturation=0.85,setsar=1[bg];"
+              f"[b]scale=-2:{FG_H}:flags=lanczos,unsharp=5:5:0.4,setsar=1,"
+              "pad=iw+12:ih+12:6:6:color=0xFF69B4[fg];"
+              f"[bg][fg]overlay=(W-w)/2:{FG_Y - 6}[v]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"],
-                        "-t", f"{s['dur']:.3f}", "-vf", vf, "-af", "apad", "-t", f"{s['dur']:.3f}",
+                        "-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
+                        "-af", "apad", "-t", f"{s['dur']:.3f}",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", seg], check=True)
         files.append(seg)
