@@ -39,8 +39,8 @@ jobs:
           print(outro.maybe_append("/tmp/sample.mp4", cfg))
           PY
           cp /tmp/sample-gw.mp4 out/sample-with-card.mp4
-          python -m autoclip.visual_qa out/sample-with-card.mp4 "animated Roblox-style comedy skit with speech bubbles, ending with a giveaway end card" | tee out/review-full.txt || true
-          python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" | tee out/review.txt || true
+          python -c "from autoclip.visual_qa import review; from skits.main import STYLE_NOTE; ok,r=review('out/sample-with-card.mp4', kind='animated Roblox-style comedy skit with speech bubbles, ending with a giveaway end card', extra_rules=STYLE_NOTE); print(('PASS ' if ok else 'BLOCK ')+r)" | tee out/review-full.txt || true
+          python -c "from autoclip.visual_qa import review; from skits.main import STYLE_NOTE; ok,r=review('out/giveaway-card.mp4', kind='giveaway end card of an animated Roblox-style Short', extra_rules=STYLE_NOTE); print(('PASS ' if ok else 'BLOCK ')+r)" | tee out/review.txt || true
       - name: Publish preview to a side branch (artifacts can't be downloaded from the agent)
         run: |
           cd out && git init -q && git checkout -q -b previews/giveaway && git add -A
