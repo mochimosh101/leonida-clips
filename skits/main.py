@@ -544,7 +544,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
             tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
             hx = an[cur["who"]]["x"]
-            draw.bubble(frame, cur["text"], hx, min(tops) - 58, spoken,
+            tag_tops = [b[1] for k, b in boxes if k == "name"]
+            draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
                         color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)
         for kind, (x0, y0, x1, y1) in boxes:
             if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
