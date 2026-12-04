@@ -75,27 +75,28 @@ def _card(d, im, cx, cy, s, draw, shine=-1.0, tilt=-6.0):
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
 
-def _confetti(frame, t):
-    """A short burst of confetti falling from the top at the start, fading out by ~2.4 s."""
+def _confetti(frame, t, cx=540, cy=540):
+    """A confetti burst that shoots sideways out from behind the gift card (never up into the title or down
+    into the details), then drifts down and fades by ~1.6 s."""
     import random
     from PIL import Image, ImageDraw
     rnd = random.Random(7)
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
     layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    fade = max(0.0, min(1.0, (2.4 - t) / 0.6))
-    for _ in range(40):
-        x0, sp, delay = rnd.uniform(120, 960), rnd.uniform(420, 700), rnd.uniform(0, 0.5)
-        tt = t - delay
-        if tt < 0:
+    fade = max(0.0, min(1.0, (1.6 - t) / 0.5))
+    for i in range(56):
+        side = 1 if i % 2 else -1
+        ang = rnd.uniform(-0.75, 0.6)
+        sp = rnd.uniform(300, 1100)
+        dist = sp * (1 - math.exp(-3.2 * t)) / 3.2
+        x = cx + side * (150 + dist * math.cos(ang))
+        y = cy + dist * math.sin(ang) + 90 * t * t
+        if not (40 < x < 1040):
             continue
-        y = 230 + tt * sp
-        if y > 1500:
-            continue
-        x = x0 + 26 * math.sin(tt * 3 + x0)
-        a = tt * 6 + x0
-        w, h = 18 * abs(math.cos(a)) + 4, 12
-        c = rnd.choice(cols)
+        a = t * 9 + i
+        w, h = 20 * abs(math.cos(a)) + 5, 13
+        c = cols[i % len(cols)]
         d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (int(255 * fade),), outline=(17, 17, 17, int(200 * fade)))
     frame.alpha_composite(layer)
 
@@ -191,8 +192,6 @@ def _overlay(frame, t, g, words, draw):
         _BOARD["feather"] = fm
     frame.paste(soft, zone[:2], _BOARD["feather"])
     _bunting(frame, t)
-    if 0.15 < t < 2.6:      # confetti falls behind the board, so it never covers any text
-        _confetti(frame, t - 0.15)
     # a clean branded panel behind all the text (pops in first), so busy shelves never compete with it
     kb = _pop(t, 0.0, 0.22)
     if kb > 0.05:
@@ -224,6 +223,8 @@ def _overlay(frame, t, g, words, draw):
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
+    if 0.25 < t < 1.9:
+        _confetti(frame, t - 0.25, cx, 540)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -231,11 +232,11 @@ def _overlay(frame, t, g, words, draw):
     kp = 1.0 if t >= 0.12 else 0.0     # the details arrive with the board, never as an empty box
     if kp < 0.15:
         return
-    sizes = [52, 46, 40][:len(lines)] + [40] * max(0, len(lines) - 3)
+    sizes = [46, 44, 38][:len(lines)] + [40] * max(0, len(lines) - 3)
     colors = [(46, 125, 220), (30, 30, 36), (17, 17, 17)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
-    pw = max(widths) + 70
+    pw = max(widths) + 92
     # the panel grows as each line arrives, so it never shows empty space
     ph = 30 + sum(int(sz * 1.45) for sz in sizes)
     top = 670
