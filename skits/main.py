@@ -434,8 +434,14 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         was_close = close
         pxu = draw.W / cam_w
         chars, rots = [], {}
+        cam_st = cam_x + OFFSET_PX / pxu
         for c in here:
             if close and c not in pair:    # off-frame in a close-up; drop them so no stray arm pokes in at the edge
+                continue
+            # anyone outside the shot who would only show as a sliver (a body or arm at the frame edge) is left
+            # out of the frame entirely; the shot's own pair and the current speaker always stay
+            if (c not in pair and not (cur is not None and cur["who"] == c)
+                    and abs(slot[c] - cam_st) + 1.9 > cam_w / 2):
                 continue
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
             last = mine[-1] if mine else None
@@ -482,7 +488,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
                               nod=round(-env_v * 4, 1) if speaking else 0))
         states.append(dict(scene=ep["scene"], frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
-                           cam_x_st=round(cam_x + OFFSET_PX / pxu + 0.04 * np.sin(tt * 0.7), 3),
+                           cam_x_st=round(cam_st + 0.04 * np.sin(tt * 0.7), 3),
                            sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
     jl = os.path.join(work, "states.jsonl")
