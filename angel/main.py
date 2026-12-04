@@ -40,11 +40,12 @@ CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
 PINK = "&H00B469FF"     # Angel's brand pink (#FF69B4) in ASS BGR
 WHITE = "&H00FFFFFF"
-# Framed layout (2026-12-04, after the reviewer blocked full-bleed: her head ran into the top UI and the banner
-# covered her face). The clip sits in a centered frame fully inside the Shorts safe area, over a blurred copy of
-# itself; text lives above her head (top band) and over her lower legs (captions).
-FG_H = 1080                 # foreground clip height -> y 300..1380
-FG_Y = 300
+# Layout (2026-12-04, three reviewer rounds): full-bleed put her head in the top UI zone under the banner; a small
+# framed window looked cheap. The clip now fills 85% of the width, shifted down so her head clears the top band,
+# over a blurred copy of itself (thin blurred strips at the sides and top). Text: banner above her head, short
+# caption phrases just above YouTube's bottom title block.
+FG_SCALE = 0.85             # of the full 1080x1920 frame
+FG_Y = 260
 
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
 # full-length leggings, no "short shorts", nothing that reads as suggestive).
@@ -72,6 +73,9 @@ class Episode(BaseModel):
     body_area: str = Field(description="Main body area: hips, hamstrings, knees, lower back, shoulders, neck, core, ankles, glutes, chest, wrists, upper back")
     mistake: str = Field(description="The common visible mistake, for the video prompt, in plain physical terms "
                                      "(e.g. 'knees cave inward as she lowers'). Must be clearly visible on camera")
+    camera: str = Field(default="", description="Camera angle that makes THIS mistake obvious: 'front view' for knees caving / "
+                                    "hips shifting / shoulders uneven, 'side view' for back rounding / arching / knee "
+                                    "past toes / head forward")
     fix: str = Field(description="The correct form, for the video prompt, in plain physical terms "
                                  "(e.g. 'knees track out over her toes, chest tall')")
     on_screen_hook: str = Field(description="Big banner text while she shows the mistake: max 26 characters, a visible-fault "
@@ -106,7 +110,8 @@ Rules:
   whole body fills the tall frame: squats, lunges, hip hinges, standing or kneeling stretches, standing yoga poses
   (warrior, chair, tree, triangle), wall moves, shoulder and neck mobility. No lying-down or all-fours moves (she
   ends up tiny and sideways), no equipment beyond a mat, no jumps, inversions, flips or hand close-ups.
-- The mistake must be big and visible from a full-body camera (caving knees, rounded back, shrugged shoulders...).
+- The mistake must be big and obvious from ONE fixed full-body camera angle (pick it in `camera`), exaggerated
+  enough that a viewer sees it instantly, and the fix must look clearly different from the same angle.
 - Safe, mainstream fitness advice only. No medical claims, no injury diagnosis, no weight loss promises.
 - Plain, friendly wording. No innuendo, no comments about bodies or looks, nothing suggestive.
 - Rotate body areas; never repeat a move or a hook from the recent list."""
@@ -160,7 +165,8 @@ def clip_name(e: dict, k: str) -> str:
 
 def setting(e: dict) -> tuple[str, str]:
     rnd = random.Random(f"{e['id']}-{e.get('take', 0)}")
-    return rnd.choice(SCENES), rnd.choice(CAMERAS)
+    cam = e.get("camera") or rnd.choice(CAMERAS)
+    return rnd.choice(SCENES), f"full-body {cam}" if "full-body" not in cam else cam
 
 
 def image_prompt(e: dict) -> str:
@@ -363,7 +369,6 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
         f"Style: Word,Montserrat Black,62,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1",
-        f"Style: Hot,Montserrat Black,88,{PINK},{WHITE},&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,8,3,5,0,0,0,1",
         f"Style: Banner,Montserrat Black,66,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
         f"Style: Fix,Montserrat Black,58,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,18,0,8,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -375,14 +380,14 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
     ev = [f"Dialogue: 2,{_ts(0)},{_ts(a['dur'])},Banner,,0,0,0,,{{\\pos(540,236)\\fad(0,200)\\fscx106\\fscy106"
           f"\\t(0,150,\\fscx100\\fscy100)}}{_wrap_lines(_esc(ep.on_screen_hook.upper()), 22)}"]
     ev.append(f"Dialogue: 2,{_ts(b['start'])},{_ts(dur)},Fix,,0,0,0,,{{\\pos(540,236)\\fad(150,0)}}"
-              f"{{\\c&H50E070&}}THE FIX{{\\c&HFFFFFF&}}\\N{_wrap_lines(_esc(ep.fix_text.upper()), 24)}")
-    hot_words = set(_norm(ep.body_area)) | {"knees", "knee", "back", "hips", "shoulders", "core", "neck", "chest", "glutes"}
+              f"{_wrap_lines('THE FIX: ' + _esc(ep.fix_text.upper()), 24)}")
     for s in segs:
         words = s["words"]
         # short phrases (max 3 words / 16 characters) read better than single flashing words
         groups, cur = [], []
         for x, y, w in words:
-            if cur and (len(cur) == 3 or len(" ".join(c[2] for c in cur + [(x, y, w)])) > 16):
+            if cur and (len(cur) == 3 or cur[-1][2].rstrip()[-1:] in ".?!,"
+                        or len(" ".join(c[2] for c in cur + [(x, y, w)])) > 16):
                 groups.append(cur)
                 cur = []
             cur.append((x, y, w))
@@ -391,11 +396,9 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         for gi, g in enumerate(groups):
             nxt = groups[gi + 1][0][0] if gi + 1 < len(groups) else g[-1][1] + 0.5
             st, en = s["start"] + g[0][0], s["start"] + min(max(g[-1][1], nxt), s["dur"])
-            txt = " ".join(
-                (f"{{\\c&HB469FF&}}{_esc(w).upper()}{{\\c&HFFFFFF&}}"
-                 if set(_norm(w)) & hot_words else _esc(w).upper()) for _, _, w in g)
+            txt = " ".join(_esc(w).upper() for _, _, w in g)
             ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},Word,,0,0,0,,"
-                      f"{{\\pos(540,1300)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+                      f"{{\\pos(540,1330)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -443,12 +446,13 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     files = []
     for i, s in enumerate(segs):
         seg = os.path.join(work, f"s{i}.mkv")
+        fw, fh = int(W * FG_SCALE) // 2 * 2, int(H * FG_SCALE) // 2 * 2
         fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
-              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,"
-              "eq=brightness=-0.12:saturation=0.85,setsar=1[bg];"
-              f"[b]scale=-2:{FG_H}:flags=lanczos,unsharp=5:5:0.4,setsar=1,"
-              "pad=iw+12:ih+12:6:6:color=0xFF69B4[fg];"
-              f"[bg][fg]overlay=(W-w)/2:{FG_Y - 6}[v]")
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,"
+              "eq=brightness=-0.10:saturation=0.9,setsar=1[bg];"
+              f"[b]scale={fw}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,crop={fw}:{fh},"
+              "unsharp=5:5:0.4,setsar=1[fg];"
+              f"[bg][fg]overlay=(W-w)/2:{FG_Y}:shortest=1[v]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"],
                         "-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
                         "-af", "apad", "-t", f"{s['dur']:.3f}",
