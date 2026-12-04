@@ -159,9 +159,10 @@ def setting(e: dict) -> tuple[str, str]:
 
 def image_prompt(e: dict) -> str:
     scene, cam = setting(e)
-    return (f"Photorealistic vertical 9:16 photo, {cam}, of {LOOK}, standing on a yoga mat in {scene}, relaxed "
-            "natural smile, ready to demonstrate an exercise. Whole body in frame with space above her head and "
-            "below her feet. Natural proportions, realistic hands, modest athletic framing, no text, no logos.")
+    return (f"Photorealistic vertical 9:16 photo, {cam}, of {LOOK}, on a yoga mat in {scene}, in the starting "
+            f"position of a {e['move'].lower()}, face clearly visible toward the camera with a relaxed natural "
+            "smile. Whole body in frame with empty space in the top quarter of the picture above her. Natural "
+            "proportions, realistic hands and feet, modest athletic framing, no text, no logos.")
 
 
 def video_prompt(e: dict, k: str) -> str:
