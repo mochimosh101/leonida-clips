@@ -146,14 +146,14 @@ def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
     if k < 0.15 or not a:
         return
     d = ImageDraw.Draw(frame)
-    sz = int(36 * k * (1 + 0.06 * max(0.0, math.sin(t * 4.0))))
+    sz = int(44 * k * (1 + 0.06 * max(0.0, math.sin(t * 4.0))))
     f = draw.font(sz)
     w = max(d.textlength(l, font=f) for l in text) + 44
     h = len(text) * int(sz * 1.25) + 30
     x1 = a["x"] - 195                               # left of Barry's head (the right side is YouTube's buttons)
     x0 = max(draw.SAFE_X0 + 34, x1 - w)
     x1 = x0 + w
-    y0 = a["top"] - 55 + 4 * math.sin(t * 3.0)
+    y0 = max(990, a["top"] - 55) + 4 * math.sin(t * 3.0)   # always clear of the giveaway board
     mx, my = a["x"] - 105, a["top"] + 205           # just off Barry's cheek, by his mouth
     d.polygon([(x1 - 4, y0 + h - 46), (x1 - 4, y0 + h - 14), (mx, my)], fill="white", outline=(17, 17, 17))
     d.rounded_rectangle((x0, y0, x1, y0 + h), 24, fill="white", outline=(17, 17, 17), width=5)
