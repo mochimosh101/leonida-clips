@@ -59,7 +59,6 @@ SCENES = [
     "a calm yoga studio with plants, mats rolled along the wall, soft daylight",
     "a home living-room corner with a yoga mat, a sofa and warm lamp light",
     "an outdoor wooden deck with trees behind, soft golden-hour light",
-    "a clean gym stretching area with a mirror wall",
     "a rooftop terrace with a city skyline, overcast soft light",
     "a minimalist white studio with a large window and a single plant",
     "a park lawn on a yoga mat, trees and a path in the background, morning",
@@ -207,8 +206,13 @@ def ep_of(e: dict) -> Episode:
 
 # ---------- grok.com clip jobs ----------
 
+_NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven",
+        "8": "eight", "9": "nine", "10": "ten", "ii": "two", "iii": "three"}
+
+
 def _norm(s: str) -> list[str]:
-    return re.findall(r"[a-z0-9']+", s.lower())
+    # Whisper writes "warrior 2" / "Warrior II" for "warrior two": compare numbers as words
+    return [_NUM.get(w, w) for w in re.findall(r"[a-z0-9']+", s.lower())]
 
 
 def slug(text: str) -> str:
@@ -261,38 +265,18 @@ def video_prompt(e: dict, k: str) -> str:
 
 
 def _exists(name: str) -> bool:
-    if name in _clip_urls():
-        return True
     try:
         return requests.head(RAW + name + ".mp4", timeout=20, allow_redirects=True).status_code == 200
     except requests.RequestException:
         return False
 
 
-CLIP_URLS = os.path.join(ROOT, "state", "angel-clips.json")   # clip name -> grok asset URL (no VM uploader needed)
-
-
-def _clip_urls() -> dict:
-    try:
-        with open(CLIP_URLS) as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
-
-
 def _fetch(name: str, work: str) -> str | None:
-    r = None
-    for url in (RAW + name + ".mp4", _clip_urls().get(name)):
-        if not url:
-            continue
-        try:
-            r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
-        except requests.RequestException:
-            continue
-        if r.status_code == 200 and len(r.content) >= 100_000:
-            break
-        r = None
-    if r is None:
+    try:
+        r = requests.get(RAW + name + ".mp4", timeout=120)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200 or len(r.content) < 100_000:
         return None
     out = os.path.join(work, name + ".mp4")
     with open(out, "wb") as f:
@@ -309,11 +293,14 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
             continue
         jobs.append({
             "episode_id": e["id"], "move": e["move"],
-            "note": "Clip a: make a picture from its image_prompt (Image mode, Quality, 9:16) and check the mistake is "
-                    "clearly visible with her whole body in frame. Clip b: open that same picture and EDIT it with "
-                    "b's image_prompt (the 'Describe your edit' box) so it stays the same woman and room, and check "
-                    "the pose is now clean correct form. Then make each video from its picture with its prompt "
-                    "(Video mode, 720p, 10s) and download it as download_as. Re-roll if her face changes, limbs "
+            "note": "Browser 2 (VM 141) only. Clip a: Image mode (Quality, 9:16), make a picture from its image_prompt "
+                    "and open the one where the mistake is clearest with her whole body in frame. Clip b: on that "
+                    "picture's page type b's image_prompt in 'Describe your edit' (same woman and room, correct "
+                    "pose). For each picture: on its page click the video icon under the prompt box (720p, 10s), "
+                    "type the clip prompt, press Enter, wait ~25 s. Save each video as download_as from a FRESH "
+                    "tab (Brave only allows one script download per tab): open the video's post URL in a new tab, "
+                    "fetch the generated_video.mp4 src and click an <a download> link; close the tab after. The VM "
+                    "uploader pushes it to the clips branch within a minute. Re-roll if her face changes, limbs "
                     "warp, the pose is wrong, or she doesn't say the line.",
             "clips": [{"part": k, "name": clip_name(e, k), "download_as": f"rica-{clip_name(e, k)}.mp4",
                        "line": ep_of(e).hook if k == "a" else ep_of(e).cue, "image_prompt": image_prompt(e, k),
