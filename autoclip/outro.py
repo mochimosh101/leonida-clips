@@ -131,7 +131,7 @@ def _sparkles(frame, t, cx, cy):
     """Little four-point stars that twinkle around the gift card."""
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
-    for i, (dx, dy, ph) in enumerate(((-268, -40, 0.0), (268, -60, 0.9), (272, 60, 1.7), (-272, 75, 2.4))):
+    for i, (dx, dy, ph) in enumerate(((-292, -30, 0.0), (292, -50, 0.9), (296, 50, 1.7), (-296, 60, 2.4))):
         k = 0.7 + 0.3 * math.sin(t * 3.0 + ph)
         r, x, y = 34 * k, cx + dx, cy + dy
         d.polygon([(x, y - r), (x + r * 0.28, y - r * 0.28), (x + r, y), (x + r * 0.28, y + r * 0.28),
@@ -153,7 +153,7 @@ def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
     x1 = a["x"] - 195                               # left of Barry's head (the right side is YouTube's buttons)
     x0 = max(draw.SAFE_X0 + 34, x1 - w)
     x1 = x0 + w
-    y0 = a["top"] - 10 + 4 * math.sin(t * 3.0)
+    y0 = a["top"] - 55 + 4 * math.sin(t * 3.0)
     mx, my = a["x"] - 105, a["top"] + 205           # just off Barry's cheek, by his mouth
     d.polygon([(x1 - 4, y0 + h - 46), (x1 - 4, y0 + h - 14), (mx, my)], fill="white", outline=(17, 17, 17))
     d.rounded_rectangle((x0, y0, x1, y0 + h), 24, fill="white", outline=(17, 17, 17), width=5)
@@ -247,10 +247,10 @@ def _overlay(frame, t, g, words, draw):
     ke = min(1.0, max(0.0, (t - 0.1) / 0.8))
     ease = 1 - (1 - ke) ** 3
     spin = -6 - 34 * (1 - ease)
-    scale = 0.80 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.80
+    scale = 0.88 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.88
     beats = [2.2] + [at for _, at in o.get("lines_at", [])] + [o.get("end_beat", 6.2)]
     scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max([0.0] + [1 - abs(t - b) / 0.25 for b in beats])
-    _card(d, frame, cx, 540 + 5 * math.sin(t * 2.4), scale, draw,
+    _card(d, frame, cx, 538 + 4 * math.sin(t * 2.4), scale, draw,
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
