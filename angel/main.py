@@ -52,8 +52,8 @@ PANEL_Y = 236
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
 # full-length leggings, no "short shorts", nothing that reads as suggestive).
 LOOK = ("a friendly yoga and mobility coach, woman in her late 20s, light ash-blonde hair in a high messy bun, light freckles, "
-        "golden-brown eyes, natural skin with a light healthy glow, fitted pink ribbed sports top and full-length "
-        "black yoga leggings, bare feet or plain white sneakers")
+        "golden-brown eyes, natural skin with a light healthy glow, a loose-fitting pink crew-neck long-sleeve athletic top "
+        "and full-length black yoga leggings, plain white sneakers")
 SCENES = [
     "a bright modern gym with wooden floors and big windows, morning light",
     "a calm yoga studio with plants, mats rolled along the wall, soft daylight",
@@ -72,11 +72,9 @@ CAMERAS = ["full-body front view", "full-body side view", "three-quarter view fr
 # Curated (2026-12-04): Grok video can't reliably ACT OUT a subtle mistake (four lunge/knee takes looked the same as
 # the fix). Each topic is a pose a still picture can show unmistakably, from the angle that shows it best. Each clip
 # starts from its own picture (a = wrong pose, b = right pose), so the contrast is baked in before the video starts.
+# No bent-over side views (the reviewer called them suggestive): upright poses, front or three-quarter front.
 TOPICS = [
-    {"key": "hinge-round-back", "move": "Bodyweight hip hinge", "body_area": "lower back", "camera": "side view",
-     "wrong": "bent forward at the waist with her back rounded like a hunched cat, shoulders slumped, head hanging down, knees locked straight",
-     "right": "hinged forward from the hips with a perfectly flat back in one straight line from head to hips, hips pushed back, knees softly bent, hands on her thighs"},
-    {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "side view",
+    {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
     {"key": "posture-tech-neck", "move": "Standing posture", "body_area": "neck", "camera": "side view",
@@ -85,10 +83,10 @@ TOPICS = [
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
      "wrong": "standing with both arms straight overhead and her lower back strongly arched, ribs flared and belly pushed forward",
      "right": "standing with both arms straight overhead, ribs down, belly braced, body in one straight vertical line"},
-    {"key": "lunge-lean", "move": "Forward lunge", "body_area": "knees", "camera": "side view",
+    {"key": "lunge-lean", "move": "Forward lunge", "body_area": "knees", "camera": "three-quarter front view",
      "wrong": "in a deep forward lunge with her torso collapsed far forward over the front thigh and her front heel lifted off the floor",
      "right": "in a forward lunge with her torso upright, front shin vertical, front foot flat, back knee hovering just above the floor"},
-    {"key": "chair-knees-forward", "move": "Chair pose", "body_area": "knees", "camera": "side view",
+    {"key": "chair-knees-forward", "move": "Chair pose", "body_area": "knees", "camera": "three-quarter front view",
      "wrong": "in chair pose with her knees pushed far forward past her toes, heels lifted, lower back arched, arms overhead",
      "right": "in chair pose with her hips sitting far back, weight in her heels, knees behind her toes, arms reaching up in line with her torso"},
     {"key": "quad-stretch-knee-out", "move": "Standing quad stretch", "body_area": "hips", "camera": "front view",
@@ -97,9 +95,6 @@ TOPICS = [
     {"key": "warrior2-lean", "move": "Warrior II", "body_area": "hips", "camera": "front view",
      "wrong": "in warrior II with her torso leaning far over the front leg and her arms drooping down at uneven heights",
      "right": "in warrior II with her torso stacked straight over her hips, arms level at shoulder height, front knee over the ankle"},
-    {"key": "forward-fold-hunch", "move": "Standing hamstring stretch", "body_area": "hamstrings", "camera": "side view",
-     "wrong": "folding forward with a deeply rounded back, reaching for her toes, head dropped, shoulders hunched",
-     "right": "folding forward from the hips with a long flat back, hands on her shins, chest reaching forward, knees slightly soft"},
     {"key": "arms-up-shrug", "move": "Shoulder overhead reach", "body_area": "shoulders", "camera": "front view",
      "wrong": "standing with both arms overhead and her shoulders shrugged high up to her ears, neck disappearing",
      "right": "standing with both arms overhead, shoulders pulled down away from her ears, long neck"},
@@ -232,15 +227,19 @@ def setting(e: dict) -> tuple[str, str]:
 
 
 def image_prompt(e: dict, k: str) -> str:
+    """a: a new picture of the wrong pose. b: an EDIT of picture a (same woman, room and camera; only the pose
+    changes), because two separate pictures gave two different-looking women (reviewer, Dec 4)."""
+    if k == "b":
+        return (f"Keep everything in this picture exactly the same: the same woman, face, hair, outfit, room, "
+                f"lighting, camera position and framing. Change only her pose: she is now doing the "
+                f"{e['move'].lower()} with textbook correct form: {e['fix']}.")
     # Grok Imagine (Quality mode) frames close-ups unless the shot distance is spelled out first (tested 2026-12-04).
-    # One picture per clip: a = the wrong pose (exaggerated), b = the right pose, same scene and angle.
     scene, cam = setting(e)
-    pose = (f"clearly and visibly doing it WRONG, exaggerated so anyone sees the mistake at a glance: {e['mistake']}"
-            if k == "a" else f"with textbook correct form: {e['fix']}")
-    return (f"Full-length photorealistic vertical 9:16 photo taken from about three meters away, camera at hip "
+    return (f"Wide full-length photorealistic vertical 9:16 photo taken from about five meters away, camera at hip "
             f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, on a yoga mat in {scene}, doing a {e['move'].lower()}, "
-            f"{pose}. Her whole body from head to feet is in the middle of the frame with space on both sides, "
-            "empty wall or sky in the top quarter above her head and a little floor below her feet. Natural "
+            f"clearly and visibly doing it WRONG, exaggerated so anyone sees the mistake at a glance: {e['mistake']}. "
+            "She is small in the frame: her whole body takes up only the middle half of the picture height, with a "
+            "lot of plain empty wall above her head and open floor in front of her feet. Modest, natural "
             "documentary fitness photo, realistic proportions, realistic hands and feet, no props, no text, no logos.")
 
 
@@ -290,10 +289,12 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
             continue
         jobs.append({
             "episode_id": e["id"], "move": e["move"],
-            "note": "For EACH clip: make one picture from its image_prompt (Image mode, 9:16), check the pose matches "
-                    "(a = the mistake clearly visible, b = clean correct form, whole body in frame), then make the "
-                    "video from that picture with its prompt (Video mode, 720p, 10s) and download it as download_as. "
-                    "Re-roll if her face changes, limbs warp, the pose is wrong, or she doesn't say the line.",
+            "note": "Clip a: make a picture from its image_prompt (Image mode, Quality, 9:16) and check the mistake is "
+                    "clearly visible with her whole body in frame. Clip b: open that same picture and EDIT it with "
+                    "b's image_prompt (the 'Describe your edit' box) so it stays the same woman and room, and check "
+                    "the pose is now clean correct form. Then make each video from its picture with its prompt "
+                    "(Video mode, 720p, 10s) and download it as download_as. Re-roll if her face changes, limbs "
+                    "warp, the pose is wrong, or she doesn't say the line.",
             "clips": [{"part": k, "name": clip_name(e, k), "download_as": f"rica-{clip_name(e, k)}.mp4",
                        "line": ep_of(e).hook if k == "a" else ep_of(e).cue, "image_prompt": image_prompt(e, k),
                        "prompt": video_prompt(e, k)}
@@ -393,6 +394,82 @@ def audio_check(path: str, spoken: list[str]) -> list[str]:
 
 # ---------- render ----------
 
+# ---------- framing ----------
+# Where is Angel in the clip? MediaPipe pose landmarks on a few frames give her box; the clip is then scaled and
+# moved so her whole body lands inside the Shorts safe area under the text panel (head below y 430, feet above
+# y 1395, x 105-975): full-bleed when it fits, otherwise a rounded card over a blurred copy. (Dec 4: fixed
+# framings kept putting her feet under YouTube's title or her head under the panel.)
+SAFE_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT = 430, 1395, 105, 975
+POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
+_POSE = None
+
+
+def person_box(clip: str, ss: float, dur: float) -> tuple[float, float, float, float] | None:
+    """Her box in 1080x1920 frame pixels (left, top, right, bottom), union over 4 frames, or None."""
+    global _POSE
+    try:
+        import mediapipe as mp
+        import numpy as np
+        from mediapipe.tasks.python import BaseOptions, vision
+        if _POSE is None:
+            path = os.path.join(tempfile.gettempdir(), "pose_landmarker_lite.task")
+            if not os.path.exists(path):
+                with open(path, "wb") as f:
+                    f.write(requests.get(POSE_MODEL, timeout=60).content)
+            _POSE = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
+                base_options=BaseOptions(model_asset_path=path), running_mode=vision.RunningMode.IMAGE))
+    except Exception as e:  # noqa: BLE001
+        print(f"  pose model unavailable ({e}); using the default framing")
+        return None
+    boxes = []
+    for f in (0.15, 0.4, 0.65, 0.9):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ss + dur * f:.2f}", "-i", clip, "-frames:v", "1",
+                              "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        if len(raw) != W * H * 3:
+            continue
+        res = _POSE.detect(mp.Image(image_format=mp.ImageFormat.SRGB,
+                                    data=np.frombuffer(raw, np.uint8).reshape(H, W, 3).copy()))
+        if not res.pose_landmarks:
+            continue
+        p = res.pose_landmarks[0]
+        xs, ys = [q.x * W for q in p], [q.y * H for q in p]
+        nose = (p[0].x * W, p[0].y * H)
+        sh = ((p[11].x + p[12].x) / 2 * W, (p[11].y + p[12].y) / 2 * H)
+        head = 1.6 * ((nose[0] - sh[0]) ** 2 + (nose[1] - sh[1]) ** 2) ** 0.5   # top of the bun above her face
+        boxes.append((min(xs) - 40, min(ys) - head, max(xs) + 40, max(ys) + 25))
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def placement(clip: str, ss: float, dur: float) -> tuple[float, int, int]:
+    """(scale, x, y) for the clip (as a 1080x1920 frame) so her box sits inside the safe area."""
+    box = person_box(clip, ss, dur)
+    if not box:
+        return 0.72, (W - int(W * 0.72) // 2 * 2) // 2, 150
+    l, t, r, b = box
+    zmax = min(1.3, (SAFE_BOTTOM - SAFE_TOP) / max(1, b - t), (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l))
+    z = zmax
+    while z >= 1.0:          # biggest full-bleed zoom where her box fits without showing the frame edges
+        y_lo, y_hi = max(z * b - SAFE_BOTTOM, 0), min(z * t - SAFE_TOP, (z - 1) * H)
+        x_lo, x_hi = max(z * r - SAFE_RIGHT, 0), min(z * l - SAFE_LEFT, (z - 1) * W)
+        if y_lo <= y_hi and x_lo <= x_hi:
+            oy = (y_lo + y_hi) / 2
+            ox = min(max(z * (l + r) / 2 - W / 2, x_lo), x_hi)
+            return z, -int(ox), -int(oy)
+        z -= 0.02
+    z = min(zmax, 1.0)       # doesn't fit full-bleed: biggest card (may run off the top/bottom edge)
+    oy = (SAFE_TOP + SAFE_BOTTOM) / 2 - z * (t + b) / 2
+    ox = W / 2 - z * (l + r) / 2
+    fw = int(W * z) // 2 * 2
+    if fw < W:               # a narrower card stays fully on screen sideways
+        ox = min(max(ox, 0), W - fw)
+    else:
+        ox = min(max(ox, W - fw), 0)
+    return z, int(ox), int(oy)
+
+
 class NotReady(Exception):
     def __init__(self, missing: list[str], retake: list[str]):
         super().__init__(f"missing {missing}, retake {retake}")
@@ -447,8 +524,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
     def panel(t0: float, t1: float, text: str, style: str, n_lines: int, line_h: float, accent: str) -> list[str]:
         """One even-width dark panel (drawn shape) with centered text on top: no ragged per-line boxes."""
         h = int(n_lines * line_h + 36)
-        pw = int(W * FG_SCALE) // 2 * 2
-        px = (W - pw) // 2
+        pw, px = 800, 140
         box = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
                f"\\1c&H141414&\\1a&H30&\\p1}}m 0 0 l {pw} 0 l {pw} {h} l 0 {h}{{\\p0}}")
         bar = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
@@ -506,26 +582,39 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
     dur = t
 
     files = []
-    fw, fh = int(W * FG_SCALE) // 2 * 2, int(H * FG_SCALE) // 2 * 2
     from PIL import Image, ImageDraw, ImageFilter
-    mask = Image.new("L", (fw, fh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=40, fill=255)
-    mask_png = os.path.join(work, "mask.png")
-    mask.save(mask_png)
-    shadow = Image.new("L", (W, H), 0)     # soft drop shadow under the card so it reads as intentional
-    ImageDraw.Draw(shadow).rounded_rectangle(((W - fw) // 2, FG_Y + 14, (W + fw) // 2, FG_Y + fh + 14), radius=40, fill=150)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(24))
-    shadow_png = os.path.join(work, "shadow.png")
-    Image.merge("RGBA", (Image.new("L", (W, H), 0),) * 3 + (shadow,)).save(shadow_png)
     for i, s in enumerate(segs):
         seg = os.path.join(work, f"s{i}.mkv")
+        z, ox, oy = placement(s["clip"], s["ss"], s["dur"])
+        fw, fh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
+        card = fw < W        # narrower than the screen: a rounded card with a soft shadow; else full-bleed
+        mask = Image.new("L", (fw, fh), 0)
+        if card:
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=40, fill=255)
+        else:                # full width: only soften the top/bottom edge if it shows on screen
+            ImageDraw.Draw(mask).rectangle((0, 0, fw, fh), fill=255)
+            for k in range(60):
+                a_ = int(255 * k / 60)
+                if oy > 0:
+                    ImageDraw.Draw(mask).line((0, k, fw, k), fill=a_)
+                if oy + fh < H:
+                    ImageDraw.Draw(mask).line((0, fh - 1 - k, fw, fh - 1 - k), fill=a_)
+        mask_png = os.path.join(work, f"mask{i}.png")
+        mask.save(mask_png)
+        shadow = Image.new("L", (W, H), 0)
+        if card:
+            ImageDraw.Draw(shadow).rounded_rectangle((ox, oy + 14, ox + fw, oy + fh + 14), radius=40, fill=150)
+            shadow = shadow.filter(ImageFilter.GaussianBlur(24))
+        shadow_png = os.path.join(work, f"shadow{i}.png")
+        Image.merge("RGBA", (Image.new("L", (W, H), 0),) * 3 + (shadow,)).save(shadow_png)
+        print(f"  segment {i}: scale {z:.2f}, at ({ox},{oy}), {'card' if card else 'full-bleed'}")
         fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
               f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=34:2,"
               "eq=brightness=-0.16:saturation=0.85,setsar=1[bg0];"
               "[bg0][2:v]overlay=0:0[bg];"
-              f"[b]scale={fw}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,crop={fw}:{fh},"
-              "unsharp=5:5:0.4,setsar=1,format=rgba[fg0];[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
-              f"[bg][fg]overlay=(W-w)/2:{FG_Y}:shortest=1,format=yuv420p[v]")
+              f"[b]scale={fw}:{fh}:flags=lanczos,unsharp=5:5:0.4,setsar=1,format=rgba[fg0];"
+              "[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
+              f"[bg][fg]overlay={ox}:{oy}:shortest=1,format=yuv420p[v]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"],
                         "-loop", "1", "-i", mask_png, "-loop", "1", "-i", shadow_png,
                         "-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
@@ -551,7 +640,7 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
 
 
 REVIEW_RULES = (
-    "This is a fitness form-tip Short hosted by Angel, an AI-generated coach (blonde messy bun, pink sports top, "
+    "This is a fitness form-tip Short hosted by Angel, an AI-generated coach (blonde messy bun, pink long-sleeve top, "
     "black leggings). Also block it if:\n"
     "- her face, hands, feet or limbs warp, melt, merge, duplicate or bend impossibly in any frame\n"
     "- her face or outfit clearly changes between the first and second half\n"
