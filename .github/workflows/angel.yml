@@ -40,9 +40,11 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg and fonts
+        timeout-minutes: 8
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          sudo apt-get install -y -qq libegl1 libgles2 >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2)
+          # MediaPipe needs libEGL; most runner images have it. Never wait on apt's lock for long (a run hung 30 min).
+          ldconfig -p | grep -q libEGL.so.1 || timeout 300 sudo apt-get install -y -qq -o DPkg::Lock::Timeout=120 libegl1 libgles2 || true
           mkdir -p ~/.fonts
           for f in Black ExtraBold SemiBold; do
             curl -sfL -o ~/.fonts/Montserrat-$f.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$f.ttf" || true
