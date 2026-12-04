@@ -84,7 +84,7 @@ def _confetti(frame, t, cx=540, cy=540):
     cols = [(255, 214, 40), (232, 52, 60), (46, 125, 220), (80, 200, 120), (255, 255, 255)]
     layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    fade = max(0.0, min(1.0, (1.6 - t) / 0.5))
+    fade = max(0.0, min(1.0, (1.1 - t) / 0.4))
     for i in range(56):
         side = 1 if i % 2 else -1
         ang = rnd.uniform(-0.75, 0.6)
@@ -95,9 +95,11 @@ def _confetti(frame, t, cx=540, cy=540):
         if not (178 < x < 822):
             continue
         a = t * 9 + i
-        w, h = 24 * abs(math.cos(a)) + 6, 16
+        w, h = (24 * abs(math.cos(a)) + 6) * fade, 16 * fade      # pieces shrink away (no see-through smudges)
+        if h < 2:
+            continue
         c = cols[i % len(cols)]
-        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (int(255 * fade),), outline=(17, 17, 17, int(200 * fade)))
+        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (255,), outline=(17, 17, 17, 220))
     frame.alpha_composite(layer)
 
 
@@ -218,12 +220,13 @@ def _overlay(frame, t, g, words, draw):
     ease = 1 - (1 - ke) ** 3
     spin = -6 - 34 * (1 - ease)
     scale = 0.80 * ease * (1 + 0.10 * math.sin(ease * math.pi)) if ke < 1 else 0.80
-    scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max(0.0, 1 - abs(t - 2.2) / 0.25)
+    beats = [2.2] + [at for _, at in o.get("lines_at", [])] + [o.get("end_beat", 6.2)]
+    scale *= 1 + 0.03 * math.sin(t * 4.1) + 0.12 * max([0.0] + [1 - abs(t - b) / 0.25 for b in beats])
     _card(d, frame, cx, 540 + 5 * math.sin(t * 2.4), scale, draw,
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
-    if 0.25 < t < 1.9:
+    if 0.25 < t < 1.35:
         _confetti(frame, t - 0.25, cx, 540)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
@@ -236,7 +239,7 @@ def _overlay(frame, t, g, words, draw):
     colors = [(46, 125, 220), (30, 30, 36), (17, 17, 17)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
-    pw = max(widths) + 120
+    pw = max(widths) + 150
     # the panel grows as each line arrives, so it never shows empty space
     ph = 30 + sum(int(sz * 1.45) for sz in sizes)
     top = 670
@@ -259,7 +262,7 @@ def _overlay(frame, t, g, words, draw):
             if hk > 0:
                 tw = d.textlength(txt, font=fo)
                 hy = y + int(sz * 1.45) // 2
-                d.rounded_rectangle((cx - tw / 2 - 20, hy - sz * 0.5, cx - tw / 2 - 20 + (tw + 40) * hk, hy + sz * 0.5),
+                d.rounded_rectangle((cx - tw / 2 - 14, hy - sz * 0.5, cx - tw / 2 - 14 + (tw + 28) * hk, hy + sz * 0.5),
                                     12, fill=(255, 226, 90))
         y += int(sz * 1.45) // 2
         if a > 0:
@@ -293,6 +296,7 @@ def build(cfg: dict, out: str) -> str:
             at = next((w[0] for w in words if cue.lower() in w[2].lower()), None)
             lines_at.append((txt, lead + (at if at is not None else 0.8 + 0.9 * len(lines_at))))
         o["lines_at"] = lines_at
+        o["end_beat"] = total - 0.9          # one last card bounce just before the end
         g = {**g, "outro": o}
         env = anim.envelope(mp3)
         n = int(total * anim.FPS)
