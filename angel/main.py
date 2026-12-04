@@ -160,6 +160,8 @@ Rules:
   and copy move, body_area, camera, mistake (= the wrong pose) and fix (= the right pose) from it. The hook,
   banner, fix text and cue must describe exactly that mistake and that fix.
 - Safe, mainstream fitness advice only. No medical claims, no injury diagnosis, no weight loss promises.
+- Lines must be easy to say out loud: short common words, no tongue twisters, no run of words starting with the
+  same sound, no Roman numerals or digits (write "Warrior Two"). The voice model garbles tricky phrasing.
 - Plain, friendly wording. No innuendo, no comments about bodies or looks, nothing suggestive.
 - Rotate body areas; never repeat a move or a hook from the recent list."""
 
@@ -219,7 +221,8 @@ def slug(text: str) -> str:
 
 
 def clip_name(e: dict, k: str) -> str:
-    take = e.get("take", 0)
+    # one part can be re-made on its own (e.g. a garbled line) without renaming and re-making the rest
+    take = e.get("takes", {}).get(k, e.get("take", 0))
     return f"angel-{e['id']:03d}-{slug(e['move'])}-{k}" + (f"-r{take}" if take else "")
 
 
@@ -815,8 +818,8 @@ def main() -> int:
             info = make(cfg, e, ep_no, work, out)
         except NotReady as nr:
             print(f"not ready: #{e['id']} {e['move']} ({nr})")
-            if nr.retake:
-                e["take"] = e.get("take", 0) + 1     # new clip names -> the clip maker re-makes them
+            for k in nr.retake:      # new name for just that part -> the clip maker re-makes only it
+                e.setdefault("takes", {})[k] = max(e.get("takes", {}).get(k, 0), e.get("take", 0)) + 1
             continue
         print(f"made {out} ({info['duration']}s): {e['move']}")
         problems = audio_check(out, info["said"])
@@ -836,7 +839,8 @@ def main() -> int:
                 data["rejected"].append(e)
                 data["queue"][idx] = None
             else:
-                e["take"] = e.get("take", 0) + 1     # re-make both clips with a fresh setting, review again later
+                e["take"] = max([e.get("take", 0)] + list(e.get("takes", {}).values())) + 1   # re-make all parts
+                e.pop("takes", None)
             continue
         if not upload:
             print("dry run: not uploading")
