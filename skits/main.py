@@ -469,7 +469,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             for kk in SMOOTH:
                 s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
             if not big:   # big sideways arm raises read as a stiff T-pose on blocky figures
-                s["arm_l"], s["arm_r"] = min(s["arm_l"], 95), min(s["arm_r"], 95)
+                s["arm_l"], s["arm_r"] = min(s["arm_l"], 70), min(s["arm_r"], 70)
             look, tw = 0.0, 0.0
             if cur is not None and cur["who"] in xs and cur["who"] != c:
                 side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
@@ -509,6 +509,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                             "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
     size = draw.W * draw.H * 3
     layout_issues = []
+    bsize = {}
     for fi in range(n):
         raw = dec.stdout.read(size)
         if len(raw) < size:
@@ -529,6 +530,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             a = an.get(ln["who"])
             if not a:
                 continue
+            if cur is not None:              # a speech bubble is up: comic words would collide with it
+                continue
             if ln["action"] == "jump":
                 draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
             if ln["action"] == "fall":
@@ -545,8 +548,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
             hx = an[cur["who"]]["x"]
             tag_tops = [b[1] for k, b in boxes if k == "name"]
-            draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
-                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)
+            key = (cur["who"], cur["text"])          # one size per line, so it never jumps when the title fades
+            bsize[key] = draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
+                                     color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes,
+                                     min_top=min_top, force_size=bsize.get(key))
         for kind, (x0, y0, x1, y1) in boxes:
             if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
                 layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
