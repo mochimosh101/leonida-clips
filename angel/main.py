@@ -3,11 +3,12 @@
 Taken over from the Grok "Media Assembler" bot on 2026-12-03 (it burned Grok tokens re-reading 18k characters
 of instructions every day and a second Grok automation spammed reposts). Lean version:
 
-  episode = 2 grok.com clips of Angel in one gym setting (made on Mochi's Grok plan in Brave on VM 141):
-    a  "mistake": she does the move the common wrong way, stops, says the hook       (her own voice)
-    b  "fix":     she does it right, slowly, says the cue + a light CTA               (her own voice)
-  layout  hook banner in the upper safe band while (a) plays, "THE FIX" chip + fix text during (b),
-          word-by-word captions low-middle, all inside the Shorts safe area (x 100-900, y 220-1380).
+  episode = one curated topic (TOPICS: a mistake a still picture can show unmistakably) and 2 grok.com clips,
+          each made from its own picture in one setting (Mochi's Grok plan in Brave on VM 141):
+    a  "mistake": picture of the wrong pose, she holds it and says the hook          (her own voice)
+    b  "fix":     picture of the right pose, she holds it and says the cue + CTA     (her own voice)
+  layout  the clip as a rounded card inside the Shorts safe area, one text panel above her head: the hook
+          during (a), "THE FIX" + fix text during (b). No captions over her body.
   checks  every clip must say its line (Whisper), the finished Short's audio must decode and be heard,
           then the visual reviewer (autoclip.visual_qa) must score it 9/10 or more.
   reject  the episode's clips are marked for a re-take (new grok.com clips get made) and the next ready
@@ -40,12 +41,13 @@ CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
 PINK = "&H00B469FF"     # Angel's brand pink (#FF69B4) in ASS BGR
 WHITE = "&H00FFFFFF"
-# Layout (2026-12-04, three reviewer rounds): full-bleed put her head in the top UI zone under the banner; a small
-# framed window looked cheap. The clip now fills 85% of the width, shifted down so her head clears the top band,
-# over a blurred copy of itself (thin blurred strips at the sides and top). Text: banner above her head, short
-# caption phrases just above YouTube's bottom title block.
-FG_SCALE = 0.85             # of the full 1080x1920 frame
-FG_Y = 260
+# Layout (2026-12-04, four reviewer rounds): full-bleed put her head under the top UI and her feet under the title
+# block; 85% still hid her feet and the captions crossed her hips. Now the clip is a 776 px wide rounded card,
+# placed so a standing full-body shot (head ~20%, feet ~85% of the frame) lands inside y 430-1350,
+# over a blurred copy of itself. One text panel only, in the empty space above her head; no captions over her body.
+FG_SCALE = 0.72             # of the full 1080x1920 frame -> 776x1382 card with rounded corners
+FG_Y = 150
+PANEL_Y = 236
 
 # Locked look (kept from the old series so the channel stays recognisable; outfit made plainer on purpose:
 # full-length leggings, no "short shorts", nothing that reads as suggestive).
@@ -66,6 +68,62 @@ CAMERAS = ["full-body front view", "full-body side view", "three-quarter view fr
            "full-body front view, slightly further back", "three-quarter view from the side"]
 
 
+# ---------- topics ----------
+# Curated (2026-12-04): Grok video can't reliably ACT OUT a subtle mistake (four lunge/knee takes looked the same as
+# the fix). Each topic is a pose a still picture can show unmistakably, from the angle that shows it best. Each clip
+# starts from its own picture (a = wrong pose, b = right pose), so the contrast is baked in before the video starts.
+TOPICS = [
+    {"key": "hinge-round-back", "move": "Bodyweight hip hinge", "body_area": "lower back", "camera": "side view",
+     "wrong": "bent forward at the waist with her back rounded like a hunched cat, shoulders slumped, head hanging down, knees locked straight",
+     "right": "hinged forward from the hips with a perfectly flat back in one straight line from head to hips, hips pushed back, knees softly bent, hands on her thighs"},
+    {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "side view",
+     "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
+     "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
+    {"key": "posture-tech-neck", "move": "Standing posture", "body_area": "neck", "camera": "side view",
+     "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
+     "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
+    {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
+     "wrong": "standing with both arms straight overhead and her lower back strongly arched, ribs flared and belly pushed forward",
+     "right": "standing with both arms straight overhead, ribs down, belly braced, body in one straight vertical line"},
+    {"key": "lunge-lean", "move": "Forward lunge", "body_area": "knees", "camera": "side view",
+     "wrong": "in a deep forward lunge with her torso collapsed far forward over the front thigh and her front heel lifted off the floor",
+     "right": "in a forward lunge with her torso upright, front shin vertical, front foot flat, back knee hovering just above the floor"},
+    {"key": "chair-knees-forward", "move": "Chair pose", "body_area": "knees", "camera": "side view",
+     "wrong": "in chair pose with her knees pushed far forward past her toes, heels lifted, lower back arched, arms overhead",
+     "right": "in chair pose with her hips sitting far back, weight in her heels, knees behind her toes, arms reaching up in line with her torso"},
+    {"key": "quad-stretch-knee-out", "move": "Standing quad stretch", "body_area": "hips", "camera": "front view",
+     "wrong": "standing on one leg holding her other foot behind her, with the bent knee flared far out to the side and her hips twisted",
+     "right": "standing on one leg holding her other foot behind her, both knees side by side pointing straight down, hips square, standing tall"},
+    {"key": "warrior2-lean", "move": "Warrior II", "body_area": "hips", "camera": "front view",
+     "wrong": "in warrior II with her torso leaning far over the front leg and her arms drooping down at uneven heights",
+     "right": "in warrior II with her torso stacked straight over her hips, arms level at shoulder height, front knee over the ankle"},
+    {"key": "forward-fold-hunch", "move": "Standing hamstring stretch", "body_area": "hamstrings", "camera": "side view",
+     "wrong": "folding forward with a deeply rounded back, reaching for her toes, head dropped, shoulders hunched",
+     "right": "folding forward from the hips with a long flat back, hands on her shins, chest reaching forward, knees slightly soft"},
+    {"key": "arms-up-shrug", "move": "Shoulder overhead reach", "body_area": "shoulders", "camera": "front view",
+     "wrong": "standing with both arms overhead and her shoulders shrugged high up to her ears, neck disappearing",
+     "right": "standing with both arms overhead, shoulders pulled down away from her ears, long neck"},
+    {"key": "hip-flexor-arch", "move": "Kneeling hip flexor stretch", "body_area": "hips", "camera": "side view",
+     "wrong": "in a kneeling lunge stretch with her lower back strongly arched, belly pushed forward and chest leaning back",
+     "right": "in a kneeling lunge stretch with her torso tall and upright, tailbone tucked, ribs down, hands on her front knee"},
+    {"key": "squat-knees-cave", "move": "Wide squat", "body_area": "knees", "camera": "front view",
+     "wrong": "in a wide squat with both knees collapsed inward toward each other, knock-kneed, feet rolling in",
+     "right": "in a wide squat with both knees pushed out in line with her toes, toes turned out, chest tall"},
+    {"key": "tree-hip-out", "move": "Tree pose", "body_area": "hips", "camera": "front view",
+     "wrong": "in tree pose with her foot pressed against the side of her knee and her standing hip jutting far out to the side, body leaning",
+     "right": "in tree pose with her foot on her inner thigh, hips level, body tall and centered, hands at her chest"},
+    {"key": "side-lunge-cave", "move": "Side lunge", "body_area": "knees", "camera": "front view",
+     "wrong": "in a side lunge with the bent knee caving inward past her foot and her chest collapsed down toward the floor",
+     "right": "in a side lunge with the bent knee right over her toes, hips sitting back, chest up, other leg straight"},
+    {"key": "calf-raise-roll", "move": "Calf raise", "body_area": "ankles", "camera": "front view",
+     "wrong": "up on her toes with both ankles rolled outward, weight on the outer edge of her feet, wobbling",
+     "right": "up on her toes with both ankles straight, weight over her big toes, heels lifted evenly"},
+    {"key": "standing-side-bend", "move": "Standing side bend", "body_area": "upper back", "camera": "front view",
+     "wrong": "in a standing side bend with one arm overhead, her hips pushed far out to one side and her torso twisting forward",
+     "right": "in a standing side bend with one arm overhead, hips centered over her feet, chest facing forward, a clean long curve"},
+]
+
+
 # ---------- scripts ----------
 
 class Episode(BaseModel):
@@ -78,11 +136,11 @@ class Episode(BaseModel):
                                     "past toes / head forward")
     fix: str = Field(description="The correct form, for the video prompt, in plain physical terms "
                                  "(e.g. 'knees track out over her toes, chest tall')")
-    on_screen_hook: str = Field(description="Big banner text while she shows the mistake: max 26 characters, a visible-fault "
+    on_screen_hook: str = Field(description="Big banner text while she shows the mistake: MAX 20 characters, a visible-fault "
                                             "question or claim, e.g. 'KNEES CAVING IN?'")
     hook: str = Field(description="What she SAYS in clip a, 5 to 9 words, calm and slightly teasing, curiosity plus a form "
                                   "cue, starts mid-thought (no hello, no channel name). e.g. 'Knees caving on wide squats? Watch this.'")
-    fix_text: str = Field(description="On-screen fix text during clip b, 3 to 6 words, e.g. 'Push knees out over toes'")
+    fix_text: str = Field(description="On-screen fix text during clip b, 2 to 5 words, MAX 22 characters, e.g. 'Push knees out'")
     cue: str = Field(description="What she SAYS in clip b: one coaching cue then a light CTA, 10 to 16 words total. "
                                  "The CTA is usually 'Try this and tell me how your <body area> feels.' (got the only "
                                  "comments) or 'Save this for later.'")
@@ -106,27 +164,31 @@ squats? Push them out." 727 views, 3% likes; "Don't dump into your back." 1,024 
 me how your ___ feels." got the only comments. Repeats, vague hooks and captions that didn't match the hook flopped.
 
 Rules:
-- Pick moves an AI video can show clearly in a VERTICAL frame: she must stay upright (standing or kneeling) so her
-  whole body fills the tall frame: squats, lunges, hip hinges, standing or kneeling stretches, standing yoga poses
-  (warrior, chair, tree, triangle), wall moves, shoulder and neck mobility. No lying-down or all-fours moves (she
-  ends up tiny and sideways), no equipment beyond a mat, no jumps, inversions, flips or hand close-ups.
-- The mistake must be big and obvious from ONE fixed full-body camera angle (pick it in `camera`), exaggerated
-  enough that a viewer sees it instantly, and the fix must look clearly different from the same angle.
+- You get the topics (move, the wrong pose and the right pose). Write one episode per topic, in the same order,
+  and copy move, body_area, camera, mistake (= the wrong pose) and fix (= the right pose) from it. The hook,
+  banner, fix text and cue must describe exactly that mistake and that fix.
 - Safe, mainstream fitness advice only. No medical claims, no injury diagnosis, no weight loss promises.
 - Plain, friendly wording. No innuendo, no comments about bodies or looks, nothing suggestive.
 - Rotate body areas; never repeat a move or a hook from the recent list."""
 
 
-def write_batch(cfg: dict, done: list[str], n: int) -> list[Episode]:
+def write_batch(cfg: dict, topics: list[dict], recent_hooks: list[str]) -> list[tuple[dict, Episode]]:
     import anthropic
-    prompt = (f"Write {n} new episodes, all different moves and at least 5 different body areas. "
-              f"Moves already used (don't repeat or near-repeat): {'; '.join(done[-80:]) or 'none'}.")
+    listing = "\n".join(f"{i + 1}. move: {t['move']} | body_area: {t['body_area']} | camera: {t['camera']} | "
+                         f"wrong: {t['wrong']} | right: {t['right']}" for i, t in enumerate(topics))
+    prompt = (f"Write {len(topics)} episodes, one per topic below, in order.\n{listing}\n\n"
+              f"Recent hooks (don't reuse): {'; '.join(recent_hooks[-40:]) or 'none'}.")
     resp = anthropic.Anthropic().messages.parse(
         model=cfg["writer_model"], max_tokens=12000, output_config={"effort": "medium"},
         system=SYSTEM, messages=[{"role": "user", "content": prompt}], output_format=Batch)
     eps = resp.parsed_output.episodes if resp.parsed_output else []
-    return [e for e in eps if len(e.on_screen_hook) <= 30 and 3 <= len(e.hook.split()) <= 11
-            and len(e.cue.split()) <= 18]
+    out = []
+    for t, e in zip(topics, eps):
+        e.move, e.body_area, e.camera, e.mistake, e.fix = t["move"], t["body_area"], t["camera"], t["wrong"], t["right"]
+        if len(e.on_screen_hook) <= 22 and len(e.fix_text) <= 24 and 3 <= len(e.hook.split()) <= 11 \
+                and len(e.cue.split()) <= 18:
+            out.append((t, e))
+    return out
 
 
 # ---------- state ----------
@@ -169,29 +231,32 @@ def setting(e: dict) -> tuple[str, str]:
     return rnd.choice(SCENES), f"full-body {cam}" if "full-body" not in cam else cam
 
 
-def image_prompt(e: dict) -> str:
+def image_prompt(e: dict, k: str) -> str:
     # Grok Imagine (Quality mode) frames close-ups unless the shot distance is spelled out first (tested 2026-12-04).
+    # One picture per clip: a = the wrong pose (exaggerated), b = the right pose, same scene and angle.
     scene, cam = setting(e)
-    return (f"Full-length photorealistic vertical 9:16 photo taken from about three meters away, camera at chest "
-            f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, stands centered on a yoga mat in {scene}, in the starting "
-            f"position of a {e['move'].lower()}, face toward the camera with a relaxed natural smile. Her whole body "
-            "from head to feet fills the middle of the frame, centered with space on both sides and empty wall in "
-            "the top quarter above her head. Natural documentary fitness photo, realistic proportions, realistic "
-            "hands and feet, no props, no text, no logos.")
+    pose = (f"clearly and visibly doing it WRONG, exaggerated so anyone sees the mistake at a glance: {e['mistake']}"
+            if k == "a" else f"with textbook correct form: {e['fix']}")
+    return (f"Full-length photorealistic vertical 9:16 photo taken from about three meters away, camera at hip "
+            f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, on a yoga mat in {scene}, doing a {e['move'].lower()}, "
+            f"{pose}. Her whole body from head to feet is in the middle of the frame with space on both sides, "
+            "empty wall or sky in the top quarter above her head and a little floor below her feet. Natural "
+            "documentary fitness photo, realistic proportions, realistic hands and feet, no props, no text, no logos.")
 
 
 def video_prompt(e: dict, k: str) -> str:
     ep = ep_of(e)
     _, cam = setting(e)
     if k == "a":
-        action = (f"She does ONE slow {ep.move.lower()} the common WRONG way, clearly exaggerated so the mistake is "
-                  f"obvious at a glance: {ep.mistake}. She holds the wrong position for two seconds, then comes back up, "
-                  f"looks into the camera and says, calm and a little teasing: \"{ep.hook}\"")
+        action = (f"She HOLDS this exact wrong position the whole time ({ep.mistake}), only breathing and making tiny "
+                  f"natural adjustments. After about two seconds she turns her head to the camera and says, calm and "
+                  f"a little teasing: \"{ep.hook}\"")
     else:
-        action = (f"She does ONE slow, controlled {ep.move.lower()} with perfect form, clearly different from the "
-                  f"common mistake: {ep.fix}. She holds the correct position for two seconds, then comes back up, looks "
-                  f"into the camera and says, calm and confident with a small smile: \"{ep.cue}\"")
-    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, hair stays light ash-blonde the whole time. {action} Natural realistic human "
+        action = (f"She HOLDS this exact correct position the whole time ({ep.fix}), steady and controlled, only "
+                  f"breathing. After about two seconds she turns her head to the camera and says, calm and confident "
+                  f"with a small smile: \"{ep.cue}\"")
+    return (f"Static camera, {cam}, she stays centered and her whole body stays in frame the entire time, her pose "
+            f"does not change, hair stays light ash-blonde the whole time. {action} Natural realistic human "
             "motion and anatomy, steady breathing, no sudden moves, no camera cuts. She speaks clear American "
             "English in a warm, relaxed voice. No music, just her voice and very quiet room sound.")
 
@@ -225,11 +290,13 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
             continue
         jobs.append({
             "episode_id": e["id"], "move": e["move"],
-            "image_prompt": image_prompt(e),
-            "note": "Make ONE picture from image_prompt, then make each clip below from that same picture "
-                    "(image to video). Re-roll a clip if her face changes, limbs warp, or she doesn't say the line.",
+            "note": "For EACH clip: make one picture from its image_prompt (Image mode, 9:16), check the pose matches "
+                    "(a = the mistake clearly visible, b = clean correct form, whole body in frame), then make the "
+                    "video from that picture with its prompt (Video mode, 720p, 10s) and download it as download_as. "
+                    "Re-roll if her face changes, limbs warp, the pose is wrong, or she doesn't say the line.",
             "clips": [{"part": k, "name": clip_name(e, k), "download_as": f"rica-{clip_name(e, k)}.mp4",
-                       "line": ep_of(e).hook if k == "a" else ep_of(e).cue, "prompt": video_prompt(e, k)}
+                       "line": ep_of(e).hook if k == "a" else ep_of(e).cue, "image_prompt": image_prompt(e, k),
+                       "prompt": video_prompt(e, k)}
                       for k in need],
         })
     with open(os.path.join(ROOT, "state", "angel-jobs.json"), "w") as f:
@@ -362,63 +429,38 @@ def _wrap_lines(text: str, width: int) -> str:
 
 
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
-    # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-900 (right rail x>900 from y 940),
-    # y 220-1380. Hook/fix banner sits high (y 250+), captions low (y 1320, below her face in standing moves).
+    # Safe area for 1080x1920 (matches autoclip.visual_qa's red zones): x 100-980 (right rail x>900 from y 940),
+    # y 220-1380. The panel sits at y 236-~380; her head starts around y 440.
     head = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
-        f"Style: Word,Montserrat Black,62,{WHITE},{WHITE},&H50101010,&H50101010,-1,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1",
-        f"Style: Banner,Montserrat Black,66,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
-        f"Style: Fix,Montserrat Black,58,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
+        f"Style: Banner,Montserrat Black,78,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
+        f"Style: Fix,Montserrat Black,68,{WHITE},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     a, b = segs
-    # Two clean overlays only (Mochi hates clutter): the hook during the mistake, the fix during the fix.
-    # Both sit in the top band (y 250+) in a dark box so they stay readable over any background; the
-    # generated picture leaves space above her head for them.
-    def panel(t0: float, t1: float, text: str, style: str, size: int, accent: str = "") -> list[str]:
+    # One clean panel at a time (Mochi hates clutter), in the empty space above her head: the hook during the
+    # mistake, "THE FIX" + the fix during the fix. No word captions: they had to cross her body (reviewer, Dec 4).
+    def panel(t0: float, t1: float, text: str, style: str, n_lines: int, line_h: float, accent: str) -> list[str]:
         """One even-width dark panel (drawn shape) with centered text on top: no ragged per-line boxes."""
-        n = text.count("\\N") + 1
-        h = int(n * size * 1.18 + 34)
-        box = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos(140,226)\\bord0\\shad0"
-               f"\\1c&H141414&\\1a&H38&\\p1}}m 0 0 l 800 0 l 800 {h} l 0 {h}{{\\p0}}")
-        bar = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos(140,226)\\bord0\\shad0"
-               f"\\1c{accent or '&HB469FF&'}\\p1}}m 0 0 l 10 0 l 10 {h} l 0 {h}{{\\p0}}")
-        txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos(545,{226 + 17})\\fad(120,0)}}{text}")
+        h = int(n_lines * line_h + 36)
+        pw = int(W * FG_SCALE) // 2 * 2
+        px = (W - pw) // 2
+        box = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
+               f"\\1c&H141414&\\1a&H30&\\p1}}m 0 0 l {pw} 0 l {pw} {h} l 0 {h}{{\\p0}}")
+        bar = (f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an7\\pos({px},{PANEL_Y})\\bord0\\shad0"
+               f"\\1c{accent}\\p1}}m 0 0 l 10 0 l 10 {h} l 0 {h}{{\\p0}}")
+        txt = (f"Dialogue: 2,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,{{\\an8\\pos({W // 2 + 5},{PANEL_Y + 18})\\fad(120,0)}}{text}")
         return [box, bar, txt]
 
-    ev = panel(0, a["dur"], _wrap_lines(_esc(ep.on_screen_hook.upper()), 20), "Banner", 66)
-    ev += panel(b["start"], dur, "{\\c&H50E070&}THE FIX{\\c&HFFFFFF&}\\N" + _wrap_lines(_esc(ep.fix_text.upper()), 22),
-                "Fix", 58, accent="&H50E070&")
-    for s in segs:
-        words = s["words"]
-        # short phrases (max 3 words / 16 characters) read better than single flashing words
-        groups, cur = [], []
-        for x, y, w in words:
-            if cur and (len(cur) == 3 or cur[-1][2].rstrip()[-1:] in ".?!,"
-                        or len(" ".join(c[2] for c in cur + [(x, y, w)])) > 16):
-                groups.append(cur)
-                cur = []
-            cur.append((x, y, w))
-        if cur:
-            groups.append(cur)
-        merged = []
-        for g in groups:      # fold a lone trailing word ("TOE.", "LATER.") into the phrase before it
-            if merged and len(g) == 1 and len(merged[-1]) < 4 and \
-                    len(" ".join(c[2] for c in merged[-1] + g)) <= 22:
-                merged[-1] = merged[-1] + g
-            else:
-                merged.append(g)
-        groups = merged
-        for gi, g in enumerate(groups):
-            nxt = groups[gi + 1][0][0] if gi + 1 < len(groups) else g[-1][1] + 0.5
-            st, en = s["start"] + g[0][0], s["start"] + min(max(g[-1][1], nxt), s["dur"])
-            txt = " ".join(_esc(w).upper() for _, _, w in g)
-            ev.append(f"Dialogue: 1,{_ts(st)},{_ts(en)},Word,,0,0,0,,"
-                      f"{{\\pos(540,1300)\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+    hook = _wrap_lines(_esc(ep.on_screen_hook.upper()), 20)
+    ev = panel(0, a["dur"], hook, "Banner", hook.count("\\N") + 1, 78 * 1.18, PINK.replace("&H00", "&H") + "&")
+    fix = _wrap_lines(_esc(ep.fix_text.upper()), 22)
+    ev += panel(b["start"], dur, "{\\fs46\\c&H50E070&}THE FIX{\\fs68\\c&HFFFFFF&}\\N" + fix, "Fix",
+                1, 46 * 1.25 + (fix.count("\\N") + 1) * 68 * 1.18, "&H50E070&")
     with open(path, "w") as f:
         f.write("\n".join(head + ev) + "\n")
     return path
@@ -453,27 +495,39 @@ def make(cfg: dict, e: dict, ep_no: int, work: str, out: str) -> dict:
         speech1 = heard[-1][1] if heard else clen
         if k == "a":
             # keep the demonstration before the line (that's the mistake), end just after she finishes speaking
-            t0 = max(0.0, min(speech0 - 3.5, clen - 9.0))
+            t0 = max(0.0, speech0 - 2.5)       # she holds the pose from the first frame
             t1 = min(clen, speech1 + 0.6)
         else:
-            t0 = max(0.0, min(speech0 - 4.0, clen - 10.0))
-            t1 = min(clen, speech1 + 0.9)
+            t0 = max(0.0, speech0 - 2.5)
+            t1 = min(clen, speech1 + 1.0)
         words = [(x - t0, y - t0, w) for x, y, w in times_for(line, heard, t0, t1)]
         segs.append({"clip": path, "ss": t0, "dur": t1 - t0, "start": t, "words": words, "text": line})
         t += t1 - t0
     dur = t
 
     files = []
+    fw, fh = int(W * FG_SCALE) // 2 * 2, int(H * FG_SCALE) // 2 * 2
+    from PIL import Image, ImageDraw, ImageFilter
+    mask = Image.new("L", (fw, fh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=40, fill=255)
+    mask_png = os.path.join(work, "mask.png")
+    mask.save(mask_png)
+    shadow = Image.new("L", (W, H), 0)     # soft drop shadow under the card so it reads as intentional
+    ImageDraw.Draw(shadow).rounded_rectangle(((W - fw) // 2, FG_Y + 14, (W + fw) // 2, FG_Y + fh + 14), radius=40, fill=150)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(24))
+    shadow_png = os.path.join(work, "shadow.png")
+    Image.merge("RGBA", (Image.new("L", (W, H), 0),) * 3 + (shadow,)).save(shadow_png)
     for i, s in enumerate(segs):
         seg = os.path.join(work, f"s{i}.mkv")
-        fw, fh = int(W * FG_SCALE) // 2 * 2, int(H * FG_SCALE) // 2 * 2
         fc = (f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,split[a][b];"
-              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,"
-              "eq=brightness=-0.10:saturation=0.9,setsar=1[bg];"
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=34:2,"
+              "eq=brightness=-0.16:saturation=0.85,setsar=1[bg0];"
+              "[bg0][2:v]overlay=0:0[bg];"
               f"[b]scale={fw}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,crop={fw}:{fh},"
-              "unsharp=5:5:0.4,setsar=1[fg];"
-              f"[bg][fg]overlay=(W-w)/2:{FG_Y}:shortest=1[v]")
+              "unsharp=5:5:0.4,setsar=1,format=rgba[fg0];[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
+              f"[bg][fg]overlay=(W-w)/2:{FG_Y}:shortest=1,format=yuv420p[v]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['ss']:.3f}", "-i", s["clip"],
+                        "-loop", "1", "-i", mask_png, "-loop", "1", "-i", shadow_png,
                         "-t", f"{s['dur']:.3f}", "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
                         "-af", "apad", "-t", f"{s['dur']:.3f}",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
@@ -503,7 +557,7 @@ REVIEW_RULES = (
     "- her face or outfit clearly changes between the first and second half\n"
     "- the move shown doesn't match the topic, or the 'fix' half doesn't look like better form than the first half\n"
     "- the camera framing is suggestive or lingers on her body instead of showing the whole movement\n"
-    "- the top panel or the captions overlap each other or cover her face\n"
+    "- the top panel covers her face or head\n"
     "Score 9-10 only if it looks like a real, polished fitness creator's Short."
 )
 
@@ -536,10 +590,20 @@ def describe(ep: Episode, ep_no: int) -> str:
 def top_up(cfg: dict, data: dict, state_path: str) -> None:
     if len(data["queue"]) >= cfg.get("clips_ahead", 3) + 1:
         return
-    used = data["done"] + [e["move"] for e in data["queue"]] + [e["move"] for e in data["rejected"]]
-    eps = write_batch(cfg, used, cfg.get("episodes_per_batch", 8))
-    for ep in eps:
-        data["queue"].append({"id": data["next_id"], **ep.model_dump()})
+    # least recently used topics first, never one already queued; after all are used they come round again
+    queued = {e.get("topic") for e in data["queue"]}
+    last = {}
+    for i, p in enumerate(data["posted"]):
+        last[p.get("topic")] = i
+    for e in data["rejected"]:
+        last.setdefault(e.get("topic"), -1)
+    free = sorted((t for t in TOPICS if t["key"] not in queued), key=lambda t: last.get(t["key"], -2))
+    n = min(cfg.get("episodes_per_batch", 8), len(free))
+    if not n:
+        return
+    hooks = [p.get("hook", "") for p in data["posted"]] + [e.get("hook", "") for e in data["rejected"]]
+    for t, ep in write_batch(cfg, free[:n], hooks):
+        data["queue"].append({"id": data["next_id"], "topic": t["key"], **ep.model_dump()})
         data["next_id"] += 1
         print(f"  + [{ep.body_area}] {ep.move}: {ep.hook}")
     save_state(state_path, data)
@@ -618,7 +682,7 @@ def main() -> int:
         data["queue"][idx] = None
         data["done"].append(e["move"])
         data["posted"].append({"video_id": vid, "episode": ep_no, "id": e["id"], "title": title, "move": e["move"],
-                               "body_area": e["body_area"], "hook": e["hook"], "take": e.get("take", 0),
+                               "body_area": e["body_area"], "hook": e["hook"], "take": e.get("take", 0), "topic": e.get("topic"),
                                "review": rep[:300], "duration": info["duration"],
                                "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         posted = True
