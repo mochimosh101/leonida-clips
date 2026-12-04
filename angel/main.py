@@ -89,10 +89,7 @@ TOPICS = [
     {"key": "quad-stretch-knee-out", "move": "Standing quad stretch", "body_area": "hips", "camera": "front view",
      "wrong": "standing on one leg holding her other foot behind her, with the bent knee flared far out to the side and her hips twisted",
      "right": "standing on one leg holding her other foot behind her, both knees side by side pointing straight down, hips square, standing tall"},
-    {"key": "warrior2-lean", "move": "Warrior II", "body_area": "hips", "camera": "front view",
-     "wrong": "in warrior II with her torso leaning far over the front leg and her arms drooping down at uneven heights",
-     "right": "in warrior II with her torso stacked straight over her hips, arms level at shoulder height, front knee over the ankle"},
-    {"key": "arms-up-shrug", "move": "Shoulder overhead reach", "body_area": "shoulders", "camera": "front view",
+        {"key": "arms-up-shrug", "move": "Shoulder overhead reach", "body_area": "shoulders", "camera": "front view",
      "wrong": "standing with both arms overhead and her shoulders shrugged high up to her ears, neck disappearing",
      "right": "standing with both arms overhead, shoulders pulled down away from her ears, long neck"},
     {"key": "hip-flexor-arch", "move": "Kneeling hip flexor stretch", "body_area": "hips", "camera": "side view",
@@ -491,7 +488,7 @@ def person_box(clip: str, ss: float, dur: float) -> tuple[float, float, float, f
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
-def placement(clip: str, ss: float, dur: float) -> tuple[float, int, int]:
+def placement(clip: str, ss: float, dur: float, shrink: bool = False) -> tuple[float, int, int]:
     """(scale, x, y) for the clip (as a 1080x1920 frame) so her box sits inside the safe area. Always full-bleed
     (a card in one half and full-bleed in the other looked cheap and inconsistent, reviewer Dec 4): the clip may
     shift down to 200 px (top strip hides under YouTube's top bar) or up until 300 px of the bottom shows (under
@@ -510,6 +507,13 @@ def placement(clip: str, ss: float, dur: float) -> tuple[float, int, int]:
             x = min(max(W / 2 - z * (l + r) / 2, x_lo), x_hi)
             return z, int(x), int((y_lo + y_hi) / 2)
         z -= 0.02
+    if shrink:
+        # stills: scale the picture down until all of her (fingertips included) sits inside the safe area; the
+        # blurred copy of the same picture fills around it with soft edges (Warrior II hands hit the side zones)
+        z = max(0.6, min(1.0, (SAFE_BOTTOM - SAFE_TOP) / max(1, b - t), (SAFE_RIGHT - SAFE_LEFT) / max(1, r - l)) / 1.05)  # room for the 4% push-in
+        x = (SAFE_LEFT + SAFE_RIGHT) / 2 - z * (l + r) / 2
+        y = (SAFE_TOP + SAFE_BOTTOM) / 2 - z * (t + b) / 2
+        return z, int(x), int(y)
     # can't fit everything: keep her head clear of the panel first, let her feet dip toward the title block
     z = 1.0
     y = min(max(SAFE_TOP - t, H - 300 - H), 200)
@@ -602,17 +606,21 @@ def still_clip(img: str, work: str, name: str, dur: float) -> str:
 
 def render_seg(s: dict, i: int, work: str) -> str:
     """One segment: clip (or still) placed full-bleed over a blurred copy of itself, with the given audio."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
     seg = os.path.join(work, f"s{i}.mkv")
-    z, ox, oy = placement(s["clip"], s["ss"], s["dur"])
+    z, ox, oy = placement(s["clip"], s["ss"], s["dur"], shrink=bool(s.get("push")))
     fw, fh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
-    mask = Image.new("L", (fw, fh), 255)
-    for k in range(60):        # soften the top/bottom edge where it shows on screen
-        a_ = int(255 * k / 60)
-        if oy > 0:
-            ImageDraw.Draw(mask).line((0, k, fw, k), fill=a_)
-        if oy + fh < H:
-            ImageDraw.Draw(mask).line((0, fh - 1 - k, fw, fh - 1 - k), fill=a_)
+    import numpy as np        # soften every edge that shows on screen (product of ramps: clean corners)
+    def ramp(n: int, lo: bool, hi: bool) -> "np.ndarray":
+        r = np.ones(n)
+        e = np.arange(60) / 60
+        if lo:
+            r[:60] = np.minimum(r[:60], e)
+        if hi:
+            r[-60:] = np.minimum(r[-60:], e[::-1])
+        return r
+    m = np.outer(ramp(fh, oy > 0, oy + fh < H), ramp(fw, ox > 0, ox + fw < W))
+    mask = Image.fromarray((m * 255).astype("uint8"), "L")
     mask_png = os.path.join(work, f"mask{i}.png")
     mask.save(mask_png)
     # stills get a slow push-in (4%) around her, so they don't feel frozen
