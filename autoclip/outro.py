@@ -92,10 +92,10 @@ def _confetti(frame, t, cx=540, cy=540):
         dist = sp * (1 - math.exp(-3.2 * t)) / 3.2
         x = cx + side * (150 + dist * math.cos(ang))
         y = cy + dist * math.sin(ang) + 90 * t * t
-        if not (40 < x < 1040):
+        if not (178 < x < 822):
             continue
         a = t * 9 + i
-        w, h = 20 * abs(math.cos(a)) + 5, 13
+        w, h = 24 * abs(math.cos(a)) + 6, 16
         c = cols[i % len(cols)]
         d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (int(255 * fade),), outline=(17, 17, 17, int(200 * fade)))
     frame.alpha_composite(layer)
@@ -236,7 +236,7 @@ def _overlay(frame, t, g, words, draw):
     colors = [(46, 125, 220), (30, 30, 36), (17, 17, 17)]
     fonts = [draw.font(sz) for sz in sizes]
     widths = [d.textlength(txt, font=fo) for (txt, _), fo in zip(lines, fonts)]
-    pw = max(widths) + 92
+    pw = max(widths) + 120
     # the panel grows as each line arrives, so it never shows empty space
     ph = 30 + sum(int(sz * 1.45) for sz in sizes)
     top = 670
@@ -259,7 +259,7 @@ def _overlay(frame, t, g, words, draw):
             if hk > 0:
                 tw = d.textlength(txt, font=fo)
                 hy = y + int(sz * 1.45) // 2
-                d.rounded_rectangle((cx - tw / 2 - 12, hy - sz * 0.5, cx - tw / 2 - 12 + (tw + 24) * hk, hy + sz * 0.5),
+                d.rounded_rectangle((cx - tw / 2 - 20, hy - sz * 0.5, cx - tw / 2 - 20 + (tw + 40) * hk, hy + sz * 0.5),
                                     12, fill=(255, 226, 90))
         y += int(sz * 1.45) // 2
         if a > 0:
@@ -316,6 +316,10 @@ def build(cfg: dict, out: str) -> str:
                 sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
                 if True:
                     sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 7), min(sm["arm_r"], 7)
+                wv = o.get("wave")          # Barry waves for a moment: [start, end] seconds
+                if wv and wv[0] <= t <= wv[1]:
+                    up = min(1.0, (t - wv[0]) / 0.25, (wv[1] - t) / 0.25)
+                    sm["arm_l"] = sm["arm_l"] + (o.get("wave_angle", 160) + 14 * math.sin((t - wv[0]) * 10) - sm["arm_l"]) * up
                 fw = frame_w - 0.4 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
@@ -327,7 +331,7 @@ def build(cfg: dict, out: str) -> str:
                                                     head_dy=round(sm["head_dy"], 1), expr="happy",
                                                     mouth=int(anim.mouth_level(env, k)) if speaking else 0,
                                                     blink=bool(anim.blink(t, 3)), look=0.0, turn=0.0,
-                                                    nod=round(-env_v * 4, 1))]), separators=(",", ":")) + "\n")
+                                                    nod=round(-env_v * 4, 1), wave=bool(o.get("wave") and o["wave"][0] <= t <= o["wave"][1]))]), separators=(",", ":")) + "\n")
         subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=1800)
         keep = os.environ.get("OUTRO_KEEP")
         if keep:
