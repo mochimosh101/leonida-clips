@@ -1,0 +1,20 @@
+# ANGEL REYES "Form Check" channel (taken over from the Grok "Media Assembler" bot on 2026-12-03).
+# Used by .github/workflows/angel.yml (python -m angel.main). See angel/main.py for the layout.
+channel_key: "angel"
+state_file: "state/angel.json"
+writer_model: "claude-opus-5-5"
+review_model: "claude-opus-5-5"
+episodes_per_batch: 8
+clips_ahead: 3            # keep grok.com clips ready for this many queued episodes
+start_episode: 14         # canonical episodes 1-13 went out under the old bot (Nov 2026)
+max_qa_fails: 3           # an episode rejected this many times is retired and the next one is used
+min_score: 9              # Mochi 2026-12-03: reviewer pass bar 9/10
+
+# Angel is a realistic AI-generated person -> YouTube's altered/synthetic content label ON.
+synthetic_label: true
+
+youtube:
+  privacy_status: "public"
+  category_id: "26"       # Howto & Style
+  made_for_kids: false
+  base_tags: ["form check", "yoga", "mobility", "stretching", "fitness tips", "workout form", "angel reyes", "shorts"]
