@@ -74,7 +74,7 @@ TOPICS = [
     {"key": "squat-heels-up", "move": "Bodyweight squat", "body_area": "ankles", "camera": "three-quarter front view",
      "wrong": "in a half squat with both heels lifted high off the floor, balancing on her toes, knees pushed far forward past her toes, chest dropping forward",
      "right": "in a half squat with both heels flat on the floor, hips sitting back like onto a chair, chest up, arms reaching forward"},
-    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "labels": ["CHIN TUCKED", "CHEST OPEN"], "move": "Standing posture", "body_area": "neck", "camera": "side view",
+    {"key": "posture-tech-neck", "closeup": True, "guide": "ear-shoulder", "move": "Standing posture", "body_area": "neck", "camera": "side view",
      "wrong": "standing slouched with rounded shoulders, upper back hunched and her head and chin jutting far forward in front of her shoulders",
      "right": "standing tall with her ears stacked over her shoulders, chin gently tucked, chest open, shoulders relaxed down"},
     {"key": "overhead-rib-flare", "move": "Overhead reach", "body_area": "core", "camera": "side view",
@@ -628,8 +628,7 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float, 
     # the last beat: captions leave and a comment prompt pops in (reviewer: closing felt flat, Dec 4)
     last_w = caps[1][-1][1] if len(caps) > 1 and caps[1] else dur
     outro = min(max(last_w + 0.3, dur - 1.6), dur - 0.5)
-    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fscx40\\fscy40"
-              f"\\t(0,180,\\fscx112\\fscy112)\\t(180,300,\\fscx100\\fscy100)\\4c&H9A50F0&\\4a&H10&}}COMMENT HOW IT FELT")
+    ev.append(f"Dialogue: 4,{_ts(outro)},{_ts(dur)},Cap,,0,0,0,,{{\\an2\\pos({W // 2},{CAP_Y})\\fad(150,0)\\4c&H9A50F0&\\4a&H10&}}COMMENT HOW IT FELT")
     for words, group_end in zip(caps, (talk_a["dur"], dur)):
         g0 = 0.0 if group_end == talk_a["dur"] else talk_a["dur"]       # no caption gap at the cut
         for i in range(0, len(words), 3):
