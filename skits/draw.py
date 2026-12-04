@@ -265,16 +265,22 @@ def character(cid: str, expr: str = "neutral", mouth: int = 0, arm_l: float = 0,
     return im
 
 
-def name_tag(img: Image.Image, cid: str, x: int, y_top: int, boxes: list | None = None, size: int = 32):
+def name_tag(img: Image.Image, cid: str, x: int, y_top: int, boxes: list | None = None, size: int = 34):
     d = ImageDraw.Draw(img)
-    f = font(size, "Bold") if font(size, "Bold") else font(size)
+    f = font(size)
     t = CAST[cid]["name"]
     w = d.textlength(t, font=f)
     x0 = max(SAFE_X0 + 12, min(SAFE_X1 - 12 - w, x - w / 2))
     y_top = max(SAFE_Y0, min(SAFE_Y1 - 40, y_top))
-    d.text((x0, y_top), t, font=f, fill=(255, 255, 255), stroke_width=5, stroke_fill=(20, 18, 24))
+    # dark pill behind the name so it reads on a phone over bright sky or grass
+    pill = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(pill).rounded_rectangle((x0 - 14, y_top - 4, x0 + w + 14, y_top + size + 12), (size + 16) // 2,
+                                           fill=(20, 18, 24, 170))
+    img.alpha_composite(pill)
+    d = ImageDraw.Draw(img)
+    d.text((x0, y_top), t, font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(20, 18, 24))
     if boxes is not None:
-        boxes.append(("name", (x0 - 12, y_top - 4, x0 + w + 12, y_top + 42)))
+        boxes.append(("name", (x0 - 14, y_top - 4, x0 + w + 14, y_top + size + 12)))
 
 
 # ---------- sets ----------
