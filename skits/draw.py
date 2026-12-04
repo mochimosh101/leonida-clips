@@ -382,15 +382,31 @@ def wrap(text: str, f, max_w: int, d) -> list[str]:
     return lines
 
 
+def _balanced(text: str, f, max_w: int, d) -> list[str]:
+    """wrap(), but never leave one word alone on the last line when a narrower wrap avoids it."""
+    lines = wrap(text, f, max_w, d)
+    if len(lines) < 2 or len(lines[-1].split()) > 1:
+        return lines
+    w = max_w
+    while w > max_w * 0.55:
+        w -= 16
+        alt = wrap(text, f, w, d)
+        if len(alt) > len(lines):
+            break
+        if len(alt[-1].split()) > 1:
+            return alt
+    return lines
+
+
 def bubble(img: Image.Image, text: str, x: int, y_bottom: int, spoken: int, color=(46, 125, 220),
-           boxes: list | None = None, min_top: int = SAFE_Y0):
+           boxes: list | None = None, min_top: int = SAFE_Y0, force_size: int | None = None) -> int:
     """Speech bubble whose tail points down at (x, y_bottom); the first `spoken` words are highlighted.
     Always fits inside the safe area: the font shrinks for long lines instead of running off screen."""
     d = ImageDraw.Draw(img)
     max_w = SAFE_X1 - SAFE_X0 - 64
-    for size in (52, 48, 44, 40, 36, 32):
+    for size in ((force_size,) if force_size else (52, 48, 44, 40, 36, 32)):
         f = font(size)
-        lines = wrap(text.upper(), f, max_w, d)
+        lines = _balanced(text.upper(), f, max_w, d)
         widest = max(d.textlength(l, font=f) for l in lines)
         lh = int(size * 1.3)
         bh = lh * len(lines) + 40
@@ -414,6 +430,7 @@ def bubble(img: Image.Image, text: str, x: int, y_bottom: int, spoken: int, colo
             k += 1
     if boxes is not None:
         boxes.append(("bubble", (bx, by, bx + bw, tail_y)))
+    return size
 
 
 def banner(img: Image.Image, text: str, part: int | None, alpha: float = 1.0, boxes: list | None = None):
