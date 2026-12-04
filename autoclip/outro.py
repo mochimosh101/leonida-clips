@@ -1,0 +1,223 @@
+"""Giveaway end card appended to every Short while a giveaway is running (Mochi 2026-12-04: "in every video from
+now till Dec 22 put the clip on the end of the video that we're doing a giveaway").
+
+The card is Barry in his 3D shop telling viewers about the giveaway, with the details on screen. It's rendered
+once per giveaway text (cached in assets/), then appended with ffmpeg. Everything sits inside the phone safe
+area so the visual reviewer passes it like the rest of the Short.
+
+    from autoclip.outro import maybe_append
+    path = maybe_append(path, cfg)          # no-op when no giveaway is running
+    python -m autoclip.outro --config config.roblox.yaml   # build the card only (preview)
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import subprocess
+import tempfile
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _ts(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def active(cfg: dict) -> dict | None:
+    g = cfg.get("giveaway") or {}
+    o = g.get("outro") or {}
+    if not o.get("line") or not g.get("start") or not g.get("end"):
+        return None
+    now = dt.datetime.now(dt.timezone.utc)
+    start = _ts(o.get("from") or g["start"])
+    return g if start <= now <= _ts(g["end"]) else None
+
+
+def _pop(t, t0, dur=0.28):
+    """0 before t0, overshoots to ~1.08 then settles at 1."""
+    if t < t0:
+        return 0.0
+    x = min(1.0, (t - t0) / dur)
+    return 1 + 0.08 * math.sin(x * math.pi) if x >= 1 else x * 1.08
+
+
+def _card(d, im, cx, cy, s, draw):
+    """A generic gift card (no logos): tilted rounded card with $15 and a ribbon."""
+    from PIL import Image, ImageDraw
+    w, h = int(420 * s), int(260 * s)
+    if w < 8:
+        return
+    c = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(c)
+    cd.rounded_rectangle((24, 28, w + 24, h + 28), int(30 * s), fill=(0, 0, 0, 90))          # shadow
+    cd.rounded_rectangle((14, 14, w + 14, h + 14), int(30 * s), fill=(36, 40, 52), outline=(17, 17, 17), width=max(2, int(7 * s)))
+    cd.rounded_rectangle((14 + int(18 * s), 14 + int(18 * s), w + 14 - int(18 * s), h + 14 - int(18 * s)), int(20 * s),
+                         fill=(52, 58, 76))
+    rx = 14 + int(w * 0.72)
+    cd.rectangle((rx, 14 + max(2, int(7 * s)), rx + int(34 * s), h + 14 - max(2, int(7 * s))), fill=(232, 52, 60))
+    f = draw.font(max(8, int(118 * s)))
+    cd.text((14 + int(w * 0.36), 14 + int(h * 0.44)), "$15", font=f, fill=(255, 214, 40), anchor="mm",
+            stroke_width=max(1, int(6 * s)), stroke_fill=(17, 17, 17))
+    f2 = draw.font(max(8, int(34 * s)))
+    cd.text((14 + int(w * 0.36), 14 + int(h * 0.80)), "GIFT CARD", font=f2, fill=(255, 255, 255), anchor="mm")
+    c = c.rotate(-6, resample=Image.BICUBIC, expand=True)
+    im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
+
+
+def _overlay(frame, t, g, words, draw):
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(frame)
+    o = g["outro"]
+    cx = draw.SAFE_CX
+    # title pill
+    k = _pop(t, 0.0)
+    if k:
+        f = draw.font(int(104 * k))
+        d.text((cx, 330), o.get("title", "GIVEAWAY!"), font=f, fill=(255, 214, 40), anchor="mm",
+               stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
+    _card(d, frame, cx, 560, _pop(t, 0.35), draw)
+    # detail lines appear as Barry reaches them
+    y = 760
+    for i, (txt, at) in enumerate(o["lines_at"]):
+        k = _pop(t, at)
+        if not k:
+            continue
+        size = 50 if i < len(o["lines_at"]) - 1 else 40
+        f = draw.font(int(size * k))
+        tw = d.textlength(txt, font=f)
+        pad = 22
+        box = (cx - tw / 2 - pad, y - size * 0.75, cx + tw / 2 + pad, y + size * 0.75)
+        fill = (46, 125, 220) if i < len(o["lines_at"]) - 1 else (255, 255, 255)
+        d.rounded_rectangle(box, 18, fill=fill, outline=(17, 17, 17), width=5)
+        d.text((cx, y), txt, font=f, fill=(255, 255, 255) if fill != (255, 255, 255) else (17, 17, 17), anchor="mm")
+        y += int(size * 1.85)
+
+
+def build(cfg: dict, out: str) -> str:
+    from skits import anim, draw
+    from skits.main import speak
+    g = cfg["giveaway"]
+    o = dict(g["outro"])
+    v = (cfg.get("skit_voices") or {}).get("barry") or {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"}
+    with tempfile.TemporaryDirectory() as work:
+        mp3 = os.path.join(work, "line.mp3")
+        words = speak(o["line"], mp3, v)
+        lead = 0.25
+        voice_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
+                                         capture_output=True, text=True).stdout.strip() or 5)
+        total = lead + voice_len + 0.7
+        # when each on-screen line pops: at the first spoken word that matches its cue word
+        lines_at = []
+        for txt, cue in o["lines"]:
+            at = next((w[0] for w in words if cue.lower() in w[2].lower()), None)
+            lines_at.append((txt, lead + (at if at is not None else 0.8 + 0.9 * len(lines_at))))
+        o["lines_at"] = lines_at
+        g = {**g, "outro": o}
+        env = anim.envelope(mp3)
+        n = int(total * anim.FPS)
+        jl = os.path.join(work, "s.jsonl")
+        scene = os.path.join(work, "scene.mp4")
+        frame_w, floor = 8.6, 0.80
+        pxu = draw.W / frame_w
+        with open(jl, "w") as f:
+            f.write(json.dumps(dict(fps=anim.FPS, ffmpeg_out=["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                                                              "-pix_fmt", "yuv420p", scene])) + "\n")
+            sm = None
+            for i in range(n):
+                t = i / anim.FPS
+                k = int((t - lead) * anim.FPS)
+                speaking = 0 <= k < len(env)
+                env_v = float(env[k]) if speaking else 0.0
+                beat = sum(1 for w in words if w[0] <= t - lead)
+                action, at = ("wave", t) if t < 1.1 else ("", 0.0)
+                p = anim.pose(t, 3, speaking, env_v, beat, action, at, "happy")
+                keys = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
+                sm = {kk: p[kk] for kk in keys} if sm is None else {kk: sm[kk] + (p[kk] - sm[kk]) * 0.3 for kk in keys}
+                if t >= 1.1:
+                    sm["arm_l"], sm["arm_r"] = min(sm["arm_l"], 95), min(sm["arm_r"], 95)
+                f.write(json.dumps(dict(scene="shop", frame_w=frame_w, floor_frac=floor,
+                                        cam_x_st=round((540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
+                                        sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
+                                        chars=[dict(id="barry", x_st=0.0, dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
+                                                    squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
+                                                    leg=round(sm["leg"], 1), head_tilt=round(sm["head_tilt"], 1),
+                                                    head_dy=round(sm["head_dy"], 1), expr="happy",
+                                                    mouth=int(anim.mouth_level(env, k)) if speaking else 0,
+                                                    blink=bool(anim.blink(t, 3)), look=0.0, turn=0.0,
+                                                    nod=round(-env_v * 4, 1))]), separators=(",", ":")) + "\n")
+        subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=1800)
+        from PIL import Image
+        dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                               stdout=subprocess.PIPE)
+        silent = os.path.join(work, "v.mp4")
+        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{draw.W}x{draw.H}",
+                                "-r", str(anim.FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                                "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        size = draw.W * draw.H * 3
+        for i in range(n):
+            raw = dec.stdout.read(size)
+            if len(raw) < size:
+                break
+            fr = Image.frombytes("RGB", (draw.W, draw.H), raw).convert("RGBA")
+            _overlay(fr, i / anim.FPS, g, words, draw)
+            enc.stdin.write(fr.convert("RGB").tobytes())
+        enc.stdin.close()
+        dec.wait()
+        if enc.wait() != 0:
+            raise RuntimeError("outro encode failed")
+        from skits.main import sfx
+        pop = sfx("pop", os.path.join(work, "pop.wav"))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", mp3, "-i", pop,
+                        "-filter_complex", f"[1:a]adelay={int(lead*1000)}:all=1,volume=1.6[v];[2:a]volume=0.8[p];"
+                        "[v][p]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
+                       check=True)
+    return out
+
+
+def card_path(cfg: dict) -> str:
+    o = cfg["giveaway"]["outro"]
+    key = hashlib.sha1(json.dumps(o, sort_keys=True).encode()).hexdigest()[:10]
+    return os.path.join(ROOT, "assets", f"giveaway-outro-{key}.mp4")
+
+
+def maybe_append(video: str, cfg: dict) -> str:
+    """Return a path to the video with the giveaway card on the end, or the original if none is running.
+    Never raises: a failed card means the Short posts without it."""
+    g = active(cfg)
+    if not g:
+        return video
+    try:
+        card = card_path(cfg)
+        if not os.path.exists(card):
+            build(cfg, card)
+        out = video[:-4] + "-gw.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", card, "-filter_complex",
+                        "[0:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[v0];[1:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[v1];"
+                        "[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a0];[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a1];"
+                        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning title=Giveaway card skipped::{e}")
+        return video
+
+
+def description_block(cfg: dict) -> str:
+    g = active(cfg)
+    return ("\n\n" + g["description"].strip()) if g and g.get("description") else ""
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config.roblox.yaml")
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+    c = yaml.safe_load(open(os.path.join(ROOT, a.config)))
+    print(build(c, a.out or card_path(c)))

@@ -1,11 +1,9 @@
-# Spawn Point "Barry's Regulars" Giveaway — Official Rules (DRAFT, not published)
-
-Fill the {placeholders} once Mochi picks the amount, dates and claim email.
+# Spawn Point "Barry's Regulars" Giveaway — Official Rules
 
 **Prize:** one $15 Roblox digital gift card, emailed as a code. No cash alternative. Not sponsored,
 endorsed or run by YouTube or Roblox Corporation.
 
-**Dates:** entries count from December 8, 2026 to December 22, 2026 (Pacific Time). Winner drawn within 3 days after.
+**Dates:** entries count from December 4, 2026 to December 22, 2026 (Pacific Time). Winner drawn within 3 days after.
 
 **How to enter:** leave a comment on at least **3 different** Spawn Point Shorts posted during the dates above.
 Free to enter. You do not need to subscribe, like, or buy anything. One entry per person, however many comments

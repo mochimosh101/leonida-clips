@@ -1,0 +1,32 @@
+name: Giveaway card preview (temporary)
+on:
+  push:
+    branches: ["claude/giveaway"]
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - name: Install ffmpeg and fonts
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p ~/.fonts
+          for f in ExtraBold Bold; do
+            curl -sfL -o ~/.fonts/Montserrat-$f.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$f.ttf" || true
+          done
+          fc-cache -f >/dev/null
+      - run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "edge-tts>=6.1" numpy pillow
+      - run: |
+          npm install --no-save --no-package-lock --silent playwright@1.49.1
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Build card and review it
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m autoclip.outro --out out/giveaway-card.mp4
+          python -m autoclip.visual_qa out/giveaway-card.mp4 "giveaway end card of an animated Roblox-style Short: the host Barry announces a gift card giveaway" || true
+      - uses: actions/upload-artifact@v4
+        with: {name: giveaway-card, path: out/giveaway-card.mp4}

@@ -128,7 +128,7 @@ comments:
 # Mochi 2026-12-04: gift card prize, reward regulars. Entry = comments only (no sub/like requirement: YouTube
 # fake-engagement policy). Blank start/end = no giveaway running. Fill in once Mochi says go.
 giveaway:
-  start: "2026-12-08T08:00:00Z"     # Dec 8 midnight Pacific
+  start: "2026-12-04T18:00:00Z"     # Mochi 2026-12-04: announce now, entries count from today
   end: "2026-12-23T07:59:59Z"       # end of Dec 22 Pacific
   min_videos: 3                    # comment on at least this many different Shorts
   min_account_age_days: 30         # skip brand-new accounts
@@ -136,3 +136,12 @@ giveaway:
   prize: "$15 Roblox digital gift card"
   claim_email: "spawnpointbarry@outlook.com"
   roblox_account: "Barry_Spawnpoint"
+  outro:                           # end card on every Short while the giveaway runs (autoclip/outro.py)
+    title: "GIVEAWAY!"
+    line: "I'm giving away a fifteen dollar Roblox gift card! Comment on three of my Shorts before December twenty second to enter. Rules are in the description."
+    lines:                         # [on-screen text, spoken word that makes it pop in]
+      - ["Comment on 3 Shorts", "Comment"]
+      - ["Ends Dec 22", "December"]
+      - ["Rules in description", "Rules"]
+  description: |
+    🎁 GIVEAWAY: $15 Roblox digital gift card. Comment on at least 3 different Spawn Point Shorts between Dec 4 and Dec 22, 2026 (Pacific). Free to enter, no subscribe or like needed. 13+, under 18 needs a parent's OK. Winner drawn at random and named in a Short; claim within 7 days by emailing spawnpointbarry@outlook.com. Barry's only Roblox account is Barry_Spawnpoint. We never ask for passwords, payment, Telegram or WhatsApp. Not sponsored by YouTube or Roblox. Full rules: https://github.com/mochimosh101/leonida-clips/blob/main/docs/giveaway-rules-roblox.md

@@ -599,6 +599,8 @@ def main() -> int:
             base = base.rsplit(" ", 1)[0]
         title = f"{base} (Part {part})"
         print(f"made {out} | {title}")
+        from autoclip.outro import maybe_append, description_block
+        out = maybe_append(out, cfg)       # giveaway end card while one is running (reviewed with the rest)
         # pre-upload check: layout rules + an AI reviewer that looks at the frames like a viewer would
         problems = []
         if LAST_RENDER.get("style") != "3d" and cfg.get("skit_style", "3d") == "3d":
@@ -628,7 +630,8 @@ def main() -> int:
         from autoclip import youtube
         yt = cfg["youtube"]
         description = (f"{ep['description']}\n\nBarry's Shop, Part {part}. A new episode most days.\n"
-                       "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxSkit #Shorts")
+                       "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxSkit #Shorts"
+                       + description_block(cfg))
         tags = list(dict.fromkeys(ep["tags"] + ["roblox skit", "roblox animation", "barry's shop"] + yt["base_tags"]))
         try:
             vid = youtube.upload(out, title, description, tags, yt, synthetic_label=False)
