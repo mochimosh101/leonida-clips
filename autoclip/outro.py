@@ -111,7 +111,7 @@ def _bunting(frame, t):
     from PIL import ImageDraw
     d = ImageDraw.Draw(frame)
     cols = [(232, 52, 60), (255, 214, 40), (46, 125, 220), (80, 200, 120), (255, 140, 30)]
-    for row, (y0, sag, n) in enumerate(((1585, 70, 9), (1700, 60, 8))):
+    for row, (y0, sag, n) in enumerate(((1705, 60, 9), (1810, 50, 8))):
         pts = []
         for i in range(n + 1):
             x = 20 + i * (1040 / n)
@@ -183,7 +183,7 @@ def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
     d = ImageDraw.Draw(frame)
     # the whole shelf wall above Barry's head goes soft and a little darker, so no prop competes with the board
-    zone = (0, 0, draw.W, 1010)
+    zone = (0, 0, draw.W, 1075)
     soft = frame.crop(zone).filter(ImageFilter.GaussianBlur(14))
     soft = Image.blend(soft, Image.new("RGBA", soft.size, (40, 26, 16, 255)), 0.30)
     if "feather" not in _BOARD:
@@ -255,15 +255,9 @@ def _overlay(frame, t, g, words, draw):
     y = top + 15
     for li, ((txt, at), fo, sz, col) in enumerate(zip(lines, fonts, sizes, colors + [colors[-1]] * 9)):
         a = 1.0
-        if li == 0:     # the call to action gently pulses, and a highlighter swipes under it when Barry says it
+        if li == 0:     # the call to action gently pulses (and bumps when Barry says it)
             puls = 1 + 0.05 * math.sin(t * 4.2) + 0.10 * max(0.0, 1 - abs(t - at) / 0.25)
             fo = draw.font(int(sz * puls))
-            hk = max(0.0, min(1.0, (t - at + 0.15) / 0.35))
-            if hk > 0:
-                tw = d.textlength(txt, font=fo)
-                hy = y + int(sz * 1.45) // 2
-                d.rounded_rectangle((cx - tw / 2 - 14, hy - sz * 0.5, cx - tw / 2 - 14 + (tw + 28) * hk, hy + sz * 0.5),
-                                    12, fill=(255, 226, 90))
         y += int(sz * 1.45) // 2
         if a > 0:
             c = tuple(int(255 + (cc - 255) * a) for cc in col)
@@ -329,7 +323,7 @@ def build(cfg: dict, out: str) -> str:
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
-                                        chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), z=o.get("stage_z", 0.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
+                                        chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), z=o.get("stage_z", 0.0), dy_px=round(p["dy"] * pxu / 90.0 - o.get("lift", 0.0) * pxu, 1), rot=0,
                                                     squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
                                                     leg=round(sm["leg"], 1), head_tilt=round(sm["head_tilt"], 1),
                                                     head_dy=round(sm["head_dy"], 1), expr="happy",
