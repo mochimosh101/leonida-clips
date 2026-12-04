@@ -238,22 +238,26 @@ PARTS = {"a": "mp4", "b": "mp4", "wrong": "jpg", "right": "jpg"}
 
 
 def image_prompt(e: dict, k: str) -> str:
-    if k == "right":
-        return (f"Keep everything in this picture exactly the same: the same woman, face, hair, outfit, room, "
-                f"lighting, camera position and framing, and her feet stay on the mat. Change only her pose: she "
-                f"is now doing the {e['move'].lower()} with textbook correct form: {e['fix']}.")
+    """Grok draws textbook poses well but not 'wrong' ones (Warrior II test, Dec 4), so the base picture is the
+    CORRECT form and the mistake and the talking shot are edits of it (same woman, room and framing)."""
+    if k == "wrong":
+        return (f"Keep everything exactly the same: the same woman, face, hair, outfit, room, lighting, camera, "
+                f"framing, and her feet stay exactly where they are. Change only what's needed to show this common "
+                f"mistake, clearly visible but still obviously the same {e['move']}, just done sloppily: "
+                f"{e['mistake']}.")
     if k == "talk":
-        return ("Keep the same woman, face, hair, outfit, room and lighting. Change the shot: she now stands "
-                "relaxed and faces the camera with a friendly expression, medium shot from the hips up, camera at "
-                "chest height about two meters away, her head in the middle of the frame with plain wall above it.")
+        return ("Keep the same woman, face, hair, outfit, room and lighting. Zoom the camera in: a closer medium shot "
+                "framed from her waist up, she stands relaxed with her arms down facing the camera with a friendly "
+                "natural expression, her face and shoulders large and sharp, her head in the upper-middle of the "
+                "picture with some plain wall above her bun.")
     # Grok Imagine (Quality mode) frames close-ups unless the shot distance is spelled out first (tested 2026-12-04).
     scene, cam = setting(e)
     return (f"Wide full-length photorealistic vertical 9:16 photo taken from about five meters away, camera at hip "
-            f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, on a yoga mat in {scene}, doing a {e['move'].lower()}, "
-            f"clearly and visibly doing it WRONG, exaggerated so anyone sees the mistake at a glance: {e['mistake']}. "
-            "She is small in the frame: her whole body takes up only the middle half of the picture height, with a "
-            "lot of plain empty wall above her head and open floor in front of her feet. Modest, natural "
-            "documentary fitness photo, realistic proportions, realistic hands and feet, no props, no text, no logos.")
+            f"height, {cam}. {LOOK[0].upper() + LOOK[1:]}, on a yoga mat in {scene}, doing a {e['move']} with "
+            f"textbook correct form: {e['fix']}. She is small in the frame: her whole body takes up only the middle "
+            "half of the picture height and the middle 70% of its width, with plain empty background above her "
+            "head and open floor in front of her feet. Modest, natural documentary fitness photo, realistic "
+            "proportions, realistic hands and feet, no props, no text, no logos.")
 
 
 def video_prompt(e: dict, k: str) -> str:
@@ -315,18 +319,21 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
         jobs.append({
             "episode_id": e["id"], "move": e["move"], "need": need,
             "steps": [
-                "Browser 2 (VM 141) only. grok.com/imagine, Image mode (Quality, 9:16): make the WRONG picture from "
-                "pictures.wrong and open the one where the mistake is clearest with her whole body in frame.",
-                "On that picture's page, type pictures.right in 'Describe your edit' -> the RIGHT picture (same woman "
-                "and room, correct pose). Back on the WRONG picture, type pictures.talk -> the TALK picture.",
-                "On the TALK picture's page click the video icon under the prompt box (720p, 10s), type clips.a.prompt, "
-                "Enter, wait ~25 s; then the same from the TALK picture with clips.b.prompt.",
+                "VM 141 Brave only (deviceId 91e9a14a...). grok.com/imagine, Image mode (Quality, 9:16): make the "
+                "RIGHT picture from pictures.right and open the one with the clearest correct form, whole body in "
+                "frame, arms and feet well inside the picture edges.",
+                "On that picture's page type pictures.wrong in 'Describe your edit' -> the WRONG picture (re-edit if "
+                "the move no longer reads as the same exercise). Back on the RIGHT picture, type pictures.talk -> "
+                "the TALK picture.",
+                "Open the TALK picture at /imagine/post/<id>?scope=asset, click the edit box, click the video icon "
+                "(720p, 10s), type clips.a.prompt, Enter, wait ~25 s; then the same from the TALK picture with "
+                "clips.b.prompt.",
                 "Save each file as its download_as from a FRESH tab (Brave allows one script download per tab): open "
                 "the post URL in a new tab, fetch the <video> src (generated_video.mp4) or the full-size <img> src, "
                 "click an <a download> link, close the tab. The VM uploader pushes it to the clips branch in ~1 min.",
                 "Re-roll anything where her face changes, limbs warp, the pose is wrong, or she doesn't say the line.",
             ],
-            "pictures": {k: image_prompt(e, k) for k in ("wrong", "right", "talk")},
+            "pictures": {k: image_prompt(e, k) for k in ("right", "wrong", "talk")},
             "downloads": {k: f"rica-{clip_name(e, k)}.{PARTS[k]}" for k in need},
             "clips": {k: {"line": ep.hook if k == "a" else ep.cue, "prompt": video_prompt(e, k)}
                       for k in ("a", "b") if k in need},
@@ -356,8 +363,14 @@ def transcribe(path: str) -> list[tuple[float, float, str]]:
 def says(path: str, line: str) -> tuple[bool, float, list]:
     words = transcribe(path)
     heard, want = _norm(" ".join(w for _, _, w in words)), _norm(line)
-    ratio = difflib.SequenceMatcher(None, heard, want).ratio() if heard and want else 0.0
-    return ratio >= 0.7, ratio, words
+    # share of her line that was heard, in order (SequenceMatcher.ratio() also punished extra words like an
+    # "mm" or a breath Whisper wrote down, which failed good clips at 67%, Dec 4)
+    m = difflib.SequenceMatcher(None, heard, want, autojunk=False)
+    ratio = sum(b.size for b in m.get_matching_blocks()) / len(want) if heard and want else 0.0
+    if len(heard) > 1.6 * len(want) + 2:      # she rambled or repeated the line
+        ratio = min(ratio, 0.5)
+    print(f"  heard: {' '.join(w for _, _, w in words)[:160]!r}")
+    return ratio >= 0.75, ratio, words
 
 
 def probe(path: str) -> float:
