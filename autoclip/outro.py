@@ -45,7 +45,7 @@ def _pop(t, t0, dur=0.28):
     return 1 + 0.08 * math.sin(x * math.pi) if x >= 1 else x * 1.08
 
 
-def _card(d, im, cx, cy, s, draw):
+def _card(d, im, cx, cy, s, draw, shine=-1.0):
     """A generic gift card (no logos): tilted rounded card with $15 and a ribbon."""
     from PIL import Image, ImageDraw
     w, h = int(420 * s), int(260 * s)
@@ -64,6 +64,13 @@ def _card(d, im, cx, cy, s, draw):
             stroke_width=max(1, int(6 * s)), stroke_fill=(17, 17, 17))
     f2 = draw.font(max(8, int(34 * s)))
     cd.text((14 + int(w * 0.36), 14 + int(h * 0.80)), "GIFT CARD", font=f2, fill=(255, 255, 255), anchor="mm")
+    if 0 <= shine < 0.6:                       # a glint sweeps across the card now and then
+        band = Image.new("RGBA", c.size, (0, 0, 0, 0))
+        bx = int(-80 + (w + 160) * shine / 0.6)
+        ImageDraw.Draw(band).polygon([(bx, 0), (bx + 50, 0), (bx - 30, c.height), (bx - 80, c.height)], fill=(255, 255, 255, 90))
+        m = Image.new("L", c.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((14, 14, w + 14, h + 14), int(30 * s), fill=255)
+        c.paste(Image.alpha_composite(c, band), (0, 0), m)
     c = c.rotate(-6, resample=Image.BICUBIC, expand=True)
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
@@ -84,6 +91,11 @@ def _confetti(d, t):
 
 def _overlay(frame, t, g, words, draw):
     from PIL import Image, ImageDraw, ImageFilter
+    # soft focus on the backdrop above Barry so the text pops (fades out before his head)
+    top = frame.crop((0, 0, frame.width, 900)).filter(ImageFilter.GaussianBlur(7))
+    mask = Image.linear_gradient("L").rotate(180).resize((frame.width, 900))     # 255 at top -> 0 at bottom
+    mask = mask.point(lambda v: min(255, int(v * 1.6)))
+    frame.paste(top, (0, 0), mask)
     d = ImageDraw.Draw(frame)
     if t > 0.2:
         _confetti(d, t)
@@ -98,11 +110,12 @@ def _overlay(frame, t, g, words, draw):
     # title with a drop shadow
     k = _pop(t, 0.0)
     if k > 0.15:
+        k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
         f = draw.font(int(108 * k))
         title = o.get("title", "GIVEAWAY!")
         d.text((cx + 6, 291), title, font=f, fill=(17, 17, 17), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
         d.text((cx, 285), title, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=int(12 * k), stroke_fill=(17, 17, 17))
-    _card(d, frame, cx, 478, 0.8 * kc, draw)
+    _card(d, frame, cx, 478 + 7 * math.sin(t * 2.4), 0.8 * kc, draw, shine=(t - 0.9) % 2.6)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -184,9 +197,9 @@ def build(cfg: dict, out: str) -> str:
                 fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), frame_w=round(fw, 3), floor_frac=floor,
-                                        cam_x_st=round(o.get("stage_x", -3.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
+                                        cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
                                         sway_y=round(0.03 * math.sin(t * 0.9 + 1), 3),
-                                        chars=[dict(id="barry", x_st=o.get("stage_x", -3.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
+                                        chars=[dict(id="barry", x_st=o.get("stage_x", 0.0), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=0,
                                                     squash=1.0, arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
                                                     leg=round(sm["leg"], 1), head_tilt=round(sm["head_tilt"], 1),
                                                     head_dy=round(sm["head_dy"], 1), expr="happy",
