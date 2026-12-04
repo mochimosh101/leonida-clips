@@ -423,10 +423,16 @@ def banner(img: Image.Image, text: str, part: int | None, alpha: float = 1.0, bo
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     max_w = SAFE_X1 - SAFE_X0 - 56
+    words = text.upper().split()
     for size in (72, 64, 58, 52):
         f = font(size)
-        lines = wrap(text.upper(), f, max_w, d)
-        if max(d.textlength(l, font=f) for l in lines) <= max_w and len(lines) <= 2:
+        lines = [" ".join(words)]
+        if d.textlength(lines[0], font=f) > max_w and len(words) > 1:
+            # two balanced lines (never one long line plus a stranded word)
+            k = min(range(1, len(words)), key=lambda i: max(d.textlength(" ".join(words[:i]), font=f),
+                                                             d.textlength(" ".join(words[i:]), font=f)))
+            lines = [" ".join(words[:k]), " ".join(words[k:])]
+        if max(d.textlength(l, font=f) for l in lines) <= max_w:
             break
     y = SAFE_Y0 + 6
     if part:
@@ -439,7 +445,8 @@ def banner(img: Image.Image, text: str, part: int | None, alpha: float = 1.0, bo
     top = y
     lh = int(size * 1.32)
     for l in lines:
-        w = d.textlength(l, font=f)
+        bb = d.textbbox((0, 0), l, font=f)           # real ink width (punctuation like '!' can overhang textlength)
+        w = max(d.textlength(l, font=f), bb[2] - bb[0])
         d.rounded_rectangle((SAFE_CX - w / 2 - 26, y, SAFE_CX + w / 2 + 26, y + lh), 16, fill=(46, 125, 220), outline=INK, width=5)
         d.text((SAFE_CX, y + lh / 2), l, font=f, fill="white", anchor="mm")
         y += lh + 10
