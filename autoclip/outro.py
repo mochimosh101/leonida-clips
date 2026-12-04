@@ -139,6 +139,29 @@ def _sparkles(frame, t, cx, cy):
                   fill=(255, 245, 190), outline=(17, 17, 17), width=2)
 
 
+def _side_bubble(frame, t, a, draw, text=("COMMENT", "TO ENTER!")):
+    """Barry's little speech bubble beside his head, tail pointing at his mouth (pops in after the intro)."""
+    from PIL import ImageDraw
+    k = _pop(t, 1.0, 0.25)
+    if k < 0.15 or not a:
+        return
+    d = ImageDraw.Draw(frame)
+    sz = int(40 * k)
+    f = draw.font(sz)
+    w = max(d.textlength(l, font=f) for l in text) + 44
+    h = len(text) * int(sz * 1.25) + 30
+    x1 = a["x"] - 170                               # left of Barry's head (the right side is YouTube's buttons)
+    x0 = max(draw.SAFE_X0 + 8, x1 - w)
+    x1 = x0 + w
+    y0 = a["top"] + 10 + 4 * math.sin(t * 3.0)
+    mx, my = a["x"] - 125, a["top"] + 175           # just off Barry's cheek, by his mouth
+    d.polygon([(x1 - 4, y0 + h - 46), (x1 - 4, y0 + h - 14), (mx, my)], fill="white", outline=(17, 17, 17))
+    d.rounded_rectangle((x0, y0, x1, y0 + h), 24, fill="white", outline=(17, 17, 17), width=5)
+    d.rectangle((x1 - 8, y0 + h - 44, x1, y0 + h - 16), fill="white")
+    for i, l in enumerate(text):
+        d.text((x0 + w / 2, y0 + 15 + int(sz * 1.25) * (i + 0.5)), l, font=f, fill=(46, 125, 220) if i == 0 else (17, 17, 17), anchor="mm")
+
+
 def _backboard(k, t, draw):
     """Rounded blue gradient board with slowly turning light rays (cached base, rays redrawn)."""
     from PIL import Image, ImageDraw, ImageFilter
@@ -231,6 +254,10 @@ def _overlay(frame, t, g, words, draw):
           shine=(t - 0.9) % 2.6, tilt=spin + (3 * math.sin(t * 1.9) if ke >= 1 else 0))
     if ke >= 1:
         _sparkles(frame, t, cx, 540)
+    an = o.get("anchors") or []
+    fi = min(len(an) - 1, int(round(t * 30)))
+    if o.get("bubble", True) and fi >= 0:
+        _side_bubble(frame, t, an[fi].get("barry"), draw)
     # one panel holds the details; each line fades in as Barry says it
     lines = o["lines_at"]
     if not lines:
@@ -302,7 +329,8 @@ def build(cfg: dict, out: str) -> str:
         frame_w, floor = o.get("frame_w", 9.4), o.get("floor_frac", 0.80)
         pxu = draw.W / frame_w
         with open(jl, "w") as f:
-            f.write(json.dumps(dict(fps=anim.FPS, ffmpeg_out=["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+            anchors_path = os.path.join(work, "anchors.json")
+            f.write(json.dumps(dict(fps=anim.FPS, anchors=anchors_path, ffmpeg_out=["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
                                                               "-pix_fmt", "yuv420p", scene])) + "\n")
             sm = None
             for i in range(n):
@@ -321,7 +349,7 @@ def build(cfg: dict, out: str) -> str:
                 if wv and wv[0] <= t <= wv[1]:
                     up = min(1.0, (t - wv[0]) / 0.25, (wv[1] - t) / 0.25)
                     sm["arm_l"] = sm["arm_l"] + (o.get("wave_angle", 160) + 14 * math.sin((t - wv[0]) * 10) - sm["arm_l"]) * up
-                fw = frame_w - 0.9 * min(1.0, t / total)          # slow push-in so the card isn't static
+                fw = frame_w - 0.5 * min(1.0, t / total)          # slow push-in so the card isn't static
                 pxu = draw.W / fw
                 f.write(json.dumps(dict(scene=o.get("scene", "spawn"), hide_sign=bool(o.get("hide_sign")), gifts=bool(o.get("gifts")), frame_w=round(fw, 3), floor_frac=floor,
                                         cam_x_st=round(o.get("stage_x", 0.0) + (540 - draw.SAFE_CX) / pxu + 0.03 * math.sin(t * 0.7), 3),
@@ -341,6 +369,12 @@ def build(cfg: dict, out: str) -> str:
             shutil.copy(scene, keep)
             shutil.copy(mp3, keep)
             json.dump({"words": words, "lines_at": lines_at, "lead": lead}, open(os.path.join(keep, "meta.json"), "w"))
+        try:
+            g["outro"]["anchors"] = json.load(open(anchors_path))
+        except (OSError, ValueError):
+            g["outro"]["anchors"] = []
+        if keep:
+            shutil.copy(anchors_path, keep)
         compose(scene, mp3, words, lead, g, out)
     return out
 
