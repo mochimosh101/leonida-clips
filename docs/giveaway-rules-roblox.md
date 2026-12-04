@@ -30,4 +30,4 @@ release YouTube from any liability. Entries must follow the YouTube Community Gu
 
 **Privacy:** we only use the winner's email to send the code, then delete it and the email thread. We don't collect anything from anyone else.
 
-**Organiser:** Spawn Point (YouTube @SpawnPointBarry).
+**Organiser:** Spawn Point (YouTube @SpawnPointBarry). Barry's only Roblox account is **Barry_Spawnpoint**, and our only email is spawnpointbarry@outlook.com. Any other account claiming to be Barry is fake.
