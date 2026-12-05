@@ -30,7 +30,7 @@ STORY = dict(
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
-                   "kevin": dict(x=2.7, z=-1.0, size=1.12, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013 · 13 years later"}),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
@@ -48,8 +48,8 @@ STORY = dict(
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.0),
-             cast={"barry": dict(x=-2.0, z=-0.6, expr="happy", arms=4, turn=8),
-                   "kevin": dict(x=2.05, z=-0.6, size=1.12, expr="happy", arms=4, turn=-8)},
+             cast={"barry": dict(x=-2.1, z=-0.6, expr="happy", arms=4, turn=8),
+                   "kevin": dict(x=2.1, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -72,7 +72,7 @@ def states(total):
         s = _shot_at(t)
         u = t - s["t"][0]
         fw, fl, cx = s["cam"]
-        fw = fw - 0.35 * u / (s["t"][1] - s["t"][0])          # slow push-in on every shot
+        fw = fw - (1.1 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
         pxu = 1080 / fw
         chars = []
         for cid, c in s["cast"].items():
@@ -279,6 +279,9 @@ def overlay(frame, t, anchors, draw):
             lines = ["Thanks for", "everything, Barry"]
             lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
+            pw = max(ld.textlength(l, font=lf) for l in lines) + 90
+            ld.rounded_rectangle((draw.SAFE_CX - pw / 2, draw.SAFE_Y0 + 200, draw.SAFE_CX + pw / 2, draw.SAFE_Y0 + 412), 36,
+                                 fill=(20, 18, 24, int(170 * k)))
             for i, l in enumerate(lines):
                 pos = (draw.SAFE_CX, draw.SAFE_Y0 + 260 + i * 92)
                 ld.text((pos[0] + 5, pos[1] + 6), l, font=lf, fill=(0, 0, 0, int(150 * k)), anchor="mm",
