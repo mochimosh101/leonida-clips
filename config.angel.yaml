@@ -5,7 +5,7 @@ state_file: "state/angel.json"
 writer_model: "claude-opus-5-5"
 review_model: "claude-opus-5-5"
 episodes_per_batch: 8
-clips_ahead: 3            # keep grok.com clips ready for this many queued episodes
+clips_ahead: 2            # grok.com clips ready for this many queued episodes (1 to post + 1 spare; was 3, Dec 5 lean Grok)
 start_episode: 14         # canonical episodes 1-13 went out under the old bot (Nov 2026)
 max_qa_fails: 3           # an episode rejected this many times is retired and the next one is used
 min_score: 9              # Mochi 2026-12-03: reviewer pass bar 9/10
