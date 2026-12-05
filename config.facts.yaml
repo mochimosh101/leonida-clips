@@ -14,12 +14,19 @@ state_file: "state/facts.json"
 writer_model: "claude-opus-5-5"
 facts_per_batch: 10                # researched at once, then posted one per slot
 
-voice:                             # free Microsoft Edge voice, different from Rico so the channels feel distinct
+# Mochi 2026-12-05 (viewer comment "nothing in here is not AI"): sound and look more human.
+bottom: "gameplay"                 # "gameplay" = a 2nd streamer's GTA 6 clip (credited), "parkour" = old code-drawn run (fallback)
+game_volume: 0.10                  # top clip's own game sound, very quiet under the voice
+
+voice:
+  engine: "chatterbox"             # free open-source voice from a real human recording; falls back to Edge below
+  chatterbox_exaggeration: 0.5     # 0.5 = calm, natural; higher sounds hyped/acted
+  chatterbox_cfg: 0.45
   edge_voice: "en-US-AndrewMultilingualNeural"
   edge_rate: "+8%"
   edge_pitch: "+0Hz"
 
-synthetic_label: false             # no realistic AI visuals (parkour is drawn by code, gameplay is real)
+synthetic_label: false             # no realistic AI visuals (all footage is real gameplay); Mochi keeps the AI label off
 
 youtube:
   privacy_status: "public"
