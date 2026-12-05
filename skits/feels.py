@@ -30,7 +30,7 @@ STORY = dict(
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=2.1, z=-2.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.1, z=-2.0, size=1.22, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
@@ -40,8 +40,8 @@ STORY = dict(
              cast={"kevin": dict(x=-3.7, size=0.8, expr="happy", action="jump", act_at=1.4),
                    "barry": dict(x=-7.6, expr="happy", arms=6, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
-        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(9.0, 0.86, 6.55),
-             cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
+        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(9.0, 0.86, 6.35),
+             cast={"kevin": dict(x=8.2, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.12, -1.0), push=0.4,
@@ -49,7 +49,7 @@ STORY = dict(
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.4, 0.86, 0.0),
              cast={"barry": dict(x=-2.35, z=-0.6, expr="happy", arms=0, turn=8),
-                   "kevin": dict(x=2.3, z=-0.6, size=1.0, expr="happy", arms=0, turn=-8)},
+                   "kevin": dict(x=2.3, z=-0.6, size=1.22, expr="happy", arms=0, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -259,9 +259,9 @@ def overlay(frame, t, anchors, draw):
         f = draw.font(60)
         title = STORY["title"]
         tw = ld.textlength(title, font=f)
-        ld.rounded_rectangle((draw.SAFE_CX - tw / 2 - 32, draw.SAFE_Y0 + 4, draw.SAFE_CX + tw / 2 + 32, draw.SAFE_Y0 + 94), 24,
+        ld.rounded_rectangle((draw.SAFE_CX - tw / 2 - 32, draw.SAFE_Y0 + 44, draw.SAFE_CX + tw / 2 + 32, draw.SAFE_Y0 + 134), 24,
                              fill=(20, 18, 24, int(210 * ta)))
-        ld.text((draw.SAFE_CX, draw.SAFE_Y0 + 49), title, font=f, fill=(255, 255, 255, int(255 * ta)), anchor="mm")
+        ld.text((draw.SAFE_CX, draw.SAFE_Y0 + 89), title, font=f, fill=(255, 255, 255, int(255 * ta)), anchor="mm")
     era_start = s["t"][0]
     for x in reversed(STORY["shots"]):
         if x["t"][0] <= s["t"][0] and x["era"] == s["era"]:
@@ -277,7 +277,7 @@ def overlay(frame, t, anchors, draw):
         yf = draw.font(54)
         yr = ERA_TAG[s["era"]]
         yw = ld.textlength(yr, font=yf)
-        y0 = draw.SAFE_Y0 + (118 if t < 3.0 else 20)
+        y0 = draw.SAFE_Y0 + (158 if t < 3.0 else 50)
         col = (255, 200, 40) if s["era"] == "then" else (150, 196, 255)
         frame.alpha_composite(lay)
         lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
@@ -333,6 +333,10 @@ def overlay(frame, t, anchors, draw):
     for fc in (1.15, 2.3):
         if 0 <= t - fc < 0.18:
             frame.alpha_composite(Image.new("RGBA", frame.size, (255, 200, 120, int(110 * (1 - (t - fc) / 0.18)))))
+    # soft warm dip on scene changes inside the 2013 memory
+    for b in [x["t"][0] for x in STORY["shots"]]:
+        if 0 < b and _shot_at(b - 0.01)["era"] == "then" == _shot_at(b)["era"] and abs(t - b) < 0.3:
+            frame.alpha_composite(Image.new("RGBA", frame.size, (255, 214, 150, int(200 * (1 - abs(t - b) / 0.3)))))
     # flash between eras
     for b in [x["t"][0] for x in STORY["shots"]]:
         prev = _shot_at(b - 0.01)
