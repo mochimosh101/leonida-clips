@@ -25,13 +25,13 @@ STORY = dict(
     title="My First Customer",
     end_line="Thanks for everything, Barry",
     shots=[
-        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.08, -0.6), push=-0.7,
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.18, -0.6), push=-0.7,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
-             tags={"kevin": "kevin2013"}, tags_at=1.9, card="13 years later"),
+             tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
@@ -44,7 +44,7 @@ STORY = dict(
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
-        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.16, -1.0), push=0.5,
+        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.22, -1.0), push=0.5,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, -0.02),
@@ -231,8 +231,12 @@ def overlay(frame, t, anchors, draw):
     s = _shot_at(t)
     u = t - s["t"][0]
     arr = np.asarray(frame.convert("RGB"))
-    frame = Image.fromarray(_grade(arr, s["era"], t, s)).convert("RGBA")
-    frame.alpha_composite(_vignette(s["era"]))
+    g = _grade(arr, s["era"], t, s)
+    if s.get("end"):                                       # warmth bleeds back in as the closing line appears
+        w = min(1.0, max(0.0, (u - 0.4) / 1.2)) * 0.85
+        g = (g.astype(np.float32) * (1 - w) + _grade(arr, "then", t, s).astype(np.float32) * w).astype(np.uint8)
+    frame = Image.fromarray(g).convert("RGBA")
+    frame.alpha_composite(_vignette("then" if s.get("end") and u > 1.0 else s["era"]))
     if s["era"] == "now" and s["cam"][0] > 6.5:      # no dust over faces in close-ups
         _dust(frame, t)
     d = ImageDraw.Draw(frame)
@@ -331,6 +335,9 @@ def overlay(frame, t, anchors, draw):
                 dd = ImageDraw.Draw(frame)
                 col = (230, 160, 20) if _shot_at(t)["era"] == "then" else (70, 110, 170)
                 dd.text((draw.SAFE_CX, 860), yr, font=bf, fill=col + (int(255 * min(1.0, k * 1.6)),), anchor="mm")
+    total = STORY["shots"][-1]["t"][1]
+    if t > total - 0.7:                                    # gentle fade to black
+        frame.alpha_composite(Image.new("RGBA", frame.size, (0, 0, 0, int(255 * (t - (total - 0.7)) / 0.7))))
     return frame
 
 
