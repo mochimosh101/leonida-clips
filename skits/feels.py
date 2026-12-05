@@ -25,26 +25,26 @@ STORY = dict(
     title="My First Customer",
     end_line="Thanks for everything, Barry",
     shots=[
-        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.08, -0.6), push=0.9,
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.22, -0.6), push=0.9,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 0.9))},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.8, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=2.5, z=-2.0, size=1.15, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.3, z=-0.9, size=1.15, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.4, 0.86, -8.5),
+        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.86, -8.8),
              cast={"kevin": dict(x=-6.6, size=0.8, expr="happy", action="jump", act_at=1.4),
                    "barry": dict(x=-10.4, expr="happy", arms=6, turn=20)},
-             tags={"kevin": "first jump", "barry": "Barry"}),
+             tags={"kevin": "kevin2013 · first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(9.0, 0.86, 8.5),
              cast={"kevin": dict(x=10.4, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=6.6, expr="happy", arms=34)},
-             tags={"kevin": "first win", "barry": "Barry"}),
-        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.12, -1.0), push=0.4,
+             tags={"kevin": "kevin2013 · first win", "barry": "Barry"}),
+        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(11.0, 0.86, 0.0),
@@ -292,7 +292,7 @@ def overlay(frame, t, anchors, draw):
     for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
-            y = max(draw.SAFE_Y0 + 170, a["top"] - 78)
+            y = max(draw.SAFE_Y0 + 170, a["top"] - 92)
             w = d.textlength(text, font=draw.font(44)) + 28
             x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
             while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
@@ -320,7 +320,15 @@ def overlay(frame, t, anchors, draw):
             ld = ImageDraw.Draw(lay)
             pw = max(ld.textlength(l, font=lf) for l in lines) + 90
             box = (int(draw.SAFE_CX - pw / 2), draw.SAFE_Y0 + CAP_Y - 60, int(draw.SAFE_CX + pw / 2), draw.SAFE_Y0 + CAP_Y + 152)
-            _soft(frame, box)
+            band = int(box[3] + 60)                      # calm the whole shelf wall behind the line, feathered
+            from PIL import ImageFilter as _F
+            bl = frame.crop((0, 0, frame.width, band)).filter(_F.GaussianBlur(14))
+            m = Image.new("L", (frame.width, band), int(255 * k))
+            for yy in range(max(0, band - 120), band):
+                m.paste(int(255 * k * (band - yy) / 120), (0, yy, frame.width, yy + 1))
+            frame.paste(bl, (0, 0), m)
+            dk = Image.new("RGBA", (frame.width, band), (12, 10, 18, 0)); dk.putalpha(m.point(lambda v: int(v * 70 / 255)))
+            frame.alpha_composite(dk, (0, 0))
             ld.rounded_rectangle(box, 36, fill=(20, 18, 24, int(170 * k)))
             for i, l in enumerate(lines):
                 pos = (draw.SAFE_CX, draw.SAFE_Y0 + CAP_Y + i * 92)
