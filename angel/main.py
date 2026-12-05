@@ -325,6 +325,15 @@ def _fetch(name: str, work: str, ext: str = "mp4") -> str | None:
 def write_jobs(cfg: dict, data: dict) -> list[dict]:
     """state/angel-jobs.json: the episodes whose pictures / talking clips still have to be made on grok.com."""
     jobs = []
+    out_path = os.path.join(ROOT, "state", "angel-jobs.json")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Dec 5 (Mochi: stop wasting Grok): nothing can post until the channel is connected, so don't make new clips.
+    if os.environ.get("GITHUB_ACTIONS") and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+        with open(out_path, "w") as f:
+            json.dump({"updated": stamp, "hold": "Angel's YouTube channel is not connected yet: make no Grok clips",
+                       "jobs": []}, f, indent=2)
+        print("holding clip jobs: channel not connected")
+        return []
     for e in data["queue"][:cfg.get("clips_ahead", 3)]:
         need = [k for k, ext in PARTS.items() if not _exists(clip_name(e, k), ext)]
         if not need:
@@ -335,12 +344,13 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
             "steps": [
                 "VM 141 Brave only (deviceId 91e9a14a...). grok.com/imagine, Image mode (Quality, 9:16): make the "
                 "RIGHT picture from pictures.right and open the one with the clearest correct form, whole body in "
-                "frame, arms and feet well inside the picture edges.",
+                "frame, arms and feet well inside the picture edges. Generate at most twice: if no picture fits, "
+                "leave it for the next run.",
                 "On the RIGHT picture's page type pictures.talk in 'Describe your edit' -> the TALK picture (for "
                 "close-up topics follow 'order' instead: TALK first, RIGHT as an edit of it).",
                 "Open the TALK picture at /imagine/post/<id>?scope=asset, click the edit box, click the video icon "
-                "(720p, 10s), type clips.a.prompt, Enter, wait ~25 s; then the same from the TALK picture with "
-                "clips.b.prompt.",
+                "(720p, 6s for clip a: the hook is short), type clips.a.prompt, Enter, wait ~25 s; then the same from "
+                "the TALK picture with clips.b.prompt at 10s.",
                 "Save each file as its download_as from a FRESH tab (Brave allows one script download per tab): open "
                 "the post URL in a new tab, fetch the <video> src (generated_video.mp4) or the full-size <img> src, "
                 "click an <a download> link, close the tab. The VM uploader pushes it to the clips branch in ~1 min.",
@@ -355,8 +365,8 @@ def write_jobs(cfg: dict, data: dict) -> list[dict]:
             "clips": {k: {"line": ep.hook if k == "a" else ep.cue, "prompt": video_prompt(e, k)}
                       for k in ("a", "b") if k in need},
         })
-    with open(os.path.join(ROOT, "state", "angel-jobs.json"), "w") as f:
-        json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "jobs": jobs},
+    with open(out_path, "w") as f:
+        json.dump({"updated": stamp, "jobs": jobs},
                   f, indent=2, ensure_ascii=False)
         f.write("\n")
     print(f"{sum(len(j['need']) for j in jobs)} Angel files still to make (state/angel-jobs.json)")
