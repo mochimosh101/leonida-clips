@@ -3,9 +3,8 @@
  "episode": "ricotrader/episodes/2026-12-03.json",
  "needs": {
   "say-2026-12-03-0": "hook redo: glance sideways, then eyes open: \"Five trades today. Zero losses. Guess the total?\" (no sparkles)",
-  "say-2026-12-03-2": "redo, eyes open on camera while speaking: \"Then the bot bet on the drop. Plus a dollar ninety.\"",
-  "say-2026-12-03-3": "quiet: looks at screen, small satisfied nod, mouth closed",
   "say-2026-12-03-4": "ending, eyes open: \"Five trades, five wins. Five ninety-nine total.\""
  },
- "blocked": "grok.com Usage limit reached since Dec 4 ~00:40 PT"
+ "blocked": "grok.com Usage limit reached since Dec 4 ~00:40 PT",
+ "note": "scenes 2 and 3 now reuse quiet-lib clips (12-01-3, 11-20-1); only hook + ending need grok"
 }
