@@ -37,8 +37,8 @@ STORY = dict(
                    "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
-             cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=1.55),
-                   "barry": dict(x=-8.1, expr="happy", arms=12, turn=20)},
+             cast={"kevin": dict(x=-4.0, size=0.72, expr="happy", action="jump", act_at=1.4),
+                   "barry": dict(x=-7.5, expr="happy", arms=8, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
@@ -47,9 +47,9 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.12, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, -0.02),
-             cast={"barry": dict(x=-2.15, z=-0.6, expr="happy", arms=4, turn=8),
-                   "kevin": dict(x=2.1, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.4, 0.86, 0.0),
+             cast={"barry": dict(x=-2.0, z=-0.6, expr="happy", arms=4, turn=8),
+                   "kevin": dict(x=2.0, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -269,7 +269,10 @@ def overlay(frame, t, anchors, draw):
         elif x["t"][0] < s["t"][0]:
             break
     ue = t - era_start
-    ya = ta if 0.2 <= t < 3.0 else 0.0                  # the year badge only sits with the title
+    if t < 3.0:
+        ya = ta if t >= 0.2 else 0.0                    # the year badge sits with the title...
+    else:                                               # ...and returns for ~2.6 s at every era switch
+        ya = min(1.0, max(0.0, (ue - 0.35) / 0.3)) * min(1.0, max(0.0, (3.0 - ue) / 0.3)) if era_start > 0 else 0.0
     if ya > 0:
         yf = draw.font(54)
         yr = ERA_TAG[s["era"]]
