@@ -1,0 +1,320 @@
+"""Wordless "feels" Short: a then-vs-now tearjerker with Barry (Mochi 2026-12-05, after a viral wordless
+Roblox animation about an old dog: "Can we also try this with Barry?").
+
+No dialogue: shots, soft piano made by code, small tags over the characters ("kevin2013 · 13 years later"),
+a cool faded grade for NOW and a warm glow for the 2013 flashback, and one closing line.
+
+    python -m skits.feels --out out/feels.mp4            # render
+    python -m skits.feels --out out/feels.mp4 --review   # render + 9/10 visual review
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import tempfile
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = 30
+
+# Each shot: (start, end, era, scene, cam, cast). cam = (frame_w, floor_frac, cam_x).
+# cast = {id: dict(x, size, expr, action, act_at, arms, turn, z)}; times inside a shot are relative to its start.
+STORY = dict(
+    title="My First Customer",
+    end_line="Thanks for everything, Barry",
+    shots=[
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(7.0, 1.02, -0.6),
+             cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
+             tags={"barry": "Barry · still here"}),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 0.6),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
+                   "kevin": dict(x=3.2, z=-1.0, size=1.12, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+             tags={"kevin": "kevin2013 · 13 years later"}),
+        dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
+             cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", action="wave", act_at=0.3),
+                   "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
+             tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
+        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(10.5, 0.80, 0.0),
+             cast={"kevin": dict(x=1.4, size=0.72, expr="shocked", action="fall", act_at=1.9),
+                   "barry": dict(x=-2.4, expr="neutral", turn=20, action="facepalm", act_at=1.5)},
+             tags={"kevin": "attempt 37"}),
+        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.5),
+             cast={"kevin": dict(x=7.9, size=0.72, expr="happy", action="dance", act_at=0.0),
+                   "barry": dict(x=5.0, expr="happy", action="dance", act_at=0.2)},
+             tags={"kevin": "first win", "barry": "Barry"}),
+        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=16)},
+             tags={"barry": "Barry · remembers"}),
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(8.6, 0.86, 0.2),
+             cast={"barry": dict(x=-1.25, z=-0.6, expr="happy", arms=52, turn=24),
+                   "kevin": dict(x=1.3, z=-0.6, size=1.12, expr="happy", arms=52, turn=-24)},
+             tags={}, end=True),
+    ],
+)
+ERA_TAG = {"now": "2026", "then": "2013"}
+
+
+def _shot_at(t):
+    for s in STORY["shots"]:
+        if s["t"][0] <= t < s["t"][1]:
+            return s
+    return STORY["shots"][-1]
+
+
+def states(total):
+    from skits import anim
+    out = []
+    sm = {}
+    for i in range(int(total * FPS)):
+        t = i / FPS
+        s = _shot_at(t)
+        u = t - s["t"][0]
+        fw, fl, cx = s["cam"]
+        fw = fw - 0.35 * u / (s["t"][1] - s["t"][0])          # slow push-in on every shot
+        pxu = 1080 / fw
+        chars = []
+        for cid, c in s["cast"].items():
+            action = c.get("action", "")
+            at = u - c.get("act_at", 0.0)
+            if action and at < 0:
+                action = ""
+            expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
+            p = anim.pose(t, hash(cid) % 7, False, 0.0, 0, action, at, expr)
+            key = (cid, s["t"][0])
+            prev = sm.get(key)
+            arms = c.get("arms")
+            if arms is not None and not action:
+                p["arm_l"] = p["arm_r"] = arms + 3 * math.sin(t * 2.0)
+            if prev and not action:
+                for k in ("arm_l", "arm_r", "head_tilt"):
+                    p[k] = prev[k] + (p[k] - prev[k]) * 0.3
+            sm[key] = p
+            size = c.get("size", 1.0)
+            chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
+                              dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
+                              squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
+                              leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
+                              head_dy=round(p["head_dy"], 1), expr=expr, mouth=0,
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=c.get("turn", 0.0), nod=0))
+        out.append(dict(scene=s["scene"], hide_sign=True, frame_w=round(fw, 3), floor_frac=fl,
+                        cam_x_st=round(cx + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
+                        chars=chars))
+    return out
+
+
+# ---------- music: soft piano, made by code ----------
+
+def _note(f, dur, sr):
+    t = np.linspace(0, dur, int(sr * dur), False)
+    env = np.exp(-t * 2.2) * np.minimum(1.0, t / 0.006)
+    a = sum(np.sin(2 * np.pi * f * h * t) * w for h, w in ((1, 1.0), (2, 0.42), (3, 0.16), (4, 0.07)))
+    return a * env
+
+
+def music(out, total):
+    sr = 44100
+    n = int(sr * (total + 2))
+    mix = np.zeros(n)
+    beat = 60 / 72
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)                                     # noqa: E731
+    prog = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]                # Am F C G
+    melody = [76, 74, 72, 74, 72, 71, 69, 67, 69, 72, 71, 69, 67, 69, 71, 72]
+    bar = 0
+    t = 0.0
+    while t < total:
+        ch = prog[bar % 4]
+        s = int(t * sr)
+        bass = _note(hz(ch[0] - 12), 3.2, sr) * 0.5
+        mix[s:s + bass.size] += bass[: n - s]
+        for k, m in enumerate((ch[0], ch[1], ch[2], ch[1] + 12)):                   # gentle arpeggio
+            ss = int((t + k * beat) * sr)
+            if ss < n:
+                a = _note(hz(m), 2.4, sr) * 0.22
+                mix[ss:ss + a.size] += a[: n - ss]
+        for k in range(2):
+            ss = int((t + k * 2 * beat) * sr)
+            m = melody[(bar * 2 + k) % len(melody)]
+            if ss < n and t > 3.0:
+                a = _note(hz(m), 2.8, sr) * 0.30
+                mix[ss:ss + a.size] += a[: n - ss]
+        t += 4 * beat
+        bar += 1
+    for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18)):                         # small room
+        k = int(d * sr)
+        mix[k:] += mix[:-k] * g
+    mix = mix[: int(sr * total)]
+    fade = int(sr * 1.5)
+    mix[-fade:] *= np.linspace(1, 0, fade)
+    mix = mix / (np.abs(mix).max() + 1e-9) * 0.55
+    pcm = (mix * 32767).astype(np.int16)
+    import wave
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+    return out
+
+
+# ---------- overlays ----------
+
+def _grade(arr, era, t, s):
+    """NOW: cool and faded; THEN: warm, bright and glowing at the edges."""
+    a = arr.astype(np.float32)
+    if era == "now":
+        g = a.mean(axis=2, keepdims=True)
+        a = a * 0.55 + g * 0.45
+        a = a * np.array([0.92, 0.97, 1.06]) * 0.92 + 6
+    else:
+        a = a * np.array([1.08, 1.02, 0.88]) + np.array([16, 8, -4])
+    return np.clip(a, 0, 255).astype(np.uint8)
+
+
+_VIG = {}
+
+
+def _vignette(era):
+    if era not in _VIG:
+        from PIL import Image, ImageDraw, ImageFilter
+        m = Image.new("L", (1080, 1920), 0)
+        ImageDraw.Draw(m).ellipse((-260, -200, 1340, 2120), fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(160))
+        col = (255, 214, 150, 0) if era == "then" else (14, 18, 30, 0)
+        lay = Image.new("RGBA", (1080, 1920), col)
+        inv = m.point(lambda v: int((255 - v) * (0.75 if era == "then" else 0.6)))
+        lay.putalpha(inv)
+        _VIG[era] = lay
+    return _VIG[era]
+
+
+def _tag(img, d, text, x, y, draw, alpha):
+    f = draw.font(34)
+    w = d.textlength(text, font=f)
+    x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w - 28, x - w / 2 - 14))
+    from PIL import Image, ImageDraw
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle((x0, y, x0 + w + 28, y + 52), 26, fill=(20, 18, 24, int(170 * alpha)))
+    ld.text((x0 + 14, y + 7), text, font=f, fill=(255, 255, 255, int(255 * alpha)))
+    img.alpha_composite(lay)
+
+
+def _dust(img, t):
+    from PIL import ImageDraw
+    import random
+    d = ImageDraw.Draw(img, "RGBA")
+    r = random.Random(3)
+    for _ in range(38):
+        x0, y0, sp = r.uniform(80, 1000), r.uniform(150, 1500), r.uniform(8, 22)
+        x = x0 + 30 * math.sin(t * 0.4 + x0)
+        y = (y0 - t * sp) % 1500 + 150
+        rr = r.uniform(2, 5)
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 250, 230, 70))
+
+
+def overlay(frame, t, anchors, draw):
+    from PIL import Image, ImageDraw
+    s = _shot_at(t)
+    u = t - s["t"][0]
+    arr = np.asarray(frame.convert("RGB"))
+    frame = Image.fromarray(_grade(arr, s["era"], t, s)).convert("RGBA")
+    frame.alpha_composite(_vignette(s["era"]))
+    if s["era"] == "now":
+        _dust(frame, t)
+    d = ImageDraw.Draw(frame)
+    # title + year, top of the safe area (like the reel's caption bar)
+    f = draw.font(56)
+    title = STORY["title"]
+    tw = d.textlength(title, font=f)
+    d.rounded_rectangle((draw.SAFE_CX - tw / 2 - 30, draw.SAFE_Y0 + 4, draw.SAFE_CX + tw / 2 + 30, draw.SAFE_Y0 + 88), 22,
+                        fill=(20, 18, 24, 200))
+    d.text((draw.SAFE_CX, draw.SAFE_Y0 + 46), title, font=f, fill=(255, 255, 255), anchor="mm")
+    yf = draw.font(50)
+    yr = ERA_TAG[s["era"]]
+    d.text((draw.SAFE_CX, draw.SAFE_Y0 + 134), yr, font=yf, fill=(255, 230, 150) if s["era"] == "then" else (210, 222, 240),
+           anchor="mm", stroke_width=4, stroke_fill=(20, 18, 24))
+    a_in = min(1.0, max(0.0, (u - 0.3) / 0.4))
+    for cid, text in s.get("tags", {}).items():
+        a = anchors.get(cid)
+        if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
+            _tag(frame, d, text, a["x"], max(draw.SAFE_Y0 + 170, a["top"] - 72), draw, a_in)
+    if s.get("end"):
+        k = min(1.0, max(0.0, (u - 1.0) / 0.8))
+        if k > 0:
+            lf = draw.font(70)
+            lines = ["Thanks for", "everything, Barry"]
+            lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+            ld = ImageDraw.Draw(lay)
+            for i, l in enumerate(lines):
+                ld.text((draw.SAFE_CX, draw.SAFE_Y0 + 260 + i * 92), l, font=lf, fill=(255, 214, 60, int(255 * k)),
+                        anchor="mm", stroke_width=8, stroke_fill=(20, 18, 24, int(255 * k)))
+            frame.alpha_composite(lay)
+    # flash between eras
+    for b in [x["t"][0] for x in STORY["shots"]]:
+        prev = _shot_at(b - 0.01)
+        if prev["era"] != _shot_at(b)["era"] and abs(t - b) < 0.25:
+            k = 1 - abs(t - b) / 0.25
+            frame.alpha_composite(Image.new("RGBA", frame.size, (255, 248, 230, int(230 * k))))
+    return frame
+
+
+def render(out):
+    from PIL import Image
+    from skits import draw
+    total = STORY["shots"][-1]["t"][1]
+    with tempfile.TemporaryDirectory() as work:
+        jl = os.path.join(work, "s.jsonl")
+        scene = os.path.join(work, "scene.mp4")
+        anchors_path = os.path.join(work, "anchors.json")
+        with open(jl, "w") as f:
+            f.write(json.dumps(dict(fps=FPS, anchors=anchors_path, ffmpeg_out=[
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene])) + "\n")
+            for st in states(total):
+                f.write(json.dumps(st, separators=(",", ":")) + "\n")
+        subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=3600)
+        anchors = json.load(open(anchors_path))
+        dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                               stdout=subprocess.PIPE)
+        silent = os.path.join(work, "v.mp4")
+        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920",
+                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                                "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        size = 1080 * 1920 * 3
+        i = 0
+        while True:
+            raw = dec.stdout.read(size)
+            if len(raw) < size:
+                break
+            fr = Image.frombytes("RGB", (1080, 1920), raw).convert("RGBA")
+            fr = overlay(fr, i / FPS, anchors[i] if i < len(anchors) else {}, draw)
+            enc.stdin.write(fr.convert("RGB").tobytes())
+            i += 1
+        enc.stdin.close()
+        dec.wait()
+        if enc.wait() != 0:
+            raise RuntimeError("encode failed")
+        wav = music(os.path.join(work, "m.wav"), total)
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out],
+                       check=True)
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out/feels.mp4")
+    ap.add_argument("--review", action="store_true")
+    a = ap.parse_args()
+    print(render(a.out))
+    if a.review:
+        from autoclip.visual_qa import review
+        from skits.main import STYLE_NOTE
+        ok, rep = review(a.out, kind="wordless emotional animated Short (no dialogue, music only)",
+                         context="Then-vs-now story: Barry the shop NPC and his first customer kevin2013, "
+                                 "2026 (cool, faded) and a warm 2013 flashback; ends 'Thanks for everything, Barry'.",
+                         extra_rules=STYLE_NOTE)
+        print(("PASS " if ok else "BLOCK ") + rep)
+        open(a.out[:-4] + "-review.txt", "w").write(("PASS " if ok else "BLOCK ") + rep)

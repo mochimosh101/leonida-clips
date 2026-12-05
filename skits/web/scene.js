@@ -399,7 +399,7 @@ function buildSet(name) {
     }
     const counter = block(18, 2.6, 2.2, [150, 100, 60], 0.12); counter.position.set(0, 1.3, -3.4); g.add(counter);
     const ctop = block(18.4, 0.3, 2.5, [184, 130, 84], 0.08); ctop.position.set(0, 2.72, -3.4); g.add(ctop);
-    const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); g.add(sign);
+    const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); sign.name = "shop_sign"; g.add(sign);
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
     const regs = block(1.3, 0.5, 0.1, [120, 230, 140], 0.04, { emissive: [80, 200, 110], ei: 0.6 }); regs.position.set(5.5, 3.6, -2.82); g.add(regs);
     const lamp = new THREE.PointLight(0xffd9a0, 60, 30, 1.6); lamp.position.set(0, 13, 2); g.add(lamp);
@@ -483,6 +483,7 @@ window.renderFrame = function (st) {
   const dist = baseW / frameWidthAt(1);
   cam.dist = dist;
   const fw = frameWidthAt(dist);
+  { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign; }
   if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
   const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
