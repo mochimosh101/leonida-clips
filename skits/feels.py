@@ -25,19 +25,19 @@ STORY = dict(
     title="My First Customer",
     end_line="Thanks for everything, Barry",
     shots=[
-        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(6.0, 1.08, -0.6), push=0.9,
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.08, -0.6), push=-0.7,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(8.0, 0.80, 0.75),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(8.0, 0.80, 1.2),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
-             tags={}, card="13 years later"),
+             tags={"kevin": "kevin2013"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
-             cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=0.8),
+             cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=1.55),
                    "barry": dict(x=-7.4, expr="happy", arms=22, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
@@ -47,7 +47,7 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.16, -1.0), push=0.5,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.0),
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.3),
              cast={"barry": dict(x=-2.15, z=-0.6, expr="happy", arms=4, turn=8),
                    "kevin": dict(x=2.1, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
@@ -272,7 +272,7 @@ def overlay(frame, t, anchors, draw):
         ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=col + (int(255 * ya),), anchor="mm")
     frame.alpha_composite(lay)
     d = ImageDraw.Draw(frame)
-    a_in = min(1.0, max(0.0, (u - 0.3) / 0.4))
+    a_in = min(1.0, max(0.0, (u - s.get("tags_at", 0.3)) / 0.4))
     placed = []
     for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
