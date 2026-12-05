@@ -28,10 +28,10 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(7.0, 1.02, -0.6),
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 1.1),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(8.0, 0.80, 0.75),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
-             tags={"kevin": "kevin2013 · 13 years later"}),
+             tags={"kevin": "13 years later"}),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
@@ -48,13 +48,13 @@ STORY = dict(
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.0),
-             cast={"barry": dict(x=-2.1, z=-0.6, expr="happy", arms=4, turn=8),
+             cast={"barry": dict(x=-2.15, z=-0.6, expr="happy", arms=4, turn=8),
                    "kevin": dict(x=2.1, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
     ],
 )
 ERA_TAG = {"now": "2026", "then": "2013"}
-CAP_Y = 470          # closing line: just above the two heads, not up on the busy shelves
+CAP_Y = 410          # closing line: just above the two heads, not up on the busy shelves
 
 
 
@@ -74,7 +74,7 @@ def states(total):
         s = _shot_at(t)
         u = t - s["t"][0]
         fw, fl, cx = s["cam"]
-        fw = fw - (1.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
+        fw = fw - (0.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
         pxu = 1080 / fw
         chars = []
         for cid, c in s["cast"].items():
