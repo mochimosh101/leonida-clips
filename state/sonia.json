@@ -1,45 +1,6 @@
 {
   "queue": [
     {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "24 horas sin internet",
-      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
-          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
-          "mood": "shock"
-        },
-        {
-          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
-          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
-          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
-          "mood": "listen"
-        }
-      ],
-      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si internet se apagara un día?",
-      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
-      "tags": [
-        "internet",
-        "apagón",
-        "tecnología",
-        "cables submarinos",
-        "un día sin internet",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
       "series": "Cotidiano",
       "premise": "¿Y si no existieran los espejos?",
       "on_screen_hook": "¿Un mundo sin espejos?",
@@ -207,7 +168,8 @@
     "¿Y si los océanos fueran de agua dulce?",
     "¿Y si pudieras escuchar el Sol?",
     "¿Y si los pulpos vivieran tanto como nosotros?",
-    "¿Y si nadie hubiera domesticado nunca al perro?"
+    "¿Y si nadie hubiera domesticado nunca al perro?",
+    "¿Y si internet se apagara un día entero?"
   ],
   "posted": [
     {
@@ -358,6 +320,28 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-04T20:44:24Z"
+    },
+    {
+      "video_id": "yF2HsIWQyy4",
+      "episode": 8,
+      "title": "¿Qué pasaría si internet se apagara un día?",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "series": "Tecnología",
+      "hook_style": "H4",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "duration": 23.1,
+      "moods": [
+        "hook",
+        "host",
+        "host",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-05T09:10:28Z"
     }
   ],
   "skipped": [
