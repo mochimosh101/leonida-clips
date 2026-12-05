@@ -28,7 +28,7 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.08, -0.6), push=-0.7,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(8.0, 0.80, 1.2),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013"}, tags_at=1.9, card="13 years later"),
@@ -47,7 +47,7 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.16, -1.0), push=0.5,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.3),
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, -0.02),
              cast={"barry": dict(x=-2.15, z=-0.6, expr="happy", arms=4, turn=8),
                    "kevin": dict(x=2.1, z=-0.6, size=1.0, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
@@ -67,6 +67,7 @@ def _shot_at(t):
 
 def states(total):
     from skits import anim
+    from skits.draw import SAFE_CX
     out = []
     sm = {}
     for i in range(int(total * FPS)):
@@ -101,7 +102,7 @@ def states(total):
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=0,
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=c.get("turn", 0.0), nod=0))
         out.append(dict(scene=s["scene"], hide_sign=True, frame_w=round(fw, 3), floor_frac=fl,
-                        cam_x_st=round(cx + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
+                        cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
                         chars=chars))
     return out
 
@@ -277,7 +278,7 @@ def overlay(frame, t, anchors, draw):
     for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
-            y = max(draw.SAFE_Y0 + 170, a["top"] - 72)
+            y = max(draw.SAFE_Y0 + 170, a["top"] - 86)
             w = d.textlength(text, font=draw.font(34)) + 28
             x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
             while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
@@ -314,6 +315,10 @@ def overlay(frame, t, anchors, draw):
                 ld.text(pos, l, font=lf, fill=(255, 214, 60, int(255 * k)),
                         anchor="mm", stroke_width=10, stroke_fill=(20, 18, 24, int(255 * k)))
             frame.alpha_composite(lay)
+    # opening: two faint warm memory flickers so the hook isn't a still hold
+    for fc in (1.15, 2.3):
+        if 0 <= t - fc < 0.18:
+            frame.alpha_composite(Image.new("RGBA", frame.size, (255, 200, 120, int(110 * (1 - (t - fc) / 0.18)))))
     # flash between eras
     for b in [x["t"][0] for x in STORY["shots"]]:
         prev = _shot_at(b - 0.01)
