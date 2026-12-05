@@ -28,28 +28,28 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.15, -0.6), push=0.9,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 0.9))},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.8, 0.80, 0.4),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.80, 0.75),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=2.3, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=3.0, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.86, -8.8),
+        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.86, -8.3),
              cast={"kevin": dict(x=-6.6, size=0.8, expr="happy", action="jump", act_at=1.4),
                    "barry": dict(x=-10.4, expr="happy", arms=6, turn=20)},
              tags={"kevin": "kevin2013 · first jump", "barry": "Barry"}),
-        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(9.0, 0.86, 8.9),
-             cast={"kevin": dict(x=10.4, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
-                   "barry": dict(x=6.6, expr="happy", arms=34)},
+        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(8.6, 0.86, 8.3),
+             cast={"kevin": dict(x=10.0, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
+                   "barry": dict(x=6.8, expr="happy", arms=34)},
              tags={"kevin": "kevin2013 · win!", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(11.0, 0.86, 0.0),
-             cast={"barry": dict(x=-2.35, z=-0.6, expr="happy", arms=0, turn=8),
-                   "kevin": dict(x=2.3, z=-0.6, size=1.2, expr="happy", arms=0, turn=-8)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.2, 0.86, 0.0),
+             cast={"barry": dict(x=-2.2, z=-0.6, expr="happy", arms=0, turn=8),
+                   "kevin": dict(x=2.2, z=-0.6, size=1.2, expr="happy", arms=0, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -212,6 +212,19 @@ def _soft(img, box, r=18):
     img.paste(img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(r)), (x0, y0))
 
 
+def _calm_top(img, band, k=1.0, feather=120, dark=60):
+    """Blur and slightly darken the top of the frame down to `band`, feathered, so overlay text sits on a calm wall."""
+    from PIL import ImageFilter
+    band = int(band)
+    bl = img.crop((0, 0, img.width, band)).filter(ImageFilter.GaussianBlur(14))
+    m = Image.new("L", (img.width, band), int(255 * k))
+    for yy in range(max(0, band - feather), band):
+        m.paste(int(255 * k * (band - yy) / feather), (0, yy, img.width, yy + 1))
+    img.paste(bl, (0, 0), m)
+    dk = Image.new("RGBA", (img.width, band), (12, 10, 18, 0)); dk.putalpha(m.point(lambda v: int(v * dark / 255)))
+    img.alpha_composite(dk, (0, 0))
+
+
 def _tag(img, d, text, x, y, draw, alpha):
     f = draw.font(44)
     w = d.textlength(text, font=f)
@@ -256,6 +269,7 @@ def overlay(frame, t, anchors, draw):
     ld = _D.Draw(lay)
     ta = 1.0 if t < 2.6 else 0.0
     if ta > 0:
+        _calm_top(frame, draw.SAFE_Y0 + 300)
         f = draw.font(60)
         title = STORY["title"]
         tw = ld.textlength(title, font=f)
