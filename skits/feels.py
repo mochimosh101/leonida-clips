@@ -36,20 +36,20 @@ STORY = dict(
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", action="wave", act_at=0.3),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(10.5, 0.80, 0.0),
+        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(7.4, 0.90, 0.1),
              cast={"kevin": dict(x=1.4, size=0.72, expr="shocked", action="fall", act_at=1.9),
-                   "barry": dict(x=-2.4, expr="neutral", turn=20, action="facepalm", act_at=1.5)},
+                   "barry": dict(x=-2.0, expr="shocked", turn=20)},
              tags={"kevin": "attempt 37"}),
-        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.5),
-             cast={"kevin": dict(x=7.9, size=0.72, expr="happy", action="dance", act_at=0.0),
-                   "barry": dict(x=5.0, expr="happy", action="dance", act_at=0.2)},
+        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
+             cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="dance", act_at=0.0),
+                   "barry": dict(x=4.6, expr="happy", action="dance", act_at=0.2)},
              tags={"kevin": "first win", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(8.6, 0.86, 0.2),
-             cast={"barry": dict(x=-1.2, z=-0.6, expr="happy", arms=6, turn=14),
-                   "kevin": dict(x=1.25, z=-0.6, size=1.12, expr="happy", arms=6, turn=-14)},
+             cast={"barry": dict(x=-1.75, z=-0.6, expr="happy", arms=6, turn=8),
+                   "kevin": dict(x=1.8, z=-0.6, size=1.12, expr="happy", arms=6, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -165,8 +165,9 @@ def _grade(arr, era, t, s):
     a = arr.astype(np.float32)
     if era == "now":
         g = a.mean(axis=2, keepdims=True)
-        a = a * 0.55 + g * 0.45
-        a = a * np.array([0.92, 0.97, 1.06]) * 0.92 + 6
+        a = a * 0.75 + g * 0.25
+        a = (a - 128) * 1.08 + 128
+        a = a * np.array([0.94, 0.98, 1.05])
     else:
         a = a * np.array([1.08, 1.02, 0.88]) + np.array([16, 8, -4])
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -206,12 +207,12 @@ def _dust(img, t):
     import random
     d = ImageDraw.Draw(img, "RGBA")
     r = random.Random(3)
-    for _ in range(38):
+    for _ in range(22):
         x0, y0, sp = r.uniform(80, 1000), r.uniform(150, 1500), r.uniform(8, 22)
         x = x0 + 30 * math.sin(t * 0.4 + x0)
         y = (y0 - t * sp) % 1500 + 150
         rr = r.uniform(2, 5)
-        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 250, 230, 70))
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 250, 230, 45))
 
 
 def overlay(frame, t, anchors, draw):
@@ -221,20 +222,42 @@ def overlay(frame, t, anchors, draw):
     arr = np.asarray(frame.convert("RGB"))
     frame = Image.fromarray(_grade(arr, s["era"], t, s)).convert("RGBA")
     frame.alpha_composite(_vignette(s["era"]))
-    if s["era"] == "now":
+    if s["era"] == "now" and s["cam"][0] > 6.5:      # no dust over faces in close-ups
         _dust(frame, t)
     d = ImageDraw.Draw(frame)
-    # title + year, top of the safe area (like the reel's caption bar)
-    f = draw.font(56)
-    title = STORY["title"]
-    tw = d.textlength(title, font=f)
-    d.rounded_rectangle((draw.SAFE_CX - tw / 2 - 30, draw.SAFE_Y0 + 4, draw.SAFE_CX + tw / 2 + 30, draw.SAFE_Y0 + 88), 22,
-                        fill=(20, 18, 24, 200))
-    d.text((draw.SAFE_CX, draw.SAFE_Y0 + 46), title, font=f, fill=(255, 255, 255), anchor="mm")
-    yf = draw.font(50)
-    yr = ERA_TAG[s["era"]]
-    d.text((draw.SAFE_CX, draw.SAFE_Y0 + 134), yr, font=yf, fill=(255, 230, 150) if s["era"] == "then" else (210, 222, 240),
-           anchor="mm", stroke_width=4, stroke_fill=(20, 18, 24))
+    # title for the first seconds, then the year stamps in at every era change
+    from PIL import Image as _I, ImageDraw as _D
+    lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
+    ld = _D.Draw(lay)
+    ta = 1.0 if t < 2.6 else max(0.0, 1 - (t - 2.6) / 0.4)
+    if ta > 0:
+        f = draw.font(60)
+        title = STORY["title"]
+        tw = ld.textlength(title, font=f)
+        ld.rounded_rectangle((draw.SAFE_CX - tw / 2 - 32, draw.SAFE_Y0 + 4, draw.SAFE_CX + tw / 2 + 32, draw.SAFE_Y0 + 94), 24,
+                             fill=(20, 18, 24, int(210 * ta)))
+        ld.text((draw.SAFE_CX, draw.SAFE_Y0 + 49), title, font=f, fill=(255, 255, 255, int(255 * ta)), anchor="mm")
+    era_start = s["t"][0]
+    for x in reversed(STORY["shots"]):
+        if x["t"][0] <= s["t"][0] and x["era"] == s["era"]:
+            era_start = x["t"][0]
+        elif x["t"][0] < s["t"][0]:
+            break
+    ue = t - era_start
+    ya = min(1.0, ue / 0.25) * (1.0 if ue < 1.8 else max(0.0, 1 - (ue - 1.8) / 0.4))
+    if t < 3.0:
+        ya = 1.0 if t >= 0.2 else 0.0
+    if ya > 0:
+        yf = draw.font(54)
+        yr = ERA_TAG[s["era"]]
+        yw = ld.textlength(yr, font=yf)
+        y0 = draw.SAFE_Y0 + (118 if t < 3.0 else 20)
+        col = (255, 196, 0) if s["era"] == "then" else (120, 170, 235)
+        ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0, draw.SAFE_CX + yw / 2 + 26, y0 + 72), 20,
+                             fill=col + (int(235 * ya),), outline=(20, 18, 24, int(255 * ya)), width=5)
+        ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=(20, 18, 24, int(255 * ya)), anchor="mm")
+    frame.alpha_composite(lay)
+    d = ImageDraw.Draw(frame)
     a_in = min(1.0, max(0.0, (u - 0.3) / 0.4))
     for cid, text in s.get("tags", {}).items():
         a = anchors.get(cid)
