@@ -168,6 +168,20 @@ def main() -> int:
         if result is None:
             continue
         copy, variants = result
+        # Mochi 2026-12-03: nothing posts below 9/10 or with bad sound; a rejected clip just moves on to the
+        # next candidate, so the slot still gets a Short.
+        from .gate import check as gate_check
+        spoken = " ".join(x for x in (copy.hook_line, copy.mid_line, copy.verdict_line) if x)
+        bad = None
+        for path, variant in variants:
+            ok, report = gate_check(path, kind="GTA 6 stream clip Short with a host voiceover and captions",
+                                    context=f"Hook: {copy.hook_line}", spoken=spoken, lang=cfg.get("whisper_language") or (cfg.get("languages") or [None])[0])
+            print(f"review {clip.id} ({variant}): {'PASS' if ok else 'REJECT'} {report}")
+            if not ok:
+                bad = report
+                break
+        if bad:
+            continue
         yt = cfg["youtube"]
         description = (
             f"{copy.description}\n\n"
@@ -229,9 +243,23 @@ def run_series(cfg: dict, args, state: list[dict]) -> int:
     if not footage:
         print("no usable gameplay clips right now; skipping this slot")
         return 0
+    import random
+    from .gate import check as gate_check
     with tempfile.TemporaryDirectory() as work:
-        made = listicle.next_part(cfg, series_path, footage, work, os.path.join(ROOT, "out"))
+        made = None
+        for attempt in range(4):   # rejected? make it again with other gameplay until one passes
+            made = listicle.next_part(cfg, series_path, footage, work, os.path.join(ROOT, "out"))
+            if made is None:
+                return 0
+            ok, report = gate_check(made[1], kind="GTA 6 tips/mistakes series Short with voiceover and captions",
+                                    context=made[0]["title"], lang=cfg.get("whisper_language") or (cfg.get("languages") or [None])[0])
+            print(f"review series part (try {attempt + 1}): {'PASS' if ok else 'REJECT'} {report}")
+            if ok:
+                break
+            random.shuffle(footage)
+            made = None
         if made is None:
+            print("::warning::no version of this part passed the review; it will be tried again next slot")
             return 0
         meta, path = made
         video_id = None

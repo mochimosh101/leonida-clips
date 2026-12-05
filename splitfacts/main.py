@@ -295,8 +295,26 @@ def main() -> int:
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     n = len(data["posted"]) + 1
     out = os.path.join(ROOT, "out", f"fact-{n}.mp4")
-    info = make(cfg, fact, top, work, out, seed=random.randrange(10**6))
-    print(f"made {out} ({info['duration']}s): {fact.title}")
+    # Mochi 2026-12-03: post only at 9/10+ with clean sound; if rejected, make it again (new parkour seed, and
+    # from the 2nd retry another gameplay clip) until a version passes, so the slot isn't left empty.
+    from autoclip.gate import check as gate_check
+    info = None
+    for attempt in range(4):
+        info = make(cfg, fact, top, work, out, seed=random.randrange(10**6))
+        print(f"made {out} ({info['duration']}s): {fact.title}")
+        ok, report = gate_check(out, kind="split-screen GTA 6 facts Short (gameplay top, parkour bottom, voiceover)",
+                                context=f"Hook: {fact.hook}", spoken=f"{fact.hook} {fact.narration}", lang="en")
+        print(f"review (try {attempt + 1}): {'PASS' if ok else 'REJECT'} {report}")
+        if ok:
+            break
+        info = None
+        if attempt >= 1 and not a.top_video and len(clips) > 1:
+            clips = [c for c in clips if c.id != clip.id]
+            clip = choose_clip(cfg, fact, clips)
+            top = twitch.download(clip, os.path.join(work, f"{clip.id}.mp4"))
+    if info is None:
+        print("::warning::no version of this fact passed the review; it stays first in the queue for next slot")
+        return 0
 
     credit = f"\nTop gameplay: {clip.broadcaster_name} on Twitch https://twitch.tv/{clip.broadcaster_login}" if clip else ""
     description = (f"{fact.hook} {fact.narration}\n{credit}\nSource: {fact.source_url}\n"
