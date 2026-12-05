@@ -727,8 +727,10 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
         return {"kind": kind, "clip": path, "ss": t0, "dur": t1 - t0, "text": line, "words": words,
                 "mood": "say", "vol": 1.0}
 
-    idles = [os.path.join(CLIPS, f) for f in say.IDLE if os.path.exists(os.path.join(CLIPS, f))] or \
-        [os.path.join(CLIPS, "idle-listen.mp4")]
+    global CURRENT_LOOK
+    outfit = say.outfit_of(e)
+    CURRENT_LOOK = say.OUTFITS[outfit]["look"]
+    idles = say.idle_clips(outfit) or say.idle_clips("rosa")
     random.shuffle(idles)
 
     def silent(kind, text, n, lo, hi, per_word, beat=None):
@@ -795,6 +797,7 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
                     out], check=True)
     return {"duration": round(dur, 1), "spoken": " ".join(p["text"] for p in plan), "images": used_images,
+            "outfit": outfit,
             "said": [p["text"] for p in plan if p["mood"] == "say"],
             "moods": [p["kind"] for p in plan], "credits": credits}
 
@@ -803,6 +806,7 @@ def write_jobs(cfg: dict, data: dict) -> None:
     """state/sonia-jobs.json: the speaking clips the daily grok.com session still has to make."""
     from sonia import say
     j = say.jobs(data, cfg.get("clips_ahead", 4))
+    save_state(os.path.join(ROOT, cfg["state_file"]), data)    # keeps the outfit picked for each episode
     path = os.path.join(ROOT, "state", "sonia-jobs.json")
     with open(path, "w") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -856,6 +860,9 @@ def audio_check(path: str, spoken: list[str]) -> list[str]:
     return errs
 
 
+CURRENT_LOOK = "a white sports crop top and an open pink hoodie"
+
+
 def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
     """Final glitch check: Claude looks at frames from the whole Short before it is posted."""
     import anthropic
@@ -867,7 +874,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
                         "-frames:v", "1", "-vf", "scale=360:-2", fp], check=True)
         frames.append(_b64(fp))
     q = ("These are 8 frames, in order, from a Spanish YouTube Short hosted by Sonia, an AI presenter (a woman in a "
-         f"white sports crop top and an open pink hoodie, with a small fine-line flower tattoo on her shoulder, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
+         f"{CURRENT_LOOK}, with a small fine-line flower tattoo on her shoulder, her normal look; judge glitches, not her outfit). Premise: {ep.premise}. Check for anything that should stop it from being posted: visual "
          "glitches, broken/garbled pictures or text, captions cut off or overlapping badly, frames that look fake in "
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
          "premise. Small stylistic things are fine (the banner may word the premise differently, overlay chips "
@@ -1022,6 +1029,7 @@ def main() -> int:
         data["done"].append(ep.premise)
         data["posted"].append({"video_id": vid, "episode": ep_no, "title": title, "premise": ep.premise,
                                "series": ep.series, "hook_style": ep.hook_style, "ending_style": ep.ending_style,
+                               "outfit": info.get("outfit", "rosa"),
                                "duration": info["duration"], "moods": info["moods"], "format": "sonia-say" if cfg.get("mode") == "say" else "sonia-ysi",
                                "photos": [c["id"] for c in info["credits"]],
                                "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})

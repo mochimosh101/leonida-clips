@@ -20,6 +20,21 @@ import requests
 CLIP_BRANCH = "claude/project-thread-c75y3q"
 RAW = "https://raw.githubusercontent.com/mochimosh101/leonida-clips/" + CLIP_BRANCH + "/ricotrader/clips/"
 BASE_POST = "70455cdb-4ac6-44f6-92cf-1792bb79bf83"   # grok.com post of Sonia v3 look (Dec 1 evening: new face, sports crop top, pink hoodie, small fine-line flower tattoo)
+# Outfit test (Mochi, Dec 5: "a variation of clothings, stick to that style if it wins the views").
+# Same face, same room; only the clothes change. Each outfit has its own grok.com base post and its own silent
+# clips in sonia/clips/<dir>/. An outfit is used only once both exist. New episodes rotate through the ready
+# outfits (least used first); the Monday review compares views per outfit and sets "weight" to favour the winner.
+OUTFITS = {
+    "rosa": {"base_post": BASE_POST, "dir": "", "weight": 1,
+             "look": "a white sports crop top and an open pink hoodie"},
+    "negro": {"base_post": "", "dir": "negro", "weight": 1,
+              "look": "a fitted black off-the-shoulder long-sleeve top"},
+    "denim": {"base_post": "", "dir": "denim", "weight": 1,
+              "look": "a white ribbed tank top with an open light-blue denim jacket"},
+    "crema": {"base_post": "", "dir": "crema", "weight": 1,
+              "look": "a cream oversized knit sweater slipping off one shoulder"},
+}
+CLIPS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clips")
 W, H, FPS = 1080, 1920, 30
 MAX_WORDS = 9           # quiet style: one short line per spoken clip
 
@@ -50,9 +65,43 @@ def parts(ep) -> list[tuple[str, str, int]]:
     return [("a", ep.hook.strip(), 0), ("c", ep.ending.strip(), 0)]
 
 
+def outfit_of(ep_dict: dict) -> str:
+    o = ep_dict.get("outfit", "rosa")
+    return o if o in OUTFITS else "rosa"
+
+
+def idle_clips(outfit: str) -> list[str]:
+    d = os.path.join(CLIPS_DIR, OUTFITS[outfit]["dir"])
+    return [os.path.join(d, f) for f in IDLE if os.path.exists(os.path.join(d, f))]
+
+
+def outfit_ready(outfit: str) -> bool:
+    return bool(OUTFITS[outfit]["base_post"]) and len(idle_clips(outfit)) >= 2
+
+
+def assign_outfits(data: dict, n: int) -> None:
+    """Give each of the next n episodes that has no clips yet an outfit: the ready outfit used least so far
+    (posted + queued), scaled by its weight."""
+    ready = [o for o in OUTFITS if outfit_ready(o)]
+    if len(ready) < 2:
+        return                            # nothing to test yet; episodes stay in the original look
+    for e in data["queue"][:n]:
+        if "outfit" in e:
+            continue
+        if exists(clip_name(e, "a")) or exists(clip_name(e, "c")):
+            e["outfit"] = "rosa"          # clips already made in the original look
+            continue
+        used = {o: 0 for o in ready}
+        for x in data.get("posted", []) + data["queue"]:
+            if x.get("outfit") in used:
+                used[x["outfit"]] += 1
+        e["outfit"] = min(ready, key=lambda o: (used[o] / max(0.1, OUTFITS[o]["weight"]), o != "rosa"))
+
+
 def clip_name(ep_dict: dict, k: str) -> str:
     takes = ep_dict.get("takes", {}).get(k, 0)
-    return f"sonia-q2-{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
+    o = outfit_of(ep_dict)
+    return f"sonia-q2-{'' if o == 'rosa' else o + '-'}{slug(ep_dict['premise'])}-{k}" + (f"-r{takes}" if takes else "")
 
 
 def prompt_for(line: str, k: str, seed: str) -> str:
@@ -70,13 +119,15 @@ def jobs(data: dict, n: int = 4) -> list[dict]:
     """Clips still missing for the next n queued episodes (what the daily grok session makes)."""
     from sonia.main import Episode
     out = []
+    assign_outfits(data, n)
     for e in data["queue"][:n]:
         ep = Episode(**{k: v for k, v in e.items() if k in Episode.model_fields})
         for k, line, _ in parts(ep):
             name = clip_name(e, k)
             if not exists(name):
                 out.append({"premise": e["premise"], "part": k, "name": name, "download_as": f"rica-{name}.mp4",
-                            "line": line, "base_post": BASE_POST, "prompt": prompt_for(line, k, e["premise"])})
+                            "line": line, "outfit": outfit_of(e),
+                            "base_post": OUTFITS[outfit_of(e)]["base_post"], "prompt": prompt_for(line, k, e["premise"])})
     return out
 
 
