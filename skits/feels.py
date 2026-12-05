@@ -36,11 +36,11 @@ STORY = dict(
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
+        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(8.4, 0.86, -5.7),
              cast={"kevin": dict(x=-4.0, size=0.72, expr="happy", action="jump", act_at=1.4),
                    "barry": dict(x=-7.5, expr="happy", arms=8, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
-        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
+        dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(9.0, 0.86, 6.55),
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
@@ -282,9 +282,9 @@ def overlay(frame, t, anchors, draw):
         frame.alpha_composite(lay)
         lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
         ld = _D.Draw(lay)
-        _soft(frame, (draw.SAFE_CX - yw / 2 - 60, y0 - 26, draw.SAFE_CX + yw / 2 + 60, y0 + 100), 14)
+        _soft(frame, (draw.SAFE_CX - yw / 2 - 90, y0 - 40, draw.SAFE_CX + yw / 2 + 90, y0 + 114), 22)
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0 + 6, draw.SAFE_CX + yw / 2 + 32, y0 + 80), 20,
-                             fill=(0, 0, 0, int(90 * ya)))
+                             fill=(0, 0, 0, int(150 * ya)))
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0, draw.SAFE_CX + yw / 2 + 26, y0 + 72), 20,
                              fill=(20, 18, 24, int(240 * ya)), outline=col + (int(255 * ya),), width=5)
         ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=col + (int(255 * ya),), anchor="mm")
@@ -295,7 +295,7 @@ def overlay(frame, t, anchors, draw):
     for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
-            y = max(draw.SAFE_Y0 + 170, a["top"] - 96)
+            y = max(draw.SAFE_Y0 + 170, a["top"] - 78)
             w = d.textlength(text, font=draw.font(44)) + 28
             x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
             while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
