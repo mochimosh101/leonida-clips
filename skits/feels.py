@@ -29,7 +29,7 @@ STORY = dict(
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 1.8))},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
-             cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
                    "kevin": dict(x=2.1, z=-2.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
@@ -282,9 +282,6 @@ def overlay(frame, t, anchors, draw):
         frame.alpha_composite(lay)
         lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
         ld = _D.Draw(lay)
-        _soft(frame, (draw.SAFE_CX - yw / 2 - 90, y0 - 40, draw.SAFE_CX + yw / 2 + 90, y0 + 114), 22)
-        ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0 + 6, draw.SAFE_CX + yw / 2 + 32, y0 + 80), 20,
-                             fill=(0, 0, 0, int(150 * ya)))
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0, draw.SAFE_CX + yw / 2 + 26, y0 + 72), 20,
                              fill=(20, 18, 24, int(240 * ya)), outline=col + (int(255 * ya),), width=5)
         ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=col + (int(255 * ya),), anchor="mm")
