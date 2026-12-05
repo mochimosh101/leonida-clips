@@ -32,13 +32,13 @@ STORY = dict(
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.1, z=-2.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
-        dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
-             cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
-                   "kevin": dict(x=2.2, z=-1.6, size=0.72, expr="happy", action="jump", act_at=0.4, turn=-20)},
+        dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
+                   "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
              cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=1.55),
-                   "barry": dict(x=-7.4, expr="happy", arms=22, turn=20)},
+                   "barry": dict(x=-8.1, expr="happy", arms=12, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
@@ -86,7 +86,7 @@ def states(total):
         s = _shot_at(t)
         u = t - s["t"][0]
         fw, fl, cx = s["cam"]
-        fw = fw - s.get("push", 0.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
+        fw = fw - s.get("push", 1.5 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
         pxu = 1080 / fw
         chars = []
         for cid, c in s["cast"].items():
