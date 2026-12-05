@@ -1,242 +1,247 @@
 {
   "queue": [
     {
-      "title": "Update day changed ONE thing in Barry's Shop \ud83d\udc80 Roblox",
-      "hook": "The update is... this?",
+      "title": "Barry got his first update in 18 years \ud83d\udc80 Roblox",
+      "hook": "UPDATE DAY at Barry's Shop",
       "scene": "shop",
       "start_cast": [
-        "barry",
-        "kevin"
+        "barry"
       ],
       "lines": [
         {
           "who": "kevin",
-          "text": "Bro, it's update day! What's new in Barry's Shop?",
+          "text": "Bro! It's update day! What's new in the shop?",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "Big news. After eighteen years, I finally got a new line.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "No way, bro! Say it, say it!",
           "expr": "happy",
           "action": "jump"
         },
         {
           "who": "barry",
-          "text": "The sword is now blue. That's the update.",
+          "text": "Welcome, traveller. Mind the lava.",
           "expr": "neutral",
           "action": ""
         },
         {
           "who": "kevin",
-          "text": "Bro, it was gray yesterday. That's huge.",
+          "text": "Bro... that's the whole update?",
           "expr": "shocked",
           "action": ""
         },
         {
-          "who": "mia",
-          "text": "Barry, I'll take every gray sword you have left.",
-          "expr": "smug",
-          "action": "walk_in"
-        },
-        {
           "who": "barry",
-          "text": "There are none. The update painted them all blue.",
-          "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "mia",
-          "text": "Then I'll take the last gray one. Kevin's.",
-          "expr": "happy",
-          "action": ""
-        },
-        {
-          "who": "kevin",
-          "text": "No way, bro. This is a pre-update limited now!",
+          "text": "Eighteen years of waiting, Kevin. Show some respect.",
           "expr": "angry",
           "action": ""
         },
         {
-          "who": "mia",
-          "text": "Exactly. So I'll give you a limited rock for it.",
-          "expr": "smug",
+          "who": "slayer",
+          "text": "Update day! New swords? New obby? What've you got?",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "Welcome, traveller. Mind the lava.",
+          "expr": "neutral",
           "action": ""
         },
         {
-          "who": "kevin",
-          "text": "Wait, bro... only one rock exists?",
-          "expr": "happy",
+          "who": "slayer",
+          "text": "Is he bugged? Did the update break him?",
+          "expr": "shocked",
           "action": ""
         },
         {
           "who": "barry",
-          "text": "It's the same rock, Kevin. It's your rock.",
-          "expr": "neutral",
-          "action": "facepalm"
+          "text": "They also removed floor rocks. Kevin, check your inventory.",
+          "expr": "smug",
+          "action": ""
         }
       ],
-      "description": "Update day hits Barry's Shop and the patch notes are one line long. Mia smells a limited. Kevin smells a deal. #roblox #shorts",
+      "description": "Update day! Barry has waited since 2006 for this. The patch notes are... short. #roblox #shorts",
       "tags": [
         "roblox skit",
         "roblox funny",
         "roblox animation",
         "roblox update",
-        "roblox trading",
+        "roblox npc",
+        "roblox shop",
         "roblox noob",
-        "roblox limited",
-        "roblox meme"
+        "roblox shorts"
       ]
     },
     {
-      "title": "The noob bought admin commands in an obby \ud83d\udc80 Roblox",
-      "hook": "Noob says he's admin",
-      "scene": "obby",
+      "title": "The noob out-traded the trader with a rock \ud83d\udc80 Roblox",
+      "hook": "Kevin is selling THE rock",
+      "scene": "trade",
       "start_cast": [
         "kevin",
-        "slayer"
+        "barry"
       ],
       "lines": [
         {
           "who": "kevin",
-          "text": "Bro, step back. I'm admin now.",
+          "text": "Bro, trading my LIMITED rock. Only one exists. Offers only.",
           "expr": "smug",
           "action": ""
         },
         {
-          "who": "slayer",
-          "text": "You're not admin. Nobody gave you admin.",
-          "expr": "angry",
-          "action": ""
+          "who": "mia",
+          "text": "Kevin, darling. I sold you that rock. I found it on the floor.",
+          "expr": "smug",
+          "action": "walk_in"
         },
         {
           "who": "kevin",
-          "text": "Mia sold me admin commands. Only 400 Robux.",
+          "text": "Was from the floor, bro. Now it's vintage.",
           "expr": "happy",
           "action": ""
         },
         {
-          "who": "slayer",
-          "text": "That's a scam, noob. You can't buy admin.",
-          "expr": "angry",
-          "action": "shake"
+          "who": "barry",
+          "text": "He's right. Floor rocks were removed in yesterday's update.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Removed? So it really is the only one?",
+          "expr": "shocked",
+          "action": ""
         },
         {
           "who": "kevin",
-          "text": "Command: fling Slayer.",
+          "text": "Five thousand robux, bro. Totally fair, I promise.",
           "expr": "smug",
-          "action": "wave"
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Deal. Pleasure doing business, sweetie.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I just out-traded MiaTradez. I'm a pro now.",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "mia",
+          "text": "Barry, fancy a limited rock? Only one exists. Twenty thousand.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Mostly that rock.",
+          "expr": "neutral",
+          "action": "facepalm"
+        }
+      ],
+      "description": "The legendary limited rock is back on the market. And for once, Kevin isn't the one getting scammed. Or is he? #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox trading",
+        "roblox limited",
+        "roblox noob",
+        "roblox scam",
+        "roblox shorts"
+      ]
+    },
+    {
+      "title": "Noob beat the obby by lagging past the tryhard \ud83d\udc80 Roblox",
+      "hook": "Attempt 49. The noob is watching.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Attempt 49. Stage 1. Noob, watch how a pro does it.",
+          "expr": "smug",
+          "action": ""
         },
         {
           "who": "slayer",
-          "text": "Nothing happened. Told you. Fake commands.",
-          "expr": "smug",
-          "action": "jump"
-        },
-        {
-          "who": "slayer",
-          "text": "Wait, why is the server lagging so\u2014",
+          "text": "Sprint, shift-lock, perfect timing, and\u2014",
           "expr": "shocked",
           "action": "fall"
         },
         {
           "who": "kevin",
-          "text": "Bro. Best 400 Robux I ever spent.",
-          "expr": "happy",
-          "action": "dance"
-        }
-      ],
-      "description": "Kevin bought admin commands from a totally trustworthy source. Slayer knows it's fake. The server lag disagrees. #roblox #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox funny",
-        "roblox animation",
-        "roblox admin",
-        "roblox obby",
-        "roblox lag",
-        "roblox noob",
-        "roblox tryhard"
-      ]
-    },
-    {
-      "title": "Trader tried to buy Barry's 2006 hat \ud83d\udc80 Roblox",
-      "hook": "She wants the NPC's hat",
-      "scene": "trade",
-      "start_cast": [
-        "barry",
-        "mia"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Barry, darling. That hat. I'll trade you anything.",
-          "expr": "smug",
-          "action": ""
-        },
-        {
-          "who": "barry",
-          "text": "It's from 2006. It came with the job.",
+          "text": "Bro, I don't even know how to jump yet.",
           "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "mia",
-          "text": "A limited rock, a gray sword, and a pre-owned checkpoint.",
-          "expr": "happy",
-          "action": ""
-        },
-        {
-          "who": "barry",
-          "text": "I know all three. Kevin cries about them daily.",
-          "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "mia",
-          "text": "Fine. Name your price, NPC.",
-          "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'd like to move. Two studs to the left.",
-          "expr": "neutral",
-          "action": ""
-        },
-        {
-          "who": "mia",
-          "text": "That is not an item, Barry.",
-          "expr": "shocked",
-          "action": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then no trade. I've waited since 2006. I can wait.",
-          "expr": "smug",
           "action": ""
         },
         {
           "who": "kevin",
-          "text": "Bro, look! I got Barry's hat! Only 800 Robux!",
+          "text": "I'll just walk forward and hope, bro.",
           "expr": "happy",
-          "action": "walk_in"
+          "action": ""
         },
         {
-          "who": "barry",
-          "text": "I'm an NPC. I've seen things.",
-          "expr": "neutral",
-          "action": "facepalm"
+          "who": "kevin",
+          "text": "Bro, the server froze. Everything's shaking.",
+          "expr": "shocked",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! I lagged straight to the last stage!",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "That's not skill, that's lag! It doesn't count!",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, the sign says Winner: kevin2013.",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "slayer",
+          "text": "Attempt 50. Server, please. Lag me too.",
+          "expr": "sad",
+          "action": ""
         }
       ],
-      "description": "MiaTradez finally meets a customer she can't charm: an NPC who has waited at spawn since 2006. Kevin, however... #roblox #shorts",
+      "description": "Slayer has trained for 49 attempts. Kevin has trained for zero. The server picked a winner. #roblox #shorts",
       "tags": [
         "roblox skit",
         "roblox funny",
         "roblox animation",
-        "roblox trading",
-        "roblox npc",
-        "roblox limited",
+        "roblox obby",
+        "roblox lag",
+        "roblox tryhard",
         "roblox noob",
-        "roblox meme"
+        "roblox shorts"
       ]
     },
     {
-      "title": "The noob opened a FREE ROBUX shop \ud83d\udc80 Roblox",
-      "hook": "Free Robux, right next door",
+      "title": "The noob found a free robux generator \ud83d\udc80 Roblox",
+      "hook": "FREE ROBUX? Barry's worried.",
       "scene": "shop",
       "start_cast": [
         "barry",
@@ -245,75 +250,75 @@
       "lines": [
         {
           "who": "kevin",
-          "text": "Bro, I opened my own shop. Right next to yours.",
+          "text": "Bro! I found a free robux generator. A million robux!",
           "expr": "happy",
-          "action": ""
+          "action": "jump"
         },
         {
           "who": "barry",
-          "text": "It's a cardboard box with a sign saying Free Robux.",
+          "text": "Kevin, no such thing exists. I've been here since 2006.",
           "expr": "neutral",
           "action": ""
         },
         {
           "who": "kevin",
-          "text": "Free Robux, bro. Just give me your password first.",
+          "text": "It's legit, bro. It literally said not a scam, I promise.",
           "expr": "smug",
           "action": ""
         },
         {
           "who": "barry",
-          "text": "Kevin, that's the exact scam that got you on day one.",
+          "text": "Ah. The most dangerous sentence in Roblox history.",
           "expr": "neutral",
           "action": ""
         },
         {
-          "who": "slayer",
-          "text": "Free Robux? Here's my password. Hurry, I need a better sword.",
+          "who": "kevin",
+          "text": "It needed a password, but I didn't want to risk mine.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Kevin. Whose password did you give it?",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Yours, bro. The shop one. Smart, right?",
           "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Morning, gentlemen. Welcome to Mia's Shop. Under new management.",
+          "expr": "smug",
           "action": "walk_in"
         },
         {
           "who": "barry",
-          "text": "He's a tryhard, Kevin. Not a smart one.",
-          "expr": "neutral",
+          "text": "I'm an NPC. I've seen things. Now I've seen this.",
+          "expr": "sad",
           "action": "facepalm"
         },
         {
-          "who": "kevin",
-          "text": "Bro, it actually worked! What do I do now?",
-          "expr": "shocked",
-          "action": "jump"
-        },
-        {
-          "who": "slayer",
-          "text": "Wait. Where's my free Robux?",
-          "expr": "angry",
-          "action": "shake"
-        },
-        {
-          "who": "kevin",
-          "text": "I don't know, bro. Nobody ever gave me mine.",
-          "expr": "sad",
-          "action": ""
-        },
-        {
-          "who": "barry",
-          "text": "And that is how the economy works around here.",
-          "expr": "neutral",
+          "who": "mia",
+          "text": "Swords are sold out. But I do have a limited rock.",
+          "expr": "smug",
           "action": ""
         }
       ],
-      "description": "Kevin goes into business with the only business model he knows. Barry has seen this since 2006. Slayer has not. #roblox #shorts",
+      "description": "Kevin found free robux and played it safe by not using his own password. Barry's Shop will never be the same. #roblox #shorts",
       "tags": [
         "roblox skit",
         "roblox funny",
         "roblox animation",
-        "free robux",
+        "roblox free robux",
         "roblox scam",
         "roblox noob",
-        "roblox tryhard",
-        "roblox npc"
+        "roblox npc",
+        "roblox shop"
       ]
     }
   ],
@@ -2700,6 +2705,504 @@
         "score 5/10; 48.4s: The speech bubble 'ATTEMPT 113. STARTING NOW. NOBODY LOOK AT ME.' is still on screen after xX_SLAYER_Xx has left the frame. Its tail points at the trade-stall awning, so the bubble points at nobody.; 48.4s: The xX_SLAYER_Xx name tag has disappeared but his line stays up, which reads as a glitch or leftover bubble.; 1.0s: The title card ('STAGE 1. ATTEMPT 112.') and the speech bubble show the same text at the same time. The duplication looks cluttered and amateur.; 18.4s: Awkward line break 'SINCE STAGE / 1. DEAL.' leaves '1.' orphaned at the start of the line, which hurts readability.; 6.1s / 48.4s vs 1.0s / 42.8s: Word highlighting is inconsistent. Some frames show the whole bubble in red, others only part of it, so the karaoke highlight looks erratic.; All frames: The top ~40% of the frame is an empty flat orange sky. Characters sit low, so the composition feels empty. | to reach 9: Remove the bubble when xX_SLAYER_Xx exits at ~48s, or keep him in frame until his line ends, so every bubble points at a visible speaker.; Drop the duplicate bubble text during the title card at 1.0s, or delay the bubble until the title fades.; Rebalance line breaks so no lone '1.' or short fragment starts a line (e.g. 'BEEN ZERO SINCE STAGE 1. / DEAL.').; Make word highlighting consistent: one progressive highlight style across all bubbles.; Frame shots tighter or raise the camera so characters and bubbles fill the vertical space instead of leaving a large empty sky."
       ],
       "at": "2026-12-05T03:21:41Z"
+    },
+    {
+      "title": "Update day changed ONE thing in Barry's Shop \ud83d\udc80 Roblox",
+      "hook": "The update is... this?",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, it's update day! What's new in Barry's Shop?",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "barry",
+          "text": "The sword is now blue. That's the update.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it was gray yesterday. That's huge.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Barry, I'll take every gray sword you have left.",
+          "expr": "smug",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "There are none. The update painted them all blue.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Then I'll take the last gray one. Kevin's.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "No way, bro. This is a pre-update limited now!",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Exactly. So I'll give you a limited rock for it.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Wait, bro... only one rock exists?",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's the same rock, Kevin. It's your rock.",
+          "expr": "neutral",
+          "action": "facepalm"
+        }
+      ],
+      "description": "Update day hits Barry's Shop and the patch notes are one line long. Mia smells a limited. Kevin smells a deal. #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox update",
+        "roblox trading",
+        "roblox noob",
+        "roblox limited",
+        "roblox meme"
+      ],
+      "qa": [
+        "score 8/10; 1.0s: Kevin is the speaker but has no 'kevin2013' name tag, while Barry (not speaking) has one. This is inconsistent with every other frame and makes it unclear who is talking in the hook.; 1.0s: The speech bubble sits very close under the 'THE UPDATE IS... THIS?' title block, so the top of the frame feels crowded.; 1.0s: Kevin's mid-air jump pose with legs bent is frozen and has no ground contact. It reads as floating rather than jumping.; 34.6s\u201338.9s: The final line holds on a near-static two-shot for about 4+ seconds with minimal change. The punchline ending feels flat and drags.; 4.9s, 19.8s, 34.6s: The 'BARRY'S SHOP' sign is mostly hidden behind the characters in every wide shot, reading as 'BARRY' fragments. | to reach 9: Add the 'kevin2013' name tag above Kevin at 1.0s, and drop the bubble ~20px or tighten the title so they don't crowd each other.; Give the 1.0s jump a visible landing or squash, or a shadow, so Kevin doesn't look frozen in mid-air.; Punch up the ending (34\u201339s) with a reaction cut: a close-up on Kevin's realization or Mia's smirk, a zoom, or a sound-synced beat. Avoid holding a static wide shot.; Reposition the characters or the sign in wide shots so 'BARRY'S SHOP' is readable, or remove it."
+      ],
+      "at": "2026-12-05T03:47:49Z"
+    },
+    {
+      "title": "The noob bought admin commands in an obby \ud83d\udc80 Roblox",
+      "hook": "Noob says he's admin",
+      "scene": "obby",
+      "start_cast": [
+        "kevin",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, step back. I'm admin now.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "You're not admin. Nobody gave you admin.",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Mia sold me admin commands. Only 400 Robux.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's a scam, noob. You can't buy admin.",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "Command: fling Slayer.",
+          "expr": "smug",
+          "action": "wave"
+        },
+        {
+          "who": "slayer",
+          "text": "Nothing happened. Told you. Fake commands.",
+          "expr": "smug",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "Wait, why is the server lagging so\u2014",
+          "expr": "shocked",
+          "action": "fall"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. Best 400 Robux I ever spent.",
+          "expr": "happy",
+          "action": "dance"
+        }
+      ],
+      "description": "Kevin bought admin commands from a totally trustworthy source. Slayer knows it's fake. The server lag disagrees. #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox admin",
+        "roblox obby",
+        "roblox lag",
+        "roblox noob",
+        "roblox tryhard"
+      ],
+      "qa": [
+        "score 7/10; 27.4s: Kevin is pushed to the far left while the right half of the frame is empty. Slayer has vanished, and the composition looks unbalanced and awkward.; 27.4s and 30.7s: The punchline bubble breaks as 'BRO. BEST 400 ROBUX I / EVER SPENT.', leaving the 'I' stranded at the end of the first line. This hurts readability of the payoff line.; 11.7s-15.7s and 19.6s-23.5s: The same bubble stays on screen for about 4+ seconds with only a color-fill change. The shot is nearly static, so pacing feels slow and padded for a Short.; 3.9s and 30.7s: Speech bubbles sit over background platforms (green/yellow), creating slightly busy, cluttered edges behind the text box. | to reach 9: Re-wrap the final line as 'BRO. BEST 400 ROBUX / I EVER SPENT.' (or similar) so no single word is stranded at a line end.; At 27.4s, keep Slayer in frame reacting, or center Kevin, so the right half isn't empty.; Shorten line holds to about 2-2.5s, or add camera cuts, punch-ins or reaction shots during the long holds at 11.7-15.7s and 19.6-23.5s.; Show the 'fake command' moment visually (Kevin typing a command and nothing happening) between 15.7s and 19.6s instead of only stating it in text.; Position bubbles so they don't overlap floating platforms, or blur/darken the background behind them."
+      ],
+      "at": "2026-12-05T04:02:06Z"
+    },
+    {
+      "title": "Trader tried to buy Barry's 2006 hat \ud83d\udc80 Roblox",
+      "hook": "She wants the NPC's hat",
+      "scene": "trade",
+      "start_cast": [
+        "barry",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Barry, darling. That hat. I'll trade you anything.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's from 2006. It came with the job.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "A limited rock, a gray sword, and a pre-owned checkpoint.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "I know all three. Kevin cries about them daily.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. Name your price, NPC.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'd like to move. Two studs to the left.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "That is not an item, Barry.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then no trade. I've waited since 2006. I can wait.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, look! I got Barry's hat! Only 800 Robux!",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": "facepalm"
+        }
+      ],
+      "description": "MiaTradez finally meets a customer she can't charm: an NPC who has waited at spawn since 2006. Kevin, however... #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox trading",
+        "roblox npc",
+        "roblox limited",
+        "roblox noob",
+        "roblox meme"
+      ],
+      "qa": [
+        "score 8/10; Throughout (e.g. 5.6s, 16.7s, 27.8s, 33.4s, 43.9s): the upper third of the safe area (about y 110\u2013300) is plain flat orange sky with nothing in it, so the composition feels bottom-heavy and empty.; 5.6s, 16.7s, 27.8s, 33.4s, 43.9s: the 'TRADE' shop sign on the left is chopped off by the frame edge. It reads as an unreadable fragment ('RAD\u2026') rather than a deliberate prop.; 38.9s: the speech-bubble tail and kevin2013's name tag sit on top of the busy striped awning, which slightly muddies the bubble's pointer.; Two-shots (1.0s, 5.6s, 16.7s, 27.8s, 33.4s, 43.9s) reuse an identical static camera angle, which makes the video feel repetitive and low-effort compared with the close-ups at 11.1s and 22.2s. | to reach 9: Frame the two-shots tighter or lower the camera so the characters and bubbles fill the empty upper sky area, or add a background element (buildings, trees, skybox detail) in that space.; Reposition the shop so the 'TRADE' sign is either fully visible inside the frame or clearly out of shot, not a cut-off fragment.; Vary the two-shot camera angles (slight push-ins, over-the-shoulder shots, reaction close-ups for punchlines such as 'I'm an NPC. I've seen things.' at 43.9s) to avoid the repeated static framing.; At 38.9s, move the bubble or awning so the bubble tail points at kevin's head against a clean background."
+      ],
+      "at": "2026-12-05T04:25:35Z"
+    },
+    {
+      "title": "The noob opened a FREE ROBUX shop \ud83d\udc80 Roblox",
+      "hook": "Free Robux, right next door",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I opened my own shop. Right next to yours.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's a cardboard box with a sign saying Free Robux.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Free Robux, bro. Just give me your password first.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Kevin, that's the exact scam that got you on day one.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Free Robux? Here's my password. Hurry, I need a better sword.",
+          "expr": "happy",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "He's a tryhard, Kevin. Not a smart one.",
+          "expr": "neutral",
+          "action": "facepalm"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it actually worked! What do I do now?",
+          "expr": "shocked",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "Wait. Where's my free Robux?",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "I don't know, bro. Nobody ever gave me mine.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "And that is how the economy works around here.",
+          "expr": "neutral",
+          "action": ""
+        }
+      ],
+      "description": "Kevin goes into business with the only business model he knows. Barry has seen this since 2006. Slayer has not. #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "free robux",
+        "roblox scam",
+        "roblox noob",
+        "roblox tryhard",
+        "roblox npc"
+      ],
+      "qa": [
+        "score 8/10; Recurring (1.0s, 5.2s, 15.8s, 26.2s): the 'BARRY'S SHOP' counter sign is mostly hidden behind both characters and reads as garbled fragments ('BARR'S...OP', 'BARRY'). Viewers can't read the shop name.; 10.5s, 21.0s, 31.5s, 36.8s: the sign is cropped off the left frame edge ('ARRY'S OP'), which looks sloppy in close-ups.; 41.4s: the sign is cut off at the right frame edge ('BARRY'S') and sits inside the right-side UI zone.; 1.0s: the opening frame is text-heavy. A two-line title plus a three-line bubble stack in the top half with little breathing room.; Overall: the wide two-shot is reused almost identically at 5.2s, 15.8s and 26.2s with the same poses, so it feels static and repetitive. | to reach 9: Move the 'BARRY'S SHOP' sign higher (e.g., above the shelves) or reposition it so the full sign text is never occluded by characters or cropped by the frame edge in any shot.; In close-ups (10.5s, 36.8s, 41.4s), either frame the sign fully or drop it out of shot entirely rather than showing partial letters.; Add camera variety to the repeated two-shots (slight push-ins, alternate angles, reaction close-ups) so 5.2s, 15.8s and 26.2s don't look like the same frame.; Give the 1.0s hook frame more spacing between the title block and the speech bubble, or shorten the bubble to two lines."
+      ],
+      "at": "2026-12-05T04:48:27Z"
+    },
+    {
+      "title": "The noob AFK grinded at spawn for 8 hours \ud83d\udc80 Roblox",
+      "hook": "8 hours AFK at spawn",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, don't talk to me. I'm AFK grinding. Eight hours straight.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Grinding what, exactly? This is the spawn point.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, spawn has hidden XP. Everyone knows that.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "I've stood here since 2006. I have zero levels.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "That's because you never went AFK, bro. Rookie mistake.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Why is the noob standing still? Is the server lagging?",
+          "expr": "neutral",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "He's grinding. Eight hours. Hidden spawn XP, apparently.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Wait, seriously? Move over, noob. My grind streak starts now.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Two of them now. I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": "facepalm"
+        }
+      ],
+      "description": "Kevin found the secret to max level: standing at spawn doing nothing. Barry has been doing that since 2006 and is still level zero. #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox afk",
+        "roblox noob",
+        "roblox npc",
+        "roblox spawn",
+        "roblox shorts"
+      ],
+      "qa": [
+        "score 7/10; 41.5s: Barry says 'TWO OF THEM NOW' but only kevin2013 stands at spawn; xX_SLAYER_Xx is missing from the shot, so the punchline has no visual payoff.; 46.8s: The same 'TWO OF THEM NOW' bubble is still on screen over 5 seconds after 41.5s, now in a different all-blue colour style, and Barry's mouth is closed. The ending feels stalled.; 1.0s\u201341.5s: In the two-shots, about 200px of empty flat sky sits between the title area and the bubbles. Later frames have no title, so the top third is wasted space.; 23.7s and 35.6s: A large tree block is cut off at the right frame edge and partly crowds xX_SLAYER_Xx. This is minor, but the framing looks a bit unplanned. | to reach 9: At 41.5s, show xX_SLAYER_Xx standing AFK on the spawn pad next to kevin2013, ideally with a cut to a wide shot, so 'TWO OF THEM NOW' lands visually.; Replace the 5+ second hold of the repeated bubble at 41.5\u201346.8s with a new closing beat or line, for example a time-skip card or a third AFK player, and keep the bubble styling consistent.; Keep the speaking character's mouth animating while their bubble is shown, including at 46.8s.; Tighten the two-shot framing: move the camera closer or lower so the characters and bubbles fill more of the safe area instead of leaving empty sky.; Reposition the background trees at 23.7s and 35.6s so they don't crowd the speaker or get chopped at the frame edge."
+      ],
+      "at": "2026-12-05T05:14:52Z"
+    },
+    {
+      "title": "Tryhard bought anti-lava boots from a trader \ud83d\udc80 Roblox",
+      "hook": "Attempt 48. New boots.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage 1. Attempt 48. Today the lava loses.",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Or you could buy my anti-lava boots. Limited edition.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I don't need gear. I'm a tryhard. I have a win streak.",
+          "expr": "angry",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Your win streak is zero, sweetie. This is attempt 48.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. How much are they?",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Your whole inventory. Totally fair, I promise.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Deal. World championship mode. Here I go!",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "Why am I still falling into the lava?!",
+          "expr": "shocked",
+          "action": "fall"
+        },
+        {
+          "who": "mia",
+          "text": "They're anti-lava boots. They don't stop lava. They just hate it.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I bought those too. They go great with my rock.",
+          "expr": "happy",
+          "action": "walk_in"
+        }
+      ],
+      "description": "Attempt 48 on Stage 1. Mia has the perfect limited item to help. Probably. #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox obby",
+        "roblox tryhard",
+        "roblox trading",
+        "roblox lava",
+        "roblox scam"
+      ],
+      "qa": [
+        "score 8/10; 22.8s and 39.9s: MiaTradez's name tag sits directly on a yellow floating platform, so the tag and prop blend together and look cluttered; at 39.9s the speech-bubble tail also points into that platform.; 22.8s: close-up of MiaTradez with no speech bubble or caption, so the shot reads as a dead beat with nothing on screen to follow.; 17.1s, 28.5s, 34.2s, 45.0s: two-shots place the small characters low in the frame, leaving the whole upper third as empty sky and making the layout feel unbalanced.; 45.0s: the top edge of kevin2013's speech bubble overlaps a green background platform, which makes the bubble border look busy. | to reach 9: Move or hide the yellow platform behind MiaTradez in the 22.8s and 39.9s close-ups, or offset the camera, so the name tag and bubble tail sit against clean sky.; Add a caption or reaction text to the 22.8s close-up, or trim it, so no beat is empty of text.; Frame the two-shots tighter and slightly higher (camera closer, characters larger) to fill the empty upper sky.; Keep speech bubbles clear of background props such as the green platform at 45.0s."
+      ],
+      "at": "2026-12-05T05:36:13Z"
     }
   ]
 }
