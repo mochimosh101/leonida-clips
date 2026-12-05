@@ -31,15 +31,15 @@ STORY = dict(
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.7, z=-1.0, size=1.12, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
-             tags={"kevin": "kevin2013 · 13 years later", "barry": "Barry"}),
+             tags={"kevin": "kevin2013 · 13 years later"}),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
-             cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", action="wave", act_at=0.3),
+             cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(7.2, 0.72, 0.0),
-             cast={"kevin": dict(x=1.7, size=0.72, expr="sad", action="fall", act_at=1.9),
-                   "barry": dict(x=-1.6, expr="sad", arms=0, turn=20)},
-             tags={"kevin": "attempt 37", "barry": "Barry"}),
+        dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
+             cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=0.8),
+                   "barry": dict(x=-7.4, expr="happy", arms=22, turn=20)},
+             tags={"kevin": "first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="dance", act_at=0.0),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
@@ -47,9 +47,9 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(8.6, 0.86, 0.2),
-             cast={"barry": dict(x=-1.75, z=-0.6, expr="happy", arms=6, turn=8),
-                   "kevin": dict(x=1.8, z=-0.6, size=1.12, expr="happy", arms=6, turn=-8)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.0),
+             cast={"barry": dict(x=-2.0, z=-0.6, expr="happy", arms=4, turn=8),
+                   "kevin": dict(x=2.05, z=-0.6, size=1.12, expr="happy", arms=4, turn=-8)},
              tags={}, end=True),
     ],
 )
@@ -244,7 +244,7 @@ def overlay(frame, t, anchors, draw):
         elif x["t"][0] < s["t"][0]:
             break
     ue = t - era_start
-    ya = min(1.0, ue / 0.25) * (1.0 if ue < 1.8 else max(0.0, 1 - (ue - 1.8) / 0.4))
+    ya = 1.0 if 0.15 <= ue < 2.0 else 0.0                # clean on/off, never half-faded
     if t < 3.0:
         ya = ta if t >= 0.2 else 0.0
     if ya > 0:
@@ -252,10 +252,12 @@ def overlay(frame, t, anchors, draw):
         yr = ERA_TAG[s["era"]]
         yw = ld.textlength(yr, font=yf)
         y0 = draw.SAFE_Y0 + (118 if t < 3.0 else 20)
-        col = (255, 196, 0) if s["era"] == "then" else (120, 170, 235)
+        col = (255, 200, 40) if s["era"] == "then" else (150, 196, 255)
+        ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0 + 6, draw.SAFE_CX + yw / 2 + 32, y0 + 80), 20,
+                             fill=(0, 0, 0, int(90 * ya)))
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0, draw.SAFE_CX + yw / 2 + 26, y0 + 72), 20,
-                             fill=col + (int(235 * ya),), outline=(20, 18, 24, int(255 * ya)), width=5)
-        ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=(20, 18, 24, int(255 * ya)), anchor="mm")
+                             fill=(20, 18, 24, int(240 * ya)), outline=col + (int(255 * ya),), width=5)
+        ld.text((draw.SAFE_CX, y0 + 36), yr, font=yf, fill=col + (int(255 * ya),), anchor="mm")
     frame.alpha_composite(lay)
     d = ImageDraw.Draw(frame)
     a_in = min(1.0, max(0.0, (u - 0.3) / 0.4))
