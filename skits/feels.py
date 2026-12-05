@@ -25,7 +25,7 @@ STORY = dict(
     title="My First Customer",
     end_line="Thanks for everything, Barry",
     shots=[
-        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.18, -0.6), push=-0.7,
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.08, -0.6), push=-0.6,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 1.8))},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
@@ -44,7 +44,7 @@ STORY = dict(
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
-        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.22, -1.0), push=0.5,
+        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.12, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, -0.02),
@@ -213,14 +213,14 @@ def _soft(img, box, r=18):
 
 
 def _tag(img, d, text, x, y, draw, alpha):
-    f = draw.font(34)
+    f = draw.font(44)
     w = d.textlength(text, font=f)
     x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w - 28, x - w / 2 - 14))
     from PIL import Image, ImageDraw
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(lay)
-    ld.rounded_rectangle((x0, y, x0 + w + 28, y + 52), 26, fill=(20, 18, 24, int(170 * alpha)))
-    ld.text((x0 + 14, y + 7), text, font=f, fill=(255, 255, 255, int(255 * alpha)))
+    ld.rounded_rectangle((x0, y, x0 + w + 28, y + 62), 30, fill=(20, 18, 24, int(225 * alpha)), outline=(255, 255, 255, int(200 * alpha)), width=3)
+    ld.text((x0 + 14, y + 6), text, font=f, fill=(255, 255, 255, int(255 * alpha)))
     img.alpha_composite(lay)
 
 
@@ -248,8 +248,7 @@ def overlay(frame, t, anchors, draw):
         g = (g.astype(np.float32) * (1 - w) + _grade(arr, "then", t, s).astype(np.float32) * w).astype(np.uint8)
     frame = Image.fromarray(g).convert("RGBA")
     frame.alpha_composite(_vignette("then" if s.get("end") and u > 1.0 else s["era"]))
-    if s["era"] == "now" and s["cam"][0] > 6.5:      # no dust over faces in close-ups
-        _dust(frame, t)
+
     d = ImageDraw.Draw(frame)
     # title for the first seconds, then the year stamps in at every era change
     from PIL import Image as _I, ImageDraw as _D
@@ -293,8 +292,8 @@ def overlay(frame, t, anchors, draw):
     for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
-            y = max(draw.SAFE_Y0 + 170, a["top"] - 86)
-            w = d.textlength(text, font=draw.font(34)) + 28
+            y = max(draw.SAFE_Y0 + 170, a["top"] - 96)
+            w = d.textlength(text, font=draw.font(44)) + 28
             x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
             while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
                 y -= 70                                    # stack instead of touching another tag
