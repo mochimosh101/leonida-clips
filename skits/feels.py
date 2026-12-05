@@ -30,7 +30,7 @@ STORY = dict(
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
-                   "kevin": dict(x=3.2, z=-1.0, size=1.12, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.7, z=-1.0, size=1.12, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013 · 13 years later"}),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", action="wave", act_at=0.3),
@@ -45,11 +45,11 @@ STORY = dict(
                    "barry": dict(x=5.0, expr="happy", action="dance", act_at=0.2)},
              tags={"kevin": "first win", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
-             cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=16)},
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(8.6, 0.86, 0.2),
-             cast={"barry": dict(x=-1.25, z=-0.6, expr="happy", arms=52, turn=24),
-                   "kevin": dict(x=1.3, z=-0.6, size=1.12, expr="happy", arms=52, turn=-24)},
+             cast={"barry": dict(x=-1.2, z=-0.6, expr="happy", arms=6, turn=14),
+                   "kevin": dict(x=1.25, z=-0.6, size=1.12, expr="happy", arms=6, turn=-14)},
              tags={}, end=True),
     ],
 )
@@ -241,15 +241,18 @@ def overlay(frame, t, anchors, draw):
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
             _tag(frame, d, text, a["x"], max(draw.SAFE_Y0 + 170, a["top"] - 72), draw, a_in)
     if s.get("end"):
-        k = min(1.0, max(0.0, (u - 1.0) / 0.8))
+        k = min(1.0, max(0.0, (u - 0.6) / 0.3))
         if k > 0:
             lf = draw.font(70)
             lines = ["Thanks for", "everything, Barry"]
             lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
             for i, l in enumerate(lines):
-                ld.text((draw.SAFE_CX, draw.SAFE_Y0 + 260 + i * 92), l, font=lf, fill=(255, 214, 60, int(255 * k)),
-                        anchor="mm", stroke_width=8, stroke_fill=(20, 18, 24, int(255 * k)))
+                pos = (draw.SAFE_CX, draw.SAFE_Y0 + 260 + i * 92)
+                ld.text((pos[0] + 5, pos[1] + 6), l, font=lf, fill=(0, 0, 0, int(150 * k)), anchor="mm",
+                        stroke_width=10, stroke_fill=(0, 0, 0, int(150 * k)))
+                ld.text(pos, l, font=lf, fill=(255, 214, 60, int(255 * k)),
+                        anchor="mm", stroke_width=10, stroke_fill=(20, 18, 24, int(255 * k)))
             frame.alpha_composite(lay)
     # flash between eras
     for b in [x["t"][0] for x in STORY["shots"]]:
