@@ -26,15 +26,15 @@ STORY = dict(
     end_line="Thanks for everything, Barry",
     shots=[
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.4, 1.18, -0.6), push=-0.7,
-             cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
+             cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 1.8))},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
-                   "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.1, z=-2.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
-                   "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
+                   "kevin": dict(x=2.2, z=-1.6, size=0.72, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.82, -5.6),
              cast={"kevin": dict(x=-4.1, size=0.72, expr="happy", action="jump", act_at=1.55),
@@ -63,6 +63,17 @@ def _shot_at(t):
         if s["t"][0] <= t < s["t"][1]:
             return s
     return STORY["shots"][-1]
+
+
+def _turn(c, u):
+    """Optional slow head-and-body turn mid-shot, e.g. Barry glancing at the door: turn_to=(degrees, at)."""
+    base = c.get("turn", 0.0)
+    if "turn_to" not in c:
+        return base
+    to, at = c["turn_to"]
+    k = min(1.0, max(0.0, (u - at) / 0.8))
+    k = k * k * (3 - 2 * k)
+    return round(base + (to - base) * k, 1)
 
 
 def states(total):
@@ -100,7 +111,7 @@ def states(total):
                               squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=0,
-                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=c.get("turn", 0.0), nod=0))
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=0))
         out.append(dict(scene=s["scene"], hide_sign=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
                         chars=chars))
