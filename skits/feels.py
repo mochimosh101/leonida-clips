@@ -36,13 +36,13 @@ STORY = dict(
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", action="wave", act_at=0.3),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
-        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(8.4, 0.88, 0.0),
-             cast={"kevin": dict(x=1.6, size=0.72, expr="shocked", action="fall", act_at=1.9),
+        dict(t=(10.0, 13.0), era="then", scene="obby", cam=(7.2, 0.72, 0.0),
+             cast={"kevin": dict(x=1.7, size=0.72, expr="sad", action="fall", act_at=1.9),
                    "barry": dict(x=-1.6, expr="sad", arms=0, turn=20)},
              tags={"kevin": "attempt 37", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="dance", act_at=0.0),
-                   "barry": dict(x=4.6, expr="happy", action="dance", act_at=0.2)},
+                   "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
@@ -229,7 +229,7 @@ def overlay(frame, t, anchors, draw):
     from PIL import Image as _I, ImageDraw as _D
     lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
     ld = _D.Draw(lay)
-    ta = 1.0 if t < 2.6 else max(0.0, 1 - (t - 2.6) / 0.4)
+    ta = 1.0 if t < 2.6 else 0.0
     if ta > 0:
         f = draw.font(60)
         title = STORY["title"]
@@ -259,10 +259,17 @@ def overlay(frame, t, anchors, draw):
     frame.alpha_composite(lay)
     d = ImageDraw.Draw(frame)
     a_in = min(1.0, max(0.0, (u - 0.3) / 0.4))
-    for cid, text in s.get("tags", {}).items():
+    placed = []
+    for cid, text in sorted(s.get("tags", {}).items(), key=lambda kv: -len(kv[1])):
         a = anchors.get(cid)
         if a and draw.SAFE_X0 - 40 < a["x"] < draw.SAFE_X1 + 40:
-            _tag(frame, d, text, a["x"], max(draw.SAFE_Y0 + 170, a["top"] - 72), draw, a_in)
+            y = max(draw.SAFE_Y0 + 170, a["top"] - 72)
+            w = d.textlength(text, font=draw.font(34)) + 28
+            x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
+            while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
+                y -= 70                                    # stack instead of touching another tag
+            placed.append((x0, x0 + w, y))
+            _tag(frame, d, text, a["x"], y, draw, a_in)
     if s.get("end"):
         k = min(1.0, max(0.0, (u - 0.6) / 0.3))
         if k > 0:
