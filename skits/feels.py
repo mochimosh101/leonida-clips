@@ -28,9 +28,9 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.08, -0.6), push=0.9,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 0.9))},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.0, 0.80, 0.4),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.8, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=1.7, z=-2.0, size=1.15, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.5, z=-2.0, size=1.15, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
@@ -47,7 +47,7 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.12, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.4, 0.86, 0.0),
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(11.0, 0.86, 0.0),
              cast={"barry": dict(x=-2.35, z=-0.6, expr="happy", arms=0, turn=8),
                    "kevin": dict(x=2.3, z=-0.6, size=1.08, expr="happy", arms=0, turn=-8)},
              tags={}, end=True),
@@ -112,7 +112,7 @@ def states(total):
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=0,
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=0))
-        out.append(dict(scene=s["scene"], hide_sign=True, frame_w=round(fw, 3), floor_frac=fl,
+        out.append(dict(scene=s["scene"], hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
                         chars=chars))
     return out

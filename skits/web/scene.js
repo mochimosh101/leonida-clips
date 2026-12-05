@@ -423,8 +423,8 @@ function buildSet(name) {
       for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? "#4b4b55" : "#e8e8ee"; c.fillRect(i * 32, j * 32, 32, 32); }
     }), 0); padTop.rotation.x = -Math.PI / 2; padTop.position.set(0, 0.51, -1); g.add(padTop);
     g.add(tree(-9, -8, 1.2), tree(10, -12, 1.5), tree(-15, -20, 1.6), tree(4, -26, 1.4));
-    const tower = block(4, 10, 4, [200, 200, 210], 0.2); tower.position.set(15, 5, -24); g.add(tower);
-    g.add(cloud(-12, 22, -50, 2.2), cloud(10, 26, -60, 2.6));
+    const tower = block(4, 10, 4, [200, 200, 210], 0.2); tower.position.set(15, 5, -24); tower.name = "opt_prop"; g.add(tower);
+    for (const cl of [cloud(-12, 22, -50, 2.2), cloud(10, 26, -60, 2.6)]) { cl.name = "opt_prop"; g.add(cl); }
     fog = new THREE.Fog(0xd2ecff, 40, 110);
   } else if (name === "trade") {
     bg = skyTex([255, 180, 130], [255, 228, 196]);
@@ -484,6 +484,7 @@ window.renderFrame = function (st) {
   cam.dist = dist;
   const fw = frameWidthAt(dist);
   { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign; }
+  scene.traverse((o) => { if (o.name === "opt_prop") o.visible = !st.hide_props; });
   if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
   const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
