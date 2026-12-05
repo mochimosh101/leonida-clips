@@ -214,7 +214,7 @@ def _soft(img, box, r=18):
 
 def _calm_top(img, band, k=1.0, feather=120, dark=60):
     """Blur and slightly darken the top of the frame down to `band`, feathered, so overlay text sits on a calm wall."""
-    from PIL import ImageFilter
+    from PIL import Image, ImageFilter
     band = int(band)
     bl = img.crop((0, 0, img.width, band)).filter(ImageFilter.GaussianBlur(14))
     m = Image.new("L", (img.width, band), int(255 * k))
