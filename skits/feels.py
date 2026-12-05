@@ -41,7 +41,7 @@ STORY = dict(
                    "barry": dict(x=-7.4, expr="happy", arms=22, turn=20)},
              tags={"kevin": "first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(10.5, 0.80, 6.55),
-             cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="dance", act_at=0.0),
+             cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
@@ -74,7 +74,7 @@ def states(total):
         s = _shot_at(t)
         u = t - s["t"][0]
         fw, fl, cx = s["cam"]
-        fw = fw - (1.1 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
+        fw = fw - (1.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
         pxu = 1080 / fw
         chars = []
         for cid, c in s["cast"].items():
@@ -167,9 +167,9 @@ def _grade(arr, era, t, s):
     a = arr.astype(np.float32)
     if era == "now":
         g = a.mean(axis=2, keepdims=True)
-        a = a * 0.75 + g * 0.25
-        a = (a - 128) * 1.08 + 128
-        a = a * np.array([0.94, 0.98, 1.05])
+        a = a * 0.45 + g * 0.55
+        a = (a - 128) * 1.06 + 128
+        a = a * np.array([0.86, 0.96, 1.12]) + np.array([0, 4, 14])
     else:
         a = a * np.array([1.08, 1.02, 0.88]) + np.array([16, 8, -4])
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -253,9 +253,7 @@ def overlay(frame, t, anchors, draw):
         elif x["t"][0] < s["t"][0]:
             break
     ue = t - era_start
-    ya = 1.0 if 0.15 <= ue < 2.0 else 0.0                # clean on/off, never half-faded
-    if t < 3.0:
-        ya = ta if t >= 0.2 else 0.0
+    ya = ta if 0.2 <= t < 3.0 else 0.0                  # the year badge only sits with the title
     if ya > 0:
         yf = draw.font(54)
         yr = ERA_TAG[s["era"]]
@@ -309,6 +307,12 @@ def overlay(frame, t, anchors, draw):
         if prev["era"] != _shot_at(b)["era"] and abs(t - b) < 0.45:
             k = 1 - abs(t - b) / 0.45
             frame.alpha_composite(Image.new("RGBA", frame.size, (255, 248, 230, int(230 * k))))
+            yr = ERA_TAG[_shot_at(t)["era"]] if t >= b else ERA_TAG[prev["era"]]
+            if t >= b:                                       # the new year stamps in over the flash
+                bf = draw.font(int(150 + 30 * k))
+                dd = ImageDraw.Draw(frame)
+                col = (230, 160, 20) if _shot_at(t)["era"] == "then" else (70, 110, 170)
+                dd.text((draw.SAFE_CX, 860), yr, font=bf, fill=col + (int(255 * min(1.0, k * 1.6)),), anchor="mm")
     return frame
 
 
