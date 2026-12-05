@@ -28,7 +28,7 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(7.0, 1.02, -0.6),
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 0.6),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.86, 1.1),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013 · 13 years later"}),
@@ -54,6 +54,8 @@ STORY = dict(
     ],
 )
 ERA_TAG = {"now": "2026", "then": "2013"}
+CAP_Y = 470          # closing line: just above the two heads, not up on the busy shelves
+
 
 
 def _shot_at(t):
@@ -190,6 +192,13 @@ def _vignette(era):
     return _VIG[era]
 
 
+def _soft(img, box, r=18):
+    """Blur the set behind an overlay so busy shelves never compete with the text."""
+    from PIL import ImageFilter
+    x0, y0, x1, y1 = [int(v) for v in box]
+    img.paste(img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(r)), (x0, y0))
+
+
 def _tag(img, d, text, x, y, draw, alpha):
     f = draw.font(34)
     w = d.textlength(text, font=f)
@@ -253,6 +262,10 @@ def overlay(frame, t, anchors, draw):
         yw = ld.textlength(yr, font=yf)
         y0 = draw.SAFE_Y0 + (118 if t < 3.0 else 20)
         col = (255, 200, 40) if s["era"] == "then" else (150, 196, 255)
+        frame.alpha_composite(lay)
+        lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
+        ld = _D.Draw(lay)
+        _soft(frame, (draw.SAFE_CX - yw / 2 - 60, y0 - 26, draw.SAFE_CX + yw / 2 + 60, y0 + 100), 14)
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0 + 6, draw.SAFE_CX + yw / 2 + 32, y0 + 80), 20,
                              fill=(0, 0, 0, int(90 * ya)))
         ld.rounded_rectangle((draw.SAFE_CX - yw / 2 - 26, y0, draw.SAFE_CX + yw / 2 + 26, y0 + 72), 20,
@@ -280,10 +293,11 @@ def overlay(frame, t, anchors, draw):
             lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
             pw = max(ld.textlength(l, font=lf) for l in lines) + 90
-            ld.rounded_rectangle((draw.SAFE_CX - pw / 2, draw.SAFE_Y0 + 200, draw.SAFE_CX + pw / 2, draw.SAFE_Y0 + 412), 36,
-                                 fill=(20, 18, 24, int(170 * k)))
+            box = (int(draw.SAFE_CX - pw / 2), draw.SAFE_Y0 + CAP_Y - 60, int(draw.SAFE_CX + pw / 2), draw.SAFE_Y0 + CAP_Y + 152)
+            _soft(frame, box)
+            ld.rounded_rectangle(box, 36, fill=(20, 18, 24, int(170 * k)))
             for i, l in enumerate(lines):
-                pos = (draw.SAFE_CX, draw.SAFE_Y0 + 260 + i * 92)
+                pos = (draw.SAFE_CX, draw.SAFE_Y0 + CAP_Y + i * 92)
                 ld.text((pos[0] + 5, pos[1] + 6), l, font=lf, fill=(0, 0, 0, int(150 * k)), anchor="mm",
                         stroke_width=10, stroke_fill=(0, 0, 0, int(150 * k)))
                 ld.text(pos, l, font=lf, fill=(255, 214, 60, int(255 * k)),
@@ -292,8 +306,8 @@ def overlay(frame, t, anchors, draw):
     # flash between eras
     for b in [x["t"][0] for x in STORY["shots"]]:
         prev = _shot_at(b - 0.01)
-        if prev["era"] != _shot_at(b)["era"] and abs(t - b) < 0.25:
-            k = 1 - abs(t - b) / 0.25
+        if prev["era"] != _shot_at(b)["era"] and abs(t - b) < 0.45:
+            k = 1 - abs(t - b) / 0.45
             frame.alpha_composite(Image.new("RGBA", frame.size, (255, 248, 230, int(230 * k))))
     return frame
 
