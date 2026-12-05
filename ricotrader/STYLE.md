@@ -48,3 +48,14 @@ Every Grok clip starts from the same base photo (Rica smiling), so frame 0 of ev
 - qa.py blocks the upload if any cut opens on the base photo or two cuts open on the same pose. Still look at the
   first webcam frame of every scene before posting.
 - grok.com (small Brave window): there is no "Add Prompt" menu; type the prompt in "Ask Grok anything" and click the button with aria-label "Make video".
+
+## Saving grok usage (Mochi, Dec 5)
+Grok's video limit is shared with the Sonia channel, so every generation counts.
+- **2 new clips per Short:** only the hook line and the ending line are new grok videos. Trade scenes are quiet: the pop number and the P&L card tell the result.
+- **Quiet scenes reuse ricotrader/quiet-lib.json** (silent reactions that already passed review). Never generate a quiet clip unless no library clip fits the mood.
+- **Lock the lines first.** Render a draft with stand-in clips from the library, check every number and caption, and only then make the two speaking clips. Never regenerate a clip just to change wording.
+- **Prompts that avoid redos:** "keeps her eyes open on the camera the whole time she speaks", "never leans toward the camera", "no sparkles or effects", ~2 s silent action before speaking, line under ~12 words.
+- **Check one clip before the next.** Look at its frames and audio right after it lands; if it's bad, fix that one before spending on the next.
+- **Fix before regenerating.** If the reviewer flags a clip, first try a different clip_from or a shorter scene; regenerate only if trimming can't fix it, max 1 redo per clip.
+- **Stop at the limit.** Check the page for "Usage limit reached" before submitting. If it shows, save ricotrader/pending/<date>.json and stop; no retry loops during the day.
+- **Backlog extras only with spare room:** the 10:47 AM extra episode runs only if the nightly Short already posted, and it uses at most 2 new clips.
