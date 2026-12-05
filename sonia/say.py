@@ -31,8 +31,7 @@ OUTFITS = {
               "look": "a fitted black off-the-shoulder long-sleeve top"},
     "denim": {"base_post": "", "dir": "denim", "weight": 1,
               "look": "a white ribbed tank top with an open light-blue denim jacket"},
-    "crema": {"base_post": "", "dir": "crema", "weight": 1,
-              "look": "a cream oversized knit sweater slipping off one shoulder"},
+    # crema (cream sweater) dropped Dec 5 to save grok usage; add back if the test needs a third look.
 }
 CLIPS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clips")
 W, H, FPS = 1080, 1920, 30
@@ -121,6 +120,8 @@ def jobs(data: dict, n: int = 4) -> list[dict]:
     out = []
     assign_outfits(data, n)
     for e in data["queue"][:n]:
+        if e.get("stuck"):
+            continue                       # failed its retake too: needs a simpler line, not more grok clips
         ep = Episode(**{k: v for k, v in e.items() if k in Episode.model_fields})
         for k, line, _ in parts(ep):
             name = clip_name(e, k)
@@ -163,11 +164,38 @@ def transcribe(path: str) -> list[tuple[float, float, str]]:
     return [(w.start, w.end, w.word.strip()) for s in segs for w in (s.words or [])]
 
 
+_UNITS = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis " \
+         "diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco " \
+         "veintiseis veintisiete veintiocho veintinueve".split()
+_TENS = {30: "treinta", 40: "cuarenta", 50: "cincuenta", 60: "sesenta", 70: "setenta", 80: "ochenta",
+         90: "noventa", 100: "cien", 1000: "mil"}
+
+
+def _num_words(tokens: list[str]) -> list[str]:
+    """Whisper writes numbers as digits ("24") while the script spells them ("veinticuatro"); without this a
+    perfect take scored low and was regenerated on grok.com for nothing (Mochi, Dec 5: don't waste grok)."""
+    out = []
+    for t in tokens:
+        if t.isdigit():
+            n = int(t)
+            if n < 30:
+                out.append(_UNITS[n])
+            elif n in _TENS:
+                out.append(_TENS[n])
+            elif n < 100:
+                out += [_TENS[n // 10 * 10], "y", _UNITS[n % 10]]
+            else:
+                out.append(t)
+        else:
+            out.append(t)
+    return out
+
+
 def check(path: str, line: str) -> tuple[bool, float, list]:
     """Does the clip say the script? (ratio of matching words, Whisper words)."""
     words = transcribe(path)
-    heard = _norm(" ".join(w for _, _, w in words))
-    want = _norm(line)
+    heard = _num_words(_norm(" ".join(w for _, _, w in words)))
+    want = _num_words(_norm(line))
     ratio = difflib.SequenceMatcher(None, heard, want).ratio() if heard and want else 0.0
     return ratio >= 0.6, ratio, words
 

@@ -954,12 +954,20 @@ def main() -> int:
             info = None
             for idx in range(min(len(data["queue"]), cfg.get("clips_ahead", 4))):
                 e = data["queue"][idx]
+                if e.get("stuck"):
+                    continue
                 ep = Episode(**{k: v for k, v in e.items() if k in Episode.model_fields})
                 try:
                     info = make_say(cfg, e, ep, ep_no, work, out, use_check=not a.no_check)
                 except NotReady as nr:
                     print(f"not ready: {ep.premise} ({nr})")
                     for k in nr.retake:
+                        if e.get("takes", {}).get(k, 0) >= 1:
+                            # Mochi, Dec 5: don't waste grok. One retake per line max; after that the line is
+                            # rewritten simpler (daily routine) instead of making clip after clip.
+                            e["stuck"] = True
+                            print(f"  {ep.premise} part {k} failed its retake too; parked until the line is simplified")
+                            continue
                         e.setdefault("takes", {})[k] = e.get("takes", {}).get(k, 0) + 1
                     if nr.retake:
                         save_state(state_path, data)
