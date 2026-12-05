@@ -25,13 +25,13 @@ STORY = dict(
     title="My First Customer",
     end_line="Thanks for everything, Barry",
     shots=[
-        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(7.0, 1.02, -0.6),
+        dict(t=(0.0, 3.6), era="now", scene="shop", cam=(6.0, 1.08, -0.6), push=0.9,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0)},
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(8.0, 0.80, 0.75),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="shocked", arms=0, turn=18, from_t=1.4, expr0="sad"),
                    "kevin": dict(x=2.4, z=-1.0, size=1.0, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
-             tags={"kevin": "13 years later"}),
+             tags={}, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.88, 0.4),
              cast={"barry": dict(x=-1.4, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.2, z=-1.0, size=0.72, expr="happy", action="jump", act_at=1.4, turn=-20)},
@@ -44,8 +44,8 @@ STORY = dict(
              cast={"kevin": dict(x=8.5, size=0.72, expr="happy", action="jump", act_at=0.5, arms=30),
                    "barry": dict(x=4.6, expr="happy", arms=34)},
              tags={"kevin": "first win", "barry": "Barry"}),
-        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(5.6, 1.02, -1.0),
-             cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=0)},
+        dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.6, 1.16, -1.0), push=0.5,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
         dict(t=(19.4, 23.6), era="now", scene="shop", cam=(9.6, 0.86, 0.0),
              cast={"barry": dict(x=-2.15, z=-0.6, expr="happy", arms=4, turn=8),
@@ -74,7 +74,7 @@ def states(total):
         s = _shot_at(t)
         u = t - s["t"][0]
         fw, fl, cx = s["cam"]
-        fw = fw - (0.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
+        fw = fw - s.get("push", 0.8 if s.get("end") else 0.35) * u / (s["t"][1] - s["t"][0])   # slow push-in (stronger on the last shot)
         pxu = 1080 / fw
         chars = []
         for cid, c in s["cast"].items():
@@ -170,6 +170,7 @@ def _grade(arr, era, t, s):
         a = a * 0.45 + g * 0.55
         a = (a - 128) * 1.06 + 128
         a = a * np.array([0.86, 0.96, 1.12]) + np.array([0, 4, 14])
+        a = a * 0.88 + 26                                   # lift shadows so dark clothes keep their shape
     else:
         a = a * np.array([1.08, 1.02, 0.88]) + np.array([16, 8, -4])
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -283,6 +284,18 @@ def overlay(frame, t, anchors, draw):
                 y -= 70                                    # stack instead of touching another tag
             placed.append((x0, x0 + w, y))
             _tag(frame, d, text, a["x"], y, draw, a_in)
+    if s.get("card"):                                       # time card, centred, for the first beat of the shot
+        ck = 1.0 if u < 1.5 else max(0.0, 1 - (u - 1.5) / 0.3)
+        if ck > 0:
+            cf = draw.font(84)
+            cw = d.textlength(s["card"], font=cf)
+            box = (draw.SAFE_CX - cw / 2 - 50, 560, draw.SAFE_CX + cw / 2 + 50, 700)
+            _soft(frame, box)
+            lay2 = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+            l2 = ImageDraw.Draw(lay2)
+            l2.rounded_rectangle(box, 34, fill=(20, 18, 24, int(200 * ck)))
+            l2.text((draw.SAFE_CX, 630), s["card"], font=cf, fill=(255, 255, 255, int(255 * ck)), anchor="mm")
+            frame.alpha_composite(lay2)
     if s.get("end"):
         k = min(1.0, max(0.0, (u - 0.6) / 0.3))
         if k > 0:
