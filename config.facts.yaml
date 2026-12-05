@@ -16,7 +16,7 @@ facts_per_batch: 10                # researched at once, then posted one per slo
 
 # Mochi 2026-12-05 (viewer comment "nothing in here is not AI"): sound and look more human.
 bottom: "gameplay"                 # "gameplay" = a 2nd streamer's GTA 6 clip (credited), "parkour" = old code-drawn run (fallback)
-game_volume: 0.10                  # top clip's own game sound, very quiet under the voice
+game_volume: 0.06                  # top clip's own game sound, very quiet under the voice (streamer talk stays unintelligible)
 
 voice:
   engine: "chatterbox"             # free open-source voice from a real human recording; falls back to Edge below

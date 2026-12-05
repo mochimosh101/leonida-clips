@@ -340,7 +340,8 @@ def render(top_src: str, bottom_src: str, voice_mp3: str, ass_path: str, out: st
     ass = ass_path.replace("\\", "/").replace(":", "\\:")
     ms = int(lead * 1000)
     v = (f"[0:v]scale={W}:{HALF}:force_original_aspect_ratio=increase,crop={W}:{HALF},setsar=1,fps=30[top];"
-         f"[1:v]scale={W}:{HALF}:force_original_aspect_ratio=increase,crop={W}:{HALF},setsar=1,fps=30[bot];"
+         # zoomed in a bit so a streamer's facecam or chat in the corner is cropped off
+         f"[1:v]scale={int(W * 1.3)}:{int(HALF * 1.3)}:force_original_aspect_ratio=increase,crop={W}:{HALF},setsar=1,fps=30[bot];"
          f"[top][bot]vstack=inputs=2[st];"
          f"[st]drawbox=x=0:y={HALF - 3}:w={W}:h=6:color=black@0.9:t=fill[base];"
          f"[base]ass='{ass}'[vout]")
