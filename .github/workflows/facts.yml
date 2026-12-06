@@ -27,11 +27,16 @@ jobs:
     # On work branches, only render a preview when the commit message says [preview]
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]')
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: "3.11"
 
       - uses: actions/setup-python@v6
         with:
@@ -50,6 +55,31 @@ jobs:
 
       - name: Install Python deps
         run: pip install -r requirements.txt numba
+
+      - name: Cache Whisper model
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+
+      # Mochi 2026-12-05: a more human voice. Chatterbox (free, open-source) in its own env so its pinned
+      # packages don't clash with the bot's; splitfacts falls back to the Edge voice if any of this fails.
+      - name: Cache Chatterbox env and model
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/cbx
+            ~/.cache/cbx-hf
+          key: chatterbox-v1-${{ steps.py311.outputs.python-version }}
+
+      - name: Install Chatterbox voice
+        continue-on-error: true
+        run: |
+          if [ ! -x ~/cbx/bin/python ]; then
+            "${{ steps.py311.outputs.python-path }}" -m venv ~/cbx
+            ~/cbx/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+          fi
+          echo "CHATTERBOX_PYTHON=$HOME/cbx/bin/python" >> "$GITHUB_ENV"
 
       - name: Make (and post) the next fact Short
         env:
@@ -77,6 +107,8 @@ jobs:
           PY
           fi
           DRY="${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}"
+          # Work-branch previews also render the old look of the same fact, for a before/after comparison
+          [ "${{ github.event_name }}" = "push" ] && { python -m splitfacts.main --classic || true; }
           python -m splitfacts.main $DRY
 
       - name: Keep the rendered Shorts for 7 days

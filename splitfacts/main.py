@@ -1,8 +1,12 @@
 """Split-screen "did you know" GTA 6 fact Shorts.
 
-Layout (Mochi's reference TikTok, 2026-11-24): top half = GTA 6 gameplay (today's Twitch clips, muted),
-bottom half = our own block-parkour run (splitfacts/parkour.py, drawn by code so it can't get a copyright
-claim), a voice reads one surprising fact, and each spoken word pops up big in the middle of the screen.
+Layout (Mochi's reference TikTok, 2026-11-24): top half = GTA 6 gameplay (today's Twitch clips, game sound
+kept very quiet), bottom half = a second streamer's GTA 6 gameplay (driving/free roam), a voice reads one
+surprising fact, and each spoken word pops up big in the middle of the screen.
+
+Dec 2026 "feel less AI" pass (a viewer said nothing here is human): Chatterbox voice from a real human
+recording instead of Edge, real gameplay instead of the code-drawn parkour (still the fallback), and
+scripts written like a person talking instead of a "Did you know" template.
 
 Facts are researched with web search in batches (GTA 6 came out after the model's training, so nothing
 is guessed) and queued in state/facts.json; each run posts the next one.
@@ -15,6 +19,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,17 +28,17 @@ import yaml
 from pydantic import BaseModel, Field
 
 from autoclip import edit
-from . import parkour
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, HALF = 1080, 1920, 960
 
 
 class Fact(BaseModel):
-    hook: str = Field(description="Spoken first line, max 12 words, starts with 'Did you know' or a curiosity "
-                                  "opener like 'GTA 6 hides a detail most players miss'")
-    narration: str = Field(description="The rest of what the voice says: 45 to 70 words, plain casual English, "
-                                       "explains the fact and why it's cool, ends with a short punchline")
+    hook: str = Field(description="Spoken first line, max 12 words. Sounds like a real person starting to tell a "
+                                  "friend something, NOT a template: vary it every time and almost never start "
+                                  "with 'Did you know'")
+    narration: str = Field(description="The rest of what the voice says: 45 to 70 words of plain spoken English, "
+                                       "contractions, a little personality, ends on its own natural closing line")
     title: str = Field(description="YouTube title, max 70 characters, curiosity style, includes 'GTA 6'")
     banner: str = Field(description="Short white-box text shown at the top for the first seconds, max 28 characters")
     footage: str = Field(description="What gameplay would fit, e.g. 'driving in Vice City', 'police chase'")
@@ -44,21 +49,66 @@ class FactBatch(BaseModel):
     facts: list[Fact]
 
 
+class Script(BaseModel):
+    hook: str
+    narration: str
+
+
 RESEARCH_PROMPT = """GTA 6 (Grand Theft Auto VI) is out now. Search the web (news sites, guides, Reddit, X posts
-covered by news) for {n} surprising, real, verifiable GTA 6 details for a "Did you know?" Shorts channel:
+covered by news) for {n} surprising, real, verifiable GTA 6 details for a GTA 6 facts Shorts channel:
 hidden details, realistic systems, easter eggs, map facts, wildlife, NPC behaviour, physics, records,
 behind-the-scenes development facts. Only things you found in a source and that are about GTA 6 itself.
 No story spoilers (missions, endings, character deaths), no glitches/exploits, nothing sexual.
 Skip anything already used: {done}.
 For each: the fact, a one-line why-it's-cool, what gameplay would show it, and the source URL."""
 
-FORMAT_PROMPT = """Turn these researched GTA 6 facts into scripts for a split-screen "Did you know" Shorts
-channel. The voice is a hyped but natural narrator talking to a friend: short sentences, no greeting, no
-channel name, no emoji, no "subscribe" (the ending is added automatically). Make the hook instantly
-intriguing; put the most surprising part early. Keep only facts that name a source URL.
+# Mochi 2026-12-05: a viewer called the channel "all AI". The script is the biggest tell, so it has to sound
+# like a real GTA player talking, not a "Did you know" template.
+STYLE = """How it must sound: a real GTA 6 player telling a friend something they just found out. Write it the
+way people actually talk out loud:
+- Every hook starts differently. Mix it up: a plain statement ("So the cops in GTA 6 remember your car."),
+  a reaction ("Okay, this one actually surprised me."), a question, a "people keep missing this" line. Use
+  "Did you know" at most once in the whole batch.
+- Short and long sentences mixed, contractions, the odd "honestly", "like", "basically" or "which is wild",
+  a tiny aside in the middle. One small opinion is good ("kind of genius", "slightly creepy").
+- Say numbers the way a person would ("about two thousand", not "2,000+").
+- Do not use these words: insane, mind-blowing, crazy detail, next level, game changer, unbelievable,
+  little-known, secret detail, here's the thing, buckle up, let that sink in, level of detail.
+- No greeting, no channel name, no emoji, no hashtags, no "subscribe" or "follow".
+- End on a natural closing thought or a casual question to the viewer, never a slogan."""
+
+FORMAT_PROMPT = """Turn these researched GTA 6 facts into voiceover scripts for a GTA 6 facts Shorts channel.
+Put the most surprising part early. Keep only facts that name a source URL.
+
+""" + STYLE + """
 
 Research notes:
 {notes}"""
+
+REWRITE_PROMPT = """Rewrite this GTA 6 fact voiceover so it sounds like a real person talking, keeping every fact
+exactly as it is (don't add new claims). Hook max 12 words, narration 45 to 70 words.
+
+""" + STYLE + """
+
+Hook: {hook}
+Narration: {narration}
+Source: {source}"""
+
+
+def rewrite(cfg: dict, fact: "Fact") -> "Fact":
+    """Facts queued before the Dec 2026 style change get their wording redone (facts stay the same)."""
+    import anthropic
+    try:
+        s = anthropic.Anthropic().messages.parse(
+            model=cfg["writer_model"], max_tokens=3000, output_config={"effort": "low"},
+            messages=[{"role": "user", "content": REWRITE_PROMPT.format(
+                hook=fact.hook, narration=fact.narration, source=fact.source_url)}],
+            output_format=Script,
+        ).parsed_output
+    except anthropic.APIError as e:
+        print(f"script rewrite failed ({e}); keeping the old wording")
+        return fact
+    return fact.model_copy(update={"hook": s.hook, "narration": s.narration}) if s else fact
 
 
 # ---------- facts queue ----------
@@ -105,6 +155,95 @@ def research(cfg: dict, done: list[str]) -> list[Fact]:
 # ---------- voice with word timings ----------
 
 def speak(text: str, out_mp3: str, v: dict) -> list[tuple[float, float, str]]:
+    """The narration plus the time each word is spoken. Chatterbox (a free open-source voice built from a
+    real human recording) first; the Edge voice if Chatterbox isn't installed or its audio looks wrong."""
+    if v.get("engine") == "chatterbox":
+        words = _speak_chatterbox(text, out_mp3, v)
+        if words:
+            return words
+    return _speak_edge(text, out_mp3, v)
+
+
+def _say_form(text: str) -> str:
+    """How the voice should read it (captions come from what it actually said)."""
+    text = re.sub(r"\bGTA ?(6|VI)\b", "G T A six", text)
+    return text.replace("&", " and ")
+
+
+def _sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
+    out = []
+    for p in parts:  # tiny fragments sound clipped on their own; glue them to the next sentence
+        if out and len(out[-1].split()) < 4:
+            out[-1] = f"{out[-1]} {p}"
+        else:
+            out.append(p)
+    return out
+
+
+def _whisper_words(path: str) -> list[tuple[float, float, str]]:
+    from autoclip import captions
+    _, words = captions.transcribe(path, model_size="small", language="en")
+    out = []
+    for w in words:
+        t = w.text.strip().strip('"\'').rstrip(".,!?;:")
+        if t:
+            out.append((w.start, w.end, t))
+    return out
+
+
+def _speak_chatterbox(text: str, out_mp3: str, v: dict) -> list[tuple[float, float, str]] | None:
+    py = os.environ.get("CHATTERBOX_PYTHON")
+    if not py or not os.path.exists(py):
+        print("chatterbox env missing; using the Edge voice")
+        return None
+    work = tempfile.mkdtemp(prefix="cbx-")
+    lines = [_say_form(s) for s in _sentences(text)]
+    with open(os.path.join(work, "lines.json"), "w") as f:
+        json.dump(lines, f)
+    script = os.path.join(ROOT, "scripts", "cbx_tts.py")
+    try:
+        subprocess.run([py, script, "--lines", os.path.join(work, "lines.json"), "--out-dir", work,
+                        "--exaggeration", str(v.get("chatterbox_exaggeration", 0.5)),
+                        "--cfg", str(v.get("chatterbox_cfg", 0.45)), "--seed", str(v.get("chatterbox_seed", 11))]
+                       + (["--ref", v["chatterbox_ref"]] if v.get("chatterbox_ref") else []),
+                       check=True, timeout=1500,
+                       env={**os.environ, "HF_HOME": os.environ.get("CHATTERBOX_HF_HOME", os.path.expanduser("~/.cache/cbx-hf"))})
+    except Exception as e:  # noqa: BLE001
+        print(f"chatterbox failed ({e}); using the Edge voice")
+        return None
+    # Each sentence is checked on its own (the model now and then cuts a line short or rambles), then the
+    # sentences are joined with slightly uneven pauses, like a person taking a breath.
+    rng = random.Random(len(text))
+    concat = []
+    for i, line in enumerate(lines):
+        wav = os.path.join(work, f"{i}.wav")
+        if not os.path.exists(wav):
+            print(f"chatterbox made no audio for line {i}; using the Edge voice")
+            return None
+        d, expected = edit.probe_duration(wav), len(line.split()) / 2.7
+        if not (0.5 * expected <= d <= 2.3 * expected + 1.2):
+            print(f"chatterbox line {i} is {d:.1f}s for ~{expected:.1f}s of words; using the Edge voice")
+            return None
+        concat.append(f"file '{wav}'")
+        gap = os.path.join(work, f"gap{i}.wav")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                        "-t", f"{rng.uniform(0.12, 0.34):.2f}", gap], check=True)
+        concat.append(f"file '{gap}'")
+    with open(os.path.join(work, "list.txt"), "w") as f:
+        f.write("\n".join(concat[:-1]) + "\n")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
+                    os.path.join(work, "list.txt"), "-ar", "24000", "-ac", "1",
+                    "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9", "-b:a", "160k", out_mp3], check=True)
+    words = _whisper_words(out_mp3)
+    if len(words) < 0.6 * len(text.split()):
+        print("couldn't time the chatterbox words; using the Edge voice")
+        return None
+    print("voice: chatterbox")
+    return words
+
+
+def _speak_edge(text: str, out_mp3: str, v: dict) -> list[tuple[float, float, str]]:
     """Edge voice + the exact time each word is spoken (for the one-word captions).
 
     Edge's service sometimes answers with no audio; try again, then fall back to similar voices.
@@ -188,20 +327,34 @@ def build_ass(path: str, words, banner: str, dur: float, lead: float) -> str:
 
 # ---------- render ----------
 
+def _has_audio(path: str) -> bool:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                        "-of", "csv=p=0", path], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
 def render(top_src: str, bottom_src: str, voice_mp3: str, ass_path: str, out: str, dur: float, lead: float,
-           top_start: float = 0.0) -> str:
+           top_start: float = 0.0, bottom_start: float = 0.0, game_volume: float = 0.0) -> str:
+    """Top + bottom stacked, captions on top. game_volume > 0 keeps the top clip's own game sound very quiet
+    under the voice, so it doesn't feel like a silent slideshow with a voice over it."""
     ass = ass_path.replace("\\", "/").replace(":", "\\:")
     ms = int(lead * 1000)
     v = (f"[0:v]scale={W}:{HALF}:force_original_aspect_ratio=increase,crop={W}:{HALF},setsar=1,fps=30[top];"
-         f"[1:v]scale={W}:{HALF},setsar=1,fps=30[bot];"
+         # zoomed in a bit so a streamer's facecam or chat in the corner is cropped off
+         f"[1:v]scale={int(W * 1.3)}:{int(HALF * 1.3)}:force_original_aspect_ratio=increase,crop={W}:{HALF},setsar=1,fps=30[bot];"
          f"[top][bot]vstack=inputs=2[st];"
          f"[st]drawbox=x=0:y={HALF - 3}:w={W}:h=6:color=black@0.9:t=fill[base];"
          f"[base]ass='{ass}'[vout]")
-    a = f"[2:a]adelay={ms}|{ms},volume=1.5,apad=whole_dur={dur:.2f}[aout]"
+    a = f"[2:a]adelay={ms}|{ms},volume=1.5,apad=whole_dur={dur:.2f}[vo]"
+    if game_volume > 0 and _has_audio(top_src):
+        a += (f";[0:a]highpass=f=120,lowpass=f=9000,volume={game_volume:.2f},aformat=channel_layouts=stereo[bed];"
+              f"[vo]aformat=channel_layouts=stereo[vo2];[vo2][bed]amix=inputs=2:duration=first:normalize=0[aout]")
+    else:
+        a += ";[vo]anull[aout]"
     subprocess.run(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
          "-stream_loop", "-1", "-ss", f"{top_start:.2f}", "-i", top_src,
-         "-i", bottom_src, "-i", voice_mp3,
+         "-stream_loop", "-1", "-ss", f"{bottom_start:.2f}", "-i", bottom_src, "-i", voice_mp3,
          "-filter_complex", v + ";" + a, "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.2f}",
          "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out],
@@ -210,26 +363,31 @@ def render(top_src: str, bottom_src: str, voice_mp3: str, ass_path: str, out: st
     return out
 
 
-ENDINGS = [
-    "Follow for more GTA 6 facts.",
-    "Follow, there's way more where that came from.",
-    "Which one did you already know? Follow for part two.",
-]
+# Most videos just end on the script's own closing line, like a person would. Sometimes a casual nudge.
+ENDINGS = ["", "", "", "Anyway, I'll keep digging for more of these.", "Be honest, did you know that one?"]
 
 
-def make(cfg: dict, fact: Fact, top_src: str, work: str, out_path: str, seed: int | None = None) -> dict:
-    ending = random.choice(ENDINGS)
-    said = f"{fact.hook} {fact.narration} {ending}"
+def _start(src: str, dur: float) -> float:
+    n = edit.probe_duration(src)
+    return random.uniform(0, n - dur) if n > dur else 0.0
+
+
+def make(cfg: dict, fact: Fact, top_src: str, work: str, out_path: str, seed: int | None = None,
+         bottom_src: str | None = None) -> dict:
+    ending = random.choice(cfg.get("endings", ENDINGS))
+    said = " ".join(x for x in (fact.hook, fact.narration, ending) if x)
     mp3 = os.path.join(work, "voice.mp3")
     words = speak(said, mp3, cfg["voice"])
     lead = 0.25
     dur = min(58.0, edit.probe_duration(mp3) + lead + 0.6)
-    bottom = parkour.make(os.path.join(work, "parkour.mp4"), seconds=dur + 0.5, seed=seed)
+    if not bottom_src:
+        from . import parkour  # only needed for the fallback (pulls in numba)
+    bottom = bottom_src or parkour.make(os.path.join(work, "parkour.mp4"), seconds=dur + 0.5, seed=seed)
     ass = build_ass(os.path.join(work, "words.ass"), words, fact.banner, dur, lead)
-    top_len = edit.probe_duration(top_src)
-    start = random.uniform(0, max(0.0, top_len - dur)) if top_len > dur else 0.0
-    render(top_src, bottom, mp3, ass, out_path, dur, lead, start)
-    return {"duration": round(dur, 1), "ending": ending, "spoken": said}
+    render(top_src, bottom, mp3, ass, out_path, dur, lead, _start(top_src, dur),
+           _start(bottom, dur) if bottom_src else 0.0, float(cfg.get("game_volume", 0.0)))
+    return {"duration": round(dur, 1), "ending": ending, "spoken": said,
+            "bottom": "gameplay" if bottom_src else "parkour"}
 
 
 # ---------- one run ----------
@@ -252,14 +410,84 @@ def choose_clip(cfg: dict, fact: Fact, clips: list):
     return clips[listicle._pick_footage(anthropic.Anthropic(), cfg["writer_model"], hint, clips)]
 
 
+class BottomPick(BaseModel):
+    index: int = Field(description="Number of the best clip, or -1 if none of them is usable")
+    reason: str
+
+
+def _thumbs(path: str) -> list[str]:
+    import base64
+    n = edit.probe_duration(path)
+    out = []
+    for f in (0.2, 0.5, 0.8):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n * f:.2f}", "-i", path, "-frames:v", "1",
+                              "-vf", "scale=480:-2", "-f", "image2", "-c:v", "mjpeg", "-q:v", "5", "-"],
+                             capture_output=True).stdout
+        if raw:
+            out.append(base64.b64encode(raw).decode())
+    return out
+
+
+def choose_bottom(cfg: dict, clips: list, top, work: str):
+    """Real GTA 6 gameplay for the bottom half (Mochi 2026-12-05: the code-drawn parkour looked AI-made).
+    A different streamer's clip from the top one. Titles say little about what's on screen, so a few
+    candidates are downloaded and Claude looks at frames of each: bright, moving gameplay wins; dark scenes,
+    big facecams/overlays, menus and cutscenes are out. Returns (clip, local file) or (None, None)."""
+    from autoclip import twitch
+    import anthropic
+    pool = [c for c in clips if c.id != top.id and c.broadcaster_login != top.broadcaster_login]
+    pool = ([c for c in pool if c.duration >= 20] or pool)[:4]  # long enough not to loop visibly
+    cands = []
+    for c in pool:
+        try:
+            path = twitch.download(c, os.path.join(work, f"b-{c.id}.mp4"))
+        except Exception as e:  # noqa: BLE001
+            print(f"couldn't download {c.id} ({e})")
+            continue
+        thumbs = _thumbs(path)
+        if thumbs:
+            cands.append((c, path, thumbs))
+    if not cands:
+        return None, None
+    content = [{"type": "text", "text":
+                "Pick the best background gameplay for the BOTTOM half of a GTA 6 facts Short (shown zoomed in "
+                "1.3x, centre-cropped to a wide strip). Want: bright daytime, steady motion like driving, "
+                "cruising, running or a chase, the game filling the screen. Not usable: dark/night scenes you "
+                "can barely see, a big facecam or streamer overlay/banner covering the middle or bottom, menus, "
+                "maps, loading or death screens, cutscenes, anything sexual or gory. Three frames per clip."}]
+    for i, (c, _, thumbs) in enumerate(cands):
+        content.append({"type": "text", "text": f"Clip {i}: {c.title}"})
+        content += [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": t}}
+                    for t in thumbs]
+    try:
+        pick = anthropic.Anthropic().messages.parse(
+            model=cfg["writer_model"], max_tokens=3000, output_config={"effort": "low"},
+            messages=[{"role": "user", "content": content}], output_format=BottomPick).parsed_output
+    except anthropic.APIError as e:
+        print(f"bottom pick failed ({e}); using parkour")
+        return None, None
+    if not pick or not 0 <= pick.index < len(cands):
+        print(f"no clean bottom gameplay ({pick.reason if pick else 'no answer'}); using parkour")
+        return None, None
+    print(f"bottom gameplay: {cands[pick.index][0].title} ({pick.reason})")
+    return cands[pick.index][0], cands[pick.index][1]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.facts.yaml")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--top-video", help="Use this local file for the top half instead of a Twitch clip (testing)")
+    ap.add_argument("--classic", action="store_true",
+                    help="Old look (Edge voice, parkour, template script) for a before/after comparison; implies --dry-run")
+    ap.add_argument("--bottom-video", help="Use this local file for the bottom half (testing)")
     a = ap.parse_args()
     with open(os.path.join(ROOT, a.config)) as f:
         cfg = yaml.safe_load(f)
+    if a.classic:
+        a.dry_run = True
+        cfg.update(bottom="parkour", game_volume=0, endings=["Follow for more GTA 6 facts."])
+        cfg["voice"]["engine"] = "edge"
     if not a.dry_run and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
         print("facts channel not connected yet (secret YOUTUBE_REFRESH_TOKEN_FACTS is missing); skipping")
         return 0
@@ -272,36 +500,50 @@ def main() -> int:
         if not facts:
             print("fact research came back empty; skipping this slot")
             return 0
-        data["queue"] = [x.model_dump() for x in facts]
+        data["queue"] = [{**x.model_dump(), "script_v": 2} for x in facts]
         save_state(state_path, data)
         for x in facts:
             print(f"  - {x.title} | {x.source_url}")
+    if data["queue"][0].get("script_v", 1) < 2 and not a.classic:
+        data["queue"][0] = {**rewrite(cfg, Fact(**data["queue"][0])).model_dump(), "script_v": 2}
+        save_state(state_path, data)
     fact = Fact(**data["queue"][0])
 
     work = tempfile.mkdtemp(prefix="facts-")
-    clip = None
+    clip = bottom_clip = None
+    bottom = a.bottom_video
     if a.top_video:
         top = a.top_video
     else:
         from autoclip import twitch
-        used = {p.get("footage_clip") for p in data["posted"]}
+        used = {p.get(k) for p in data["posted"] for k in ("footage_clip", "bottom_clip")}
         clips = pick_clip(cfg, used)
         if not clips:
             print("no GTA 6 Twitch clips for the top half right now; skipping")
             return 0
         clip = choose_clip(cfg, fact, clips)
         top = twitch.download(clip, os.path.join(work, f"{clip.id}.mp4"))
+        if cfg.get("bottom", "gameplay") == "gameplay" and not bottom:
+            try:
+                bottom_clip, bottom = choose_bottom(cfg, clips, clip, work)
+            except Exception as e:  # noqa: BLE001  (fall back to the parkour rather than skip the slot)
+                print(f"bottom gameplay failed ({e}); using parkour")
+                bottom_clip = bottom = None
 
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     n = len(data["posted"]) + 1
-    out = os.path.join(ROOT, "out", f"fact-{n}.mp4")
-    info = make(cfg, fact, top, work, out, seed=random.randrange(10**6))
+    out = os.path.join(ROOT, "out", f"fact-{n}{'-before' if a.classic else ''}.mp4")
+    info = make(cfg, fact, top, work, out, seed=random.randrange(10**6), bottom_src=bottom)
     print(f"made {out} ({info['duration']}s): {fact.title}")
 
     credit = f"\nTop gameplay: {clip.broadcaster_name} on Twitch https://twitch.tv/{clip.broadcaster_login}" if clip else ""
+    if bottom_clip:
+        credit += f"\nBottom gameplay: {bottom_clip.broadcaster_name} on Twitch https://twitch.tv/{bottom_clip.broadcaster_login}"
+    elif not bottom:
+        credit += "\nParkour gameplay: made by us."
     description = (f"{fact.hook} {fact.narration}\n{credit}\nSource: {fact.source_url}\n"
-                   f"Parkour gameplay: made by us.\n\n#GTA6 #GTAVI #GTA6Facts #DidYouKnow #Shorts")
-    tags = cfg["youtube"]["base_tags"] + ([clip.broadcaster_name] if clip else [])
+                   f"\n#GTA6 #GTAVI #GTA6Facts #Shorts")
+    tags = cfg["youtube"]["base_tags"] + [c.broadcaster_name for c in (clip, bottom_clip) if c]
     if a.dry_run:
         print("dry run: not uploading")
         return 0
@@ -320,6 +562,8 @@ def main() -> int:
     data["done"].append(fact.title)
     data["posted"].append({"video_id": vid, "title": fact.title, "hook": fact.hook, "source_url": fact.source_url,
                            "footage_clip": clip.id if clip else None, "streamer": clip.broadcaster_login if clip else None,
+                           "bottom_clip": bottom_clip.id if bottom_clip else None, "bottom": info["bottom"],
+                           "voice": cfg["voice"].get("engine", "edge"), "script_v": 2,
                            "ending": info["ending"], "duration": info["duration"], "format": "facts",
                            "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     save_state(state_path, data)
