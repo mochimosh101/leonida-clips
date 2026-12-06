@@ -1,0 +1,31 @@
+name: Blender render test
+on:
+  push:
+    branches: [claude/blender-test]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender 4.2 LTS
+        run: |
+          curl -sSL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar xf b.tar.xz && mv blender-4.2.3-linux-x64 blender
+          sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 mesa-utils >/dev/null
+      - name: Render
+        run: |
+          mkdir -p out
+          for f in previews/blender-in/*.glb; do
+            n=$(basename $f .glb)
+            ./blender/blender -b -P skits/blender/render_glb.py -- $f out/${n}_cycles32.png cycles 32 2>&1 | grep -E "BLENDER_TIMING|Error|error" || true
+            ./blender/blender -b -P skits/blender/render_glb.py -- $f out/${n}_cycles128.png cycles 128 2>&1 | grep -E "BLENDER_TIMING|Error|error" || true
+            timeout 600 xvfb-run -a ./blender/blender -b -P skits/blender/render_glb.py -- $f out/${n}_eevee.png eevee 2>&1 | grep -E "BLENDER_TIMING|Error|error" || true
+          done | tee out/timings.txt
+          nproc >> out/timings.txt
+      - name: Publish results
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan previews/blender-test && git rm -rq --cached . && git add -f out && git commit -qm "Blender test renders" && git push -f origin previews/blender-test
