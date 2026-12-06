@@ -30,7 +30,7 @@ STORY = dict(
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.4, 0.80, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=3.2, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.95, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.4, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
@@ -38,7 +38,7 @@ STORY = dict(
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.86, -8.3),
              cast={"kevin": dict(x=-6.6, size=0.8, expr="happy", action="jump", act_at=1.4),
-                   "barry": dict(x=-9.9, z=-1.4, expr="happy", arms=6, turn=20)},
+                   "barry": dict(x=-10.5, z=-1.4, expr="happy", arms=6, turn=20)},
              tags={"kevin": "kevin2013 · first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(8.6, 0.86, 8.3),
              cast={"kevin": dict(x=10.3, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
@@ -47,9 +47,9 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.2, 0.86, 0.0), push=1.4,
-             cast={"barry": dict(x=-2.4, z=-0.6, expr="happy", arms=0, turn=8, turn_to=(18, 1.6), nod=12, nod_at=1.9),
-                   "kevin": dict(x=2.4, z=-0.6, size=1.12, expr="happy", arms=0, turn=-8, turn_to=(-18, 1.6), nod=12, nod_at=2.1)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.2, 0.86, 0.0), push=1.0,
+             cast={"barry": dict(x=-2.2, z=-0.6, expr="happy", arms=0, turn=8, turn_to=(18, 1.6), nod=12, nod_at=1.9),
+                   "kevin": dict(x=2.3, z=-0.6, size=1.12, expr="happy", arms=0, turn=-8, turn_to=(-18, 1.6), nod=12, nod_at=2.1)},
              tags={}, end=True),
     ],
 )
@@ -311,8 +311,8 @@ def overlay(frame, t, anchors, draw):
             y = max(draw.SAFE_Y0 + 170, a["top"] - 92)
             w = d.textlength(text, font=draw.font(44)) + 28
             x0 = max(draw.SAFE_X0 + 12, min(draw.SAFE_X1 - 12 - w, a["x"] - w / 2))
-            while any(x0 < px1 + 16 and x0 + w > px0 - 16 and abs(y - py) < 66 for px0, px1, py in placed):
-                y -= 70                                    # stack instead of touching another tag
+            while any(x0 < px1 + 30 and x0 + w > px0 - 30 and abs(y - py) < 90 for px0, px1, py in placed):
+                y -= 92                                    # stack instead of touching another tag
             placed.append((x0, x0 + w, y))
             _tag(frame, d, text, a["x"], y, draw, a_in)
     if s.get("card"):                                       # time card, centred, for the first beat of the shot
@@ -334,7 +334,7 @@ def overlay(frame, t, anchors, draw):
             lines = ["Thanks for", "everything, Barry"]
             lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
-            pw = max(ld.textlength(l, font=lf) for l in lines) + 90
+            pw = max(ld.textlength(l, font=lf) for l in lines) + 56
             box = (int(draw.SAFE_CX - pw / 2), draw.SAFE_Y0 + CAP_Y - 60, int(draw.SAFE_CX + pw / 2), draw.SAFE_Y0 + CAP_Y + 152)
             band = int(box[3] + 60)                      # calm the whole shelf wall behind the line, feathered
             from PIL import ImageFilter as _F
