@@ -30,7 +30,7 @@ STORY = dict(
              tags={"barry": "Barry · still here"}),
         dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.4, 0.80, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=2.8, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=3.2, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
@@ -41,8 +41,8 @@ STORY = dict(
                    "barry": dict(x=-10.4, expr="happy", arms=6, turn=20)},
              tags={"kevin": "kevin2013 · first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(8.6, 0.86, 8.3),
-             cast={"kevin": dict(x=10.0, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
-                   "barry": dict(x=6.8, expr="happy", arms=34)},
+             cast={"kevin": dict(x=10.3, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
+                   "barry": dict(x=6.7, expr="happy", arms=16)},
              tags={"kevin": "kevin2013 · win!", "barry": "Barry"}),
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
@@ -293,6 +293,8 @@ def overlay(frame, t, anchors, draw):
         yw = ld.textlength(yr, font=yf)
         y0 = draw.SAFE_Y0 + (158 if t < 3.0 else 50)
         col = (255, 200, 40) if s["era"] == "then" else (150, 196, 255)
+        if t >= 3.0:
+            _calm_top(frame, y0 + 150, k=ya, feather=90, dark=80)
         frame.alpha_composite(lay)
         lay = _I.new("RGBA", frame.size, (0, 0, 0, 0))
         ld = _D.Draw(lay)
