@@ -1,0 +1,34 @@
+name: Feels post (one-off, Mochi approved 2026-12-06)
+on:
+  push:
+    branches: ["claude/feels-post"]
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23"
+      - name: Fetch the approved render
+        run: git fetch -q origin previews/feels && git show FETCH_HEAD:feels.mp4 > feels.mp4 && ls -la feels.mp4
+      - name: Upload to Spawn Point
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          python - <<'PY'
+          import yaml
+          from autoclip import youtube
+          yt = yaml.safe_load(open("config.roblox.yaml"))["youtube"]
+          title = "My First Customer 🥺 #roblox #shorts"
+          desc = ("Barry never forgot his very first customer.\n\n"
+                  "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxAnimation #Shorts")
+          tags = list(dict.fromkeys(["roblox animation", "roblox story", "sad roblox", "barry's shop", "noob"] + yt["base_tags"]))
+          vid = youtube.upload("feels.mp4", title, desc, tags, yt, synthetic_label=False)
+          print(f"POSTED https://youtube.com/shorts/{vid}")
+          PY
