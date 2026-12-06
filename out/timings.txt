@@ -1,0 +1,7 @@
+BLENDER_TIMING engine=cycles samples=32 import=0.4s render=70.4s out=out/f001_cycles32.png
+BLENDER_TIMING engine=cycles samples=128 import=0.4s render=241.7s out=out/f001_cycles128.png
+BLENDER_TIMING engine=eevee samples=48 import=0.4s render=127.7s out=out/f001_eevee.png
+BLENDER_TIMING engine=cycles samples=32 import=0.5s render=61.3s out=out/f002_cycles32.png
+BLENDER_TIMING engine=cycles samples=128 import=0.5s render=200.5s out=out/f002_cycles128.png
+BLENDER_TIMING engine=eevee samples=48 import=0.5s render=97.8s out=out/f002_eevee.png
+4
