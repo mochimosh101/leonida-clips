@@ -1,7 +1,7 @@
-name: Story post (one-off, passed median 8 review)
+name: Story post Part 2 (one-off, passed median 8 review)
 on:
   push:
-    branches: ["claude/story-post"]
+    branches: ["claude/story-post-2"]
 permissions:
   contents: read
 jobs:
@@ -25,8 +25,8 @@ jobs:
           import yaml
           from autoclip import youtube
           yt = yaml.safe_load(open("config.roblox.yaml"))["youtube"]
-          title = "In THIS town, you MUST buy from Barry before sunset 😳 #roblox #shorts"
-          desc = ("Kevin skipped the town rule. Big mistake. Part 2?\n\n"
+          title = "In THIS town, the rock Barry sold Kevin started GLOWING 😳 Part 2 #roblox #shorts"
+          desc = ("Part 2: Kevin's one-robux rock finally does something. Would you have taken it?\n\n"
                   "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxAnimation #Shorts")
           tags = list(dict.fromkeys(["roblox story", "in this town", "roblox animation", "scary roblox story", "barry's shop"] + yt["base_tags"]))
           vid = youtube.upload("story.mp4", title, desc, tags, yt, synthetic_label=False)
