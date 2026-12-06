@@ -623,9 +623,20 @@ def main() -> int:
             problems.append("3D renderer failed (2D fallback is not posted)")
         problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
         from autoclip.visual_qa import review
-        ok, report = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
-                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
-                            extra_rules=STYLE_NOTE)
+        # Mochi 2026-12-06: skits pass when 3 independent reviews agree on a median of 8+ (cfg skit_pass_median)
+        # and the layout checks found nothing broken; one noisy review can't decide it either way.
+        import re, statistics
+        scores, reports = [], []
+        for _ in range(int(cfg.get("skit_reviews", 3))):
+            _ok, rep = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
+                              context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
+                              extra_rules=STYLE_NOTE)
+            m = re.search(r"score (\d+)/10", rep)
+            scores.append(int(m.group(1)) if m else 0)
+            reports.append(rep)
+        med = statistics.median(scores)
+        ok = med >= float(cfg.get("skit_pass_median", 8))
+        report = f"median {med}/10 over {scores}; " + " || ".join(reports)
         print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report}")
         if not ok:
             problems.append(report)
