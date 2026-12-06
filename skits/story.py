@@ -18,6 +18,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
+STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
 PAD = 0.45            # breath after each line
 
 VOICES = {
@@ -207,7 +208,7 @@ def states(beats, total):
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2)))
-        out.append(dict(scene=s["scene"], hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+        out.append(dict(scene=s["scene"], studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
                         sway_y=round(0.03 * math.sin(t * 0.8), 3), chars=chars))
     return out
