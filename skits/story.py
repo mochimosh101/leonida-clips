@@ -75,7 +75,7 @@ STORY2 = dict(
     title="PART 2",
     next="PART 3?",
     beats=[
-        dict(say="Part two. Kevin still had the rock Barry sold him for one robux.",
+        dict(say="Kevin still had the rock Barry sold him for one robux.",
              scene="shop", cam=SHOP, alt=(5.4, 1.02, 2.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="smug", arms=0, turn=16),
                    "kevin": dict(x=2.5, z=-0.9, expr="happy", arms=8, turn=-22)}),
@@ -85,7 +85,7 @@ STORY2 = dict(
                    "mia": dict(x=-10.9, z=-2.2, expr="shocked", turn=26),
                    "slayer": dict(x=-5.7, z=-2.2, expr="shocked", turn=-26)}),
         dict(say="Mia offered him a thousand robux for it. Kevin said no.",
-             scene="trade", cam=(9.4, 0.86, 0.0), alt=(6.4, 0.96, 1.6),
+             scene="trade", cam=(9.4, 0.86, 0.0), alt=(5.4, 0.98, 2.9),
              cast={"mia": dict(x=-1.9, expr="happy", arms=20, turn=18),
                    "kevin": dict(x=1.9, expr="smug", arms=0, turn=-18, action="shake", act_at=2.0)}),
         dict(say="Slayer tried to steal it on the obby. He fell straight into the lava.",
@@ -93,7 +93,7 @@ STORY2 = dict(
              cast={"slayer": dict(x=-1.8, expr="angry", arms=10, turn=18, action="fall", act_at=2.6),
                    "kevin": dict(x=1.8, expr="happy", arms=8, turn=-14)}),
         dict(say="That night, the rock started glowing.",
-             scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.7,
+             scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.7, glow=True,
              cast={"kevin": dict(x=-8.3, expr="shocked", arms=0)}),
         dict(say="And every player in town started walking toward him.",
              scene="spawn", cam=(9.4, 0.86, -8.3), night=True, alt=(7.4, 0.92, -9.8),
@@ -114,11 +114,10 @@ STORY2 = dict(
              scene="shop", cam=SHOP_CU, night=True, push=0.6,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="happy", arms=20, turn=10)}),
         dict(say="Barry walked out the door, and nobody has seen him since.",
-             scene="shop", cam=SHOP, night=True,
-             cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", turn=30, action="walk_out", act_at=0.6),
-                   "kevin": dict(x=2.5, z=-0.9, expr="shocked", arms=0, turn=-22)}),
+             scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.6,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="shocked", arms=0, turn=-30, turn_to=(-8, 1.4))}),
         dict(say="Would you have taken the rock? Tell me in the comments.",
-             scene="shop", cam=SHOP_CU, night=True, push=1.2, end=True,
+             scene="shop", cam=(4.8, 1.18, -1.0), night=True, push=1.0, end=True,
              cast={"kevin": dict(x=-1.0, z=-5.0, expr="shocked", arms=0, turn=0)}),
     ],
 )
@@ -322,6 +321,14 @@ def overlay(frame, t, beats, draw):
     u = t - s["t"][0]
     frame = Image.fromarray(_grade(np.asarray(frame.convert("RGB")), s.get("night"))).convert("RGBA")
     frame.alpha_composite(_vignette(bool(s.get("night"))))
+    if s.get("glow"):                                         # the rock's glow: warm pulsing light at Kevin's hands
+        from PIL import ImageFilter
+        k = min(1.0, max(0.0, (u - s["lead"] - 0.8) / 0.6)) * (0.8 + 0.2 * math.sin(t * 7))
+        gl = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        ImageDraw.Draw(gl).ellipse((draw.SAFE_CX - 230, 1000, draw.SAFE_CX + 230, 1380), fill=(255, 226, 120, int(170 * k)))
+        gl = gl.filter(ImageFilter.GaussianBlur(70))
+        frame.alpha_composite(gl)
+        ImageDraw.Draw(frame).ellipse((draw.SAFE_CX - 22, 1168, draw.SAFE_CX + 22, 1212), fill=(255, 250, 200, int(255 * k)))
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8:
