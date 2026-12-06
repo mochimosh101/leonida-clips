@@ -6,6 +6,7 @@ import * as THREE from "./three.module.min.js";
 import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
+import { WORLDS, loadKit } from "./worlds.js";
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -659,13 +660,25 @@ function frameWidthAt(dist) { return 2 * dist * Math.tan(THREE.MathUtils.degToRa
 // state: {scene, zoom, focus_px, transparent, chars: [{id, x_px, dy_px, ...pose}]}
 window.renderFrame = function (st) {
   const studioSet = !!(st.studio || st.studio_sets), studioChars = !!(st.studio || st.studio_chars);
-  const setKey = st.scene + (studioSet ? "|studio" : "");
+  const setKey = (st.world ? "world:" + st.world : st.scene) + (studioSet ? "|studio" : "");
   if (setKey !== curSetName) {
     if (curSet) scene.remove(curSet);
     const useStudio = studioSet && STUDIO.sets[st.scene];
     const pool = useStudio ? studioSets : sets;
-    if (!pool[st.scene] && st.scene !== "none") pool[st.scene] = useStudio ? buildStudioSet(st.scene) : buildSet(st.scene);
-    curSet = pool[st.scene] || null; curSetName = setKey;
+    if (st.world && WORLDS[st.world]) {
+      const wk = "world:" + st.world;
+      if (!sets[wk]) {
+        const w = WORLDS[st.world].build();
+        w.userData.bg = skyTex([92, 166, 255], [214, 236, 255]);
+        w.userData.fog = new THREE.Fog(0xcfe6ff, 120, 420);
+        sets[wk] = w;
+      }
+      curSet = sets[wk];
+    } else {
+      if (!pool[st.scene] && st.scene !== "none") pool[st.scene] = useStudio ? buildStudioSet(st.scene) : buildSet(st.scene);
+      curSet = pool[st.scene] || null;
+    }
+    curSetName = setKey;
     if (curSet) { scene.add(curSet); scene.background = curSet.userData.bg || new THREE.Color(curSet.userData.bgColor || 0x000000); scene.fog = curSet.userData.fog; }
     else { scene.background = null; scene.fog = null; }
   }
@@ -677,7 +690,7 @@ window.renderFrame = function (st) {
   { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign;
     const gf = scene.getObjectByName("shop_gifts"); if (gf) gf.visible = !!st.gifts; }
   scene.traverse((o) => { if (o.name === "opt_prop") o.visible = !st.hide_props; });
-  if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
+  if (scene.fog) { if (st.world) { scene.fog.near = dist + 90; scene.fog.far = dist + 380; } else { scene.fog.near = dist + 18; scene.fog.far = dist + 95; } }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
   const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
   const camY = st.cam_y ?? (dist * 0.30 + 1.0);
@@ -690,7 +703,7 @@ window.renderFrame = function (st) {
   if (st.cam_pos && st.cam_look) {          // free camera for establishing shots and fly-overs
     camera.position.set(...st.cam_pos);
     camera.lookAt(...st.cam_look);
-    if (scene.fog) { scene.fog.near = 60; scene.fog.far = 260; }
+    if (scene.fog) { scene.fog.near = 170; scene.fog.far = 650; }
   }
   camera.updateMatrixWorld();
   // key light follows the camera a little so shadows stay in frame
@@ -727,4 +740,4 @@ window.setSize = function (w, h) {
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   window.__W = w; window.__H = h;
 };
-loadStudio().finally(() => { window.ready = true; });
+Promise.all([loadStudio(), ...Object.values(WORLDS).map((w) => loadKit(w.parts))]).finally(() => { window.ready = true; });

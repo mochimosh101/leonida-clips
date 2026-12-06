@@ -22,12 +22,20 @@ _ref_wav = None
 
 def _edge(text: str, out_path: str, host: dict) -> str:
     import edge_tts
+    from autoclip import pronounce
 
-    async def _run():
-        tts = edge_tts.Communicate(text, host["edge_voice"], rate=host["edge_rate"], pitch=host["edge_pitch"])
-        await tts.save(out_path)
+    for attempt in range(3):                     # Roblox words respelled, then checked by ear (autoclip.pronounce)
+        said = pronounce.respell(text, attempt)
 
-    asyncio.run(_run())
+        async def _run():
+            tts = edge_tts.Communicate(said, host["edge_voice"], rate=host["edge_rate"], pitch=host["edge_pitch"])
+            await tts.save(out_path)
+
+        asyncio.run(_run())
+        bad = pronounce.check(out_path, text)
+        if not bad:
+            break
+        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); respelling")
     return out_path
 
 

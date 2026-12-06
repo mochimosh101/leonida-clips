@@ -18,6 +18,8 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
+WORLDS = {"spawn": "town"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
+ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
 PAD = 0.45            # breath after each line
 
@@ -239,7 +241,17 @@ def states(beats, total):
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2)))
-        out.append(dict(scene=s["scene"], studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+        extra = {}
+        world = WORLDS.get(s["scene"])
+        if world:
+            extra["world"] = world
+            if s is beats[0] and u < ESTABLISH:      # opening fly-in: high wide shot easing down to the stage
+                k = u / ESTABLISH
+                k = k * k * (3 - 2 * k)
+                lerp = lambda a, b: [round(x + (y - x) * k, 3) for x, y in zip(a, b)]
+                extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
+                extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
+        out.append(dict(scene=s["scene"], **extra, studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
                         sway_y=round(0.03 * math.sin(t * 0.8) + shake, 3), sway_x=round(shake * 0.7, 3), chars=chars))
     return out

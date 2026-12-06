@@ -129,6 +129,19 @@ def write_batch(cfg, state) -> list[dict]:
 # ---------- voices ----------
 
 def speak(text, out_mp3, v):
+    """speak_raw with Roblox words respelled so Edge says them right, checked by ear (autoclip.pronounce)."""
+    from autoclip import pronounce
+    words = []
+    for attempt in range(3):
+        words = speak_raw(pronounce.respell(text, attempt), out_mp3, v)
+        bad = pronounce.check(out_mp3, text)
+        if not bad:
+            break
+        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); respelling")
+    return [(a, b, pronounce.unspell(w)) for a, b, w in words]
+
+
+def speak_raw(text, out_mp3, v):
     """Edge voice + the time each word is spoken. Retries, then similar voices; even spacing if no timings."""
     import asyncio
     import edge_tts
