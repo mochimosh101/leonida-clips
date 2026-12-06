@@ -9,7 +9,7 @@ import datetime as dt
 import yaml
 
 from autoclip.outro import description_block
-from autoclip.youtube import _client
+from autoclip.comments import _client   # requests all granted scopes (incl. force-ssl), not just upload
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=10)
