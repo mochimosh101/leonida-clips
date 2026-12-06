@@ -32,13 +32,13 @@ STORY = dict(
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
                    "kevin": dict(x=3.2, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
-        dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
+        dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.4, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
                    "kevin": dict(x=2.1, z=-2.0, size=0.8, expr="happy", action="jump", act_at=0.4, turn=-20)},
              tags={"kevin": "kevin2013 · day 1", "barry": "Barry"}),
         dict(t=(10.0, 13.0), era="then", scene="spawn", cam=(9.6, 0.86, -8.3),
              cast={"kevin": dict(x=-6.6, size=0.8, expr="happy", action="jump", act_at=1.4),
-                   "barry": dict(x=-10.4, expr="happy", arms=6, turn=20)},
+                   "barry": dict(x=-9.9, z=-1.4, expr="happy", arms=6, turn=20)},
              tags={"kevin": "kevin2013 · first jump", "barry": "Barry"}),
         dict(t=(13.0, 16.4), era="then", scene="spawn", cam=(8.6, 0.86, 8.3),
              cast={"kevin": dict(x=10.3, size=0.8, expr="happy", action="jump", act_at=0.5, arms=30),
@@ -47,14 +47,14 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.6, 0.86, 0.0), push=0.8,
-             cast={"barry": dict(x=-2.5, z=-0.6, expr="happy", arms=0, turn=8),
-                   "kevin": dict(x=2.5, z=-0.6, size=1.12, expr="happy", arms=0, turn=-8)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.2, 0.86, 0.0), push=1.4,
+             cast={"barry": dict(x=-2.4, z=-0.6, expr="happy", arms=0, turn=8, turn_to=(18, 1.6), nod=12, nod_at=1.9),
+                   "kevin": dict(x=2.4, z=-0.6, size=1.12, expr="happy", arms=0, turn=-8, turn_to=(-18, 1.6), nod=12, nod_at=2.1)},
              tags={}, end=True),
     ],
 )
 ERA_TAG = {"now": "2026", "then": "2013"}
-CAP_Y = 370          # closing line: just above the two heads, not up on the busy shelves
+CAP_Y = 400          # closing line: just above the two heads, not up on the busy shelves
 
 
 
@@ -111,7 +111,7 @@ def states(total):
                               squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=0,
-                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=0))
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(c.get("nod", 0) * max(0.0, math.sin(max(0.0, u - c.get("nod_at", 99)) * 5.0)) if u >= c.get("nod_at", 99) and u - c.get("nod_at", 99) < 0.63 else 0, 2)))
         out.append(dict(scene=s["scene"], hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3), sway_y=round(0.03 * math.sin(t * 0.8), 3),
                         chars=chars))
