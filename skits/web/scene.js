@@ -19,7 +19,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 400);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
 
 const rgb = (a) => new THREE.Color(`rgb(${a[0]},${a[1]},${a[2]})`);
 const shade = (a, f) => a.map((v) => Math.max(0, Math.min(255, Math.round(v * f))));
@@ -687,6 +687,11 @@ window.renderFrame = function (st) {
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const pitch = Math.atan2(camY, dist) - (floorFrac - 0.5) * vfov;
   camera.rotation.set(-pitch, 0, 0);
+  if (st.cam_pos && st.cam_look) {          // free camera for establishing shots and fly-overs
+    camera.position.set(...st.cam_pos);
+    camera.lookAt(...st.cam_look);
+    if (scene.fog) { scene.fog.near = 60; scene.fog.far = 260; }
+  }
   camera.updateMatrixWorld();
   // key light follows the camera a little so shadows stay in frame
   key.position.set(camX + 8, 18, 14); key.target.position.set(camX, 0, 0);
