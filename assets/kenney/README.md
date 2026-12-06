@@ -1,0 +1,4 @@
+# Kenney kits (CC0)
+
+Free CC0 packs from kenney.nl, downloaded 2026-12-06: Fantasy Town Kit, Nature Kit, City Kit Suburban, Castle Kit, Platformer Kit, Furniture Kit, Holiday Kit, Survival Kit.
+GLB models (plus the texture files they reference) and each pack's License.txt only.
