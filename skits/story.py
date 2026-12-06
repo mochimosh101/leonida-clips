@@ -33,29 +33,29 @@ STORY = dict(
     beats=[
         dict(say="In this town, every new player has to buy one thing from Barry's shop before sunset.",
              scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5,
-             cast={"kevin": dict(x=-7.4, expr="happy", action="jump", act_at=0.6),
-                   "mia": dict(x=-10.6, z=-1.6, expr="neutral", turn=20)}),
+             cast={"kevin": dict(x=-7.1, expr="happy", action="jump", act_at=0.6),
+                   "mia": dict(x=-10.0, z=-1.6, expr="neutral", turn=20)}),
         dict(say="Kevin thought that was a dumb rule. So he skipped it.",
              scene="spawn", cam=(7.6, 0.92, -8.0), push=0.4,
              cast={"kevin": dict(x=-8.0, expr="smug", arms=4, action="shake", act_at=1.6)}),
         dict(say="He spent the whole day on the obby instead.",
              scene="obby", cam=(9.6, 0.86, 0.0),
-             cast={"kevin": dict(x=1.8, expr="happy", action="jump", act_at=0.5),
-                   "slayer": dict(x=-2.2, expr="angry", arms=6, turn=18)}),
+             cast={"kevin": dict(x=1.4, expr="happy", action="jump", act_at=0.5),
+                   "slayer": dict(x=-1.7, expr="angry", arms=6, turn=18)}),
         dict(say="Then the sun went down.",
              scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.6,
              cast={"kevin": dict(x=-8.3, expr="neutral", arms=0)}),
         dict(say="And every player in town slowly turned to look at him.",
-             scene="spawn", cam=(10.4, 0.86, -8.3), night=True, push=0.6,
+             scene="spawn", cam=(9.4, 0.86, -8.3), night=True, push=0.6,
              cast={"kevin": dict(x=-8.3, z=0.6, expr="shocked", arms=0, from_t=1.6, expr0="neutral"),
-                   "mia": dict(x=-10.7, z=-1.8, expr="neutral", turn=-30, turn_to=(26, 0.9)),
-                   "slayer": dict(x=-5.9, z=-1.8, expr="neutral", turn=30, turn_to=(-26, 1.3))}),
+                   "mia": dict(x=-10.4, z=-1.8, expr="neutral", turn=-30, turn_to=(26, 0.9)),
+                   "slayer": dict(x=-6.2, z=-1.8, expr="neutral", turn=30, turn_to=(-26, 1.3))}),
         dict(say="He sprinted to the shop. Barry was already waiting at the counter.",
              scene="shop", cam=SHOP, night=True,
              cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
         dict(say="Kevin asked what happens if you don't buy anything.",
-             scene="shop", cam=(7.4, 0.90, 1.6), night=True, push=0.5,
+             scene="shop", cam=(8.8, 0.88, 0.6), night=True, push=0.5,
              cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="sad", arms=0, turn=-22)}),
         dict(say="Nobody knows, Kevin. Nobody has ever been that cheap.", voice="barry",
@@ -66,7 +66,7 @@ STORY = dict(
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=10, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="happy", arms=0, turn=-22, nod=12, nod_at=1.2)}),
         dict(say="Barry still won't tell anyone what the rock does.",
-             scene="shop", cam=(5.6, 1.10, -1.0), night=True, push=0.8, end=True,
+             scene="shop", cam=(5.6, 1.10, -1.0), night=True, push=1.4, end=True,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="smug", arms=0, turn=-14, turn_to=(14, 1.2))}),
     ],
 )
@@ -90,7 +90,7 @@ def voice_beats(work):
             words = [(k * 0.34, (k + 1) * 0.34, w) for k, w in enumerate(toks)]
             dur, mp3 = len(toks) * 0.34, None
         lead = 0.35 if i == 0 else 0.1
-        end = t + lead + dur + PAD + (0.9 if b.get("end") else 0.0)
+        end = t + lead + dur + PAD + (1.6 if b.get("end") else 0.0)
         toks = b["say"].split()
         if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
             words = [(a0, a1, tk) for (a0, a1, _), tk in zip(words, toks)]
@@ -226,7 +226,7 @@ def _grade(arr, night):
         g = a.mean(axis=2, keepdims=True)
         a = (a * 0.8 + g * 0.2)
         a = (a - 110) * 1.12 + 110
-        a = a * np.array([0.62, 0.72, 0.98]) + np.array([0, 4, 20])
+        a = a * np.array([0.7, 0.8, 1.04]) + np.array([6, 10, 26])
     else:
         a = (a - 128) * 1.05 + 130
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -279,7 +279,9 @@ def overlay(frame, t, beats, draw):
                stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
     tw = u - s["lead"]
-    chs = _chunks(s["words"])
+    total = beats[-1]["t"][1]
+    hook = s.get("end") and t > total - 1.5
+    chs = [] if hook else _chunks(s["words"])
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
@@ -307,11 +309,10 @@ def overlay(frame, t, beats, draw):
         f = draw.font(44)
         d.text((draw.SAFE_CX, CAP_Y - 92), "BARRY", font=f, anchor="mm", fill=(120, 200, 255),
                stroke_width=8, stroke_fill=(10, 10, 16))
-    total = beats[-1]["t"][1]
-    if s.get("end") and t > total - 1.6:                      # Part 2 hook
-        a = min(1.0, (t - (total - 1.6)) / 0.3)
-        f = draw.font(96)
-        d.text((draw.SAFE_CX, draw.SAFE_Y0 + 120), "PART 2?", font=f, anchor="mm",
+    if hook:                                                  # Part 2 hook gets its own moment
+        a = min(1.0, (t - (total - 1.5)) / 0.25)
+        f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))
+        d.text((draw.SAFE_CX, CAP_Y), "PART 2?", font=f, anchor="mm",
                fill=(255, 214, 60, int(255 * a)), stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     for b in beats[1:]:                                        # quick dip on every cut into night
         if b.get("night") and not _beat_at(beats, b["t"][0] - 0.01).get("night") and 0 <= t - b["t"][0] < 0.5:
