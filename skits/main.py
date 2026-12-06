@@ -589,6 +589,12 @@ def main() -> int:
     path = os.path.join(ROOT, cfg.get("skit_state_file", "state/roblox-skits.json"))
     state = load_state(path)
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    # hand-picked trend episodes (skits/priority_episodes.json) jump the queue once, unless already used
+    pri = os.path.join(ROOT, "skits", "priority_episodes.json")
+    if os.path.exists(pri):
+        seen = {e.get("title") for k in ("posted", "queue", "rejected") for e in state.get(k, [])}
+        fresh = [e for e in json.load(open(pri)) if e["title"] not in seen and not any(e["title"] in str(p.get("title", "")) for p in state.get("posted", []))]
+        state["queue"] = fresh + state.get("queue", [])
     # Mochi 2026-12-03: a rejection must never leave the slot empty. If the reviewer blocks an episode it is set
     # aside and the next one (or a freshly written batch) is made and reviewed, until one passes.
     posted, tries = 0, 0
