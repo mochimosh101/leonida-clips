@@ -1,0 +1,16 @@
+name: Pronunciation test (temporary)
+on:
+  push:
+    branches: [claude/pron-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q edge-tts "faster-whisper>=1.0" "av>=15,<17"
+      - run: python scripts/pron_test.py
