@@ -29,7 +29,7 @@ VOICES = {
 
 SHOP = (9.4, 0.80, 0.6)
 STORY = dict(
-    title="In THIS town...",
+    title="PART 1",
     beats=[
         dict(say="In this town, every new player has to buy one thing from Barry's shop before sunset.",
              scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5,
@@ -48,21 +48,21 @@ STORY = dict(
         dict(say="And every player in town slowly turned to look at him.",
              scene="spawn", cam=(10.4, 0.86, -8.3), night=True, push=0.6,
              cast={"kevin": dict(x=-8.3, z=0.6, expr="shocked", arms=0, from_t=1.6, expr0="neutral"),
-                   "mia": dict(x=-11.9, z=-1.8, expr="neutral", turn=-30, turn_to=(26, 0.9)),
-                   "slayer": dict(x=-4.7, z=-1.8, expr="neutral", turn=30, turn_to=(-26, 1.3))}),
+                   "mia": dict(x=-10.7, z=-1.8, expr="neutral", turn=-30, turn_to=(26, 0.9)),
+                   "slayer": dict(x=-5.9, z=-1.8, expr="neutral", turn=30, turn_to=(-26, 1.3))}),
         dict(say="He sprinted to the shop. Barry was already waiting at the counter.",
              scene="shop", cam=SHOP, night=True,
              cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
         dict(say="Kevin asked what happens if you don't buy anything.",
-             scene="shop", cam=SHOP, night=True,
+             scene="shop", cam=(7.4, 0.90, 1.6), night=True, push=0.5,
              cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="sad", arms=0, turn=-22)}),
         dict(say="Nobody knows, Kevin. Nobody has ever been that cheap.", voice="barry",
              scene="shop", cam=(5.6, 1.10, -1.0), night=True, push=0.6,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="smug", arms=0, turn=10)}),
         dict(say="So Kevin bought a rock. For one robux.",
-             scene="shop", cam=SHOP, night=True,
+             scene="shop", cam=(10.2, 0.80, 0.6), night=True, push=0.9,
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=10, turn=16),
                    "kevin": dict(x=2.9, z=-0.9, expr="happy", arms=0, turn=-22, nod=12, nod_at=1.2)}),
         dict(say="Barry still won't tell anyone what the rock does.",
@@ -91,6 +91,9 @@ def voice_beats(work):
             dur, mp3 = len(toks) * 0.34, None
         lead = 0.35 if i == 0 else 0.1
         end = t + lead + dur + PAD + (0.9 if b.get("end") else 0.0)
+        toks = b["say"].split()
+        if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
+            words = [(a0, a1, tk) for (a0, a1, _), tk in zip(words, toks)]
         out.append({**b, "t": (t, end), "lead": lead, "words": words, "mp3": mp3})
         t = end
     return out
@@ -221,7 +224,9 @@ def _grade(arr, night):
     a = arr.astype(np.float32)
     if night:
         g = a.mean(axis=2, keepdims=True)
-        a = (a * 0.6 + g * 0.4) * np.array([0.52, 0.6, 0.86]) + np.array([4, 8, 26])
+        a = (a * 0.8 + g * 0.2)
+        a = (a - 110) * 1.12 + 110
+        a = a * np.array([0.62, 0.72, 0.98]) + np.array([0, 4, 20])
     else:
         a = (a - 128) * 1.05 + 130
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -255,7 +260,7 @@ def _chunks(words, n=3):
     return out
 
 
-CAP_Y = 760
+CAP_Y = 620
 
 
 def overlay(frame, t, beats, draw):
@@ -274,8 +279,10 @@ def overlay(frame, t, beats, draw):
                stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
     tw = u - s["lead"]
-    for ch in _chunks(s["words"]):
-        if ch[0][0] - 0.05 <= tw < (ch[-1][1] + 0.35):
+    chs = _chunks(s["words"])
+    for ci, ch in enumerate(chs):
+        nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
+        if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
             f = draw.font(76)
             txt = [w[2].upper() for w in ch]
             gap = d.textlength(" ", font=f)

@@ -413,7 +413,7 @@ function buildSet(name) {
     const steps = [[-7, 3, -12, [70, 160, 240]], [0, 6, -18, [250, 200, 40]], [7, 9, -24, [120, 204, 80]], [12, 12, -30, [180, 100, 230]], [-12, 5, -20, [250, 140, 40]]];
     for (const [x, y, z, col] of steps) { const b = block(4, 0.9, 4, col, 0.15); b.position.set(x, y, z); g.add(b); }
     const kill = block(3, 0.5, 3, [255, 40, 40], 0.1, { emissive: [255, 30, 30], ei: 0.6 }); kill.position.set(-3, 1.5, -8); g.add(kill);
-    g.add(cloud(-10, 20, -40, 2), cloud(12, 24, -50, 2.5), cloud(2, 28, -60, 2));
+    for (const cl of [cloud(-10, 20, -40, 2), cloud(12, 24, -50, 2.5), cloud(2, 28, -60, 2)]) { cl.name = "opt_prop"; g.add(cl); }
     fog = new THREE.Fog(0xcfe6ff, 40, 120);
   } else if (name === "spawn") {
     bg = skyTex([110, 182, 255], [210, 236, 255]);
