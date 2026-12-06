@@ -7,6 +7,17 @@ import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
 import { WORLDS, loadKit } from "./worlds.js";
+import { GLTFLoader } from "./GLTFLoader.js";
+
+// Models we build from code in Blender (skits/blender/build_*.py -> assets/blender/*.glb). Missing file = old set.
+const BLENDER = {};
+function loadBlender() {
+  const ld = new GLTFLoader();
+  return Promise.all(["shop"].map((n) => ld.loadAsync(`blender/${n}.glb`).then((g) => {
+    g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    BLENDER[n] = g.scene;
+  }).catch(() => {})));
+}
 import { buildAvatar, AVATARS, extraSpec } from "./avatars.js";
 import { EffectComposer } from "./pp/EffectComposer.js";
 import { RenderPass } from "./pp/RenderPass.js";
@@ -422,6 +433,7 @@ function buildSet(name) {
   let fog = null;
   if (name === "shop") {
     bg = null;
+    if (BLENDER.shop) { g.add(BLENDER.shop.clone(true)); } else {
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshStandardMaterial({ map: (() => { const t = plankTex([196, 148, 100]); t.repeat.set(6, 3); return t; })(), roughness: 0.8 }));
     wall.position.set(0, 15, -7); wall.receiveShadow = true; g.add(wall);
     g.add(Object.assign(ground((() => plankTex([150, 104, 64], true))(), 10), {}));
@@ -446,6 +458,7 @@ function buildSet(name) {
     }
     const counter = block(18, 2.6, 2.2, [150, 100, 60], 0.12); counter.position.set(0, 1.3, -3.4); g.add(counter);
     const ctop = block(18.4, 0.3, 2.5, [184, 130, 84], 0.08); ctop.position.set(0, 2.72, -3.4); g.add(ctop);
+    }
     const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); sign.name = "shop_sign"; g.add(sign);
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
     // wrapped gifts on the counter (shown only when a frame asks for them, e.g. the giveaway end card)
@@ -813,7 +826,7 @@ window.setSize = function (w, h) {
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   window.__W = w; window.__H = h;
 };
-Promise.all([loadStudio(), ...Object.values(WORLDS).map((w) => loadKit(w.parts))]).finally(() => { window.ready = true; });
+Promise.all([loadStudio(), loadBlender(), ...Object.values(WORLDS).map((w) => loadKit(w.parts))]).finally(() => { window.ready = true; });
 // Export one posed frame as GLB + camera, for offline renderers (Blender test, skits/blender/).
 window.exportGLB = async function (st) {
   window.renderFrame(st);

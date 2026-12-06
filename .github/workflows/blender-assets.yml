@@ -1,0 +1,41 @@
+name: Blender assets
+# Builds our own 3D models from code in Blender (skits/blender/build_*.py) and commits the GLBs to assets/blender/.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/blender-*"]
+    paths: ["skits/blender/build_*.py", ".github/workflows/blender-assets.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender 4.2 LTS
+        run: |
+          F=Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          for u in https://download.blender.org/release/$F https://mirrors.dotsrc.org/blender/blender-release/$F https://ftp.halifax.rwth-aachen.de/blender/release/$F https://mirror.clarkson.edu/blender/release/$F; do
+            for try in 1 2; do
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o b.tar.xz "$u" && xz -t b.tar.xz && break 2
+              echo "download failed: $u"; sleep 10
+            done
+          done
+          tar xf b.tar.xz
+          mv blender-4.2.3-linux-x64 /opt/blender
+          sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
+      - name: Build models
+        run: |
+          mkdir -p assets/blender
+          for f in skits/blender/build_*.py; do
+            n=$(basename $f .py); n=${n#build_}
+            /opt/blender/blender -b -P $f -- assets/blender/$n.glb 2>&1 | grep -E "BUILT|Error|Traceback|line [0-9]" || true
+            test -s assets/blender/$n.glb
+          done
+      - name: Commit models
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/blender
+          git diff --cached --quiet && exit 0
+          git commit -qm "Build Blender models [skip ci]" && git push origin HEAD:${GITHUB_REF_NAME}
