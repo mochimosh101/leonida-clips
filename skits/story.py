@@ -18,7 +18,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
-WORLDS = {"spawn": "town"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
+WORLDS = {"spawn": "town", "obby": "sky"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
 ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
 PAD = 0.45            # breath after each line

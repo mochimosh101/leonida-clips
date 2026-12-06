@@ -109,4 +109,68 @@ export function buildTown() {
   return g;
 }
 
-export const WORLDS = { town: { parts: TOWN_PARTS, build: buildTown } };
+// ---------- sky: floating grass islands above the clouds, an obby trail of platforms ----------
+const PK = (n) => `platformer-kit/${n}`;
+export const SKY_PARTS = ["block-grass-large-tall", "block-grass-large", "block-grass-low-large", "block-grass-low",
+  "block-grass-low-hexagon", "block-grass-hexagon", "flag", "coin-gold", "tree", "tree-pine", "flowers", "flowers-tall",
+  "mushrooms", "rocks", "fence-rope", "sign", "chest", "star", "spring", "platform", "ladder-long"].map(PK);
+
+function cloudPuff(g, x, y, z, s, rnd) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xeaf2ff, emissiveIntensity: 0.35 });
+  const c = new THREE.Group();
+  for (let i = 0; i < 6; i++) {
+    const r = s * (0.5 + rnd(i) * 0.6);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m);
+    b.scale.y = 0.55;
+    b.position.set((rnd(i + 9) - 0.5) * s * 2.4, (rnd(i + 3) - 0.3) * s * 0.4, (rnd(i + 5) - 0.5) * s * 1.2);
+    c.add(b);
+  }
+  c.position.set(x, y, z);
+  g.add(c);
+}
+
+function island(g, x, y, z, w, d, seed, dress = true) {
+  // w x d grid of 2x2 blocks (kit units) scaled by K, grass top at y, rocky underside tapering down
+  const K = 5, rnd = (k) => (Math.sin(seed * 57.3 + k * 11.7) + 1) / 2;
+  for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) {
+    const bx = x + (i - (w - 1) / 2) * 2.08 * K, bz = z + (j - (d - 1) / 2) * 2.08 * K;
+    put(g, PK("block-grass-large-tall"), bx, y - 2 * K, bz, 0, K);
+    const edge = i === 0 || j === 0 || i === w - 1 || j === d - 1;
+    if (!edge || rnd(i * 7 + j) > 0.5) put(g, PK("block-grass-large-tall"), bx, y - 4 * K, bz, 0, K * 0.85);
+    if (!edge && w > 2 && d > 2) put(g, PK("block-grass-large-tall"), bx, y - 6 * K, bz, 0, K * 0.6);
+  }
+  if (!dress) return;
+  for (let k = 0; k < w * d; k++) {
+    const px = x + (rnd(k + 20) - 0.5) * w * 2 * K * 0.9, pz = z + (rnd(k + 40) - 0.5) * d * 2 * K * 0.9;
+    const n = ["tree", "tree-pine", "flowers", "flowers-tall", "mushrooms", "rocks"][Math.floor(rnd(k + 60) * 6)];
+    if ((Math.abs(px - x) < 10 && Math.abs(pz - z) < 9) || pz > z + 2) continue;   // keep the stage and camera side clear
+    put(g, PK(n), px, y, pz, rnd(k) * 6, n.startsWith("tree") ? K * 1.6 : K * 1.2);
+  }
+}
+
+export function buildSky() {
+  const g = new THREE.Group();
+  const rnd = (k) => (Math.sin(k * 12.9898) * 43758.5453) % 1 + (Math.sin(k * 12.9898) * 43758.5453 < 0 ? 1 : 0);
+  island(g, 0, 0, -4, 4, 3, 1);                                    // the stage island
+  put(g, PK("flag"), 14, 0, -12, 0, 6); put(g, PK("sign"), -13, 0, -2, 0.4, 5); put(g, PK("chest"), -16, 0, -14, 0.3, 5);
+  // obby trail: platforms stepping up and away from the camera
+  for (let i = 0; i < 9; i++) {
+    const px = (i % 2 ? 10 : -6) + Math.sin(i) * 6, py = 2 + i * 3.2, pz = -30 - i * 16;
+    put(g, PK(i % 3 === 2 ? "block-grass-low-hexagon" : "block-grass-low-large"), px, py, pz, i * 0.4, 4);
+    if (i % 2 === 0) put(g, PK("coin-gold"), px, py + 3.5, pz, 0, 6);
+  }
+  island(g, 6, 34, -190, 3, 3, 7);                                  // finish island with a flag
+  put(g, PK("flag"), 6, 34, -190, 0, 9); put(g, PK("star"), 0, 40, -186, 0, 8);
+  // distant islands
+  for (const [ix, iy, iz, w, d, sd] of [[-90, 20, -120, 3, 2, 3], [100, 10, -140, 2, 3, 4], [-150, 40, -260, 4, 3, 5],
+    [160, 30, -280, 3, 3, 6], [-60, -10, -330, 2, 2, 8], [60, 55, -380, 3, 2, 9], [-200, 0, -60, 2, 2, 10], [210, 15, -70, 2, 2, 11]]) {
+    island(g, ix, iy, iz, w, d, sd);
+  }
+  // cloud sea below and a few puffs around
+  for (let k = 0; k < 70; k++) cloudPuff(g, (rnd(k) - 0.5) * 700, -48 - rnd(k + 1) * 14, 60 - rnd(k + 2) * 560, 22 + rnd(k + 3) * 18, (i) => rnd(k * 31 + i));
+  for (let k = 0; k < 10; k++) cloudPuff(g, (rnd(k + 300) - 0.5) * 400, 30 + rnd(k + 301) * 50, -100 - rnd(k + 302) * 300, 10 + rnd(k + 303) * 8, (i) => rnd(k * 17 + i));
+  g.userData.establish = { pos: [60, 60, 120], look: [0, 0, -40] };
+  return g;
+}
+
+export const WORLDS = { town: { parts: TOWN_PARTS, build: buildTown }, sky: { parts: SKY_PARTS, build: buildSky } };
