@@ -45,9 +45,9 @@ const INK = "#1c1a1e";
 // body types: proportions in studs
 const BODY = {
   classic: { legH: 2.0, legW: 0.92, hipX: 0.5, torsoW: 1.95, torsoH: 2.0, torsoD: 1.0, waistW: 1.95, armW: 0.88, armL: 1.95, headS: 1.42 },
-  slender: { legH: 2.25, legW: 0.74, hipX: 0.41, torsoW: 1.66, torsoH: 1.9, torsoD: 0.86, waistW: 1.42, armW: 0.66, armL: 2.0, headS: 1.36 },
-  sturdy: { legH: 1.85, legW: 0.98, hipX: 0.54, torsoW: 2.2, torsoH: 2.05, torsoD: 1.22, waistW: 2.25, armW: 0.92, armL: 1.85, headS: 1.46 },
-  athletic: { legH: 2.15, legW: 0.82, hipX: 0.45, torsoW: 2.05, torsoH: 2.0, torsoD: 0.98, waistW: 1.6, armW: 0.8, armL: 2.0, headS: 1.38 },
+  slender: { legH: 2.6, legW: 0.62, hipX: 0.36, torsoW: 1.5, torsoH: 1.95, torsoD: 0.8, waistW: 1.22, armW: 0.56, armL: 2.25, headS: 1.3 },
+  sturdy: { legH: 2.1, legW: 0.92, hipX: 0.52, torsoW: 2.1, torsoH: 2.1, torsoD: 1.18, waistW: 2.15, armW: 0.82, armL: 2.0, headS: 1.36 },
+  athletic: { legH: 2.5, legW: 0.72, hipX: 0.42, torsoW: 1.95, torsoH: 2.05, torsoD: 0.92, waistW: 1.42, armW: 0.7, armL: 2.2, headS: 1.3 },
 };
 
 // the cast: body, skin and an outfit description
@@ -239,4 +239,24 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor };
   t.v2 = true;
   return t;
+}
+
+// Background extras: random townsfolk from the same parts, so sets feel lived-in (big story channels
+// always have a crowd). Deterministic per index so the same extra keeps the same outfit every frame.
+export function extraSpec(i) {
+  let s = (i + 1) * 2654435761 >>> 0;
+  const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const skins = [[245, 205, 48], [240, 196, 158], [206, 150, 110], [150, 102, 70], [252, 220, 196], [120, 80, 56]];
+  const cols = [[220, 64, 64], [64, 128, 230], [60, 170, 100], [250, 190, 60], [150, 90, 200], [240, 240, 244], [40, 40, 50], [255, 140, 180], [80, 200, 210]];
+  const body = pick(["classic", "slender", "athletic", "sturdy", "slender"]);
+  const spec = { body, skin: pick(skins), shirt: pick(cols), pants: pick([[50, 60, 90], [40, 40, 48], [90, 70, 50], [70, 120, 200], ...cols]),
+                 shoes: pick([[240, 240, 244], [40, 40, 46], [200, 60, 60]]), sleeves: pick(["short", "long", "long"]), face: {} };
+  spec.soles = [240, 240, 244];
+  const hs = pick(["swept", "long", "spiky", "curly", "bun", "none"]);
+  spec.hair = { style: hs, color: pick([[40, 30, 26], [120, 84, 52], [230, 200, 120], [200, 80, 40], [255, 120, 180], [90, 140, 240]]) };
+  if (hs === "none" || r() < 0.25) spec.hat = { style: pick(["cap", "beanie"]), color: pick(cols), back: r() < 0.5 };
+  if (r() < 0.3) spec.hoodie = { color: pick(cols), up: false };
+  if (body === "slender" && r() < 0.4) spec.skirt = true;
+  return spec;
 }

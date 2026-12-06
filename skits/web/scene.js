@@ -7,7 +7,14 @@ import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
 import { WORLDS, loadKit } from "./worlds.js";
-import { buildAvatar, AVATARS } from "./avatars.js";
+import { buildAvatar, AVATARS, extraSpec } from "./avatars.js";
+import { EffectComposer } from "./pp/EffectComposer.js";
+import { RenderPass } from "./pp/RenderPass.js";
+import { ShaderPass } from "./pp/ShaderPass.js";
+import { UnrealBloomPass } from "./pp/UnrealBloomPass.js";
+import { BokehPass } from "./pp/BokehPass.js";
+import { OutputPass } from "./pp/OutputPass.js";
+import { GTAOPass } from "./pp/GTAOPass.js";
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -22,6 +29,40 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
+
+// Cinematic post: ambient occlusion, soft bloom, depth-of-field on the background, gentle grade + vignette.
+// Frames opt in with st.cine (stories/skits); transparent host overlays keep the plain renderer.
+window.__nograde = location.search.includes("nograde");
+const GRADE = {
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.08 }, contrast: { value: 1.06 }, vig: { value: 0.2 },
+    warm: { value: new THREE.Vector3(1.03, 1.0, 0.96) } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, contrast, vig; uniform vec3 warm; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 col = c.rgb * warm;
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = mix(vec3(l), col, sat);
+      col = (col - 0.5) * contrast + 0.5;
+      vec2 d = (vUv - 0.5) * vec2(0.9, 1.0); col *= 1.0 - vig * smoothstep(0.42, 0.95, length(d));
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a); }`,
+};
+let cine = null;
+function cinePipeline(w, h) {
+  const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
+  const comp = new EffectComposer(renderer, rt);
+  comp.setPixelRatio(1); comp.setSize(w, h);
+  comp.addPass(new RenderPass(scene, camera));
+  const ao = new GTAOPass(scene, camera, w, h);
+  ao.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.6, thickness: 0.6, scale: 1.0, samples: 12 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+  ao.blendIntensity = 0.5;
+  comp.addPass(ao);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.22, 0.4, 1.35);
+  if (!location.search.includes("nobloom")) comp.addPass(bloom);
+  const dof = new BokehPass(scene, camera, { focus: 30, aperture: 0.00012, maxblur: 0.006 });
+  comp.addPass(dof);
+  comp.addPass(new OutputPass());
+  if (!window.__nograde) comp.addPass(new ShaderPass(GRADE));
+  return { comp, ao, bloom, dof, w, h };
+}
 
 const rgb = (a) => new THREE.Color(`rgb(${a[0]},${a[1]},${a[2]})`);
 const shade = (a, f) => a.map((v) => Math.max(0, Math.min(255, Math.round(v * f))));
@@ -732,9 +773,39 @@ window.renderFrame = function (st) {
     const CW = window.__W || W, CH = window.__H || H;
     anchors[ch.id] = { x: Math.round((top.x + 1) / 2 * CW), top: Math.round((1 - top.y) / 2 * CH), feet: Math.round((1 - feet.y) / 2 * CH) };
   }
+  // background extras strolling across the back of the set (st.extras = count, st.t = seconds)
+  const nx = st.cam_pos ? 0 : (st.extras || 0), tt = st.t || 0;
+  for (let i = 0; i < nx; i++) {
+    const k = "extra|" + i;
+    if (toys[k] === undefined) toys[k] = buildAvatar(new Toy("barry"), "extra", extraSpec(i));
+    const t = toys[k]; if (!t.root.parent) scene.add(t.root); seen.add(k);
+    const dir = i % 2 ? 1 : -1, sp = 1.1 + (i % 3) * 0.35, span = 34;
+    const x = camX + ((((i * 7.3 + dir * sp * tt) % span) + span) % span) - span / 2;
+    const z = -9 - (i % 4) * 2.2 - (i % 3) * 0.7;
+    t.root.scale.setScalar(1); t.root.position.set(x, 0, z);
+    const ph = tt * sp * 3.2 + i;
+    t.pose({ leg: 24 * Math.sin(ph), arm_l: 10 - 18 * Math.sin(ph), arm_r: 10 + 18 * Math.sin(ph), turn: dir * 90, expr: "happy",
+             blink: ((tt * 1.3 + i) % 4) < 0.12, look: 0 });
+  }
   for (const id in toys) if (!seen.has(id) && toys[id].root.parent) scene.remove(toys[id].root);
   if (st.transparent) { scene.background = null; renderer.setClearColor(0x000000, 0); }
-  renderer.render(scene, camera);
+  if (st.cine && !st.transparent) {
+    const CW = window.__W || W, CH = window.__H || H;
+    if (!cine || cine.w !== CW || cine.h !== CH) cine = cinePipeline(CW, CH);
+    const free = st.cam_pos && st.cam_look;
+    const focus = free ? Math.hypot(st.cam_pos[0] - st.cam_look[0], st.cam_pos[1] - st.cam_look[1], st.cam_pos[2] - st.cam_look[2])
+      : camera.position.distanceTo(new THREE.Vector3(camX, 3, 0));
+    cine.dof.enabled = !free && st.dof !== false;
+    cine.dof.uniforms.focus.value = focus;
+    cine.dof.uniforms.aperture.value = (st.dof_ap ?? 0.00012) * (14 / Math.max(6, fw));
+    cine.ao.enabled = st.ao === true;      // opt-in: GTAO leaves a box artifact behind some poses (2026-12-06)
+    const tm = renderer.toneMapping, ex = renderer.toneMappingExposure;
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.3;   // keeps sky blue + saturated
+    cine.comp.render();
+    renderer.toneMapping = tm; renderer.toneMappingExposure = ex;
+  } else {
+    renderer.render(scene, camera);
+  }
   const url = renderer.domElement.toDataURL(st.transparent ? "image/png" : "image/jpeg", 0.93);
   return { img: url.slice(url.indexOf(",") + 1), anchors };
 };
@@ -743,3 +814,17 @@ window.setSize = function (w, h) {
   window.__W = w; window.__H = h;
 };
 Promise.all([loadStudio(), ...Object.values(WORLDS).map((w) => loadKit(w.parts))]).finally(() => { window.ready = true; });
+// Export one posed frame as GLB + camera, for offline renderers (Blender test, skits/blender/).
+window.exportGLB = async function (st) {
+  window.renderFrame(st);
+  const { GLTFExporter } = await import("./GLTFExporter.js");
+  const root = new THREE.Group();
+  scene.traverse((o) => { if (o.isMesh && o.visible) { const c = o.clone(); o.updateWorldMatrix(true, false); c.matrixAutoUpdate = false; c.matrix.copy(o.matrixWorld); root.add(c); } });
+  root.updateMatrixWorld(true);
+  const glb = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true });
+  let bin = ""; const u8 = new Uint8Array(glb);
+  for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  const q = camera.quaternion;
+  return { glb: btoa(bin), cam: { pos: camera.position.toArray(), quat: [q.x, q.y, q.z, q.w], fov: camera.fov, aspect: camera.aspect },
+           sun: key.position.toArray() };
+};
