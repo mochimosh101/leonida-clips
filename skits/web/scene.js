@@ -399,7 +399,7 @@ function buildSet(name) {
     }
     const counter = block(18, 2.6, 2.2, [150, 100, 60], 0.12); counter.position.set(0, 1.3, -3.4); g.add(counter);
     const ctop = block(18.4, 0.3, 2.5, [184, 130, 84], 0.08); ctop.position.set(0, 2.72, -3.4); g.add(ctop);
-    const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); g.add(sign);
+    const sign = decal(7.0, 1.45, signTex("BARRY'S SHOP", [40, 118, 222], [255, 255, 255]), 0); sign.position.set(-1.2, 1.35, -2.29); sign.name = "shop_sign"; g.add(sign);
     const reg = block(1.6, 1.1, 1.1, [70, 70, 84], 0.12); reg.position.set(5.5, 3.4, -3.4); g.add(reg);
     const regs = block(1.3, 0.5, 0.1, [120, 230, 140], 0.04, { emissive: [80, 200, 110], ei: 0.6 }); regs.position.set(5.5, 3.6, -2.82); g.add(regs);
     const lamp = new THREE.PointLight(0xffd9a0, 60, 30, 1.6); lamp.position.set(0, 13, 2); g.add(lamp);
@@ -413,7 +413,7 @@ function buildSet(name) {
     const steps = [[-7, 3, -12, [70, 160, 240]], [0, 6, -18, [250, 200, 40]], [7, 9, -24, [120, 204, 80]], [12, 12, -30, [180, 100, 230]], [-12, 5, -20, [250, 140, 40]]];
     for (const [x, y, z, col] of steps) { const b = block(4, 0.9, 4, col, 0.15); b.position.set(x, y, z); g.add(b); }
     const kill = block(3, 0.5, 3, [255, 40, 40], 0.1, { emissive: [255, 30, 30], ei: 0.6 }); kill.position.set(-3, 1.5, -8); g.add(kill);
-    g.add(cloud(-10, 20, -40, 2), cloud(12, 24, -50, 2.5), cloud(2, 28, -60, 2));
+    for (const cl of [cloud(-10, 20, -40, 2), cloud(12, 24, -50, 2.5), cloud(2, 28, -60, 2)]) { cl.name = "opt_prop"; g.add(cl); }
     fog = new THREE.Fog(0xcfe6ff, 40, 120);
   } else if (name === "spawn") {
     bg = skyTex([110, 182, 255], [210, 236, 255]);
@@ -423,8 +423,8 @@ function buildSet(name) {
       for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? "#4b4b55" : "#e8e8ee"; c.fillRect(i * 32, j * 32, 32, 32); }
     }), 0); padTop.rotation.x = -Math.PI / 2; padTop.position.set(0, 0.51, -1); g.add(padTop);
     g.add(tree(-9, -8, 1.2), tree(10, -12, 1.5), tree(-15, -20, 1.6), tree(4, -26, 1.4));
-    const tower = block(4, 10, 4, [200, 200, 210], 0.2); tower.position.set(15, 5, -24); g.add(tower);
-    g.add(cloud(-12, 22, -50, 2.2), cloud(10, 26, -60, 2.6));
+    const tower = block(4, 10, 4, [200, 200, 210], 0.2); tower.position.set(15, 5, -24); tower.name = "opt_prop"; g.add(tower);
+    for (const cl of [cloud(-12, 22, -50, 2.2), cloud(10, 26, -60, 2.6)]) { cl.name = "opt_prop"; g.add(cl); }
     fog = new THREE.Fog(0xd2ecff, 40, 110);
   } else if (name === "trade") {
     bg = skyTex([255, 180, 130], [255, 228, 196]);
@@ -483,6 +483,8 @@ window.renderFrame = function (st) {
   const dist = baseW / frameWidthAt(1);
   cam.dist = dist;
   const fw = frameWidthAt(dist);
+  { const sg = scene.getObjectByName("shop_sign"); if (sg) sg.visible = !st.hide_sign; }
+  scene.traverse((o) => { if (o.name === "opt_prop") o.visible = !st.hide_props; });
   if (scene.fog) { scene.fog.near = dist + 18; scene.fog.far = dist + 95; }   // fog starts behind the cast at any zoom
   const pxu = (window.__W || W) / fw;                    // pixels per stud at the stage plane
   const camX = st.cam_x_st ?? ((st.focus_px ?? 540) - 540) / (W / fw);
