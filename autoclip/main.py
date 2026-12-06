@@ -174,6 +174,9 @@ def main() -> int:
             + yt.get("clip_credit", "Clip from {name} on Twitch:").format(name=clip.broadcaster_name)
             + f" https://twitch.tv/{clip.broadcaster_login}\n\n{yt['description_footer']}"
         )
+        from autoclip.outro import maybe_append, description_block
+        description += description_block(cfg)
+        variants = [(maybe_append(path, cfg), variant) for path, variant in variants]
         tags = list(dict.fromkeys(copy.tags + yt["base_tags"] + [clip.broadcaster_name]))
         for path, variant in variants:
             title = copy.title

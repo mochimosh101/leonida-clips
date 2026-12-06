@@ -1,8 +1,8 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-05T19:31:11Z",
-      "videos_scored": 60,
+      "updated": "2026-12-06T19:30:17Z",
+      "videos_scored": 62,
       "weights": {
         "caption_style": {
           "A": 0.333,
@@ -60,40 +60,40 @@
         },
         "title_style": {
           "count": 15,
-          "utility": 8
+          "utility": 10
         },
         "look": {
-          "clean": 10,
-          "sticker": 13
+          "clean": 11,
+          "sticker": 14
         }
       },
       "lessons": []
     },
     "es": {
-      "updated": "2026-12-05T19:31:12Z",
-      "videos_scored": 58,
+      "updated": "2026-12-06T19:30:18Z",
+      "videos_scored": 61,
       "weights": {
         "caption_style": {
-          "A": 0.469,
-          "B": 0.122,
-          "C": 0.408
+          "A": 0.519,
+          "B": 0.126,
+          "C": 0.355
         },
         "hook_style": {
-          "H1": 0.185,
-          "H2": 0.253,
-          "H3": 0.22,
-          "H4": 0.046,
-          "H5": 0.046,
-          "H6": 0.204,
-          "H7": 0.046
+          "H1": 0.161,
+          "H2": 0.251,
+          "H3": 0.243,
+          "H4": 0.044,
+          "H5": 0.044,
+          "H6": 0.213,
+          "H7": 0.044
         },
         "verdict_style": {
-          "V1": 0.083,
-          "V2": 0.09,
-          "V3": 0.129,
-          "V4": 0.166,
-          "V5": 0.338,
-          "V6": 0.193
+          "V1": 0.086,
+          "V2": 0.094,
+          "V3": 0.145,
+          "V4": 0.197,
+          "V5": 0.35,
+          "V6": 0.128
         },
         "title_style": {
           "count": 0.5,
@@ -106,14 +106,14 @@
       },
       "tested": {
         "caption_style": {
-          "A": 29,
+          "A": 31,
           "B": 9,
-          "C": 20
+          "C": 21
         },
         "hook_style": {
-          "H1": 19,
+          "H1": 21,
           "H2": 4,
-          "H3": 24,
+          "H3": 25,
           "H4": 1,
           "H5": 1,
           "H6": 8,
@@ -125,7 +125,7 @@
           "V3": 17,
           "V4": 23,
           "V5": 1,
-          "V6": 6
+          "V6": 9
         },
         "title_style": {
           "count": 0,
@@ -137,38 +137,38 @@
         }
       },
       "lessons": [
-        "Hook must pose a clear stake or question with a concrete object: coche abierto, bóveda, 10 mil pavos, abrazo sospechoso. Avoid pure description hooks (taxi, NPC posando, deportivo).",
-        "Prioritize IlloJuan and Staryuuki clips; Rubius only with a clear challenge. Deprioritize AuronPlay, DjMaRiiO and Juansguarnizo.",
-        "End the hook with a tease: '¿Lo logra?', 'Adivina quién se cuela', '¿Romance o negocio?'. Make viewers predict the outcome.",
-        "Titles: streamer name plus one intriguing object or situation ('la bóveda imposible', 'el abrazo más sospechoso'). Avoid quotes, meta jokes or vague 'no aprende' framing.",
-        "Prefer V4 prediction or V6 contrarian verdicts tied to the hook's stake. Avoid V1 scores. Use caption A or C, never B."
+        "Prioritize IlloJuan and Staryuuki clips; deprioritize AuronPlay, DjMaRiiO, Roier and Juansguarnizo unless the stake is huge.",
+        "Hook must name a concrete stake: money amount, a vault, a stolen car, the boss's truck. Avoid pure-vibe hooks like posing NPCs or music.",
+        "Winning hooks set up a tension or question ('¿Romance o negocio?', '¿Qué podría salir mal?'); losing hooks just describe action sequentially.",
+        "Prefer V4 predictions tied to a consequence for someone (insurance, appraisal, checkpoint retries); use V3 advice only when it echoes the hook's stake.",
+        "Use caption style A by default; avoid B. Schedule at 10 AM, 7 AM or 6 PM PT; avoid 12 PM."
       ]
     },
     "roblox": {
-      "updated": "2026-12-05T19:31:21Z",
-      "videos_scored": 5,
+      "updated": "2026-12-06T19:30:27Z",
+      "videos_scored": 7,
       "weights": {
         "caption_style": {
-          "A": 0.234,
-          "B": 0.235,
-          "C": 0.53
+          "A": 0.369,
+          "B": 0.206,
+          "C": 0.424
         },
         "hook_style": {
-          "H1": 0.176,
-          "H2": 0.157,
-          "H3": 0.199,
-          "H4": 0.157,
-          "H5": 0.072,
-          "H6": 0.08,
-          "H7": 0.157
+          "H1": 0.167,
+          "H2": 0.15,
+          "H3": 0.171,
+          "H4": 0.15,
+          "H5": 0.136,
+          "H6": 0.077,
+          "H7": 0.15
         },
         "verdict_style": {
-          "V1": 0.191,
-          "V2": 0.12,
-          "V3": 0.191,
-          "V4": 0.116,
-          "V5": 0.191,
-          "V6": 0.191
+          "V1": 0.175,
+          "V2": 0.111,
+          "V3": 0.179,
+          "V4": 0.185,
+          "V5": 0.175,
+          "V6": 0.175
         },
         "title_style": {
           "count": 0.5,
@@ -181,14 +181,14 @@
       },
       "tested": {
         "caption_style": {
-          "A": 2,
+          "A": 4,
           "B": 2,
           "C": 1
         },
         "hook_style": {
           "H1": 2,
           "H2": 0,
-          "H3": 1,
+          "H3": 3,
           "H4": 0,
           "H5": 1,
           "H6": 1,
@@ -197,7 +197,7 @@
         "verdict_style": {
           "V1": 1,
           "V2": 2,
-          "V3": 0,
+          "V3": 2,
           "V4": 2,
           "V5": 0,
           "V6": 0
@@ -211,7 +211,13 @@
           "sticker": 0
         }
       },
-      "lessons": []
+      "lessons": [
+        "Name the streamer first, then a clear conflict or reversal in hook two (e.g. 'nailed it. Then the scoreboard disagreed.').",
+        "Prefer CaseOh and KreekCraft clips; avoid xQc and podcast or debate clips, which flopped at 0.16x typical.",
+        "Titles should name the streamer, a concrete action or stake, and the game (e.g. 'Make That Sound'); avoid vague topics like 'Gets Grilled on a Podcast'.",
+        "Favour prediction (V4) or game-tip (V3) verdicts tied to the clip's exact moment; use fewer generic brick-rating verdicts with 'In 2009' nostalgia.",
+        "Avoid flat hooks ending in 'Bold.' or 'Bold choice.'; end the hook on an open question or an unresolved conflict instead."
+      ]
     }
   }
 }
