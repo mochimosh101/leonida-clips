@@ -32,7 +32,7 @@ async function renderChunk(idx, from, to, outFile) {
   await page.route("http://skit.local/**", async (route) => {
     const name = new URL(route.request().url()).pathname.slice(1);
     if (name === "font.ttf") return font ? route.fulfill({ path: font, contentType: "font/ttf" }) : route.fulfill({ status: 404 });
-    const f = /^(studio|kenney)\//.test(name) ? path.join(web, "..", "..", "assets", name) : path.join(web, name);
+    const f = /^(studio|kenney|blender)\//.test(name) ? path.join(web, "..", "..", "assets", name) : path.join(web, name);
     if (!fs.existsSync(f)) return route.fulfill({ status: 404 });
     const type = name.endsWith(".js") ? "text/javascript" : name.endsWith(".html") ? "text/html" : name.endsWith(".png") ? "image/png"
       : name.endsWith(".json") ? "application/json" : /\.(obj|mtl)$/.test(name) ? "text/plain" : "application/octet-stream";

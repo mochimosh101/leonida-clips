@@ -15,8 +15,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Blender 4.2 LTS
         run: |
-          curl -sSL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
-          tar xf b.tar.xz && mv blender-4.2.3-linux-x64 /opt/blender
+          F=Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          for u in https://download.blender.org/release/$F https://mirrors.dotsrc.org/blender/blender-release/$F https://ftp.halifax.rwth-aachen.de/blender/release/$F https://mirror.clarkson.edu/blender/release/$F; do
+            for try in 1 2; do
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o b.tar.xz "$u" && xz -t b.tar.xz && break 2
+              echo "download failed: $u"; sleep 10
+            done
+          done
+          tar xf b.tar.xz
+          mv blender-4.2.3-linux-x64 /opt/blender
           sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
       - name: Build models
         run: |
