@@ -69,7 +69,8 @@ function decal(w, h, tex, z = 0) {
 const CAST = {
   barry: { skin: [247, 205, 160], shirt: [236, 236, 240], pants: [62, 64, 78], shoes: [40, 34, 32], hair: [112, 76, 46],
            apron: [40, 118, 222], glasses: true, moustache: true },
-  kevin: { skin: [245, 205, 48], shirt: [30, 110, 220], pants: [72, 172, 62], shoes: [72, 172, 62], hair: null, bald: true },
+  kevin: { skin: [245, 205, 48], shirt: [30, 110, 220], pants: [72, 172, 62], shoes: [72, 172, 62], hair: null, bald: true,
+           arms: [245, 205, 48] },
   slayer: { skin: [206, 150, 110], shirt: [30, 30, 38], pants: [24, 24, 30], shoes: [200, 30, 40], hair: [22, 22, 26],
             shades: true, hood: [44, 44, 56] },
   mia: { skin: [240, 196, 170], shirt: [255, 116, 178], pants: [92, 62, 146], shoes: [255, 255, 255], hair: [255, 92, 162],
@@ -474,6 +475,30 @@ function studioMat(m) {
   return new THREE.MeshStandardMaterial({ color: col, map: m.map || null, roughness: 0.62, metalness: 0.0,
     alphaTest: m.map ? 0.5 : 0, side: THREE.FrontSide });
 }
+const _avgCache = new Map();
+function avgColor(m) {
+  // flat sRGB colour [r,g,b] 0-255: the material colour times the average of its texture (if any)
+  const base = m.color ? m.color.clone() : new THREE.Color(1, 1, 1);   // already converted back to sRGB values
+  let f = [1, 1, 1];
+  const img = m.map && m.map.image;
+  if (img && img.width) {
+    if (!_avgCache.has(img)) {
+      const c = document.createElement("canvas"); c.width = c.height = 16;
+      const g = c.getContext("2d"); g.drawImage(img, 0, 0, 16, 16);
+      const d = g.getImageData(0, 0, 16, 16).data; let r = 0, gg = 0, b = 0, a = 0;
+      for (let i = 0; i < d.length; i += 4) { const w = d[i + 3] / 255; r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; a += w; }
+      _avgCache.set(img, a ? [r / a / 255, gg / a / 255, b / a / 255] : [1, 1, 1]);
+    }
+    f = _avgCache.get(img);
+  }
+  return [base.r * f[0], base.g * f[1], base.b * f[2]].map((v) => Math.round(Math.min(1, v) * 255));
+}
+async function waitMaps(obj) {
+  const imgs = [];
+  obj.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.map && m.map.image === undefined) imgs.push(m.map); });
+  const t0 = Date.now();
+  while (imgs.some((t) => !t.image || !t.image.width) && Date.now() - t0 < 15000) await new Promise((r) => setTimeout(r, 50));
+}
 async function loadStudioObj(dir) {
   const base = `studio/${dir}/`;
   const mtl = await new MTLLoader().setPath(base).loadAsync(`${dir}.mtl`);
@@ -498,7 +523,16 @@ async function loadStudio() {
     try { STUDIO.sets[name] = await loadStudioObj(d.dir); } catch (e) { console.error("studio set", name, e.message); }
   }
   for (const id of Object.keys(STUDIO_CHARS)) {
-    try { STUDIO.chars[id] = await loadStudioObj(id); } catch (e) { console.error("studio char", id, e.message); }
+    try {
+      const obj = await loadStudioObj(id);            // accessories we built from our own parts
+      const rig = await (await fetch(`studio/${id}/rig.json`)).json();   // R15 part boxes (sizes only)
+      for (const [name, b] of Object.entries(rig)) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(b[3] - b[0], b[4] - b[1], b[5] - b[2])
+          .translate((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2), plastic([255, 255, 255]));
+        m.name = name; obj.add(m);
+      }
+      STUDIO.chars[id] = obj;
+    } catch (e) { console.error("studio char", id, e.message); }
   }
 }
 function buildStudioSet(name) {
@@ -540,9 +574,25 @@ function studioToy(id) {
   const parts = [];
   src.traverse((o) => { if (o.isMesh) parts.push(o); });
   const cap = STUDIO_CHARS[id];
+  // Licence-safe rebuild: Roblox's own R15 body meshes and material textures stay in Roblox. Each body part becomes
+  // our own rounded block at the same size and place, and every part gets a flat colour sampled from its texture.
+  const body = new RegExp(`^${cap}\\d+$`);
   const meshes = parts.map((o) => {
-    const geo = o.geometry.clone().applyMatrix4(prep); geo.computeBoundingBox();
-    const m = new THREE.Mesh(geo, Array.isArray(o.material) ? o.material.map((x) => x.clone()) : o.material.clone());
+    let geo = o.geometry.clone().applyMatrix4(prep); geo.computeBoundingBox();
+    const src = [].concat(o.material)[0];
+    let mat = plastic(avgColor(src));
+    if (body.test(o.name)) {
+      const n = +o.name.slice(cap.length), pal = t.c;    // R15 part numbers -> our palette
+      const role = n === 1 ? pal.skin : [3, 7].includes(n) ? pal.shirt : [5, 9].includes(n) ? pal.shoes
+        : [2, 4, 6, 8].includes(n) ? pal.pants : [14, 15].includes(n) ? pal.skin : (pal.arms || pal.shirt);
+      mat = plastic(role);
+    } else if (/^Apron/.test(o.name) && t.c.apron) {
+      mat = plastic(/pocket/i.test(o.name) ? shade(t.c.apron, 0.85) : t.c.apron);
+      const b = geo.boundingBox, sz = new THREE.Vector3(), c = new THREE.Vector3(); b.getSize(sz); b.getCenter(c);
+      const r = Math.min(0.12, Math.min(sz.x, sz.y, sz.z) * 0.18);
+      geo = new RoundedBoxGeometry(sz.x, sz.y, sz.z, 3, r).translate(c.x, c.y, c.z); geo.computeBoundingBox();
+    }
+    const m = new THREE.Mesh(geo, mat);
     m.name = o.name; m.castShadow = true;
     return m;
   });
@@ -560,7 +610,7 @@ function studioToy(id) {
     const w = b.max.x - b.min.x;
     if (m === head || (c.y > neckY + 0.2 && m !== torso)) {
       if (m === head) {                       // our expression face goes on a plain head
-        for (const mat of [].concat(m.material)) { mat.map = null; mat.color = rgb(t.c.skin); mat.alphaTest = 0; mat.needsUpdate = true; }
+        m.material = plastic(t.c.skin);
       }
       topY = Math.max(topY, b.max.y);
       attach(t.head, m, 0, neckY);

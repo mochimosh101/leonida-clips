@@ -35,7 +35,7 @@ async function renderChunk(idx, from, to, outFile) {
     const f = name.startsWith("studio/") ? path.join(web, "..", "..", "assets", name) : path.join(web, name);
     if (!fs.existsSync(f)) return route.fulfill({ status: 404 });
     const type = name.endsWith(".js") ? "text/javascript" : name.endsWith(".html") ? "text/html" : name.endsWith(".png") ? "image/png"
-      : /\.(obj|mtl)$/.test(name) ? "text/plain" : "application/octet-stream";
+      : name.endsWith(".json") ? "application/json" : /\.(obj|mtl)$/.test(name) ? "text/plain" : "application/octet-stream";
     return route.fulfill({ path: f, contentType: type });
   });
   await page.goto("http://skit.local/scene.html");

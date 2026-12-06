@@ -16,3 +16,8 @@ own parts plus Roblox's default R15 body. No Toolbox models were used.
 Each folder holds `<name>.obj` + `.mtl` + PNG textures, from Studio's "Export as .obj".
 `barry_world.rbxl` is the whole Studio place. `build_sets.lua` and `build_avatars.lua` rebuild everything when pasted
 into Studio's command bar.
+
+**Licence note (2026-12-06):** Roblox licenses its own content (the default R15 body meshes and material textures)
+for use on Roblox only. So the character exports here keep only the accessories we built from our own parts;
+the R15 body is stored as part sizes in `rig.json` and rebuilt by the renderer from our own rounded blocks. All
+Roblox material textures were removed; the renderer uses flat colours.
