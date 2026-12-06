@@ -177,6 +177,8 @@ def main() -> int:
                            beats=to_beats(ep))
         out = os.path.join(ROOT, "out", f"story-{ep['story']}-p{ep['part']}.mp4")
         story.render(out)
+        from autoclip.outro import maybe_append, description_block
+        out = maybe_append(out, cfg)       # giveaway end card while one is running (reviewed with the story)
         med, report = story.review_median(out)
         ok = med >= float(cfg.get("skit_pass_median", 8))
         print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report[:1500]}")
@@ -194,7 +196,7 @@ def main() -> int:
         from autoclip import youtube
         yt = cfg["youtube"]
         desc = (ep["description"].strip() + "\n\nAnimated by Spawn Point. Not affiliated with Roblox Corporation.\n"
-                "#Roblox #RobloxStory #Shorts")
+                "#Roblox #RobloxStory #Shorts" + description_block(cfg))
         tags = list(dict.fromkeys(ep["tags"] + ["roblox story", "in this town", "roblox animation"] + yt["base_tags"]))
         title = ep["title"] if "#shorts" in ep["title"].lower() else f"{ep['title']} #roblox #shorts"
         vid = youtube.upload(out, title[:100], desc, tags, yt, synthetic_label=False)
