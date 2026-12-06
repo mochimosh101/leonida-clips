@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Planeta Tierra",
-      "premise": "¿Y si los océanos fueran de agua dulce?",
-      "on_screen_hook": "¿Mar de agua dulce?",
-      "hook": "Si el mar fuera agua dulce, todo cambiaría.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Podrías beber directo de la playa, sin plantas desalinizadoras.",
-          "image_prompt": "Photorealistic vertical image of a calm turquoise beach with crystal clear water and gentle waves, sunny day, no people, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Pero flotarías menos; el agua salada te sostiene mejor.",
-          "image_prompt": "Photorealistic vertical image of a swimmer seen from far above floating in deep blue sea water, peaceful, no visible face, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Y casi toda la vida marina moriría de golpe.",
-          "image_prompt": "Photorealistic vertical underwater image of a colorful coral reef with tropical fish and a sea turtle, sun rays from above, no text",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Lo curioso es que casi toda el agua de la Tierra es salada.",
-      "fact_mood": "think",
-      "ending": "¿Mar salado o dulce? Elige abajo.",
-      "ending_style": "E1",
-      "title": "¿Y si el mar fuera de agua dulce?",
-      "description": "Un océano de agua dulce parece un sueño, hasta que piensas en la vida marina. Casi toda el agua del planeta es salada por algo.",
-      "tags": [
-        "océano",
-        "agua dulce",
-        "agua salada",
-        "planeta tierra",
-        "vida marina",
-        "y si",
-        "curiosidades"
-      ],
-      "remake_of": "ptg2HSTqmW0"
-    },
-    {
       "series": "Espacio",
       "premise": "¿Y si la Tierra tuviera anillos como Saturno?",
       "on_screen_hook": "¿La Tierra con anillos?",
@@ -91,7 +51,8 @@
     "¿Y si nadie hubiera domesticado nunca al perro?",
     "¿Y si internet se apagara un día entero?",
     "¿Y si no existieran los espejos?",
-    "¿Y si dejáramos de parpadear?"
+    "¿Y si dejáramos de parpadear?",
+    "¿Y si los océanos fueran de agua dulce?"
   ],
   "posted": [
     {
@@ -308,6 +269,28 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-06T08:56:07Z"
+    },
+    {
+      "video_id": "9d03o-Enl3U",
+      "episode": 11,
+      "title": "¿Y si el mar fuera de agua dulce?",
+      "premise": "¿Y si los océanos fueran de agua dulce?",
+      "series": "Planeta Tierra",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "duration": 23.4,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-06T20:50:08Z"
     }
   ],
   "skipped": [
