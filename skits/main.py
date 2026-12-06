@@ -68,9 +68,18 @@ Cast (always in character):
 - mia: MiaTradez, the smooth trader. Always pitching a "totally fair" trade or a "limited" item. Charming, sly.
 
 Comedy rules:
-- Built on Roblox player life everyone knows: obbies and lava, laggy servers, "free robux" scams, trading,
-  tycoons, pet trading, roleplay towns, tryhards vs noobs, admin commands, rare items, update day, getting
-  stuck on a spawn, AFK grinding, the default avatar, "it's not a scam I promise".
+- Mix the topics so people who don't play Roblox still get the joke (Mochi 2026-12-06). In each batch, about
+  HALF the episodes are universal comedy where Roblox is only the look: everyday life (job interviews, first day
+  at work or school, customer service, roommates, a broken vending machine, returns without a receipt, a fake
+  doctor's note), fantasy (a dragon wants a refund, a wizard's spell goes wrong, a knight on a quest for one
+  sandwich), roleplay and fiction (Barry as a detective, a waiter, a game-show host, a substitute teacher, a
+  heist, a time traveller, aliens visit the shop). These must make sense with ZERO gaming knowledge.
+  The other half are Roblox player life: obbies and lava, laggy servers, "free robux" scams, trading, tycoons,
+  pet trading, roleplay towns, tryhards vs noobs, admin commands, rare items, update day, AFK grinding, the
+  default avatar, "it's not a scam I promise".
+- The scene must still be one of: shop (Barry's counter, works for any store/office/restaurant/desk setting),
+  spawn (a town square, works for streets, parks, outdoor scenes), obby (floating sky islands, works for
+  adventure, fantasy and danger), trade (a market stall).
 - First line is the hook: a conflict or a weird situation in the first 2 seconds. Last line is the punchline
   or a twist (ideally a line that loops back to the start).
 - Short punchy lines. Real jokes, not descriptions. Barry reacts dryly to chaos.
@@ -82,7 +91,9 @@ Comedy rules:
 - Clean humour for teens and adults: no swearing, no slurs, nothing sexual, no bullying a real person, no real
   usernames, brands or games other than generic Roblox stuff. Never write as if for small children (no baby talk).
 - title: like a viewer would search ("The noob tried to scam Barry 💀 Roblox"). No "Part" (we add it).
-- tags: 6 to 10 (include "roblox skit", "roblox funny", "roblox animation")."""
+- title: for universal episodes, describe the situation plainly ("Customer tries to return a half-eaten cake 💀").
+- tags: 6 to 10 (include "roblox skit", "roblox animation"; for universal episodes add plain tags like
+  "funny skit", "comedy animation")."""
 
 
 # ---------- state ----------
