@@ -28,9 +28,9 @@ STORY = dict(
         dict(t=(0.0, 3.6), era="now", scene="shop", cam=(5.8, 1.15, -0.6), push=0.9,
              cast={"barry": dict(x=-0.6, z=-5.0, expr="sad", arms=0, turn_to=(-26, 0.9))},
              tags={"barry": "Barry · still here"}),
-        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(10.0, 0.80, 0.75),
+        dict(t=(3.6, 6.8), era="now", scene="shop", cam=(9.4, 0.80, 0.6),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="sad", arms=0, turn=18),
-                   "kevin": dict(x=3.0, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
+                   "kevin": dict(x=2.8, z=-0.9, size=1.3, expr="sad", action="walk_in", act_at=0.1, turn=-22)},
              tags={"kevin": "kevin2013", "barry": "Barry"}, tags_at=1.9, card="13 years later"),
         dict(t=(6.8, 10.0), era="then", scene="shop", cam=(9.0, 0.80, 0.4),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=14),
@@ -47,14 +47,14 @@ STORY = dict(
         dict(t=(16.4, 19.4), era="now", scene="shop", cam=(4.8, 1.24, -1.0), push=0.4,
              cast={"barry": dict(x=-1.0, z=-5.0, expr="sad", arms=0, turn=-28)},
              tags={"barry": "Barry · remembers"}),
-        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.2, 0.86, 0.0),
-             cast={"barry": dict(x=-2.2, z=-0.6, expr="happy", arms=0, turn=8),
-                   "kevin": dict(x=2.2, z=-0.6, size=1.2, expr="happy", arms=0, turn=-8)},
+        dict(t=(19.4, 23.6), era="now", scene="shop", cam=(10.6, 0.86, 0.0), push=0.8,
+             cast={"barry": dict(x=-2.5, z=-0.6, expr="happy", arms=0, turn=8),
+                   "kevin": dict(x=2.5, z=-0.6, size=1.12, expr="happy", arms=0, turn=-8)},
              tags={}, end=True),
     ],
 )
 ERA_TAG = {"now": "2026", "then": "2013"}
-CAP_Y = 410          # closing line: just above the two heads, not up on the busy shelves
+CAP_Y = 370          # closing line: just above the two heads, not up on the busy shelves
 
 
 
