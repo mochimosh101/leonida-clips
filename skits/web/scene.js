@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
 import { WORLDS, loadKit } from "./worlds.js";
+import { buildAvatar, AVATARS } from "./avatars.js";
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -713,8 +714,9 @@ window.renderFrame = function (st) {
   const anchors = {};
   for (const ch of st.chars) {
     let t;
-    const tk = ch.id + (studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
-    if (toys[tk] === undefined) toys[tk] = (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
+    const v2 = st.avatars === "v2" && AVATARS[ch.id];
+    const tk = ch.id + (v2 ? "|v2" : studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
+    if (toys[tk] === undefined) toys[tk] = v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
     t = toys[tk];
     if (!t.root.parent) scene.add(t.root);
     seen.add(tk);
