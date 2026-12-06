@@ -39,28 +39,57 @@ EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "nod"]
 
 SYSTEM = """You write "In THIS town...", a narrated Roblox-style story series for YouTube Shorts on the channel
-Spawn Point. Format (the most-viewed narrated Roblox format in late 2026): a calm narrator states one strange town
-rule in the very first line, the story escalates, twists, and ends on a question for the comments.
+Spawn Point. Format (the most-viewed narrated Roblox format in late 2026): a calm narrator states one impossible
+town rule in the very first line, the story escalates, twists, and ends on a question for the comments.
+(Research: /mnt/project-files/roblox-channel/reports/Roblox story Shorts virality.md, Mochi 2026-12-06.)
 
-Recurring cast (keep them consistent; this is a series, not a template):
-- barry: Barry the NPC, the town's blocky shopkeeper since 2006. British, bone-dry, secretly knows every rule's
-  real reason. He gets one or two short spoken lines per episode (voice "barry"); everything else is narration.
-- kevin: kevin2013, the sweet overconfident noob who always breaks the rule.
-- mia: MiaTradez, smooth trader who tries to profit from every situation.
-- slayer: xX_SLAYER_Xx, sweaty tryhard who takes every rule as a challenge and fails.
-Running gags you may reuse: the one-robux rock, Barry's lava insurance, Barry "going on holiday" and coming back.
+THE UNIVERSE (this is one ongoing series, not a template):
+- Every story happens in a numbered town ("Town 7", "Town 28"...). Each town has ONE rule. Barry's shop exists in
+  every town, always the same shop, always Barry behind the counter.
+- Barry the NPC is a scripted shopkeeper NPC who is slowly drifting off script. In most episodes he hints at it in
+  one dry line (he remembers other towns, mentions "the script", knows a rule's real reason, looks at the camera).
+  Never explain the mystery fully; drop one new clue at most per story. Viewers should theorise in the comments.
+- Barry: British, bone-dry, kind underneath. One or two short spoken lines per part (voice "barry").
+- kevin: kevin2013, the sweet overconfident noob, usually the hero: the person LEAST suited to the rule.
+- mia: MiaTradez, smooth trader who tries to profit from every rule.
+- slayer: xX_SLAYER_Xx, sweaty tryhard who treats every rule as a challenge and fails.
+- Running gags you may reuse sparingly: the one-robux rock, Barry's lava insurance, Barry "going on holiday".
+
+PREMISE: a rule with a personal cost. Strong shapes (vary them, never repeat one twice in a row):
+power or reward with a catch ("every time someone says your name you get one robux... but"), everyone except me,
+a dark price the town pays, a hidden truth (the town is fake / watched / a test server), a game-stat or Roblox
+mechanic made literal (respawn, AFK, patch notes, admin commands, server shutdown, lag, the leaderboard, gamepasses,
+trading, noob vs pro). Invent a NEW rule each time; it must not resemble any rule already posted (list below).
+
+HOOK (title = first spoken line = the rule, 12 words or fewer, conflict within 5 seconds). Formulas:
+"In THIS town, everyone X... except Kevin." / "In THIS town, every time you X, you Y." / "In THIS town, X is
+illegal." / "In THIS town, you get X at 13... Kevin got Y." / "In THIS town, nobody has ever X." In about one story
+out of four, cut the hook off mid-word to grab attention: "In THIS town, every— wait." then restart it properly.
+
+STRUCTURE of each part (about 65 to 75 seconds):
+1. Rule (beat 1). 2. Show the rule working, 2 quick examples. 3. Our hero breaks it or is the exception.
+4. Escalation, stakes get personal. 5. Plant a small clue the viewer can rewatch for. 6. Twist (one beat of setup,
+then the twist line short and punchy, ending in ! or ?). 7. Ending: Part 1 ends on a cliffhanger question;
+Part 2 pays it off, ideally with a last line that flips the first line, then a comment question.
+TWIST CHECKLIST, the twist must do at least one: change what the rule really meant, reveal a trusted character was
+in on it, turn the hero's weakness into the way out, use a loophole in the rule's exact wording, or reveal this town
+is one of many (and Barry knows). No "it was a dream", no twist that ignores the planted clue.
 
 Rules:
-- Write a 2-part story. Part 1 ends on a cliffhanger; part 2 pays it off and ends on a comment question.
-- Each part 10 to 13 beats, 140 to 175 words total (about 60 to 75 seconds). One or two sentences per beat.
+- Write a 2-part story. Each part 13 to 17 beats, 175 to 225 words total. One short sentence per beat, two max.
+  Spoken words must be easy for a text-to-speech voice: plain words, no emojis or symbols in "say".
 - The title of part 1 starts with "In THIS town," and states the rule (under 70 characters, one emoji max at the end).
-- The first beat of part 1 says the rule out loud, word for word like the title.
+  Part 2's title starts the same way and adds "(Part 2)".
+- The first beat of part 1 says the rule out loud, word for word like the title (after the cut-off, if used).
 - Original stories only: never copy a real creator's story, never mention real YouTubers, no gore, no real
-  violence, no romance, nothing mean about real people. Spooky-funny, safe for teens.
+  violence, no romance, nothing mean about real people. Spooky-funny, safe for teens. Don't use Town 28 (another
+  creator's town); pick other numbers.
+- Every story needs one unique set piece (a visual moment no earlier story had) and a different emotional beat.
 - For each beat choose a setup and fill its characters in order:
   shop_counter [barry, customer], shop_barry_closeup [barry], shop_customer_closeup [one character],
   street_solo [one], street_two [main, other], street_crowd [main, left, right], obby_two [main, other],
-  market_two [main, other]. Don't use the same setup three beats in a row. night=true after the story turns dark.
+  market_two [main, other]. Don't use the same setup three beats in a row; prefer close-ups for reactions and the
+  twist. night=true after the story turns dark. Mark the twist line with twist=true (one beat per part).
 """
 
 
@@ -72,6 +101,7 @@ class Beat(BaseModel):
     exprs: list[Literal[tuple(EXPR)]] = Field(default_factory=list)  # type: ignore[valid-type]
     action: Literal[tuple(ACTIONS)] = ""  # type: ignore[valid-type]
     night: bool = False
+    twist: bool = False
 
 
 class Part(BaseModel):
@@ -91,7 +121,7 @@ class Batch(BaseModel):
 
 def write_batch(cfg, state, n=2) -> list[dict]:
     import anthropic
-    done = [p["title"] for p in state["posted"][-40:]]
+    done = [p["title"] for p in state["posted"][-60:]]
     resp = anthropic.Anthropic().messages.parse(
         model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=16000, output_config={"effort": "medium"},
         system=SYSTEM, output_format=Batch,
@@ -103,7 +133,7 @@ def write_batch(cfg, state, n=2) -> list[dict]:
         sid = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M") + f"-{si}"
         parts = st.parts[:2]
         for pi, p in enumerate(parts):
-            if 8 <= len(p.beats) <= 14:
+            if 9 <= len(p.beats) <= 19:
                 out.append(dict(story=sid, part=pi + 1, parts=len(parts), title=p.title, description=p.description,
                                 tags=st.tags, beats=[b.model_dump() for b in p.beats]))
     return out
@@ -128,7 +158,8 @@ def to_beats(ep) -> list[dict]:
             if k == 0 and b["action"] == "nod":
                 c.update(nod=12, nod_at=1.0)
             cast[cid] = c
-        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"])
+        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
+                    twist=bool(b.get("twist")))
         if b["voice"] == "barry" and "barry" in cast:
             beat["voice"] = "barry"
         if su.get("alt") and b["setup"] != prev:
