@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 WORLDS = {"spawn": "town", "obby": "sky"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
 ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
+EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
@@ -253,7 +254,7 @@ def states(beats, total):
                 lerp = lambda a, b: [round(x + (y - x) * k, 3) for x, y in zip(a, b)]
                 extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
                 extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
-        out.append(dict(scene=s["scene"], **extra, avatars=AVATARS, cine=CINE, studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+        out.append(dict(scene=s["scene"], **extra, avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
                         sway_y=round(0.03 * math.sin(t * 0.8) + shake, 3), sway_x=round(shake * 0.7, 3), chars=chars))
     return out

@@ -514,6 +514,8 @@ class GTAOPass extends Pass {
 			cache.set( object, object.visible );
 
 			if ( object.isPoints || object.isLine ) object.visible = false;
+			// leonida-clips: decals and overlays (transparent / no depth write) must not occlude in the AO pass
+			if ( object.isMesh && object.material && ! Array.isArray( object.material ) && ( object.material.transparent || object.material.depthWrite === false ) ) object.visible = false;
 
 		} );
 

@@ -7,7 +7,7 @@ import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
 import { WORLDS, loadKit } from "./worlds.js";
-import { buildAvatar, AVATARS } from "./avatars.js";
+import { buildAvatar, AVATARS, extraSpec } from "./avatars.js";
 import { EffectComposer } from "./pp/EffectComposer.js";
 import { RenderPass } from "./pp/RenderPass.js";
 import { ShaderPass } from "./pp/ShaderPass.js";
@@ -773,6 +773,20 @@ window.renderFrame = function (st) {
     const CW = window.__W || W, CH = window.__H || H;
     anchors[ch.id] = { x: Math.round((top.x + 1) / 2 * CW), top: Math.round((1 - top.y) / 2 * CH), feet: Math.round((1 - feet.y) / 2 * CH) };
   }
+  // background extras strolling across the back of the set (st.extras = count, st.t = seconds)
+  const nx = st.cam_pos ? 0 : (st.extras || 0), tt = st.t || 0;
+  for (let i = 0; i < nx; i++) {
+    const k = "extra|" + i;
+    if (toys[k] === undefined) toys[k] = buildAvatar(new Toy("barry"), "extra", extraSpec(i));
+    const t = toys[k]; if (!t.root.parent) scene.add(t.root); seen.add(k);
+    const dir = i % 2 ? 1 : -1, sp = 1.1 + (i % 3) * 0.35, span = 34;
+    const x = camX + ((((i * 7.3 + dir * sp * tt) % span) + span) % span) - span / 2;
+    const z = -9 - (i % 4) * 2.2 - (i % 3) * 0.7;
+    t.root.scale.setScalar(1); t.root.position.set(x, 0, z);
+    const ph = tt * sp * 3.2 + i;
+    t.pose({ leg: 24 * Math.sin(ph), arm_l: 10 - 18 * Math.sin(ph), arm_r: 10 + 18 * Math.sin(ph), turn: dir * 90, expr: "happy",
+             blink: ((tt * 1.3 + i) % 4) < 0.12, look: 0 });
+  }
   for (const id in toys) if (!seen.has(id) && toys[id].root.parent) scene.remove(toys[id].root);
   if (st.transparent) { scene.background = null; renderer.setClearColor(0x000000, 0); }
   if (st.cine && !st.transparent) {
@@ -784,7 +798,7 @@ window.renderFrame = function (st) {
     cine.dof.enabled = !free && st.dof !== false;
     cine.dof.uniforms.focus.value = focus;
     cine.dof.uniforms.aperture.value = (st.dof_ap ?? 0.00012) * (14 / Math.max(6, fw));
-    cine.ao.enabled = st.ao !== false;
+    cine.ao.enabled = st.ao === true;      // opt-in: GTAO leaves a box artifact behind some poses (2026-12-06)
     const tm = renderer.toneMapping, ex = renderer.toneMappingExposure;
     renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.3;   // keeps sky blue + saturated
     cine.comp.render();

@@ -240,3 +240,23 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   t.v2 = true;
   return t;
 }
+
+// Background extras: random townsfolk from the same parts, so sets feel lived-in (big story channels
+// always have a crowd). Deterministic per index so the same extra keeps the same outfit every frame.
+export function extraSpec(i) {
+  let s = (i + 1) * 2654435761 >>> 0;
+  const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const skins = [[245, 205, 48], [240, 196, 158], [206, 150, 110], [150, 102, 70], [252, 220, 196], [120, 80, 56]];
+  const cols = [[220, 64, 64], [64, 128, 230], [60, 170, 100], [250, 190, 60], [150, 90, 200], [240, 240, 244], [40, 40, 50], [255, 140, 180], [80, 200, 210]];
+  const body = pick(["classic", "slender", "athletic", "sturdy", "slender"]);
+  const spec = { body, skin: pick(skins), shirt: pick(cols), pants: pick([[50, 60, 90], [40, 40, 48], [90, 70, 50], [70, 120, 200], ...cols]),
+                 shoes: pick([[240, 240, 244], [40, 40, 46], [200, 60, 60]]), sleeves: pick(["short", "long", "long"]), face: {} };
+  spec.soles = [240, 240, 244];
+  const hs = pick(["swept", "long", "spiky", "curly", "bun", "none"]);
+  spec.hair = { style: hs, color: pick([[40, 30, 26], [120, 84, 52], [230, 200, 120], [200, 80, 40], [255, 120, 180], [90, 140, 240]]) };
+  if (hs === "none" || r() < 0.25) spec.hat = { style: pick(["cap", "beanie"]), color: pick(cols), back: r() < 0.5 };
+  if (r() < 0.3) spec.hoodie = { color: pick(cols), up: false };
+  if (body === "slender" && r() < 0.4) spec.skirt = true;
+  return spec;
+}
