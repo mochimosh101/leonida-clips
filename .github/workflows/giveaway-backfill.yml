@@ -1,0 +1,24 @@
+name: Giveaway in posted Shorts (one-off)
+# Adds the giveaway block to descriptions of Spawn Point Shorts posted before the giveaway went live.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/giveaway-backfill]
+    paths: [scripts/giveaway_backfill.py, .github/workflows/giveaway-backfill.yml]
+permissions:
+  contents: read
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt || pip install -q google-api-python-client google-auth requests pyyaml pillow numpy
+      - env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: PYTHONPATH=. python scripts/giveaway_backfill.py --days 10 || true
