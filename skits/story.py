@@ -76,14 +76,14 @@ STORY2 = dict(
     next="PART 3?",
     beats=[
         dict(say="Kevin still had the rock Barry sold him for one robux.",
-             scene="shop", cam=SHOP, alt=(5.4, 1.02, 2.4),
+             scene="shop", cam=SHOP, alt=(5.2, 1.0, 3.0),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="smug", arms=0, turn=16),
                    "kevin": dict(x=2.5, z=-0.9, expr="happy", arms=8, turn=-22)}),
         dict(say="Everyone in town wanted to know what it does.",
-             scene="spawn", cam=(9.4, 0.86, -8.3), alt=(7.0, 0.94, -9.6),
+             scene="spawn", cam=(10.0, 0.86, -8.3), push=0.6,
              cast={"kevin": dict(x=-8.3, z=0.2, expr="smug", arms=6),
-                   "mia": dict(x=-10.9, z=-2.2, expr="shocked", turn=26),
-                   "slayer": dict(x=-5.7, z=-2.2, expr="shocked", turn=-26)}),
+                   "mia": dict(x=-10.7, z=-2.2, expr="shocked", arms=0, turn=26),
+                   "slayer": dict(x=-6.0, z=-2.2, expr="shocked", arms=0, turn=-26)}),
         dict(say="Mia offered him a thousand robux for it. Kevin said no.",
              scene="trade", cam=(9.4, 0.86, 0.0), alt=(5.4, 0.98, 2.9),
              cast={"mia": dict(x=-1.9, expr="happy", arms=20, turn=18),
@@ -96,12 +96,12 @@ STORY2 = dict(
              scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.7, glow=True,
              cast={"kevin": dict(x=-8.3, expr="shocked", arms=0)}),
         dict(say="And every player in town started walking toward him.",
-             scene="spawn", cam=(9.4, 0.86, -8.3), night=True, alt=(7.4, 0.92, -9.8),
+             scene="spawn", cam=(10.0, 0.86, -8.3), night=True, push=0.6,
              cast={"kevin": dict(x=-8.3, z=0.2, expr="shocked", arms=0),
                    "mia": dict(x=-10.9, z=-2.2, expr="neutral", turn=28, action="walk_in", act_at=0.2),
                    "slayer": dict(x=-5.7, z=-2.2, expr="neutral", turn=-28, action="walk_in", act_at=0.5)}),
         dict(say="Kevin ran back to the shop and asked Barry what was happening.",
-             scene="shop", cam=SHOP, night=True, alt=(5.4, 1.02, 2.4),
+             scene="shop", cam=SHOP, night=True, alt=(5.2, 1.0, 3.0),
              cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
                    "kevin": dict(x=2.5, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
         dict(say="Ah. You activated the rock. Nobody ever activates the rock.", voice="barry",
@@ -117,8 +117,8 @@ STORY2 = dict(
              scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.6,
              cast={"kevin": dict(x=2.4, z=-0.9, expr="shocked", arms=0, turn=-30, turn_to=(-8, 1.4))}),
         dict(say="Would you have taken the rock? Tell me in the comments.",
-             scene="shop", cam=(4.8, 1.18, -1.0), night=True, push=1.0, end=True,
-             cast={"kevin": dict(x=-1.0, z=-5.0, expr="shocked", arms=0, turn=0)}),
+             scene="shop", cam=(6.0, 0.98, 2.4), night=True, push=0.9, end=True,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="shocked", arms=0, turn=-10)}),
     ],
 )
 STORIES = {1: STORY, 2: STORY2}
@@ -325,10 +325,13 @@ def overlay(frame, t, beats, draw):
         from PIL import ImageFilter
         k = min(1.0, max(0.0, (u - s["lead"] - 0.8) / 0.6)) * (0.8 + 0.2 * math.sin(t * 7))
         gl = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        ImageDraw.Draw(gl).ellipse((draw.SAFE_CX - 230, 1000, draw.SAFE_CX + 230, 1380), fill=(255, 226, 120, int(170 * k)))
-        gl = gl.filter(ImageFilter.GaussianBlur(70))
+        ImageDraw.Draw(gl).ellipse((draw.SAFE_CX - 150, 1190, draw.SAFE_CX + 150, 1450), fill=(255, 226, 120, int(150 * k)))
+        gl = gl.filter(ImageFilter.GaussianBlur(50))
         frame.alpha_composite(gl)
-        ImageDraw.Draw(frame).ellipse((draw.SAFE_CX - 22, 1168, draw.SAFE_CX + 22, 1212), fill=(255, 250, 200, int(255 * k)))
+        dr = ImageDraw.Draw(frame)                             # the rock itself, held low in front of him
+        dr.polygon([(draw.SAFE_CX - 46, 1330), (draw.SAFE_CX - 30, 1288), (draw.SAFE_CX + 22, 1280), (draw.SAFE_CX + 48, 1312),
+                    (draw.SAFE_CX + 30, 1350), (draw.SAFE_CX - 20, 1356)], fill=(255, 236, 150, int(255 * k)),
+                   outline=(255, 190, 60, int(255 * k)))
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8:
