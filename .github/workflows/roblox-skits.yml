@@ -52,7 +52,7 @@ jobs:
           fc-cache -f >/dev/null
 
       - name: Install Python deps
-        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" numpy pillow "google-api-python-client>=2.100" "google-auth>=2.23"
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" "faster-whisper>=1.0" "av>=15,<17" numpy pillow "google-api-python-client>=2.100" "google-auth>=2.23"
 
       - name: Install the 3D renderer (headless Chromium + three.js)
         run: |
