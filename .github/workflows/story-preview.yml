@@ -1,7 +1,7 @@
-name: Feels preview (temporary)
+name: Story preview (temporary)
 on:
   push:
-    branches: ["claude/feels"]
+    branches: ["claude/town-story"]
 permissions:
   contents: write
 jobs:
@@ -27,9 +27,9 @@ jobs:
       - name: Render and review
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m skits.feels --out out/feels.mp4 --review || true
+        run: python -m skits.story --out out/story.mp4 --review || true
       - name: Publish preview to a side branch (artifacts can't be downloaded from the agent)
         run: |
-          cd out && git init -q && git checkout -q -b previews/feels && git add -A
+          cd out && git init -q && git checkout -q -b previews/story && git add -A
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews/feels
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews/story
