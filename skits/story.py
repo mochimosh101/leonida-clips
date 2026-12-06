@@ -334,7 +334,7 @@ def overlay(frame, t, beats, draw):
                    outline=(255, 190, 60, int(255 * k)))
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
-    if t < 2.8:
+    if t < 2.8 and STORY.get("title"):
         f = draw.font(84)
         a = min(1.0, t / 0.25) * min(1.0, (2.8 - t) / 0.3)
         y = draw.SAFE_Y0 + 70
@@ -343,7 +343,7 @@ def overlay(frame, t, beats, draw):
     # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
     tw = u - s["lead"]
     total = beats[-1]["t"][1]
-    hook = s.get("end") and t > total - 1.5
+    hook = bool(s.get("end") and STORY.get("next", "PART 2?") and t > total - 1.5)
     chs = [] if hook else _chunks(s["words"])
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
