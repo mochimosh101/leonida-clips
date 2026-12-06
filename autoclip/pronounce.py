@@ -12,7 +12,8 @@ import re
 
 # term (lowercase, as written) -> respellings to try in order. Keep each a single token.
 RESPELL = {
-    "robux": ["Robucks", "Roebucks", "Robux"],
+    "robux": ["Roebucks", "Robux", "Robucks"],   # CI test 2026-12-06: "Roebucks" reads ROH-bucks in all 5 cast voices;
+                                                 # plain "Robux"/"Robucks" came out "Robex"/"robots"/"roe books"
     "roblox": ["Roblox", "Robloks"],
     "obby": ["obby", "obbie"],
     "obbies": ["obbies"],
@@ -24,10 +25,11 @@ RESPELL = {
     "xx_slayer_xx": ["Slayer"],
     "miatradez": ["Mia-Trades"],
 }
-# what a listener may write down when the word was said right
+# what a listener may write down when the word was said right (regex on the lowercased transcript; whisper often
+# splits a correct ROH-bucks into "row bucks" / "roll bucks" / "roe bucks")
 HEARD_OK = {
-    "robux": {"robux", "robucks", "roebucks", "robuck", "robucks.", "robox"},
-    "roblox": {"roblox", "robloks", "roblocks"},
+    "robux": r"\brob(ux|ucks)\b|\broebucks?\b|\bro(w|e|ll|h)?[ -]?bucks?\b",
+    "roblox": r"\brob(lox|loks|locks)\b",
 }
 _TOKEN = re.compile(r"^(\W*)(.*?)(\W*)$")
 
@@ -81,8 +83,8 @@ def check(audio_path: str, text: str) -> list[str]:
         segs, _ = _MODEL.transcribe(audio_path, language="en", beam_size=3)   # no prompt: it would bias the check
         global LAST_HEARD
         LAST_HEARD = " ".join(s.text.strip() for s in segs)
-        heard = {re.sub(r"[^a-z.]", "", w.lower()) for w in LAST_HEARD.split()}
+        heard = re.sub(r"[^a-z ]", " ", LAST_HEARD.lower())
     except Exception as e:  # noqa: BLE001 - no listener: don't block posting on tooling
         print(f"pronunciation check skipped: {e}")
         return []
-    return [t for t in terms if not (HEARD_OK[t] & heard)]
+    return [t for t in terms if not re.search(HEARD_OK[t], heard)]
