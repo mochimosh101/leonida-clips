@@ -137,7 +137,7 @@ def speak(text, out_mp3, v):
         bad = pronounce.check(out_mp3, text)
         if not bad:
             break
-        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); respelling")
+        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); heard {pronounce.LAST_HEARD!r}; respelling")
     return [(a, b, pronounce.unspell(w)) for a, b, w in words]
 
 
