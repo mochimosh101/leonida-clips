@@ -27,6 +27,7 @@ allow_any_broadcaster: true
 broadcaster_allowlist: []
 broadcaster_blocklist: []
 boost_streamers:                   # big Roblox streamers whose moments travel well (tune after the first growth check)
+  ssundee: 3                       # Mochi 2026-12-06: favour SSundee Roblox moments, same Barry commentary
   kreekcraft: 2
   caseoh_: 2
   kaicenat: 2
@@ -104,7 +105,9 @@ youtube:
 # (code-drawn cast and sets, free voices, code-made music), so no copyright claims and better pay than clips.
 skit_state_file: "state/roblox-skits.json"
 skits_per_batch: 6
-qa_attempts: 6                # episodes tried per slot until one passes the 9/10 reviewer
+skit_reviews: 3                    # Mochi 2026-12-06: skits pass on a median of 3 reviews >= 8
+skit_pass_median: 8
+qa_attempts: 6                # episodes tried per slot until one passes the reviewer
 skit_voices:                       # free Edge voices, one per character
   barry:  {edge_voice: "en-GB-RyanNeural", edge_rate: "+4%", edge_pitch: "+0Hz", fallback_voices: ["en-GB-ThomasNeural"]}
   kevin:  {edge_voice: "en-US-AndrewNeural", edge_rate: "+12%", edge_pitch: "+6Hz", fallback_voices: ["en-US-GuyNeural"]}

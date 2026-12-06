@@ -1,8 +1,8 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-04T19:54:46Z",
-      "videos_scored": 58,
+      "updated": "2026-12-05T19:31:11Z",
+      "videos_scored": 60,
       "weights": {
         "caption_style": {
           "A": 0.333,
@@ -60,40 +60,40 @@
         },
         "title_style": {
           "count": 15,
-          "utility": 6
+          "utility": 8
         },
         "look": {
-          "clean": 8,
+          "clean": 10,
           "sticker": 13
         }
       },
       "lessons": []
     },
     "es": {
-      "updated": "2026-12-04T19:54:47Z",
-      "videos_scored": 55,
+      "updated": "2026-12-05T19:31:12Z",
+      "videos_scored": 58,
       "weights": {
         "caption_style": {
-          "A": 0.44,
-          "B": 0.123,
-          "C": 0.437
+          "A": 0.469,
+          "B": 0.122,
+          "C": 0.408
         },
         "hook_style": {
-          "H1": 0.146,
-          "H2": 0.237,
-          "H3": 0.229,
-          "H4": 0.043,
-          "H5": 0.043,
-          "H6": 0.26,
-          "H7": 0.043
+          "H1": 0.185,
+          "H2": 0.253,
+          "H3": 0.22,
+          "H4": 0.046,
+          "H5": 0.046,
+          "H6": 0.204,
+          "H7": 0.046
         },
         "verdict_style": {
           "V1": 0.083,
-          "V2": 0.091,
-          "V3": 0.139,
-          "V4": 0.159,
-          "V5": 0.333,
-          "V6": 0.195
+          "V2": 0.09,
+          "V3": 0.129,
+          "V4": 0.166,
+          "V5": 0.338,
+          "V6": 0.193
         },
         "title_style": {
           "count": 0.5,
@@ -106,24 +106,24 @@
       },
       "tested": {
         "caption_style": {
-          "A": 26,
+          "A": 29,
           "B": 9,
           "C": 20
         },
         "hook_style": {
-          "H1": 18,
+          "H1": 19,
           "H2": 4,
           "H3": 24,
           "H4": 1,
           "H5": 1,
-          "H6": 6,
+          "H6": 8,
           "H7": 1
         },
         "verdict_style": {
           "V1": 8,
           "V2": 3,
           "V3": 17,
-          "V4": 20,
+          "V4": 23,
           "V5": 1,
           "V6": 6
         },
@@ -137,38 +137,38 @@
         }
       },
       "lessons": [
-        "Hooks should set a clear goal or stake with a payoff question: 'Rubius tiene que abrir una bóveda. ¿Lo logra?' Avoid hooks that just describe a scene.",
-        "Name a concrete object or amount at risk in the hook (car left open, 10 mil pavos, the boss's truck). Skip vague scenes like posing NPCs or driving with music.",
-        "Prefer IlloJuan and Staryuuki clips. Use DjMaRiiO, AuronPlay and Juansguarnizo sparingly until a clip has an obvious stake.",
-        "Favor V4 predictions and V6 contrarian verdicts tied to a clear consequence. Use V1 scores less, since they average below normal.",
-        "Use caption style A or C, never B. Schedule uploads at 10 AM, 7 AM or 6 PM PT when possible."
+        "Hook must pose a clear stake or question with a concrete object: coche abierto, bóveda, 10 mil pavos, abrazo sospechoso. Avoid pure description hooks (taxi, NPC posando, deportivo).",
+        "Prioritize IlloJuan and Staryuuki clips; Rubius only with a clear challenge. Deprioritize AuronPlay, DjMaRiiO and Juansguarnizo.",
+        "End the hook with a tease: '¿Lo logra?', 'Adivina quién se cuela', '¿Romance o negocio?'. Make viewers predict the outcome.",
+        "Titles: streamer name plus one intriguing object or situation ('la bóveda imposible', 'el abrazo más sospechoso'). Avoid quotes, meta jokes or vague 'no aprende' framing.",
+        "Prefer V4 prediction or V6 contrarian verdicts tied to the hook's stake. Avoid V1 scores. Use caption A or C, never B."
       ]
     },
     "roblox": {
-      "updated": "2026-12-04T19:54:55Z",
-      "videos_scored": 3,
+      "updated": "2026-12-05T19:31:21Z",
+      "videos_scored": 5,
       "weights": {
         "caption_style": {
-          "A": 0.448,
-          "B": 0.204,
-          "C": 0.348
+          "A": 0.234,
+          "B": 0.235,
+          "C": 0.53
         },
         "hook_style": {
-          "H1": 0.181,
-          "H2": 0.148,
-          "H3": 0.148,
-          "H4": 0.148,
-          "H5": 0.148,
-          "H6": 0.077,
-          "H7": 0.148
+          "H1": 0.176,
+          "H2": 0.157,
+          "H3": 0.199,
+          "H4": 0.157,
+          "H5": 0.072,
+          "H6": 0.08,
+          "H7": 0.157
         },
         "verdict_style": {
-          "V1": 0.176,
-          "V2": 0.122,
-          "V3": 0.176,
-          "V4": 0.176,
-          "V5": 0.176,
-          "V6": 0.176
+          "V1": 0.191,
+          "V2": 0.12,
+          "V3": 0.191,
+          "V4": 0.116,
+          "V5": 0.191,
+          "V6": 0.191
         },
         "title_style": {
           "count": 0.5,
@@ -181,16 +181,16 @@
       },
       "tested": {
         "caption_style": {
-          "A": 1,
+          "A": 2,
           "B": 2,
-          "C": 0
+          "C": 1
         },
         "hook_style": {
           "H1": 2,
           "H2": 0,
-          "H3": 0,
+          "H3": 1,
           "H4": 0,
-          "H5": 0,
+          "H5": 1,
           "H6": 1,
           "H7": 0
         },
@@ -198,7 +198,7 @@
           "V1": 1,
           "V2": 2,
           "V3": 0,
-          "V4": 0,
+          "V4": 2,
           "V5": 0,
           "V6": 0
         },

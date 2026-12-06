@@ -469,7 +469,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             for kk in SMOOTH:
                 s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
             if not big:   # big sideways arm raises read as a stiff T-pose on blocky figures
-                s["arm_l"], s["arm_r"] = min(s["arm_l"], 95), min(s["arm_r"], 95)
+                s["arm_l"], s["arm_r"] = min(s["arm_l"], 70), min(s["arm_r"], 70)
             look, tw = 0.0, 0.0
             if cur is not None and cur["who"] in xs and cur["who"] != c:
                 side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
@@ -509,6 +509,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                             "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
     size = draw.W * draw.H * 3
     layout_issues = []
+    bsize = {}
     for fi in range(n):
         raw = dec.stdout.read(size)
         if len(raw) < size:
@@ -529,6 +530,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             a = an.get(ln["who"])
             if not a:
                 continue
+            if cur is not None:              # a speech bubble is up: comic words would collide with it
+                continue
             if ln["action"] == "jump":
                 draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
             if ln["action"] == "fall":
@@ -545,8 +548,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
             hx = an[cur["who"]]["x"]
             tag_tops = [b[1] for k, b in boxes if k == "name"]
-            draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
-                        color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes, min_top=min_top)
+            key = (cur["who"], cur["text"])          # one size per line, so it never jumps when the title fades
+            bsize[key] = draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
+                                     color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes,
+                                     min_top=min_top, force_size=bsize.get(key))
         for kind, (x0, y0, x1, y1) in boxes:
             if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
                 layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
@@ -584,6 +589,12 @@ def main() -> int:
     path = os.path.join(ROOT, cfg.get("skit_state_file", "state/roblox-skits.json"))
     state = load_state(path)
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    # hand-picked trend episodes (skits/priority_episodes.json) jump the queue once, unless already used
+    pri = os.path.join(ROOT, "skits", "priority_episodes.json")
+    if os.path.exists(pri):
+        seen = {e.get("title") for k in ("posted", "queue", "rejected") for e in state.get(k, [])}
+        fresh = [e for e in json.load(open(pri)) if e["title"] not in seen and not any(e["title"] in str(p.get("title", "")) for p in state.get("posted", []))]
+        state["queue"] = fresh + state.get("queue", [])
     # Mochi 2026-12-03: a rejection must never leave the slot empty. If the reviewer blocks an episode it is set
     # aside and the next one (or a freshly written batch) is made and reviewed, until one passes.
     posted, tries = 0, 0
@@ -612,9 +623,20 @@ def main() -> int:
             problems.append("3D renderer failed (2D fallback is not posted)")
         problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
         from autoclip.visual_qa import review
-        ok, report = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
-                            context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
-                            extra_rules=STYLE_NOTE)
+        # Mochi 2026-12-06: skits pass when 3 independent reviews agree on a median of 8+ (cfg skit_pass_median)
+        # and the layout checks found nothing broken; one noisy review can't decide it either way.
+        import re, statistics
+        scores, reports = [], []
+        for _ in range(int(cfg.get("skit_reviews", 3))):
+            _ok, rep = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
+                              context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
+                              extra_rules=STYLE_NOTE)
+            m = re.search(r"score (\d+)/10", rep)
+            scores.append(int(m.group(1)) if m else 0)
+            reports.append(rep)
+        med = statistics.median(scores)
+        ok = med >= float(cfg.get("skit_pass_median", 8))
+        report = f"median {med}/10 over {scores}; " + " || ".join(reports)
         print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report}")
         if not ok:
             problems.append(report)

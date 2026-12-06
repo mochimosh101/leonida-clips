@@ -1,124 +1,6 @@
 {
   "queue": [
     {
-      "series": "Tecnología",
-      "premise": "¿Y si internet se apagara un día entero?",
-      "on_screen_hook": "24 horas sin internet",
-      "hook": "Internet se apaga veinticuatro horas. Empieza la cuenta.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primera hora: nadie puede pagar con tarjeta en la tienda.",
-          "image_prompt": "Photorealistic vertical image of a long line of confused shoppers at a supermarket checkout, seen from behind, no readable signs, no text",
-          "mood": "shock"
-        },
-        {
-          "line": "Mediodía: la gente vuelve a preguntar direcciones a extraños.",
-          "image_prompt": "Photorealistic vertical image of two strangers talking on a sunny city sidewalk, one pointing down the street, faces not in focus, no signs, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y de noche, familias enteras conversando sin ninguna pantalla.",
-          "image_prompt": "Photorealistic vertical image of a family laughing together around a dinner table lit by warm candles, seen from a distance, cozy mood, no text",
-          "mood": "listen"
-        }
-      ],
-      "fact": "Dato real: internet entre continentes viaja casi todo por cables submarinos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Sobrevivirías veinticuatro horas sin internet?",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si internet se apagara un día?",
-      "description": "Un día entero sin internet: pagos bloqueados, gente perdida y, quizá, más conversaciones. Y todo depende de cables bajo el mar.",
-      "tags": [
-        "internet",
-        "apagón",
-        "tecnología",
-        "cables submarinos",
-        "un día sin internet",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
-      "series": "Cotidiano",
-      "premise": "¿Y si no existieran los espejos?",
-      "on_screen_hook": "¿Un mundo sin espejos?",
-      "hook": "Crees que conoces tu cara, pero sin espejos...",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Solo te verías en charcos, cucharas y ventanas.",
-          "image_prompt": "Photorealistic vertical image of a rain puddle on a city street reflecting a blurry silhouette and the sky, moody evening light, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Las fotos serían tu única pista de cómo eres.",
-          "image_prompt": "Photorealistic vertical image of an old film camera resting on a wooden table in soft window light, nostalgic mood, no text",
-          "mood": "listen"
-        },
-        {
-          "line": "Y lo raro: te sorprendería tu propia cara al verla.",
-          "image_prompt": "Photorealistic vertical image of a person seen from behind looking at their faint reflection in a dark window at night, mysterious mood, no text",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: los bebés se reconocen en el espejo hacia los dos años.",
-      "fact_mood": "think",
-      "ending": "¿Te reconocerías en la calle? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si no existieran los espejos?",
-      "description": "Sin espejos, casi no sabrías cómo es tu cara. Hasta los bebés tardan cerca de dos años en reconocerse.",
-      "tags": [
-        "espejos",
-        "reflejo",
-        "cotidiano",
-        "bebés",
-        "psicología",
-        "y si",
-        "curiosidades"
-      ]
-    },
-    {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si dejáramos de parpadear?",
-      "on_screen_hook": "¿Y si no parpadearas nunca?",
-      "hook": "Crees que parpadear no importa, pero escucha esto.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Sin parpadear, en minutos sentirías los ojos secos y ardiendo.",
-          "image_prompt": "Photorealistic vertical portrait of an anonymous young person with wide open, slightly reddened eyes, soft studio light, face partly in shadow, no text",
-          "mood": "yikes"
-        },
-        {
-          "line": "El polvo se quedaría pegado, sin nada que lo limpie.",
-          "image_prompt": "Photorealistic vertical image of dust particles floating in a beam of sunlight inside a quiet room, cinematic atmosphere, no text",
-          "mood": "think"
-        },
-        {
-          "line": "Y lo más raro: nunca más tendrías un segundo a oscuras.",
-          "image_prompt": "Photorealistic vertical image of a person seen from behind standing in a bright white room flooded with light, dreamy and surreal, no text",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: parpadeamos miles de veces al día sin darnos cuenta.",
-      "fact_mood": "mindblown",
-      "ending": "Y ahora, intenta no parpadear.",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si dejaras de parpadear?",
-      "description": "Sin parpadear, tus ojos se secarían y se llenarían de polvo en minutos. Un gesto que haces miles de veces al día sin notarlo.",
-      "tags": [
-        "parpadear",
-        "ojos",
-        "cuerpo humano",
-        "curiosidades del cuerpo",
-        "y si",
-        "ciencia",
-        "biología"
-      ],
-      "remake_of": "GBZDJzwGgoE"
-    },
-    {
       "series": "Planeta Tierra",
       "premise": "¿Y si los océanos fueran de agua dulce?",
       "on_screen_hook": "¿Mar de agua dulce?",
@@ -207,7 +89,10 @@
     "¿Y si los océanos fueran de agua dulce?",
     "¿Y si pudieras escuchar el Sol?",
     "¿Y si los pulpos vivieran tanto como nosotros?",
-    "¿Y si nadie hubiera domesticado nunca al perro?"
+    "¿Y si nadie hubiera domesticado nunca al perro?",
+    "¿Y si internet se apagara un día entero?",
+    "¿Y si no existieran los espejos?",
+    "¿Y si dejáramos de parpadear?"
   ],
   "posted": [
     {
@@ -358,6 +243,72 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-04T20:44:24Z"
+    },
+    {
+      "video_id": "yF2HsIWQyy4",
+      "episode": 8,
+      "title": "¿Qué pasaría si internet se apagara un día?",
+      "premise": "¿Y si internet se apagara un día entero?",
+      "series": "Tecnología",
+      "hook_style": "H4",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "duration": 23.1,
+      "moods": [
+        "hook",
+        "host",
+        "host",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-05T09:10:28Z"
+    },
+    {
+      "video_id": "ZRlDEY68UhE",
+      "episode": 9,
+      "title": "¿Y si no existieran los espejos?",
+      "premise": "¿Y si no existieran los espejos?",
+      "series": "Cotidiano",
+      "hook_style": "H3",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "duration": 23.5,
+      "moods": [
+        "hook",
+        "scene",
+        "host",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-05T20:44:47Z"
+    },
+    {
+      "video_id": "P2j0ItbPA7Y",
+      "episode": 10,
+      "title": "¿Qué pasaría si dejaras de parpadear?",
+      "premise": "¿Y si dejáramos de parpadear?",
+      "series": "Cuerpo humano",
+      "hook_style": "H3",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "duration": 22.8,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-06T08:56:07Z"
     }
   ],
   "skipped": [
