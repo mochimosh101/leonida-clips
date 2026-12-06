@@ -148,7 +148,7 @@ def voice_beats(work):
             words = [(k * 0.34, (k + 1) * 0.34, w) for k, w in enumerate(toks)]
             dur, mp3 = len(toks) * 0.34, None
         # a beat of silence before Barry speaks lets his deadpan land (Edge TTS can't time a pause itself)
-        lead = 0.35 if i == 0 else (0.45 if b.get("voice") == "barry" else 0.1)
+        lead = 0.35 if i == 0 else (0.45 if b.get("voice") == "barry" else (0.4 if b.get("twist") else 0.1))   # beat of silence before the twist
         end = t + lead + dur + PAD + (1.6 if b.get("end") else 0.0)
         toks = b["say"].split()
         if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
@@ -304,6 +304,18 @@ def soundtrack(beats, total, work):
         s0 = max(0, int((h - 0.18) * sr))
         e0 = min(mix.size, s0 + n)
         mix[s0:e0] += sweep[: e0 - s0] * 0.10
+    for b in beats:                                 # twist: music ducks in the pause, then one low boom on the line
+        if not b.get("twist"):
+            continue
+        t0 = b["t"][0]
+        d0, d1 = int(t0 * sr), min(mix.size, int((t0 + b["lead"] + 0.9) * sr))
+        mix[d0:d1] *= 0.25
+        n = int(0.9 * sr)
+        tt = np.arange(n) / sr
+        boom = np.sin(2 * np.pi * (52 - 18 * tt) * tt) * np.exp(-tt * 4.5) * 0.55
+        s0 = int((t0 + b["lead"]) * sr)
+        e0 = min(mix.size, s0 + n)
+        mix[s0:e0] += boom[: e0 - s0]
     for b in beats:
         if not b["mp3"]:
             continue
