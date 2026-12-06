@@ -142,7 +142,8 @@ def voice_beats(work):
             toks = b["say"].split()
             words = [(k * 0.34, (k + 1) * 0.34, w) for k, w in enumerate(toks)]
             dur, mp3 = len(toks) * 0.34, None
-        lead = 0.35 if i == 0 else 0.1
+        # a beat of silence before Barry speaks lets his deadpan land (Edge TTS can't time a pause itself)
+        lead = 0.35 if i == 0 else (0.45 if b.get("voice") == "barry" else 0.1)
         end = t + lead + dur + PAD + (1.6 if b.get("end") else 0.0)
         toks = b["say"].split()
         if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
@@ -169,16 +170,46 @@ def _beat_at(beats, t):
     return beats[-1]
 
 
+def punches(beats):
+    """Times (s) of emphasised words, at most one per beat: a word ending in ! or ?, or in CAPS."""
+    out = []
+    for b in beats:
+        for a0, _, w in b["words"]:
+            core = re.sub(r"[^A-Za-z]", "", w)
+            if w.rstrip('"\'').endswith(("!", "?")) or (len(core) > 2 and core.isupper()):
+                out.append(b["t"][0] + b["lead"] + a0)
+                break
+    return out
+
+
+def _shot(s, u):
+    """Camera for this moment of a beat. Research (Dec 2026): top story Shorts change shot every 0.5-2.5 s, so a
+    long beat without its own alternate camera cuts to a tighter shot on its lead character every ~1.8 s."""
+    dur = s["t"][1] - s["t"][0]
+    if s.get("alt"):
+        return s["alt"] if int(u / 1.6) % 2 == 1 else s["cam"]
+    fw, fl, cx = s["cam"]
+    if dur > 3.2 and len(s["cast"]) <= 2 and fw > 6.5 and int(u / 1.8) % 2 == 1:
+        lead_x = next(iter(s["cast"].values()))["x"]
+        return (fw * 0.74, min(1.05, fl + 0.06), cx + (lead_x - cx) * 0.6)
+    return s["cam"]
+
+
 def states(beats, total):
     from skits import anim
     from skits.draw import SAFE_CX
     out, sm = [], {}
+    hits = punches(beats)
     for i in range(int(total * FPS)):
         t = i / FPS
         s = _beat_at(beats, t)
         u = t - s["t"][0]
-        fw, fl, cx = s["alt"] if s.get("alt") and int(u / 1.6) % 2 == 1 else s["cam"]
+        fw, fl, cx = _shot(s, u)
         fw = fw - s.get("push", 0.35) * u / (s["t"][1] - s["t"][0])
+        # zoom punch + a little shake on the emphasised word
+        k = max([math.exp(-(t - h) / 0.12) for h in hits if 0 <= t - h < 0.45] or [0.0])
+        fw *= 1 - 0.07 * k
+        shake = 0.06 * k * math.sin(t * 90)
         pxu = 1080 / fw
         talking = s.get("voice") == "barry" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
@@ -210,7 +241,7 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2)))
         out.append(dict(scene=s["scene"], studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
-                        sway_y=round(0.03 * math.sin(t * 0.8), 3), chars=chars))
+                        sway_y=round(0.03 * math.sin(t * 0.8) + shake, 3), sway_x=round(shake * 0.7, 3), chars=chars))
     return out
 
 
@@ -249,6 +280,15 @@ def soundtrack(beats, total, work):
     import wave
     sr = 44100
     mix = music(total, sr)
+    rng = np.random.default_rng(7)
+    for h in punches(beats):                        # soft whoosh under each zoom punch
+        n = int(0.32 * sr)
+        tt = np.linspace(0, 1, n)
+        noise = rng.standard_normal(n)
+        sweep = np.convolve(noise, np.ones(12) / 12, mode="same") * np.sin(np.pi * tt) ** 2
+        s0 = max(0, int((h - 0.18) * sr))
+        e0 = min(mix.size, s0 + n)
+        mix[s0:e0] += sweep[: e0 - s0] * 0.10
     for b in beats:
         if not b["mp3"]:
             continue
