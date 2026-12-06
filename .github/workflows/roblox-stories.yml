@@ -71,19 +71,7 @@ jobs:
             echo "Roblox channel not connected yet (YOUTUBE_REFRESH_TOKEN_ROBLOX missing). Skipping."; exit 0
           fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
-            python - <<'PY' || { echo "Not time for a new episode yet; skipping."; exit 0; }
-          import json, datetime as dt, sys
-          try:
-              posted = json.load(open("state/roblox-stories.json")).get("posted", [])
-          except FileNotFoundError:
-              posted = []
-          now = dt.datetime.now(dt.timezone.utc)
-          ages = [(now - dt.datetime.strptime(p["posted_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
-                  for p in posted if p.get("posted_at")]
-          recent = [a for a in ages if a < 24]
-          print(f"last episode {min(ages):.1f} h ago, {len(recent)} in 24 h" if ages else "no episodes yet")
-          sys.exit(0 if (not ages or min(ages) >= 20) and len(recent) < 1 else 1)
-          PY
+            python scripts/rotation.py story || { echo "Not time for a new episode yet; skipping."; exit 0; }   # skit -> story -> clip rotation (Mochi 2026-12-06)
           fi
           python -m skits.story_auto $DRY
 

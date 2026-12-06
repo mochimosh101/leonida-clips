@@ -83,19 +83,7 @@ jobs:
             exit 0
           fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
-            python - <<'PY' || { echo "Not time for a new Roblox Short yet; skipping."; exit 0; }
-          import json, datetime as dt, sys
-          try:
-              posted = [p for p in json.load(open("state/posted-roblox.json")) if not p.get("dry_run")]
-          except FileNotFoundError:
-              posted = []
-          now = dt.datetime.now(dt.timezone.utc)
-          ages = [(now - dt.datetime.strptime(p["posted_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
-                  for p in posted if p.get("posted_at")]
-          recent = [a for a in ages if a < 24]
-          print(f"last Roblox Short {min(ages):.1f} h ago, {len(recent)} in 24 h" if ages else "no Roblox Shorts yet")
-          sys.exit(0 if (not ages or min(ages) >= 4) and len(recent) < 2 else 1)
-          PY
+            python scripts/rotation.py clip || { echo "Not time for a new Roblox Short yet; skipping."; exit 0; }   # skit -> story -> clip rotation (Mochi 2026-12-06)
           fi
           python -m autoclip.main --config config.roblox.yaml $DRY ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.clip_id && format('--clip-id {0}', inputs.clip_id) || '' }} --mode family
 
