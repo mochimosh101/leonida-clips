@@ -464,7 +464,7 @@ def render(out):
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene])) + "\n")
             for st in states(beats, total):
                 f.write(json.dumps(st, separators=(",", ":")) + "\n")
-        subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=3600)
+        subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=max(3600, int(total * FPS * 3.2)))   # long stories (Mochi 2026-12-06) render longer
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
         silent = os.path.join(work, "v.mp4")

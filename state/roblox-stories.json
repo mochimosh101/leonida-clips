@@ -1,20 +1,542 @@
 {
- "queue": [],
- "rejected": [],
- "posted": [
-  {
-   "title": "In THIS town, you MUST buy from Barry before sunset",
-   "story": "rock",
-   "part": 1,
-   "youtube_id": "zcpGMrSjtBo",
-   "posted_at": "2026-12-06T17:20:41Z"
-  },
-  {
-   "title": "In THIS town, the rock Barry sold Kevin started GLOWING (Part 2)",
-   "story": "rock",
-   "part": 2,
-   "youtube_id": "hPyxPaT5DB0",
-   "posted_at": "2026-12-06T18:48:02Z"
-  }
- ]
+  "queue": [
+    {
+      "story": "handwritten-20261206-futurecall",
+      "part": 1,
+      "parts": 1,
+      "title": "In THIS town, your future self calls you at 16. Kevin's never did 😳",
+      "description": "Everyone in this town gets one phone call from their future self on their sixteenth birthday. Kevin got silence. So he went to the only person who never asked about it: Barry. 📞",
+      "tags": [
+        "roblox story",
+        "in this town",
+        "roblox animation",
+        "story",
+        "plot twist",
+        "mystery",
+        "animated story",
+        "barry"
+      ],
+      "beats": [
+        {
+          "say": "In THIS town, your future self calls you on your sixteenth birthday.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "One phone call. One sentence. Everyone gets one.",
+          "voice": "narrator",
+          "setup": "street_crowd",
+          "chars": [
+            "mia",
+            "slayer",
+            "kevin"
+          ],
+          "exprs": [
+            "smug",
+            "neutral",
+            "happy"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "Mia's future self said, buy low, sell never. She has not stopped smiling since.",
+          "voice": "narrator",
+          "setup": "street_two",
+          "chars": [
+            "mia",
+            "kevin"
+          ],
+          "exprs": [
+            "smug",
+            "happy"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "Slayer's said, stop trying so hard. He tried very hard to ignore it.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "slayer"
+          ],
+          "exprs": [
+            "angry"
+          ],
+          "action": "shake",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "Tonight was Kevin's turn. He sat by his phone from noon.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "Six o'clock. Nothing. Nine o'clock. Nothing.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "neutral"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "At midnight the phone stayed silent.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "By breakfast the whole town knew. Kevin got no call.",
+          "voice": "narrator",
+          "setup": "street_crowd",
+          "chars": [
+            "kevin",
+            "mia",
+            "slayer"
+          ],
+          "exprs": [
+            "sad",
+            "shocked",
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "And everyone knew what that meant. No call means no future.",
+          "voice": "narrator",
+          "setup": "street_two",
+          "chars": [
+            "kevin",
+            "mia"
+          ],
+          "exprs": [
+            "sad",
+            "neutral"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Mia tried to sell him future insurance. Half price, because of the circumstances.",
+          "voice": "narrator",
+          "setup": "market_two",
+          "chars": [
+            "mia",
+            "kevin"
+          ],
+          "exprs": [
+            "smug",
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "So Kevin went to the one person who never asked about his phone.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "sad"
+          ],
+          "action": "walk_in",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Barry. The shopkeeper. Same counter, same apron, since forever.",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "neutral",
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Barry, did you ever get your call?",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "neutral",
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "No. Never needed one.",
+          "voice": "barry",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "neutral"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Kevin noticed something he had walked past a thousand times.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "The old phone behind the counter. Every night at eleven fifty nine, the line glowed busy.",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "neutral",
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Who do you call every night, Barry?",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Barry didn't answer. He just straightened a shelf that was already straight.",
+          "voice": "narrator",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "That night Kevin hid behind the barrels and waited.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "neutral"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "At eleven fifty nine, Barry picked up the phone, opened a thick old book, and cleared his throat.",
+          "voice": "narrator",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "neutral"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Then he spoke in Mia's voice. Buy low, sell never.",
+          "voice": "narrator",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "smug"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Kevin's heart dropped.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "There were no future selves. There never had been. Every call in this town came from Barry, reading lines from a script.",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "sad",
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": true
+        },
+        {
+          "say": "You lied to everyone?",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "angry"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "The script says every child gets a future. I just read it out.",
+          "voice": "barry",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Then why not me?",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "sad"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Barry turned the book around. Kevin's page was blank.",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "sad",
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Nobody wrote you, Kevin. For the first time in this town, someone gets to decide for themselves.",
+          "voice": "barry",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Kevin looked at the blank page for a long time. Then he smiled.",
+          "voice": "narrator",
+          "setup": "shop_customer_closeup",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "No call meant no future. It also meant no script.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "The next morning, Kevin walked out of town, past the sign nobody had ever passed.",
+          "voice": "narrator",
+          "setup": "street_solo",
+          "chars": [
+            "kevin"
+          ],
+          "exprs": [
+            "happy"
+          ],
+          "action": "walk_in",
+          "night": false,
+          "twist": false
+        },
+        {
+          "say": "And behind the counter, for the first time ever, Barry's phone rang on its own.",
+          "voice": "narrator",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Hello, Barry. This is Town One. You're off script.",
+          "voice": "narrator",
+          "setup": "shop_barry_closeup",
+          "chars": [
+            "barry"
+          ],
+          "exprs": [
+            "shocked"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        },
+        {
+          "say": "Who is calling Barry? Tell me in the comments.",
+          "voice": "narrator",
+          "setup": "shop_counter",
+          "chars": [
+            "barry",
+            "kevin"
+          ],
+          "exprs": [
+            "shocked",
+            "neutral"
+          ],
+          "action": "",
+          "night": true,
+          "twist": false
+        }
+      ]
+    }
+  ],
+  "rejected": [],
+  "posted": [
+    {
+      "title": "In THIS town, you MUST buy from Barry before sunset",
+      "story": "rock",
+      "part": 1,
+      "youtube_id": "zcpGMrSjtBo",
+      "posted_at": "2026-12-06T17:20:41Z"
+    },
+    {
+      "title": "In THIS town, the rock Barry sold Kevin started GLOWING (Part 2)",
+      "story": "rock",
+      "part": 2,
+      "youtube_id": "hPyxPaT5DB0",
+      "posted_at": "2026-12-06T18:48:02Z"
+    }
+  ]
 }
