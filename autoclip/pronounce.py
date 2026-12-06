@@ -65,6 +65,7 @@ def watched(text: str) -> list[str]:
 
 
 _MODEL = None
+LAST_HEARD = ""   # transcript from the latest check(), for logs
 
 
 def check(audio_path: str, text: str) -> list[str]:
@@ -78,7 +79,9 @@ def check(audio_path: str, text: str) -> list[str]:
             from faster_whisper import WhisperModel
             _MODEL = WhisperModel(os.environ.get("PRONOUNCE_MODEL", "base.en"), device="cpu", compute_type="int8")
         segs, _ = _MODEL.transcribe(audio_path, language="en", beam_size=3)   # no prompt: it would bias the check
-        heard = {re.sub(r"[^a-z.]", "", w.lower()) for s in segs for w in s.text.split()}
+        global LAST_HEARD
+        LAST_HEARD = " ".join(s.text.strip() for s in segs)
+        heard = {re.sub(r"[^a-z.]", "", w.lower()) for w in LAST_HEARD.split()}
     except Exception as e:  # noqa: BLE001 - no listener: don't block posting on tooling
         print(f"pronunciation check skipped: {e}")
         return []

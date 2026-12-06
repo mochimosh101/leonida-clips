@@ -35,7 +35,7 @@ def _edge(text: str, out_path: str, host: dict) -> str:
         bad = pronounce.check(out_path, text)
         if not bad:
             break
-        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); respelling")
+        print(f"pronunciation: {bad} misheard in {text!r} (try {attempt + 1}); heard {pronounce.LAST_HEARD!r}; respelling")
     return out_path
 
 
