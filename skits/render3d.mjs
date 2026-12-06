@@ -38,9 +38,19 @@ async function renderChunk(idx, from, to, outFile) {
       : name.endsWith(".json") ? "application/json" : /\.(obj|mtl)$/.test(name) ? "text/plain" : "application/octet-stream";
     return route.fulfill({ path: f, contentType: type });
   });
-  await page.goto("http://skit.local/scene.html");
+  await page.goto("http://skit.local/scene.html" + (process.env.SKIT_QS || ""));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   if (header.size) await page.evaluate((sz) => window.setSize(sz[0], sz[1]), header.size);
+  if (header.export_glb) {          // export frames as GLB + camera json instead of rendering video
+    for (let i = from; i < to; i++) {
+      const r = await page.evaluate((s) => window.exportGLB(JSON.parse(s)), states[i]);
+      const base = header.export_glb.replace("%03d", String(i + 1).padStart(3, "0"));
+      fs.writeFileSync(base + ".glb", Buffer.from(r.glb, "base64"));
+      fs.writeFileSync(base + ".json", JSON.stringify({ cam: r.cam, sun: r.sun }));
+    }
+    await browser.close();
+    return [];
+  }
   const codec = header.transparent ? "png" : "mjpeg";
   const out = header.ffmpeg_out.slice(0, -1).concat([outFile]);
   const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-c:v", codec, "-framerate", String(header.fps || 30),

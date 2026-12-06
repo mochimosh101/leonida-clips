@@ -45,9 +45,9 @@ const INK = "#1c1a1e";
 // body types: proportions in studs
 const BODY = {
   classic: { legH: 2.0, legW: 0.92, hipX: 0.5, torsoW: 1.95, torsoH: 2.0, torsoD: 1.0, waistW: 1.95, armW: 0.88, armL: 1.95, headS: 1.42 },
-  slender: { legH: 2.25, legW: 0.74, hipX: 0.41, torsoW: 1.66, torsoH: 1.9, torsoD: 0.86, waistW: 1.42, armW: 0.66, armL: 2.0, headS: 1.36 },
-  sturdy: { legH: 1.85, legW: 0.98, hipX: 0.54, torsoW: 2.2, torsoH: 2.05, torsoD: 1.22, waistW: 2.25, armW: 0.92, armL: 1.85, headS: 1.46 },
-  athletic: { legH: 2.15, legW: 0.82, hipX: 0.45, torsoW: 2.05, torsoH: 2.0, torsoD: 0.98, waistW: 1.6, armW: 0.8, armL: 2.0, headS: 1.38 },
+  slender: { legH: 2.6, legW: 0.62, hipX: 0.36, torsoW: 1.5, torsoH: 1.95, torsoD: 0.8, waistW: 1.22, armW: 0.56, armL: 2.25, headS: 1.3 },
+  sturdy: { legH: 2.1, legW: 0.92, hipX: 0.52, torsoW: 2.1, torsoH: 2.1, torsoD: 1.18, waistW: 2.15, armW: 0.82, armL: 2.0, headS: 1.36 },
+  athletic: { legH: 2.5, legW: 0.72, hipX: 0.42, torsoW: 1.95, torsoH: 2.05, torsoD: 0.92, waistW: 1.42, armW: 0.7, armL: 2.2, headS: 1.3 },
 };
 
 // the cast: body, skin and an outfit description
