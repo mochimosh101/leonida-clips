@@ -4,6 +4,8 @@
 // screen anchors so speech bubbles and name tags can be placed over the right head.
 import * as THREE from "./three.module.min.js";
 import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
+import { OBJLoader } from "./OBJLoader.js";
+import { MTLLoader } from "./MTLLoader.js";
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -67,7 +69,8 @@ function decal(w, h, tex, z = 0) {
 const CAST = {
   barry: { skin: [247, 205, 160], shirt: [236, 236, 240], pants: [62, 64, 78], shoes: [40, 34, 32], hair: [112, 76, 46],
            apron: [40, 118, 222], glasses: true, moustache: true },
-  kevin: { skin: [245, 205, 48], shirt: [30, 110, 220], pants: [72, 172, 62], shoes: [72, 172, 62], hair: null, bald: true },
+  kevin: { skin: [245, 205, 48], shirt: [30, 110, 220], pants: [72, 172, 62], shoes: [72, 172, 62], hair: null, bald: true,
+           arms: [245, 205, 48] },
   slayer: { skin: [206, 150, 110], shirt: [30, 30, 38], pants: [24, 24, 30], shoes: [200, 30, 40], hair: [22, 22, 26],
             shades: true, hood: [44, 44, 56] },
   mia: { skin: [240, 196, 170], shirt: [255, 116, 178], pants: [92, 62, 146], shoes: [255, 255, 255], hair: [255, 92, 162],
@@ -285,7 +288,7 @@ class Toy {
     const k = [f.expr, f.mouth, f.blink ? 1 : 0, Math.round((f.look || 0) * 4)].join("|");
     if (k === this.faceKey) return;
     this.faceKey = k;
-    drawFace(this.faceCanvas.getContext("2d"), this.c, f);
+    drawFace(this.faceCanvas.getContext("2d"), this.faceC || this.c, f);
     this.faceTex.needsUpdate = true;
   }
   pose(p) {
@@ -298,7 +301,7 @@ class Toy {
     const lg = (p.leg || 0) * D;
     this.legs[0].rotation.x = lg; this.legs[1].rotation.x = -lg;
     this.head.rotation.set((p.nod || 0) * D, (p.look || 0) * 0.22, -(p.head_tilt || 0) * D);
-    this.head.position.y = 4.0 - (p.head_dy || 0) / 150;
+    this.head.position.y = (this.headY ?? 4.0) - (p.head_dy || 0) / 150;
     this.body.rotation.z = -(p.rot || 0) * D;
     this.body.scale.set(Math.max(0.06, p.squash ?? 1), 1, 1);
     this.root.rotation.y = (p.turn || 0) * D;
@@ -474,7 +477,180 @@ scene.add(key); scene.add(key.target);
 const rim = new THREE.DirectionalLight(0xbfd8ff, 1.3); rim.position.set(-10, 10, -12); scene.add(rim);
 const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-6, 4, 12); scene.add(fill);
 
+
+// ---------------- Roblox Studio assets (assets/studio, exported as OBJ in studs) ----------------
+const STUDIO = { sets: {}, chars: {} };
+function studioMat(m) {
+  // Studio writes linear colours; MTLLoader assumes sRGB, so undo its conversion. Keep the diffuse map, drop alpha/bump maps.
+  const col = m.color ? m.color.clone().convertLinearToSRGB() : new THREE.Color(1, 1, 1);
+  return new THREE.MeshStandardMaterial({ color: col, map: m.map || null, roughness: 0.62, metalness: 0.0,
+    alphaTest: m.map ? 0.5 : 0, side: THREE.FrontSide });
+}
+const _avgCache = new Map();
+function avgColor(m) {
+  // flat sRGB colour [r,g,b] 0-255: the material colour times the average of its texture (if any)
+  const base = m.color ? m.color.clone() : new THREE.Color(1, 1, 1);   // already converted back to sRGB values
+  let f = [1, 1, 1];
+  const img = m.map && m.map.image;
+  if (img && img.width) {
+    if (!_avgCache.has(img)) {
+      const c = document.createElement("canvas"); c.width = c.height = 16;
+      const g = c.getContext("2d"); g.drawImage(img, 0, 0, 16, 16);
+      const d = g.getImageData(0, 0, 16, 16).data; let r = 0, gg = 0, b = 0, a = 0;
+      for (let i = 0; i < d.length; i += 4) { const w = d[i + 3] / 255; r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; a += w; }
+      _avgCache.set(img, a ? [r / a / 255, gg / a / 255, b / a / 255] : [1, 1, 1]);
+    }
+    f = _avgCache.get(img);
+  }
+  return [base.r * f[0], base.g * f[1], base.b * f[2]].map((v) => Math.round(Math.min(1, v) * 255));
+}
+async function waitMaps(obj) {
+  const imgs = [];
+  obj.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.map && m.map.image === undefined) imgs.push(m.map); });
+  const t0 = Date.now();
+  while (imgs.some((t) => !t.image || !t.image.width) && Date.now() - t0 < 15000) await new Promise((r) => setTimeout(r, 50));
+}
+async function loadStudioObj(dir) {
+  const base = `studio/${dir}/`;
+  const mtl = await new MTLLoader().setPath(base).loadAsync(`${dir}.mtl`);
+  mtl.preload();
+  const obj = await new OBJLoader().setMaterials(mtl).setPath(base).loadAsync(`${dir}.obj`);
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = Array.isArray(o.material) ? o.material.map(studioMat) : studioMat(o.material);
+    o.castShadow = true; o.receiveShadow = true;
+  });
+  return obj;
+}
+// scene name -> studio set, offset into our world (characters stand at y=0 around x=0, camera at +z looking -z)
+const STUDIO_SETS = {
+  shop: { dir: "barry_shop", scale: 0.75, off: [0, -0.75, -1.0], cullZ: 4, hide: /^(Ceiling|Lampcord|Lampbulb)/ },
+  spawn: { dir: "town_street", off: [-148.3, -1.6, -11.5], cullZ: 1.2 },
+  obby: { dir: "lava_obby", rotY: Math.PI / 2, off: [0, -4, 272], cullZ: 7 },   // turned so the jumps run away from the camera
+};
+const STUDIO_CHARS = { barry: "Barry", kevin: "Kevin", mia: "Mia", slayer: "Slayer" };
+async function loadStudio() {
+  for (const [name, d] of Object.entries(STUDIO_SETS)) {
+    try { STUDIO.sets[name] = await loadStudioObj(d.dir); } catch (e) { console.error("studio set", name, e.message); }
+  }
+  for (const id of Object.keys(STUDIO_CHARS)) {
+    try {
+      const obj = await loadStudioObj(id);            // accessories we built from our own parts
+      const rig = await (await fetch(`studio/${id}/rig.json`)).json();   // R15 part boxes (sizes only)
+      for (const [name, b] of Object.entries(rig)) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(b[3] - b[0], b[4] - b[1], b[5] - b[2])
+          .translate((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2), plastic([255, 255, 255]));
+        m.name = name; obj.add(m);
+      }
+      STUDIO.chars[id] = obj;
+    } catch (e) { console.error("studio char", id, e.message); }
+  }
+}
+function buildStudioSet(name) {
+  const src = STUDIO.sets[name], d = STUDIO_SETS[name];
+  const base = buildSet(name);              // keep the sky, fog and lamp of the procedural set
+  const g = new THREE.Group(); g.userData = base.userData;
+  base.traverse((o) => { if (o.isLight) g.add(o.clone()); });
+  const s = src.clone(true);
+  s.scale.setScalar(d.scale || 1);
+  s.rotation.y = d.rotY || 0;
+  s.position.set(...d.off);
+  g.add(s);
+  g.updateMatrixWorld(true);
+  const box = new THREE.Box3(), c = new THREE.Vector3();
+  s.traverse((o) => {                       // anything between the cast and the camera goes
+    if (!o.isMesh) return;
+    if (d.hide && d.hide.test(o.name)) { o.visible = false; return; }
+    if (/^(Lava|Killbrick|Lamphead|Registerscreen|Spawnpad)/.test(o.name)) {
+      for (const m of [].concat(o.material)) { m.emissive = m.color.clone(); m.emissiveIntensity = 0.8; }
+    }
+    box.setFromObject(o); box.getCenter(c);
+    if (c.z > d.cullZ && box.max.y > 0.3) o.visible = false;
+  });
+  return g;
+}
+// R15 joints relative to the feet (studs): hips, shoulders, neck
+function studioToy(id) {
+  const t = new Toy(id);
+  const src = STUDIO.chars[id];
+  if (!src) return t;
+  // strip the procedural body, keep the groups (pivots) and the face canvas
+  const faceMesh = t.head.children.find((o) => o.material && o.material.map === t.faceTex);
+  for (const grp of [t.body, ...t.legs, ...t.arms, t.head]) {
+    for (const o of [...grp.children]) if (o.isMesh) grp.remove(o);
+  }
+  const all = new THREE.Box3().setFromObject(src);
+  const cx = (all.min.x + all.max.x) / 2, cz = (all.min.z + all.max.z) / 2, y0 = all.min.y;
+  const prep = new THREE.Matrix4().makeTranslation(-cx, -y0, -cz);   // Studio rigs already face +z
+  const parts = [];
+  src.traverse((o) => { if (o.isMesh) parts.push(o); });
+  const cap = STUDIO_CHARS[id];
+  // Licence-safe rebuild: Roblox's own R15 body meshes and material textures stay in Roblox. Each body part becomes
+  // our own rounded block at the same size and place, and every part gets a flat colour sampled from its texture.
+  const body = new RegExp(`^${cap}\\d+$`);
+  const meshes = parts.map((o) => {
+    let geo = o.geometry.clone().applyMatrix4(prep); geo.computeBoundingBox();
+    const src = [].concat(o.material)[0];
+    let mat = plastic(avgColor(src));
+    if (body.test(o.name)) {
+      const n = +o.name.slice(cap.length), pal = t.c;    // R15 part numbers -> our palette
+      const role = n === 1 ? pal.skin : [3, 7].includes(n) ? pal.shirt : [5, 9].includes(n) ? pal.shoes
+        : [2, 4, 6, 8].includes(n) ? pal.pants : [14, 15].includes(n) ? pal.skin : (pal.arms || pal.shirt);
+      mat = plastic(role);
+    } else if (/^Apron/.test(o.name) && t.c.apron) {
+      mat = plastic(/pocket/i.test(o.name) ? shade(t.c.apron, 0.85) : t.c.apron);
+      const b = geo.boundingBox, sz = new THREE.Vector3(), c = new THREE.Vector3(); b.getSize(sz); b.getCenter(c);
+      const r = Math.min(0.12, Math.min(sz.x, sz.y, sz.z) * 0.18);
+      geo = new RoundedBoxGeometry(sz.x, sz.y, sz.z, 3, r).translate(c.x, c.y, c.z); geo.computeBoundingBox();
+    }
+    const m = new THREE.Mesh(geo, mat);
+    m.name = o.name; m.castShadow = true;
+    return m;
+  });
+  const head = meshes.find((m) => m.name === `${cap}1`);
+  const neckY = head ? head.geometry.boundingBox.min.y : 4.27;
+  const torso = meshes.find((m) => m.name === `${cap}7`);
+  const shoulderY = torso ? torso.geometry.boundingBox.max.y - 0.35 : 3.9;
+  const hipY = (meshes.find((m) => m.name === `${cap}3`)?.geometry.boundingBox.min.y) ?? 2.2;
+  const attach = (grp, m, jx, jy) => { m.geometry.translate(-jx, -jy, 0); grp.add(m); };
+  t.headY = neckY; t.head.position.set(0, neckY, 0);
+  let topY = 0;
+  for (const m of meshes) {
+    if (/^Glass/.test(m.name)) continue;      // Barry's glasses are drawn on his face instead
+    const b = m.geometry.boundingBox, c = new THREE.Vector3(); b.getCenter(c);
+    const w = b.max.x - b.min.x;
+    if (m === head || (c.y > neckY + 0.2 && m !== torso)) {
+      if (m === head) {                       // our expression face goes on a plain head
+        m.material = plastic(t.c.skin);
+      }
+      topY = Math.max(topY, b.max.y);
+      attach(t.head, m, 0, neckY);
+    } else if (c.y < hipY - 0.05 && w < 1.3) {
+      const side = c.x < 0 ? 0 : 1; const jx = side ? 0.5 : -0.5;
+      t.legs[side].position.set(jx, hipY, 0); attach(t.legs[side], m, jx, hipY);
+    } else if (Math.abs(c.x) > 1.05 && w < 1.3 && b.max.y < shoulderY + 0.6) {
+      const side = c.x < 0 ? 0 : 1; const jx = side ? 1.5 : -1.5;
+      t.arms[side].position.set(jx, shoulderY, 0); attach(t.arms[side], m, jx, shoulderY);
+    } else {
+      t.body.add(m);
+    }
+  }
+  t.headTopY = topY - neckY;
+  if (faceMesh && head) {
+    head.geometry.computeBoundingBox();
+    const hb = head.geometry.boundingBox;           // already relative to the neck
+    const hw = (hb.max.x - hb.min.x) * 1.0;
+    faceMesh.scale.setScalar(hw / (t.headS * 0.92));
+    faceMesh.position.set(0, (hb.min.y + hb.max.y) / 2 + 0.02, hb.max.z + 0.01);
+    t.head.add(faceMesh);
+  }
+  t.faceC = { ...t.c, moustache: false, shades: false };
+  t.studio = true;
+  return t;
+}
+
 const toys = {};
+const studioSets = {};
 let curSet = null, curSetName = "";
 const cam = { x: 0, dist: null };
 
@@ -482,10 +658,14 @@ function frameWidthAt(dist) { return 2 * dist * Math.tan(THREE.MathUtils.degToRa
 
 // state: {scene, zoom, focus_px, transparent, chars: [{id, x_px, dy_px, ...pose}]}
 window.renderFrame = function (st) {
-  if (st.scene !== curSetName) {
+  const studioSet = !!(st.studio || st.studio_sets), studioChars = !!(st.studio || st.studio_chars);
+  const setKey = st.scene + (studioSet ? "|studio" : "");
+  if (setKey !== curSetName) {
     if (curSet) scene.remove(curSet);
-    if (!sets[st.scene] && st.scene !== "none") sets[st.scene] = buildSet(st.scene);
-    curSet = sets[st.scene] || null; curSetName = st.scene;
+    const useStudio = studioSet && STUDIO.sets[st.scene];
+    const pool = useStudio ? studioSets : sets;
+    if (!pool[st.scene] && st.scene !== "none") pool[st.scene] = useStudio ? buildStudioSet(st.scene) : buildSet(st.scene);
+    curSet = pool[st.scene] || null; curSetName = setKey;
     if (curSet) { scene.add(curSet); scene.background = curSet.userData.bg || new THREE.Color(curSet.userData.bgColor || 0x000000); scene.fog = curSet.userData.fog; }
     else { scene.background = null; scene.fog = null; }
   }
@@ -514,10 +694,12 @@ window.renderFrame = function (st) {
   const seen = new Set();
   const anchors = {};
   for (const ch of st.chars) {
-    let t = toys[ch.id];
-    if (!t) { t = toys[ch.id] = new Toy(ch.id); }
+    let t;
+    const tk = ch.id + (studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
+    if (toys[tk] === undefined) toys[tk] = (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
+    t = toys[tk];
     if (!t.root.parent) scene.add(t.root);
-    seen.add(ch.id);
+    seen.add(tk);
     const sc = ch.size || 1;
     t.root.scale.setScalar(sc);
     const wx = ch.x_st ?? ((ch.x_px ?? 540) - 540) / (W / fw);
@@ -540,4 +722,4 @@ window.setSize = function (w, h) {
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   window.__W = w; window.__H = h;
 };
-window.ready = true;
+loadStudio().finally(() => { window.ready = true; });
