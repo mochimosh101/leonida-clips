@@ -27,7 +27,7 @@ jobs:
       - name: Render and review
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m skits.story --out out/story.mp4 --review || true
+        run: python -m skits.story --part 2 --out out/story.mp4 --review || true
       - name: Publish preview to a side branch (artifacts can't be downloaded from the agent)
         run: |
           cd out && git init -q && git checkout -q -b previews/story && git add -A

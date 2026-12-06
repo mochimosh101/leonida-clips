@@ -70,6 +70,60 @@ STORY = dict(
     ],
 )
 
+SHOP_CU = (5.6, 1.10, -1.0)
+STORY2 = dict(
+    title="PART 2",
+    next="PART 3?",
+    beats=[
+        dict(say="Part two. Kevin still had the rock Barry sold him for one robux.",
+             scene="shop", cam=SHOP, alt=(5.4, 1.02, 2.4),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="smug", arms=0, turn=16),
+                   "kevin": dict(x=2.5, z=-0.9, expr="happy", arms=8, turn=-22)}),
+        dict(say="Everyone in town wanted to know what it does.",
+             scene="spawn", cam=(9.4, 0.86, -8.3), alt=(7.0, 0.94, -9.6),
+             cast={"kevin": dict(x=-8.3, z=0.2, expr="smug", arms=6),
+                   "mia": dict(x=-10.9, z=-2.2, expr="shocked", turn=26),
+                   "slayer": dict(x=-5.7, z=-2.2, expr="shocked", turn=-26)}),
+        dict(say="Mia offered him a thousand robux for it. Kevin said no.",
+             scene="trade", cam=(9.4, 0.86, 0.0), alt=(6.4, 0.96, 1.6),
+             cast={"mia": dict(x=-1.9, expr="happy", arms=20, turn=18),
+                   "kevin": dict(x=1.9, expr="smug", arms=0, turn=-18, action="shake", act_at=2.0)}),
+        dict(say="Slayer tried to steal it on the obby. He fell straight into the lava.",
+             scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6),
+             cast={"slayer": dict(x=-1.8, expr="angry", arms=10, turn=18, action="fall", act_at=2.6),
+                   "kevin": dict(x=1.8, expr="happy", arms=8, turn=-14)}),
+        dict(say="That night, the rock started glowing.",
+             scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.7,
+             cast={"kevin": dict(x=-8.3, expr="shocked", arms=0)}),
+        dict(say="And every player in town started walking toward him.",
+             scene="spawn", cam=(9.4, 0.86, -8.3), night=True, alt=(7.4, 0.92, -9.8),
+             cast={"kevin": dict(x=-8.3, z=0.2, expr="shocked", arms=0),
+                   "mia": dict(x=-10.9, z=-2.2, expr="neutral", turn=28, action="walk_in", act_at=0.2),
+                   "slayer": dict(x=-5.7, z=-2.2, expr="neutral", turn=-28, action="walk_in", act_at=0.5)}),
+        dict(say="Kevin ran back to the shop and asked Barry what was happening.",
+             scene="shop", cam=SHOP, night=True, alt=(5.4, 1.02, 2.4),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
+                   "kevin": dict(x=2.5, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
+        dict(say="Ah. You activated the rock. Nobody ever activates the rock.", voice="barry",
+             scene="shop", cam=SHOP_CU, night=True, push=0.6,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="shocked", arms=0, turn=10, from_t=1.4, expr0="neutral")}),
+        dict(say="Kevin asked what it does now.",
+             scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.5,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="sad", arms=0, turn=-24)}),
+        dict(say="It makes you the new shopkeeper, Kevin. I'm finally going on holiday.", voice="barry",
+             scene="shop", cam=SHOP_CU, night=True, push=0.6,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="happy", arms=20, turn=10)}),
+        dict(say="Barry walked out the door, and nobody has seen him since.",
+             scene="shop", cam=SHOP, night=True,
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", turn=30, action="walk_out", act_at=0.6),
+                   "kevin": dict(x=2.5, z=-0.9, expr="shocked", arms=0, turn=-22)}),
+        dict(say="Would you have taken the rock? Tell me in the comments.",
+             scene="shop", cam=SHOP_CU, night=True, push=1.2, end=True,
+             cast={"kevin": dict(x=-1.0, z=-5.0, expr="shocked", arms=0, turn=0)}),
+    ],
+)
+STORIES = {1: STORY, 2: STORY2}
+
 
 # ---------- voice ----------
 
@@ -123,7 +177,7 @@ def states(beats, total):
         t = i / FPS
         s = _beat_at(beats, t)
         u = t - s["t"][0]
-        fw, fl, cx = s["cam"]
+        fw, fl, cx = s["alt"] if s.get("alt") and int(u / 1.6) % 2 == 1 else s["cam"]
         fw = fw - s.get("push", 0.35) * u / (s["t"][1] - s["t"][0])
         pxu = 1080 / fw
         talking = s.get("voice") == "barry" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
@@ -246,7 +300,7 @@ def _vignette(night):
     return _VIG[night]
 
 
-def _chunks(words, n=3):
+def _chunks(words, n=2):
     """Group word timings into short caption chunks (break early after punctuation)."""
     out, cur = [], []
     for w in words:
@@ -311,7 +365,7 @@ def overlay(frame, t, beats, draw):
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)
         f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))
-        d.text((draw.SAFE_CX, CAP_Y), "PART 2?", font=f, anchor="mm",
+        d.text((draw.SAFE_CX, CAP_Y), STORY.get("next", "PART 2?"), font=f, anchor="mm",
                fill=(255, 214, 60, int(255 * a)), stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     for b in beats[1:]:                                        # quick dip on every cut into night
         if b.get("night") and not _beat_at(beats, b["t"][0] - 0.01).get("night") and 0 <= t - b["t"][0] < 0.5:
@@ -370,8 +424,8 @@ def review_median(path, n=3):
     runs = []
     for _ in range(n):
         _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions",
-                        context="'In THIS town...' story: a new player skips the town rule of buying from Barry's "
-                                "shop before sunset; ends on a 'Part 2?' hook.", extra_rules=STYLE_NOTE + intent)
+                        context="'In THIS town...' narrated story series with Barry the shopkeeper NPC, kevin2013, MiaTradez and Slayer; "
+                                "ends on a next-part hook.", extra_rules=STYLE_NOTE + intent)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(sc for sc, _ in runs)
@@ -380,9 +434,13 @@ def review_median(path, n=3):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--part", type=int, default=1)
     ap.add_argument("--out", default="out/story.mp4")
     ap.add_argument("--review", action="store_true")
     a = ap.parse_args()
+    src = dict(STORIES[a.part])
+    STORY.clear()
+    STORY.update(src)
     print(render(a.out))
     if a.review:
         med, rep = review_median(a.out)
