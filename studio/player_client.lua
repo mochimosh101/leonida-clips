@@ -138,7 +138,12 @@ print("STUDIO_PLAY_START")
 local function beatAt(t)
 	for i, b in ipairs(job.beats) do if t < b.t1 or i == #job.beats then return b end end
 end
-local hidden = {}
+local hidden, lastBeat = {}, nil
+local smallParts = {}
+for _, p in ipairs(workspace:GetDescendants()) do
+	if p:IsA("BasePart") and not p:IsDescendantOf(workspace:FindFirstChild("Avatars") or game) and p.Name ~= "Baseplate"
+		and math.max(p.Size.X, p.Size.Z) < 4 then table.insert(smallParts, p) end
+end
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -173,8 +178,8 @@ conn = Run.RenderStepped:Connect(function()
 		local turn = math.rad(c.turn or 0)
 		if act == "spin" and u < 0.6 then turn = turn + u / 0.6 * math.pi * 2 end
 		local shake = (act == "shake" or act == "scared") and math.sin(t * 60) * 0.12 or 0
-		local hop = 0
-		if act == "jump" and u < 0.8 then hop = math.sin(u / 0.8 * math.pi) * 3 end
+		local hop = (b.scene == "shop" and c.id == "barry") and 2.4 or 0   -- on a step behind the counter
+		if act == "jump" and u < 0.8 then hop = hop + math.sin(u / 0.8 * math.pi) * 3 end
 		r.model:PivotTo(base * CFrame.new(x + shake, 3 + hop, z) * CFrame.Angles(0, turn, 0))
 		local anim = ({walk_in = "walk", walk_out = "walk", run = "run", jump = "jump", fall = "fall", wave = "wave",
 			point = "point", show = "point", cheer = "cheer", dance = "dance", laugh = "laugh"})[act] or "idle"
@@ -197,25 +202,16 @@ conn = Run.RenderStepped:Connect(function()
 		hold(r, c.hold)
 	end
 	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end
-	-- nothing thin stands in front of the cast (a lamp post dead centre in the town shots)
-	local skip = {}
-	for _, r in pairs(cast) do table.insert(skip, r.model) end
-	local now = {}
-	for _, c in ipairs(b.chars) do
-		local head = cast[c.id] and cast[c.id].model:FindFirstChild("Head")
-		if head then
-			for _ = 1, 4 do
-				local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = skip
-				local hit = workspace:Raycast(camPos, head.Position - camPos, rp)
-				if not hit then break end
-				local sz = hit.Instance.Size
-				if math.max(sz.X, sz.Z) < 4 then   -- small footprint: posts, poles, signs, plants
-					now[hit.Instance] = true
-				end
-				table.insert(skip, hit.Instance)
-			end
+	-- nothing thin stands between the camera and the cast (a lamp post dead centre in the town shots): every
+	-- small-footprint set piece in front of the stage line and inside the shot is hidden for this beat
+	if b ~= lastBeat then
+		lastBeat = b
+		local now = {}
+		for _, p in ipairs(smallParts) do
+			local lp = base:PointToObjectSpace(p.Position)
+			if lp.Z > 0.6 and lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 4 + lp.Z * 0.5 then now[p] = true end
 		end
+		for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; hidden[p] = nil end end
+		for p in pairs(now) do p.LocalTransparencyModifier = 1; hidden[p] = true end
 	end
-	for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; hidden[p] = nil end end
-	for p in pairs(now) do p.LocalTransparencyModifier = 1; hidden[p] = true end
 end)
