@@ -68,7 +68,7 @@ def record(jid, job):
     JOB["body"] = job.encode()
     j = json.loads(job)
     speed = j.get("speed", 1 / 3)
-    secs = j["total"] / speed + 10
+    secs = j["total"] / speed + 45   # Play takes ~13 s to start on the CPU
     raw = os.path.join(WORK, f"{jid}-raw.mp4")
     grab = ["-f", "gdigrab", "-framerate", "30"]
     if REGION:

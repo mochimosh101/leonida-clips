@@ -119,7 +119,13 @@ end
 -- wait for the world to be on this client before the start marker (StreamingEnabled or slow loads)
 if not game:IsLoaded() then game.Loaded:Wait() end
 for _, n in pairs(SRC) do workspace:WaitForChild("Avatars"):WaitForChild(n, 60):WaitForChild("HumanoidRootPart", 60) end
-local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.Parent = player:WaitForChild("PlayerGui")
+local SG = game:GetService("StarterGui")
+pcall(function() SG:SetCoreGuiEnabled(Enum.CoreGuiType.All, false) end)   -- no player list, chat, backpack
+for _ = 1, 20 do                                                           -- no Roblox buttons top-left
+	if pcall(function() SG:SetCore("TopbarEnabled", false) end) then break end
+	task.wait(0.25)
+end
+local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.ResetOnSpawn = false; gui.DisplayOrder = 1000; gui.Parent = player:WaitForChild("PlayerGui")
 local mark = Instance.new("Frame"); mark.Size = UDim2.fromScale(1, 1); mark.BackgroundColor3 = C(255, 0, 255); mark.Parent = gui
 cam.CameraType = Enum.CameraType.Scriptable
 cam.FieldOfView = job.fov or 40
