@@ -181,12 +181,20 @@ def write_batch(cfg, state, n=3) -> list[dict]:
     import anthropic
     client = anthropic.Anthropic()
     done = [p["title"] for p in state["posted"][-60:]]
-    resp = client.messages.parse(
-        model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=21000, output_config={"effort": "medium"},
-        system=SYSTEM, output_format=Batch,
-        messages=[{"role": "user", "content": f"Write {n} new multi-part stories, each with a completely different "
-                   "premise, hero wound and set piece. Episodes already posted:\n" + ("\n".join(done) or "(none)")}])
-    stories = [st for st in (resp.parsed_output.stories if resp.parsed_output else []) if st.parts]
+    stories = []
+    for k in range(n):        # one story per call: three in one reply ran out of tokens (2026-12-07)
+        avoid = "\n".join(done + [f"(just written) {st.parts[0].title}" for st in stories]) or "(none)"
+        try:
+            resp = client.messages.parse(
+                model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=20000, output_config={"effort": "medium"},
+                system=SYSTEM, output_format=Story,
+                messages=[{"role": "user", "content": "Write 1 new multi-part story with a premise, hero wound and set "
+                           "piece unlike anything below. Episodes already posted or written:\n" + avoid}])
+        except Exception as e:  # noqa: BLE001 - one bad draft shouldn't sink the batch
+            print(f"writer draft {k + 1} failed: {type(e).__name__}: {str(e)[:200]}")
+            continue
+        if resp.parsed_output and resp.parsed_output.parts:
+            stories.append(resp.parsed_output)
     stories = _rank(client, cfg, stories)[:2]
     out = []
     for si, st in enumerate(stories):
