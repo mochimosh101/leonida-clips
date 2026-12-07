@@ -46,7 +46,8 @@ local SRC = {barry = "Barry", kevin = "Kevin", mia = "Mia", slayer = "Slayer"}
 local cast = {}
 local function rigFor(id)
 	if cast[id] then return cast[id] end
-	local src = workspace:WaitForChild("Avatars"):FindFirstChild(SRC[id] or "Kevin")
+	local src = workspace:WaitForChild("Avatars"):WaitForChild(SRC[id] or "Kevin", 60)
+	src:WaitForChild("HumanoidRootPart", 60)
 	local m = src:Clone()
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false end end
 	m.HumanoidRootPart.Anchored = true
@@ -115,6 +116,9 @@ local function hold(r, name)
 end
 
 -- magenta start marker for the recorder
+-- wait for the world to be on this client before the start marker (StreamingEnabled or slow loads)
+if not game:IsLoaded() then game.Loaded:Wait() end
+for _, n in pairs(SRC) do workspace:WaitForChild("Avatars"):WaitForChild(n, 60):WaitForChild("HumanoidRootPart", 60) end
 local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.Parent = player:WaitForChild("PlayerGui")
 local mark = Instance.new("Frame"); mark.Size = UDim2.fromScale(1, 1); mark.BackgroundColor3 = C(255, 0, 255); mark.Parent = gui
 cam.CameraType = Enum.CameraType.Scriptable
