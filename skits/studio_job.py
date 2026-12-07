@@ -22,7 +22,7 @@ def _cam(beat):
     shop = beat.get("scene") == "shop"
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     return cx, dict(dist=round(dist * 0.85, 2), height=7.2 if shop else 4.0,
-                    x=0.0, look_y=round(2.6 + (0.88 - floor) * 6 + (0.9 if shop else 0), 2), push=beat.get("push", 0.35))
+                    x=0.0, look_y=round(3.8 + (0.88 - floor) * 6 + (0.9 if shop else 0), 2), push=beat.get("push", 0.35))
 
 
 def job(beats, speed=1 / 3):
