@@ -26,14 +26,35 @@ EXTRAS = 7                   # background townsfolk strolling behind the cast (w
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
-PAD = 0.45            # breath after each line
+PAD = 0.08            # breath after each line. Was 0.45: Mochi's 2026-12-07 "too slow"; the viral reference talks at ~270 wpm
+# with no dead air (research_notes/Roblox story pacing and emotion/mochi_reference_ironman.md)
 
 VOICES = {
-    "narr": {"edge_voice": "en-US-GuyNeural", "edge_rate": "+6%", "edge_pitch": "-4Hz",
+    "narr": {"edge_voice": "en-US-GuyNeural", "edge_rate": "+24%", "edge_pitch": "-2Hz",
              "fallback_voices": ["en-US-ChristopherNeural"]},
-    "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz",
+    "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz",
               "fallback_voices": ["en-GB-ThomasNeural"]},
+    # characters speak their own lines (the reference is ~40% dialogue)
+    "kevin": {"edge_voice": "en-US-AnaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
+              "fallback_voices": ["en-US-AndrewNeural"]},
+    "mia": {"edge_voice": "en-US-AvaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
+            "fallback_voices": ["en-US-JennyNeural"]},
+    "slayer": {"edge_voice": "en-US-EricNeural", "edge_rate": "+26%", "edge_pitch": "+2Hz",
+               "fallback_voices": ["en-US-SteffanNeural"]},
 }
+# Mood per beat bends the line's speed/pitch/volume (free Edge TTS can't do SSML emotion styles; research report).
+MOODS = {"": (0, 0, 0), "calm": (-4, 0, 0), "tense": (4, -2, 0), "sad": (-16, -6, -10), "excited": (10, 6, 10),
+         "funny": (6, 3, 0), "shocked": (8, 8, 10), "whisper": (-10, -4, -30), "angry": (6, -4, 15), "hopeful": (-6, 3, 0)}
+SPEAKER_COLORS = {"barry": (120, 200, 255), "kevin": (140, 255, 140), "mia": (255, 150, 220), "slayer": (255, 120, 90)}
+
+
+def _voice_for(b):
+    v = dict(VOICES[b.get("voice", "narr") if b.get("voice", "narr") in VOICES else "narr"])
+    dr, dp, dv = MOODS.get(b.get("mood", ""), (0, 0, 0))
+    v["edge_rate"] = f"{int(v['edge_rate'].rstrip('%')) + dr:+d}%"
+    v["edge_pitch"] = f"{int(v['edge_pitch'].rstrip('Hz')) + dp:+d}Hz"
+    v["edge_volume"] = f"{dv:+d}%"
+    return v
 
 SHOP = (9.4, 0.80, 0.6)
 STORY = dict(
@@ -142,7 +163,7 @@ def voice_beats(work):
     for i, b in enumerate(STORY["beats"]):
         mp3 = os.path.join(work, f"b{i}.mp3")
         try:
-            words = speak(b["say"], mp3, VOICES[b.get("voice", "narr")])
+            words = speak(b["say"], mp3, _voice_for(b))
             dur = probe(mp3) or (words[-1][1] if words else 2.0)
         except Exception as e:  # noqa: BLE001 - local preview without network TTS
             print(f"TTS unavailable ({type(e).__name__}); estimating timings")
@@ -150,8 +171,10 @@ def voice_beats(work):
             words = [(k * 0.34, (k + 1) * 0.34, w) for k, w in enumerate(toks)]
             dur, mp3 = len(toks) * 0.34, None
         # a beat of silence before Barry speaks lets his deadpan land (Edge TTS can't time a pause itself)
-        lead = 0.35 if i == 0 else (0.45 if b.get("voice") == "barry" else (0.4 if b.get("twist") else 0.1))   # beat of silence before the twist
-        end = t + lead + dur + PAD + (1.6 if b.get("end") else 0.0)
+        # pauses only where they land something: before the twist, a sad line or a whisper
+        lead = (0.15 if i == 0 else 0.35 if b.get("twist") else 0.3 if b.get("mood") in ("sad", "whisper")
+                else 0.12 if b.get("voice", "narr") != "narr" else 0.03)
+        end = t + lead + dur + PAD + (0.9 if b.get("end") else 0.0)
         toks = b["say"].split()
         if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
             words = [(a0, a1, tk) for (a0, a1, _), tk in zip(words, toks)]
@@ -218,7 +241,7 @@ def states(beats, total):
         fw *= 1 - 0.07 * k
         shake = 0.06 * k * math.sin(t * 90)
         pxu = 1080 / fw
-        talking = s.get("voice") == "barry" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
+        talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
             action = c.get("action", "")
@@ -239,7 +262,7 @@ def states(beats, total):
             size = c.get("size", 1.0)
             na = c.get("nod_at", 99)
             nod = c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0
-            mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == "barry") else 0
+            mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0
             chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
                               dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
@@ -429,7 +452,7 @@ def overlay(frame, t, beats, draw):
                 widths = [d.textlength(x, font=f) for x in txt]
                 total_w = sum(widths) + gap * (len(txt) - 1)
             x = draw.SAFE_CX - total_w / 2
-            col_talk = (120, 200, 255) if s.get("voice") == "barry" else (255, 222, 40)
+            col_talk = SPEAKER_COLORS.get(s.get("voice"), (255, 222, 40))
             for (a0, a1, _), word, w in zip(ch, txt, widths):
                 on = a0 <= tw < a1 + 0.08
                 pop = 1.0 + (0.12 * max(0.0, 1 - (tw - a0) / 0.12) if on else 0)
@@ -438,9 +461,10 @@ def overlay(frame, t, beats, draw):
                        fill=col_talk if on else (255, 255, 255), stroke_width=10, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
-    if s.get("voice") == "barry" and u < s["t"][1] - s["t"][0]:
+    if s.get("voice") in SPEAKER_COLORS and u < s["t"][1] - s["t"][0]:
         f = draw.font(44)
-        d.text((draw.SAFE_CX, CAP_Y - 92), "BARRY", font=f, anchor="mm", fill=(120, 200, 255),
+        d.text((draw.SAFE_CX, CAP_Y - 92), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+               fill=SPEAKER_COLORS[s["voice"]],
                stroke_width=8, stroke_fill=(10, 10, 16))
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)
