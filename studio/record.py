@@ -39,14 +39,16 @@ class Serve(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def next_job():
+def next_job(skip=()):
     try:
-        items = json.loads(gh(f"repos/{REPO}/contents/?ref=studio/jobs"))
+        items = json.loads(gh(f"repos/{REPO}/contents?ref=studio/jobs"))
     except subprocess.CalledProcessError:
         return None
     todo = sorted(i["name"] for i in items if i["name"].endswith(".json"))
     for name in todo:
         jid = name[:-5]
+        if jid in skip:
+            continue
         try:
             gh(f"repos/{REPO}/contents/{jid}.mp4?ref=studio/renders")
             continue                                   # already rendered
@@ -109,10 +111,14 @@ def upload(jid, path):
        "-f", f"inputs[job]={jid}")
 
 
+MAX_TRIES = 3                                   # then leave the job; the scheduler falls back after 4 h
+
+
 def main():
+    tries = {}
     threading.Thread(target=http.server.HTTPServer(("127.0.0.1", PORT), Serve).serve_forever, daemon=True).start()
     while True:
-        nj = next_job()
+        nj = next_job({j for j, n in tries.items() if n >= MAX_TRIES})
         if nj:
             jid, job = nj
             print("recording", jid, flush=True)
@@ -120,7 +126,8 @@ def main():
                 upload(jid, record(jid, job))
                 print("uploaded", jid, flush=True)
             except Exception as e:  # noqa: BLE001
-                print("FAILED", jid, e, flush=True)
+                tries[jid] = tries.get(jid, 0) + 1
+                print("FAILED", jid, f"try {tries[jid]}/{MAX_TRIES}", e, flush=True)
         time.sleep(60)
 
 
