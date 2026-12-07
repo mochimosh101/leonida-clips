@@ -12,6 +12,8 @@ import math
 import os
 import re
 import subprocess
+import contextlib
+import glob
 import tempfile
 
 import numpy as np
@@ -454,17 +456,39 @@ def overlay(frame, t, beats, draw):
 def render(out):
     from PIL import Image
     from skits import draw
-    with tempfile.TemporaryDirectory() as work:
-        beats = voice_beats(work)
+    # Split render for long stories (roblox-story-split.yml): SKIT_STAGE=prep voices the beats and writes the frame
+    # list into SKIT_WORKDIR, then stops; several machines render slices; SKIT_STAGE=finish joins them and goes on.
+    stage, wd = os.environ.get("SKIT_STAGE", ""), os.environ.get("SKIT_WORKDIR")
+    with (contextlib.nullcontext(wd) if wd else tempfile.TemporaryDirectory()) as work:
+        os.makedirs(work, exist_ok=True)
+        bj = os.path.join(work, "beats.json")
+        if stage == "finish":
+            beats = json.load(open(bj))
+        else:
+            beats = voice_beats(work)
+            json.dump(beats, open(bj, "w"))
         total = beats[-1]["t"][1]
         jl = os.path.join(work, "s.jsonl")
         scene = os.path.join(work, "scene.mp4")
-        with open(jl, "w") as f:
-            f.write(json.dumps(dict(fps=FPS, anchors=os.path.join(work, "anchors.json"), ffmpeg_out=[
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene])) + "\n")
-            for st in states(beats, total):
-                f.write(json.dumps(st, separators=(",", ":")) + "\n")
-        subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=max(3600, int(total * FPS * 3.2)))   # long stories (Mochi 2026-12-06) render longer
+        if stage != "finish":
+            with open(jl, "w") as f:
+                f.write(json.dumps(dict(fps=FPS, anchors=os.path.join(work, "anchors.json"), ffmpeg_out=[
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene])) + "\n")
+                for st in states(beats, total):
+                    f.write(json.dumps(st, separators=(",", ":")) + "\n")
+        if stage == "prep":
+            print(f"prepared {int(total * FPS)} frames ({total:.0f} s) in {work}")
+            raise SystemExit(0)
+        if stage == "finish":
+            parts = sorted(glob.glob(scene + ".slice*.mp4"))
+            lst = os.path.join(work, "slices.txt")
+            open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", scene], check=True)
+            print(f"joined {len(parts)} render slices")
+            os.environ.pop("SKIT_STAGE", None)        # a QA retry renders the next episode the normal way
+            os.environ.pop("SKIT_WORKDIR", None)
+        else:
+            subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=max(3600, int(total * FPS * 3.2)))   # long stories (Mochi 2026-12-06) render longer
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
         silent = os.path.join(work, "v.mp4")

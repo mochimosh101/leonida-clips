@@ -15,7 +15,14 @@ const web = path.join(here, "web");
 const [statesPath] = process.argv.slice(2);
 const lines = fs.readFileSync(statesPath, "utf8").split("\n").filter((l) => l.trim());
 const header = JSON.parse(lines[0]);
-const states = lines.slice(1);
+let states = lines.slice(1);
+// SKIT_RANGE="i/N": render only slice i of N (long stories are split across several GitHub machines).
+const range = process.env.SKIT_RANGE ? process.env.SKIT_RANGE.split("/").map(Number) : null;
+if (range) {
+  const per = Math.ceil(states.length / range[1]);
+  states = states.slice(range[0] * per, Math.min(states.length, (range[0] + 1) * per));
+  if (!states.length) { console.error("3d: empty slice"); process.exit(0); }
+}
 
 const fontCands = [process.env.SKIT_FONT, path.join(process.env.HOME || "", ".fonts/Montserrat-ExtraBold.ttf"),
   "/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf"].filter(Boolean);
@@ -77,7 +84,8 @@ async function renderChunk(idx, from, to, outFile) {
 }
 
 const t0 = Date.now();
-const finalOut = header.ffmpeg_out[header.ffmpeg_out.length - 1];
+const finalOut = range ? `${header.ffmpeg_out[header.ffmpeg_out.length - 1]}.slice${String(range[0]).padStart(2, "0")}.mp4`
+  : header.ffmpeg_out[header.ffmpeg_out.length - 1];
 const workers = Math.max(1, Math.min(Number(process.env.SKIT_WORKERS) || os.cpus().length, Math.ceil(states.length / 60)));
 const per = Math.ceil(states.length / workers);
 const ext = path.extname(finalOut) || ".mp4";
@@ -97,5 +105,5 @@ if (jobs.length > 1) {
   for (const j of jobs) fs.rmSync(j.file, { force: true });
   fs.rmSync(list, { force: true });
 }
-if (header.anchors) fs.writeFileSync(header.anchors, JSON.stringify(results.flat()));
+if (header.anchors && !range) fs.writeFileSync(header.anchors, JSON.stringify(results.flat()));
 console.error(`3d: ${states.length} frames with ${jobs.length} workers in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
