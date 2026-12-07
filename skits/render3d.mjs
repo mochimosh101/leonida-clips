@@ -21,7 +21,12 @@ const fontCands = [process.env.SKIT_FONT, path.join(process.env.HOME || "", ".fo
   "/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf"].filter(Boolean);
 const font = fontCands.find((f) => fs.existsSync(f));
 
-const launch = { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox"] };
+// SKIT_GL=gpu uses the machine's real graphics card (Geekom VM after GPU passthrough); default is software GL.
+const GL_ARGS = {
+  gpu: ["--use-angle=" + (process.platform === "win32" ? "d3d11" : "gl"), "--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--disable-gpu-sandbox"],
+  soft: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox"],
+};
+const launch = { args: GL_ARGS[process.env.SKIT_GL === "gpu" ? "gpu" : "soft"] };
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 
 async function renderChunk(idx, from, to, outFile) {
