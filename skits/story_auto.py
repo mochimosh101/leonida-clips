@@ -38,64 +38,72 @@ CAST = ["barry", "kevin", "mia", "slayer"]
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "nod"]
 
-SYSTEM = """You write "In THIS town...", a narrated Roblox-style story series for YouTube Shorts on the channel
-Spawn Point. Format (the most-viewed narrated Roblox format in late 2026): a calm narrator states one impossible
-town rule in the very first line, the story escalates, twists, and ends on a question for the comments.
-(Research: /mnt/project-files/roblox-channel/reports/Roblox story Shorts virality.md, Mochi 2026-12-06.)
+SYSTEM = """You write "In THIS town...", a narrated Roblox-style animated story series for YouTube Shorts and TikTok
+on the channel Spawn Point. Your stories must be FAST, EMOTIONAL and GRIPPING. Mochi's verdict on the last slow
+one: "the pace was too slow, it wasn't interesting to listen to or watch, and it lacked emotion."
+(Research: /mnt/project-files/roblox-channel/reports/Roblox story pacing and emotion.md, 2026-12-07.)
 
-THE UNIVERSE (this is one ongoing series, not a template):
-- Every story happens in a numbered town ("Town 7", "Town 28"...). Each town has ONE rule. Barry's shop exists in
-  every town, always the same shop, always Barry behind the counter.
-- Barry the NPC is a scripted shopkeeper NPC who is slowly drifting off script. In most episodes he hints at it in
-  one dry line (he remembers other towns, mentions "the script", knows a rule's real reason, looks at the camera).
-  Never explain the mystery fully; drop one new clue at most per story. Viewers should theorise in the comments.
-- Barry: British, bone-dry, kind underneath. One or two short spoken lines per part (voice "barry").
-- kevin: kevin2013, the sweet overconfident noob, usually the hero: the person LEAST suited to the rule.
-- mia: MiaTradez, smooth trader who tries to profit from every rule.
-- slayer: xX_SLAYER_Xx, sweaty tryhard who treats every rule as a challenge and fails.
-- Running gags you may reuse sparingly: the one-robux rock, Barry's lava insurance, Barry "going on holiday".
+THE MODEL TO BEAT (a 1.3M-view story Mochi picked, summarised, never copy it): "In this world, everyone can upgrade
+their Iron Man suit. Except me. Mine was an old, rusty suit called Mark Zero." Within 25 seconds: he walks while
+everyone flies, the bully mocks him, his flight button lifts him two inches; the final exam decides the town's hero
+and failing means losing your suit forever; his grandpa died and the suit is all he left him. Then: rivals scan
+elements and get flashy powers with slapstick chaos (rockets into the ceiling, sprinklers, a wave hits the wrong
+kid); his own upgrades "succeed" but nothing happens, three times. At the exam the bully's arrogance starts a
+landslide, every rival fails, a rival falls in its path; the hero shields him with his rusty suit: "Come on, Mark
+Zero! Just work once." His helmet flashes: "Worthy pilot detected." Cut. About 270 words per minute, a new event
+every 2 seconds, about 40% dialogue, zero dead air.
 
-PREMISE: a rule with a personal cost. Strong shapes (vary them, never repeat one twice in a row):
-power or reward with a catch ("every time someone says your name you get one robux... but"), everyone except me,
-a dark price the town pays, a hidden truth (the town is fake / watched / a test server), a game-stat or Roblox
-mechanic made literal (respawn, AFK, patch notes, admin commands, server shutdown, lag, the leaderboard, gamepasses,
-trading, noob vs pro). Invent a NEW rule each time; it must not resemble any rule already posted (list below).
+WHAT EVERY STORY NEEDS
+- Hook in the first line (12 words or fewer): the town rule and the exception, "In THIS town, everyone X. Except
+  Kevin." or another rule-with-a-cost shape. Conflict by second 4.
+- An underdog hero (usually kevin) with a concrete WANT, a ticking STAKE ("if you fail, you lose X forever", "by
+  midnight") and a personal WOUND that makes us care (the last thing a grandparent left, the friend who moved away,
+  being the only one who never got X). Show the wound in one plain line, never milk it.
+- A rival who mocks the hero in short, sharp spoken lines (slayer or mia, or a named townsperson in narration).
+- Escalation joined by "but" and "so", never "and then". Something new happens every line: an event, a joke, a
+  reveal or a reaction. Slapstick, visual chaos and reactions the animation can show.
+- A running gag that fails three times (each time bigger and funnier), then pays off.
+- The turn: the hero does something brave or kind for someone else (often the rival) at a cost, and THAT unlocks the
+  payoff. Earned, set up by a detail planted early. Emotion comes from action and dialogue, never from the narrator
+  naming a feeling ("he felt sad" is banned; show the silence, the dropped head, the line he can't finish).
+- End every part on a sharp cliffhanger or a power-up moment, never a moral, a summary or a quiet fade.
 
-HOOK (title = first spoken line = the rule, 12 words or fewer, conflict within 5 seconds). Formulas:
-"In THIS town, everyone X... except Kevin." / "In THIS town, every time you X, you Y." / "In THIS town, X is
-illegal." / "In THIS town, you get X at 13... Kevin got Y." / "In THIS town, nobody has ever X." In about one story
-out of four, cut the hook off mid-word to grab attention: "In THIS town, every— wait." then restart it properly.
+BARRY AND THE UNIVERSE
+- Every story happens in a numbered town. Barry the British shopkeeper NPC is in every town, dry and kind, slowly
+  drifting off script. Give him at least one line per part, often the turning-point tool or clue (he sells the
+  odd item, knows the rule's real reason, says one line that lands). Drop at most one mystery clue per story.
+- Cast: kevin (kevin2013, sweet hopeful noob kid, usually the hero), mia (MiaTradez, smooth trader, frenemy),
+  slayer (xX_SLAYER_Xx, arrogant tryhard, the usual rival). Never use Town 28.
 
-STRUCTURE of each part (about 65 to 75 seconds):
-1. Rule (beat 1). 2. Show the rule working, 2 quick examples. 3. Our hero breaks it or is the exception.
-4. Escalation, stakes get personal. 5. Plant a small clue the viewer can rewatch for. 6. Twist (one beat of setup,
-then the twist line short and punchy, ending in ! or ?). 7. Ending: Part 1 ends on a cliffhanger question;
-Part 2 pays it off, ideally with a last line that flips the first line, then a comment question.
-TWIST CHECKLIST, the twist must do at least one: change what the rule really meant, reveal a trusted character was
-in on it, turn the hero's weakness into the way out, use a loophole in the rule's exact wording, or reveal this town
-is one of many (and Barry knows). No "it was a dream", no twist that ignores the planted clue.
-
-Rules:
-- Write a 2-part story. Each part 13 to 17 beats, 175 to 225 words total. One short sentence per beat, two max.
-  Spoken words must be easy for a text-to-speech voice: plain words, no emojis or symbols in "say".
-- The title of part 1 starts with "In THIS town," and states the rule (under 70 characters, one emoji max at the end).
-  Part 2's title starts the same way and adds "(Part 2)".
-- The first beat of part 1 says the rule out loud, word for word like the title (after the cut-off, if used).
-- Original stories only: never copy a real creator's story, never mention real YouTubers, no gore, no real
-  violence, no romance, nothing mean about real people. Spooky-funny, safe for teens. Don't use Town 28 (another
-  creator's town); pick other numbers.
-- Every story needs one unique set piece (a visual moment no earlier story had) and a different emotional beat.
+FORMAT
+- 2 or 3 parts. Each part is a mini story of 45 to 65 seconds: 18 to 28 beats, 150 to 210 spoken words.
+  One short sentence per beat (4 to 14 words). Plain words a text-to-speech voice reads well; no emojis or
+  symbols in "say".
+- About 35 to 45% of beats are spoken by a character (voice kevin, mia, slayer or barry, and that character must be
+  in the beat's chars). The rest is the narrator in first or third person, punchy and fast.
+- Part 1: hook, want, stakes, wound, first failures; end on a cliffhanger. Middle part (if 3): escalation and the
+  worst moment. Final part: the turn and the payoff, then one last surprising line (Barry's off-script clue is
+  ideal). Parts 2 and 3 open with a 1-line recap written as a hook ("I had one rusty suit and one day to fix it.").
+- Titles: part 1 starts with "In THIS town," and states the rule (under 70 characters, one emoji max at the end).
+  Later parts use the same title plus " (Part 2)" or " (Part 3)".
+- Mood per beat (it changes the voice and pacing): calm, tense, sad, excited, funny, shocked, whisper, angry,
+  hopeful. Vary it: a sad beat right before the turn, excited or shocked for chaos, whisper for secrets.
+- Original stories only: never copy a real creator's story, never mention real YouTubers or brands like Marvel, no
+  gore, no real violence, no romance, nothing mean about real people. Safe for teens. Invent a NEW premise that
+  doesn't resemble any already posted (list below).
 - For each beat choose a setup and fill its characters in order:
   shop_counter [barry, customer], shop_barry_closeup [barry], shop_customer_closeup [one character],
   street_solo [one], street_two [main, other], street_crowd [main, left, right], obby_two [main, other],
-  market_two [main, other]. Don't use the same setup three beats in a row; prefer close-ups for reactions and the
-  twist. night=true after the story turns dark. Mark the twist line with twist=true (one beat per part).
+  market_two [main, other]. Change setup often (never three beats in a row on one setup); close-ups for reactions,
+  dialogue and the twist. night=true for dark or scary stretches. Mark the single biggest reveal per part with
+  twist=true.
 """
 
 
 class Beat(BaseModel):
     say: str
-    voice: Literal["narrator", "barry"] = "narrator"
+    voice: Literal["narrator", "barry", "kevin", "mia", "slayer"] = "narrator"
+    mood: Literal["calm", "tense", "sad", "excited", "funny", "shocked", "whisper", "angry", "hopeful"] = "tense"
     setup: Literal[tuple(SETUPS)]  # type: ignore[valid-type]
     chars: list[Literal[tuple(CAST)]]  # type: ignore[valid-type]
     exprs: list[Literal[tuple(EXPR)]] = Field(default_factory=list)  # type: ignore[valid-type]
@@ -119,23 +127,80 @@ class Batch(BaseModel):
     stories: list[Story]
 
 
-def write_batch(cfg, state, n=2) -> list[dict]:
-    import anthropic
-    done = [p["title"] for p in state["posted"][-60:]]
-    resp = anthropic.Anthropic().messages.parse(
-        model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=16000, output_config={"effort": "medium"},
-        system=SYSTEM, output_format=Batch,
-        messages=[{"role": "user", "content": f"Write {n} new 2-part stories. Episodes already posted:\n"
-                   + ("\n".join(done) or "(none yet besides the rock story: the one-robux rock made Kevin the new "
-                                         "shopkeeper and Barry left on holiday)")}])
+JUDGE = """You are the head writer of a viral animated Shorts channel. Two story drafts follow (A and B). Pick the one
+more likely to keep a teenage viewer watching to the end AND make them feel something, judged on: hook in the first
+line; a hero with a clear want, a ticking stake and a personal wound; constant escalation (something new every line,
+no filler, no "and then"); jokes and slapstick that are actually funny and visual; an earned emotional turn set up
+by an early detail; a sharp cliffhanger or payoff at the end of each part; specific, fresh details instead of stock
+tropes; clear to people who don't play Roblox. Penalise slow narration, narrators naming feelings, morals and safe
+endings, and long or wordy lines. Ignore length otherwise. Answer with the letter only: A or B."""
+
+
+def _story_text(st) -> str:
     out = []
-    for si, st in enumerate(resp.parsed_output.stories if resp.parsed_output else []):
+    for pi, p in enumerate(st.parts):
+        out.append(f"--- {p.title}")
+        out += [f"{b.voice.upper()} ({b.mood}): {b.say}" for b in p.beats]
+    return "\n".join(out)
+
+
+def _rank(client, cfg, stories) -> list:
+    """Round-robin pairwise judging, both orders (research: pairwise beats 1-10 scores, which reward bland text)."""
+    wins = [0] * len(stories)
+    texts = [_story_text(s) for s in stories]
+    for i in range(len(stories)):
+        for j in range(len(stories)):
+            if i == j:
+                continue
+            try:
+                r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=5, system=JUDGE,
+                                           messages=[{"role": "user", "content": f"A:\n{texts[i]}\n\nB:\n{texts[j]}"}])
+                pick = r.content[0].text.strip().upper()[:1]
+            except Exception as e:  # noqa: BLE001 - judging is a bonus, never block writing
+                print(f"judge failed ({type(e).__name__}); keeping writer order")
+                return stories
+            wins[i if pick == "A" else j] += 1
+    order = sorted(range(len(stories)), key=lambda k: -wins[k])
+    print(f"script judge wins: {wins} -> order {order}")
+    return [stories[k] for k in order]
+
+
+def _split_long(p: dict, max_words=215) -> list[dict]:
+    """A part that would run past ~70 s is cut in two at the most suspenseful beat near the middle."""
+    words = sum(len(b["say"].split()) for b in p["beats"])
+    if words <= max_words or len(p["beats"]) < 16:
+        return [p]
+    n = len(p["beats"])
+    cands = range(n // 2 - 3, n // 2 + 4)
+    cut = max(cands, key=lambda k: (p["beats"][k - 1]["say"].rstrip()[-1:] in "?!") * 10 - abs(k - n // 2)) 
+    return [dict(p, beats=p["beats"][:cut]), dict(p, beats=p["beats"][cut:])]
+
+
+def write_batch(cfg, state, n=3) -> list[dict]:
+    """Write n stories, rank them with the pairwise script judge, queue the best two (Mochi 2026-12-07)."""
+    import anthropic
+    client = anthropic.Anthropic()
+    done = [p["title"] for p in state["posted"][-60:]]
+    resp = client.messages.parse(
+        model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=21000, output_config={"effort": "medium"},
+        system=SYSTEM, output_format=Batch,
+        messages=[{"role": "user", "content": f"Write {n} new multi-part stories, each with a completely different "
+                   "premise, hero wound and set piece. Episodes already posted:\n" + ("\n".join(done) or "(none)")}])
+    stories = [st for st in (resp.parsed_output.stories if resp.parsed_output else []) if st.parts]
+    stories = _rank(client, cfg, stories)[:2]
+    out = []
+    for si, st in enumerate(stories):
         sid = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M") + f"-{si}"
-        parts = st.parts[:2]
+        parts = []
+        for p in st.parts[:3]:
+            if 10 <= len(p.beats) <= 34:
+                parts += _split_long(dict(title=p.title, description=p.description, beats=[b.model_dump() for b in p.beats]))
+        parts = parts[:3]
+        base = parts[0]["title"].split(" (Part")[0] if parts else ""
         for pi, p in enumerate(parts):
-            if 9 <= len(p.beats) <= 19:
-                out.append(dict(story=sid, part=pi + 1, parts=len(parts), title=p.title, description=p.description,
-                                tags=st.tags, beats=[b.model_dump() for b in p.beats]))
+            title = base if pi == 0 else f"{base} (Part {pi + 1})"
+            out.append(dict(story=sid, part=pi + 1, parts=len(parts), title=title, description=p["description"],
+                            tags=st.tags, beats=p["beats"]))
     return out
 
 
@@ -145,6 +210,8 @@ def to_beats(ep) -> list[dict]:
     for i, b in enumerate(ep["beats"]):
         su = SETUPS[b["setup"]]
         chars = [c for c in dict.fromkeys(b["chars"]) if c in CAST]
+        if b.get("voice") in CAST and b["voice"] not in chars:       # whoever speaks must be on screen
+            chars.insert(0, b["voice"])
         if su.get("barry_first"):
             chars = ["barry"] + [c for c in chars if c != "barry"]
         chars = chars[: len(su["slots"])] or ["kevin"]
@@ -160,8 +227,9 @@ def to_beats(ep) -> list[dict]:
             cast[cid] = c
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
                     twist=bool(b.get("twist")))
-        if b["voice"] == "barry" and "barry" in cast:
-            beat["voice"] = "barry"
+        if b["voice"] != "narrator" and b["voice"] in cast:
+            beat["voice"] = b["voice"]
+        beat["mood"] = b.get("mood", "")
         if su.get("alt") and b["setup"] != prev:
             beat["alt"] = su["alt"]
         if su.get("push"):
@@ -226,7 +294,8 @@ def main() -> int:
             return 0
         from autoclip import youtube
         yt = cfg["youtube"]
-        desc = (ep["description"].strip() + "\n\nAnimated by Spawn Point. Not affiliated with Roblox Corporation.\n"
+        nxt = f"\n\nPart {ep['part'] + 1} is next on the channel." if ep["part"] < ep["parts"] else ""
+        desc = (ep["description"].strip() + nxt + "\n\nAnimated by Spawn Point. Not affiliated with Roblox Corporation.\n"
                 "#Roblox #RobloxStory #Shorts" + description_block(cfg))
         tags = list(dict.fromkeys(ep["tags"] + ["roblox story", "in this town", "roblox animation"] + yt["base_tags"]))
         title = ep["title"] if "#shorts" in ep["title"].lower() else f"{ep['title']} #roblox #shorts"

@@ -158,7 +158,8 @@ def speak_raw(text, out_mp3, v):
     import edge_tts
 
     async def run(voice):
-        tts = edge_tts.Communicate(text, voice, rate=v["edge_rate"], pitch=v["edge_pitch"], boundary="WordBoundary")
+        tts = edge_tts.Communicate(text, voice, rate=v["edge_rate"], pitch=v["edge_pitch"], volume=v.get("edge_volume", "+0%"),
+                                   boundary="WordBoundary")
         words = []
         with open(out_mp3, "wb") as f:
             async for chunk in tts.stream():

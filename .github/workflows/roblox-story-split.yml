@@ -107,8 +107,20 @@ jobs:
           cp "$SKIT_WORKDIR/roblox-stories.json" state/roblox-stories.json   # same episode prep voiced
           ls "$SKIT_WORKDIR"/scene.mp4.slice*.mp4 | wc -l
           python -m skits.story_auto ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Save a preview video (dry run)
+        if: inputs.dry_run
+        run: |
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          mkdir -p /tmp/prev && cp out/story-*.mp4 /tmp/prev/ && cp state/roblox-stories.json /tmp/prev/
+          git fetch origin previews/story-v2 && git checkout -B previews/story-v2 FETCH_HEAD || git checkout --orphan previews/story-v2
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p previews && cp /tmp/prev/*.mp4 previews/
+          git add previews && git commit -m "Story preview $(date -u +%F-%H%M)" && git push -f origin previews/story-v2
+          git checkout -f main && cp /tmp/prev/roblox-stories.json state/roblox-stories.json   # keep the written queue
+
       - name: Save the episode queue and posted history
-        if: always() && !inputs.dry_run
+        if: always()
         run: |
           git config user.name "autoclip-bot"
           git config user.email "autoclip-bot@users.noreply.github.com"

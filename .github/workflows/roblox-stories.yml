@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: roblox-stories-${{ github.ref }}
@@ -74,6 +75,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           DRY="${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}"
           if [ -z "$YOUTUBE_REFRESH_TOKEN" ] && [ -z "$DRY" ]; then
@@ -81,6 +83,15 @@ jobs:
           fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
             python scripts/rotation.py story || { echo "Not time for a new episode yet; skipping."; exit 0; }   # skit -> story -> clip rotation (Mochi 2026-12-06)
+          fi
+          if [ -z "$DRY" ]; then
+            # Real posts render on 16 machines at once (roblox-story-split.yml): one machine needs 2+ hours per minute
+            # of story. Skip if a split run is already going, so a part is never posted twice.
+            busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow roblox-story-split.yml --limit 5 --json status --jq '[.[]|select(.status!="completed")]|length')
+            if [ "$busy" != "0" ]; then echo "A story is already rendering; skipping."; exit 0; fi
+            gh workflow run roblox-story-split.yml -R "$GITHUB_REPOSITORY" --ref main
+            echo "Started the split render for the next story part."
+            exit 0
           fi
           python -m skits.story_auto $DRY
 
