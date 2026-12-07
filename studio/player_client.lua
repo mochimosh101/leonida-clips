@@ -197,9 +197,9 @@ conn = Run.RenderStepped:Connect(function()
 	local sway = Vector3.new(math.sin(t * 0.6) * 0.05, math.sin(t * 0.8) * 0.04, 0)
 	cam.CFrame = CFrame.lookAt(camPos + sway, look)
 	dof.FocusDistance = d
-	night.Brightness = b.night and -0.06 or 0                          -- light blue night that keeps skin tones
-	night.TintColor = b.night and C(205, 215, 255) or C(255, 255, 255)
-	L.ClockTime = b.night and 19.2 or 15.5
+	night.Brightness = 0                                                -- dusk, not dark: faces and feet stay readable
+	night.TintColor = b.night and C(225, 230, 255) or C(255, 255, 255)
+	L.ClockTime = b.night and 17.6 or 14.5
 	local seen = {}
 	for _, c in ipairs(b.chars) do
 		local r = rigFor(c.id); seen[c.id] = true
@@ -215,6 +215,7 @@ conn = Run.RenderStepped:Connect(function()
 		r.model:PivotTo(base * CFrame.new(x + shake, 3 + hop, z) * CFrame.Angles(0, turn, 0))
 		local anim = ({walk_in = "walk", walk_out = "walk", run = "run", jump = "jump", fall = "fall", wave = "wave",
 			point = "point", show = "point", cheer = "cheer", dance = "dance", laugh = "laugh"})[act] or "idle"
+		if b.scene == "shop" and c.id == "barry" and anim ~= "point" then anim = "idle" end
 		play(r, anim)
 		-- talking: a small head bob while their words are being said
 		local neck = motor(r.model, "Head", "Neck")

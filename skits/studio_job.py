@@ -22,7 +22,7 @@ def _cam(beat):
     shop = beat.get("scene") == "shop"
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     if shop:   # take 6: Barry was small in the top third over empty counter; frame his head mid-screen, under captions
-        return cx, dict(dist=round(dist * 1.0, 2), height=7.4, x=0.0, look_y=6.6, push=beat.get("push", 0.35))
+        return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=5.8, push=beat.get("push", 0.35))
     return cx, dict(dist=round(dist * 1.15, 2), height=4.0,
                     x=0.0, look_y=round(4.2 + (0.88 - floor) * 6, 2), push=beat.get("push", 0.35))
 
@@ -39,7 +39,7 @@ def job(beats, speed=1 / 3):
         shop = b["scene"] == "shop"
         chars = []
         for cid, c in b["cast"].items():
-            z = (c.get("z", 0.0) + 0.9) * 1.34 if shop else c.get("z", 0.0) * K
+            z = min(2.5, (c.get("z", 0.0) + 0.9) * 1.34) if shop else c.get("z", 0.0) * K   # customers not right at the lens
             lead = b.get("lead", 0.0)
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
