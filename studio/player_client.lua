@@ -163,7 +163,7 @@ for name, st in pairs(STAGES) do if name ~= "obby" then   -- the obby floats ove
 	g.Material = Enum.Material.SmoothPlastic; g.Parent = workspace
 end end
 for _, p in ipairs(workspace:GetDescendants()) do
-	if p:IsA("BasePart") and p.Name == "SaleSign" then
+	if p:IsA("BasePart") and (p.Name == "SaleSign" or p.Name == "SignBoard") then   -- SignBoard: flat yellow band
 		p.LocalTransparencyModifier = 1
 		for _, g in ipairs(p:GetDescendants()) do if g:IsA("SurfaceGui") then g.Enabled = false end end
 	end
@@ -192,7 +192,7 @@ conn = Run.RenderStepped:Connect(function()
 	-- camera: b.cam = {dist, height, x, look_y, push}; push dollies in over the beat
 	local k = math.clamp(u / math.max(0.1, b.t1 - b.t0), 0, 1)
 	local d = b.cam.dist * (1 - (b.cam.push or 0) * 0.25 * k)
-	local camPos = base * Vector3.new(b.cam.x, b.cam.height, d)
+	local camPos = base * Vector3.new(b.cam.x + (b.cam.ax or 0), b.cam.height, d)
 	local look = base * Vector3.new(b.cam.x, b.cam.look_y, 0)
 	local sway = Vector3.new(math.sin(t * 0.6) * 0.05, math.sin(t * 0.8) * 0.04, 0)
 	cam.CFrame = CFrame.lookAt(camPos + sway, look)
