@@ -336,7 +336,10 @@ def main() -> int:
     state = load_state()
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     tries = 0
-    while tries < int(cfg.get("story_attempts", 3)):
+    # A finish run (split or Studio render) has only that one recording; a QA block drops the part and the next
+    # scheduled slot makes a fresh one, instead of re-rendering here without the render machines.
+    attempts = 1 if os.environ.get("SKIT_STAGE") == "finish" else int(cfg.get("story_attempts", 3))
+    while tries < attempts:
         tries += 1
         if not state["queue"]:
             state["queue"] = write_batch(cfg, state)
