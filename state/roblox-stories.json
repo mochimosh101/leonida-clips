@@ -1,1091 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612071335-0",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, every egg hatches at 12. Kevin's never did 🥚",
-   "description": "Every kid in Town 5 gets a pet when their egg hatches at twelve. Kevin's egg stays silent, and on Saturday unhatched eggs go back forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "pet egg",
-    "phoenix",
-    "underdog",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every kid's egg hatches at twelve. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "neutral"
-     ],
-     "action": "walk_in",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show",
-      "point",
-      "look_phone"
-     ],
-     "holds": [
-      "egg",
-      "",
-      ""
-     ]
-    },
-    {
-     "say": "Slayer's egg popped out a dragon on his birthday.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "cheer",
-      "scared"
-     ],
-     "holds": [
-      "egg",
-      "egg"
-     ]
-    },
-    {
-     "say": "Your egg is a rock, noob. Just admit it.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ]
-    },
-    {
-     "say": "Kevin is twelve and three hundred days. His egg is still silent.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "But Saturday is the Hatch Parade.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "check_time",
-      "wave"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ]
-    },
-    {
-     "say": "Unhatched eggs go back to the Hatchery. Forever, sweetie.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "coin",
-      "egg"
-     ]
-    },
-    {
-     "say": "Forever? But my sister found this egg.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "She found it the day before she moved away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "letter"
-     ]
-    },
-    {
-     "say": "I'll give you ten coins for it. Final offer.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "coin",
-      "egg"
-     ]
-    },
-    {
-     "say": "It's not for sale. Not ever.",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "shake",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "walk_out",
-      "facepalm"
-     ],
-     "holds": [
-      "egg",
-      "coin"
-     ]
-    },
-    {
-     "say": "So Kevin tries everything. Attempt one, a hairdryer.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "The egg stays cold. Kevin's hair shoots straight up.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "shake",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ]
-    },
-    {
-     "say": "Attempt two, he sings the egg a lullaby.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "dance"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "Every dog in town howls along. The egg does nothing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "scared",
-      "spin",
-      "facepalm"
-     ],
-     "holds": [
-      "egg",
-      "",
-      ""
-     ]
-    },
-    {
-     "say": "Even the dogs hate your singing!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ]
-    },
-    {
-     "say": "So Kevin runs to Barry's shop.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "walk_in",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "wave",
-      "run"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ]
-    },
-    {
-     "say": "Hatching spray. Two coins. Mostly safe.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "cup"
-     ]
-    },
-    {
-     "say": "Kevin sprays the egg. Pink smoke fills the whole shop.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "shake",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "facepalm",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ]
-    },
-    {
-     "say": "When it clears, the egg just burps.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "Some eggs are waiting for something, lad.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      ""
-     ]
-    },
-    {
-     "say": "Waiting for what?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "But Barry stares at the egg like he's seen it before.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false,
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      ""
-     ]
-    },
-    {
-     "say": "That night, the egg glows warm for one second.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "night": true,
-     "twist": false,
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "egg"
-     ]
-    },
-    {
-     "say": "Then a dragon smashes through Kevin's window.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "bedroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "shake",
-     "night": true,
-     "twist": false,
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ]
-    },
-    {
-     "say": "Blaze, no! Drop it!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "night": true,
-     "twist": false,
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      ""
-     ]
-    },
-    {
-     "say": "The dragon vanishes into the dark, with Kevin's egg.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": true,
-     "twist": true,
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "flashlight"
-     ]
-    }
-   ],
-   "restaged": true
-  },
-  {
-   "story": "202612071335-0",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, every egg hatches at 12. Kevin's never did 🥚 (Part 2)",
-   "description": "A dragon stole Kevin's egg hours before the Hatch Parade. To get it back, he has to climb the tower nobody finishes, with his rival.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "pet egg",
-    "phoenix",
-    "underdog",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "My egg was gone, and the parade started at noon.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Blaze has never done this. I swear.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "angry"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then help me get it back.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They follow scorch marks straight into the parade.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "neutral",
-      "shocked"
-     ],
-     "action": "walk_in",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Blaze sits on top of the Hatch Tower, guarding the egg.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The only way up is the Tower Obby. Nobody finishes that.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ropes, three coins. Courage is free today.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin and Slayer start climbing.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "angry"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin misses the first jump and bounces off a trampoline.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grab my hand, noob. Wait. I mean, Kevin.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At the top, Blaze roars and the whole tower shakes.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's foot slips right off the edge.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin! I can't hold on!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin can grab the egg, or grab Slayer.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He only has time for one.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sorry, sis. I tried.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He lets the egg go and grabs Slayer's wrist.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The egg falls, and falls, and smashes on the ground.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Silence. The whole parade stares at the broken shell.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_crowd",
-     "chars": [
-      "mia",
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then a gold light bursts out of the pieces.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "A giant phoenix rises and catches both boys on its back.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Okay. I'd pay a million coins for that.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Still not for sale.",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "nod",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Back at the shop, Barry picks up a shell piece.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Only hatches when you let it go. Like the last two.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Behind his counter sits one more egg, labelled Town 41.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612071335-1",
    "part": 1,
    "parts": 3,
@@ -2314,7 +1229,1095 @@
    ]
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "story": "202612071335-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every egg hatches at 12. Kevin's never did 🥚",
+   "description": "Every kid in Town 5 gets a pet when their egg hatches at twelve. Kevin's egg stays silent, and on Saturday unhatched eggs go back forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "pet egg",
+    "phoenix",
+    "underdog",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every kid's egg hatches at twelve. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "walk_in",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show",
+      "point",
+      "look_phone"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ]
+    },
+    {
+     "say": "Slayer's egg popped out a dragon on his birthday.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "cheer",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      "egg"
+     ]
+    },
+    {
+     "say": "Your egg is a rock, noob. Just admit it.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ]
+    },
+    {
+     "say": "Kevin is twelve and three hundred days. His egg is still silent.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "But Saturday is the Hatch Parade.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "check_time",
+      "wave"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ]
+    },
+    {
+     "say": "Unhatched eggs go back to the Hatchery. Forever, sweetie.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "coin",
+      "egg"
+     ]
+    },
+    {
+     "say": "Forever? But my sister found this egg.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "She found it the day before she moved away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "letter"
+     ]
+    },
+    {
+     "say": "I'll give you ten coins for it. Final offer.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "coin",
+      "egg"
+     ]
+    },
+    {
+     "say": "It's not for sale. Not ever.",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "shake",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "walk_out",
+      "facepalm"
+     ],
+     "holds": [
+      "egg",
+      "coin"
+     ]
+    },
+    {
+     "say": "So Kevin tries everything. Attempt one, a hairdryer.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "The egg stays cold. Kevin's hair shoots straight up.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "shake",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ]
+    },
+    {
+     "say": "Attempt two, he sings the egg a lullaby.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "dance"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "Every dog in town howls along. The egg does nothing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "scared",
+      "spin",
+      "facepalm"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ]
+    },
+    {
+     "say": "Even the dogs hate your singing!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ]
+    },
+    {
+     "say": "So Kevin runs to Barry's shop.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "walk_in",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "wave",
+      "run"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ]
+    },
+    {
+     "say": "Hatching spray. Two coins. Mostly safe.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cup"
+     ]
+    },
+    {
+     "say": "Kevin sprays the egg. Pink smoke fills the whole shop.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "shake",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "facepalm",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ]
+    },
+    {
+     "say": "When it clears, the egg just burps.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "Some eggs are waiting for something, lad.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      ""
+     ]
+    },
+    {
+     "say": "Waiting for what?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "But Barry stares at the egg like he's seen it before.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false,
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      ""
+     ]
+    },
+    {
+     "say": "That night, the egg glows warm for one second.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "night": true,
+     "twist": false,
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ]
+    },
+    {
+     "say": "Then a dragon smashes through Kevin's window.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "shake",
+     "night": true,
+     "twist": false,
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ]
+    },
+    {
+     "say": "Blaze, no! Drop it!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "night": true,
+     "twist": false,
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      ""
+     ]
+    },
+    {
+     "say": "The dragon vanishes into the dark, with Kevin's egg.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": true,
+     "twist": true,
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "flashlight"
+     ]
+    }
+   ],
+   "restaged": true,
+   "qa": "median score 7/10 over [6, 7, 8]\nscore 6/10; 1.0s: Opening shot is poorly framed: the three characters are small and crammed into the lower-left, with the whole lower half of the frame just empty pavement. Weak hook composition.; 37.2s: A brown block with an orange ball on top (a hat or head) appears to float above and behind Kevin's head. It reads as a detached or half-hidden character and looks like a glitch.; 65.1s: Slayer's outstretched arm clips straight through Kevin's torso.; 65.1s: A pale blond head peeks out from behind Slayer with no visible body. It looks like a floating disembodied head.; 18.6s / 55.8s: The caption and the 'KEVIN' name tag sit on top of busy shelf props (the cyan gem and the coin stacks), which adds clutter behind the text and slightly hurts legibility. | to reach 9: Reframe the 1.0s opening so the characters are larger and centered, with no big empty pavement area.; Fix the 37.2s staging so the background character is either fully visible or fully hidden, not a floating hat or head above Kevin.; Fix the 65.1s staging the same way: no floating head behind Slayer, and adjust his pose or position so his arm doesn't pass through Kevin.; Add a darker backing or blur behind the captions in the shop scenes, or shift the camera so the gem and coin props don't sit directly behind the text.\nscore 7/10; 1.0s: Opening wide shot leaves the three characters tiny in the lower-left with a large empty plaza. The hook frame feels unfocused and the faces are hard t"
+  },
+  {
+   "story": "202612071335-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every egg hatches at 12. Kevin's never did 🥚 (Part 2)",
+   "description": "A dragon stole Kevin's egg hours before the Hatch Parade. To get it back, he has to climb the tower nobody finishes, with his rival.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "pet egg",
+    "phoenix",
+    "underdog",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My egg was gone, and the parade started at noon.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze has never done this. I swear.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "angry"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then help me get it back.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They follow scorch marks straight into the parade.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral",
+      "shocked"
+     ],
+     "action": "walk_in",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze sits on top of the Hatch Tower, guarding the egg.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The only way up is the Tower Obby. Nobody finishes that.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ropes, three coins. Courage is free today.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin and Slayer start climbing.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "angry"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin misses the first jump and bounces off a trampoline.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grab my hand, noob. Wait. I mean, Kevin.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the top, Blaze roars and the whole tower shakes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's foot slips right off the edge.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! I can't hold on!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin can grab the egg, or grab Slayer.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He only has time for one.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry, sis. I tried.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He lets the egg go and grabs Slayer's wrist.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The egg falls, and falls, and smashes on the ground.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Silence. The whole parade stares at the broken shell.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_crowd",
+     "chars": [
+      "mia",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then a gold light bursts out of the pieces.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "A giant phoenix rises and catches both boys on its back.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay. I'd pay a million coins for that.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Still not for sale.",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "nod",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Back at the shop, Barry picks up a shell piece.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Only hatches when you let it go. Like the last two.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Behind his counter sits one more egg, labelled Town 41.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [6, 7, 8]\nscore 6/10; 1.0s: Opening shot is poorly framed: the three characters are small and crammed into the lower-left, with the whole lower half of the frame just empty pavement. Weak hook composition.; 37.2s: A brown block with an orange ball on top (a hat or head) appears to float above and behind Kevin's head. It reads as a detached or half-hidden character and looks like a glitch.; 65.1s: Slayer's outstretched arm clips straight through Kevin's torso.; 65.1s: A pale blond head peeks out from behind Slayer with no visible body. It looks like a floating disembodied head.; 18.6s / 55.8s: The caption and the 'KEVIN' name tag sit on top of busy shelf props (the cyan gem and the coin stacks), which adds clutter behind the text and slightly hurts legibility. | to reach 9: Reframe the 1.0s opening so the characters are larger and centered, with no big empty pavement area.; Fix the 37.2s staging so the background character is either fully visible or fully hidden, not a floating hat or head above Kevin.; Fix the 65.1s staging the same way: no floating head behind Slayer, and adjust his pose or position so his arm doesn't pass through Kevin.; Add a darker backing or blur behind the captions in the shop scenes, or shift the camera so the gem and coin props don't sit directly behind the text.\nscore 7/10; 1.0s: Opening wide shot leaves the three characters tiny in the lower-left with a large empty plaza. The hook frame feels unfocused and the faces are hard t"
+  }
+ ],
  "posted": [
   {
    "title": "In THIS town, you MUST buy from Barry before sunset",
