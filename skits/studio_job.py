@@ -12,7 +12,7 @@ import sys
 FOV = 40.0                  # vertical field of view of the Studio camera
 ASPECT = 9 / 16             # the recording is cropped to portrait
 K = 0.85                    # our renderer's studs -> Roblox studs (R15 is a bit shorter than our cast)
-SPREAD = 1.3                # R15 rigs are wider than our cast: spread them out so they don't overlap
+SPREAD = 1.6                # R15 rigs are wider than our cast: spread them out so they don't overlap
 
 
 def _cam(beat):
@@ -35,7 +35,7 @@ def job(beats, speed=1 / 3):
         # vary the angle when a scene repeats (take 6: "identical framing, repetitive"): orbit left/right of centre
         run = run + 1 if b["scene"] == prev else 0
         prev = b["scene"]
-        cam["ax"] = round(cam["dist"] * (0.0, -0.35, 0.3, -0.2, 0.4)[run % 5], 2)
+        cam["ax"] = round(cam["dist"] * (0.0, -0.2, 0.18, -0.12, 0.22)[run % 5], 2)
         shop = b["scene"] == "shop"
         chars = []
         for cid, c in b["cast"].items():
