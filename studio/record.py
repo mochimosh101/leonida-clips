@@ -99,16 +99,16 @@ def record(jid, job):
     # speed back up to real time, crop the centre to 9:16, scale to 1080x1920
     vf = f"trim={t0}:{t1},setpts=(PTS-STARTPTS)*{speed},fps=30,crop=ih*9/16:ih,scale=1080:1920:flags=lanczos"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-vf", vf, "-an", "-c:v", "libx264", "-preset", "medium",
-                    "-crf", "16", "-pix_fmt", "yuv420p", out], check=True)
+                    "-crf", "22", "-maxrate", "3M", "-bufsize", "6M", "-pix_fmt", "yuv420p", out], check=True)
     return out
 
 
-def upload(jid, path):
+def upload(jid, path, dry=False):
     body = json.dumps({"message": f"Studio render {jid}", "branch": "studio/renders",
                        "content": base64.b64encode(open(path, "rb").read()).decode()})
     gh("-X", "PUT", f"repos/{REPO}/contents/{jid}.mp4", "--input", "-", data=body)
     gh("-X", "POST", f"repos/{REPO}/actions/workflows/roblox-story-studio.yml/dispatches", "-f", "ref=main",
-       "-f", f"inputs[job]={jid}")
+       "-f", f"inputs[job]={jid}", *(["-F", "inputs[dry_run]=true"] if dry else []))
 
 
 MAX_TRIES = 3                                   # then leave the job; the scheduler falls back after 4 h
@@ -123,7 +123,7 @@ def main():
             jid, job = nj
             print("recording", jid, flush=True)
             try:
-                upload(jid, record(jid, job))
+                upload(jid, record(jid, job), dry=bool(json.loads(job).get("dry_run")) if isinstance(job, str) else bool(job.get("dry_run")))
                 print("uploaded", jid, flush=True)
             except Exception as e:  # noqa: BLE001
                 tries[jid] = tries.get(jid, 0) + 1
