@@ -153,9 +153,9 @@ def _rank(client, cfg, stories) -> list:
             if i == j:
                 continue
             try:
-                r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=5, system=JUDGE,
+                r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=400, system=JUDGE,
                                            messages=[{"role": "user", "content": f"A:\n{texts[i]}\n\nB:\n{texts[j]}"}])
-                pick = r.content[0].text.strip().upper()[:1]
+                pick = next((c.text for c in r.content if getattr(c, "type", "") == "text"), "A").strip().upper()[:1]
             except Exception as e:  # noqa: BLE001 - judging is a bonus, never block writing
                 print(f"judge failed ({type(e).__name__}); keeping writer order")
                 return stories
