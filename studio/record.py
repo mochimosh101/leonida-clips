@@ -153,6 +153,8 @@ def upload(jid, path, dry=False):
     body = json.dumps({"message": f"Studio render {jid}", "branch": "studio/renders",
                        "content": base64.b64encode(open(path, "rb").read()).decode()})
     gh("-X", "PUT", f"repos/{REPO}/contents/{jid}.mp4", "--input", "-", data=body)
+    if jid.endswith("-stills"):                 # framing check only (skits/studio_stills.py): no finish run
+        return
     gh("-X", "POST", f"repos/{REPO}/actions/workflows/roblox-story-studio.yml/dispatches", "-f", "ref=main",
        "-f", f"inputs[job]={jid}", *(["-F", "inputs[dry_run]=true"] if dry else []))
 
