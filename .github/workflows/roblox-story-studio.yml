@@ -57,6 +57,9 @@ jobs:
           python -m skits.story_auto --dry-run
           jid="$(date -u +%Y%m%d%H%M)"
           python -m skits.studio_job "$SKIT_WORKDIR/beats.json" "/tmp/$jid.json"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then   # the recorder passes this on to the finish run
+            python -c "import json,sys;p=sys.argv[1];j=json.load(open(p));j['dry_run']=True;json.dump(j,open(p,'w'))" "/tmp/$jid.json"
+          fi
           cp state/roblox-stories.json "$SKIT_WORKDIR/"
           tar -czf "/tmp/$jid.tgz" -C "$SKIT_WORKDIR" .
           git stash -q || true          # the queue file is already inside the job tarball

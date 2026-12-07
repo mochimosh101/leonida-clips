@@ -53,6 +53,7 @@ local function rigFor(id)
 	m.HumanoidRootPart.Anchored = true
 	m.Parent = workspace
 	local hum = m:FindFirstChildOfClass("Humanoid")
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None   -- no floating name tags
 	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
 	local tracks = {}
 	for name, aid in pairs(ANIM) do
@@ -127,15 +128,17 @@ for _ = 1, 20 do                                                           -- no
 end
 local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.ResetOnSpawn = false; gui.DisplayOrder = 1000; gui.Parent = player:WaitForChild("PlayerGui")
 local mark = Instance.new("Frame"); mark.Size = UDim2.fromScale(1, 1); mark.BackgroundColor3 = C(255, 0, 255); mark.Parent = gui
+pcall(function() game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen() end)
 cam.CameraType = Enum.CameraType.Scriptable
 cam.FieldOfView = job.fov or 40
-task.wait(3)
+task.wait(12)   -- Roblox shows no PlayerGui for the first ~6 s of Play on the CPU; hold the marker past that
 mark:Destroy()
 print("STUDIO_PLAY_START")
 
 local function beatAt(t)
 	for i, b in ipairs(job.beats) do if t < b.t1 or i == #job.beats then return b end end
 end
+local hidden = {}
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -194,4 +197,25 @@ conn = Run.RenderStepped:Connect(function()
 		hold(r, c.hold)
 	end
 	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end
+	-- nothing thin stands in front of the cast (a lamp post dead centre in the town shots)
+	local skip = {}
+	for _, r in pairs(cast) do table.insert(skip, r.model) end
+	local now = {}
+	for _, c in ipairs(b.chars) do
+		local head = cast[c.id] and cast[c.id].model:FindFirstChild("Head")
+		if head then
+			for _ = 1, 4 do
+				local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Exclude; rp.FilterDescendantsInstances = skip
+				local hit = workspace:Raycast(camPos, head.Position - camPos, rp)
+				if not hit then break end
+				local sz = hit.Instance.Size
+				if math.max(sz.X, sz.Z) < 4 then   -- small footprint: posts, poles, signs, plants
+					now[hit.Instance] = true
+				end
+				table.insert(skip, hit.Instance)
+			end
+		end
+	end
+	for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; hidden[p] = nil end end
+	for p in pairs(now) do p.LocalTransparencyModifier = 1; hidden[p] = true end
 end)
