@@ -140,9 +140,16 @@ local function beatAt(t)
 end
 local hidden, lastBeat = {}, nil
 local smallParts = {}
+local storeModels = {}   -- Creator Store set dressing (trees, lamps, bushes, pines, rocks): judged by the model's box
+local avatars = workspace:FindFirstChild("Avatars")
 for _, p in ipairs(workspace:GetDescendants()) do
-	if p:IsA("BasePart") and not p:IsDescendantOf(workspace:FindFirstChild("Avatars") or game) and p.Name ~= "Baseplate"
-		and math.max(p.Size.X, p.Size.Z) < 4 then table.insert(smallParts, p) end
+	if p:IsA("Model") and p.Name:match("^Store") and p.Name ~= "StoreRegister" then
+		table.insert(storeModels, p)
+	elseif p:IsA("BasePart") and p.Name ~= "Baseplate" and math.max(p.Size.X, p.Size.Z) < 4
+		and not (avatars and p:IsDescendantOf(avatars)) then
+		local m = p:FindFirstAncestorWhichIsA("Model")
+		if not (m and m.Name:match("^Store")) then table.insert(smallParts, p) end
+	end
 end
 local t0 = os.clock()
 local conn
@@ -207,9 +214,16 @@ conn = Run.RenderStepped:Connect(function()
 	if b ~= lastBeat then
 		lastBeat = b
 		local now = {}
-		for _, p in ipairs(smallParts) do
-			local lp = base:PointToObjectSpace(p.Position)
-			if lp.Z > 0.6 and lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 4 + lp.Z * 0.5 then now[p] = true end
+		local function inShot(pos, pad)
+			local lp = base:PointToObjectSpace(pos)
+			return lp.Z > 0.6 and lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 4 + pad + lp.Z * 0.5
+		end
+		for _, p in ipairs(smallParts) do if inShot(p.Position, 0) then now[p] = true end end
+		for _, m in ipairs(storeModels) do
+			local cf, size = m:GetBoundingBox()
+			if inShot(cf.Position, math.max(size.X, size.Z) / 2) then
+				for _, q in ipairs(m:GetDescendants()) do if q:IsA("BasePart") then now[q] = true end end
+			end
 		end
 		for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; hidden[p] = nil end end
 		for p in pairs(now) do p.LocalTransparencyModifier = 1; hidden[p] = true end
