@@ -80,9 +80,17 @@ Comedy rules:
 - The scene must still be one of: shop (Barry's counter, works for any store/office/restaurant/desk setting),
   spawn (a town square, works for streets, parks, outdoor scenes), obby (floating sky islands, works for
   adventure, fantasy and danger), trade (a market stall).
-- First line is the hook: a conflict or a weird situation in the first 2 seconds. Last line is the punchline
-  or a twist (ideally a line that loops back to the start).
-- Short punchy lines. Real jokes, not descriptions. Barry reacts dryly to chaos.
+- STRUCTURE (research 2026-12-07, /mnt/project-files/roblox-channel/reports/Roblox story pacing and emotion.md):
+  build every episode on ONE "game", the single unusual thing you can state in one sentence ("a customer pays for
+  everything with compliments"). Line 1 shows the game in the first 2 seconds. Then heighten it three times, each
+  bigger and more specific than the last, with a reaction after each. One line explains the weird behaviour with a
+  real feeling (the heart: "my grandma said compliments were worth more than money"), which makes it land
+  emotionally. Near the end, a fake-out or reversal (the straight man starts playing the game too, or the scam
+  works). The last line is a button: a surprise punchline that tops everything, ideally looping back to line 1.
+- Every line is a joke, a reaction or a heighten: no setup filler, never explain a joke, never describe what the
+  audience can see. Short lines (under 12 words). Barry reacts dryly to chaos; his deadpan is the punchline engine.
+- Specific beats generic: "a 2006 receipt for one brick" beats "an old receipt". Avoid stock AI tropes and names
+  (lighthouses, Elias, "little did they know", a moral at the end, everyone learning a lesson).
 - Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
   walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
