@@ -23,6 +23,18 @@ PORT = 8766
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "..", "out", "studio")
 REGION = os.environ.get("STUDIO_REGION", "")       # "x,y,w,h" of the 3D viewport on screen; empty = whole screen
+# Sharper takes: switch the desktop to 1920x1200 only while recording (virtio-gpu has no portrait modes), then back to
+# 1280x800 for Brave and Mochi. Studio stays maximised, so its viewport follows the screen.
+SETRES = os.environ.get("STUDIO_SETRES", r"C:\clips\setres.ps1")
+REGION_HI = os.environ.get("STUDIO_REGION_HI", "4,168,1912,910")
+
+
+def setres(w, h):
+    if SETRES and os.path.exists(SETRES):
+        subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", SETRES, str(w), str(h)], check=False)
+        time.sleep(4)
+        return True
+    return False
 JOB = {"body": b""}
 
 
@@ -64,6 +76,15 @@ def studio_key(keys):
 
 
 def record(jid, job):
+    hi = setres(1920, 1200)
+    try:
+        return _record(jid, job, REGION_HI if hi else REGION)
+    finally:
+        if hi:
+            setres(1280, 800)
+
+
+def _record(jid, job, region):
     os.makedirs(WORK, exist_ok=True)
     JOB["body"] = job.encode()
     j = json.loads(job)
@@ -71,8 +92,8 @@ def record(jid, job):
     secs = j["total"] / speed + 45   # Play takes ~13 s to start on the CPU
     raw = os.path.join(WORK, f"{jid}-raw.mp4")
     grab = ["-f", "gdigrab", "-framerate", "30"]
-    if REGION:
-        x, y, w, h = REGION.split(",")
+    if region:
+        x, y, w, h = region.split(",")
         grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
     rec = subprocess.Popen(["ffmpeg", "-y", "-v", "error", *grab, "-i", "desktop", "-t", str(secs),
                             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw])
