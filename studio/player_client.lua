@@ -30,15 +30,19 @@ local ANIM = {   -- Roblox's default R15 animations and emotes
 	wave = 507770239, point = 507770453, cheer = 507770677, laugh = 507770818, dance = 507771019,
 }
 
--- lighting like the reference: soft sun, bloom, depth of field, warm grade
+-- one clean, consistent grade (take 5: haze, olive skin and scene-to-scene colour shifts): start from a clean slate
 local L = game:GetService("Lighting")
+for _, e in ipairs(L:GetChildren()) do
+	if e:IsA("PostEffect") or e:IsA("Atmosphere") then e:Destroy() end
+end
 pcall(function() L.LightingStyle = Enum.LightingStyle.Realistic; L.PrioritizeLightingQuality = true end)
-L.ClockTime = 15.5; L.Brightness = 2.2; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1
-local function fx(cls, props) local e = L:FindFirstChildOfClass(cls) or Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
-fx("BloomEffect", {Intensity = 0.5, Size = 24, Threshold = 1.2})
-local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.35, FocusDistance = 14, InFocusRadius = 10, NearIntensity = 0})
-fx("ColorCorrectionEffect", {Saturation = 0.18, Contrast = 0.1, TintColor = C(255, 248, 238)})
-local night = fx("ColorCorrectionEffect", {Name = "Night", Brightness = 0, TintColor = C(255, 255, 255)})
+L.ClockTime = 14.5; L.Brightness = 2; L.ExposureCompensation = 0; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 0.5
+L.Ambient = C(90, 90, 95); L.OutdoorAmbient = C(140, 140, 145); L.FogEnd = 100000
+local function fx(cls, props) local e = Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
+fx("BloomEffect", {Intensity = 0.15, Size = 18, Threshold = 2})
+local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.2, FocusDistance = 14, InFocusRadius = 14, NearIntensity = 0})
+fx("ColorCorrectionEffect", {Saturation = 0.08, Contrast = 0.06, TintColor = C(255, 255, 255)})
+local night = fx("ColorCorrectionEffect", {Brightness = 0, TintColor = C(255, 255, 255)})
 night.Name = "Night"
 
 -- cast: clones of the rigs in workspace.Avatars (Barry, Kevin, Mia, Slayer)
@@ -149,6 +153,19 @@ for _, p in ipairs(workspace:GetDescendants()) do
 		and not (avatars and p:IsDescendantOf(avatars)) then
 		local m = p:FindFirstAncestorWhichIsA("Model")
 		if not (m and m.Name:match("^Store")) then table.insert(smallParts, p) end
+	end
+end
+-- a big plain ground under each stage, so the edge of a set never shows below the floor
+for name, st in pairs(STAGES) do if name ~= "obby" then   -- the obby floats over lava
+	local g = Instance.new("Part"); g.Name = "StageGround_" .. name; g.Anchored = true; g.CanCollide = false
+	g.Size = Vector3.new(140, 1, 140)   -- stages are 140+ studs apart; g.Position = st.o - Vector3.new(0, 1.05, 0)
+	g.Color = (name == "spawn" or name == "trade" or name == "forest") and C(96, 140, 70) or C(120, 120, 124)
+	g.Material = Enum.Material.SmoothPlastic; g.Parent = workspace
+end end
+for _, p in ipairs(workspace:GetDescendants()) do
+	if p:IsA("BasePart") and p.Name == "SaleSign" then
+		p.LocalTransparencyModifier = 1
+		for _, g in ipairs(p:GetDescendants()) do if g:IsA("SurfaceGui") then g.Enabled = false end end
 	end
 end
 -- the shop-front sign is wider than a portrait shot and always ends up cut ("ARRY'S SHO") under the PART caption
