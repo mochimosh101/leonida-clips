@@ -174,3 +174,169 @@ export function buildSky() {
 }
 
 export const WORLDS = { town: { parts: TOWN_PARTS, build: buildTown }, sky: { parts: SKY_PARTS, build: buildSky } };
+
+// ---------- indoor rooms and outdoor places (Mochi 2026-12-07: "we're reusing too many scenes") ----------
+const FK = (n) => `furniture-kit/${n}`;
+const CK = (n) => `castle-kit/${n}`;
+const F = 7;                          // furniture-kit unit -> studs (a desk comes up to a character's hip)
+
+function canvasPlane(w, h, draw, pw = 1024, ph = 512) {
+  const c = document.createElement("canvas"); c.width = pw; c.height = ph;
+  draw(c.getContext("2d"), pw, ph);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }));
+  m.receiveShadow = true;
+  return m;
+}
+
+function room(g, wallC, floorC, stripe) {
+  const floor = canvasPlane(120, 60, (x, w, h) => {
+    x.fillStyle = floorC; x.fillRect(0, 0, w, h);
+    x.strokeStyle = "rgba(0,0,0,0.12)"; x.lineWidth = 3;
+    for (let i = 0; i < w; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); }
+    for (let j = 0; j < h; j += 256) for (let i = 0; i < w; i += 128) { x.beginPath(); x.moveTo(i + (j / 256 % 2) * 64, j); x.lineTo(i + (j / 256 % 2) * 64, j + 256); x.stroke(); }
+  });
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -10); g.add(floor);
+  const wall = (w, h, rotY, x, z) => {
+    const p = canvasPlane(w, h, (c, pw, ph) => {
+      c.fillStyle = wallC; c.fillRect(0, 0, pw, ph);
+      if (stripe) { c.fillStyle = stripe; for (let i = 0; i < pw; i += 48) c.fillRect(i, 0, 18, ph); }
+      c.fillStyle = "rgba(255,255,255,0.85)"; c.fillRect(0, ph - 34, pw, 34);   // skirting board
+    });
+    p.rotation.y = rotY; p.position.set(x, h / 2, z); g.add(p); return p;
+  };
+  wall(120, 30, 0, 0, -12);
+  wall(40, 30, Math.PI / 2, -30, 6);
+  wall(40, 30, -Math.PI / 2, 30, 6);
+  const sky = canvasPlane(9, 7, (c, w, h) => {                       // window with sky
+    const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#5aa6ff"); gr.addColorStop(1, "#cfe8ff");
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(w * 0.3, h * 0.35, 60, 0, 7); c.arc(w * 0.42, h * 0.3, 80, 0, 7); c.fill();
+    c.strokeStyle = "#f4f1ea"; c.lineWidth = 40; c.strokeRect(0, 0, w, h); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+  }, 512, 400);
+  sky.position.set(-10, 13, -11.9); g.add(sky);
+  const lamp = new THREE.PointLight(0xffe2b0, 60, 60, 1.6); lamp.position.set(4, 20, -2); g.add(lamp);
+  g.userData.bgColor = 0x2b2b33;
+  return g;
+}
+
+function poster(g, x, y, text, bg, fg) {
+  const p = canvasPlane(4, 5.4, (c, w, h) => {
+    c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = fg; c.font = "bold 90px sans-serif"; c.textAlign = "center";
+    text.split("\n").forEach((l, i) => c.fillText(l, w / 2, 170 + i * 110));
+    c.strokeStyle = "#ffffff"; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16);
+  }, 512, 690);
+  p.position.set(x, y, -11.85); g.add(p);
+}
+
+function wallClock(g, x, y) {
+  const p = canvasPlane(3, 3, (c, w, h) => {
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 8, 0, 7); c.fill();
+    c.lineWidth = 18; c.strokeStyle = "#333"; c.stroke();
+    c.lineWidth = 14; c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2, h * 0.18); c.moveTo(w / 2, h / 2); c.lineTo(w * 0.72, h / 2); c.stroke();
+  }, 256, 256);
+  p.material.transparent = true; p.position.set(x, y, -11.85); g.add(p);
+}
+
+export const ROOM_PARTS = ["bedSingle", "bookcaseOpen", "books", "desk", "chairDesk", "computerScreen", "computerKeyboard",
+  "lampRoundFloor", "rugRectangle", "rugRound", "pottedPlant", "plantSmall1", "cardboardBoxClosed", "cardboardBoxOpen",
+  "loungeSofa", "tableCoffee", "televisionModern", "cabinetTelevision", "kitchenCabinet", "kitchenFridge", "kitchenStove",
+  "kitchenSink", "kitchenCabinetUpper", "kitchenMicrowave", "kitchenCoffeeMachine", "table", "chair", "trashcan",
+  "sideTable", "lampRoundTable", "pillow", "radio", "speaker", "laptop", "coatRackStanding"].map(FK);
+
+export function buildBedroom() {
+  const g = room(new THREE.Group(), "#9ec9f0", "#c69c6d", "rgba(255,255,255,0.18)");
+  put(g, FK("bedSingle"), -20, 0, -11, 0, F); put(g, FK("pillow"), -19, 3.6, -10.5, 0, F);
+  put(g, FK("rugRound"), 0, 0.02, -4, 0, F);
+  put(g, FK("desk"), 12, 0, -11.6, 0, F); put(g, FK("chairDesk"), 14, 0, -7.5, Math.PI, F);
+  put(g, FK("computerScreen"), 13.5, 2.7, -11.4, 0, F); put(g, FK("computerKeyboard"), 13.5, 2.7, -9.6, 0, F);
+  put(g, FK("bookcaseOpen"), 22, 0, -11.2, 0, F); put(g, FK("books"), 23, 3.2, -11, 0, F);
+  put(g, FK("lampRoundFloor"), -6, 0, -10.8, 0, F); put(g, FK("pottedPlant"), 26, 0, -6, 0, F);
+  put(g, FK("cardboardBoxOpen"), -27, 0, -3, 0.4, F); put(g, FK("cardboardBoxClosed"), -25, 0, 0, 0.2, F);
+  poster(g, 2, 15, "OBBY\nKING", "#ff5a5a", "#fff"); poster(g, 7, 14, "LVL\n999", "#3a3a8c", "#ffd84a");
+  g.userData.establish = { pos: [14, 18, 30], look: [0, 4, -8] };
+  return g;
+}
+
+export function buildClassroom() {
+  const g = room(new THREE.Group(), "#f2e2b6", "#a8b4bf", null);
+  const board = canvasPlane(26, 9, (c, w, h) => {
+    c.fillStyle = "#2f5e3f"; c.fillRect(0, 0, w, h); c.strokeStyle = "#8a5a2b"; c.lineWidth = 30; c.strokeRect(0, 0, w, h);
+    c.fillStyle = "rgba(255,255,255,0.85)"; c.font = "bold 70px sans-serif"; c.fillText("FINAL EXAM TODAY", 70, 130);
+    c.font = "50px sans-serif"; c.fillText("1 + 1 = ?   rule #1: no running", 70, 230); c.fillText("homework: survive", 70, 320);
+  }, 1024, 360);
+  board.position.set(2, 12, -11.85); g.add(board);
+  wallClock(g, 20, 17);
+  for (let r = 0; r < 2; r++) for (let k = -2; k <= 2; k++) {
+    const x = k * 9 + (r ? 4 : 0), z = -6 - r * 0 + (r ? 14 : 0);
+    if (r === 1 && Math.abs(x) < 7) continue;                         // keep the front of the stage clear
+    put(g, FK("desk"), x, 0, r ? 12 : -7.5, Math.PI, F * 0.9); put(g, FK("chairDesk"), x, 0, r ? 15 : -10.5, 0, F * 0.9);
+  }
+  put(g, FK("bookcaseOpen"), -26, 0, -11.2, 0, F); put(g, FK("books"), -25, 3.2, -11, 0, F);
+  put(g, FK("pottedPlant"), 27, 0, -9, 0, F); put(g, FK("trashcan"), -16, 0, -10.5, 0, F);
+  g.userData.establish = { pos: [12, 20, 34], look: [0, 4, -8] };
+  return g;
+}
+
+export function buildHome() {
+  const g = room(new THREE.Group(), "#f6d7c3", "#b88a5a", null);
+  for (let i = 0; i < 4; i++) put(g, FK(i === 1 ? "kitchenStove" : i === 2 ? "kitchenSink" : "kitchenCabinet"), -26 + i * 4.6, 0, -11.4, 0, F);
+  put(g, FK("kitchenFridge"), -31, 0, -11.2, 0, F); put(g, FK("kitchenMicrowave"), -21, 3.6, -11.4, 0, F);
+  put(g, FK("kitchenCoffeeMachine"), -13, 3.6, -11.2, 0, F);
+  put(g, FK("loungeSofa"), 16, 0, -10.5, 0, F); put(g, FK("pillow"), 14, 2.6, -9.8, 0, F);
+  put(g, FK("tableCoffee"), 16, 0, -5, 0, F); put(g, FK("cabinetTelevision"), 6, 0, -11.4, 0, F);
+  put(g, FK("televisionModern"), 6, 2.7, -11.3, 0, F);
+  put(g, FK("rugRectangle"), 14, 0.02, -6, 0, F); put(g, FK("pottedPlant"), 27, 0, -10, 0, F);
+  put(g, FK("coatRackStanding"), -4, 0, -11, 0, F); put(g, FK("lampRoundFloor"), 25, 0, -8, 0, F);
+  poster(g, 1, 14, "HOME\nSWEET\nHOME", "#fff4dc", "#c0563a");
+  g.userData.establish = { pos: [10, 20, 34], look: [0, 4, -8] };
+  return g;
+}
+
+export const FOREST_PARTS = ["tree_oak", "tree_default", "tree_tall", "tree_fat", "tree_pineTallA", "tree_pineRoundB", "log_large", "log", "stump_round",
+  "campfire_logs", "mushroom_redGroup", "mushroom_tanGroup", "rock_largeA", "rock_tallA", "plant_bushLarge", "plant_bush", "grass_large",
+  "flower_redA", "flower_yellowA", "flower_purpleA", "tent_detailedOpen", "path_stoneCircle", "fence_simple"].map(NK);
+
+export function buildForest() {
+  const g = new THREE.Group();
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0x5ea845, roughness: 0.95 }));
+  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; grass.receiveShadow = true; g.add(grass);
+  put(g, NK("path_stoneCircle"), 0, 0.02, -2, 0, 12);
+  put(g, NK("campfire_logs"), 9, 0, -6, 0, 12); put(g, NK("log_large"), 16, 0, -9, 0.3, 9); put(g, NK("log"), -14, 0, -8, -0.4, 9);
+  put(g, NK("tent_detailedOpen"), -24, 0, -18, 0.5, 10); put(g, NK("stump_round"), 22, 0, -3, 0, 9);
+  for (const [x, z, n, s] of [[-12, -4, "mushroom_redGroup", 8], [12, 2, "mushroom_tanGroup", 8], [-26, -2, "plant_bushLarge", 9],
+    [27, -6, "plant_bushLarge", 9], [-6, -14, "flower_redA", 9], [5, -15, "flower_yellowA", 9], [-18, 2, "flower_purpleA", 9],
+    [20, -15, "rock_largeA", 10], [-30, -10, "rock_tallA", 10], [0, -18, "grass_large", 10], [-9, 4, "grass_large", 8], [10, 6, "grass_large", 8]]) put(g, NK(n), x, 0, z, (x * 3) % 6, s);
+  const trees = ["tree_oak", "tree_default", "tree_tall", "tree_fat", "tree_pineTallA", "tree_pineRoundB"];
+  for (let i = 0; i < 70; i++) {
+    const a = i * 2.39996, r = 26 + (i % 7) * 9 + (i > 40 ? 40 : 0);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r * 0.8 - 30;
+    if (z > -12 && Math.abs(x) < 24) continue;                       // keep the stage and camera line clear
+    put(g, NK(trees[i % trees.length]), x, 0, z, a, 13 + (i % 5) * 2);
+  }
+  g.userData.establish = { pos: [40, 50, 90], look: [0, 4, -20] };
+  return g;
+}
+
+export const CASTLE_PARTS = ["wall", "wall-half", "tower-square", "tower-square-top-roof", "tower-square-mid-windows", "gate",
+  "flag-banner-long", "flag", "tree-large", "rocks-large", "ground", "stairs-stone"].map(CK);
+
+export function buildCastle() {
+  const g = new THREE.Group();
+  const yard = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0xb8ad98, roughness: 0.95 }));
+  yard.rotation.x = -Math.PI / 2; yard.position.y = -0.02; yard.receiveShadow = true; g.add(yard);
+  const C = 9;
+  for (let i = -5; i <= 5; i++) put(g, CK(i === 0 ? "gate" : "wall"), i * C, 0, -28, Math.PI / 2, C);
+  for (const x of [-6 * C, 6 * C]) { put(g, CK("tower-square"), x, 0, -28, 0, C); put(g, CK("tower-square-mid-windows"), x, C * 1.31, -28, 0, C); put(g, CK("tower-square-top-roof"), x, C * 2.62, -28, 0, C); }
+  for (const z of [-19, -10, -1]) { put(g, CK("wall"), -6 * C, 0, z, Math.PI / 2, C); put(g, CK("wall"), 6 * C, 0, z, Math.PI / 2, C); }
+  for (const x of [-2.5 * C, 2.5 * C]) put(g, CK("flag-banner-long"), x, C * 1.3, -27, 0, C);
+  put(g, CK("tree-large"), -30, 0, -12, 0, 10); put(g, CK("rocks-large"), 28, 0, -10, 0, 8); put(g, CK("stairs-stone"), 0, 0, -24, 0, C * 0.8);
+  g.userData.establish = { pos: [40, 50, 100], look: [0, 8, -28] };
+  return g;
+}
+
+WORLDS.bedroom = { parts: ROOM_PARTS, build: buildBedroom };
+WORLDS.classroom = { parts: ROOM_PARTS, build: buildClassroom };
+WORLDS.home = { parts: ROOM_PARTS, build: buildHome };
+WORLDS.forest = { parts: FOREST_PARTS, build: buildForest };
+WORLDS.castle = { parts: CASTLE_PARTS, build: buildCastle };

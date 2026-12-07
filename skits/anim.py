@@ -95,4 +95,44 @@ def pose(t: float, seed: int, speaking: bool, env_v: float, beat: int, action: s
         k = min(1.0, u / 0.7)
         p["dx"] = k * 760
         p["leg"] = math.sin(u * 18) * 22
+    # story actions (Mochi 2026-12-07: "everyone's just standing")
+    elif a == "cheer":
+        p["dy"] -= abs(math.sin(t * 7)) * 60
+        p["arm_l"] = p["arm_r"] = 160 + math.sin(t * 14) * 12
+    elif a == "cry":
+        p["arm_l"] = p["arm_r"] = 140
+        p["head_tilt"] = math.sin(t * 9) * 4
+        p["head_dy"] += 6
+        p["dy"] += math.sin(t * 18) * 3
+    elif a == "run":
+        p["leg"] = math.sin(t * 22) * 38
+        p["arm_l"] = math.sin(t * 22) * 50 + 20
+        p["arm_r"] = -math.sin(t * 22) * 50 + 20
+        p["dy"] -= abs(math.sin(t * 22)) * 30
+        p["rot"] = 6
+    elif a == "point":
+        p["arm_r"] = 85
+    elif a == "show":                      # holds the prop up toward the camera
+        p["arm_r"] = 95 + math.sin(t * 3) * 4
+    elif a == "look_phone":
+        p["arm_r"] = 70
+        p["nod"] = 14
+    elif a == "check_time":
+        p["arm_r"] = 80
+        p["nod"] = 10
+        p["head_tilt"] = 6
+    elif a == "think":
+        p["arm_r"] = 130
+        p["head_tilt"] = 10 + math.sin(t * 2) * 3
+    elif a == "scared":
+        p["arm_l"] = p["arm_r"] = 120
+        p["dx"] = math.sin(t * 50) * 5
+        p["squash"] = 0.96
+    elif a == "sneak":
+        p["leg"] = math.sin(t * 8) * 14
+        p["squash"] = 0.88
+        p["arm_l"] = p["arm_r"] = 40
+    elif a == "bow":
+        p["nod"] = 35
+        p["arm_l"] = p["arm_r"] = 5
     return p

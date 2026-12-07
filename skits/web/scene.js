@@ -712,6 +712,62 @@ const cam = { x: 0, dist: null };
 
 function frameWidthAt(dist) { return 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; }
 
+// ---------- hand props (Mochi 2026-12-07: "holding a phone, looking at a clock... poor movement and objects") ----------
+function cylinder(r, h, color, seg = 24, opts) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), plastic(color, opts)); m.castShadow = true; return m;
+}
+function faceTex(draw, size = 256) { return canvasTex(size, size, (c) => draw(c, size)); }
+const PROP_MAKERS = {
+  phone: () => { const g = new THREE.Group(); g.add(block(0.62, 1.15, 0.12, [30, 30, 36], 0.06));
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.98), new THREE.MeshBasicMaterial({ map: faceTex((c, n) => {
+      const gr = c.createLinearGradient(0, 0, 0, n); gr.addColorStop(0, "#58b8ff"); gr.addColorStop(1, "#b36bff"); c.fillStyle = gr; c.fillRect(0, 0, n, n);
+      c.fillStyle = "#fff"; for (let i = 0; i < 4; i++) c.fillRect(30, 40 + i * 52, n - 60, 30); }) }));
+    scr.position.z = 0.07; g.add(scr); return g; },
+  egg: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), plastic([250, 238, 214])); m.scale.set(1, 1.3, 1); m.castShadow = true;
+    const g = new THREE.Group(); g.add(m); for (const [x, y] of [[0.3, 0.2], [-0.25, -0.15], [0.05, 0.45]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), plastic([120, 190, 110])); sp.position.set(x, y, 0.48); g.add(sp); } return g; },
+  clock: () => { const g = new THREE.Group(); const rim = cylinder(0.7, 0.2, [220, 60, 60]); rim.rotation.x = Math.PI / 2; g.add(rim);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), new THREE.MeshStandardMaterial({ map: faceTex((c, n) => {
+      c.fillStyle = "#fff"; c.fillRect(0, 0, n, n); c.strokeStyle = "#222"; c.lineWidth = 14; c.beginPath(); c.moveTo(n / 2, n / 2); c.lineTo(n / 2, n * 0.16); c.moveTo(n / 2, n / 2); c.lineTo(n * 0.76, n * 0.58); c.stroke();
+      c.fillStyle = "#222"; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; c.fillRect(n / 2 + Math.sin(a) * n * 0.4 - 5, n / 2 - Math.cos(a) * n * 0.4 - 5, 10, 10); } }) }));
+    face.position.z = 0.11; g.add(face); for (const x of [-0.45, 0.45]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), plastic([230, 200, 60])); b.position.set(x, 0.72, 0); g.add(b); } return g; },
+  sword: () => { const g = new THREE.Group(); const bl = block(0.22, 2.4, 0.08, [205, 215, 230], 0.04, { metalness: 0.6 }); bl.position.y = 1.4; g.add(bl);
+    const gd = block(0.9, 0.16, 0.2, [214, 170, 60], 0.05); gd.position.y = 0.15; g.add(gd); const hd = block(0.18, 0.55, 0.18, [90, 52, 30], 0.05); hd.position.y = -0.2; g.add(hd); return g; },
+  book: () => { const g = new THREE.Group(); g.add(block(0.85, 1.1, 0.26, [190, 50, 60], 0.05)); const p = block(0.78, 1.02, 0.2, [250, 246, 230], 0.02); p.position.x = 0.05; g.add(p); return g; },
+  cup: () => { const g = new THREE.Group(); g.add(cylinder(0.32, 0.7, [255, 255, 255])); const tea = cylinder(0.29, 0.05, [120, 70, 40]); tea.position.y = 0.33; g.add(tea); return g; },
+  key: () => { const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.08, 10, 24), plastic([240, 200, 60], { metalness: 0.5 })); ring.position.y = 0.55; g.add(ring);
+    const sh = block(0.12, 0.9, 0.1, [240, 200, 60], 0.03); g.add(sh); const t = block(0.3, 0.12, 0.1, [240, 200, 60], 0.03); t.position.set(0.12, -0.35, 0); g.add(t); return g; },
+  coin: () => { const c = cylinder(0.55, 0.12, [250, 200, 50], 32, { metalness: 0.5 }); c.rotation.x = Math.PI / 2; return c; },
+  letter: () => { const g = new THREE.Group(); g.add(block(1.1, 0.75, 0.04, [250, 246, 232], 0.02)); const seal = cylinder(0.12, 0.05, [200, 40, 40]); seal.rotation.x = Math.PI / 2; seal.position.z = 0.04; g.add(seal); return g; },
+  gift: () => { const g = new THREE.Group(); g.add(block(0.9, 0.8, 0.9, [80, 160, 240], 0.06)); g.add(block(0.2, 0.82, 0.92, [250, 220, 70], 0.03)); g.add(block(0.92, 0.82, 0.2, [250, 220, 70], 0.03)); return g; },
+  flashlight: () => { const g = new THREE.Group(); const b = cylinder(0.16, 0.9, [60, 60, 70]); g.add(b); const h = cylinder(0.24, 0.3, [80, 80, 90]); h.position.y = 0.55; g.add(h);
+    const l = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), new THREE.MeshBasicMaterial({ color: 0xfff6c0 })); l.rotation.x = -Math.PI / 2; l.position.y = 0.71; g.add(l); return g; },
+  trophy: () => { const g = new THREE.Group(); const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.2, 0.7, 24), plastic([250, 200, 50], { metalness: 0.6 })); cup.position.y = 0.55; g.add(cup);
+    g.add(cylinder(0.08, 0.4, [250, 200, 50])); const base = block(0.6, 0.2, 0.4, [90, 60, 40], 0.04); base.position.y = -0.25; g.add(base); return g; },
+  wand: () => { const g = new THREE.Group(); const st = cylinder(0.05, 1.3, [70, 45, 30]); st.position.y = 0.5; g.add(st);
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshStandardMaterial({ color: 0xffe14a, emissive: 0xffb000, emissiveIntensity: 0.8 })); star.position.y = 1.25; g.add(star); return g; },
+  map: () => block(1.2, 0.85, 0.04, [228, 205, 150], 0.02),
+  ball: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 18), plastic([240, 120, 40])); m.castShadow = true; return m; },
+  pizza: () => { const sh = new THREE.Shape(); sh.moveTo(0, 0.7); sh.lineTo(-0.5, -0.5); sh.lineTo(0.5, -0.5); sh.closePath();
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false }), plastic([245, 190, 70])); return m; },
+};
+export const PROP_NAMES = Object.keys(PROP_MAKERS);
+function holdProp(t, name) {
+  t.props = t.props || {};
+  for (const k in t.props) t.props[k].visible = (k === name);
+  if (!name || !PROP_MAKERS[name]) return;
+  if (!t.props[name]) {
+    const arm = t.arms[1];
+    let low = 0;                                   // lowest point of the arm in its own (shoulder-pivot) space = the hand
+    for (const o of arm.children) if (o.isMesh) { o.geometry.computeBoundingBox(); low = Math.min(low, o.position.y + o.geometry.boundingBox.min.y * o.scale.y); }
+    const p = PROP_MAKERS[name]();
+    p.scale.setScalar(1.35);
+    p.position.set(0, (low < -0.5 ? low : -2.4) + 0.2, 0.6);
+    p.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    arm.add(p);
+    t.props[name] = p;
+  }
+}
+
 // state: {scene, zoom, focus_px, transparent, chars: [{id, x_px, dy_px, ...pose}]}
 window.renderFrame = function (st) {
   const studioSet = !!(st.studio || st.studio_sets), studioChars = !!(st.studio || st.studio_chars);
@@ -779,6 +835,7 @@ window.renderFrame = function (st) {
     const wx = ch.x_st ?? ((ch.x_px ?? 540) - 540) / (W / fw);
     t.root.position.set(wx, -(ch.dy_px || 0) / (W / fw), ch.z || 0);
     t.pose(ch);
+    holdProp(t, ch.hold);
     // anchors: head top and feet in screen pixels
     t.root.updateMatrixWorld(true);
     const top = new THREE.Vector3(0, t.headTopY, 0); t.head.localToWorld(top); top.project(camera);
@@ -826,7 +883,7 @@ window.setSize = function (w, h) {
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   window.__W = w; window.__H = h;
 };
-Promise.all([loadStudio(), loadBlender(), ...Object.values(WORLDS).map((w) => loadKit(w.parts))]).finally(() => { window.ready = true; });
+Promise.all([loadStudio(), loadBlender(), ...[...new Set(Object.values(WORLDS).flatMap((w) => w.parts))].map((n) => loadKit([n]))]).finally(() => { window.ready = true; });
 // Export one posed frame as GLB + camera, for offline renderers (Blender test, skits/blender/).
 window.exportGLB = async function (st) {
   window.renderFrame(st);
