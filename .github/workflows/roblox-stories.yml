@@ -87,6 +87,23 @@ jobs:
           if [ -z "$DRY" ]; then
             # Real posts render on 16 machines at once (roblox-story-split.yml): one machine needs 2+ hours per minute
             # of story. Skip if a split run is already going, so a part is never posted twice.
+            renderer=$(python -c "import yaml;print(yaml.safe_load(open('config.roblox.yaml')).get('story_renderer','threejs'))")
+            if [ "$renderer" = "studio" ]; then
+              # Studio look (Mochi 2026-12-07): prep writes a job, the clipping VM records it in Roblox Studio, then
+              # dispatches the finish. Wait while a job is pending; if the VM has sat on one for 4+ hours, fall back.
+              jobs=$(gh api "repos/$GITHUB_REPOSITORY/contents/?ref=studio/jobs" --jq '[.[].name|select(endswith(".json"))|rtrimstr(".json")]|join(" ")' 2>/dev/null || true)
+              done_=$(gh api "repos/$GITHUB_REPOSITORY/contents/?ref=studio/renders" --jq '[.[].name|select(endswith(".mp4"))|rtrimstr(".mp4")]|join(" ")' 2>/dev/null || true)
+              pending=0; for j in $jobs; do case " $done_ " in *" $j "*) ;; *) pending=$((pending+1));; esac; done
+              last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow roblox-story-studio.yml --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+              age=$(( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ))
+              if [ "$pending" = "0" ]; then
+                gh workflow run roblox-story-studio.yml -R "$GITHUB_REPOSITORY" --ref main
+                echo "Wrote the next Studio job for the clipping VM."; exit 0
+              elif [ "$age" -lt 14400 ]; then
+                echo "A Studio recording is pending on the clipping VM; skipping."; exit 0
+              fi
+              echo "::warning::Studio job pending for 4+ hours; using the regular renderer this time."
+            fi
             busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow roblox-story-split.yml --limit 5 --json status --jq '[.[]|select(.status!="completed")]|length')
             if [ "$busy" != "0" ]; then echo "A story is already rendering; skipping."; exit 0; fi
             gh workflow run roblox-story-split.yml -R "$GITHUB_REPOSITORY" --ref main

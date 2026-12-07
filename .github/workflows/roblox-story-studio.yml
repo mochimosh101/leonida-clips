@@ -1,0 +1,100 @@
+name: Roblox story Studio render
+
+# Mochi 2026-12-07 picked the Roblox Studio look. Two halves around the clipping PC:
+#   1. prep (no job input): voice the next story part, write the Studio job, push it to branch studio/jobs.
+#      studio/record.py on VM 141 records it in Roblox Studio and pushes <job>.mp4 to branch studio/renders,
+#      then dispatches this workflow again with job=<id>.
+#   2. finish (job input): add captions, sound and the end card to the Studio recording, run the QA reviewer, post.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Studio job id to finish (empty = prepare the next one)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Make it but don't upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roblox-story-studio
+  cancel-in-progress: false
+
+env:
+  SKIT_WORKDIR: /home/runner/storywork
+  PIP_DEPS: '"anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" "faster-whisper>=1.0" "av>=15,<17" numpy pillow "google-api-python-client>=2.100" "google-auth>=2.23"'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - name: Install deps
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p ~/.fonts
+          for f in ExtraBold Bold; do
+            curl -sfL -o ~/.fonts/Montserrat-$f.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$f.ttf" || true
+          done
+          fc-cache -f >/dev/null
+          eval pip install -q $PIP_DEPS
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+
+      - name: Prepare a Studio job
+        if: inputs.job == ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SKIT_STAGE: prep
+        run: |
+          python -m skits.story_auto --dry-run
+          jid="$(date -u +%Y%m%d%H%M)"
+          python -m skits.studio_job "$SKIT_WORKDIR/beats.json" "/tmp/$jid.json"
+          cp state/roblox-stories.json "$SKIT_WORKDIR/"
+          tar -czf "/tmp/$jid.tgz" -C "$SKIT_WORKDIR" .
+          git fetch origin studio/jobs && git checkout -B studio/jobs FETCH_HEAD || { git checkout --orphan studio/jobs && git rm -rq --cached . ; }
+          cp "/tmp/$jid.json" "/tmp/$jid.tgz" .
+          git add "$jid.json" "$jid.tgz" && git commit -qm "Studio job $jid" && git push origin studio/jobs
+          echo "Studio job $jid queued for the clipping PC."
+
+      - name: Finish the Studio recording
+        if: inputs.job != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          SKIT_STAGE: finish
+          JOB: ${{ inputs.job }}
+        run: |
+          mkdir -p "$SKIT_WORKDIR"
+          git fetch origin studio/jobs studio/renders
+          git show "origin/studio/jobs:$JOB.tgz" > /tmp/job.tgz
+          tar -xzf /tmp/job.tgz -C "$SKIT_WORKDIR"
+          git show "origin/studio/renders:$JOB.mp4" > "$SKIT_WORKDIR/scene.mp4.slice00.mp4"
+          cp "$SKIT_WORKDIR/roblox-stories.json" state/roblox-stories.json
+          python -m skits.story_auto ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save a preview (dry run)
+        if: inputs.job != '' && inputs.dry_run
+        run: |
+          mkdir -p /tmp/prev && cp out/story-*.mp4 /tmp/prev/
+          git fetch origin previews/story-v2 && git checkout -B previews/story-v2 FETCH_HEAD
+          mkdir -p previews && cp /tmp/prev/*.mp4 previews/
+          git add previews && git commit -qm "Studio story preview ${{ inputs.job }}" && git push -f origin previews/story-v2
+
+      - name: Save the episode queue and posted history
+        if: always() && inputs.job != '' && !inputs.dry_run
+        run: |
+          git checkout -f main 2>/dev/null || true
+          git add state/roblox-stories.json
+          git diff --cached --quiet || git commit -m "Record Roblox story episodes"
+          git pull --rebase origin main
+          git push

@@ -1,0 +1,128 @@
+"""Studio recorder for the clipping PC (VM 141, Windows). Mochi 2026-12-07 chose the Roblox Studio look.
+
+Loop: take the next job from branch studio/jobs, serve it to the Studio player, press Play, record the viewport with
+ffmpeg gdigrab while the story plays in slow motion, cut it at the magenta/green markers, speed it back up to real
+time, crop to portrait, upload it to branch studio/renders and start the finish job (captions, voice, QA, upload).
+
+    python studio/record.py            # run from C:\\clips\\leonida-clips in the signed-in desktop session
+
+Needs: Roblox Studio open on barry_world.rbxl with studio/player_server.lua (ServerScriptService) and
+studio/player_client.lua (StarterPlayerScripts) added, HTTP requests allowed, the Studio window maximised;
+ffmpeg and gh on PATH; pip install pywinauto.
+"""
+import base64
+import http.server
+import json
+import os
+import subprocess
+import threading
+import time
+
+REPO = "mochimosh101/leonida-clips"
+PORT = 8766
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.path.join(HERE, "..", "out", "studio")
+REGION = os.environ.get("STUDIO_REGION", "")       # "x,y,w,h" of the 3D viewport on screen; empty = whole screen
+JOB = {"body": b""}
+
+
+def gh(*args, data=None):
+    return subprocess.run(["gh", "api", *args], input=data, capture_output=True, text=True, check=True).stdout
+
+
+class Serve(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):  # noqa: N802
+        self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+        self.wfile.write(JOB["body"])
+
+    def log_message(self, *a):
+        pass
+
+
+def next_job():
+    try:
+        items = json.loads(gh(f"repos/{REPO}/contents/?ref=studio/jobs"))
+    except subprocess.CalledProcessError:
+        return None
+    todo = sorted(i["name"] for i in items if i["name"].endswith(".json"))
+    for name in todo:
+        jid = name[:-5]
+        try:
+            gh(f"repos/{REPO}/contents/{jid}.mp4?ref=studio/renders")
+            continue                                   # already rendered
+        except subprocess.CalledProcessError:
+            return jid, gh(f"repos/{REPO}/contents/{name}?ref=studio/jobs", "-H", "Accept: application/vnd.github.raw")
+    return None
+
+
+def studio_key(keys):
+    from pywinauto import Application
+    app = Application(backend="uia").connect(title_re=".*Roblox Studio.*", timeout=20)
+    w = app.top_window(); w.set_focus(); w.type_keys(keys)
+
+
+def record(jid, job):
+    os.makedirs(WORK, exist_ok=True)
+    JOB["body"] = job.encode()
+    j = json.loads(job)
+    speed = j.get("speed", 1 / 3)
+    secs = j["total"] / speed + 10
+    raw = os.path.join(WORK, f"{jid}-raw.mp4")
+    grab = ["-f", "gdigrab", "-framerate", "30"]
+    if REGION:
+        x, y, w, h = REGION.split(",")
+        grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
+    rec = subprocess.Popen(["ffmpeg", "-y", "-v", "error", *grab, "-i", "desktop", "-t", str(secs),
+                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw])
+    time.sleep(1)
+    studio_key("{F5}")                                  # Play
+    rec.wait()
+    studio_key("+{F5}")                                 # Stop
+    # find the magenta start marker and the green end marker (tiny 4x4 frames, top-left pixel)
+    tiny = subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-vf", "scale=4:4,format=rgb24", "-f", "rawvideo", "-"],
+                          capture_output=True).stdout
+    last_mag, start, end = None, None, None
+    for i in range(len(tiny) // 48):
+        r, g, b = tiny[i * 48: i * 48 + 3]
+        if r > 200 and b > 200 and g < 60:
+            last_mag, start = i, None
+        elif last_mag is not None and start is None:
+            start = i
+        elif start is not None and end is None and g > 200 and r < 60 and b < 60:
+            end = i
+    if start is None or end is None:
+        raise RuntimeError(f"markers not found (start={start}, end={end})")
+    out = os.path.join(WORK, f"{jid}.mp4")
+    t0, t1 = start / 30, end / 30
+    # speed back up to real time, crop the centre to 9:16, scale to 1080x1920
+    vf = f"trim={t0}:{t1},setpts=(PTS-STARTPTS)*{speed},fps=30,crop=ih*9/16:ih,scale=1080:1920:flags=lanczos"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-vf", vf, "-an", "-c:v", "libx264", "-preset", "medium",
+                    "-crf", "16", "-pix_fmt", "yuv420p", out], check=True)
+    return out
+
+
+def upload(jid, path):
+    body = json.dumps({"message": f"Studio render {jid}", "branch": "studio/renders",
+                       "content": base64.b64encode(open(path, "rb").read()).decode()})
+    gh("-X", "PUT", f"repos/{REPO}/contents/{jid}.mp4", "--input", "-", data=body)
+    gh("-X", "POST", f"repos/{REPO}/actions/workflows/roblox-story-studio.yml/dispatches", "-f", "ref=main",
+       "-f", f"inputs[job]={jid}")
+
+
+def main():
+    threading.Thread(target=http.server.HTTPServer(("127.0.0.1", PORT), Serve).serve_forever, daemon=True).start()
+    while True:
+        nj = next_job()
+        if nj:
+            jid, job = nj
+            print("recording", jid, flush=True)
+            try:
+                upload(jid, record(jid, job))
+                print("uploaded", jid, flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("FAILED", jid, e, flush=True)
+        time.sleep(60)
+
+
+if __name__ == "__main__":
+    main()
