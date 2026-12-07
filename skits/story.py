@@ -35,12 +35,12 @@ VOICES = {
     "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz",
               "fallback_voices": ["en-GB-ThomasNeural"]},
     # characters speak their own lines (the reference is ~40% dialogue)
-    "kevin": {"edge_voice": "en-US-AnaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
-              "fallback_voices": ["en-US-AndrewNeural"]},
+    "kevin": {"edge_voice": "en-US-AndrewNeural", "edge_rate": "+20%", "edge_pitch": "+6Hz",     # same voices as the skits
+              "fallback_voices": ["en-US-GuyNeural"]},
     "mia": {"edge_voice": "en-US-AvaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
             "fallback_voices": ["en-US-JennyNeural"]},
-    "slayer": {"edge_voice": "en-US-EricNeural", "edge_rate": "+26%", "edge_pitch": "+2Hz",
-               "fallback_voices": ["en-US-SteffanNeural"]},
+    "slayer": {"edge_voice": "en-US-ChristopherNeural", "edge_rate": "+22%", "edge_pitch": "-2Hz",
+               "fallback_voices": ["en-US-EricNeural"]},
 }
 # Mood per beat bends the line's speed/pitch/volume (free Edge TTS can't do SSML emotion styles; research report).
 MOODS = {"": (0, 0, 0), "calm": (-4, 0, 0), "tense": (4, -2, 0), "sad": (-16, -6, -10), "excited": (10, 6, 10),
