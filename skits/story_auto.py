@@ -33,10 +33,25 @@ SETUPS = {
                          slots=[(-8.3, 0.2, 0), (-10.7, -2.2, 26), (-6.0, -2.2, -26)]),
     "obby_two": dict(scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6), slots=[(1.8, 0.0, -14), (-1.8, 0.0, 18)]),
     "market_two": dict(scene="trade", cam=(9.4, 0.86, 0.0), slots=[(1.9, 0.0, -18), (-1.9, 0.0, 18)]),
+    # more places (Mochi 2026-12-07: "we're reusing too many scenes")
+    "bedroom_solo": dict(scene="bedroom", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
+    "bedroom_two": dict(scene="bedroom", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
+    "classroom_two": dict(scene="classroom", cam=(9.8, 0.86, 1.0), push=0.4, slots=[(2.9, 0.0, -14), (-0.9, 0.0, 16)]),
+    "classroom_crowd": dict(scene="classroom", cam=(11.0, 0.86, 1.0), push=0.5,
+                            slots=[(1.0, 0.2, 0), (-1.6, -2.0, 22), (3.6, -2.0, -22)]),
+    "home_two": dict(scene="home", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
+    "forest_solo": dict(scene="forest", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
+    "forest_two": dict(scene="forest", cam=(9.6, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
+    "castle_two": dict(scene="castle", cam=(9.8, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
+    "castle_crowd": dict(scene="castle", cam=(11.0, 0.86, 0.0), push=0.5,
+                         slots=[(0.0, 0.2, 0), (-2.6, -2.0, 22), (2.6, -2.0, -22)]),
 }
 CAST = ["barry", "kevin", "mia", "slayer"]
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
-ACTIONS = ["", "shake", "walk_in", "nod"]
+ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "wave", "facepalm", "spin", "cheer", "cry",
+           "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow"]
+PROPS = ["", "phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy",
+         "wand", "map", "ball", "pizza"]
 
 SYSTEM = """You write "In THIS town...", a narrated Roblox-style animated story series for YouTube Shorts and TikTok
 on the channel Spawn Point. Your stories must be FAST, EMOTIONAL and GRIPPING. Mochi's verdict on the last slow
@@ -91,12 +106,22 @@ FORMAT
 - Original stories only: never copy a real creator's story, never mention real YouTubers or brands like Marvel, no
   gore, no real violence, no romance, nothing mean about real people. Safe for teens. Invent a NEW premise that
   doesn't resemble any already posted (list below).
-- For each beat choose a setup and fill its characters in order:
+- PLACES. For each beat choose a setup and fill its characters in order:
   shop_counter [barry, customer], shop_barry_closeup [barry], shop_customer_closeup [one character],
-  street_solo [one], street_two [main, other], street_crowd [main, left, right], obby_two [main, other],
-  market_two [main, other]. Change setup often (never three beats in a row on one setup); close-ups for reactions,
-  dialogue and the twist. night=true for dark or scary stretches. Mark the single biggest reveal per part with
-  twist=true.
+  street_solo [one], street_two [main, other], street_crowd [main, left, right] (town square),
+  bedroom_solo [one], bedroom_two [main, other], classroom_two [main, other], classroom_crowd [main, left, right],
+  home_two [main, other] (living room and kitchen), forest_solo [one], forest_two [main, other] (campsite),
+  castle_two [main, other], castle_crowd [main, left, right] (castle courtyard), obby_two [main, other] (floating
+  sky islands), market_two [main, other]. Pick the places the story really happens in and use at least 4 different
+  places per part; never the same setup three beats in a row. Close-ups for reactions, dialogue and the twist.
+  night=true for dark or scary stretches. Mark the single biggest reveal per part with twist=true.
+- MOVEMENT AND OBJECTS. Nobody just stands there: give most beats an action for each character (actions list, in
+  the same order as chars): jump, fall, dance, wave, facepalm, spin, cheer, cry, run, point, show (holds the prop up
+  to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod. Use objects the story
+  is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
+  flashlight, trophy, wand, map, ball, pizza. If the story centres on an object, choose one from this list so it is
+  on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
+  most beats.
 """
 
 
@@ -107,7 +132,9 @@ class Beat(BaseModel):
     setup: Literal[tuple(SETUPS)]  # type: ignore[valid-type]
     chars: list[Literal[tuple(CAST)]]  # type: ignore[valid-type]
     exprs: list[Literal[tuple(EXPR)]] = Field(default_factory=list)  # type: ignore[valid-type]
-    action: Literal[tuple(ACTIONS)] = ""  # type: ignore[valid-type]
+    action: Literal[tuple(ACTIONS)] = ""  # type: ignore[valid-type]   (the first character's action)
+    actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]  per character
+    holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]  prop in each hand
     night: bool = False
     twist: bool = False
 
@@ -228,10 +255,15 @@ def to_beats(ep) -> list[dict]:
             x, z, turn = su["slots"][k]
             expr = (b["exprs"][k] if k < len(b["exprs"]) else "neutral")
             c = dict(x=x, z=z, expr=expr, arms=0, turn=turn)
-            if k == 0 and b["action"] in ("shake", "walk_in"):
-                c.update(action=b["action"], act_at=0.3)
-            if k == 0 and b["action"] == "nod":
+            acts = list(b.get("actions") or [])
+            act = acts[k] if k < len(acts) else (b["action"] if k == 0 else "")
+            if act == "nod":
                 c.update(nod=12, nod_at=1.0)
+            elif act:
+                c.update(action=act, act_at=0.2 if act in ("shake", "walk_in", "walk_out", "jump", "fall", "spin") else 0.0)
+            holds = list(b.get("holds") or [])
+            if k < len(holds) and holds[k]:
+                c["hold"] = holds[k]
             cast[cid] = c
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
                     twist=bool(b.get("twist")))

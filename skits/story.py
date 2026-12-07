@@ -20,7 +20,8 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
-WORLDS = {"spawn": "town", "obby": "sky"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
+WORLDS = {"spawn": "town", "obby": "sky", "bedroom": "bedroom", "classroom": "classroom", "home": "home",
+          "forest": "forest", "castle": "castle"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
 ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
 EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
@@ -268,14 +269,14 @@ def states(beats, total):
             sm[key] = p
             size = c.get("size", 1.0)
             na = c.get("nod_at", 99)
-            nod = c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0
+            nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + p.get("nod", 0)
             mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0
             chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
                               dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
                               leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
                               head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
-                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2)))
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2), hold=c.get("hold", "")))
         extra = {}
         world = WORLDS.get(s["scene"])
         if world:
