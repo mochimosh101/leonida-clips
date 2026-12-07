@@ -1,0 +1,78 @@
+name: Barry replies to comments (Spawn Point)
+
+on:
+  schedule:
+    # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
+    # Mochi 2026-12-04: replies were ~7 hours late because GitHub's timer rarely fires here. Now each run keeps
+    # watching for ~5.5 hours (a check every 5 minutes), then starts the next run itself, so Barry answers
+    # within minutes around the clock. The timer below only restarts the chain if it ever stops.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Write the replies but don't post them"
+        type: boolean
+        default: false
+      scheduled:
+        description: "Timer start (ignored here; the daily cap does the pacing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: barry-comments
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python deps
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23"
+
+      - name: Watch comments and reply as Barry (every 5 minutes for ~5.5 hours)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          if [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
+            echo "Roblox channel not connected yet. Skipping."; exit 0
+          fi
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + ${{ inputs.dry_run && '60' || '19800' }} ))
+          while :; do
+            git pull -q --rebase origin main || true
+            python -m autoclip.comments --config config.roblox.yaml ${{ inputs.dry_run && '--dry-run' || '' }} \
+              || echo "::warning title=Barry comments::reply run hit an error; trying again in 5 minutes"
+            if [ "${{ inputs.dry_run }}" != "true" ] && [ -f state/comments-roblox.json ]; then
+              git add state/comments-roblox.json
+              if ! git diff --cached --quiet; then
+                git commit -qm "Barry comment replies log [skip ci]"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done || true
+              fi
+            fi
+            [ $(date +%s) -ge $end ] && break
+            sleep 300
+          done
+
+      - name: Start the next watch
+        if: ${{ !inputs.dry_run && always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run barry-comments.yml --ref main -R ${{ github.repository }} || true

@@ -1,0 +1,121 @@
+name: Sonia ¿Y si...? Shorts
+
+on:
+  schedule:
+    # 2 Shorts a day for a Spanish (Latin America) audience: lunch (~12-2 pm Mexico City) and evening (~7-9 pm).
+    # GitHub starts scheduled runs late, so it wakes several times and posts only if the last Sonia Short is 6+ h old.
+    - cron: "17 18,19,20 * * *"
+    - cron: "17 1,2,3 * * *"
+    # daily: top up the episode queue and list the speaking clips the grok.com session should make
+    - cron: "5 14 * * *"
+  push:
+    branches: ["claude/**"]
+    paths: ["sonia/**", "config.sonia.yaml", ".github/workflows/sonia.yml"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the Short but don't upload"
+        type: boolean
+        default: false
+      count:
+        description: "How many Shorts to make"
+        default: "1"
+      jobs:
+        description: "Only top up the queue and list Sonia's speaking clips to make"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: sonia-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sonia:
+    # On work branches, only render previews when the commit message says [preview]
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p ~/.fonts
+          for f in Black ExtraBold SemiBold; do
+            curl -sfL -o ~/.fonts/Montserrat-$f.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$f.ttf" || true
+          done
+          fc-cache -f >/dev/null; fc-list | grep -ci montserrat || true
+
+      - name: Install Python deps
+        run: pip install anthropic pydantic pyyaml requests edge-tts google-api-python-client google-auth faster-whisper "av>=15,<17"
+
+      - name: Make (and post) the next Sonia Short
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+        run: |
+          if [ "${{ inputs.jobs }}" = "true" ] || [ "${{ github.event.schedule }}" = "5 14 * * *" ]; then
+            python -m sonia.main --jobs; exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python - <<'PY' || { echo "Not time for a new Sonia Short yet; skipping."; exit 0; }
+          import json, datetime as dt, sys
+          try:
+              posted = json.load(open("state/sonia.json")).get("posted", [])
+          except FileNotFoundError:
+              posted = []
+          now = dt.datetime.now(dt.timezone.utc)
+          ages = [(now - dt.datetime.strptime(p["posted_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+                  for p in posted if p.get("posted_at")]
+          print(f"last Sonia Short {min(ages):.1f} h ago" if ages else "no Sonia Shorts yet")
+          sys.exit(0 if not ages or min(ages) >= 6 else 1)
+          PY
+          fi
+          DRY="${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}"
+          COUNT="${{ github.event_name == 'push' && '3' || inputs.count || '1' }}"
+          START="0"
+          python -m sonia.main $DRY --count "$COUNT" --start "$START"
+
+      - name: Keep the rendered Shorts for 7 days
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sonia-${{ github.run_id }}
+          path: out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save previews on the work branch
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p previews && cp out/sonia-*.mp4 previews/ 2>/dev/null || exit 0
+          [ -f state/sonia.json ] && git add state/sonia.json
+          [ -f state/sonia-jobs.json ] && git add state/sonia-jobs.json   # keep written scripts so they aren't paid for twice
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          git add previews && git commit -m "Sonia preview" && git pull --rebase -X theirs origin ${{ github.ref_name }} && git push
+
+      - name: Save the episode queue and posted history
+        if: always() && github.event_name != 'push' && !inputs.dry_run
+        run: |
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          [ -f state/sonia.json ] && git add state/sonia.json
+          [ -f state/sonia-jobs.json ] && git add state/sonia-jobs.json
+          git diff --cached --quiet || git commit -m "Record posted Sonia Shorts"
+          git pull --rebase origin main
+          git push

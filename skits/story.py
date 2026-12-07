@@ -1,0 +1,575 @@
+"""Narrated "In THIS town..." Roblox story Short with Barry (Mochi 2026-12-06, after a viral TikTok story format:
+a narrator tells a strange town rule over Roblox scenes, with big word-by-word captions and a "Part 2?" hook).
+
+Original story, our own 3D scenes (no Roblox Studio footage), narrator + Barry voices (Edge TTS), eerie music.
+
+    python -m skits.story --out out/story.mp4            # render
+    python -m skits.story --out out/story.mp4 --review   # render + median-of-3 visual review
+"""
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import contextlib
+import glob
+import tempfile
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = 30
+WORLDS = {"spawn": "town", "obby": "sky"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
+ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
+EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
+CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
+AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
+STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
+PAD = 0.08            # breath after each line. Was 0.45: Mochi's 2026-12-07 "too slow"; the viral reference talks at ~270 wpm
+# with no dead air (research_notes/Roblox story pacing and emotion/mochi_reference_ironman.md)
+
+VOICES = {
+    "narr": {"edge_voice": "en-US-GuyNeural", "edge_rate": "+24%", "edge_pitch": "-2Hz",
+             "fallback_voices": ["en-US-ChristopherNeural"]},
+    "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz",
+              "fallback_voices": ["en-GB-ThomasNeural"]},
+    # characters speak their own lines (the reference is ~40% dialogue)
+    "kevin": {"edge_voice": "en-US-AndrewNeural", "edge_rate": "+20%", "edge_pitch": "+6Hz",     # same voices as the skits
+              "fallback_voices": ["en-US-GuyNeural"]},
+    "mia": {"edge_voice": "en-US-AvaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
+            "fallback_voices": ["en-US-JennyNeural"]},
+    "slayer": {"edge_voice": "en-US-ChristopherNeural", "edge_rate": "+22%", "edge_pitch": "-2Hz",
+               "fallback_voices": ["en-US-EricNeural"]},
+}
+# Mood per beat bends the line's speed/pitch/volume (free Edge TTS can't do SSML emotion styles; research report).
+MOODS = {"": (0, 0, 0), "calm": (-4, 0, 0), "tense": (4, -2, 0), "sad": (-16, -6, -10), "excited": (10, 6, 10),
+         "funny": (6, 3, 0), "shocked": (8, 8, 10), "whisper": (-10, -4, -30), "angry": (6, -4, 15), "hopeful": (-6, 3, 0)}
+SPEAKER_COLORS = {"barry": (120, 200, 255), "kevin": (140, 255, 140), "mia": (255, 150, 220), "slayer": (255, 120, 90)}
+
+
+def _voice_for(b):
+    v = dict(VOICES[b.get("voice", "narr") if b.get("voice", "narr") in VOICES else "narr"])
+    dr, dp, dv = MOODS.get(b.get("mood", ""), (0, 0, 0))
+    v["edge_rate"] = f"{int(v['edge_rate'].rstrip('%')) + dr:+d}%"
+    v["edge_pitch"] = f"{int(v['edge_pitch'].rstrip('Hz')) + dp:+d}Hz"
+    v["edge_volume"] = f"{dv:+d}%"
+    return v
+
+SHOP = (9.4, 0.80, 0.6)
+STORY = dict(
+    title="PART 1",
+    beats=[
+        dict(say="In this town, every new player has to buy one thing from Barry's shop before sunset.",
+             scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5,
+             cast={"kevin": dict(x=-7.1, expr="happy", arms=12, turn=-12),
+                   "mia": dict(x=-10.0, z=-1.6, expr="neutral", turn=20)}),
+        dict(say="Kevin thought that was a dumb rule. So he skipped it.",
+             scene="spawn", cam=(7.6, 0.92, -8.0), push=0.4,
+             cast={"kevin": dict(x=-8.0, expr="smug", arms=4, action="shake", act_at=1.6)}),
+        dict(say="He spent the whole day on the obby instead.",
+             scene="obby", cam=(9.6, 0.86, 0.0),
+             cast={"kevin": dict(x=1.4, expr="happy", arms=10, turn=-14, action="shake", act_at=1.4),
+                   "slayer": dict(x=-1.7, expr="angry", arms=6, turn=18)}),
+        dict(say="Then the sun went down.",
+             scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.6,
+             cast={"kevin": dict(x=-8.3, expr="neutral", arms=0)}),
+        dict(say="And every player in town slowly turned to look at him.",
+             scene="spawn", cam=(9.4, 0.86, -8.3), night=True, push=0.6,
+             cast={"kevin": dict(x=-8.3, z=0.2, expr="shocked", arms=0, from_t=1.6, expr0="neutral"),
+                   "mia": dict(x=-10.9, z=-2.2, expr="neutral", turn=-30, turn_to=(26, 0.9)),
+                   "slayer": dict(x=-5.7, z=-2.2, expr="neutral", turn=30, turn_to=(-26, 1.3))}),
+        dict(say="He sprinted to the shop. Barry was already waiting at the counter.",
+             scene="shop", cam=SHOP, night=True,
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
+                   "kevin": dict(x=2.5, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
+        dict(say="Kevin asked what happens if you don't buy anything.",
+             scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.5,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="sad", arms=0, turn=-24)}),
+        dict(say="Nobody knows, Kevin. Nobody has ever been that cheap.", voice="barry",
+             scene="shop", cam=(5.6, 1.10, -1.0), night=True, push=0.6,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="smug", arms=0, turn=10)}),
+        dict(say="So Kevin bought a rock. For one robux.",
+             scene="shop", cam=(10.2, 0.80, 0.4), night=True, push=0.9,
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="happy", arms=10, turn=16),
+                   "kevin": dict(x=2.4, z=-0.9, expr="happy", arms=0, turn=-22, nod=12, nod_at=1.2)}),
+        dict(say="Barry still won't tell anyone what the rock does.",
+             scene="shop", cam=(5.6, 1.10, -1.0), night=True, push=1.4, end=True,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="smug", arms=0, turn=-14, turn_to=(14, 1.2))}),
+    ],
+)
+
+SHOP_CU = (5.6, 1.10, -1.0)
+STORY2 = dict(
+    title="PART 2",
+    next="PART 3?",
+    beats=[
+        dict(say="Kevin still had the rock Barry sold him for one robux.",
+             scene="shop", cam=SHOP, alt=(5.2, 1.0, 3.0),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="smug", arms=0, turn=16),
+                   "kevin": dict(x=2.5, z=-0.9, expr="happy", arms=8, turn=-22)}),
+        dict(say="Everyone in town wanted to know what it does.",
+             scene="spawn", cam=(10.0, 0.86, -8.3), push=0.6,
+             cast={"kevin": dict(x=-8.3, z=0.2, expr="smug", arms=6),
+                   "mia": dict(x=-10.7, z=-2.2, expr="shocked", arms=0, turn=26),
+                   "slayer": dict(x=-6.0, z=-2.2, expr="shocked", arms=0, turn=-26)}),
+        dict(say="Mia offered him a thousand robux for it. Kevin said no.",
+             scene="trade", cam=(9.4, 0.86, 0.0), alt=(5.4, 0.98, 2.9),
+             cast={"mia": dict(x=-1.9, expr="happy", arms=20, turn=18),
+                   "kevin": dict(x=1.9, expr="smug", arms=0, turn=-18, action="shake", act_at=2.0)}),
+        dict(say="Slayer tried to steal it on the obby. He fell straight into the lava.",
+             scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6),
+             cast={"slayer": dict(x=-1.8, expr="angry", arms=10, turn=18, action="fall", act_at=2.6),
+                   "kevin": dict(x=1.8, expr="happy", arms=8, turn=-14)}),
+        dict(say="That night, the rock started glowing.",
+             scene="spawn", cam=(8.2, 0.90, -8.3), night=True, push=0.7, glow=True,
+             cast={"kevin": dict(x=-8.3, expr="shocked", arms=0)}),
+        dict(say="And every player in town started walking toward him.",
+             scene="spawn", cam=(10.0, 0.86, -8.3), night=True, push=0.6,
+             cast={"kevin": dict(x=-8.3, z=0.2, expr="shocked", arms=0),
+                   "mia": dict(x=-10.9, z=-2.2, expr="neutral", turn=28, action="walk_in", act_at=0.2),
+                   "slayer": dict(x=-5.7, z=-2.2, expr="neutral", turn=-28, action="walk_in", act_at=0.5)}),
+        dict(say="Kevin ran back to the shop and asked Barry what was happening.",
+             scene="shop", cam=SHOP, night=True, alt=(5.2, 1.0, 3.0),
+             cast={"barry": dict(x=-1.6, z=-5.0, expr="neutral", arms=0, turn=16),
+                   "kevin": dict(x=2.5, z=-0.9, expr="shocked", action="walk_in", act_at=0.1, turn=-22)}),
+        dict(say="Ah. You activated the rock. Nobody ever activates the rock.", voice="barry",
+             scene="shop", cam=SHOP_CU, night=True, push=0.6,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="shocked", arms=0, turn=10, from_t=1.4, expr0="neutral")}),
+        dict(say="Kevin asked what it does now.",
+             scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.5,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="sad", arms=0, turn=-24)}),
+        dict(say="It makes you the new shopkeeper, Kevin. I'm finally going on holiday.", voice="barry",
+             scene="shop", cam=SHOP_CU, night=True, push=0.6,
+             cast={"barry": dict(x=-1.0, z=-5.0, expr="happy", arms=20, turn=10)}),
+        dict(say="Barry walked out the door, and nobody has seen him since.",
+             scene="shop", cam=(5.4, 1.02, 2.4), night=True, push=0.6,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="shocked", arms=0, turn=-30, turn_to=(-8, 1.4))}),
+        dict(say="Would you have taken the rock? Tell me in the comments.",
+             scene="shop", cam=(6.0, 0.98, 2.4), night=True, push=0.9, end=True,
+             cast={"kevin": dict(x=2.4, z=-0.9, expr="shocked", arms=0, turn=-10)}),
+    ],
+)
+STORIES = {1: STORY, 2: STORY2}
+
+
+# ---------- voice ----------
+
+def voice_beats(work):
+    """TTS every beat; returns the beats with start/end/words filled in (local runs without TTS get estimates)."""
+    from skits.main import speak, probe
+    t = 0.0
+    out = []
+    for i, b in enumerate(STORY["beats"]):
+        mp3 = os.path.join(work, f"b{i}.mp3")
+        try:
+            words = speak(b["say"], mp3, _voice_for(b))
+            dur = probe(mp3) or (words[-1][1] if words else 2.0)
+        except Exception as e:  # noqa: BLE001 - local preview without network TTS
+            print(f"TTS unavailable ({type(e).__name__}); estimating timings")
+            toks = b["say"].split()
+            words = [(k * 0.34, (k + 1) * 0.34, w) for k, w in enumerate(toks)]
+            dur, mp3 = len(toks) * 0.34, None
+        # a beat of silence before Barry speaks lets his deadpan land (Edge TTS can't time a pause itself)
+        # pauses only where they land something: before the twist, a sad line or a whisper
+        lead = (0.15 if i == 0 else 0.35 if b.get("twist") else 0.3 if b.get("mood") in ("sad", "whisper")
+                else 0.12 if b.get("voice", "narr") != "narr" else 0.03)
+        end = t + lead + dur + PAD + (0.9 if b.get("end") else 0.0)
+        toks = b["say"].split()
+        if len(toks) == len(words):                       # Edge drops punctuation: take the script's words
+            words = [(a0, a1, tk) for (a0, a1, _), tk in zip(words, toks)]
+        out.append({**b, "t": (t, end), "lead": lead, "words": words, "mp3": mp3})
+        t = end
+    return out
+
+
+def _turn(c, u):
+    base = c.get("turn", 0.0)
+    if "turn_to" not in c:
+        return base
+    to, at = c["turn_to"]
+    k = min(1.0, max(0.0, (u - at) / 0.8))
+    k = k * k * (3 - 2 * k)
+    return round(base + (to - base) * k, 1)
+
+
+def _beat_at(beats, t):
+    for b in beats:
+        if b["t"][0] <= t < b["t"][1]:
+            return b
+    return beats[-1]
+
+
+def punches(beats):
+    """Times (s) of emphasised words, at most one per beat: a word ending in ! or ?, or in CAPS."""
+    out = []
+    for b in beats:
+        for a0, _, w in b["words"]:
+            core = re.sub(r"[^A-Za-z]", "", w)
+            if w.rstrip('"\'').endswith(("!", "?")) or (len(core) > 2 and core.isupper()):
+                out.append(b["t"][0] + b["lead"] + a0)
+                break
+    return out
+
+
+def _shot(s, u):
+    """Camera for this moment of a beat. Research (Dec 2026): top story Shorts change shot every 0.5-2.5 s, so a
+    long beat without its own alternate camera cuts to a tighter shot on its lead character every ~1.8 s."""
+    dur = s["t"][1] - s["t"][0]
+    if s.get("alt"):
+        return s["alt"] if int(u / 1.6) % 2 == 1 else s["cam"]
+    fw, fl, cx = s["cam"]
+    if dur > 3.2 and len(s["cast"]) <= 2 and fw > 6.5 and int(u / 1.8) % 2 == 1:
+        lead_x = next(iter(s["cast"].values()))["x"]
+        return (fw * 0.74, min(1.05, fl + 0.06), cx + (lead_x - cx) * 0.6)
+    return s["cam"]
+
+
+def states(beats, total):
+    from skits import anim
+    from skits.draw import SAFE_CX
+    out, sm = [], {}
+    hits = punches(beats)
+    for i in range(int(total * FPS)):
+        t = i / FPS
+        s = _beat_at(beats, t)
+        u = t - s["t"][0]
+        fw, fl, cx = _shot(s, u)
+        fw = fw - s.get("push", 0.35) * u / (s["t"][1] - s["t"][0])
+        # zoom punch + a little shake on the emphasised word
+        k = max([math.exp(-(t - h) / 0.12) for h in hits if 0 <= t - h < 0.45] or [0.0])
+        fw *= 1 - 0.07 * k
+        shake = 0.06 * k * math.sin(t * 90)
+        pxu = 1080 / fw
+        talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
+        chars = []
+        for cid, c in s["cast"].items():
+            action = c.get("action", "")
+            at = u - c.get("act_at", 0.0)
+            if action and at < 0:
+                action = ""
+            expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
+            p = anim.pose(t, hash(cid) % 7, False, 0.0, 0, action, at, expr)
+            key = (cid, s["t"][0])
+            prev = sm.get(key)
+            arms = c.get("arms")
+            if arms is not None and not action:
+                p["arm_l"] = p["arm_r"] = arms + 3 * math.sin(t * 2.0)
+            if prev and not action:
+                for k in ("arm_l", "arm_r", "head_tilt"):
+                    p[k] = prev[k] + (p[k] - prev[k]) * 0.3
+            sm[key] = p
+            size = c.get("size", 1.0)
+            na = c.get("nod_at", 99)
+            nod = c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0
+            mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0
+            chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
+                              dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
+                              squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
+                              leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
+                              head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2)))
+        extra = {}
+        world = WORLDS.get(s["scene"])
+        if world:
+            extra["world"] = world
+            if s is beats[0] and u < ESTABLISH:      # opening fly-in: high wide shot easing down to the stage
+                k = u / ESTABLISH
+                k = k * k * (3 - 2 * k)
+                lerp = lambda a, b: [round(x + (y - x) * k, 3) for x, y in zip(a, b)]
+                extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
+                extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
+        out.append(dict(scene=s["scene"], **extra, avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+                        cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
+                        sway_y=round(0.03 * math.sin(t * 0.8) + shake, 3), sway_x=round(shake * 0.7, 3), chars=chars))
+    return out
+
+
+# ---------- music: low, slightly eerie music box made by code ----------
+
+def _note(f, dur, sr, decay=2.6):
+    t = np.linspace(0, dur, int(sr * dur), False)
+    env = np.exp(-t * decay) * np.minimum(1.0, t / 0.004)
+    return sum(np.sin(2 * np.pi * f * h * t) * w for h, w in ((1, 1.0), (2, 0.3), (3.01, 0.12))) * env
+
+
+def music(total, sr=44100):
+    n = int(sr * (total + 2))
+    mix = np.zeros(n)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)                                  # noqa: E731
+    box = [81, 76, 72, 76, 79, 76, 72, 71, 81, 77, 74, 77, 80, 76, 71, 68]       # A minor music box, a wrong note
+    step = 0.42
+    k, t = 0, 0.0
+    while t < total:
+        s = int(t * sr)
+        a = _note(hz(box[k % len(box)]), 1.6, sr) * 0.18
+        mix[s:s + a.size] += a[: n - s]
+        if k % 8 == 0:
+            d = _note(hz(45 if (k // 8) % 2 == 0 else 41), 4.0, sr, decay=0.8) * 0.35  # A / F drone
+            mix[s:s + d.size] += d[: n - s]
+        t += step
+        k += 1
+    for d, g in ((0.19, 0.35), (0.41, 0.22)):
+        q = int(d * sr)
+        mix[q:] += mix[:-q] * g
+    mix = mix[: int(sr * total)]
+    return mix / (np.abs(mix).max() + 1e-9) * 0.16
+
+
+def soundtrack(beats, total, work):
+    import wave
+    sr = 44100
+    mix = music(total, sr)
+    rng = np.random.default_rng(7)
+    for h in punches(beats):                        # soft whoosh under each zoom punch
+        n = int(0.32 * sr)
+        tt = np.linspace(0, 1, n)
+        noise = rng.standard_normal(n)
+        sweep = np.convolve(noise, np.ones(12) / 12, mode="same") * np.sin(np.pi * tt) ** 2
+        s0 = max(0, int((h - 0.18) * sr))
+        e0 = min(mix.size, s0 + n)
+        mix[s0:e0] += sweep[: e0 - s0] * 0.10
+    for b in beats:                                 # twist: music ducks in the pause, then one low boom on the line
+        if not b.get("twist"):
+            continue
+        t0 = b["t"][0]
+        d0, d1 = int(t0 * sr), min(mix.size, int((t0 + b["lead"] + 0.9) * sr))
+        mix[d0:d1] *= 0.25
+        n = int(0.9 * sr)
+        tt = np.arange(n) / sr
+        boom = np.sin(2 * np.pi * (52 - 18 * tt) * tt) * np.exp(-tt * 4.5) * 0.55
+        s0 = int((t0 + b["lead"]) * sr)
+        e0 = min(mix.size, s0 + n)
+        mix[s0:e0] += boom[: e0 - s0]
+    for b in beats:
+        if not b["mp3"]:
+            continue
+        wav = os.path.join(work, os.path.basename(b["mp3"]) + ".wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", b["mp3"], "-ac", "1", "-ar", str(sr), wav], check=True)
+        with wave.open(wav) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32767
+        s = int((b["t"][0] + b["lead"]) * sr)
+        e = min(mix.size, s + v.size)
+        mix[s:e] += v[: e - s] * 0.95
+    fade = int(sr * 0.8)
+    mix[-fade:] *= np.linspace(1, 0, fade)
+    mix = np.clip(mix, -1, 1)
+    out = os.path.join(work, "a.wav")
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((mix * 32767).astype(np.int16).tobytes())
+    return out
+
+
+# ---------- overlays ----------
+
+def _grade(arr, night):
+    a = arr.astype(np.float32)
+    if night:
+        g = a.mean(axis=2, keepdims=True)
+        a = (a * 0.8 + g * 0.2)
+        a = (a - 110) * 1.12 + 110
+        a = a * np.array([0.7, 0.8, 1.04]) + np.array([6, 10, 26])
+    else:
+        a = (a - 128) * 1.05 + 130
+    return np.clip(a, 0, 255).astype(np.uint8)
+
+
+_VIG = {}
+
+
+def _vignette(night):
+    if night not in _VIG:
+        from PIL import Image, ImageDraw, ImageFilter
+        m = Image.new("L", (1080, 1920), 0)
+        ImageDraw.Draw(m).ellipse((-240, -160, 1320, 2080), fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(170))
+        lay = Image.new("RGBA", (1080, 1920), (4, 6, 16, 0))
+        lay.putalpha(m.point(lambda v: int((255 - v) * (0.85 if night else 0.45))))
+        _VIG[night] = lay
+    return _VIG[night]
+
+
+def _chunks(words, n=2):
+    """Group word timings into short caption chunks (break early after punctuation)."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= n or re.search(r"[.,!?]$", w[2]):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+CAP_Y = 620
+
+
+def overlay(frame, t, beats, draw):
+    from PIL import Image, ImageDraw
+    s = _beat_at(beats, t)
+    u = t - s["t"][0]
+    frame = Image.fromarray(_grade(np.asarray(frame.convert("RGB")), s.get("night"))).convert("RGBA")
+    frame.alpha_composite(_vignette(bool(s.get("night"))))
+    if s.get("glow"):                                         # the rock's glow: warm pulsing light at Kevin's hands
+        from PIL import ImageFilter
+        k = min(1.0, max(0.0, (u - s["lead"] - 0.8) / 0.6)) * (0.8 + 0.2 * math.sin(t * 7))
+        gl = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        ImageDraw.Draw(gl).ellipse((draw.SAFE_CX - 150, 1190, draw.SAFE_CX + 150, 1450), fill=(255, 226, 120, int(150 * k)))
+        gl = gl.filter(ImageFilter.GaussianBlur(50))
+        frame.alpha_composite(gl)
+        dr = ImageDraw.Draw(frame)                             # the rock itself, held low in front of him
+        dr.polygon([(draw.SAFE_CX - 46, 1330), (draw.SAFE_CX - 30, 1288), (draw.SAFE_CX + 22, 1280), (draw.SAFE_CX + 48, 1312),
+                    (draw.SAFE_CX + 30, 1350), (draw.SAFE_CX - 20, 1356)], fill=(255, 236, 150, int(255 * k)),
+                   outline=(255, 190, 60, int(255 * k)))
+    d = ImageDraw.Draw(frame)
+    # hook title for the first seconds
+    if t < 2.8 and STORY.get("title"):
+        f = draw.font(84)
+        a = min(1.0, t / 0.25) * min(1.0, (2.8 - t) / 0.3)
+        y = draw.SAFE_Y0 + 70
+        d.text((draw.SAFE_CX, y), STORY["title"], font=f, fill=(255, 214, 60, int(255 * a)), anchor="mm",
+               stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
+    # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
+    tw = u - s["lead"]
+    total = beats[-1]["t"][1]
+    hook = bool(s.get("end") and STORY.get("next", "PART 2?") and t > total - 1.5)
+    chs = [] if hook else _chunks(s["words"])
+    for ci, ch in enumerate(chs):
+        nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
+        if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
+            f = draw.font(76)
+            txt = [w[2].upper() for w in ch]
+            gap = d.textlength(" ", font=f)
+            widths = [d.textlength(x, font=f) for x in txt]
+            total_w = sum(widths) + gap * (len(txt) - 1)
+            if total_w > draw.SAFE_X1 - draw.SAFE_X0 - 20:                   # too wide: smaller font
+                f = draw.font(int(76 * (draw.SAFE_X1 - draw.SAFE_X0 - 20) / total_w))
+                gap = d.textlength(" ", font=f)
+                widths = [d.textlength(x, font=f) for x in txt]
+                total_w = sum(widths) + gap * (len(txt) - 1)
+            x = draw.SAFE_CX - total_w / 2
+            col_talk = SPEAKER_COLORS.get(s.get("voice"), (255, 222, 40))
+            for (a0, a1, _), word, w in zip(ch, txt, widths):
+                on = a0 <= tw < a1 + 0.08
+                pop = 1.0 + (0.12 * max(0.0, 1 - (tw - a0) / 0.12) if on else 0)
+                ff = f if pop <= 1.0 else draw.font(int(f.size * pop))
+                d.text((x + w / 2, CAP_Y), word, font=ff, anchor="mm",
+                       fill=col_talk if on else (255, 255, 255), stroke_width=10, stroke_fill=(10, 10, 16))
+                x += w + gap
+            break
+    if s.get("voice") in SPEAKER_COLORS and u < s["t"][1] - s["t"][0]:
+        f = draw.font(44)
+        d.text((draw.SAFE_CX, CAP_Y - 92), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+               fill=SPEAKER_COLORS[s["voice"]],
+               stroke_width=8, stroke_fill=(10, 10, 16))
+    if hook:                                                  # Part 2 hook gets its own moment
+        a = min(1.0, (t - (total - 1.5)) / 0.25)
+        f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))
+        d.text((draw.SAFE_CX, CAP_Y), STORY.get("next", "PART 2?"), font=f, anchor="mm",
+               fill=(255, 214, 60, int(255 * a)), stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
+    for b in beats[1:]:                                        # quick dip on every cut into night
+        if b.get("night") and not _beat_at(beats, b["t"][0] - 0.01).get("night") and 0 <= t - b["t"][0] < 0.5:
+            frame.alpha_composite(Image.new("RGBA", frame.size, (0, 0, 0, int(255 * (1 - (t - b["t"][0]) / 0.5)))))
+    return frame
+
+
+def render(out):
+    from PIL import Image
+    from skits import draw
+    # Split render for long stories (roblox-story-split.yml): SKIT_STAGE=prep voices the beats and writes the frame
+    # list into SKIT_WORKDIR, then stops; several machines render slices; SKIT_STAGE=finish joins them and goes on.
+    stage, wd = os.environ.get("SKIT_STAGE", ""), os.environ.get("SKIT_WORKDIR")
+    with (contextlib.nullcontext(wd) if wd else tempfile.TemporaryDirectory()) as work:
+        os.makedirs(work, exist_ok=True)
+        bj = os.path.join(work, "beats.json")
+        if stage == "finish":
+            beats = json.load(open(bj))
+        else:
+            beats = voice_beats(work)
+            json.dump(beats, open(bj, "w"))
+        total = beats[-1]["t"][1]
+        jl = os.path.join(work, "s.jsonl")
+        scene = os.path.join(work, "scene.mp4")
+        if stage != "finish":
+            with open(jl, "w") as f:
+                f.write(json.dumps(dict(fps=FPS, anchors=os.path.join(work, "anchors.json"), ffmpeg_out=[
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", scene])) + "\n")
+                for st in states(beats, total):
+                    f.write(json.dumps(st, separators=(",", ":")) + "\n")
+        if stage == "prep":
+            print(f"prepared {int(total * FPS)} frames ({total:.0f} s) in {work}")
+            raise SystemExit(0)
+        if stage == "finish":
+            parts = sorted(glob.glob(scene + ".slice*.mp4"))
+            lst = os.path.join(work, "slices.txt")
+            open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", scene], check=True)
+            print(f"joined {len(parts)} render slices")
+            os.environ.pop("SKIT_STAGE", None)        # a QA retry renders the next episode the normal way
+            os.environ.pop("SKIT_WORKDIR", None)
+        else:
+            subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=max(3600, int(total * FPS * 3.2)))   # long stories (Mochi 2026-12-06) render longer
+        dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                               stdout=subprocess.PIPE)
+        silent = os.path.join(work, "v.mp4")
+        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920",
+                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                                "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        size, i = 1080 * 1920 * 3, 0
+        while True:
+            raw = dec.stdout.read(size)
+            if len(raw) < size:
+                break
+            fr = overlay(Image.frombytes("RGB", (1080, 1920), raw).convert("RGBA"), i / FPS, beats, draw)
+            enc.stdin.write(fr.convert("RGB").tobytes())
+            i += 1
+        enc.stdin.close()
+        dec.wait()
+        if enc.wait() != 0:
+            raise RuntimeError("encode failed")
+        wav = soundtrack(beats, total, work)
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out],
+                       check=True)
+    return out
+
+
+def review_median(path, n=3):
+    import statistics
+    from autoclip.visual_qa import review
+    from skits.main import STYLE_NOTE
+    intent = ("\nDELIBERATE CHOICES, not defects: night scenes are intentionally dark blue; captions are big "
+              "word-by-word story captions with the spoken word highlighted; a 'BARRY' label marks his own line; "
+              "Barry stands behind his counter in the shop. Only judge real visual problems: clipping, cropped faces "
+              "or text, unreadable text, broken characters.")
+    runs = []
+    for _ in range(n):
+        _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions",
+                        context="'In THIS town...' narrated story series with Barry the shopkeeper NPC, kevin2013, MiaTradez and Slayer; "
+                                "ends on a next-part hook.", extra_rules=STYLE_NOTE + intent)
+        m = re.search(r"score (\d+)/10", r)
+        runs.append((int(m.group(1)) if m else 0, r))
+    med = statistics.median(sc for sc, _ in runs)
+    return med, f"median score {med}/10 over {[sc for sc, _ in runs]}\n" + "\n".join(r for _, r in runs)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", type=int, default=1)
+    ap.add_argument("--out", default="out/story.mp4")
+    ap.add_argument("--review", action="store_true")
+    a = ap.parse_args()
+    src = dict(STORIES[a.part])
+    STORY.clear()
+    STORY.update(src)
+    print(render(a.out))
+    if a.review:
+        med, rep = review_median(a.out)
+        verdict = "PASS " if med >= 8 else "BLOCK "
+        print(verdict + rep)
+        open(a.out[:-4] + "-review.txt", "w").write(verdict + rep)

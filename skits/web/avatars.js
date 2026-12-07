@@ -1,0 +1,262 @@
+// Modern Roblox-style avatars built from our own parts (Mochi 2026-12-06: "look more like the new roblox and
+// variants of body features"). Body types, layered clothing, 3D hair and hats; faces stay our expressive canvas.
+// Each avatar exposes the same rig as Toy in scene.js: root/body, legs[2], arms[2], head (+ headY, headTopY).
+import * as THREE from "./three.module.min.js";
+import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
+
+const C = (a) => new THREE.Color(`rgb(${a[0]},${a[1]},${a[2]})`);
+const matCache = new Map();
+function mat(c, rough = 0.55, extra = {}) {
+  const k = c.join(",") + rough + JSON.stringify(extra);
+  if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: C(c), roughness: rough, ...extra }));
+  return matCache.get(k);
+}
+function box(w, h, d, c, r = 0.1, rough) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2)),
+    Array.isArray(c) ? mat(c, rough) : c);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function ball(r, c, sy = 1) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), mat(c, 0.6));
+  m.scale.y = sy; m.castShadow = true;
+  return m;
+}
+function tex(w, h, draw) {
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  draw(cv.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function printed(w, h, d, base, draw, r = 0.1) {
+  // a box whose front face carries a drawn print (zip, pockets, logo); other faces plain
+  const t = tex(256, 256, (g) => { g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 256); draw(g); });
+  const front = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 });
+  const plain = mat(base, 0.6);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [plain, plain, plain, plain, front, plain]);
+  m.castShadow = true; m.receiveShadow = true;
+  // soften the silhouette with a rounded shell just inside
+  const shell = box(w * 0.995, h * 0.995, d * 0.97, base, r); m.add(shell);
+  return m;
+}
+const shade = (a, f) => a.map((v) => Math.max(0, Math.min(255, Math.round(v * f))));
+const INK = "#1c1a1e";
+
+// body types: proportions in studs
+const BODY = {
+  classic: { legH: 2.0, legW: 0.92, hipX: 0.5, torsoW: 1.95, torsoH: 2.0, torsoD: 1.0, waistW: 1.95, armW: 0.88, armL: 1.95, headS: 1.42 },
+  slender: { legH: 2.6, legW: 0.62, hipX: 0.36, torsoW: 1.5, torsoH: 1.95, torsoD: 0.8, waistW: 1.22, armW: 0.56, armL: 2.25, headS: 1.3 },
+  sturdy: { legH: 2.1, legW: 0.92, hipX: 0.52, torsoW: 2.1, torsoH: 2.1, torsoD: 1.18, waistW: 2.15, armW: 0.82, armL: 2.0, headS: 1.36 },
+  athletic: { legH: 2.5, legW: 0.72, hipX: 0.42, torsoW: 1.95, torsoH: 2.05, torsoD: 0.92, waistW: 1.42, armW: 0.7, armL: 2.2, headS: 1.3 },
+};
+
+// the cast: body, skin and an outfit description
+export const AVATARS = {
+  barry: { body: "sturdy", skin: [240, 196, 158], shirt: [246, 246, 250], sleeves: "rolled", pants: [64, 66, 84], shoes: [70, 46, 34],
+           apron: [40, 118, 222], hair: { style: "swept", color: [120, 84, 52], grey: true }, face: { glasses: true, moustache: true } },
+  kevin: { body: "classic", skin: [245, 205, 48], shirt: [30, 110, 220], print: "smile", sleeves: "short", pants: [72, 172, 62],
+           shorts: true, shoes: [236, 236, 240], soles: [72, 172, 62], hair: { style: "none" }, hat: { style: "cap", color: [230, 60, 60], back: true }, face: {} },
+  mia: { body: "slender", skin: [244, 202, 176], shirt: [255, 255, 255], jacket: { color: [255, 116, 178], cropped: true }, pants: [92, 70, 160],
+         skirt: true, shoes: [255, 255, 255], soles: [255, 116, 178], hair: { style: "long", color: [255, 92, 162], bow: [255, 226, 110] }, bag: [255, 190, 60], face: { lashes: true } },
+  slayer: { body: "athletic", skin: [206, 150, 110], shirt: [30, 30, 38], hoodie: { color: [36, 36, 46], up: true, logo: [220, 40, 50] }, pants: [26, 26, 32],
+            stripe: [220, 40, 50], shoes: [220, 40, 50], soles: [255, 255, 255], hair: { style: "none" }, headphones: [220, 40, 50], face: { visor: true } },
+};
+
+function hair(head, h, S, top) {
+  const c = h.color, dark = shade(c, 0.82);
+  const g = new THREE.Group(); head.add(g);
+  g.position.y = -S * 0.14;                 // seat the hair on the head, not floating above it
+  if (h.style === "swept") {
+    const cap = box(S * 1.08, S * 0.32, S * 1.04, c, 0.12); cap.position.set(0, top + S * 0.08, -0.02); g.add(cap);
+    const quiff = box(S * 0.8, S * 0.26, S * 0.4, c, 0.1); quiff.position.set(-S * 0.1, top + S * 0.24, S * 0.32); quiff.rotation.z = 0.12; quiff.rotation.x = -0.25; g.add(quiff);
+    const back = box(S * 1.08, S * 0.7, S * 0.26, dark, 0.08); back.position.set(0, top - S * 0.28, -S * 0.43); g.add(back);
+    for (const sx of [-1, 1]) {
+      const side = box(S * 0.14, S * 0.46, S * 0.7, h.grey ? [176, 176, 182] : c, 0.05);
+      side.position.set(sx * S * 0.53, top - S * 0.22, -S * 0.08); g.add(side);
+    }
+  } else if (h.style === "long") {
+    const cap = box(S * 1.1, S * 0.3, S * 1.06, c, 0.14); cap.position.set(0, top + S * 0.06, 0); g.add(cap);
+    const back = box(S * 1.14, S * 1.55, S * 0.34, c, 0.14); back.position.set(0, top - S * 0.62, -S * 0.42); g.add(back);
+    for (const sx of [-1, 1]) {
+      const lock = box(S * 0.26, S * 1.25, S * 0.44, dark, 0.12); lock.position.set(sx * S * 0.55, top - S * 0.55, S * 0.06); g.add(lock);
+    }
+    const fringe = box(S * 0.9, S * 0.2, S * 0.18, c, 0.08); fringe.position.set(S * 0.08, top - S * 0.06, S * 0.47); fringe.rotation.z = -0.15; g.add(fringe);
+    if (h.bow) for (const sx of [-1, 1]) {
+      const b = box(S * 0.3, S * 0.24, S * 0.14, h.bow, 0.06); b.position.set(S * 0.34 + sx * S * 0.17, top + S * 0.24, S * 0.12); b.rotation.z = sx * 0.4; g.add(b);
+    }
+  } else if (h.style === "spiky") {
+    for (let i = 0; i < 7; i++) {
+      const s = new THREE.Mesh(new THREE.ConeGeometry(S * 0.2, S * 0.5, 4), mat(c)); s.castShadow = true;
+      s.position.set((i % 4 - 1.5) * S * 0.28, top + S * 0.18, (Math.floor(i / 4) - 0.3) * S * 0.35); s.rotation.z = (i % 4 - 1.5) * 0.25; g.add(s);
+    }
+    const cap = box(S * 1.06, S * 0.2, S * 1.04, c, 0.08); cap.position.set(0, top, 0); g.add(cap);
+  } else if (h.style === "curly") {
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2; const b = ball(S * 0.24, c);
+      b.position.set(Math.cos(a) * S * 0.42, top + S * 0.05 + (i % 2) * S * 0.1, Math.sin(a) * S * 0.38 - S * 0.04); g.add(b);
+    }
+    const crown = ball(S * 0.45, c, 0.6); crown.position.set(0, top + S * 0.12, -S * 0.02); g.add(crown);
+  } else if (h.style === "bun") {
+    const cap = box(S * 1.08, S * 0.3, S * 1.04, c, 0.14); cap.position.set(0, top + S * 0.05, 0); g.add(cap);
+    const bun = ball(S * 0.3, c); bun.position.set(0, top + S * 0.38, -S * 0.25); g.add(bun);
+  }
+  return g;
+}
+
+function hat(head, h, S, top) {
+  if (h.style === "cap") {
+    const dome = box(S * 1.08, S * 0.4, S * 1.06, h.color, 0.18); dome.position.set(0, top - S * 0.02, 0); head.add(dome);
+    const brim = box(S * 0.95, S * 0.07, S * 0.55, shade(h.color, 0.85), 0.03);
+    brim.position.set(0, top - S * 0.16, (h.back ? -1 : 1) * S * 0.7); head.add(brim);
+    const btn = box(S * 0.16, S * 0.08, S * 0.16, shade(h.color, 0.8), 0.04); btn.position.set(0, top + S * 0.2, 0); head.add(btn);
+    return S * 0.35;
+  }
+  if (h.style === "beanie") {
+    const b = box(S * 1.12, S * 0.5, S * 1.1, h.color, 0.2); b.position.set(0, top + S * 0.12, 0); head.add(b);
+    const cuff = box(S * 1.16, S * 0.18, S * 1.14, shade(h.color, 0.85), 0.06); cuff.position.set(0, top - S * 0.1, 0); head.add(cuff);
+    const pom = ball(S * 0.18, h.pom || [255, 255, 255]); pom.position.set(0, top + S * 0.45, 0); head.add(pom);
+    return S * 0.55;
+  }
+  return 0;
+}
+
+// Build the parts into an existing Toy-like object t (rig groups already exist). Returns t.
+export function buildAvatar(t, id, spec = AVATARS[id]) {
+  const B = BODY[spec.body] || BODY.classic;
+  const S = B.headS;
+  // clear the procedural toy's meshes but keep its rig groups and face decal
+  const face = t.head.children.find((o) => o.material && o.material.map === t.faceTex);
+  for (const grp of [t.body, ...t.legs, ...t.arms, t.head]) for (const o of [...grp.children]) if (o.isMesh) grp.remove(o);
+
+  // legs + shoes (pivot at hip)
+  t.legs.forEach((g, i) => {
+    const sx = i ? 1 : -1;
+    g.position.set(sx * B.hipX, B.legH, 0);
+    const shoeH = 0.42, legLen = B.legH - shoeH;
+    if (spec.shorts) {
+      const top = box(B.legW, legLen * 0.45, B.legW, spec.pants, 0.12); top.position.y = -legLen * 0.225; g.add(top);
+      const shin = box(B.legW * 0.86, legLen * 0.58, B.legW * 0.86, spec.skin, 0.12); shin.position.y = -legLen * 0.7; g.add(shin);
+    } else {
+      const leg = box(B.legW, legLen, B.legW, spec.pants, 0.12); leg.position.y = -legLen / 2; g.add(leg);
+      if (spec.stripe) { const st = box(0.06, legLen * 0.9, B.legW * 0.3, spec.stripe, 0.02); st.position.set(sx * B.legW / 2, -legLen / 2, 0); g.add(st); }
+    }
+    const shoe = box(B.legW * 1.05, shoeH, B.legW * 1.28, spec.shoes, 0.14); shoe.position.set(0, -B.legH + shoeH / 2, B.legW * 0.12); g.add(shoe);
+    if (spec.soles) { const sole = box(B.legW * 1.08, 0.1, B.legW * 1.32, spec.soles, 0.04); sole.position.set(0, -B.legH + 0.05, B.legW * 0.12); g.add(sole); }
+  });
+
+  // torso: chest + waist taper, optional skirt / apron / jacket / hoodie
+  const ty = B.legH;
+  const shirtC = spec.hoodie ? spec.hoodie.color : spec.shirt;
+  const chest = spec.print === "smile"
+    ? printed(B.torsoW, B.torsoH * 0.62, B.torsoD, shirtC, (g) => {
+        g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 62, 0, 7); g.fill(); g.stroke();
+        g.fillStyle = INK; for (const x of [104, 152]) { g.beginPath(); g.arc(x, 112, 9, 0, 7); g.fill(); }
+        g.lineWidth = 9; g.beginPath(); g.arc(128, 132, 34, 0.2, Math.PI - 0.2); g.stroke();
+      })
+    : spec.hoodie ? printed(B.torsoW, B.torsoH * 0.62, B.torsoD, shirtC, (g) => {
+        g.fillStyle = `rgb(${spec.hoodie.logo})`; g.beginPath(); g.moveTo(128, 70); g.lineTo(178, 160); g.lineTo(78, 160); g.closePath(); g.fill();
+        g.strokeStyle = "#ddd"; g.lineWidth = 6; for (const x of [112, 144]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x - 4, 60); g.stroke(); }
+      })
+    : box(B.torsoW, B.torsoH * 0.62, B.torsoD, shirtC, 0.14);
+  chest.position.y = ty + B.torsoH * 0.69; t.body.add(chest);
+  const waist = box(B.waistW, B.torsoH * 0.42, B.torsoD * 0.94, spec.skirt ? spec.shirt : shirtC, 0.12); waist.position.y = ty + B.torsoH * 0.21; t.body.add(waist);
+  const belt = box(B.waistW * 1.02, 0.16, B.torsoD * 0.97, spec.skirt ? spec.pants : shade(spec.pants, 0.75), 0.04); belt.position.y = ty + 0.06; t.body.add(belt);
+  if (spec.skirt) {
+    const sk = new THREE.Mesh(new THREE.CylinderGeometry(B.waistW * 0.56, B.waistW * 0.78, 0.8, 4, 1), mat(spec.pants));
+    sk.rotation.y = Math.PI / 4; sk.scale.z = 0.62; sk.position.y = ty - 0.3; sk.castShadow = true; t.body.add(sk);
+  }
+  if (spec.apron) {
+    const ap = box(B.torsoW * 0.78, B.torsoH * 0.95, 0.08, spec.apron, 0.04); ap.position.set(0, ty + B.torsoH * 0.44, B.torsoD / 2 + 0.03); t.body.add(ap);
+    const pocket = box(B.torsoW * 0.42, 0.36, 0.06, shade(spec.apron, 0.85), 0.03); pocket.position.set(0, ty + B.torsoH * 0.25, B.torsoD / 2 + 0.09); t.body.add(pocket);
+    for (const sx of [-1, 1]) { const strap = box(0.16, B.torsoH * 0.3, 0.06, shade(spec.apron, 0.85), 0.02); strap.position.set(sx * B.torsoW * 0.3, ty + B.torsoH * 0.9, B.torsoD / 2 + 0.04); t.body.add(strap); }
+    const badge = tex(128, 96, (g) => { g.fillStyle = "#ffc600"; g.beginPath(); g.roundRect(4, 4, 120, 88, 14); g.fill(); g.fillStyle = INK; g.font = "900 70px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("B", 64, 52); });
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.27), new THREE.MeshStandardMaterial({ map: badge, transparent: true }));
+    bd.position.set(B.torsoW * 0.22, ty + B.torsoH * 0.68, B.torsoD / 2 + 0.075); t.body.add(bd);
+    const bow = box(0.4, 0.18, 0.1, [200, 40, 50], 0.04); bow.position.set(0, ty + B.torsoH * 0.98, B.torsoD / 2 + 0.06); t.body.add(bow);
+  }
+  if (spec.jacket) {
+    const jc = spec.jacket.color, h = spec.jacket.cropped ? B.torsoH * 0.7 : B.torsoH * 1.02;
+    for (const sx of [-1, 1]) {
+      const panel = box(B.torsoW * 0.36, h, B.torsoD * 1.08, jc, 0.08);
+      panel.position.set(sx * B.torsoW * 0.33, ty + B.torsoH - h / 2 + 0.02, 0.02); t.body.add(panel);
+    }
+    const backP = box(B.torsoW * 1.04, h, B.torsoD * 0.3, jc, 0.08); backP.position.set(0, ty + B.torsoH - h / 2 + 0.02, -B.torsoD * 0.42); t.body.add(backP);
+    const collar = box(B.torsoW * 0.9, 0.2, B.torsoD * 1.1, shade(jc, 0.85), 0.06); collar.position.set(0, ty + B.torsoH + 0.02, 0); t.body.add(collar);
+  }
+  if (spec.hoodie) {
+    const pocket = box(B.torsoW * 0.6, 0.4, 0.08, shade(spec.hoodie.color, 0.8), 0.06); pocket.position.set(0, ty + B.torsoH * 0.28, B.torsoD / 2 + 0.03); t.body.add(pocket);
+  }
+  if (spec.bag) {
+    const bag = box(0.62, 0.5, 0.26, spec.bag, 0.1); bag.position.set(B.torsoW * 0.58, ty + 0.15, 0.1); t.body.add(bag);
+    const strap = box(0.08, B.torsoH * 1.05, 0.06, shade(spec.bag, 0.8), 0.02); strap.position.set(B.torsoW * 0.1, ty + B.torsoH * 0.58, B.torsoD / 2 + 0.05); strap.rotation.z = 0.55; t.body.add(strap);
+  }
+
+  // arms (pivot at shoulder): sleeve + skin + hand
+  const shoulderY = ty + B.torsoH - 0.32;
+  t.arms.forEach((g, i) => {
+    const sx = i ? 1 : -1;
+    g.position.set(sx * (B.torsoW / 2 + B.armW / 2 + 0.03), shoulderY, 0);
+    const sleeveC = spec.jacket ? spec.jacket.color : spec.hoodie ? spec.hoodie.color : spec.shirt;
+    const L = B.armL, handL = 0.62;
+    const sleeveLen = spec.sleeves === "short" ? L * 0.38 : spec.sleeves === "rolled" ? L * 0.55 : L - handL;
+    const sl = box(B.armW, sleeveLen + 0.3, B.armW, sleeveC, 0.12); sl.position.y = 0.3 - (sleeveLen + 0.3) / 2; g.add(sl);
+    if (sleeveLen < L - handL) {
+      const fore = box(B.armW * 0.9, L - handL - sleeveLen, B.armW * 0.9, spec.skin, 0.1); fore.position.y = -sleeveLen - (L - handL - sleeveLen) / 2; g.add(fore);
+      if (spec.sleeves === "rolled") { const roll = box(B.armW * 1.06, 0.2, B.armW * 1.06, shade(sleeveC, 0.9), 0.06); roll.position.y = -sleeveLen + 0.05; g.add(roll); }
+    } else {
+      const cuff = box(B.armW * 1.02, 0.16, B.armW * 1.02, shade(sleeveC, 0.82), 0.05); cuff.position.y = -sleeveLen + 0.06; g.add(cuff);
+    }
+    const hand = box(B.armW * 0.92, handL, B.armW * 0.92, spec.skin, 0.2); hand.position.y = -L + handL / 2; g.add(hand);
+  });
+
+  // head (pivot at neck)
+  const neckY = ty + B.torsoH;
+  t.head.position.set(0, neckY, 0); t.headY = neckY;
+  const neck = box(0.5, 0.24, 0.5, spec.skin, 0.06); neck.position.y = 0.06; t.head.add(neck);
+  const hm = box(S, S * 0.98, S * 0.94, spec.skin, 0.3); hm.position.y = 0.16 + S * 0.49; t.head.add(hm);
+  const top = 0.16 + S * 0.98;
+  let extraTop = 0;
+  if (spec.hair && spec.hair.style !== "none") { hair(t.head, spec.hair, S, top); extraTop = S * 0.3; }
+  if (spec.hat) extraTop = Math.max(extraTop, hat(t.head, spec.hat, S, top));
+  if (spec.hoodie && spec.hoodie.up) {
+    const hc = spec.hoodie.color;
+    const hoodTop = box(S * 1.22, S * 0.26, S * 1.14, hc, 0.14); hoodTop.position.set(0, top + S * 0.06, -0.05); t.head.add(hoodTop);
+    const hoodBack = box(S * 1.22, S * 1.1, S * 0.26, hc, 0.12); hoodBack.position.set(0, 0.16 + S * 0.5, -S * 0.58); t.head.add(hoodBack);
+    for (const sx of [-1, 1]) { const s = box(S * 0.2, S * 1.08, S * 1.12, hc, 0.08); s.position.set(sx * S * 0.6, 0.16 + S * 0.5, -0.05); t.head.add(s); }
+    extraTop = S * 0.2;
+  }
+  if (spec.headphones) {
+    const band = box(S * 1.3, 0.14, 0.2, [30, 30, 36], 0.05); band.position.set(0, top + S * 0.18, 0); t.head.add(band);
+    for (const sx of [-1, 1]) { const cup = box(0.26, 0.5, 0.5, spec.headphones, 0.1); cup.position.set(sx * S * 0.7, 0.16 + S * 0.55, 0); t.head.add(cup); }
+  }
+  t.headTopY = top + extraTop;
+  if (face) {
+    face.scale.setScalar((S * 0.9) / (t.headS * 0.92));
+    face.position.set(0, 0.16 + S * 0.47, S * 0.47 + 0.006);
+    t.head.add(face);
+  }
+  const f = spec.face || {};
+  t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor };
+  t.v2 = true;
+  return t;
+}
+
+// Background extras: random townsfolk from the same parts, so sets feel lived-in (big story channels
+// always have a crowd). Deterministic per index so the same extra keeps the same outfit every frame.
+export function extraSpec(i) {
+  let s = (i + 1) * 2654435761 >>> 0;
+  const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const skins = [[245, 205, 48], [240, 196, 158], [206, 150, 110], [150, 102, 70], [252, 220, 196], [120, 80, 56]];
+  const cols = [[220, 64, 64], [64, 128, 230], [60, 170, 100], [250, 190, 60], [150, 90, 200], [240, 240, 244], [40, 40, 50], [255, 140, 180], [80, 200, 210]];
+  const body = pick(["classic", "slender", "athletic", "sturdy", "slender"]);
+  const spec = { body, skin: pick(skins), shirt: pick(cols), pants: pick([[50, 60, 90], [40, 40, 48], [90, 70, 50], [70, 120, 200], ...cols]),
+                 shoes: pick([[240, 240, 244], [40, 40, 46], [200, 60, 60]]), sleeves: pick(["short", "long", "long"]), face: {} };
+  spec.soles = [240, 240, 244];
+  const hs = pick(["swept", "long", "spiky", "curly", "bun", "none"]);
+  spec.hair = { style: hs, color: pick([[40, 30, 26], [120, 84, 52], [230, 200, 120], [200, 80, 40], [255, 120, 180], [90, 140, 240]]) };
+  if (hs === "none" || r() < 0.25) spec.hat = { style: pick(["cap", "beanie"]), color: pick(cols), back: r() < 0.5 };
+  if (r() < 0.3) spec.hoodie = { color: pick(cols), up: false };
+  if (body === "slender" && r() < 0.4) spec.skirt = true;
+  return spec;
+}

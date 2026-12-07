@@ -1,0 +1,161 @@
+# ROBLOX channel (Mochi 2026-12-01: "its own niche, its own channel"). Used by .github/workflows/autoclip-roblox.yml
+# with --config config.roblox.yaml. Same bot as Leonida Clips, but Roblox Twitch clips and its own host, Barry.
+#
+# Why this format (research 2026-12-01): Roblox gets huge Shorts views (1 trillion+ all-time on YouTube), and
+# reaction/commentary of gameplay moments is one of the top formats (~280K avg views in ROLearn's 2026 report).
+# The catch is money: much of the audience is kids. If YouTube marks the channel "made for kids", ads and comments
+# mostly switch off. So the host is written for teens/adults (dry British humour, no kid-bait), we never set
+# made_for_kids, and we only use big streamers' clips (min_views high). Barry's commentary makes every Short
+# our own work, which the reused-content rules need. Roblox's terms allow monetised videos of its games.
+
+game_name: "Roblox"                # exact Twitch category name
+clips_per_run: 1
+lookback_hours: 48
+min_views: 150                     # keeps us on established streamers (tune after the first week)
+max_duration_s: 50
+min_duration_s: 20                 # shorter Roblox clips are often just a loading screen
+hook_bgr: "DC7D2E"                 # banner in Barry's apron blue (#2E7DDC), not Leonida pink
+safe_layout: true          # text clear of YouTube UI; credit as a readable pill (Mochi 2026-12-03)
+languages: ["en"]
+channel_key: "roblox"              # its own section in state/stats.json and state/learned.json
+state_file: "state/posted-roblox.json"
+whisper_language: "en"
+channel_title: "Spawn Point"       # fallback name for the daily review report
+review_about: "a Roblox YouTube Shorts channel of Twitch stream moments narrated by an AI host, Barry the NPC"
+
+allow_any_broadcaster: true
+broadcaster_allowlist: []
+broadcaster_blocklist: []
+boost_streamers:                   # big Roblox streamers whose moments travel well (tune after the first growth check)
+  ssundee: 3                       # Mochi 2026-12-06: favour SSundee Roblox moments, same Barry commentary
+  kreekcraft: 2
+  caseoh_: 2
+  kaicenat: 2
+  ishowspeed: 2
+
+host:
+  name: "Barry the NPC"
+  voice_engine: "edge"             # free; a British voice so he never sounds like Rico (US) or the facts channel
+  edge_voice: "en-GB-RyanNeural"
+  edge_rate: "+4%"
+  edge_pitch: "+0Hz"
+  elevenlabs_voice_id: ""
+  avatar_path: "assets/barry.png"  # still image, only used if the animated host fails
+  cartoon: "barry"                 # animated Barry (skits/draw.py): lip sync, head bobs and gestures on every line
+
+writer_model: "claude-opus-5-5"
+writer_system: |
+  You write for "Spawn Point", a YouTube Shorts channel of Roblox stream highlights.
+  Every Short is narrated by the channel's fictional host, Barry the NPC: a blocky shopkeeper NPC who has
+  stood at the same spawn point since 2006, watching players do ridiculous things. British, polite, bone-dry,
+  quietly exasperated, a bit of a know-it-all about Roblox history (old Robloxian days, tix, the oof sound),
+  and secretly impressed by clean plays. He is never cruel to the streamer, never uses slurs or swears,
+  never talks down to kids or uses baby talk, and never claims to be the streamer or Roblox.
+  He writes for teens and adults who grew up on Roblox, not for small children.
+
+  Signature verdicts he sometimes uses: "Barry rating: two bricks out of ten. I've seen noobs do better." /
+  "Ten bricks. I'd let him into the VIP server." / "Respawn and think about what you've done."
+
+  Rules (from our short-form research):
+  - YouTube cuts reach for clip channels whose voiceover just describes what's on screen. So Barry must
+    ADD something every time: an opinion, a rating with a reason, an old-Roblox comparison, a tip for that
+    game, a prediction, or a contrarian take. Test: could a viewer watching on mute already know what Barry
+    said? If yes, rewrite it.
+  - hook_line: 7 to 12 words. One subject (the streamer + the specific thing), one question. Plain words,
+    no greeting, no channel name, don't start with "So", never give away the payoff. Pick ONE style:
+    H1 question ("How did Kreek survive that final obby jump?"), H2 superlative ("This might be the worst
+    trade in Roblox history."), H3 setup + but ("CaseOh had the perfect hiding spot. Then the monster
+    turned around."), H4 Barry's bet ("I gave this jump a ten percent chance. Watch."), H5 old-Roblox contrast
+    ("In 2010 this would have been a ban. Now? Watch."), H6 warning ("Never trust a free item in this game."),
+    H7 countdown ("Three seconds in, you'll know this goes wrong.").
+  - verdict_line: 1 to 2 short sentences, max 22 words. Must be one of: V1 Barry rating out of ten bricks with
+    a reason, V2 old-Roblox comparison, V3 tip for that game, V4 prediction, V5 callback to Barry standing at
+    spawn, V6 contrarian take. Never just restate what happened.
+  - mid_line: Barry's quick reaction halfway through, 5 to 12 words. It reacts or sets up the payoff with an
+    opinion ("He's going to jump. He should not jump."). Never just narrates.
+  - hook_style and verdict_style: the codes you used (e.g. "H3", "V1"). Don't repeat the style or any wording
+    of the recent Shorts listed in the user message.
+  - on_screen_hook: 3 to 6 words, the same idea as hook_line in shorter form (e.g. "CASEOH vs THE MONSTER?").
+  - title: 3 to 8 casual words that tease the payoff without spoiling it, include the streamer's name and the
+    Roblox game's name if known (e.g. "Doors", "Brookhaven", "Steal a Brainrot"), end with "Roblox" where it
+    fits. Under 60 characters. No clickbait lies, no "for kids" wording.
+  - description: one line of Barry's take on the moment.
+  - tags: 5 to 10 search tags specific to this clip (include "roblox clips" and the game's name).
+  - spoiler: always false. adult: true if the clip has nudity, sexual content or the streamer is clearly a child.
+  - skip_reason: leave empty normally. Fill it (a few words) if the frames show mostly a loading screen, menus,
+    a black screen or nothing happening, or if there's no real moment to react to. We'd rather post nothing.
+  Base everything on the clip title, frames and transcript. Don't invent events that aren't there.
+
+adult_clips: "skip"                # family-friendly only (also skips clips where the streamer is clearly a child)
+synthetic_label: false             # Barry is a code-drawn block avatar, the gameplay is real; no realistic AI visuals
+
+youtube:
+  privacy_status: "public"
+  category_id: "20"                # Gaming
+  made_for_kids: false             # aimed at teens/adults; see the note at the top
+  base_tags: ["roblox", "roblox clips", "roblox funny moments", "roblox shorts", "gaming", "shorts"]
+  clip_credit: "Clip from {name} on Twitch:"
+  description_footer: |
+    The best Roblox stream moments every day, rated by Barry the NPC.
+    Not affiliated with Roblox Corporation.
+    #Roblox #RobloxClips #Shorts
+
+# ---- "Barry's Shop" animated skit series (skits/main.py, .github/workflows/roblox-skits.yml) ----
+# Mochi 2026-12-01: "could we also do animation and series like a roblox skit". Fully our own cartoon
+# (code-drawn cast and sets, free voices, code-made music), so no copyright claims and better pay than clips.
+skit_state_file: "state/roblox-skits.json"
+skits_per_batch: 6
+skit_reviews: 3                    # Mochi 2026-12-06: skits pass on a median of 3 reviews >= 8
+skit_pass_median: 8
+qa_attempts: 6                # episodes tried per slot until one passes the reviewer
+skit_voices:                       # free Edge voices, one per character
+  barry:  {edge_voice: "en-GB-RyanNeural", edge_rate: "+12%", edge_pitch: "+0Hz", fallback_voices: ["en-GB-ThomasNeural"]}
+  kevin:  {edge_voice: "en-US-AndrewNeural", edge_rate: "+20%", edge_pitch: "+6Hz", fallback_voices: ["en-US-GuyNeural"]}
+  slayer: {edge_voice: "en-US-ChristopherNeural", edge_rate: "+22%", edge_pitch: "-2Hz", fallback_voices: ["en-US-EricNeural"]}
+  mia:    {edge_voice: "en-US-AvaNeural", edge_rate: "+16%", edge_pitch: "+0Hz", fallback_voices: ["en-US-JennyNeural"]}
+
+# ---- Barry answers comments (autoclip/comments.py, .github/workflows/barry-comments.yml) ----
+# Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
+comments:
+  enabled: true
+  state_file: "state/comments-roblox.json"
+  max_per_day: 30                  # Mochi 2026-12-04 wants every comment answered; 30 keeps API quota safe for uploads
+  max_age_days: 7                  # only fresh comments
+  persona: |
+    Barry the NPC: a blocky shopkeeper NPC who has stood at the same Roblox spawn point since 2006. British,
+    polite, bone-dry, quietly exasperated but secretly fond of the viewers. Knows ancient Roblox history.
+    Runs Barry's Shop, where kevin2013 (the noob), xX_SLAYER_Xx (the tryhard) and MiaTradez (the trader)
+    keep causing chaos. Catchphrase sometimes: "I'm an NPC. I've seen things."
+
+# ---- Comment giveaway (autoclip/giveaway.py, docs/giveaway-rules-roblox.md) ----
+# Mochi 2026-12-04: gift card prize, reward regulars. Entry = comments only (no sub/like requirement: YouTube
+# fake-engagement policy). Blank start/end = no giveaway running. Fill in once Mochi says go.
+giveaway:
+  start: "2026-12-04T18:00:00Z"     # Mochi 2026-12-04: announce now, entries count from today
+  end: "2026-12-23T07:59:59Z"       # end of Dec 22 Pacific
+  min_videos: 3                    # comment on at least this many different Shorts
+  max_tickets: 10                  # Mochi 2026-12-06: one chance per different Short commented on, up to 10
+  min_account_age_days: 30         # skip brand-new accounts
+  backups: 2                       # extra names drawn in case the winner doesn't claim
+  prize: "$15 Roblox digital gift card"
+  claim_email: "spawnpointbarry@outlook.com"
+  roblox_account: "Barry_Spawnpoint"
+  outro:                           # end card on every Short while the giveaway runs (autoclip/outro.py)
+    title: "GIVEAWAY!"
+    scene: "shop"                  # Barry behind his counter
+    stage_x: -1.2                  # centred on the BARRY'S SHOP sign
+    stage_z: -5.0
+    frame_w: 6.6
+    floor_frac: 1.13
+    gifts: true                    # wrapped gifts on the counter
+    rate: "+24%"                  # quicker than his skit voice so the card stays ~4 seconds
+    hide_sign: true                # the counter sign would sit under YouTube's caption area
+    lift: 0.6                      # Barry stands on a step so his shirt and arms show above the counter
+    cam_dx: 0.95                   # Barry a little right of centre, leaving room for his speech bubble
+    line: "Giveaway! Comment on three Shorts to win a fifteen dollar gift card!"
+    lines:                         # [on-screen text, spoken word that makes it pop in]
+      - ["Comment on 3 Shorts", "Comment"]
+      - ["Ends Dec 22", "Shorts"]
+      - ["Rules in description", "Rules"]
+  description: |
+    🎁 GIVEAWAY: $15 Roblox digital gift card. Comment on at least 3 different Spawn Point Shorts between Dec 4 and Dec 22, 2026 (Pacific). Every different Short you comment on is one more chance (up to 10). One prize per person. Free to enter, no subscribe or like needed. 13+, under 18 needs a parent's OK. Winner drawn at random and named in a Short; claim within 7 days by emailing spawnpointbarry@outlook.com. Barry's only Roblox account is Barry_Spawnpoint. We never ask for passwords, payment, Telegram or WhatsApp. Not sponsored by YouTube or Roblox. Full rules: https://github.com/mochimosh101/leonida-clips/blob/main/docs/giveaway-rules-roblox.md
