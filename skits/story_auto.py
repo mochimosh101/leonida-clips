@@ -239,6 +239,41 @@ def write_batch(cfg, state, n=3) -> list[dict]:
     return out
 
 
+class Staging(BaseModel):
+    setup: Literal[tuple(SETUPS)]  # type: ignore[valid-type]
+    chars: list[Literal[tuple(CAST)]]  # type: ignore[valid-type]
+    exprs: list[Literal[tuple(EXPR)]] = Field(default_factory=list)  # type: ignore[valid-type]
+    actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]
+    holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]
+
+
+class Restaged(BaseModel):
+    beats: list[Staging]
+
+
+def restage(cfg, ep) -> dict:
+    """Episodes written before the new places/props/actions get re-staged (same words, new camera, acting, objects)."""
+    import anthropic
+    lines = "\n".join(f"{i + 1}. {b['voice'].upper()}: {b['say']}  [now: {b['setup']} {b['chars']}]" for i, b in enumerate(ep["beats"]))
+    try:
+        r = anthropic.Anthropic().messages.parse(
+            model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=12000, output_config={"effort": "low"},
+            system=SYSTEM, output_format=Restaged,
+            messages=[{"role": "user", "content": "Re-stage this already-written part. Keep the words; for every beat (same "
+                       f"count, same order: {len(ep['beats'])}) choose setup, chars (the speaker must be in chars), exprs, "
+                       "actions and holds following the PLACES and MOVEMENT AND OBJECTS rules.\n" + lines}])
+        st = r.parsed_output.beats if r.parsed_output else []
+    except Exception as e:  # noqa: BLE001
+        print(f"restage failed ({type(e).__name__}); keeping the old staging")
+        return ep
+    if len(st) != len(ep["beats"]):
+        print(f"restage returned {len(st)} beats for {len(ep['beats'])}; keeping the old staging")
+        return ep
+    beats = [{**b, **x.model_dump()} for b, x in zip(ep["beats"], st)]
+    print(f"restaged: {sorted({b['setup'] for b in beats})}")
+    return {**ep, "beats": beats, "restaged": True}
+
+
 def to_beats(ep) -> list[dict]:
     """Turn the writer's beats into skits.story beats with tested camera/cast positions."""
     beats, prev = [], None
@@ -309,6 +344,9 @@ def main() -> int:
             if not state["queue"]:
                 print("writer returned no usable stories; skipping")
                 return 0
+        if not state["queue"][0].get("restaged") and not any(b.get("actions") or b.get("holds") for b in state["queue"][0]["beats"]):
+            state["queue"][0] = restage(cfg, state["queue"][0])
+            save_state(state)
         ep = state["queue"][0]
         story.STORY.clear()
         story.STORY.update(title=f"PART {ep['part']}" if ep["parts"] > 1 else "",
