@@ -1,0 +1,46 @@
+"""Story beats -> a Roblox Studio player job (studio/player_client.lua). Mochi 2026-12-07 picked the Studio look.
+
+    python -m skits.studio_job <workdir>/beats.json out/job.json
+
+The job is in Studio units relative to each scene's stage (see STAGES in player_client.lua). Positions come from the
+same tested camera setups the three.js renderer uses, so a story can render either way.
+"""
+import json
+import math
+import sys
+
+FOV = 40.0                  # vertical field of view of the Studio camera
+ASPECT = 9 / 16             # the recording is cropped to portrait
+K = 0.85                    # our renderer's studs -> Roblox studs (R15 is a bit shorter than our cast)
+
+
+def _cam(beat):
+    fw, floor, cx = beat.get("cam", (9.4, 0.86, 0.0))
+    w = fw * K
+    dist = (w / 2) / (math.tan(math.radians(FOV / 2)) * ASPECT)
+    return cx, dict(dist=round(dist, 2), height=4.6, x=0.0, look_y=round(2.6 + (0.88 - floor) * 6, 2),
+                    push=beat.get("push", 0.35))
+
+
+def job(beats, speed=1 / 3):
+    out = []
+    for b in beats:
+        cx, cam = _cam(b)
+        shop = b["scene"] == "shop"
+        chars = []
+        for cid, c in b["cast"].items():
+            z = (c.get("z", 0.0) + 0.9) * 1.34 if shop else c.get("z", 0.0) * K
+            lead = b.get("lead", 0.0)
+            words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
+            chars.append(dict(id=cid, x=round((c["x"] - cx) * K, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
+                              action=c.get("action", ""), hold=c.get("hold", ""), words=words))
+        out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
+                        cam=cam, chars=chars))
+    return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
+
+
+if __name__ == "__main__":
+    src, dst = sys.argv[1], sys.argv[2]
+    j = job(json.load(open(src)))
+    json.dump(j, open(dst, "w"))
+    print(f"studio job: {len(j['beats'])} beats, {j['total']:.1f} s -> {dst}")

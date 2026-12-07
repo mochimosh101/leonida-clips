@@ -1,0 +1,187 @@
+-- Client half of the Studio story player (StarterPlayerScripts, LocalScript, Play mode).
+-- Plays one story part at SPEED (1/3 = slow motion) so a screen recording of the viewport can be sped back up
+-- to smooth 30 fps even on a slow machine. A magenta frame marks the exact start for the capture script.
+-- Mochi 2026-12-07: "this studio, I want ours to be like this". Real Roblox avatars, recorded on-platform.
+local RS = game:GetService("ReplicatedStorage")
+local Run = game:GetService("RunService")
+local HttpService = game:GetService("HttpService")
+local player = game:GetService("Players").LocalPlayer
+local cam = workspace.CurrentCamera
+local jobV = RS:WaitForChild("StudioJob", 30)
+if not jobV or jobV.Value == "" then warn("STUDIO_NO_JOB"); return end
+local job = HttpService:JSONDecode(jobV.Value)
+local SPEED = job.speed or (1 / 3)
+local C = Color3.fromRGB
+
+-- where each scene's stage is (stage centre on the floor; the camera looks from +z toward -z unless flipped)
+local STAGES = {
+	shop = {o = Vector3.new(0, 1, 1), face = 0},            -- in front of Barry's counter (BarryShop)
+	spawn = {o = Vector3.new(170, 1.6, 15), face = 180},     -- sidewalk in front of the shop front (TownStreet)
+	trade = {o = Vector3.new(140, 1.6, -15), face = 0},
+	obby = {o = Vector3.new(272, 4, 0), face = 0},           -- LavaObby start platform
+	bedroom = {o = Vector3.new(480, 1, 0), face = 0},
+	classroom = {o = Vector3.new(640, 1, -1), face = 0},
+	home = {o = Vector3.new(800, 1, -1), face = 0},
+	forest = {o = Vector3.new(960, 1, 0), face = 0},
+	castle = {o = Vector3.new(1120, 1, -8), face = 0},
+}
+local ANIM = {   -- Roblox's default R15 animations and emotes
+	idle = 507766388, walk = 507777826, run = 507767714, jump = 507765000, fall = 507767968,
+	wave = 507770239, point = 507770453, cheer = 507770677, laugh = 507770818, dance = 507771019,
+}
+
+-- lighting like the reference: soft sun, bloom, depth of field, warm grade
+local L = game:GetService("Lighting")
+pcall(function() L.LightingStyle = Enum.LightingStyle.Realistic; L.PrioritizeLightingQuality = true end)
+L.ClockTime = 15.5; L.Brightness = 2.2; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1
+local function fx(cls, props) local e = L:FindFirstChildOfClass(cls) or Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
+fx("BloomEffect", {Intensity = 0.5, Size = 24, Threshold = 1.2})
+local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.35, FocusDistance = 14, InFocusRadius = 10, NearIntensity = 0})
+fx("ColorCorrectionEffect", {Saturation = 0.18, Contrast = 0.1, TintColor = C(255, 248, 238)})
+local night = fx("ColorCorrectionEffect", {Name = "Night", Brightness = 0, TintColor = C(255, 255, 255)})
+night.Name = "Night"
+
+-- cast: clones of the rigs in workspace.Avatars (Barry, Kevin, Mia, Slayer)
+local SRC = {barry = "Barry", kevin = "Kevin", mia = "Mia", slayer = "Slayer"}
+local cast = {}
+local function rigFor(id)
+	if cast[id] then return cast[id] end
+	local src = workspace:WaitForChild("Avatars"):FindFirstChild(SRC[id] or "Kevin")
+	local m = src:Clone()
+	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false end end
+	m.HumanoidRootPart.Anchored = true
+	m.Parent = workspace
+	local hum = m:FindFirstChildOfClass("Humanoid")
+	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
+	local tracks = {}
+	for name, aid in pairs(ANIM) do
+		local a = Instance.new("Animation"); a.AnimationId = "rbxassetid://" .. aid
+		tracks[name] = animator:LoadAnimation(a)
+	end
+	local r = {model = m, hum = hum, tracks = tracks, cur = nil, props = {}}
+	cast[id] = r
+	return r
+end
+local function play(r, name, speed)
+	if r.cur == name then return end
+	if r.cur and r.tracks[r.cur] then r.tracks[r.cur]:Stop(0.15) end
+	r.cur = name
+	local t = r.tracks[name]
+	if t then t:Play(0.15); t:AdjustSpeed(speed or SPEED) end
+end
+-- procedural poses for actions with no stock animation (right arm / head / waist via Motor6D.Transform overrides)
+local function motor(m, part, name) local p = m:FindFirstChild(part); return p and p:FindFirstChild(name) end
+
+-- hand props built from parts (same list as the 3D renderer)
+local function prop(name)
+	local g = Instance.new("Model"); g.Name = name
+	local function part(size, color, mat, shape, off)
+		local p = Instance.new("Part"); p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
+		p.CanCollide = false; p.Massless = true; if shape then p.Shape = shape end
+		p:SetAttribute("off", off or CFrame.new()); p.Parent = g; return p
+	end
+	if name == "phone" then part(Vector3.new(0.5, 0.95, 0.1), C(30, 30, 36)); part(Vector3.new(0.42, 0.8, 0.02), C(90, 170, 255), Enum.Material.Neon, nil, CFrame.new(0, 0, -0.06))
+	elseif name == "egg" then part(Vector3.new(0.9, 1.15, 0.9), C(250, 238, 214), nil, Enum.PartType.Ball)
+	elseif name == "clock" then part(Vector3.new(0.2, 1.1, 1.1), C(255, 255, 255), nil, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
+	elseif name == "sword" then part(Vector3.new(0.2, 2.6, 0.06), C(210, 220, 235), Enum.Material.Metal, nil, CFrame.new(0, 1.4, 0)); part(Vector3.new(0.9, 0.16, 0.2), C(214, 170, 60), nil, nil, CFrame.new(0, 0.1, 0))
+	elseif name == "book" then part(Vector3.new(0.8, 1.05, 0.25), C(190, 50, 60))
+	elseif name == "cup" then part(Vector3.new(0.7, 0.55, 0.55), C(255, 255, 255), nil, Enum.PartType.Cylinder, CFrame.Angles(0, 0, math.rad(90)))
+	elseif name == "key" then part(Vector3.new(0.12, 0.9, 0.1), C(240, 200, 60), Enum.Material.Metal); part(Vector3.new(0.5, 0.5, 0.1), C(240, 200, 60), Enum.Material.Metal, nil, CFrame.new(0, 0.6, 0))
+	elseif name == "coin" then part(Vector3.new(0.12, 1, 1), C(250, 200, 50), Enum.Material.Metal, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
+	elseif name == "letter" then part(Vector3.new(1.1, 0.75, 0.04), C(250, 246, 232))
+	elseif name == "gift" then part(Vector3.new(0.9, 0.8, 0.9), C(80, 160, 240)); part(Vector3.new(0.2, 0.82, 0.92), C(250, 220, 70))
+	elseif name == "flashlight" then part(Vector3.new(0.3, 0.9, 0.3), C(60, 60, 70), Enum.Material.Metal); part(Vector3.new(0.4, 0.1, 0.4), C(255, 250, 200), Enum.Material.Neon, nil, CFrame.new(0, 0.5, 0))
+	elseif name == "trophy" then part(Vector3.new(0.8, 0.9, 0.8), C(250, 200, 50), Enum.Material.Metal, nil, CFrame.new(0, 0.3, 0))
+	elseif name == "wand" then part(Vector3.new(0.08, 1.3, 0.08), C(70, 45, 30), nil, nil, CFrame.new(0, 0.5, 0)); part(Vector3.new(0.35, 0.35, 0.35), C(255, 225, 75), Enum.Material.Neon, Enum.PartType.Ball, CFrame.new(0, 1.2, 0))
+	elseif name == "map" then part(Vector3.new(1.2, 0.85, 0.04), C(228, 205, 150))
+	elseif name == "ball" then part(Vector3.new(0.9, 0.9, 0.9), C(240, 120, 40), nil, Enum.PartType.Ball)
+	elseif name == "pizza" then part(Vector3.new(0.08, 1, 1), C(245, 190, 70), nil, Enum.PartType.Wedge)
+	else return nil end
+	return g
+end
+local function hold(r, name)
+	for k, g in pairs(r.props) do g.Parent = (k == name) and r.model or nil end
+	if not name or name == "" then return end
+	if not r.props[name] then
+		local g = prop(name); if not g then return end
+		local hand = r.model:FindFirstChild("RightHand")
+		for _, p in ipairs(g:GetChildren()) do
+			p.CFrame = hand.CFrame * CFrame.new(0, -0.5, -0.35) * p:GetAttribute("off")
+			local w = Instance.new("WeldConstraint"); w.Part0 = hand; w.Part1 = p; w.Parent = p
+		end
+		r.props[name] = g
+	end
+	r.props[name].Parent = r.model
+end
+
+-- magenta start marker for the recorder
+local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.Parent = player:WaitForChild("PlayerGui")
+local mark = Instance.new("Frame"); mark.Size = UDim2.fromScale(1, 1); mark.BackgroundColor3 = C(255, 0, 255); mark.Parent = gui
+cam.CameraType = Enum.CameraType.Scriptable
+cam.FieldOfView = job.fov or 40
+task.wait(3)
+mark:Destroy()
+print("STUDIO_PLAY_START")
+
+local function beatAt(t)
+	for i, b in ipairs(job.beats) do if t < b.t1 or i == #job.beats then return b end end
+end
+local t0 = os.clock()
+local conn
+conn = Run.RenderStepped:Connect(function()
+	local t = (os.clock() - t0) * SPEED
+	if t >= job.total then
+		conn:Disconnect(); print("STUDIO_PLAY_END")
+		local endMark = Instance.new("Frame"); endMark.Size = UDim2.fromScale(1, 1); endMark.BackgroundColor3 = C(0, 255, 0); endMark.Parent = gui
+		return
+	end
+	local b = beatAt(t)
+	local st = STAGES[b.scene] or STAGES.shop
+	local u = t - b.t0
+	local rot = CFrame.Angles(0, math.rad(st.face), 0)
+	local base = CFrame.new(st.o) * rot
+	-- camera: b.cam = {dist, height, x, look_y, push}; push dollies in over the beat
+	local k = math.clamp(u / math.max(0.1, b.t1 - b.t0), 0, 1)
+	local d = b.cam.dist * (1 - (b.cam.push or 0) * 0.25 * k)
+	local camPos = base * Vector3.new(b.cam.x, b.cam.height, d)
+	local look = base * Vector3.new(b.cam.x, b.cam.look_y, 0)
+	local sway = Vector3.new(math.sin(t * 0.6) * 0.05, math.sin(t * 0.8) * 0.04, 0)
+	cam.CFrame = CFrame.lookAt(camPos + sway, look)
+	dof.FocusDistance = d
+	night.Brightness = b.night and -0.15 or 0
+	night.TintColor = b.night and C(150, 170, 255) or C(255, 255, 255)
+	local seen = {}
+	for _, c in ipairs(b.chars) do
+		local r = rigFor(c.id); seen[c.id] = true
+		local x, z = c.x, c.z
+		local act = c.action or ""
+		if act == "walk_in" then x = x + math.max(0, 1 - u / 0.7) * 10 end
+		if act == "walk_out" then x = x + math.max(0, (u - 0.2) / 0.7) * 10 end
+		local turn = math.rad(c.turn or 0)
+		if act == "spin" and u < 0.6 then turn = turn + u / 0.6 * math.pi * 2 end
+		local shake = (act == "shake" or act == "scared") and math.sin(t * 60) * 0.12 or 0
+		local hop = 0
+		if act == "jump" and u < 0.8 then hop = math.sin(u / 0.8 * math.pi) * 3 end
+		r.model:PivotTo(base * CFrame.new(x + shake, 3 + hop, z) * CFrame.Angles(0, turn, 0))
+		local anim = ({walk_in = "walk", walk_out = "walk", run = "run", jump = "jump", fall = "fall", wave = "wave",
+			point = "point", show = "point", cheer = "cheer", dance = "dance", laugh = "laugh"})[act] or "idle"
+		play(r, anim)
+		-- talking: a small head bob while their words are being said
+		local neck = motor(r.model, "Head", "Neck")
+		if neck then
+			local talking = false
+			for _, w in ipairs(c.words or {}) do if u >= w[1] and u < w[2] then talking = true break end end
+			local tilt = talking and math.sin(t * 18) * 0.06 or 0
+			if act == "cry" or act == "bow" then tilt = tilt + 0.45 end
+			if act == "look_phone" or act == "check_time" then tilt = tilt + 0.3 end
+			neck.Transform = CFrame.Angles(-tilt, 0, 0)
+		end
+		local sh = motor(r.model, "RightUpperArm", "RightShoulder")
+		if sh then
+			local ang = ({show = 1.6, look_phone = 1.2, check_time = 1.4, facepalm = 2.6, think = 2.3, cry = 2.5, scared = 2.2})[act]
+			if ang then sh.Transform = CFrame.Angles(ang, 0, 0) end
+		end
+		hold(r, c.hold)
+	end
+	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end
+end)
