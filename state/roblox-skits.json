@@ -1,9 +1,91 @@
 {
   "queue": [
     {
-      "title": "NPC beat the obby first try \ud83d\udc80 Roblox",
-      "hook": "Barry left the shop?!",
+      "title": "Noob's terrible wifi beats the tryhard's obby \ud83d\udc80 Roblox",
+      "hook": "Lag is his strategy now",
       "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Attempt 48. Kevin, stop teleporting past the lava!",
+          "expr": "angry",
+          "action": "shake"
+        },
+        {
+          "who": "kevin",
+          "text": "I'm not, bro. My wifi router's in the garage.",
+          "expr": "happy",
+          "action": "spin"
+        },
+        {
+          "who": "slayer",
+          "text": "You just skipped six stages standing still!",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Wait, I'm on stage 12? I was eating cereal.",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I trained for this. I wear wrist weights!",
+          "expr": "angry",
+          "action": "jump"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'm on the winner's podium. Where is everyone?",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "slayer",
+          "text": "My little brother beat this blindfolded. I need ONE win.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Unplugging my router. Lag strategy activated.",
+          "expr": "smug",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "Wait, why am I frozen ON the lava?",
+          "expr": "shocked",
+          "action": "fall"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, attempt 49 is loading.",
+          "expr": "happy",
+          "action": "wave"
+        }
+      ],
+      "description": "xX_SLAYER_Xx is on attempt 48. kevin2013 is winning the obby by lagging through it while eating cereal. The tryhard tries the lag strategy. It does not go well.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "laggy server",
+        "noob vs tryhard",
+        "roblox funny",
+        "roblox lava",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Knight goes on an epic quest for one sandwich \ud83d\udc80 Roblox",
+      "hook": "An epic quest. For lunch.",
+      "scene": "spawn",
       "start_cast": [
         "barry",
         "slayer"
@@ -11,75 +93,315 @@
       "lines": [
         {
           "who": "slayer",
-          "text": "Barry? You left the shop? You never leave spawn!",
-          "expr": "shocked",
+          "text": "Wise elder! I seek the legendary ham sandwich.",
+          "expr": "neutral",
           "action": ""
         },
         {
           "who": "barry",
-          "text": "Not once since 2006. Thought I'd try one of these obbies.",
+          "text": "The bakery. Across the road.",
           "expr": "neutral",
           "action": ""
         },
         {
           "who": "slayer",
-          "text": "NPCs can't even jump, grandpa. Watch and learn.",
-          "expr": "smug",
+          "text": "Across the ROAD? What perils guard it?",
+          "expr": "shocked",
+          "action": "shake"
+        },
+        {
+          "who": "barry",
+          "text": "A zebra crossing. Mostly harmless.",
+          "expr": "neutral",
           "action": ""
         },
         {
           "who": "slayer",
-          "text": "Attempt 49. Here we go!",
+          "text": "I need a map, a shield, and a packed lunch.",
           "expr": "angry",
-          "action": "fall"
-        },
-        {
-          "who": "barry",
-          "text": "Ah. Like that, but upwards.",
-          "expr": "happy",
           "action": "jump"
         },
         {
+          "who": "barry",
+          "text": "You're packing lunch to go get lunch.",
+          "expr": "neutral",
+          "action": "facepalm"
+        },
+        {
           "who": "slayer",
-          "text": "First try?! I've been on stage 1 since Tuesday!",
-          "expr": "shocked",
+          "text": "Last quest, I said no mustard. They gave me mustard.",
+          "expr": "sad",
           "action": ""
         },
         {
           "who": "barry",
-          "text": "In 2006, obbies didn't have floors. You learn.",
+          "text": "Very well. I'll ride with you. I survived the Bakery of 2006.",
           "expr": "smug",
           "action": ""
         },
         {
           "who": "kevin",
-          "text": "Bro, Barry's at the obby? Who's watching your shop?",
-          "expr": "shocked",
+          "text": "Got you both sandwiches, bro. Extra mustard.",
+          "expr": "happy",
           "action": "walk_in"
         },
         {
+          "who": "slayer",
+          "text": "The quest... has failed.",
+          "expr": "sad",
+          "action": "fall"
+        }
+      ],
+      "description": "A brave knight needs one ham sandwich. The bakery is across the road. Barry, wise elder of the town square, prepares for the journey. Then the mustard arrives.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "knight quest",
+        "fantasy comedy",
+        "sandwich",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Trader tries every scam on Barry the NPC \ud83d\udc80 Roblox",
+      "hook": "She's never scammed an NPC",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Barry! Free robux. Just tell me your password first.",
+          "expr": "happy",
+          "action": "wave"
+        },
+        {
           "who": "barry",
-          "text": "Nobody. Kevin, where exactly is Mia?",
+          "text": "That one's from 2008. Try harder.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Okay. Limited rock. Only one exists.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Kevin owns that rock. He sleeps with it.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Lend me your hat. I'll give it back, promise.",
+          "expr": "happy",
+          "action": "spin"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "I've scammed everyone on this server. You're the last one.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. Ten thousand for your free robux.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Deal! Wait... these are tix?",
           "expr": "shocked",
+          "action": "shake"
+        },
+        {
+          "who": "barry",
+          "text": "Discontinued in 2016. It's not a scam, I promise.",
+          "expr": "smug",
+          "action": ""
+        }
+      ],
+      "description": "MiaTradez has scammed every player on the server. One target remains: Barry, who has stood at spawn since 2006 and remembers every scam ever invented.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox scam",
+        "free robux",
+        "roblox trading",
+        "roblox tix",
+        "roblox funny",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Customer tries to return a nearly-eaten cake \ud83d\udc80 Roblox",
+      "hook": "Returning a cake. One slice left.",
+      "scene": "shop",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Hi! I'd like to return this cake. It's faulty.",
+          "expr": "happy",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "There's one slice left.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Exactly. Faulty. It kept getting smaller.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Receipt?",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "No receipt. But I have the candles and party photos.",
+          "expr": "happy",
+          "action": "spin"
+        },
+        {
+          "who": "barry",
+          "text": "You're alone in every photo.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "They're selfies. Nobody came, Barry. I ate all of it.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Happy birthday. Full refund.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "mia",
+          "text": "Thank you! See you next week!",
+          "expr": "happy",
+          "action": "dance"
+        },
+        {
+          "who": "barry",
+          "text": "Next week. Of course it's next week.",
+          "expr": "neutral",
+          "action": "facepalm"
+        }
+      ],
+      "description": "A customer wants a refund on a birthday cake with one slice left. No receipt. Lots of selfies. Barry has a policy, and a heart.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "customer service",
+        "refund",
+        "birthday cake",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Noob pretends to be an NPC to stand at spawn \ud83d\udc80 Roblox",
+      "hook": "The noob says he's an NPC",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Welcome to spawn. I'm an NPC now, bro.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "You blinked.",
+          "expr": "neutral",
           "action": ""
         },
         {
           "who": "kevin",
-          "text": "Selling your shop for a rock, bro.",
-          "expr": "happy",
-          "action": "wave"
+          "text": "NPCs blink. I've stood here since Tuesday.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Noob. Where's the obby?",
+          "expr": "angry",
+          "action": "walk_in"
+        },
+        {
+          "who": "kevin",
+          "text": "Can't answer, bro. I'm decoration.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "He's AFK grinding. Seventy-two hours left for a cardboard crown.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "You get to stand here forever. I wanted to matter too.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. You're an NPC. Your line is 'Welcome.'",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "WELCOME! Wait... timer reset. Seventy-two hours again.",
+          "expr": "shocked",
+          "action": "jump"
         }
       ],
-      "description": "Barry leaves spawn for the first time since 2006 and beats stage 1 first try. Slayer is on attempt 49. \ud83d\udc80 #roblox #shorts",
+      "description": "kevin2013 has been AFK at spawn since Tuesday and now says he's an NPC. Barry, an actual NPC since 2006, is not impressed. Then he gives Kevin one line.",
       "tags": [
         "roblox skit",
-        "roblox funny",
         "roblox animation",
-        "roblox obby",
+        "roblox afk",
         "roblox npc",
-        "roblox tryhard",
-        "barry's shop",
-        "roblox shorts"
+        "roblox noob",
+        "afk grinding",
+        "roblox funny",
+        "shorts"
       ]
     }
   ],
@@ -123,9 +445,17 @@
       "youtube_id": "f0Wl62wnIjg",
       "format": "skit",
       "posted_at": "2026-12-06T22:46:34Z"
+    },
+    {
+      "part": 6,
+      "title": "Noob's only job reference is his mum \ud83d\udc80 Roblox (Part 6)",
+      "hook": "His only reference? His mum.",
+      "youtube_id": "Clc7BbsISLo",
+      "format": "skit",
+      "posted_at": "2026-12-07T16:52:04Z"
     }
   ],
-  "next_part": 6,
+  "next_part": 7,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -12184,6 +12514,92 @@
         "median 7/10 over [8, 7, 7]; score 8/10; 36.0s: Kevin's yellow bubble text on a white background has lower contrast than the other bubbles and is a bit harder to read at a glance.; 30.9s: The highlight scheme is inverted. The line is in blue and the keyword 'CONE.' is in black, while at 5.1s the keyword is blue and the rest black. It reads as inconsistent.; 5.1s/15.4s/30.9s/40.6s: The same static two-shot is reused for almost every Barry line, with Barry pushed to the far left. Only his body and arm drift toward the left edge, but the composition feels repetitive and off-balance.; 40.6s: Barry addresses Kevin, but Kevin is not in the shot, so the punchline lands without a reaction from him. | to reach 9: Darken Kevin's bubble text (deeper amber or orange) or add a dark outline so it matches the contrast of the blue and pink bubbles.; Apply the highlight colors consistently: either always highlight the keyword in the speaker's color, or keep 'CONE' in the same style used at 5.1s.; Vary the Barry shots (a close-up like Mia's at 10.3s, or a slight push-in) and center the two-shot so Barry isn't hugging the left edge.; At 40.6s, cut to or include Kevin's shocked reaction so the final joke has a visual payoff. || score 7/10; Throughout (e.g. 5.1s, 15.4s, 30.9s, 40.6s): the two-shot framing leaves the top third of the frame as empty flat sky, while the characters sit small in the lower half with their legs under the bottom UI zone. The layout feels bottom-heavy and empty.; 36.0s: Kevin's yellow bubble text on white has noticeably lower contrast than the other speakers' colors, so it is harder to read at a glance.; 40.6s: Barry addresses Kevin ('KEVIN. YOU'RE THE ONE BEING SOLD'), but Kevin is not in the shot. The punchline lands without showing its target.; 30.9s: 'CONE.' is set in black while the rest of the line is blue. The highlight is inconsistent with the other keyword highlights, which use a speaker color, so it reads like a styling glitch. | to reach 9: Frame the two-shots tighter and higher (camera closer or raised) so characters fill the middle of the safe area and the empty sky band is mostly gone.; Darken or outline Kevin's yellow bubble text (deeper gold or a dark stroke) for contrast comparable to the blue and pink text.; At 40.6s, include Kevin in frame or cut to his reaction so the punchline lands on the visible target.; Use one consistent keyword-highlight style for all lines (e.g. 'CONE' highlighted like 'THAT HAT' at 5.1s).; Add a brief payoff or reaction shot at the end to finish the joke rather than ending on a static two-shot. || score 7/10; 40.6s: Barry addresses Kevin ('KEVIN. YOU'RE THE ONE BEING SOLD.'), but Kevin is off-screen and the shot shows Barry and Mia. The punchline loses Kevin's reaction.; Most frames (5.1s, 15.4s, 30.9s, 40.6s): the upper third of the frame is flat empty sky, so the layout feels bottom-heavy and sparse.; 1.0s, 5.1s, 15.4s, 30.9s, 40.6s: the same static Barry/Mia two-shot is reused almost unchanged, which makes the video feel repetitive and cheap.; 1.0s, 5.1s, 30.9s: the red-white awning and the sign behind Barry are cut off at the left edge ('RAD...'), which looks like unintentional cropping of the set. | to reach 9: At 40.6s, use a three-shot or cut to Kevin's reaction so the punchline lands on the character being addressed.; Frame the characters slightly larger and higher, or raise the camera so the set fills the empty sky in the upper third.; Vary the camera between lines (close-ups on reactions, a slight push-in on punchlines) instead of repeating the identical two-shot.; Reposition the background stall so its sign reads fully, or move it fully out of frame, rather than half-cropped."
       ],
       "at": "2026-12-06T16:18:39Z"
+    },
+    {
+      "title": "NPC beat the obby first try \ud83d\udc80 Roblox",
+      "hook": "Barry left the shop?!",
+      "scene": "obby",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Barry? You left the shop? You never leave spawn!",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Not once since 2006. Thought I'd try one of these obbies.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "NPCs can't even jump, grandpa. Watch and learn.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Attempt 49. Here we go!",
+          "expr": "angry",
+          "action": "fall"
+        },
+        {
+          "who": "barry",
+          "text": "Ah. Like that, but upwards.",
+          "expr": "happy",
+          "action": "jump"
+        },
+        {
+          "who": "slayer",
+          "text": "First try?! I've been on stage 1 since Tuesday!",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "In 2006, obbies didn't have floors. You learn.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, Barry's at the obby? Who's watching your shop?",
+          "expr": "shocked",
+          "action": "walk_in"
+        },
+        {
+          "who": "barry",
+          "text": "Nobody. Kevin, where exactly is Mia?",
+          "expr": "shocked",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Selling your shop for a rock, bro.",
+          "expr": "happy",
+          "action": "wave"
+        }
+      ],
+      "description": "Barry leaves spawn for the first time since 2006 and beats stage 1 first try. Slayer is on attempt 49. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox funny",
+        "roblox animation",
+        "roblox obby",
+        "roblox npc",
+        "roblox tryhard",
+        "barry's shop",
+        "roblox shorts"
+      ],
+      "qa": [
+        "median 6/10 over [6, 6, 5]; score 6/10; 18.5s: The 'ATTEMPT 49. HERE WE GO!' bubble's tail points down-right at empty ground, not at a visible face. The only character on screen is Barry on the left, so the bubble points at nobody.; 18.5s: The speaker (xX_SLAYER_Xx) seems to be off-screen or lying down. Only a red shoe and leg poke in from the bottom-right edge, inside the red UI zone. It looks like a glitched or broken pose, and the line has no visible speaker or name tag.; 24.7s: Barry stands alone with no bubble or action, an awkward dead beat in an otherwise dialogue-driven layout. | to reach 9: At 18.5s, frame the shot so the speaking character's full body, face and name tag are inside the safe area, with the bubble tail pointing at that character's head. Alternatively, reassign the line to Barry and point the tail at him.; Fix the fallen or clipped Slayer pose at 18.5s so no partial limbs stick in from the frame edge.; At 24.7s, give the shot something to read (a reaction, caption or action), or trim it so the frame doesn't sit empty. || score 6/10; 18.5s: The 'ATTEMPT 49. HERE WE GO!' bubble's tail points down-right at empty ground (around x\u2248420, y\u2248455). Nobody is standing there. The only visible character, Barry, is on the left, so the bubble points at nobody and the speaker is unclear.; 18.5s: The speaking player (xX_SLAYER_Xx) appears to be almost entirely off-screen in the bottom-right corner. Only a red shoe and dark limb poke out of the ground crack, partly inside the red UI zone. It reads as a glitch or bad camera framing rather than an intentional shot.; 24.7s: Static shot of Barry with no bubble or caption and nothing happening. It feels like dead air and an awkward empty layout. | to reach 9: At 18.5s, reframe the camera so the speaking character's full body and face are inside the safe area, with the bubble tail pointing directly at their head and name tag.; If the line is Barry's, move the bubble tail onto Barry's name tag and remove the stray limb poking in at the bottom right.; At 24.7s, add action or a caption (e.g., Barry attempting a jump, or a reaction) so the shot isn't an idle character standing still. || score 5/10; 18.5s: The 'ATTEMPT 49. HERE WE GO!' bubble's tail points down-right at empty ground, not at Barry on the left, so it reads as pointing at nobody.; 18.5s: xX_SLAYER_Xx shows only as a stray red/black sliver lying at the bottom-right edge, inside the red UI zone. It looks like a clipped or broken model rather than a deliberate shot.; 24.7s: Static shot of Barry with no bubble or action. It's a dead beat that feels empty mid-video. | to reach 9: At 18.5s, flip the bubble tail so it points at Barry (left side). Alternatively, reframe the shot so the actual speaker is visible under the tail.; At 18.5s, either frame xX_SLAYER_Xx fully in the safe area (for example, clearly shown fallen, with face visible) or remove the stray partial model from the bottom-right corner.; At 24.7s, replace the static empty beat with a reaction (facial expression change, a small bubble or sound-effect text) or cut it shorter."
+      ],
+      "at": "2026-12-07T16:05:37Z"
     }
   ]
 }
