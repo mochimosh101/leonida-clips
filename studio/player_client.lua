@@ -151,6 +151,13 @@ for _, p in ipairs(workspace:GetDescendants()) do
 		if not (m and m.Name:match("^Store")) then table.insert(smallParts, p) end
 	end
 end
+-- the shop-front sign is wider than a portrait shot and always ends up cut ("ARRY'S SHO") under the PART caption
+for _, p in ipairs(workspace:GetDescendants()) do
+	if p:IsA("BasePart") and p.Name == "ShopSign" then
+		p.LocalTransparencyModifier = 1
+		for _, g in ipairs(p:GetDescendants()) do if g:IsA("SurfaceGui") then g.Enabled = false end end
+	end
+end
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -173,8 +180,9 @@ conn = Run.RenderStepped:Connect(function()
 	local sway = Vector3.new(math.sin(t * 0.6) * 0.05, math.sin(t * 0.8) * 0.04, 0)
 	cam.CFrame = CFrame.lookAt(camPos + sway, look)
 	dof.FocusDistance = d
-	night.Brightness = b.night and -0.15 or 0
-	night.TintColor = b.night and C(150, 170, 255) or C(255, 255, 255)
+	night.Brightness = b.night and -0.06 or 0                          -- light blue night that keeps skin tones
+	night.TintColor = b.night and C(205, 215, 255) or C(255, 255, 255)
+	L.ClockTime = b.night and 19.2 or 15.5
 	local seen = {}
 	for _, c in ipairs(b.chars) do
 		local r = rigFor(c.id); seen[c.id] = true
