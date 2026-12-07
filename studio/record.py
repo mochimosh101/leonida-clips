@@ -75,6 +75,27 @@ def studio_key(keys):
     w = app.top_window(); w.set_focus(); w.type_keys(keys)
 
 
+def wait_for_end(rec, region, secs):
+    """Stop the capture a second after the green end marker shows (or at the time limit)."""
+    try:
+        from PIL import ImageGrab
+    except ImportError:
+        rec.wait(); return
+    x, y = (int(v) + 8 for v in region.split(",")[:2]) if region else (8, 8)
+    t_end = time.time() + secs
+    while rec.poll() is None and time.time() < t_end:
+        try:
+            r, g, b = ImageGrab.grab(bbox=(x, y, x + 1, y + 1)).getpixel((0, 0))[:3]
+        except Exception:  # noqa: BLE001
+            r = g = b = 0
+        if g > 200 and r < 60 and b < 60:
+            time.sleep(1.5)
+            break
+        time.sleep(0.5)
+    if rec.poll() is None:
+        rec.communicate(b"q", timeout=30)
+
+
 def record(jid, job):
     hi = setres(1920, 1200)
     try:
@@ -89,17 +110,19 @@ def _record(jid, job, region):
     JOB["body"] = job.encode()
     j = json.loads(job)
     speed = j.get("speed", 1 / 3)
-    secs = j["total"] / speed + 45   # Play takes ~13 s to start on the CPU
+    # Upper bound only: Play can take ~60 s to start at 1920x1200 on the CPU. The take stops as soon as the green end
+    # marker shows on screen.
+    secs = j["total"] / speed * 1.5 + 240
     raw = os.path.join(WORK, f"{jid}-raw.mp4")
     grab = ["-f", "gdigrab", "-framerate", "30"]
     if region:
         x, y, w, h = region.split(",")
         grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
     rec = subprocess.Popen(["ffmpeg", "-y", "-v", "error", *grab, "-i", "desktop", "-t", str(secs),
-                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw])
+                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw], stdin=subprocess.PIPE)
     time.sleep(1)
     studio_key("{F5}")                                  # Play
-    rec.wait()
+    wait_for_end(rec, region, secs)
     studio_key("+{F5}")                                 # Stop
     # find the magenta start marker and the green end marker (tiny 4x4 frames, top-left pixel)
     tiny = subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-vf", "scale=4:4,format=rgb24", "-f", "rawvideo", "-"],
@@ -117,8 +140,10 @@ def _record(jid, job, region):
         raise RuntimeError(f"markers not found (start={start}, end={end})")
     out = os.path.join(WORK, f"{jid}.mp4")
     t0, t1 = start / 30, end / 30
-    # speed back up to real time, crop the centre to 9:16, scale to 1080x1920
-    vf = f"trim={t0}:{t1},setpts=(PTS-STARTPTS)*{speed},fps=30,crop=ih*9/16:ih,scale=1080:1920:flags=lanczos"
+    # speed back up to real time from the measured marker gap (keeps lip sync even if Studio ran slower than 1/3)
+    factor = j["total"] / max(0.1, t1 - t0)
+    print(f"take {t1 - t0:.1f} s for {j['total']:.1f} s of story (x{1 / factor:.2f})", flush=True)
+    vf = f"trim={t0}:{t1},setpts=(PTS-STARTPTS)*{factor:.6f},fps=30,crop=ih*9/16:ih,scale=1080:1920:flags=lanczos"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-vf", vf, "-an", "-c:v", "libx264", "-preset", "medium",
                     "-crf", "22", "-maxrate", "3M", "-bufsize", "6M", "-pix_fmt", "yuv420p", out], check=True)
     return out
