@@ -59,7 +59,9 @@ jobs:
           python -m skits.studio_job "$SKIT_WORKDIR/beats.json" "/tmp/$jid.json"
           cp state/roblox-stories.json "$SKIT_WORKDIR/"
           tar -czf "/tmp/$jid.tgz" -C "$SKIT_WORKDIR" .
-          git fetch origin studio/jobs && git checkout -B studio/jobs FETCH_HEAD || { git checkout --orphan studio/jobs && git rm -rq --cached . ; }
+          git stash -q || true          # the queue file is already inside the job tarball
+          if git fetch -q origin studio/jobs; then git checkout -q -B studio/jobs FETCH_HEAD
+          else git checkout -q --orphan studio/jobs && git rm -rqf . && git clean -fdq; fi
           cp "/tmp/$jid.json" "/tmp/$jid.tgz" .
           git add "$jid.json" "$jid.tgz" && git commit -qm "Studio job $jid" && git push origin studio/jobs
           echo "Studio job $jid queued for the clipping PC."
@@ -75,7 +77,7 @@ jobs:
           JOB: ${{ inputs.job }}
         run: |
           mkdir -p "$SKIT_WORKDIR"
-          git fetch origin studio/jobs studio/renders
+          git fetch -q origin +refs/heads/studio/jobs:refs/remotes/origin/studio/jobs +refs/heads/studio/renders:refs/remotes/origin/studio/renders
           git show "origin/studio/jobs:$JOB.tgz" > /tmp/job.tgz
           tar -xzf /tmp/job.tgz -C "$SKIT_WORKDIR"
           git show "origin/studio/renders:$JOB.mp4" > "$SKIT_WORKDIR/scene.mp4.slice00.mp4"
@@ -86,6 +88,7 @@ jobs:
         if: inputs.job != '' && inputs.dry_run
         run: |
           mkdir -p /tmp/prev && cp out/story-*.mp4 /tmp/prev/
+          git stash -q || true
           git fetch origin previews/story-v2 && git checkout -B previews/story-v2 FETCH_HEAD
           mkdir -p previews && cp /tmp/prev/*.mp4 previews/
           git add previews && git commit -qm "Studio story preview ${{ inputs.job }}" && git push -f origin previews/story-v2
