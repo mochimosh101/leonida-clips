@@ -43,8 +43,8 @@ VOICES = {
                "fallback_voices": ["en-US-EricNeural"]},
 }
 # Mood per beat bends the line's speed/pitch/volume (free Edge TTS can't do SSML emotion styles; research report).
-MOODS = {"": (0, 0, 0), "calm": (-4, 0, 0), "tense": (4, -2, 0), "sad": (-16, -6, -10), "excited": (10, 6, 10),
-         "funny": (6, 3, 0), "shocked": (8, 8, 10), "whisper": (-10, -4, -30), "angry": (6, -4, 15), "hopeful": (-6, 3, 0)}
+MOODS = {"": (0, 0, 0), "calm": (-4, 0, 0), "tense": (4, -2, 0), "sad": (-8, -6, -10), "excited": (10, 6, 10),
+         "funny": (6, 3, 0), "shocked": (8, 8, 10), "whisper": (-6, -4, -30), "angry": (6, -4, 15), "hopeful": (-2, 3, 0)}
 SPEAKER_COLORS = {"barry": (120, 200, 255), "kevin": (140, 255, 140), "mia": (255, 150, 220), "slayer": (255, 120, 90)}
 
 
@@ -165,6 +165,13 @@ def voice_beats(work):
         try:
             words = speak(b["say"], mp3, _voice_for(b))
             dur = probe(mp3) or (words[-1][1] if words else 2.0)
+            if words:     # Edge pads every clip with ~0.5-1 s of silence; that was most of the "slow" (2026-12-07)
+                a, z = max(0.0, words[0][0] - 0.03), min(dur, words[-1][1] + 0.12)
+                cut = mp3[:-4] + "t.mp3"
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ss", f"{a:.3f}", "-to", f"{z:.3f}",
+                                "-c:a", "libmp3lame", "-q:a", "2", cut], check=True)
+                mp3, dur = cut, (probe(cut) or z - a)
+                words = [(w0 - a, w1 - a, w) for w0, w1, w in words]
         except Exception as e:  # noqa: BLE001 - local preview without network TTS
             print(f"TTS unavailable ({type(e).__name__}); estimating timings")
             toks = b["say"].split()
