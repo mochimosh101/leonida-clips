@@ -33,7 +33,7 @@ def _cam(beat):
 
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
-CAPTION_FLOOR = 0.15 # head tops just under the top UI; captions now sit over the middle of the picture (story.CAP_Y 1180)
+CAPTION_FLOOR = 0.24 # head tops a quarter down: take 14 at 0.15 left two-shots in the top third over empty floor
 
 
 SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
@@ -169,6 +169,8 @@ def job(beats, speed=1 / 3):
         # gift takes 6-9: "characters small in frame, empty road/floor below": cap the distance so a single fills
         # about half the frame height (FOV 40: frame height = 0.73 x dist; a 5.7-stud avatar at 15 is ~52%)
         cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 15.5, 21.0)[min(3, len(chars))]), 2)
+        if b["scene"] == "shop" and len(chars) == 1:   # take 14: Barry small behind a big empty counter
+            cam["dist"] = round(min(cam["dist"], 11.5), 2)
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
         first = dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
@@ -200,7 +202,7 @@ def _split_shot(shot, b):
     c2 = dict(pick, x=0.0, z=0.0, action="",
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
-    cam["dist"] = round(max(8.5, min(cam["dist"], 15.0) * 0.62), 2)
+    cam["dist"] = round(max(11.0, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props at the edge
     cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
     cam["x"], cam["push"] = 0.0, 0.3
     _headroom(cam, [c2], b["scene"])
