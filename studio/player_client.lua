@@ -179,7 +179,7 @@ for _, p in ipairs(workspace:GetDescendants()) do
 end
 -- the shop-front sign is wider than a portrait shot and always ends up cut ("ARRY'S SHO") under the PART caption
 for _, p in ipairs(workspace:GetDescendants()) do
-	if p:IsA("BasePart") and p.Name == "ShopSign" then
+	if p:IsA("BasePart") and (p.Name == "ShopSign" or p.Name == "FinishSign") then   -- take 19: FINISH! sat in the captions
 		p.LocalTransparencyModifier = 1
 		for _, g in ipairs(p:GetDescendants()) do if g:IsA("SurfaceGui") then g.Enabled = false end end
 	end

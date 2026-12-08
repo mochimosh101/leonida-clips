@@ -23,7 +23,7 @@ def _cam(beat):
     # take 13: a customer alone in the shop got Barry's high counter camera and sat at the bottom of the frame
     shop = beat.get("scene") == "shop" and "barry" in beat.get("cast", {})
     if len(beat.get("cast", {})) > 1:   # take 13: two-shots still filled the width; faces ran into the side UI
-        dist *= 1.25
+        dist *= 1.1   # take 19: 1.25 left two people small at the bottom of wide sets
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     if shop:   # take 6: Barry was small in the top third over empty counter; frame his head mid-screen, under captions
         return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=6.3, push=beat.get("push", 0.35))
@@ -130,7 +130,7 @@ def job(beats, speed=1 / 3):
             for c in chars:
                 c["x"] = round(c["x"] - mx, 2)
         _headroom(cam, chars, b["scene"])
-        out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
+        out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
                         fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
                         cam=cam, chars=chars))
     return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
