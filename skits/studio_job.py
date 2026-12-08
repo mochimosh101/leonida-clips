@@ -167,8 +167,9 @@ def job(beats, speed=1 / 3):
             spk = next((c for c in chars if c["words"]), chars[0])
             other = chars[1] if chars[0] is spk else chars[0]
             left, right = sorted(chars, key=lambda c: c["x"])
-            left["x"], right["x"] = -1.25, 1.25
-            other["z"] = round(min(other["z"], spk["z"]) - 2.8, 2)
+            # take 16: x +-1.25 with a 2.8 step overlapped them on camera (arm through a side, box into a hand)
+            left["x"], right["x"] = -1.9, 1.9
+            other["z"] = round(min(other["z"], spk["z"]) - 2.0, 2)
         _min_gap(chars)
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)
@@ -211,6 +212,8 @@ def _split_shot(shot, b):
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
     cam["dist"] = round(max(11.0, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props at the edge
+    if pick.get("hold"):   # take 16: a held gift box was cut at the left edge at 11 studs
+        cam["dist"] = max(cam["dist"], 13.0)
     cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
     cam["x"], cam["push"] = 0.0, 0.3
     _headroom(cam, [c2], b["scene"])
