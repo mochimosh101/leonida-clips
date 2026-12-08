@@ -122,7 +122,17 @@ FORMAT
   flashlight, trophy, wand, map, ball, pizza. If the story centres on an object, choose one from this list so it is
   on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
   most beats.
+- SHOW IT, DON'T JUST SAY IT. When the line describes something happening, tag the beat's fx so the viewer SEES and
+  HEARS it: flicker (lights flicker), blackout (lights go out), thunder (flash + rumble), rain, shake (ground/screen
+  shakes), door_slam, phone_ring, alarm (red flashing), glitch (the world glitches), smoke, sparkle (magic), explosion,
+  spotlight (everything dark but the hero). If the narrator says "the lights started flickering", that beat MUST have
+  fx "flicker". Use fx on about a third of the beats, always on the hook, the turn and the twist. Never describe an
+  event the video can't show without tagging it.
 """
+
+
+FX = ["", "flicker", "blackout", "thunder", "rain", "shake", "door_slam", "phone_ring", "alarm", "glitch", "smoke",
+      "sparkle", "explosion", "spotlight"]
 
 
 class Beat(BaseModel):
@@ -135,6 +145,7 @@ class Beat(BaseModel):
     action: Literal[tuple(ACTIONS)] = ""  # type: ignore[valid-type]   (the first character's action)
     actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]  per character
     holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]  prop in each hand
+    fx: Literal[tuple(FX)] = ""  # type: ignore[valid-type]   what happens on screen in this moment
     night: bool = False
     twist: bool = False
 
@@ -245,6 +256,7 @@ class Staging(BaseModel):
     exprs: list[Literal[tuple(EXPR)]] = Field(default_factory=list)  # type: ignore[valid-type]
     actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]
     holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]
+    fx: Literal[tuple(FX)] = ""  # type: ignore[valid-type]
 
 
 class Restaged(BaseModel):
@@ -261,7 +273,7 @@ def restage(cfg, ep) -> dict:
             system=SYSTEM, output_format=Restaged,
             messages=[{"role": "user", "content": "Re-stage this already-written part. Keep the words; for every beat (same "
                        f"count, same order: {len(ep['beats'])}) choose setup, chars (the speaker must be in chars), exprs, "
-                       "actions and holds following the PLACES and MOVEMENT AND OBJECTS rules.\n" + lines}])
+                       "actions, holds and fx following the PLACES, MOVEMENT AND OBJECTS and SHOW IT rules.\n" + lines}])
         st = r.parsed_output.beats if r.parsed_output else []
     except Exception as e:  # noqa: BLE001
         print(f"restage failed ({type(e).__name__}); keeping the old staging")
@@ -271,7 +283,7 @@ def restage(cfg, ep) -> dict:
         return ep
     beats = [{**b, **x.model_dump()} for b, x in zip(ep["beats"], st)]
     print(f"restaged: {sorted({b['setup'] for b in beats})}")
-    return {**ep, "beats": beats, "restaged": True}
+    return {**ep, "beats": beats, "restaged": True, "restaged_fx": True}
 
 
 def to_beats(ep) -> list[dict]:
@@ -301,7 +313,7 @@ def to_beats(ep) -> list[dict]:
                 c["hold"] = holds[k]
             cast[cid] = c
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
-                    twist=bool(b.get("twist")))
+                    twist=bool(b.get("twist")), fx=b.get("fx", ""))
         if b["voice"] != "narrator" and b["voice"] in cast:
             beat["voice"] = b["voice"]
         beat["mood"] = b.get("mood", "")
@@ -347,7 +359,7 @@ def main() -> int:
             if not state["queue"]:
                 print("writer returned no usable stories; skipping")
                 return 0
-        if not state["queue"][0].get("restaged") and not any(b.get("actions") or b.get("holds") for b in state["queue"][0]["beats"]):
+        if not state["queue"][0].get("restaged_fx") and not any(b.get("fx") for b in state["queue"][0]["beats"]):
             state["queue"][0] = restage(cfg, state["queue"][0])
             save_state(state)
         ep = state["queue"][0]
