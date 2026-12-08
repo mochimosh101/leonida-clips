@@ -488,7 +488,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             # anyone outside the shot who would only show as a sliver (a body or arm at the frame edge) is left
             # out of the frame entirely; the shot's own pair and the current speaker always stay
             if (c not in pair and not (cur is not None and cur["who"] == c)
-                    and abs(slot[c] - cam_st) + 1.9 > cam_w / 2):
+                    and abs(slot[c] - cam_st) + 2.8 > cam_w / 2):   # cake preview: Barry was half cut at the edge
                 continue
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
             last = mine[-1] if mine else None
@@ -583,8 +583,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             a = an.get(ln["who"])
             if not a:
                 continue
-            if cur is not None:              # a speech bubble is up: comic words would collide with it
-                continue
+            if cur is not None or any(l2["start"] + l2["dur"] <= tt < l2["start"] + l2["dur"] + 1.6 for l2 in timeline):
+                continue                     # a speech bubble is up (or lingering): comic words would collide with it
             if ln["action"] == "jump":
                 draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
             if ln["action"] == "fall":

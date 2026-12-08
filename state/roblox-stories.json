@@ -80,7 +80,7 @@
      "twist": false
     },
     {
-     "say": "Mia's box? A magic wand.",
+     "say": "Mia's box? A spell book.",
      "voice": "narrator",
      "mood": "excited",
      "setup": "street_two",
@@ -98,7 +98,7 @@
       "cheer"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
      "fx": "sparkle",
@@ -202,7 +202,7 @@
      "twist": false
     },
     {
-     "say": "Empty boxes are rare, Kevin. They're the ones you fill yourself.",
+     "say": "Empty boxes are rare, Kevin. They're the ones you get to fill.",
      "voice": "barry",
      "mood": "calm",
      "setup": "shop_barry_closeup",
@@ -246,7 +246,7 @@
      "twist": false
     },
     {
-     "say": "A book. Asleep by page two.",
+     "say": "A burger. He eats it. Still no power.",
      "voice": "narrator",
      "mood": "funny",
      "setup": "bedroom_solo",
@@ -261,40 +261,36 @@
       "facepalm"
      ],
      "holds": [
-      "book"
+      "burger"
      ],
      "fx": "",
      "night": false,
      "twist": false
     },
     {
-     "say": "A ball. It hits Slayer. Kevin runs.",
+     "say": "A soccer ball. It bounces off his own face.",
      "voice": "narrator",
      "mood": "funny",
-     "setup": "street_two",
+     "setup": "street_solo",
      "chars": [
-      "kevin",
-      "slayer"
+      "kevin"
      ],
      "exprs": [
-      "shocked",
-      "angry"
+      "shocked"
      ],
-     "action": "run",
+     "action": "facepalm",
      "actions": [
-      "run",
-      "shake"
+      "facepalm"
      ],
      "holds": [
-      "ball",
-      ""
+      "ball"
      ],
      "fx": "shake",
      "night": false,
      "twist": false
     },
     {
-     "say": "Then Kevin finds Mia alone. Her wand just stopped working.",
+     "say": "Then Kevin finds Mia alone. Her spell book just went blank.",
      "voice": "narrator",
      "mood": "sad",
      "setup": "street_two",
@@ -312,10 +308,10 @@
       "walk_in"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
-     "fx": "glitch",
+     "fx": "",
      "night": false,
      "twist": false
     },
@@ -338,7 +334,7 @@
       "think"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
      "fx": "",
@@ -372,7 +368,7 @@
      "twist": false
     },
     {
-     "say": "That night, Kevin writes one word on a letter and drops it in his box. Friend.",
+     "say": "So Kevin writes one word on a letter and drops it in his box. Friend.",
      "voice": "narrator",
      "mood": "calm",
      "setup": "bedroom_solo",
@@ -387,7 +383,7 @@
       "show"
      ],
      "holds": [
-      "letter"
+      "gift"
      ],
      "fx": "",
      "night": false,
