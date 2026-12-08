@@ -500,7 +500,10 @@ def overlay(frame, t, beats, draw):
     tw = u - s["lead"]
     total = beats[-1]["t"][1]
     hook = bool(s.get("end") and STORY.get("next", "PART 2?") and t > total - 1.5)
-    chs = [] if hook else _chunks(s["words"])
+    # gift take 8: the Studio take can cut to the next shot a moment early, which left "SLAYER / TOUGH." over the next
+    # character; a beat's caption and speaker label clear 0.2 s before its own cut
+    end_cut = (s["t"][1] - s["t"][0]) - 0.2
+    chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"])
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
@@ -524,7 +527,7 @@ def overlay(frame, t, beats, draw):
                        fill=col_talk if on else (255, 255, 255), stroke_width=10, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
-    if s.get("voice") in SPEAKER_COLORS and u < s["t"][1] - s["t"][0]:
+    if s.get("voice") in SPEAKER_COLORS and u < end_cut:
         f = draw.font(60)                                     # take 20: 44 px names were hard to read on a phone
         d.text((draw.SAFE_CX, CAP_Y - 104), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],
