@@ -505,12 +505,12 @@ def overlay(frame, t, beats, draw):
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
             f = draw.font(76)
             txt = [w[2].upper() for w in ch]
-            gap = d.textlength(" ", font=f) + 28   # the 10 px outline eats the space ("JUSTADMIT")
+            gap = d.textlength(" ", font=f) + 14   # the 10 px outline eats the space ("JUSTADMIT"); +28 read as a double gap
             widths = [d.textlength(x, font=f) for x in txt]
             total_w = sum(widths) + gap * (len(txt) - 1)
             if total_w > draw.SAFE_X1 - draw.SAFE_X0 - 20:                   # too wide: smaller font
                 f = draw.font(int(76 * (draw.SAFE_X1 - draw.SAFE_X0 - 20) / total_w))
-                gap = d.textlength(" ", font=f) + 28   # the 10 px outline eats the space ("JUSTADMIT")
+                gap = d.textlength(" ", font=f) + 14   # the 10 px outline eats the space ("JUSTADMIT"); +28 read as a double gap
                 widths = [d.textlength(x, font=f) for x in txt]
                 total_w = sum(widths) + gap * (len(txt) - 1)
             x = draw.SAFE_CX - total_w / 2

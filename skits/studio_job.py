@@ -12,7 +12,7 @@ import sys
 FOV = 40.0                  # vertical field of view of the Studio camera
 ASPECT = 9 / 16             # the recording is cropped to portrait
 K = 0.85                    # our renderer's studs -> Roblox studs (R15 is a bit shorter than our cast)
-SPREAD = 1.35               # R15 rigs are wider than our cast: spread them out so they don't overlap
+SPREAD = 1.15               # R15 rigs are wider than our cast: spread them out so they don't overlap
 
 
 def _cam(beat):
@@ -22,7 +22,7 @@ def _cam(beat):
     shop = beat.get("scene") == "shop"
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     if shop:   # take 6: Barry was small in the top third over empty counter; frame his head mid-screen, under captions
-        return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=5.8, push=beat.get("push", 0.35))
+        return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=6.3, push=beat.get("push", 0.35))
     close = fw < 7.5                 # close-ups: aim lower so the head isn't pushed to the bottom of the frame
     return cx, dict(dist=round(dist * 1.35, 2), height=4.0,
                     x=0.0, look_y=round(4.2 + (0.88 - floor) * 6 - (0.7 if close else 0), 2), push=beat.get("push", 0.35))

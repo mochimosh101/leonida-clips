@@ -93,7 +93,7 @@ local function prop(name)
 	elseif name == "book" then part(Vector3.new(0.8, 1.05, 0.25), C(190, 50, 60))
 	elseif name == "cup" then part(Vector3.new(0.7, 0.55, 0.55), C(255, 255, 255), nil, Enum.PartType.Cylinder, CFrame.Angles(0, 0, math.rad(90)))
 	elseif name == "key" then part(Vector3.new(0.12, 0.9, 0.1), C(240, 200, 60), Enum.Material.Metal); part(Vector3.new(0.5, 0.5, 0.1), C(240, 200, 60), Enum.Material.Metal, nil, CFrame.new(0, 0.6, 0))
-	elseif name == "coin" then part(Vector3.new(0.12, 1, 1), C(250, 200, 50), Enum.Material.Metal, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
+	elseif name == "coin" then part(Vector3.new(0.12, 0.75, 0.75), C(250, 200, 50), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
 	elseif name == "letter" then part(Vector3.new(1.1, 0.75, 0.04), C(250, 246, 232))
 	elseif name == "gift" then part(Vector3.new(0.9, 0.8, 0.9), C(80, 160, 240)); part(Vector3.new(0.2, 0.82, 0.92), C(250, 220, 70))
 	elseif name == "flashlight" then part(Vector3.new(0.3, 0.9, 0.3), C(60, 60, 70), Enum.Material.Metal); part(Vector3.new(0.4, 0.1, 0.4), C(255, 250, 200), Enum.Material.Neon, nil, CFrame.new(0, 0.5, 0))
@@ -144,11 +144,17 @@ local function beatAt(t)
 end
 local hidden, lastBeat = {}, nil
 local smallParts = {}
+local poles = {}         -- thin upright parts (posts, flag poles) anywhere in the place
 local storeModels = {}   -- Creator Store set dressing (trees, lamps, bushes, pines, rocks): judged by the model's box
 local avatars = workspace:FindFirstChild("Avatars")
 for _, p in ipairs(workspace:GetDescendants()) do
 	if p:IsA("Model") and p.Name:match("^Store") and p.Name ~= "StoreRegister" then
 		table.insert(storeModels, p)
+	elseif p:IsA("BasePart") and math.max(p.Size.X, p.Size.Z) < 1.2 and p.Size.Y > 2.5
+		and not (avatars and p:IsDescendantOf(avatars))
+		and not ((p:FindFirstAncestorWhichIsA("Model") or p).Name:match("^Store")) then
+		table.insert(poles, p)
+		if math.max(p.Size.X, p.Size.Z) < 4 then table.insert(smallParts, p) end
 	elseif p:IsA("BasePart") and p.Name ~= "Baseplate" and math.max(p.Size.X, p.Size.Z) < 4
 		and not (avatars and p:IsDescendantOf(avatars)) then
 		local m = p:FindFirstAncestorWhichIsA("Model")
@@ -227,7 +233,7 @@ conn = Run.RenderStepped:Connect(function()
 	local bright, tint, kick = 0, nil, Vector3.zero
 	local function n01(a) return (math.noise(a, 7.3) + 0.5) end
 	if fxn == "flicker" then
-		bright = (n01(t * 9) < 0.45) and -0.75 or 0
+		bright = (n01(t * 9) < 0.45) and -0.3 or 0.05   -- take 12: -0.75 dips read as black frames
 	elseif fxn == "blackout" then   -- dark, but the lead stays visible in a cold rim light (take 10: frames read as black)
 		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.35 or 0) or -0.22
 		tint = C(170, 190, 255)
@@ -298,6 +304,11 @@ conn = Run.RenderStepped:Connect(function()
 			return lp.Z > 0.6 and lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 4 + pad + lp.Z * 0.5
 		end
 		for _, p in ipairs(smallParts) do if inShot(p.Position, 0) then now[p] = true end end
+		-- take 12: a thin pole far behind the obby read as a stray black line in the sky; poles anywhere in view go
+		for _, p in ipairs(poles) do
+			local lp = base:PointToObjectSpace(p.Position)
+			if lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 6 + math.abs(d - lp.Z) * 0.45 then now[p] = true end
+		end
 		for _, m in ipairs(storeModels) do
 			local cf, size = m:GetBoundingBox()
 			if inShot(cf.Position, math.max(size.X, size.Z) / 2) then
