@@ -467,7 +467,7 @@ def _chunks(words, n=2):
     return out
 
 
-CAP_Y = 620
+CAP_Y = 1180   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
 def overlay(frame, t, beats, draw):
@@ -503,22 +503,22 @@ def overlay(frame, t, beats, draw):
     # gift take 8: the Studio take can cut to the next shot a moment early, which left "SLAYER / TOUGH." over the next
     # character; a beat's caption and speaker label clear 0.1 s before its own cut (0.2 left a caption-less frame)
     end_cut = (s["t"][1] - s["t"][0]) - 0.05
-    chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"])
+    chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"], n=1)
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
-            f = draw.font(76)
+            f = draw.font(96)
             txt = [w[2].upper() for w in ch]
             gap = d.textlength(" ", font=f) + 14   # the 10 px outline eats the space ("JUSTADMIT"); +28 read as a double gap
             widths = [d.textlength(x, font=f) for x in txt]
             total_w = sum(widths) + gap * (len(txt) - 1)
             if total_w > draw.SAFE_X1 - draw.SAFE_X0 - 20:                   # too wide: smaller font
-                f = draw.font(int(76 * (draw.SAFE_X1 - draw.SAFE_X0 - 20) / total_w))
+                f = draw.font(int(96 * (draw.SAFE_X1 - draw.SAFE_X0 - 20) / total_w))
                 gap = d.textlength(" ", font=f) + 14   # the 10 px outline eats the space ("JUSTADMIT"); +28 read as a double gap
                 widths = [d.textlength(x, font=f) for x in txt]
                 total_w = sum(widths) + gap * (len(txt) - 1)
             x = draw.SAFE_CX - total_w / 2
-            col_talk = SPEAKER_COLORS.get(s.get("voice"), (255, 222, 40))
+            col_talk = SPEAKER_COLORS.get(s.get("voice"), (255, 255, 255))   # narration: plain white words like the reference
             for (a0, a1, _), word, w in zip(ch, txt, widths):
                 on = a0 <= tw < a1 + 0.08
                 pop = 1.0 + (0.12 * max(0.0, 1 - (tw - a0) / 0.12) if on else 0)

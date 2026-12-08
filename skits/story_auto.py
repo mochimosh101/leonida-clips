@@ -127,6 +127,12 @@ FORMAT
   prop to two characters in one beat (a flashlight in every hand looks like a glitch). If the story centres on an
   object, choose one from this list so it is on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
   most beats.
+- ONE CLEVER IDEA (Mochi's reference, @onyxhim "if you lose he EATS you", 611k plays, 39 s): the whole part turns on
+  one smart loophole in the town's rule (the hero props a mirror in front of a monster that never loses a staring
+  contest, so it stares at itself forever), then a short time jump showing the funny aftermath (pigeons on its head,
+  Christmas lights on it), and a quotable last line that flips the rule ("It still hasn't lost a game. It's just
+  been winning this one for three years."). Short lines, about 6-9 words each, every line its own picture: a face, a
+  prop, a reaction, the crowd. Show the key prop big and early.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
