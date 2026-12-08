@@ -1,8 +1,8 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-06T19:30:17Z",
-      "videos_scored": 62,
+      "updated": "2026-12-08T00:48:20Z",
+      "videos_scored": 64,
       "weights": {
         "caption_style": {
           "A": 0.333,
@@ -60,40 +60,40 @@
         },
         "title_style": {
           "count": 15,
-          "utility": 10
+          "utility": 12
         },
         "look": {
-          "clean": 11,
-          "sticker": 14
+          "clean": 12,
+          "sticker": 15
         }
       },
       "lessons": []
     },
     "es": {
-      "updated": "2026-12-06T19:30:18Z",
-      "videos_scored": 61,
+      "updated": "2026-12-08T00:48:20Z",
+      "videos_scored": 67,
       "weights": {
         "caption_style": {
-          "A": 0.519,
-          "B": 0.126,
-          "C": 0.355
+          "A": 0.547,
+          "B": 0.146,
+          "C": 0.308
         },
         "hook_style": {
-          "H1": 0.161,
-          "H2": 0.251,
-          "H3": 0.243,
-          "H4": 0.044,
-          "H5": 0.044,
-          "H6": 0.213,
-          "H7": 0.044
+          "H1": 0.145,
+          "H2": 0.287,
+          "H3": 0.187,
+          "H4": 0.046,
+          "H5": 0.046,
+          "H6": 0.243,
+          "H7": 0.046
         },
         "verdict_style": {
-          "V1": 0.086,
-          "V2": 0.094,
-          "V3": 0.145,
-          "V4": 0.197,
-          "V5": 0.35,
-          "V6": 0.128
+          "V1": 0.092,
+          "V2": 0.102,
+          "V3": 0.159,
+          "V4": 0.176,
+          "V5": 0.39,
+          "V6": 0.082
         },
         "title_style": {
           "count": 0.5,
@@ -106,14 +106,14 @@
       },
       "tested": {
         "caption_style": {
-          "A": 31,
+          "A": 33,
           "B": 9,
-          "C": 21
+          "C": 25
         },
         "hook_style": {
-          "H1": 21,
+          "H1": 23,
           "H2": 4,
-          "H3": 25,
+          "H3": 29,
           "H4": 1,
           "H5": 1,
           "H6": 8,
@@ -123,9 +123,9 @@
           "V1": 8,
           "V2": 3,
           "V3": 17,
-          "V4": 23,
+          "V4": 25,
           "V5": 1,
-          "V6": 9
+          "V6": 13
         },
         "title_style": {
           "count": 0,
@@ -137,38 +137,38 @@
         }
       },
       "lessons": [
-        "Prioritize IlloJuan and Staryuuki clips; deprioritize AuronPlay, DjMaRiiO, Roier and Juansguarnizo unless the stake is huge.",
-        "Hook must name a concrete stake: money amount, a vault, a stolen car, the boss's truck. Avoid pure-vibe hooks like posing NPCs or music.",
-        "Winning hooks set up a tension or question ('¿Romance o negocio?', '¿Qué podría salir mal?'); losing hooks just describe action sequentially.",
-        "Prefer V4 predictions tied to a consequence for someone (insurance, appraisal, checkpoint retries); use V3 advice only when it echoes the hook's stake.",
-        "Use caption style A by default; avoid B. Schedule at 10 AM, 7 AM or 6 PM PT; avoid 12 PM."
+        "Hook must name the streamer plus a concrete stake or object at risk (coche abierto, bóveda, 10 mil pavos); avoid vague scenery hooks like posing NPCs or flights.",
+        "Prefer verdicts V4 (Predicción) and V3 (Consejo de Rico) with a funny, specific consequence; drop V6 'Opinión impopular' contrarian takes, which underperform.",
+        "Favor hooks H3, H6 and H2 that set up a tiny situation with tension ('¿Qué podría salir mal?', '¿Romance o negocio?'); avoid trivia/reference hooks.",
+        "Prioritize IlloJuan, Staryuuki and TheGrefg clips; deprioritize AuronPlay and DjMaRiiO; use caption style A by default.",
+        "Titles: 'Streamer y [objeto/persona concreta] en GTA 6' focused on a heist, theft or awkward encounter, not plain driving or racing."
       ]
     },
     "roblox": {
-      "updated": "2026-12-06T19:30:27Z",
-      "videos_scored": 7,
+      "updated": "2026-12-08T00:48:29Z",
+      "videos_scored": 10,
       "weights": {
         "caption_style": {
-          "A": 0.369,
-          "B": 0.206,
-          "C": 0.424
+          "A": 0.342,
+          "B": 0.201,
+          "C": 0.456
         },
         "hook_style": {
-          "H1": 0.167,
+          "H1": 0.164,
           "H2": 0.15,
-          "H3": 0.171,
+          "H3": 0.174,
           "H4": 0.15,
           "H5": 0.136,
           "H6": 0.077,
           "H7": 0.15
         },
         "verdict_style": {
-          "V1": 0.175,
-          "V2": 0.111,
-          "V3": 0.179,
-          "V4": 0.185,
-          "V5": 0.175,
-          "V6": 0.175
+          "V1": 0.172,
+          "V2": 0.118,
+          "V3": 0.184,
+          "V4": 0.182,
+          "V5": 0.172,
+          "V6": 0.172
         },
         "title_style": {
           "count": 0.5,
@@ -181,14 +181,14 @@
       },
       "tested": {
         "caption_style": {
-          "A": 4,
+          "A": 6,
           "B": 2,
-          "C": 1
+          "C": 2
         },
         "hook_style": {
-          "H1": 2,
+          "H1": 3,
           "H2": 0,
-          "H3": 3,
+          "H3": 5,
           "H4": 0,
           "H5": 1,
           "H6": 1,
@@ -196,8 +196,8 @@
         },
         "verdict_style": {
           "V1": 1,
-          "V2": 2,
-          "V3": 2,
+          "V2": 3,
+          "V3": 4,
           "V4": 2,
           "V5": 0,
           "V6": 0
@@ -212,11 +212,11 @@
         }
       },
       "lessons": [
-        "Name the streamer first, then a clear conflict or reversal in hook two (e.g. 'nailed it. Then the scoreboard disagreed.').",
-        "Prefer CaseOh and KreekCraft clips; avoid xQc and podcast or debate clips, which flopped at 0.16x typical.",
-        "Titles should name the streamer, a concrete action or stake, and the game (e.g. 'Make That Sound'); avoid vague topics like 'Gets Grilled on a Podcast'.",
-        "Favour prediction (V4) or game-tip (V3) verdicts tied to the clip's exact moment; use fewer generic brick-rating verdicts with 'In 2009' nostalgia.",
-        "Avoid flat hooks ending in 'Bold.' or 'Bold choice.'; end the hook on an open question or an unresolved conflict instead."
+        "Use the H3 two-beat hook: name the streamer and the action, then 'Then...' with a twist (scoreboard disagreed, met her friend, came through the vent).",
+        "Keep hooks to one concrete event with a clear reversal; avoid process setups like pace notes or 'judges were unmoved' that lack a surprise.",
+        "Avoid ending hooks with dismissive one-word tags like 'Bold.' or 'Bold choice.' Both such hooks were bottom performers.",
+        "Prefer Tip (V3) or Prediction (V4) verdicts over plain brick ratings (V2), which averaged 0.78; tie tips to the exact moment shown.",
+        "Titles should state a loss or twist ('Gets Robbed', 'Opens the Wrong Closet', 'Regrets'), not neutral labels like 'Gets Grilled' or 'Gets Judged'."
       ]
     }
   }
