@@ -36,7 +36,7 @@ HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 
 CAPTION_FLOOR = 0.24 # head tops a quarter down: take 14 at 0.15 left two-shots in the top third over empty floor
 
 
-SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
+SIDE_SAFE = 0.8   # faces stay inside the middle 80% of the half-width (the like/comment column is on the right)
 
 
 def _side_safe(cam, chars):
@@ -161,6 +161,14 @@ def job(beats, speed=1 / 3):
                               action=c.get("action", ""), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
         _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
         seen.add(b["scene"])
+        if len(chars) == 2 and abs(chars[0]["z"] - chars[1]["z"]) < 2.5 and b["scene"] != "shop":
+            # takes 13-15: side by side, two R15 bodies 3.4 studs apart forced a 24-stud wide shot over empty floor;
+            # stage them in depth instead (the listener a step behind and closer to centre), like an over-the-shoulder
+            spk = next((c for c in chars if c["words"]), chars[0])
+            other = chars[1] if chars[0] is spk else chars[0]
+            left, right = sorted(chars, key=lambda c: c["x"])
+            left["x"], right["x"] = -1.25, 1.25
+            other["z"] = round(min(other["z"], spk["z"]) - 2.8, 2)
         _min_gap(chars)
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)
