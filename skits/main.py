@@ -545,7 +545,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               nod=round(-env_v * 4, 1) if speaking else 0, hold=held))
         from skits.story import WORLDS as _WORLDS, STUDIO_CHARS as _SC, AVATARS as _AV, CINE as _CINE
         _w = {"world": _WORLDS[ep["scene"]]} if ep["scene"] in _WORLDS else {}
-        states.append(dict(scene=ep["scene"], **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
+        states.append(dict(scene=ep["scene"], hide_sign=True, **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
                            cam_x_st=round(cam_st + 0.04 * np.sin(tt * 0.7), 3),
                            sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
