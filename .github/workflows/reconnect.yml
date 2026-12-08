@@ -21,6 +21,9 @@ on:
       key_id:
         description: "Repo secrets public key id"
         default: ""
+      client_from:
+        description: "Borrow another channel's OAuth client (e.g. ES); blank = the channel's own"
+        default: ""
       redirect:
         description: "Redirect used in the consent link (blank = http://127.0.0.1:8798/callback)"
         default: ""
@@ -67,6 +70,7 @@ jobs:
           PUBKEY: ${{ inputs.pubkey }}
           KEY_ID: ${{ inputs.key_id }}
           REDIRECT: ${{ inputs.redirect }}
+          CLIENT_FROM: ${{ inputs.client_from }}
         run: |
           echo "::add-mask::$CODE"
           python scripts/reconnect_token.py "${{ inputs.step }}" /tmp/out.json
