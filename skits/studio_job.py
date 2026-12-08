@@ -123,6 +123,19 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
             cam["push"] = 0.2
 
 
+MIN_GAP = 2.9   # gift take: R15 bodies with held props bunched up and a held card clipped into a neighbour's head
+
+
+def _min_gap(chars):
+    """Push neighbours apart (left to right) so no two people standing at a similar depth are closer than MIN_GAP."""
+    order = sorted(chars, key=lambda c: c["x"])
+    for a, b in zip(order, order[1:]):
+        if abs(a["z"] - b["z"]) < 2.5 and b["x"] - a["x"] < MIN_GAP:
+            shift = MIN_GAP - (b["x"] - a["x"])
+            for c in order[order.index(b):]:
+                c["x"] = round(c["x"] + shift, 2)
+
+
 def job(beats, speed=1 / 3):
     out = []
     prev, run, dialog, seen, visits = None, 0, 0, set(), {}
@@ -148,6 +161,7 @@ def job(beats, speed=1 / 3):
                               action=c.get("action", ""), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
         _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
         seen.add(b["scene"])
+        _min_gap(chars)
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
