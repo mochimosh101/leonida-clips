@@ -170,6 +170,8 @@ def job(beats, speed=1 / 3):
             # take 16: x +-1.25 with a 2.8 step overlapped them on camera (arm through a side, box into a hand)
             left["x"], right["x"] = -1.9, 1.9
             other["z"] = round(min(other["z"], spk["z"]) - 2.0, 2)
+            if other["action"] in ("cheer", "jump", "dance"):   # take 17: both "crouched oddly" in the handoff two-shot
+                other["action"] = ""
         _min_gap(chars)
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)
@@ -208,7 +210,9 @@ def _split_shot(shot, b):
     if len(chars) == 2 and speaker and not b.get("twist"):
         # listener reaction on even lines, speaker close-up otherwise
         pick = next(c for c in chars if c is not speaker) if int(t0 * 10) % 2 == 0 else speaker
-    c2 = dict(pick, x=0.0, z=0.0, action="",
+    # take 17: Barry's close-up at z 0 put him in front of the counter (and in its glare); keep him behind it
+    keep_z = b["scene"] == "shop" and pick["id"] == "barry"
+    c2 = dict(pick, x=0.0, z=(pick["z"] if keep_z else 0.0), action="",
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
     cam["dist"] = round(max(11.0, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props at the edge
