@@ -80,7 +80,7 @@
      "twist": false
     },
     {
-     "say": "Mia's box? A magic wand.",
+     "say": "Mia's box? A spell book.",
      "voice": "narrator",
      "mood": "excited",
      "setup": "street_two",
@@ -98,7 +98,7 @@
       "cheer"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
      "fx": "sparkle",
@@ -202,7 +202,7 @@
      "twist": false
     },
     {
-     "say": "Empty boxes are rare, Kevin. They're the ones you fill yourself.",
+     "say": "Empty boxes are rare, Kevin. They're the ones you get to fill.",
      "voice": "barry",
      "mood": "calm",
      "setup": "shop_barry_closeup",
@@ -246,7 +246,7 @@
      "twist": false
     },
     {
-     "say": "A book. Asleep by page two.",
+     "say": "A pizza. He eats it. Still no power.",
      "voice": "narrator",
      "mood": "funny",
      "setup": "bedroom_solo",
@@ -261,14 +261,14 @@
       "facepalm"
      ],
      "holds": [
-      "book"
+      "pizza"
      ],
      "fx": "",
      "night": false,
      "twist": false
     },
     {
-     "say": "A ball. It hits Slayer. Kevin runs.",
+     "say": "A ball. It bounces off Slayer's head. Kevin runs.",
      "voice": "narrator",
      "mood": "funny",
      "setup": "street_two",
@@ -286,15 +286,15 @@
       "shake"
      ],
      "holds": [
-      "ball",
-      ""
+      "",
+      "ball"
      ],
      "fx": "shake",
      "night": false,
      "twist": false
     },
     {
-     "say": "Then Kevin finds Mia alone. Her wand just stopped working.",
+     "say": "Then Kevin finds Mia alone. Her spell book just went blank.",
      "voice": "narrator",
      "mood": "sad",
      "setup": "street_two",
@@ -312,7 +312,7 @@
       "walk_in"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
      "fx": "glitch",
@@ -338,7 +338,7 @@
       "think"
      ],
      "holds": [
-      "wand",
+      "book",
       ""
      ],
      "fx": "",
@@ -387,10 +387,10 @@
       "show"
      ],
      "holds": [
-      "letter"
+      "gift"
      ],
      "fx": "",
-     "night": false,
+     "night": true,
      "twist": false
     },
     {
@@ -412,7 +412,7 @@
       "gift"
      ],
      "fx": "sparkle",
-     "night": false,
+     "night": true,
      "twist": true
     },
     {
