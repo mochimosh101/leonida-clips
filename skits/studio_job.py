@@ -64,6 +64,15 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
     - mood picks the angle: low and pushing in for shock, anger and tension; high and still for sad or whispered lines.
     """
     mood = b.get("mood", "")
+    # take 24: "cut-ins for key beats" - whoever shows, checks or reads their prop gets a close insert of it
+    holder = next((c for c in chars if c.get("hold") and (c.get("action") in ("look_phone", "check_time")
+                                                         or (c.get("action") == "show" and b.get("fx")))), None)
+    if holder and b["t"][0] >= 0.5:
+        chars[:] = [holder]
+        holder["x"] = 0.0
+        cam["dist"] = round(min(cam["dist"], 22.0) * 0.5, 2)
+        cam["push"] = 0.6
+        return
     if b["t"][0] < 0.5:   # take 18: the hook frame must be a bright medium shot of the hero, not a wide
         cam["dist"] = round(cam["dist"] * 0.8, 2)
         cam["push"] = 0.5
