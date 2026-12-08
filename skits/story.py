@@ -502,7 +502,7 @@ def overlay(frame, t, beats, draw):
     hook = bool(s.get("end") and STORY.get("next", "PART 2?") and t > total - 1.5)
     # gift take 8: the Studio take can cut to the next shot a moment early, which left "SLAYER / TOUGH." over the next
     # character; a beat's caption and speaker label clear 0.1 s before its own cut (0.2 left a caption-less frame)
-    end_cut = (s["t"][1] - s["t"][0]) - 0.1
+    end_cut = (s["t"][1] - s["t"][0]) - 0.05
     chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"])
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99

@@ -296,7 +296,7 @@ conn = Run.RenderStepped:Connect(function()
 	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
 	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or 14.5
-	L.ExposureCompensation = b.night and 0.2 or 0                      -- take 17: night faces read murky
+	L.ExposureCompensation = b.night and 0.2 or (b.scene == "spawn" and -0.45 or 0)   -- gift takes 4-11: the pale storefront blew out
 	L.OutdoorAmbient = b.night and C(150, 155, 180) or C(140, 140, 145)
 	stageFx(b, base, fxn)
 	-- take 23: at night the lead melts into the dark set; a soft key light just in front of them separates them
