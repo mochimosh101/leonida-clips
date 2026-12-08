@@ -23,7 +23,7 @@ def _cam(beat):
     # take 13: a customer alone in the shop got Barry's high counter camera and sat at the bottom of the frame
     shop = beat.get("scene") == "shop" and "barry" in beat.get("cast", {})
     if len(beat.get("cast", {})) > 1:   # take 13: two-shots still filled the width; faces ran into the side UI
-        dist *= 1.1   # take 19: 1.25 left two people small at the bottom of wide sets
+        dist *= 0.85  # takes 19-22: wider left two people small with clutter at the edges
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     if shop:   # take 6: Barry was small in the top third over empty counter; frame his head mid-screen, under captions
         return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=6.3, push=beat.get("push", 0.35))
