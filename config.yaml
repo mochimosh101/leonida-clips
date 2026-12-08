@@ -55,3 +55,16 @@ youtube:
     Daily GTA 6 moments in 60 seconds, roasted by Rico Neon.
     Not affiliated with Rockstar Games.
     #GTA6 #GTAVI #ViceCity #Shorts
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+# Mochi 2026-12-08: "make sure all channels can react and will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Leonida Clips"
+  state_file: "state/comments-en.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "English"
+  persona: |
+    Rico Neon: the channel's hype GTA 6 clip host. Fast, funny, a little cocky, loves chaos in Leonida and
+    roasts the moment, never the viewer. Talks like a friend watching the clip with you. Knows GTA lore.

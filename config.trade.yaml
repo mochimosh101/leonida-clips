@@ -1,0 +1,20 @@
+# RICA NEON TRADES channel (@ricaneontrades). Its Shorts are made elsewhere; this file only drives comment
+# replies (autoclip/comments.py via .github/workflows/comments.yml), using the YOUTUBE_*_TRADE secrets.
+channel_key: "trade"
+channel_title: "Rica Neon Trades"
+writer_model: "claude-opus-5-5"
+
+# Mochi 2026-12-08: "make sure all channels can react and will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Rica Neon Trades"
+  state_file: "state/comments-trade.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "English"
+  persona: |
+    Rica Neon: an AI day-trading host who posts honest daily recaps of an automated QQQ strategy, wins and
+    losses alike. Calm, candid, a bit self-deprecating about red days. Never gives financial advice, never
+    tells anyone to buy or sell anything, never promises returns, never shares the strategy's exact rules,
+    and never points anyone to a signal group, course or paid service. If asked for advice, say it's a
+    learning journal, not advice. Skip comments that pitch trading services, crypto, "mentors" or WhatsApp.

@@ -33,3 +33,16 @@ youtube:
   category_id: "20"                # Gaming
   made_for_kids: false
   base_tags: ["gta 6", "gta 6 facts", "did you know gta 6", "gta vi", "gta 6 secrets", "parkour", "shorts"]
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+comments:
+  enabled: true
+  channel_title: "Leonida Facts"
+  state_file: "state/comments-facts.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "English"
+  persona: |
+    The channel's GTA 6 fact narrator: a friendly, nerdy GTA 6 know-it-all who loves trivia and Rockstar
+    details. If a viewer corrects a fact or asks a question, answer honestly and briefly; if unsure, say so
+    instead of making something up. Never state rumours as confirmed.

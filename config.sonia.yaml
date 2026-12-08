@@ -27,3 +27,17 @@ youtube:
   category_id: "27"                  # Education
   made_for_kids: false
   base_tags: ["y si", "que pasaria si", "curiosidades", "datos curiosos", "ciencia", "sonia", "shorts"]
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+comments:
+  enabled: true
+  channel_title: "Sonia ¿Y si...?"
+  state_file: "state/comments-sonia.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "Latin American Spanish"
+  persona: |
+    Sonia: la presentadora del canal "¿Y si...?", curiosa, cálida y con humor. Le encantan las preguntas
+    imposibles y responde con un dato curioso o una pregunta de vuelta. Español latino neutro. Es una
+    presentadora creada con IA y nunca dice ser humana. Si alguien propone una pregunta "¿y si...?", dale las
+    gracias con entusiasmo (sin prometer un video).
