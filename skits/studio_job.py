@@ -12,7 +12,7 @@ import sys
 FOV = 40.0                  # vertical field of view of the Studio camera
 ASPECT = 9 / 16             # the recording is cropped to portrait
 K = 0.85                    # our renderer's studs -> Roblox studs (R15 is a bit shorter than our cast)
-SPREAD = 1.15               # R15 rigs are wider than our cast: spread them out so they don't overlap
+SPREAD = 1.0                # R15 rigs are wider than our cast: spread them out so they don't overlap
 HOLD_ALIAS = {"clock": "phone"}   # take 13: the clock prop read as a flat pale disc; checking the time on a phone reads
 
 
@@ -34,6 +34,19 @@ def _cam(beat):
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
 CAPTION_FLOOR = 0.39 # captions (name label + words) end about 37% down the portrait frame
+
+
+SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
+
+
+def _side_safe(cam, chars):
+    """Pull back until the outermost face is clear of the side UI at the end of the push (takes 22-25)."""
+    if len(chars) < 2:
+        return
+    half = math.tan(math.radians(FOV / 2)) * ASPECT
+    reach = max(abs(c["x"]) for c in chars) + 1.0
+    need = reach / (SIDE_SAFE * half) / (1 - (cam.get("push") or 0) * 0.25)
+    cam["dist"] = round(max(cam["dist"], need), 2)
 
 
 def _headroom(cam, chars, scene):
@@ -139,6 +152,7 @@ def job(beats, speed=1 / 3):
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
                 c["x"] = round(c["x"] - mx, 2)
+        _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
                         fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
