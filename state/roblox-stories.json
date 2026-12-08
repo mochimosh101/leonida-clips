@@ -75,23 +75,19 @@
      "say": "Mia's box? A spell book.",
      "voice": "narrator",
      "mood": "excited",
-     "setup": "street_two",
+     "setup": "street_solo",
      "chars": [
-      "mia",
-      "kevin"
+      "mia"
      ],
      "exprs": [
-      "happy",
       "happy"
      ],
-     "action": "cheer",
+     "action": "show",
      "actions": [
-      "cheer",
-      "cheer"
+      "show"
      ],
      "holds": [
-      "book",
-      ""
+      "book"
      ],
      "fx": "sparkle",
      "night": false,
