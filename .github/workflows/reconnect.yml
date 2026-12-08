@@ -1,0 +1,81 @@
+name: Reconnect a YouTube channel (comment permission)
+
+# Mochi 2026-12-08: "Can you not do this YouTube resignin without me?" Claude runs the sign-in in the
+# clipping VM's browser; this workflow holds each channel's own OAuth client, trades the consent code
+# for a refresh token and seals it so only GitHub can read it (see scripts/reconnect_token.py).
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "info or exchange"
+        default: "info"
+      suffix:
+        description: "MAIN, ES, FACTS, SONIA, TRADE, ANGEL or ROBLOX"
+        default: ""
+      code:
+        description: "Google consent code (single use, expires in minutes)"
+        default: ""
+      pubkey:
+        description: "Repo secrets public key (base64)"
+        default: ""
+      key_id:
+        description: "Repo secrets public key id"
+        default: ""
+      redirect:
+        description: "Redirect used in the consent link (blank = http://127.0.0.1:8798/callback)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reconnect
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pynacl
+      - name: Run
+        env:
+          CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          TOK: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CID_ES: ${{ secrets.YOUTUBE_CLIENT_ID_ES }}
+          CSEC_ES: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES }}
+          TOK_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          CID_FACTS: ${{ secrets.YOUTUBE_CLIENT_ID_FACTS }}
+          CSEC_FACTS: ${{ secrets.YOUTUBE_CLIENT_SECRET_FACTS }}
+          TOK_FACTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FACTS }}
+          CID_SONIA: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA }}
+          CSEC_SONIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA }}
+          TOK_SONIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+          CID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
+          CSEC_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
+          TOK_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          CID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          CSEC_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+          TOK_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          CID_ANGEL: ${{ secrets.YOUTUBE_CLIENT_ID_ANGEL }}
+          CSEC_ANGEL: ${{ secrets.YOUTUBE_CLIENT_SECRET_ANGEL }}
+          TOK_ANGEL: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ANGEL }}
+          SFX: ${{ inputs.suffix }}
+          CODE: ${{ inputs.code }}
+          PUBKEY: ${{ inputs.pubkey }}
+          KEY_ID: ${{ inputs.key_id }}
+          REDIRECT: ${{ inputs.redirect }}
+        run: |
+          echo "::add-mask::$CODE"
+          python scripts/reconnect_token.py "${{ inputs.step }}" /tmp/out.json
+      - name: Publish the result to branch reconnect-out (sealed value only)
+        run: |
+          name="${{ inputs.step }}-${{ inputs.suffix || 'all' }}.json"
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          git fetch -q origin reconnect-out && git checkout -q -B reconnect-out origin/reconnect-out || git checkout -q --orphan reconnect-out
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          cp /tmp/out.json "$name"
+          git add "$name" && git commit -qm "reconnect $name [skip ci]" && git push -q origin reconnect-out
