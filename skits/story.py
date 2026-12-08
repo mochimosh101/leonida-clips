@@ -523,8 +523,13 @@ def overlay(frame, t, beats, draw):
                 on = a0 <= tw < a1 + 0.08
                 pop = 1.0 + (0.12 * max(0.0, 1 - (tw - a0) / 0.12) if on else 0)
                 ff = f if pop <= 1.0 else draw.font(int(f.size * pop))
+                # take 16: a hoodie drawstring "crossed the caption": a soft drop shadow lifts the word off busy clothes
+                sh = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+                ImageDraw.Draw(sh).text((x + w / 2 + 5, CAP_Y + 8), word, font=ff, anchor="mm",
+                                        fill=(0, 0, 0, 150), stroke_width=14, stroke_fill=(0, 0, 0, 150))
+                frame.alpha_composite(sh)
                 d.text((x + w / 2, CAP_Y), word, font=ff, anchor="mm",
-                       fill=col_talk if on else (255, 255, 255), stroke_width=10, stroke_fill=(10, 10, 16))
+                       fill=col_talk if on else (255, 255, 255), stroke_width=12, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
     if s.get("voice") in SPEAKER_COLORS and u < end_cut:
