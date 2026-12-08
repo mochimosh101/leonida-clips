@@ -1,6 +1,469 @@
 {
  "queue": [
   {
+   "story": "202612081710-gift",
+   "part": 1,
+   "parts": 1,
+   "title": "In THIS town, a box shows who you'll become. Kevin's was empty 🎁",
+   "description": "Every kid in town gets a box that shows their future. Kevin's is empty, until he finds out what empty boxes are for.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday",
+    "gift box",
+    "underdog",
+    "friendship",
+    "barry",
+    "kevin2013",
+    "xX_SLAYER_Xx",
+    "MiaTradez",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, on your tenth birthday, a box shows who you'll become.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "happy"
+     ],
+     "action": "cheer",
+     "actions": [
+      "cheer",
+      "dance",
+      "wave"
+     ],
+     "holds": [
+      "gift",
+      "gift",
+      "gift"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's box? A golden trophy. Of course.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia's box? A magic wand.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Kevin opens his.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's empty.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "shake",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Empty box, empty future, bro. Tough.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry. Did the box break? Is there something wrong with me?",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Empty boxes are rare, Kevin. They're the ones you fill yourself.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin tries. A sword. He drops it on his foot.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A book. Asleep by page two.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A ball. It hits Slayer. Kevin runs.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "shake"
+     ],
+     "holds": [
+      "ball",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Kevin finds Mia alone. Her wand just stopped working.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "walk_in"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "glitch",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone's going to laugh at me now.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I know that feeling. Sit with me. We'll be nobodies together.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave",
+      "nod"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Kevin writes one word on a letter and drops it in his box. Friend.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The box starts to glow.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Told you. The empty ones are the best ones.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Across town, Slayer opens his box again. It's empty.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "restaged": true,
+   "restaged_fx": true
+  },
+  {
    "story": "202612072043-1",
    "part": 2,
    "parts": 3,
