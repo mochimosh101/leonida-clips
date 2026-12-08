@@ -51,9 +51,43 @@ def _headroom(cam, chars, scene):
     cam["look_y"] = round(need, 2)
 
 
+BUSY = {"walk_in", "walk_out", "run", "jump", "fall", "spin", "dance", "point", "show"}
+
+
+def _film_shot(b, cam, chars, run, dialog, first=False):
+    """Shot grammar instead of one camera per scene (Mochi 2026-12-08: "make studio better", not AI slop).
+
+    - a new scene opens on a wide establishing shot that pushes in (narration only);
+    - in a two-person exchange every second line cuts to a single on the speaker (shot / reverse shot), unless the
+      other person is doing something we need to see;
+    - mood picks the angle: low and pushing in for shock, anger and tension; high and still for sad or whispered lines.
+    """
+    mood = b.get("mood", "")
+    if first and not b.get("voice") and b["scene"] != "shop":   # only the first time the story visits a place
+        cam["dist"] = round(cam["dist"] * (1.5 if len(chars) < 2 else 1.3), 2)
+        cam["height"] = round(cam["height"] + 2.5, 2)
+        cam["push"] = 0.7
+        return
+    if dialog and dialog % 2 == 0 and len(chars) == 2:
+        speaker = next((c for c in chars if c["id"] == b.get("voice")), None)
+        other = next((c for c in chars if c is not speaker), None)
+        if speaker and other and other.get("action", "") not in BUSY:
+            chars[:] = [speaker]
+            speaker["x"] = 0.0
+            cam["dist"] = round(cam["dist"] * 0.55, 2)
+            cam["push"] = 0.4
+    if len(chars) == 1 and b["scene"] != "shop":
+        if mood in ("shocked", "angry", "tense"):
+            cam["height"] = 2.4
+            cam["push"] = max(cam.get("push") or 0, 0.8)
+        elif mood in ("sad", "whisper"):
+            cam["height"] = round(cam["height"] + 2.5, 2)
+            cam["push"] = 0.2
+
+
 def job(beats, speed=1 / 3):
     out = []
-    prev, run = None, 0
+    prev, run, dialog, seen = None, 0, 0, set()
     for b in beats:
         cx, cam = _cam(b)
         # vary the angle when a scene repeats (take 6: "identical framing, repetitive"): orbit left/right of centre
@@ -62,6 +96,7 @@ def job(beats, speed=1 / 3):
         # variety by distance and height only: a sideways orbit pushed people to the frame edges and behind each other
         cam["dist"] = round(cam["dist"] * (1.0, 0.86, 1.1, 0.92, 1.04)[run % 5], 2)
         cam["height"] = round(cam["height"] + (0.0, 0.5, -0.4, 0.8, 0.2)[run % 5], 2)
+        dialog = dialog + 1 if b.get("voice") and len(b["cast"]) == 2 else dialog   # alternates across the story
         shop = b["scene"] == "shop"
         chars = []
         for cid, c in b["cast"].items():
@@ -72,6 +107,8 @@ def job(beats, speed=1 / 3):
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
                               action=c.get("action", ""), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
+        _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
+        seen.add(b["scene"])
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
