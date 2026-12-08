@@ -123,7 +123,7 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
             cam["push"] = 0.2
 
 
-MIN_GAP = 2.9   # gift take: R15 bodies with held props bunched up and a held card clipped into a neighbour's head
+MIN_GAP = 3.4   # gift take: R15 bodies with held props bunched up and a held card clipped into a neighbour's head
 
 
 def _min_gap(chars):
