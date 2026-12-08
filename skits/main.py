@@ -29,6 +29,7 @@ CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
 SCENES = ["shop", "obby", "spawn", "trade"]
+PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "photo", "burger", "balloon", "camera", "money"]
 LAST_RENDER: dict = {}
 
 
@@ -38,6 +39,8 @@ class Line(BaseModel):
     expr: str = Field(description="neutral | happy | angry | sad | shocked | smug")
     action: str = Field(default="", description="'' or jump | fall | shake | dance | wave | facepalm | spin | "
                                                 "walk_in (enters now) | walk_out (leaves after the line)")
+    hold: str = Field(default="", description="object this speaker holds from this line on ('' keeps what they had; "
+                                              "'none' empties the hand). One of the PROPS list")
 
 
 class Episode(BaseModel):
@@ -94,6 +97,10 @@ Comedy rules:
 - Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
   walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
+- SHOW THE SUBJECT (Mochi 2026-12-08: "they don't even show the subject like a cake or photo"). If the joke is
+  about an object, someone HOLDS it on screen from their first line about it: set "hold" on that line. Props:
+  phone, egg, clock, sword, book, cup, key, coin, letter, gift, flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money. Pick the episode's object from this list (write the cake joke, not a vase joke), and
+  hand it over by giving it to the other character's next line.
 - Running gags across episodes (callbacks to earlier parts) make it a series. Keep continuity with the
   episode list given.
 - Clean humour for teens and adults: no swearing, no slurs, nothing sexual, no bullying a real person, no real
@@ -140,6 +147,7 @@ def write_batch(cfg, state) -> list[dict]:
         for l in d["lines"]:
             l["expr"] = l["expr"] if l["expr"] in EXPRS else "neutral"
             l["action"] = l["action"] if l["action"] in ACTIONS else ""
+            l["hold"] = l.get("hold", "") if l.get("hold", "") in PROPS + ["none"] else ""
         if 4 <= len(d["lines"]) <= 12:
             out.append(d)
     return out
@@ -266,10 +274,12 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
         mp3 = os.path.join(work, f"l{i}.mp3")
         words = speak(l["text"], mp3, voices[l["who"]])
         d = probe(mp3)
+        if words:   # Mochi 2026-12-08: "the pauses are too slow" - Edge pads every line with trailing silence
+            d = min(d, words[-1][1] + 0.12)
         start = t + (0.5 if l["action"] == "walk_in" else 0)
         timeline.append(dict(start=start, dur=d, words=words, env=anim.envelope(mp3), mp3=mp3, idx=i,
                              last=i == len(ep["lines"]) - 1, **l))
-        t = start + d + (0.9 if l["action"] in ("fall", "jump", "walk_out") else 0.3)
+        t = start + d + (0.55 if l["action"] in ("fall", "jump", "walk_out") else 0.12)
     total = t + 0.8
 
     # who is on stage when: enter on walk_in, leave after walk_out / fall
@@ -326,6 +336,10 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
         for c in here:
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
             last = mine[-1] if mine else None
+            held = ""
+            for ln in mine:   # a prop stays in hand until the character takes another or drops it ("none")
+                if ln.get("hold"):
+                    held = "" if ln["hold"] == "none" else ln["hold"]
             speaking = cur is not None and cur["who"] == c
             env_v, mouth, beat = 0.0, 0, 0
             if speaking:
@@ -519,7 +533,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
                               head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
-                              nod=round(-env_v * 4, 1) if speaking else 0))
+                              nod=round(-env_v * 4, 1) if speaking else 0, hold=held))
         from skits.story import WORLDS as _WORLDS, STUDIO_CHARS as _SC, AVATARS as _AV, CINE as _CINE
         _w = {"world": _WORLDS[ep["scene"]]} if ep["scene"] in _WORLDS else {}
         states.append(dict(scene=ep["scene"], **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
