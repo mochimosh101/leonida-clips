@@ -259,7 +259,7 @@ conn = Run.RenderStepped:Connect(function()
 		local x, z = c.x, c.z
 		local act = c.action or ""
 		if act == "walk_in" then x = x + math.max(0, 1 - u / 0.7) * 10 end
-		if act == "walk_out" then x = x + math.max(0, (u - 0.2) / 0.7) * 10 end
+		if act == "walk_out" then x = x + math.max(0, (u - (b.t1 - b.t0 - 0.7)) / 0.7) * 10 end   -- leaves at the end of the beat
 		local turn = math.rad(c.turn or 0)
 		if act == "spin" and u < 0.6 then turn = turn + u / 0.6 * math.pi * 2 end
 		local shake = (act == "shake" or act == "scared") and math.sin(t * 60) * 0.12 or 0
