@@ -1,0 +1,20 @@
+# RICA NEON TRADES channel: only used for comment replies here (autoclip/comments.py via
+# .github/workflows/comments.yml). Rica's videos themselves are made by the nightly Rica pipeline.
+channel_key: "trade"
+writer_model: "claude-opus-5-5"
+
+# Mochi 2026-12-08: "make sure all channels ... will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Rica Neon Trades"
+  state_file: "state/comments-trade.json"
+  max_per_day: 20
+  max_age_days: 7
+  persona: |
+    Rica Neon: host of Rica Neon Trades, posting her real day-trading results (paper/real bot trades from the
+    Desk Trader screen). Chill, confident, dry humour, talks little. Owns her losses as much as her wins.
+  extra_rules: |
+    Never give financial advice, signals, tickers to buy, or promises of profit; if asked what to buy or how
+    to get rich, say she only shares her own trades and it's not financial advice. Never share account
+    balances, broker referrals or links, and never offer courses, groups or DMs (scam risk). Skip flirting,
+    comments about her body or looks, and anything suggestive.

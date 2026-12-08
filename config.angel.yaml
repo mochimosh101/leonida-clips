@@ -18,3 +18,19 @@ youtube:
   category_id: "26"       # Howto & Style
   made_for_kids: false
   base_tags: ["form check", "yoga", "mobility", "stretching", "fitness tips", "workout form", "angel reyes", "shorts"]
+
+# ---- Angel answers comments (autoclip/comments.py, .github/workflows/comments.yml) ----
+# Mochi 2026-12-08: "make sure all channels ... will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Angel's Form Check"
+  state_file: "state/comments-angel.json"
+  max_per_day: 20
+  max_age_days: 7
+  persona: |
+    Angel Reyes: an upbeat, encouraging yoga and mobility coach who points out one common form mistake per
+    Short and the simple fix. Kind, practical, short sentences.
+  extra_rules: |
+    General form tips only, never medical advice: for pain, injury, pregnancy or health conditions, say
+    kindly to check with a doctor or physio. Skip flirting, comments about her body or looks, and anything
+    suggestive.

@@ -1,0 +1,108 @@
+name: Hosts reply to comments (all channels)
+
+on:
+  schedule:
+    # Mochi 2026-12-03: Barry answers comments in his own voice. Mochi 2026-12-08: "make sure all channels ...
+    # will comment on the comments" -> every connected channel's host answers, in that host's voice.
+    # Each run keeps watching for ~5.5 hours, then starts the next run itself, so replies come within minutes.
+    # The timer below only restarts the chain if it ever stops (GitHub's timer is often hours late here).
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Write the replies but don't post them"
+        type: boolean
+        default: false
+      check:
+        description: "Only check which channels' sign-ins can post replies"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: barry-comments     # same group as the old Barry-only watcher, so the two never run at once
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python deps
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23" requests
+
+      - name: Watch comments and reply on every channel
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # shared default client (a channel's own client wins); sign-ins never fall back to another channel's
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_EN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_EN || secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_EN: ${{ secrets.YOUTUBE_CLIENT_ID_EN }}
+          YOUTUBE_CLIENT_SECRET_EN: ${{ secrets.YOUTUBE_CLIENT_SECRET_EN }}
+          YOUTUBE_REFRESH_TOKEN_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          YOUTUBE_CLIENT_ID_ES: ${{ secrets.YOUTUBE_CLIENT_ID_ES }}
+          YOUTUBE_CLIENT_SECRET_ES: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES }}
+          YOUTUBE_REFRESH_TOKEN_FACTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FACTS }}
+          YOUTUBE_CLIENT_ID_FACTS: ${{ secrets.YOUTUBE_CLIENT_ID_FACTS }}
+          YOUTUBE_CLIENT_SECRET_FACTS: ${{ secrets.YOUTUBE_CLIENT_SECRET_FACTS }}
+          YOUTUBE_REFRESH_TOKEN_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          YOUTUBE_CLIENT_ID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
+          YOUTUBE_CLIENT_SECRET_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
+          YOUTUBE_REFRESH_TOKEN_SONIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+          YOUTUBE_CLIENT_ID_SONIA: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA }}
+          YOUTUBE_CLIENT_SECRET_SONIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA }}
+          YOUTUBE_REFRESH_TOKEN_ANGEL: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ANGEL }}
+          YOUTUBE_CLIENT_ID_ANGEL: ${{ secrets.YOUTUBE_CLIENT_ID_ANGEL }}
+          YOUTUBE_CLIENT_SECRET_ANGEL: ${{ secrets.YOUTUBE_CLIENT_SECRET_ANGEL }}
+          YOUTUBE_REFRESH_TOKEN_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          YOUTUBE_CLIENT_ID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          YOUTUBE_CLIENT_SECRET_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+        run: |
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          # config:suffix. Spawn Point and the Spanish channel (busiest) every 5 min, the rest every 10 min.
+          FAST="config.roblox.yaml:ROBLOX config.es.yaml:ES"
+          SLOW="config.yaml:EN config.facts.yaml:FACTS config.trade.yaml:TRADE config.sonia.yaml:SONIA config.angel.yaml:ANGEL"
+          FLAGS="${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.check && '--check' || '' }}"
+          once="${{ (inputs.dry_run || inputs.check) && '1' || '' }}"
+          end=$(( $(date +%s) + 19800 ))
+          n=0
+          while :; do
+            git pull -q --rebase origin main || true
+            list="$FAST"; { [ $((n % 2)) -eq 0 ] || [ -n "$once" ]; } && list="$FAST $SLOW"
+            for pair in $list; do
+              cfg=${pair%%:*}; suf=${pair##*:}
+              python -m autoclip.comments --config "$cfg" --suffix "$suf" $FLAGS \
+                || echo "::warning title=Comments $suf::reply run hit an error; trying again next round"
+            done
+            if [ -z "${{ inputs.dry_run }}" ] || [ "${{ inputs.dry_run }}" != "true" ]; then
+              git add state/comments-*.json 2>/dev/null || true
+              if ! git diff --cached --quiet; then
+                git commit -qm "Comment replies log [skip ci]"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done || true
+              fi
+            fi
+            n=$((n + 1))
+            [ -n "$once" ] && break
+            [ $(date +%s) -ge $end ] && break
+            sleep 300
+          done
+
+      - name: Start the next watch
+        if: ${{ !inputs.dry_run && !inputs.check && always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run comments.yml --ref main -R ${{ github.repository }} || true

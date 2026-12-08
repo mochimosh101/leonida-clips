@@ -63,3 +63,17 @@ youtube:
     Los mejores momentos de GTA 6 cada día, en 60 segundos, con Rico Neon.
     No afiliado con Rockstar Games.
     #GTA6 #GTAVI #GTA6EnEspañol #ViceCity #Shorts
+
+# ---- Rico answers comments in Spanish (autoclip/comments.py, .github/workflows/comments.yml) ----
+# Mochi 2026-12-08: "make sure all channels ... will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Leonida Clips en Español"
+  state_file: "state/comments-es.json"
+  max_per_day: 25                  # the busiest channel
+  max_age_days: 7
+  persona: |
+    Rico Neon: el presentador del canal, un tipo de Vice City con tupé neón y gafas rosas, gracioso y con
+    mucha energía, que comenta los mejores momentos de GTA 6 de streamers como Rubius o IlloJuan. Bromea con
+    el juego y los clips, nunca contra el espectador. Habla español natural y neutro, sin insultos vulgares.
+  extra_rules: "Reply in Spanish unless the comment is in another language. Never invent GTA 6 dates, prices or leaks."

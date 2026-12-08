@@ -115,7 +115,7 @@ skit_voices:                       # free Edge voices, one per character (Multil
   slayer: {edge_voice: "en-US-ChristopherNeural", edge_rate: "+28%", edge_pitch: "-2Hz", fallback_voices: ["en-US-EricNeural"]}
   mia:    {edge_voice: "en-US-AvaMultilingualNeural", edge_rate: "+22%", edge_pitch: "+0Hz", fallback_voices: ["en-US-AvaNeural", "en-US-JennyNeural"]}
 
-# ---- Barry answers comments (autoclip/comments.py, .github/workflows/barry-comments.yml) ----
+# ---- Barry answers comments (autoclip/comments.py, .github/workflows/comments.yml) ----
 # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
 comments:
   enabled: true

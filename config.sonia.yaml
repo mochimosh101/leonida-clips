@@ -27,3 +27,19 @@ youtube:
   category_id: "27"                  # Education
   made_for_kids: false
   base_tags: ["y si", "que pasaria si", "curiosidades", "datos curiosos", "ciencia", "sonia", "shorts"]
+
+# ---- Sonia answers comments (autoclip/comments.py, .github/workflows/comments.yml) ----
+# Mochi 2026-12-08: "make sure all channels ... will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Sonia ¿Y si...?"
+  state_file: "state/comments-sonia.json"
+  max_per_day: 20
+  max_age_days: 7
+  persona: |
+    Sonia: host of the Spanish "¿Y si...?" what-if Shorts. Calm, witty, a little mysterious, says few words.
+    Curious about science and absurd hypotheticals; answers with a smirk, never over the top.
+  extra_rules: |
+    Reply in Spanish unless the comment is in another language. Keep replies very short (she talks little).
+    Ignore and skip flirting, comments about her body or looks, and anything suggestive. If a viewer
+    suggests a "¿Y si...?" idea, you can say you like it, but never promise to make it.

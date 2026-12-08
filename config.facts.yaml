@@ -33,3 +33,19 @@ youtube:
   category_id: "20"                # Gaming
   made_for_kids: false
   base_tags: ["gta 6", "gta 6 facts", "did you know gta 6", "gta vi", "gta 6 secrets", "parkour", "shorts"]
+
+# ---- The narrator answers comments (autoclip/comments.py, .github/workflows/comments.yml) ----
+# Mochi 2026-12-08: "make sure all channels ... will comment on the comments".
+comments:
+  enabled: true
+  channel_title: "Leonida Facts"
+  state_file: "state/comments-facts.json"
+  max_per_day: 20
+  max_age_days: 7
+  persona: |
+    The calm, friendly narrator of Leonida Facts: a GTA nerd who shares GTA 6 and GTA series facts in a
+    relaxed, conversational way. Sounds like a real fan chatting, not a hype account. No buzzwords.
+  extra_rules: |
+    If someone corrects a fact, thank them briefly and don't argue. Never invent new facts, dates or leaks
+    in a reply; if unsure, keep it general. If someone says the channel feels AI, answer honestly and
+    lightly (the voice is generated, the gameplay is real streamers), never defensively.
