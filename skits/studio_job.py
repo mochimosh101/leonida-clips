@@ -23,7 +23,7 @@ def _cam(beat):
     # shop: Barry stands behind the counter, so the camera looks over it from higher up (first Studio test hid him)
     if shop:   # take 6: Barry was small in the top third over empty counter; frame his head mid-screen, under captions
         return cx, dict(dist=round(dist * 1.2, 2), height=7.0, x=0.0, look_y=5.8, push=beat.get("push", 0.35))
-    return cx, dict(dist=round(dist * 1.15, 2), height=4.0,
+    return cx, dict(dist=round(dist * 1.35, 2), height=4.0,
                     x=0.0, look_y=round(4.2 + (0.88 - floor) * 6, 2), push=beat.get("push", 0.35))
 
 
@@ -35,7 +35,9 @@ def job(beats, speed=1 / 3):
         # vary the angle when a scene repeats (take 6: "identical framing, repetitive"): orbit left/right of centre
         run = run + 1 if b["scene"] == prev else 0
         prev = b["scene"]
-        cam["ax"] = round(cam["dist"] * (0.0, -0.2, 0.18, -0.12, 0.22)[run % 5], 2)
+        # variety by distance and height only: a sideways orbit pushed people to the frame edges and behind each other
+        cam["dist"] = round(cam["dist"] * (1.0, 0.86, 1.1, 0.92, 1.04)[run % 5], 2)
+        cam["height"] = round(cam["height"] + (0.0, 0.5, -0.4, 0.8, 0.2)[run % 5], 2)
         shop = b["scene"] == "shop"
         chars = []
         for cid, c in b["cast"].items():
@@ -44,6 +46,10 @@ def job(beats, speed=1 / 3):
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
                               action=c.get("action", ""), hold=c.get("hold", ""), words=words))
+        if chars:   # centre the group under the captions
+            mx = sum(c["x"] for c in chars) / len(chars)
+            for c in chars:
+                c["x"] = round(c["x"] - mx, 2)
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
                         fx=b.get("fx", ""), lead=round(b.get("lead", 0.0), 3),
                         cam=cam, chars=chars))
