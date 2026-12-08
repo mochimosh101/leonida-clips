@@ -45,6 +45,7 @@ def job(beats, speed=1 / 3):
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
                               action=c.get("action", ""), hold=c.get("hold", ""), words=words))
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
+                        fx=b.get("fx", ""), lead=round(b.get("lead", 0.0), 3),
                         cam=cam, chars=chars))
     return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
 

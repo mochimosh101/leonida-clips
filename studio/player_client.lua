@@ -175,6 +175,33 @@ for _, p in ipairs(workspace:GetDescendants()) do
 		for _, g in ipairs(p:GetDescendants()) do if g:IsA("SurfaceGui") then g.Enabled = false end end
 	end
 end
+-- particle fx near the stage: rain, smoke, sparkle, explosion, plus a spotlight on the lead
+local fxPart = Instance.new("Part"); fxPart.Anchored = true; fxPart.CanCollide = false; fxPart.Transparency = 1
+fxPart.Size = Vector3.new(30, 1, 16); fxPart.Parent = workspace
+local function emitter(props) local e = Instance.new("ParticleEmitter"); for k2, v in pairs(props) do e[k2] = v end; e.Enabled = false; e.TimeScale = SPEED; e.Parent = fxPart; return e end   -- slow motion like everything else
+local EM = {
+	rain = emitter({Texture = "rbxasset://textures/particles/sparkles_main.dds", Rate = 900, Lifetime = NumberRange.new(0.8),
+		Speed = NumberRange.new(60), EmissionDirection = Enum.NormalId.Bottom, Size = NumberSequence.new(0.08),
+		Color = ColorSequence.new(C(200, 215, 255)), Transparency = NumberSequence.new(0.3), LightEmission = 0.2}),
+	smoke = emitter({Texture = "rbxasset://textures/particles/smoke_main.dds", Rate = 40, Lifetime = NumberRange.new(3),
+		Speed = NumberRange.new(2), Size = NumberSequence.new(4, 10), Color = ColorSequence.new(C(150, 150, 155)),
+		Transparency = NumberSequence.new(0.4, 1), EmissionDirection = Enum.NormalId.Top}),
+	sparkle = emitter({Texture = "rbxasset://textures/particles/sparkles_main.dds", Rate = 80, Lifetime = NumberRange.new(1.2),
+		Speed = NumberRange.new(3), Size = NumberSequence.new(0.6, 0), Color = ColorSequence.new(C(255, 230, 120), C(200, 140, 255)),
+		LightEmission = 1, SpreadAngle = Vector2.new(180, 180)}),
+	explosion = emitter({Texture = "rbxasset://textures/particles/fire_main.dds", Rate = 300, Lifetime = NumberRange.new(0.6),
+		Speed = NumberRange.new(20), Size = NumberSequence.new(3, 8), Color = ColorSequence.new(C(255, 180, 60), C(255, 60, 20)),
+		LightEmission = 1, SpreadAngle = Vector2.new(180, 180), Transparency = NumberSequence.new(0, 1)}),
+}
+local spot = Instance.new("SpotLight"); spot.Brightness = 6; spot.Range = 30; spot.Angle = 35; spot.Face = Enum.NormalId.Bottom
+spot.Enabled = false; spot.Parent = fxPart
+function stageFx(b, base, fxn)
+	local high = (fxn == "rain") and 22 or (fxn == "spotlight" and 18 or 2)
+	local lead = b.chars[1]
+	fxPart.CFrame = base * CFrame.new(lead and fxn ~= "rain" and lead.x or 0, high, lead and fxn ~= "rain" and lead.z or 0)
+	for name, e in pairs(EM) do e.Enabled = (name == fxn) end
+	spot.Enabled = fxn == "spotlight"
+end
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -195,11 +222,36 @@ conn = Run.RenderStepped:Connect(function()
 	local camPos = base * Vector3.new(b.cam.x + (b.cam.ax or 0), b.cam.height, d)
 	local look = base * Vector3.new(b.cam.x, b.cam.look_y, 0)
 	local sway = Vector3.new(math.sin(t * 0.6) * 0.05, math.sin(t * 0.8) * 0.04, 0)
-	cam.CFrame = CFrame.lookAt(camPos + sway, look)
+	-- story fx (Mochi 2026-12-07: show what the story says, e.g. the lights flickering)
+	local fxn, fu = b.fx or "", u
+	local bright, tint, kick = 0, nil, Vector3.zero
+	local function n01(a) return (math.noise(a, 7.3) + 0.5) end
+	if fxn == "flicker" then
+		bright = (n01(t * 9) < 0.45) and -0.75 or 0
+	elseif fxn == "blackout" then
+		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.8 or 0) or -0.72
+	elseif fxn == "thunder" then
+		bright = (fu < 0.12 or (fu > 0.22 and fu < 0.3)) and 0.6 or -0.25
+		if fu < 0.9 then kick = Vector3.new(math.noise(t * 30, 1), math.noise(t * 30, 2), 0) * 0.35 * (1 - fu / 0.9) end
+	elseif fxn == "shake" or fxn == "explosion" then
+		local amp = fxn == "explosion" and 0.6 or 0.35
+		if fu < 1.2 then kick = Vector3.new(math.noise(t * 25, 3), math.noise(t * 25, 4), 0) * amp * (1 - fu / 1.2) end
+		if fxn == "explosion" and fu < 0.25 then bright = 0.5; tint = C(255, 200, 140) end
+	elseif fxn == "door_slam" then
+		if fu < 0.35 then kick = Vector3.new(0, math.noise(t * 40, 5), 0) * 0.25 * (1 - fu / 0.35) end
+	elseif fxn == "alarm" then
+		tint = (t % 0.6 < 0.3) and C(255, 120, 120) or nil
+	elseif fxn == "glitch" then
+		if n01(t * 14) < 0.35 then kick = Vector3.new(math.noise(t * 60, 6), 0, 0) * 0.8; tint = C(170, 255, 255) end
+	elseif fxn == "spotlight" then
+		bright = -0.55
+	end
+	cam.CFrame = CFrame.lookAt(camPos + sway + kick, look + kick * 0.5)
 	dof.FocusDistance = d
-	night.Brightness = 0                                                -- dusk, not dark: faces and feet stay readable
-	night.TintColor = b.night and C(225, 230, 255) or C(255, 255, 255)
+	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
+	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or 14.5
+	stageFx(b, base, fxn)
 	local seen = {}
 	for _, c in ipairs(b.chars) do
 		local r = rigFor(c.id); seen[c.id] = true

@@ -324,6 +324,49 @@ def music(total, sr=44100):
     return mix / (np.abs(mix).max() + 1e-9) * 0.16
 
 
+def fx_sound(fx, sr, rng):
+    """Short synthesized sound for a story fx (no downloaded samples)."""
+    def env(n, a=0.01, d=4.0):
+        tt = np.arange(n) / sr
+        return np.minimum(1, tt / a) * np.exp(-tt * d), tt
+    def lp(x, k):
+        return np.convolve(x, np.ones(k) / k, mode="same")
+    if fx in ("thunder", "explosion"):
+        n = int(2.2 * sr); e, tt = env(n, 0.005, 1.6)
+        x = lp(rng.standard_normal(n), 60) * e * 6 + np.sin(2 * np.pi * (40 - 10 * tt) * tt) * e * 0.6
+        return x * (0.5 if fx == "thunder" else 0.7)
+    if fx == "rain":
+        n = int(3.0 * sr); x = lp(rng.standard_normal(n), 3) * 0.05
+        return x * np.minimum(1, np.arange(n) / (0.4 * sr)) * np.minimum(1, (n - np.arange(n)) / (0.6 * sr))
+    if fx in ("door_slam", "shake"):
+        n = int(0.6 * sr); e, tt = env(n, 0.002, 9)
+        return (lp(rng.standard_normal(n), 25) * 4 + np.sin(2 * np.pi * 70 * tt)) * e * 0.45
+    if fx == "phone_ring":
+        tt = np.arange(int(1.6 * sr)) / sr
+        on = ((tt % 0.4) < 0.3).astype(float) * ((tt % 0.05) < 0.025)
+        return (np.sin(2 * np.pi * 1400 * tt) + np.sin(2 * np.pi * 1800 * tt)) * on * 0.08
+    if fx == "alarm":
+        tt = np.arange(int(2.0 * sr)) / sr
+        return np.sin(2 * np.pi * (700 + 300 * (tt % 0.5 < 0.25)) * tt) * 0.07
+    if fx in ("flicker", "blackout", "glitch"):
+        n = int(1.2 * sr); tt = np.arange(n) / sr
+        buzz = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.04 * (rng.random(n // 2000 + 1).repeat(2000)[:n] > 0.4)
+        clicks = np.zeros(n); clicks[(rng.random(8) * n).astype(int)] = 0.6
+        x = buzz + lp(clicks, 8)
+        if fx == "blackout":
+            x[int(0.3 * sr):] *= np.exp(-np.arange(n - int(0.3 * sr)) / sr * 8)
+        return x
+    if fx == "sparkle":
+        tt = np.arange(int(1.2 * sr)) / sr
+        return sum(np.sin(2 * np.pi * f * tt) * np.exp(-(tt - i * 0.12).clip(0) * 6) * (tt >= i * 0.12)
+                   for i, f in enumerate((1568, 2093, 2637, 3136, 2637))) * 0.04
+    if fx == "smoke":
+        n = int(1.5 * sr); return lp(rng.standard_normal(n), 30) * np.sin(np.pi * np.arange(n) / n) * 0.5
+    if fx == "spotlight":
+        n = int(0.5 * sr); e, tt = env(n, 0.002, 12); return np.sin(2 * np.pi * 90 * tt) * e * 0.5
+    return np.zeros(1)
+
+
 def soundtrack(beats, total, work):
     import wave
     sr = 44100
@@ -349,6 +392,17 @@ def soundtrack(beats, total, work):
         s0 = int((t0 + b["lead"]) * sr)
         e0 = min(mix.size, s0 + n)
         mix[s0:e0] += boom[: e0 - s0]
+    for b in beats:                                 # fx sounds: what the story says happens, you hear (Mochi 2026-12-07)
+        fx = b.get("fx", "")
+        if not fx:
+            continue
+        s0 = int((b["t"][0] + 0.05) * sr)
+        snd = fx_sound(fx, sr, rng)
+        pk = float(np.abs(snd).max()) or 1.0
+        snd = snd / pk * min(pk, 0.35)              # under the voice, never over it
+        e0 = min(mix.size, s0 + snd.size)
+        if e0 > s0:
+            mix[s0:e0] += snd[: e0 - s0]
     for b in beats:
         if not b["mp3"]:
             continue
