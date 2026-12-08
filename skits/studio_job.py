@@ -12,7 +12,7 @@ import sys
 FOV = 40.0                  # vertical field of view of the Studio camera
 ASPECT = 9 / 16             # the recording is cropped to portrait
 K = 0.85                    # our renderer's studs -> Roblox studs (R15 is a bit shorter than our cast)
-SPREAD = 1.6                # R15 rigs are wider than our cast: spread them out so they don't overlap
+SPREAD = 1.35               # R15 rigs are wider than our cast: spread them out so they don't overlap
 
 
 def _cam(beat):
