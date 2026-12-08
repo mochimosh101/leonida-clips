@@ -196,11 +196,11 @@ local EM = {
 local spot = Instance.new("SpotLight"); spot.Brightness = 6; spot.Range = 30; spot.Angle = 35; spot.Face = Enum.NormalId.Bottom
 spot.Enabled = false; spot.Parent = fxPart
 function stageFx(b, base, fxn)
-	local high = (fxn == "rain") and 22 or (fxn == "spotlight" and 18 or 2)
+	local high = (fxn == "rain") and 22 or ((fxn == "spotlight" or fxn == "blackout") and 18 or 2)
 	local lead = b.chars[1]
 	fxPart.CFrame = base * CFrame.new(lead and fxn ~= "rain" and lead.x or 0, high, lead and fxn ~= "rain" and lead.z or 0)
 	for name, e in pairs(EM) do e.Enabled = (name == fxn) end
-	spot.Enabled = fxn == "spotlight"
+	spot.Enabled = fxn == "spotlight" or fxn == "blackout"
 end
 local t0 = os.clock()
 local conn
@@ -228,8 +228,9 @@ conn = Run.RenderStepped:Connect(function()
 	local function n01(a) return (math.noise(a, 7.3) + 0.5) end
 	if fxn == "flicker" then
 		bright = (n01(t * 9) < 0.45) and -0.75 or 0
-	elseif fxn == "blackout" then
-		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.8 or 0) or -0.72
+	elseif fxn == "blackout" then   -- dark, but the lead stays visible in a cold rim light (take 10: frames read as black)
+		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.5 or 0) or -0.38
+		tint = C(170, 190, 255)
 	elseif fxn == "thunder" then
 		bright = (fu < 0.12 or (fu > 0.22 and fu < 0.3)) and 0.6 or -0.25
 		if fu < 0.9 then kick = Vector3.new(math.noise(t * 30, 1), math.noise(t * 30, 2), 0) * 0.35 * (1 - fu / 0.9) end
@@ -244,7 +245,7 @@ conn = Run.RenderStepped:Connect(function()
 	elseif fxn == "glitch" then
 		if n01(t * 14) < 0.35 then kick = Vector3.new(math.noise(t * 60, 6), 0, 0) * 0.8; tint = C(170, 255, 255) end
 	elseif fxn == "spotlight" then
-		bright = -0.55
+		bright = -0.35
 	end
 	cam.CFrame = CFrame.lookAt(camPos + sway + kick, look + kick * 0.5)
 	dof.FocusDistance = d
