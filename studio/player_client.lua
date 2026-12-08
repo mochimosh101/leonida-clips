@@ -211,6 +211,10 @@ function stageFx(b, base, fxn)
 	for name, e in pairs(EM) do e.Enabled = (name == fxn) end
 	spot.Enabled = fxn == "spotlight" or fxn == "blackout"
 end
+local rimPart = Instance.new("Part"); rimPart.Anchored = true; rimPart.CanCollide = false; rimPart.Transparency = 1
+rimPart.Size = Vector3.new(0.2, 0.2, 0.2); rimPart.Parent = workspace
+local rim = Instance.new("PointLight"); rim.Brightness = 1.6; rim.Range = 12; rim.Color = C(200, 215, 255); rim.Shadows = false
+rim.Enabled = false; rim.Parent = rimPart
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -264,6 +268,10 @@ conn = Run.RenderStepped:Connect(function()
 	L.ExposureCompensation = b.night and 0.45 or 0                      -- take 17: night faces read murky
 	L.OutdoorAmbient = b.night and C(150, 155, 180) or C(140, 140, 145)
 	stageFx(b, base, fxn)
+	-- take 23: at night the lead melts into the dark set; a soft key light just in front of them separates them
+	rim.Enabled = b.night or fxn == "blackout" or fxn == "flicker"
+	local ld = b.chars[1]
+	if ld then rimPart.CFrame = base * CFrame.new(ld.x, 6.5, (ld.z or 0) + 4) end
 	local seen = {}
 	for _, c in ipairs(b.chars) do
 		local r = rigFor(c.id); seen[c.id] = true
