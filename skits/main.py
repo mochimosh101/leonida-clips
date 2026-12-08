@@ -492,6 +492,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                 continue
             mine = [ln for ln in timeline if ln["who"] == c and ln["start"] <= tt + 0.5]
             last = mine[-1] if mine else None
+            held = ""
+            for ln in mine:   # a prop stays in hand until the character takes another or drops it ("none")
+                if ln.get("hold"):
+                    held = "" if ln["hold"] == "none" else ln["hold"]
             speaking = cur is not None and cur["who"] == c
             env_v, mouth, beat = 0.0, 0, 0
             if speaking:
