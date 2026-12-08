@@ -109,11 +109,11 @@ skits_per_batch: 6
 skit_reviews: 3                    # Mochi 2026-12-06: skits pass on a median of 3 reviews >= 8
 skit_pass_median: 8
 qa_attempts: 6                # episodes tried per slot until one passes the reviewer
-skit_voices:                       # free Edge voices, one per character
-  barry:  {edge_voice: "en-GB-RyanNeural", edge_rate: "+12%", edge_pitch: "+0Hz", fallback_voices: ["en-GB-ThomasNeural"]}
-  kevin:  {edge_voice: "en-US-AndrewNeural", edge_rate: "+20%", edge_pitch: "+6Hz", fallback_voices: ["en-US-GuyNeural"]}
-  slayer: {edge_voice: "en-US-ChristopherNeural", edge_rate: "+22%", edge_pitch: "-2Hz", fallback_voices: ["en-US-EricNeural"]}
-  mia:    {edge_voice: "en-US-AvaNeural", edge_rate: "+16%", edge_pitch: "+0Hz", fallback_voices: ["en-US-JennyNeural"]}
+skit_voices:                       # free Edge voices, one per character (Multilingual ones sound least robotic; Mochi 2026-12-08)
+  barry:  {edge_voice: "en-GB-RyanNeural", edge_rate: "+20%", edge_pitch: "+0Hz", fallback_voices: ["en-GB-ThomasNeural"]}
+  kevin:  {edge_voice: "en-US-AndrewMultilingualNeural", edge_rate: "+24%", edge_pitch: "+6Hz", fallback_voices: ["en-US-AndrewNeural", "en-US-GuyNeural"]}
+  slayer: {edge_voice: "en-US-ChristopherNeural", edge_rate: "+28%", edge_pitch: "-2Hz", fallback_voices: ["en-US-EricNeural"]}
+  mia:    {edge_voice: "en-US-AvaMultilingualNeural", edge_rate: "+22%", edge_pitch: "+0Hz", fallback_voices: ["en-US-AvaNeural", "en-US-JennyNeural"]}
 
 # ---- Barry answers comments (autoclip/comments.py, .github/workflows/barry-comments.yml) ----
 # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".

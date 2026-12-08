@@ -31,15 +31,15 @@ PAD = 0.08            # breath after each line. Was 0.45: Mochi's 2026-12-07 "to
 # with no dead air (research_notes/Roblox story pacing and emotion/mochi_reference_ironman.md)
 
 VOICES = {
-    "narr": {"edge_voice": "en-US-GuyNeural", "edge_rate": "+24%", "edge_pitch": "-2Hz",
-             "fallback_voices": ["en-US-ChristopherNeural"]},
+    "narr": {"edge_voice": "en-US-BrianMultilingualNeural", "edge_rate": "+22%", "edge_pitch": "+0Hz",
+             "fallback_voices": ["en-US-GuyNeural", "en-US-ChristopherNeural"]},
     "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz",
               "fallback_voices": ["en-GB-ThomasNeural"]},
     # characters speak their own lines (the reference is ~40% dialogue)
-    "kevin": {"edge_voice": "en-US-AndrewNeural", "edge_rate": "+20%", "edge_pitch": "+6Hz",     # same voices as the skits
+    "kevin": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+24%", "edge_pitch": "+6Hz",     # same voices as the skits
               "fallback_voices": ["en-US-GuyNeural"]},
-    "mia": {"edge_voice": "en-US-AvaNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz",
-            "fallback_voices": ["en-US-JennyNeural"]},
+    "mia": {"edge_voice": "en-US-AvaMultilingualNeural", "edge_rate": "+22%", "edge_pitch": "+0Hz",
+            "fallback_voices": ["en-US-AvaNeural", "en-US-JennyNeural"]},
     "slayer": {"edge_voice": "en-US-ChristopherNeural", "edge_rate": "+22%", "edge_pitch": "-2Hz",
                "fallback_voices": ["en-US-EricNeural"]},
 }
