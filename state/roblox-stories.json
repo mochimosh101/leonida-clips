@@ -246,7 +246,7 @@
      "twist": false
     },
     {
-     "say": "A pizza. He eats it. Still no power.",
+     "say": "A burger. He eats it. Still no power.",
      "voice": "narrator",
      "mood": "funny",
      "setup": "bedroom_solo",
@@ -261,32 +261,28 @@
       "facepalm"
      ],
      "holds": [
-      "pizza"
+      "burger"
      ],
      "fx": "",
      "night": false,
      "twist": false
     },
     {
-     "say": "A ball. It bounces off Slayer's head. Kevin runs.",
+     "say": "A soccer ball. It bounces off his own face.",
      "voice": "narrator",
      "mood": "funny",
-     "setup": "street_two",
+     "setup": "street_solo",
      "chars": [
-      "kevin",
-      "slayer"
+      "kevin"
      ],
      "exprs": [
-      "shocked",
-      "angry"
+      "shocked"
      ],
-     "action": "run",
+     "action": "facepalm",
      "actions": [
-      "run",
-      "shake"
+      "facepalm"
      ],
      "holds": [
-      "",
       "ball"
      ],
      "fx": "shake",
@@ -315,7 +311,7 @@
       "book",
       ""
      ],
-     "fx": "glitch",
+     "fx": "",
      "night": false,
      "twist": false
     },
@@ -372,7 +368,7 @@
      "twist": false
     },
     {
-     "say": "That night, Kevin writes one word on a letter and drops it in his box. Friend.",
+     "say": "So Kevin writes one word on a letter and drops it in his box. Friend.",
      "voice": "narrator",
      "mood": "calm",
      "setup": "bedroom_solo",
@@ -390,7 +386,7 @@
       "gift"
      ],
      "fx": "",
-     "night": true,
+     "night": false,
      "twist": false
     },
     {
@@ -412,7 +408,7 @@
       "gift"
      ],
      "fx": "sparkle",
-     "night": true,
+     "night": false,
      "twist": true
     },
     {
