@@ -76,6 +76,17 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
             speaker["x"] = 0.0
             cam["dist"] = round(cam["dist"] * 0.55, 2)
             cam["push"] = 0.4
+    elif not b.get("voice") and len(chars) == 2 and run:   # take 17: narrated stretches in one place looked static
+        k = run % 4
+        if k in (1, 3):
+            keep, drop = (chars[0], chars[1]) if k == 1 else (chars[1], chars[0])
+            if drop.get("action", "") not in BUSY:
+                chars[:] = [keep]
+                keep["x"] = 0.0
+                cam["dist"] = round(cam["dist"] * 0.55, 2)
+        elif k == 2:
+            cam["height"] = 2.6
+            cam["push"] = 0.6
     if len(chars) == 1 and b["scene"] != "shop":
         if mood in ("shocked", "angry", "tense"):
             cam["height"] = 2.4
