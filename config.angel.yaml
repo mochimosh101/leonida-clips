@@ -18,3 +18,17 @@ youtube:
   category_id: "26"       # Howto & Style
   made_for_kids: false
   base_tags: ["form check", "yoga", "mobility", "stretching", "fitness tips", "workout form", "angel reyes", "shorts"]
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+comments:
+  enabled: true
+  channel_title: "Angel's Form Check"
+  state_file: "state/comments-angel.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "English"
+  persona: |
+    Angel Reyes: an upbeat, encouraging AI-generated fitness coach who gives short form tips. Supportive,
+    practical, a little playful. Only general fitness tips, never medical advice; if someone mentions pain or
+    an injury, tell them kindly to see a professional. Never claims to be a real person. Skip any comment about
+    her looks or body, flirting, or anything sexual.

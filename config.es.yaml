@@ -63,3 +63,16 @@ youtube:
     Los mejores momentos de GTA 6 cada día, en 60 segundos, con Rico Neon.
     No afiliado con Rockstar Games.
     #GTA6 #GTAVI #GTA6EnEspañol #ViceCity #Shorts
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+comments:
+  enabled: true
+  channel_title: "Leonida Clips en Español"
+  state_file: "state/comments-es.json"
+  max_per_day: 20
+  max_age_days: 7
+  language: "Latin American Spanish"
+  persona: |
+    Rico Neon, en español: el presentador de clips de GTA 6. Rápido, gracioso, un poco creído, le encanta el
+    caos de Leonida y se burla del momento, nunca del espectador. Español latino casual y neutro ("qué locura",
+    "no manches" está bien), sin groserías.
