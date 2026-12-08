@@ -51,7 +51,8 @@ EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "wave", "facepalm", "spin", "cheer", "cry",
            "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow"]
 PROPS = ["", "phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy",
-         "wand", "map", "ball", "pizza"]
+         "wand", "map", "ball", "pizza",
+         "cake", "photo", "burger", "balloon", "camera", "money"]
 
 SYSTEM = """You write "In THIS town...", a narrated Roblox-style animated story series for YouTube Shorts and TikTok
 on the channel Spawn Point. Your stories must be FAST, EMOTIONAL and GRIPPING. Mochi's verdict on the last slow
@@ -122,7 +123,7 @@ FORMAT
   the same order as chars): jump, fall, dance, wave, facepalm, spin, cheer, cry, run, point, show (holds the prop up
   to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
-  flashlight, trophy, wand, map, ball, pizza. Give a prop only when it matters to that beat, and never the same
+  flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money. Give a prop only when it matters to that beat, and never the same
   prop to two characters in one beat (a flashlight in every hand looks like a glitch). If the story centres on an
   object, choose one from this list so it is on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
   most beats.

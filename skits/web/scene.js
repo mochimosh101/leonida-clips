@@ -749,6 +749,29 @@ const PROP_MAKERS = {
   ball: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 18), plastic([240, 120, 40])); m.castShadow = true; return m; },
   pizza: () => { const sh = new THREE.Shape(); sh.moveTo(0, 0.7); sh.lineTo(-0.5, -0.5); sh.lineTo(0.5, -0.5); sh.closePath();
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false }), plastic([245, 190, 70])); return m; },
+  // Mochi 2026-12-08: show the subject (a cake, a photo...)
+  cake: () => { const g = new THREE.Group(); const plate = cylinder(0.75, 0.06, [245, 245, 250]); plate.position.y = -0.3; g.add(plate);
+    const sp = cylinder(0.6, 0.5, [140, 80, 50]); g.add(sp); const ic = cylinder(0.62, 0.14, [255, 182, 210]); ic.position.y = 0.3; g.add(ic);
+    const cd = cylinder(0.05, 0.3, [120, 190, 255]); cd.position.y = 0.52; g.add(cd);
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc040 })); fl.position.y = 0.72; g.add(fl);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), plastic([210, 30, 40])); ch.position.set(0.25, 0.42, 0.2); g.add(ch); return g; },
+  photo: () => { const g = new THREE.Group(); g.add(block(1.05, 0.85, 0.06, [120, 80, 50], 0.02));
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.65), new THREE.MeshBasicMaterial({ map: faceTex((c, n) => {
+      const gr = c.createLinearGradient(0, 0, 0, n); gr.addColorStop(0, "#8fd3ff"); gr.addColorStop(1, "#f6e7b0"); c.fillStyle = gr; c.fillRect(0, 0, n, n);
+      c.fillStyle = "#4caf50"; c.fillRect(0, n * 0.72, n, n * 0.28); c.fillStyle = "#ffd23a"; c.fillRect(n * 0.3, n * 0.36, n * 0.16, n * 0.16);
+      c.fillStyle = "#3b6fd8"; c.fillRect(n * 0.28, n * 0.52, n * 0.2, n * 0.22); c.fillStyle = "#ffd23a"; c.fillRect(n * 0.58, n * 0.4, n * 0.14, n * 0.14);
+      c.fillStyle = "#e0447a"; c.fillRect(n * 0.56, n * 0.54, n * 0.18, n * 0.2); }) }));
+    pic.position.z = 0.035; g.add(pic); return g; },
+  burger: () => { const g = new THREE.Group(); const b1 = cylinder(0.5, 0.18, [215, 150, 70]); b1.position.y = -0.2; g.add(b1);
+    const p = cylinder(0.52, 0.16, [110, 60, 35]); g.add(p); const l = cylinder(0.55, 0.05, [90, 190, 70]); l.position.y = 0.1; g.add(l);
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), plastic([225, 160, 75])); top.position.y = 0.12; g.add(top); return g; },
+  balloon: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 18), plastic([235, 60, 80], { roughness: 0.3 }));
+    b.scale.set(1, 1.2, 1); b.position.y = 2.2; g.add(b); const st = cylinder(0.015, 1.6, [240, 240, 240], 6); st.position.y = 0.8; g.add(st); return g; },
+  camera: () => { const g = new THREE.Group(); g.add(block(0.95, 0.6, 0.45, [40, 40, 46], 0.06)); const ln = cylinder(0.22, 0.3, [20, 20, 24]);
+    ln.rotation.x = Math.PI / 2; ln.position.z = 0.3; g.add(ln); const gl = cylinder(0.15, 0.02, [120, 170, 230]); gl.rotation.x = Math.PI / 2; gl.position.z = 0.46; g.add(gl);
+    const fl = block(0.2, 0.1, 0.1, [230, 230, 230], 0.02); fl.position.set(-0.3, 0.33, 0); g.add(fl); return g; },
+  money: () => { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const n = block(1.0, 0.04, 0.5, [110, 190, 100], 0.01); n.position.y = i * 0.05; n.rotation.y = (i % 2 ? 0.08 : -0.06); g.add(n); }
+    const band = block(0.2, 0.24, 0.52, [240, 210, 80], 0.01); band.position.y = 0.08; g.add(band); g.rotation.x = Math.PI / 2; return g; },
 };
 export const PROP_NAMES = Object.keys(PROP_MAKERS);
 function holdProp(t, name) {
