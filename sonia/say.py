@@ -33,6 +33,7 @@ OUTFITS = {
               "look": "a white ribbed tank top with an open light-blue denim jacket"},
     # crema (cream sweater) dropped Dec 5 to save grok usage; add back if the test needs a third look.
 }
+SPLIT = False            # set by sonia.main from config "layout: split"
 CLIPS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clips")
 W, H, FPS = 1080, 1920, 30
 MAX_WORDS = 9           # quiet style: one short line per spoken clip
@@ -238,6 +239,9 @@ def seg_pip(img: str, clip: str, ss: float, d: float, out: str, vol: float = 1.0
             "tb": ("(iw-ow)/2", f"(ih-oh)*t/{d:.3f}"), "bt": ("(iw-ow)/2", f"(ih-oh)*(1-t/{d:.3f})")}[direction]
     pw, ph = 400, 712      # Sonia talking in a box, bottom-left, clear of the Shorts buttons
     px, py = 40, H - ph - 340
+    if SPLIT:              # split layout keeps only rows 120..1080: smaller box, top-right, inside that band
+        pw, ph = 300, 534
+        px, py = W - pw - 40, 300
     fc = (f"[0:v]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,setsar=1,fps={FPS},"
           f"crop={W}:{H}:x='{x}':y='{y}'[bg];"
           f"[1:v]scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},"
