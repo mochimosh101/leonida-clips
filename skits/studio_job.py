@@ -63,9 +63,13 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
     - mood picks the angle: low and pushing in for shock, anger and tension; high and still for sad or whispered lines.
     """
     mood = b.get("mood", "")
+    if b["t"][0] < 0.5:   # take 18: the hook frame must be a bright medium shot of the hero, not a wide
+        cam["dist"] = round(cam["dist"] * 0.8, 2)
+        cam["push"] = 0.5
+        return
     if first and not b.get("voice") and b["scene"] != "shop":   # only the first time the story visits a place
-        cam["dist"] = round(cam["dist"] * (1.5 if len(chars) < 2 else 1.3), 2)
-        cam["height"] = round(cam["height"] + 2.5, 2)
+        cam["dist"] = round(cam["dist"] * (1.3 if len(chars) < 2 else 1.2), 2)
+        cam["height"] = round(cam["height"] + 1.5, 2)
         cam["push"] = 0.7
         return
     if dialog and dialog % 2 == 0 and len(chars) == 2:
@@ -74,7 +78,7 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
         if speaker and other and other.get("action", "") not in BUSY:
             chars[:] = [speaker]
             speaker["x"] = 0.0
-            cam["dist"] = round(cam["dist"] * 0.55, 2)
+            cam["dist"] = round(cam["dist"] * 0.7, 2)   # take 18: 0.55 read as an abrupt extreme close-up
             cam["push"] = 0.4
     elif not b.get("voice") and len(chars) == 2 and run:   # take 17: narrated stretches in one place looked static
         k = run % 4
@@ -83,13 +87,13 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
             if drop.get("action", "") not in BUSY:
                 chars[:] = [keep]
                 keep["x"] = 0.0
-                cam["dist"] = round(cam["dist"] * 0.55, 2)
+                cam["dist"] = round(cam["dist"] * 0.7, 2)
         elif k == 2:
-            cam["height"] = 2.6
+            cam["height"] = 3.2
             cam["push"] = 0.6
     if len(chars) == 1 and b["scene"] != "shop":
         if mood in ("shocked", "angry", "tense"):
-            cam["height"] = 2.4
+            cam["height"] = 3.0   # take 18: lower distorted feet toward the lens
             cam["push"] = max(cam.get("push") or 0, 0.8)
         elif mood in ("sad", "whisper"):
             cam["height"] = round(cam["height"] + 2.5, 2)
@@ -127,7 +131,7 @@ def job(beats, speed=1 / 3):
                 c["x"] = round(c["x"] - mx, 2)
         _headroom(cam, chars, b["scene"])
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
-                        fx=b.get("fx", ""), lead=round(b.get("lead", 0.0), 3),
+                        fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
                         cam=cam, chars=chars))
     return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
 
