@@ -517,6 +517,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                     at = tt - (last["start"] + last["dur"] - (0.4 if action == "fall" else 0.0))
                     if at < 0:
                         action = ""
+                if action == "walk_in":   # cake previews: a walk-in left the newcomer half cut at the frame edge
+                    action = "wave"       # under the buttons; cut to them already in place, waving hello
             p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
             big = action in ("jump", "fall", "dance", "spin") and (action == "dance" or 0 <= at < 1.2)
             s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
