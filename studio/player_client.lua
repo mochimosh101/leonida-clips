@@ -41,7 +41,7 @@ L.Ambient = C(90, 90, 95); L.OutdoorAmbient = C(140, 140, 145); L.FogEnd = 10000
 local function fx(cls, props) local e = Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
 fx("BloomEffect", {Intensity = 0.15, Size = 18, Threshold = 2})
 local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.06, FocusDistance = 14, InFocusRadius = 14, NearIntensity = 0})
-fx("ColorCorrectionEffect", {Saturation = 0.08, Contrast = 0.06, TintColor = C(255, 255, 255)})
+fx("ColorCorrectionEffect", {Saturation = 0.18, Contrast = 0.14, Brightness = -0.04, TintColor = C(255, 255, 255)})   -- gift takes 4-7: pale street wall read washed out
 local night = fx("ColorCorrectionEffect", {Brightness = 0, TintColor = C(255, 255, 255)})
 night.Name = "Night"
 
