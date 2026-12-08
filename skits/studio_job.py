@@ -33,7 +33,7 @@ def _cam(beat):
 
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
-CAPTION_FLOOR = 0.39 # captions (name label + words) end about 37% down the portrait frame
+CAPTION_FLOOR = 0.36 # caption words end about 34.5% down (CAP_Y 620 + half a 76 px line); gift take 8: less empty wall
 
 
 SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
