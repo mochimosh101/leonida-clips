@@ -238,7 +238,7 @@ conn = Run.RenderStepped:Connect(function()
 	if fxn == "flicker" then
 		bright = (n01(t * 9) < 0.45) and -0.18 or 0.1   -- takes 12/15: deeper dips read as black or murky
 	elseif fxn == "blackout" then   -- dark, but the lead stays visible in a cold rim light (take 10: frames read as black)
-		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.35 or 0) or -0.22
+		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.25 or 0) or -0.12   -- take 17: the hook still read murky
 		tint = C(170, 190, 255)
 	elseif fxn == "thunder" then
 		bright = (fu < 0.12 or (fu > 0.22 and fu < 0.3)) and 0.6 or -0.25
@@ -261,6 +261,8 @@ conn = Run.RenderStepped:Connect(function()
 	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
 	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or 14.5
+	L.ExposureCompensation = b.night and 0.45 or 0                      -- take 17: night faces read murky
+	L.OutdoorAmbient = b.night and C(150, 155, 180) or C(140, 140, 145)
 	stageFx(b, base, fxn)
 	local seen = {}
 	for _, c in ipairs(b.chars) do

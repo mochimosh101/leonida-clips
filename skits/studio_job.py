@@ -76,6 +76,17 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
             speaker["x"] = 0.0
             cam["dist"] = round(cam["dist"] * 0.55, 2)
             cam["push"] = 0.4
+    elif not b.get("voice") and len(chars) == 2 and run:   # take 17: narrated stretches in one place looked static
+        k = run % 4
+        if k in (1, 3):
+            keep, drop = (chars[0], chars[1]) if k == 1 else (chars[1], chars[0])
+            if drop.get("action", "") not in BUSY:
+                chars[:] = [keep]
+                keep["x"] = 0.0
+                cam["dist"] = round(cam["dist"] * 0.55, 2)
+        elif k == 2:
+            cam["height"] = 2.6
+            cam["push"] = 0.6
     if len(chars) == 1 and b["scene"] != "shop":
         if mood in ("shocked", "angry", "tense"):
             cam["height"] = 2.4
@@ -87,11 +98,12 @@ def _film_shot(b, cam, chars, run, dialog, first=False):
 
 def job(beats, speed=1 / 3):
     out = []
-    prev, run, dialog, seen = None, 0, 0, set()
+    prev, run, dialog, seen, visits = None, 0, 0, set(), {}
     for b in beats:
         cx, cam = _cam(b)
         # vary the angle when a scene repeats (take 6: "identical framing, repetitive"): orbit left/right of centre
-        run = run + 1 if b["scene"] == prev else 0
+        run = visits.get(b["scene"], -1) + 1   # take 17: count every visit, not only back-to-back beats
+        visits[b["scene"]] = run
         prev = b["scene"]
         # variety by distance and height only: a sideways orbit pushed people to the frame edges and behind each other
         cam["dist"] = round(cam["dist"] * (1.0, 0.86, 1.1, 0.92, 1.04)[run % 5], 2)
