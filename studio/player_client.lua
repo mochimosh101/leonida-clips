@@ -229,7 +229,7 @@ conn = Run.RenderStepped:Connect(function()
 	if fxn == "flicker" then
 		bright = (n01(t * 9) < 0.45) and -0.75 or 0
 	elseif fxn == "blackout" then   -- dark, but the lead stays visible in a cold rim light (take 10: frames read as black)
-		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.5 or 0) or -0.38
+		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.35 or 0) or -0.22
 		tint = C(170, 190, 255)
 	elseif fxn == "thunder" then
 		bright = (fu < 0.12 or (fu > 0.22 and fu < 0.3)) and 0.6 or -0.25
@@ -245,7 +245,7 @@ conn = Run.RenderStepped:Connect(function()
 	elseif fxn == "glitch" then
 		if n01(t * 14) < 0.35 then kick = Vector3.new(math.noise(t * 60, 6), 0, 0) * 0.8; tint = C(170, 255, 255) end
 	elseif fxn == "spotlight" then
-		bright = -0.35
+		bright = -0.2
 	end
 	cam.CFrame = CFrame.lookAt(camPos + sway + kick, look + kick * 0.5)
 	dof.FocusDistance = d
