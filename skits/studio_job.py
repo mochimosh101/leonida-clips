@@ -33,7 +33,7 @@ def _cam(beat):
 
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
-CAPTION_FLOOR = 0.39 # captions (name label + words) end about 37% down the portrait frame
+CAPTION_FLOOR = 0.36 # caption words end about 34.5% down (CAP_Y 620 + half a 76 px line); gift take 8: less empty wall
 
 
 SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
@@ -166,6 +166,9 @@ def job(beats, speed=1 / 3):
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
                 c["x"] = round(c["x"] - mx, 2)
+        # gift takes 6-9: "characters small in frame, empty road/floor below": cap the distance so a single fills
+        # about half the frame height (FOV 40: frame height = 0.73 x dist; a 5.7-stud avatar at 15 is ~52%)
+        cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 18.0, 23.0)[min(3, len(chars))]), 2)
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
