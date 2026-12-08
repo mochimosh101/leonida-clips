@@ -42,7 +42,11 @@ def info():
 
 def exchange(sfx, code, pubkey, key_id):
     from nacl import encoding, public
-    cid, csec = creds(sfx)
+    # The main channel's client is a web client with no usable redirect, so it can borrow the desktop
+    # client of another channel (same Google Cloud project, so the same quota) via CLIENT_FROM=ES; its
+    # client id/secret secrets are then replaced too.
+    src = (os.environ.get("CLIENT_FROM") or "").strip().upper()
+    cid, csec = creds(src if src else sfx)
     body = urllib.parse.urlencode({"client_id": cid, "client_secret": csec, "code": code,
                                    "redirect_uri": REDIRECT, "grant_type": "authorization_code"}).encode()
     try:
@@ -61,9 +65,14 @@ def exchange(sfx, code, pubkey, key_id):
     if not tok.get("refresh_token"):
         return {**res, "ok": False, "error": "no refresh token returned"}
     box = public.SealedBox(public.PublicKey(pubkey.encode(), encoding.Base64Encoder()))
-    sealed = base64.b64encode(box.encrypt(tok["refresh_token"].encode())).decode()
-    name = f"YOUTUBE_REFRESH_TOKEN_{sfx}" if sfx else "YOUTUBE_REFRESH_TOKEN"
-    return {**res, "ok": True, "secret": name, "key_id": key_id, "encrypted_value": sealed}
+    p = f"_{sfx}" if sfx else ""
+    seal = lambda v: base64.b64encode(box.encrypt(v.encode())).decode()
+    res = {**res, "ok": True, "secret": f"YOUTUBE_REFRESH_TOKEN{p}", "key_id": key_id,
+           "encrypted_value": seal(tok["refresh_token"])}
+    if src:
+        res["also"] = [{"secret": f"YOUTUBE_CLIENT_ID{p}", "encrypted_value": seal(cid)},
+                       {"secret": f"YOUTUBE_CLIENT_SECRET{p}", "encrypted_value": seal(csec)}]
+    return res
 
 
 if __name__ == "__main__":
@@ -74,5 +83,5 @@ if __name__ == "__main__":
         sfx = os.environ["SFX"].strip().upper()
         sfx = "" if sfx == "MAIN" else sfx
         r = exchange(sfx, os.environ["CODE"].strip(), os.environ["PUBKEY"].strip(), os.environ["KEY_ID"].strip())
-    print(json.dumps({k: v for k, v in r.items() if k != "encrypted_value"}, indent=1))
+    print(json.dumps({k: v for k, v in r.items() if k not in ("encrypted_value", "also")}, indent=1))
     json.dump(r, open(sys.argv[2], "w"), indent=1)
