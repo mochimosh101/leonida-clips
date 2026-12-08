@@ -755,6 +755,13 @@ const PROP_MAKERS = {
     const cd = cylinder(0.05, 0.3, [120, 190, 255]); cd.position.y = 0.52; g.add(cd);
     const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc040 })); fl.position.y = 0.72; g.add(fl);
     const ch = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), plastic([210, 30, 40])); ch.position.set(0.25, 0.42, 0.2); g.add(ch); return g; },
+  // cake preview review: "holding an intact whole cake" undercut the eaten-cake joke; one sad slice left on the plate
+  cake_slice: () => { const g = new THREE.Group(); const plate = cylinder(0.75, 0.06, [245, 245, 250]); plate.position.y = -0.3; g.add(plate);
+    const wedge = (r, h, col, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16, 1, false, 0, Math.PI / 3), plastic(col));
+      m.position.y = y; m.rotation.y = -Math.PI / 6 - Math.PI / 2; m.castShadow = true; g.add(m); return m; };
+    wedge(0.6, 0.5, [140, 80, 50], 0); wedge(0.62, 0.14, [255, 182, 210], 0.3);
+    for (const [x, z] of [[-0.3, 0.1], [0.35, -0.2], [0.1, 0.45]]) { const cr = block(0.09, 0.05, 0.09, [140, 80, 50], 0.01); cr.position.set(x, -0.25, z); g.add(cr); }
+    return g; },
   photo: () => { const g = new THREE.Group(); g.add(block(1.05, 0.85, 0.06, [120, 80, 50], 0.02));
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.65), new THREE.MeshBasicMaterial({ map: faceTex((c, n) => {
       const gr = c.createLinearGradient(0, 0, 0, n); gr.addColorStop(0, "#8fd3ff"); gr.addColorStop(1, "#f6e7b0"); c.fillStyle = gr; c.fillRect(0, 0, n, n);

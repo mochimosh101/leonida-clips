@@ -29,7 +29,7 @@ CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
 SCENES = ["shop", "obby", "spawn", "trade"]
-PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "photo", "burger", "balloon", "camera", "money"]
+PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money"]
 LAST_RENDER: dict = {}
 
 
@@ -99,7 +99,7 @@ Comedy rules:
   walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
 - SHOW THE SUBJECT (Mochi 2026-12-08: "they don't even show the subject like a cake or photo"). If the joke is
   about an object, someone HOLDS it on screen from their first line about it: set "hold" on that line. Props:
-  phone, egg, clock, sword, book, cup, key, coin, letter, gift, flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money. Pick the episode's object from this list (write the cake joke, not a vase joke), and
+  phone, egg, clock, sword, book, cup, key, coin, letter, gift, flashlight, trophy, wand, map, ball, pizza, cake, cake_slice (a plate with one slice left, for a half-eaten cake), photo, burger, balloon, camera, money. Pick the episode's object from this list (write the cake joke, not a vase joke), and
   hand it over by giving it to the other character's next line.
 - Running gags across episodes (callbacks to earlier parts) make it a series. Keep continuity with the
   episode list given.
@@ -441,7 +441,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
     cam_x, cam_w = None, None
     was_close = False
-    pair = []
+    pair, last_pair = [], []
     n = int(total * FPS)
     states, meta = [], []
     for fi in range(n):
@@ -472,13 +472,16 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         want_w = 6.4 if close else min(13.0, max(8.0, (hi - lo + 4.4) / 0.84))
         want_fl = 0.97 if close else 0.80                  # close-ups frame from the knees up, face mid-screen
         want_x = (lo + hi) / 2
-        if fi == 0 or close != was_close:      # cut (not pan) into and out of close-ups, like a cartoon edit
+        # cut (not pan) into and out of close-ups and whenever the shot's pair changes, like a cartoon edit: a slow
+        # pan between pairs left a half-cut Barry at the frame edge (cake preview, 14.5 s)
+        if fi == 0 or close != was_close or set(pair) != set(last_pair):
             cam_x, cam_w, cam_fl = want_x, want_w, want_fl
         else:
             cam_x = cam_x + (want_x - cam_x) * 0.14
             cam_w = cam_w + (want_w - cam_w) * 0.14
             cam_fl = cam_fl + (want_fl - cam_fl) * 0.14
         was_close = close
+        last_pair = list(pair)
         pxu = draw.W / cam_w
         chars, rots = [], {}
         cam_st = cam_x + OFFSET_PX / pxu

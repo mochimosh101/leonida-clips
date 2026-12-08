@@ -163,6 +163,12 @@ local smallParts = {}
 local poles = {}         -- thin upright parts (posts, flag poles) anywhere in the place
 local storeModels = {}   -- Creator Store set dressing (trees, lamps, bushes, pines, rocks): judged by the model's box
 local avatars = workspace:FindFirstChild("Avatars")
+local glassy = {}        -- gift takes 3-4: closer street shots looked bleached, as if seen through a pale pane
+for _, p in ipairs(workspace:GetDescendants()) do
+	if p:IsA("BasePart") and p.Transparency > 0.02 and p.Transparency < 0.98 and not (avatars and p:IsDescendantOf(avatars)) then
+		table.insert(glassy, p)
+	end
+end
 for _, p in ipairs(workspace:GetDescendants()) do
 	if p:IsA("Model") and p.Name:match("^Store") and p.Name ~= "StoreRegister" then
 		table.insert(storeModels, p)
@@ -334,6 +340,16 @@ conn = Run.RenderStepped:Connect(function()
 		for _, p in ipairs(poles) do
 			local lp = base:PointToObjectSpace(p.Position)
 			if lp.Z < d + 1 and math.abs(lp.X - b.cam.x) < 6 + math.abs(d - lp.Z) * 0.45 then now[p] = true end
+		end
+		-- any see-through part (glass, invisible walls, spawn pads) between the camera and the stage line, or around
+		-- the camera itself, is hidden whatever its size
+		local camPos = base:PointToWorldSpace(Vector3.new(b.cam.x, 0, d))
+		for _, p in ipairs(glassy) do
+			local lp = base:PointToObjectSpace(p.Position)
+			local half = p.Size.Magnitude / 2
+			local rel = p.CFrame:PointToObjectSpace(camPos)
+			local holdsCam = math.abs(rel.X) <= p.Size.X / 2 + 1 and math.abs(rel.Z) <= p.Size.Z / 2 + 1
+			if holdsCam or (lp.Z + half > 0.6 and lp.Z - half < d + 1) then now[p] = true end
 		end
 		for _, m in ipairs(storeModels) do
 			local cf, size = m:GetBoundingBox()
