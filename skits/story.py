@@ -518,7 +518,7 @@ def overlay(frame, t, beats, draw):
                 widths = [d.textlength(x, font=f) for x in txt]
                 total_w = sum(widths) + gap * (len(txt) - 1)
             x = draw.SAFE_CX - total_w / 2
-            col_talk = SPEAKER_COLORS.get(s.get("voice"), (255, 255, 255))   # narration: plain white words like the reference
+            col_talk = (255, 255, 255)   # white words like the reference; the coloured name label above says who talks (blue on Barry's green apron was hard to read)
             for (a0, a1, _), word, w in zip(ch, txt, widths):
                 on = a0 <= tw < a1 + 0.08
                 pop = 1.0 + (0.12 * max(0.0, 1 - (tw - a0) / 0.12) if on else 0)
