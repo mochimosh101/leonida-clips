@@ -37,12 +37,13 @@ CAPTION_FLOOR = 0.39 # captions (name label + words) end about 37% down the port
 
 
 def _headroom(cam, chars, scene):
-    """Aim higher until every head top sits below the caption band (takes 12-15: captions on faces in close-ups)."""
+    """Aim so the highest head top sits just under the caption band (takes 12-15: captions on faces in close-ups;
+    take 21: heads far below the captions left an empty band)."""
     if not chars:
         return
     alpha = math.atan((0.5 - CAPTION_FLOOR) * 2 * math.tan(math.radians(FOV / 2)))
     d_min = cam["dist"] * (1 - (cam.get("push") or 0) * 0.25)   # the push dolly ends closest
-    need = cam["look_y"]
+    need = -1e9   # take 21: also aim LOWER when heads sit far below the captions (empty band, top-heavy frames)
     for c in chars:
         top = HEAD_TOP + (2.4 if scene == "shop" and c["id"] == "barry" else 0)
         dep = max(3.0, d_min - c["z"])

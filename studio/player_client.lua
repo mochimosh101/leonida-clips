@@ -40,7 +40,7 @@ L.ClockTime = 14.5; L.Brightness = 2; L.ExposureCompensation = 0; L.EnvironmentD
 L.Ambient = C(90, 90, 95); L.OutdoorAmbient = C(140, 140, 145); L.FogEnd = 100000
 local function fx(cls, props) local e = Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
 fx("BloomEffect", {Intensity = 0.15, Size = 18, Threshold = 2})
-local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.2, FocusDistance = 14, InFocusRadius = 14, NearIntensity = 0})
+local dof = fx("DepthOfFieldEffect", {FarIntensity = 0.06, FocusDistance = 14, InFocusRadius = 14, NearIntensity = 0})
 fx("ColorCorrectionEffect", {Saturation = 0.08, Contrast = 0.06, TintColor = C(255, 255, 255)})
 local night = fx("ColorCorrectionEffect", {Brightness = 0, TintColor = C(255, 255, 255)})
 night.Name = "Night"
