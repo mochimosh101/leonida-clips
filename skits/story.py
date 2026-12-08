@@ -524,8 +524,8 @@ def overlay(frame, t, beats, draw):
                 x += w + gap
             break
     if s.get("voice") in SPEAKER_COLORS and u < s["t"][1] - s["t"][0]:
-        f = draw.font(44)
-        d.text((draw.SAFE_CX, CAP_Y - 92), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+        f = draw.font(60)                                     # take 20: 44 px names were hard to read on a phone
+        d.text((draw.SAFE_CX, CAP_Y - 104), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],
                stroke_width=8, stroke_fill=(10, 10, 16))
     if hook:                                                  # Part 2 hook gets its own moment
