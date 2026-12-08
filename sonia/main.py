@@ -534,7 +534,7 @@ def _wrap(toks: list[str], width: int = 18) -> list[int]:
 # Sonia's story on the top half, our own code-drawn block parkour (splitfacts/parkour.py, no copyright) on the
 # bottom half, captions on the seam. Set by config "layout: split"; each posted Short records its layout.
 SPLIT = False
-SPLIT_Y0 = 180            # top half = rows 180..1140 of Sonia's full-frame shot (face to mid-torso)
+SPLIT_Y0 = 120            # top half = rows 120..1080 of Sonia's full-frame shot (face to mid-torso)
 
 
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
