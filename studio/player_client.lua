@@ -213,7 +213,7 @@ function stageFx(b, base, fxn)
 end
 local rimPart = Instance.new("Part"); rimPart.Anchored = true; rimPart.CanCollide = false; rimPart.Transparency = 1
 rimPart.Size = Vector3.new(0.2, 0.2, 0.2); rimPart.Parent = workspace
-local rim = Instance.new("PointLight"); rim.Brightness = 1.6; rim.Range = 12; rim.Color = C(200, 215, 255); rim.Shadows = false
+local rim = Instance.new("PointLight"); rim.Brightness = 0.8; rim.Range = 12; rim.Color = C(200, 215, 255); rim.Shadows = false
 rim.Enabled = false; rim.Parent = rimPart
 local t0 = os.clock()
 local conn
@@ -265,7 +265,7 @@ conn = Run.RenderStepped:Connect(function()
 	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
 	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or 14.5
-	L.ExposureCompensation = b.night and 0.45 or 0                      -- take 17: night faces read murky
+	L.ExposureCompensation = b.night and 0.2 or 0                      -- take 17: night faces read murky
 	L.OutdoorAmbient = b.night and C(150, 155, 180) or C(140, 140, 145)
 	stageFx(b, base, fxn)
 	-- take 23: at night the lead melts into the dark set; a soft key light just in front of them separates them
