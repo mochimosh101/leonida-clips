@@ -150,7 +150,7 @@ local avatars = workspace:FindFirstChild("Avatars")
 for _, p in ipairs(workspace:GetDescendants()) do
 	if p:IsA("Model") and p.Name:match("^Store") and p.Name ~= "StoreRegister" then
 		table.insert(storeModels, p)
-	elseif p:IsA("BasePart") and math.max(p.Size.X, p.Size.Z) < 1.2 and p.Size.Y > 2.5
+	elseif p:IsA("BasePart") and math.max(p.Size.X, p.Size.Z) < 1.2 and p.Size.Y > 2.5 and not p.Name:match("Door")
 		and not (avatars and p:IsDescendantOf(avatars))
 		and not ((p:FindFirstAncestorWhichIsA("Model") or p).Name:match("^Store")) then
 		table.insert(poles, p)
