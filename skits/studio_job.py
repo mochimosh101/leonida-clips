@@ -33,7 +33,7 @@ def _cam(beat):
 
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
-CAPTION_FLOOR = 0.36 # caption words end about 34.5% down (CAP_Y 620 + half a 76 px line); gift take 8: less empty wall
+CAPTION_FLOOR = 0.15 # head tops just under the top UI; captions now sit over the middle of the picture (story.CAP_Y 1180)
 
 
 SIDE_SAFE = 0.65   # faces stay inside the middle 65% of the half-width (the like/comment column is on the right)
@@ -171,10 +171,43 @@ def job(beats, speed=1 / 3):
         cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 18.0, 23.0)[min(3, len(chars))]), 2)
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
-        out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
-                        fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
-                        cam=cam, chars=chars))
+        first = dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
+                     fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
+                     cam=cam, chars=chars)
+        out.extend(_split_shot(first, b))
     return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
+
+
+SHOT_MAX = 2.4    # Mochi's reference (@onyxhim, 611k plays): a cut every ~1.6 s, no shot over ~4 s, tight close-ups
+ONE_SHOT_FX = {"thunder", "shake", "flash", "boom", "explosion", "glitch"}
+
+
+def _split_shot(shot, b):
+    """A line longer than SHOT_MAX gets a second angle halfway through: a close-up on the speaker (or the lead), a
+    reaction close-up on the listener in a two-shot, so every ~1.5-2 s the picture changes like the reference."""
+    t0, t1 = shot["t0"], shot["t1"]
+    if t1 - t0 <= SHOT_MAX or t0 < 0.5 or not shot["chars"]:
+        return [shot]
+    mid = round(t0 + (t1 - t0) / 2, 3)
+    dt = mid - t0
+    a = dict(shot, t1=mid)
+    chars = shot["chars"]
+    speaker = next((c for c in chars if c["words"]), None)
+    pick = speaker or chars[0]
+    if len(chars) == 2 and speaker and not b.get("twist"):
+        # listener reaction on even lines, speaker close-up otherwise
+        pick = next(c for c in chars if c is not speaker) if int(t0 * 10) % 2 == 0 else speaker
+    c2 = dict(pick, x=0.0, z=0.0, action="",
+              words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
+    cam = dict(shot["cam"])
+    cam["dist"] = round(max(8.5, min(cam["dist"], 15.0) * 0.62), 2)
+    cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
+    cam["x"], cam["push"] = 0.0, 0.3
+    _headroom(cam, [c2], b["scene"])
+    bshot = dict(shot, t0=mid, cam=cam, chars=[c2], fx=("" if shot["fx"] in ONE_SHOT_FX else shot["fx"]))
+    return [a, bshot]
+
+
 
 
 if __name__ == "__main__":
