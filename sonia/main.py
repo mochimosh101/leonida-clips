@@ -530,6 +530,13 @@ def _wrap(toks: list[str], width: int = 18) -> list[int]:
     return breaks
 
 
+# Split-screen test (Mochi, Dec 8: chose "test split-screen", the Facts layout that gets ~500 views/Short):
+# Sonia's story on the top half, our own code-drawn block parkour (splitfacts/parkour.py, no copyright) on the
+# bottom half, captions on the seam. Set by config "layout: split"; each posted Short records its layout.
+SPLIT = False
+SPLIT_Y0 = 120            # top half = rows 120..1080 of Sonia's full-frame shot (face to mid-torso)
+
+
 def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) -> str:
     head = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
@@ -556,10 +563,14 @@ def build_ass(path: str, segs: list[dict], ep_no: int, ep: Episode, dur: float) 
         if s["kind"] == "fact":
             n_lines = 1 + len(_wrap([w for _, _, w in s["words"]])) if s.get("mood") == "silent" else 1
             tag_y = 1205 if s.get("mood") != "silent" else int(1330 - n_lines * 43 - 20)
+            if SPLIT:
+                tag_y = int(960 - n_lines * 43 - 20)
             ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(s['start'] + s['dur'])},Fact,,0,0,0,,"
                       f"{{\\fad(150,0)\\an5\\pos(540,{tag_y})}}DATO REAL")
         # where the words pop: over the picture on scenes, below Sonia's face when she's full screen
         ypos = 760 if s["kind"] == "scene" else 1330
+        if SPLIT:
+            ypos = 960            # on the seam between the halves, like the Facts channel
         words = s["words"]
         if s.get("mood") == "silent":
             # she says nothing here: the line builds up on screen as a readable block, then holds
@@ -790,14 +801,22 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
     # No synthetic music bed (Dec 3): in the quiet parts loudnorm pumped it into a flat drone as loud as her voice.
     # One steady gain for the whole Short (two-pass loudnorm, linear), so quiet parts stay quiet.
     afilt = "highpass=f=70," + _loudnorm_linear(joined)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined,
-                    "-filter_complex", f"[0:v]ass='{ass_f}'[vout];[0:a]{afilt}[aout]",
+    ins, vchain = ["-i", joined], f"[0:v]ass='{ass_f}'[vout]"
+    if SPLIT:
+        from splitfacts import parkour
+        bottom = parkour.make(os.path.join(work, "parkour.mp4"), seconds=dur + 0.5,
+                              seed=int.from_bytes(slug(ep.premise).encode()[:6], "big"))
+        ins += ["-i", bottom]
+        vchain = (f"[0:v]crop={W}:{H // 2}:0:{SPLIT_Y0}[top];[1:v]scale={W}:{H // 2},setsar=1,fps={FPS}[bot];"
+                  f"[top][bot]vstack=inputs=2,ass='{ass_f}'[vout]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins,
+                    "-filter_complex", f"{vchain};[0:a]{afilt}[aout]",
                     "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", "-r", str(FPS),
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart",
                     out], check=True)
     return {"duration": round(dur, 1), "spoken": " ".join(p["text"] for p in plan), "images": used_images,
-            "outfit": outfit,
+            "outfit": outfit, "layout": "split" if SPLIT else "full",
             "said": [p["text"] for p in plan if p["mood"] == "say"],
             "moods": [p["kind"] for p in plan], "credits": credits}
 
@@ -879,6 +898,10 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
          "a jarring way, anything sexual, suggestive framing, gore, or a picture that has nothing to do with the "
          "premise. Small stylistic things are fine (the banner may word the premise differently, overlay chips "
          "may move). ok=false only for real problems a viewer would notice; list them.")
+    if SPLIT:
+        q += (" Layout note: this is a split-screen Short on purpose. The top half is Sonia's shot cropped to her "
+              "face and upper body, and the bottom half is blocky code-drawn parkour gameplay; captions sit on the "
+              "line between them. Judge glitches, not the layout.")
     resp = anthropic.Anthropic().messages.parse(
         model=cfg.get("check_model", cfg["writer_model"]), max_tokens=4000,
         messages=[{"role": "user", "content": frames + [{"type": "text", "text": q}]}],
@@ -913,6 +936,10 @@ def main() -> int:
     a = ap.parse_args()
     with open(os.path.join(ROOT, a.config)) as f:
         cfg = yaml.safe_load(f)
+    global SPLIT
+    SPLIT = cfg.get("layout") == "split"
+    from sonia import say as _say
+    _say.SPLIT = SPLIT
     upload = not a.dry_run
     if upload and not a.jobs and not os.environ.get("YOUTUBE_REFRESH_TOKEN"):
         print("Sonia's channel is not connected yet (secret YOUTUBE_REFRESH_TOKEN_SONIA missing); skipping")
@@ -1037,7 +1064,7 @@ def main() -> int:
         data["done"].append(ep.premise)
         data["posted"].append({"video_id": vid, "episode": ep_no, "title": title, "premise": ep.premise,
                                "series": ep.series, "hook_style": ep.hook_style, "ending_style": ep.ending_style,
-                               "outfit": info.get("outfit", "rosa"),
+                               "outfit": info.get("outfit", "rosa"), "layout": info.get("layout", "full"),
                                "duration": info["duration"], "moods": info["moods"], "format": "sonia-say" if cfg.get("mode") == "say" else "sonia-ysi",
                                "photos": [c["id"] for c in info["credits"]],
                                "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})

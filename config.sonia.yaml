@@ -10,6 +10,7 @@ check_model: "claude-sonnet-5-5"     # looks at each picture and the finished Sh
 episodes_per_batch: 8
 # v2 (Dec 1): Sonia says each episode herself in 3 grok.com clips (sonia/say.py); no TTS voice, no stock reactions
 mode: "say"
+layout: split                      # Dec 8 test (Mochi): story on top, code-drawn parkour below; posted[].layout records it
 clips_ahead: 3                     # keep speaking clips ready for this many queued episodes (3 = ~1.5 days; less grok waste)
 
 voice:                               # free Microsoft Edge voice (warm Latin American Spanish)

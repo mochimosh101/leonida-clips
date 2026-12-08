@@ -59,7 +59,7 @@ jobs:
           fc-cache -f >/dev/null; fc-list | grep -ci montserrat || true
 
       - name: Install Python deps
-        run: pip install anthropic pydantic pyyaml requests edge-tts google-api-python-client google-auth faster-whisper "av>=15,<17"
+        run: pip install anthropic pydantic pyyaml requests edge-tts google-api-python-client google-auth faster-whisper "av>=15,<17" numba
 
       - name: Make (and post) the next Sonia Short
         env:

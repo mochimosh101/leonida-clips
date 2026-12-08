@@ -64,7 +64,9 @@ def next_job(skip=()):
         try:
             gh(f"repos/{REPO}/contents/{jid}.mp4?ref=studio/renders")
             continue                                   # already rendered
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as e:
+            if "404" not in (e.stderr or "") + (e.stdout or ""):
+                continue                               # 2026-12-08: a transient API error re-recorded an old job
             return jid, gh(f"repos/{REPO}/contents/{name}?ref=studio/jobs", "-H", "Accept: application/vnd.github.raw")
     return None
 
@@ -150,8 +152,13 @@ def _record(jid, job, region):
 
 
 def upload(jid, path, dry=False):
-    body = json.dumps({"message": f"Studio render {jid}", "branch": "studio/renders",
-                       "content": base64.b64encode(open(path, "rb").read()).decode()})
+    meta = {"message": f"Studio render {jid}", "branch": "studio/renders",
+            "content": base64.b64encode(open(path, "rb").read()).decode()}
+    try:                                        # replacing an existing render needs its sha
+        meta["sha"] = json.loads(gh(f"repos/{REPO}/contents/{jid}.mp4?ref=studio/renders"))["sha"]
+    except (subprocess.CalledProcessError, KeyError, ValueError):
+        pass
+    body = json.dumps(meta)
     gh("-X", "PUT", f"repos/{REPO}/contents/{jid}.mp4", "--input", "-", data=body)
     if jid.endswith("-stills"):                 # framing check only (skits/studio_stills.py): no finish run
         return
