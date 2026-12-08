@@ -47,6 +47,8 @@ def job(beats, speed=1 / 3):
         chars = []
         for cid, c in b["cast"].items():
             z = min(2.5, (c.get("z", 0.0) + 0.9) * 1.34) if shop else c.get("z", 0.0) * K   # customers not right at the lens
+            if shop and "barry" not in b["cast"]:   # take 14: a lone customer at z 2.5 filled the frame under the captions
+                z = 0.0
             lead = b.get("lead", 0.0)
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
