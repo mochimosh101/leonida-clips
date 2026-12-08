@@ -112,16 +112,23 @@ FORMAT
   bedroom_solo [one], bedroom_two [main, other], classroom_two [main, other], classroom_crowd [main, left, right],
   home_two [main, other] (living room and kitchen), forest_solo [one], forest_two [main, other] (campsite),
   castle_two [main, other], castle_crowd [main, left, right] (castle courtyard), obby_two [main, other] (floating
-  sky islands), market_two [main, other]. Pick the places the story really happens in and use at least 4 different
-  places per part; never the same setup three beats in a row. Close-ups for reactions, dialogue and the twist.
+  sky islands), market_two [main, other]. Tell it in SCENES like a real
+  film: stay in one place for a run of 3 to 6 beats, then move on for a reason the viewer sees (someone walk_out,
+  then walk_in at the next place). Use 3 or 4 places per part; never hop back and forth between places beat by beat.
+  Vary the setup inside a scene instead (forest_two -> forest_solo on the speaker -> forest_two). Barry's shop shots
+  are his cutaways: use them only when Barry is really in the scene. Close-ups for reactions, dialogue and the twist.
   night=true for dark or scary stretches. Mark the single biggest reveal per part with twist=true.
 - MOVEMENT AND OBJECTS. Nobody just stands there: give most beats an action for each character (actions list, in
   the same order as chars): jump, fall, dance, wave, facepalm, spin, cheer, cry, run, point, show (holds the prop up
   to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
-  flashlight, trophy, wand, map, ball, pizza. If the story centres on an object, choose one from this list so it is
-  on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
+  flashlight, trophy, wand, map, ball, pizza. Give a prop only when it matters to that beat, and never the same
+  prop to two characters in one beat (a flashlight in every hand looks like a glitch). If the story centres on an
+  object, choose one from this list so it is on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
   most beats.
+- PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
+  reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
+  clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
 - SHOW IT, DON'T JUST SAY IT. When the line describes something happening, tag the beat's fx so the viewer SEES and
   HEARS it: flicker (lights flicker), blackout (lights go out), thunder (flash + rumble), rain, shake (ground/screen
   shakes), door_slam, phone_ring, alarm (red flashing), glitch (the world glitches), smoke, sparkle (magic), explosion,
