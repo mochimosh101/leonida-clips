@@ -492,7 +492,8 @@ def overlay(frame, t, beats, draw):
     if t < 2.8 and STORY.get("title"):
         f = draw.font(84)
         a = min(1.0, t / 0.25) * min(1.0, (2.8 - t) / 0.3)
-        y = draw.SAFE_Y0 + 70
+        # take 22: the title floated far above the first caption; sit it right on top of the caption block
+        y = CAP_Y - (200 if s.get("voice") in SPEAKER_COLORS else 112)
         d.text((draw.SAFE_CX, y), STORY["title"], font=f, fill=(255, 214, 60, int(255 * a)), anchor="mm",
                stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
