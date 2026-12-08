@@ -96,7 +96,10 @@ local function prop(name)
 	elseif name == "coin" then part(Vector3.new(0.12, 0.75, 0.75), C(250, 200, 50), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
 	elseif name == "letter" then part(Vector3.new(1.1, 0.75, 0.04), C(250, 246, 232))
 	elseif name == "gift" then part(Vector3.new(0.9, 0.8, 0.9), C(80, 160, 240)); part(Vector3.new(0.2, 0.82, 0.92), C(250, 220, 70))
-	elseif name == "flashlight" then part(Vector3.new(0.3, 0.9, 0.3), C(60, 60, 70), Enum.Material.Metal); part(Vector3.new(0.4, 0.1, 0.4), C(255, 250, 200), Enum.Material.Neon, nil, CFrame.new(0, 0.5, 0))
+	elseif name == "flashlight" then part(Vector3.new(0.3, 0.9, 0.3), C(60, 60, 70), Enum.Material.Metal)
+		local lens = part(Vector3.new(0.4, 0.1, 0.4), C(255, 250, 200), Enum.Material.Neon, nil, CFrame.new(0, 0.5, 0))
+		local beam = Instance.new("SpotLight"); beam.Face = Enum.NormalId.Top; beam.Angle = 50; beam.Range = 24
+		beam.Brightness = 4; beam.Color = C(255, 244, 210); beam.Shadows = true; beam.Parent = lens   -- take 15: a visible beam at night
 	elseif name == "trophy" then part(Vector3.new(0.8, 0.9, 0.8), C(250, 200, 50), Enum.Material.Metal, nil, CFrame.new(0, 0.3, 0))
 	elseif name == "wand" then part(Vector3.new(0.08, 1.3, 0.08), C(70, 45, 30), nil, nil, CFrame.new(0, 0.5, 0)); part(Vector3.new(0.35, 0.35, 0.35), C(255, 225, 75), Enum.Material.Neon, Enum.PartType.Ball, CFrame.new(0, 1.2, 0))
 	elseif name == "map" then part(Vector3.new(1.2, 0.85, 0.04), C(228, 205, 150))
@@ -233,7 +236,7 @@ conn = Run.RenderStepped:Connect(function()
 	local bright, tint, kick = 0, nil, Vector3.zero
 	local function n01(a) return (math.noise(a, 7.3) + 0.5) end
 	if fxn == "flicker" then
-		bright = (n01(t * 9) < 0.45) and -0.3 or 0.05   -- take 12: -0.75 dips read as black frames
+		bright = (n01(t * 9) < 0.45) and -0.18 or 0.1   -- takes 12/15: deeper dips read as black or murky
 	elseif fxn == "blackout" then   -- dark, but the lead stays visible in a cold rim light (take 10: frames read as black)
 		bright = fu < 0.35 and ((n01(t * 12) < 0.5) and -0.35 or 0) or -0.22
 		tint = C(170, 190, 255)

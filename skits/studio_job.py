@@ -32,6 +32,25 @@ def _cam(beat):
                     x=0.0, look_y=round(4.2 + (0.88 - floor) * 6 - (0.7 if close else 0), 2), push=beat.get("push", 0.35))
 
 
+HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
+CAPTION_FLOOR = 0.39 # captions (name label + words) end about 37% down the portrait frame
+
+
+def _headroom(cam, chars, scene):
+    """Aim higher until every head top sits below the caption band (takes 12-15: captions on faces in close-ups)."""
+    if not chars:
+        return
+    alpha = math.atan((0.5 - CAPTION_FLOOR) * 2 * math.tan(math.radians(FOV / 2)))
+    d_min = cam["dist"] * (1 - (cam.get("push") or 0) * 0.25)   # the push dolly ends closest
+    need = cam["look_y"]
+    for c in chars:
+        top = HEAD_TOP + (2.4 if scene == "shop" and c["id"] == "barry" else 0)
+        dep = max(3.0, d_min - c["z"])
+        th = math.atan((top - cam["height"]) / dep)
+        need = max(need, cam["height"] + d_min * math.tan(th - alpha))
+    cam["look_y"] = round(need, 2)
+
+
 def job(beats, speed=1 / 3):
     out = []
     prev, run = None, 0
@@ -57,6 +76,7 @@ def job(beats, speed=1 / 3):
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
                 c["x"] = round(c["x"] - mx, 2)
+        _headroom(cam, chars, b["scene"])
         out.append(dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")),
                         fx=b.get("fx", ""), lead=round(b.get("lead", 0.0), 3),
                         cam=cam, chars=chars))
