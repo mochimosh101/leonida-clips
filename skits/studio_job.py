@@ -182,6 +182,7 @@ def job(beats, speed=1 / 3):
         cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 15.5, 21.0)[min(3, len(chars))]), 2)
         if b["scene"] == "shop" and len(chars) == 1:   # take 14: Barry small behind a big empty counter
             cam["dist"] = round(min(cam["dist"], 11.5), 2)
+            cam["height"] = round(min(cam["height"], 4.8), 2)   # take 20: a 6.6 high angle put half his face in shadow
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
         first = dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
