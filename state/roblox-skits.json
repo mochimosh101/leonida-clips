@@ -1,9 +1,285 @@
 {
   "queue": [
     {
-      "title": "Noob pretends to be an NPC to stand at spawn \ud83d\udc80 Roblox",
-      "hook": "The noob says he's an NPC",
-      "scene": "spawn",
+      "title": "Knight goes on an epic quest for one burger \ud83d\udc80 Roblox",
+      "hook": "An epic quest. For a burger.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Halt, old hermit! I seek the legendary burger!",
+          "expr": "angry",
+          "action": "jump",
+          "hold": "sword"
+        },
+        {
+          "who": "barry",
+          "text": "There's a caf\u00e9 at the bottom of the hill.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I crossed nine lava rivers to get here!",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "There's a bridge.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I fought a dragon for this ancient map!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": "map"
+        },
+        {
+          "who": "barry",
+          "text": "That's the caf\u00e9's menu. Burgers are on page two.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My grandad sought this burger. He never returned.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "He works at the caf\u00e9. Lovely man.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Grandad?! He said he was on an eternal quest!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "He sent this up. You owe him five pounds.",
+          "expr": "smug",
+          "action": "",
+          "hold": "burger"
+        }
+      ],
+      "description": "A brave knight crosses lava, dragons and sky islands for one legendary burger. Barry knows a shortcut. #shorts #roblox #knight",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "fantasy comedy",
+        "knight quest",
+        "barrys shop",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Trader sold the noob a LEGENDARY egg that's boiled \ud83d\udc80 Roblox",
+      "hook": "Legendary egg. Slightly cooked.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "This egg hatches a legendary pet. Only one exists.",
+          "expr": "smug",
+          "action": "",
+          "hold": "egg"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'll trade my whole inventory!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's a hard-boiled egg, Kevin.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's pre-warmed. For convenience.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's moving! It's hatching!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": "egg"
+        },
+        {
+          "who": "barry",
+          "text": "You're shaking it.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I've never had a pet. Mum's allergic to legendaries.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. I can hear it. It's definitely hatching.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! It hatched breakfast!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Legendary breakfast. I'll trade you some toast for it.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Mia's latest limited: a legendary pet egg. Barry has notes. Kevin has hope. #shorts #roblox #pettrading",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox pets",
+        "pet trading",
+        "roblox noob",
+        "roblox scam",
+        "barrys shop",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Tryhard's 500 win streak was a solo server \ud83d\udc80 Roblox",
+      "hook": "500 wins. Zero opponents.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "500-win streak. Undefeated. Bow down.",
+          "expr": "smug",
+          "action": "",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "You were the only player in the server.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Still counts! Nobody could stop me!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Nobody was there.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, can I race you?",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Server's full. Come back in 2030.",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "If I lose, my streak hits zero. It's all I've got.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I already finished, bro. You were talking.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's lag! LAG!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Congratulations, Kevin. One-win streak. Undefeated.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx has a 500-win streak. Barry has questions about the competition. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard vs noob",
+        "win streak",
+        "roblox lag",
+        "barrys shop",
+        "shorts"
+      ]
+    },
+    {
+      "title": "The noob tried to sell Barry FREE robux \ud83d\udc80 Roblox",
+      "hook": "It's not a scam. Promise.",
+      "scene": "shop",
       "start_cast": [
         "kevin",
         "barry"
@@ -11,68 +287,84 @@
       "lines": [
         {
           "who": "kevin",
-          "text": "Welcome to spawn. I'm an NPC now, bro.",
-          "expr": "neutral",
-          "action": ""
+          "text": "Barry, want free Robux? It's not a scam, I promise.",
+          "expr": "happy",
+          "action": "",
+          "hold": "phone"
         },
         {
           "who": "barry",
-          "text": "You blinked.",
+          "text": "I'm an NPC. I've seen things. Mostly that sentence.",
           "expr": "neutral",
-          "action": ""
+          "action": "",
+          "hold": ""
         },
         {
           "who": "kevin",
-          "text": "NPCs blink. I've stood here since Tuesday.",
+          "text": "Just send 100 Robux for processing, bro.",
           "expr": "smug",
-          "action": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Noob. Where's the obby?",
-          "expr": "angry",
-          "action": "walk_in"
-        },
-        {
-          "who": "kevin",
-          "text": "Can't answer, bro. I'm decoration.",
-          "expr": "neutral",
-          "action": ""
+          "action": "",
+          "hold": ""
         },
         {
           "who": "barry",
-          "text": "He's AFK grinding. Seventy-two hours left for a cardboard crown.",
+          "text": "That's the exact scam Mia ran on you yesterday.",
           "expr": "neutral",
-          "action": ""
+          "action": "",
+          "hold": ""
         },
         {
           "who": "kevin",
-          "text": "You get to stand here forever. I wanted to matter too.",
+          "text": "Yeah! It worked so well, I'm passing it on.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "How much did you lose?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Everything, bro. I just want one person to fall for it.",
           "expr": "sad",
-          "action": ""
+          "action": "",
+          "hold": ""
         },
         {
           "who": "barry",
-          "text": "Fine. You're an NPC. Your line is 'Welcome.'",
+          "text": "Fine. Here's one Robux. Don't tell anyone.",
           "expr": "neutral",
-          "action": ""
+          "action": "",
+          "hold": "coin"
         },
         {
           "who": "kevin",
-          "text": "WELCOME! Wait... timer reset. Seventy-two hours again.",
-          "expr": "shocked",
-          "action": "jump"
+          "text": "Yes! Now I send it to Mia for processing!",
+          "expr": "happy",
+          "action": "walk_out",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "It's a pyramid. And I'm the bottom.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": "none"
         }
       ],
-      "description": "kevin2013 has been AFK at spawn since Tuesday and now says he's an NPC. Barry, an actual NPC since 2006, is not impressed. Then he gives Kevin one line.",
+      "description": "Kevin finally learned how free Robux works... from the wrong side. Barry has seen this since 2006. #shorts #roblox #freerobux",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox afk",
-        "roblox npc",
+        "free robux",
+        "roblox scam",
         "roblox noob",
-        "afk grinding",
-        "roblox funny",
+        "barry npc",
+        "barrys shop",
         "shorts"
       ]
     }
@@ -133,9 +425,17 @@
       "youtube_id": "AmKVVdyW3hs",
       "format": "skit",
       "posted_at": "2026-12-08T16:30:23Z"
+    },
+    {
+      "part": 8,
+      "title": "Detective Barry investigates who ate his birthday (Part 8)",
+      "hook": "Who ate the birthday cake?",
+      "youtube_id": "G7E5ru6a_2k",
+      "format": "skit",
+      "posted_at": "2026-12-09T03:50:22Z"
     }
   ],
-  "next_part": 8,
+  "next_part": 9,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -12541,6 +12841,183 @@
         "median 5/10 over [5, 5, 5]; score 5/10; 1.0s\u201339.6s (every skit frame): the 'TRADING PLAZA' sign text is wider than its orange box. The 'T' and the 'A' spill past the box edges on both sides and overlap the dark outline, so it reads as broken.; 1.0s\u201339.6s: the 'TRADING PLAZA' sign sits inside the top red UI zone, so YouTube's top bar will cover it on phones.; 28.3s: Barry's raised arm is cropped by the left frame edge, which looks awkward while he is the speaker (minor).; 39.6s: there is no speech bubble, so the shot is a static, empty-feeling beat with no dialogue cue (minor).; 44.7s: the giveaway end card switches abruptly from flat 2D vector art to a 3D-rendered blurry shop, which feels like a different video (minor).; 44.7s: the bottom bunting and gift row are partly in the bottom red zone, so the lower third looks cluttered under the title overlay (minor). | to reach 9: Widen the orange 'TRADING PLAZA' box, or shrink the font, so the text sits fully inside it with padding.; Move the 'TRADING PLAZA' sign down below the top red zone (roughly y>115), or drop it and use the hook title area instead.; Keep the speaking character's gesturing arm inside the frame at 28.3s, or reduce the swing.; Give the 39.6s beat a reaction bubble or a punchline caption so it doesn't feel empty.; Match the end-card art style to the skit, or add a short transition into it. || score 5/10; All dialogue frames (1.0s\u201339.6s): the 'TRADING PLAZA' sign text runs past its orange box. The 'T' and the final 'A' stick out beyond the left and right borders, so the sign looks broken in every scene.; All dialogue frames (1.0s\u201339.6s): the 'TRADING PLAZA' sign sits inside the top red UI zone, so a phone's top bar will partly cover it.; 1.0s, 5.7s, 11.3s, 17.0s, 28.3s, 34.0s: the speech bubbles sit on top of the stall awnings. They partly cover the striped tops, which looks cluttered rather than deliberately layered.; 5.7s: Barry's arm stretches into a long flat white bar reaching into Mia's body. It reads as clipping or a stretched limb rather than a natural gesture.; 39.6s: the scene ends with no bubble and no punchline visual, just a static pose. The ending feels empty before the hard cut to the giveaway card.; 44.7s: the jump from the flat 2D plaza to a 3D-rendered giveaway set is jarring and looks pasted on. | to reach 9: Resize the orange sign box (or shrink the font) so 'TRADING PLAZA' sits fully inside it with padding.; Move the sign down below the top red zone, into the clear area.; Place the speech bubbles so they don't cover the stall awnings, or move the stalls so the bubbles sit on clear background.; Fix Barry's extended arm at 5.7s so it doesn't stretch or clip into Mia; use a shorter pointing pose.; Give the final beat (around 39.6s) a visible punchline bubble or reaction so the ending isn't empty.; Use a short transition into the giveaway card, or match its art style to the skit. || score 5/10; 0.0s-39.6s (visible in every skit frame: 1.0s, 5.7s, 11.3s, 17.0s, 22.6s, 28.3s, 34.0s, 39.6s): the 'TRADING PLAZA' sign text is wider than its orange box; the 'T' and the final 'A' stick out past the left and right borders of the box. This is a persistent, obvious text-overflow flaw at the top of the screen.; 28.3s: Barry's raised arm shoots out to the far left edge of the frame and reads as a stretched, near-detached block next to his shoulder, which looks awkward.; 39.6s: there is no speech bubble at all and the upper half of the frame is empty, so the shot reads as dead air with an awkward empty layout.; 1.0s: the hook title stack (sign, PART 7, two title bars) plus the speech bubble crowd the upper middle of the frame, and the bubble sits tight under the title bars. | to reach 9: Widen the 'TRADING PLAZA' sign box, or shrink its font, so the text sits fully inside the box with even padding on both sides.; Keep Barry's gesture arm attached and within a natural range at 22.6s and 28.3s, so it stays visibly connected to his shoulder instead of stretching to the frame edge.; Fill the silent beat at about 39.6s with a reaction bubble or a sound-effect caption, or trim it so there's no dead air.; Add a bit more vertical spacing between the hook title bars and the first speech bubble at 1.0s."
       ],
       "at": "2026-12-08T07:51:36Z"
+    },
+    {
+      "title": "Noob pretends to be an NPC to stand at spawn \ud83d\udc80 Roblox",
+      "hook": "The noob says he's an NPC",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Welcome to spawn. I'm an NPC now, bro.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "You blinked.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "NPCs blink. I've stood here since Tuesday.",
+          "expr": "smug",
+          "action": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Noob. Where's the obby?",
+          "expr": "angry",
+          "action": "walk_in"
+        },
+        {
+          "who": "kevin",
+          "text": "Can't answer, bro. I'm decoration.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "He's AFK grinding. Seventy-two hours left for a cardboard crown.",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "You get to stand here forever. I wanted to matter too.",
+          "expr": "sad",
+          "action": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. You're an NPC. Your line is 'Welcome.'",
+          "expr": "neutral",
+          "action": ""
+        },
+        {
+          "who": "kevin",
+          "text": "WELCOME! Wait... timer reset. Seventy-two hours again.",
+          "expr": "shocked",
+          "action": "jump"
+        }
+      ],
+      "description": "kevin2013 has been AFK at spawn since Tuesday and now says he's an NPC. Barry, an actual NPC since 2006, is not impressed. Then he gives Kevin one line.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox afk",
+        "roblox npc",
+        "roblox noob",
+        "afk grinding",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 5/10 over [5, 5, 5]; score 5/10; 8.4s: the 'xX_SLAYER_Xx' name tag overlaps the 'kevin2013' name tag, which is cut to 'kevin20'. Two labels collide.; 12.6s, 16.8s, 21.0s, 25.2s: the same name-tag overlap stays on screen for the whole three-character scene, so kevin's name is unreadable for about 20 seconds.; 8.4s\u201325.2s: xX_SLAYER_Xx's head and sunglasses edge into the right-side red UI zone. At 8.4s he is the speaking character.; 8.4s\u201325.2s: the three characters are packed into the lower third, with the slayer tag nearly touching the right tree and red zone. The upper half of the frame is a large empty sky block, so the layout feels unbalanced.; 1.0s: kevin's raised arm runs off the right frame edge (minor, arm only). | to reach 9: Space the characters wider, or shrink and stagger the name tags (e.g. different heights) so 'kevin2013' and 'xX_SLAYER_Xx' never overlap and both read in full.; Shift xX_SLAYER_Xx left by about 30\u201340px so his whole face sits clear of the right-side UI zone.; Rebalance the three-character shot: scale the characters up slightly and move them toward the middle of the frame to reduce the empty sky above.; Keep kevin's gesture arm inside the frame at 1.0s. || score 5/10; 8.4s-25.2s: kevin2013's name tag is overlapped by the xX_SLAYER_Xx tag, so it reads 'kevin20' and the two labels collide; 16.8s: kevin's tag is overlapped from both sides; the bubble tail also points into the cluttered tag overlap; 8.4s: the speaking character xX_SLAYER_Xx stands at the right edge, and part of his face and head sits inside the right-side red UI zone; 8.4s-25.2s: the three characters are crowded together, so their name tags can't fit side by side; the layout looks cramped while the upper half of the frame stays empty sky; 12.6s: Barry's arm or prop renders as a flat white rectangle poking toward kevin, which looks like a clipping glitch | to reach 9: Space the three characters wider apart (or shrink the name tags) so 'kevin2013' and 'xX_SLAYER_Xx' never overlap and both read in full; Move xX_SLAYER_Xx left so his whole face sits inside the safe area, clear of the right-side UI; Use the empty upper sky area better, for example by placing bubbles or characters slightly higher, so the bottom cluster is less crowded; Fix the white rectangle on Barry's arm at 12.6s so it reads as a clear prop or a properly shaded arm || score 5/10; 8.4s\u201325.2s: the 'kevin2013' name tag is overlapped and cut off by the 'xX_SLAYER_Xx' tag, so it only reads 'kevin20'. The two labels collide in every three-character shot.; 16.8s: Kevin's raised head also crowds his own name tag, which is still covered by the SLAYER tag, so his label is unreadable while he is speaking.; 8.4s: xX_SLAYER_Xx is the speaker, and his face is partly inside the right-side red UI area (like/comment buttons).; 8.4s\u201325.2s: xX_SLAYER_Xx stands so far right that his body and face sit largely in the red zone for the whole second half, and the three characters are squeezed into the lower third.; Across the dialogue frames (1.0s\u201325.2s), the upper half of the frame is empty sky above the bubbles, leaving an unbalanced layout.; 1.0s and 4.2s: Kevin's right arm swings far outside his silhouette and off the right edge of the frame, which looks detached and awkward. | to reach 9: Space the three characters further apart, or shift the group left, so the 'kevin2013' and 'xX_SLAYER_Xx' name tags never overlap. Alternatively, shrink the tags or stack them at different heights.; Move xX_SLAYER_Xx left, out of the right-side red zone, so his face stays fully clear, especially at 8.4s when he speaks.; Raise the characters and bubbles toward the vertical center to use the empty sky, giving the bubbles more room and the layout better balance.; Keep Kevin's gesturing arm attached to his shoulder and inside the frame."
+      ],
+      "at": "2026-12-09T01:53:02Z"
+    },
+    {
+      "title": "Worker brings a doctor's note signed by his mum \ud83d\udc80 Roblox",
+      "hook": "Doctor's note. Signed: Mum.",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I can't work today. I've got a doctor's note.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "It's signed 'Doctor Mum'.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "She's a real doctor, bro. Of being my mum.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Diagnosis: 'too tired, give him cake.'",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "That's a serious medical condition, bro.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Prescription: 'Barry covers his shift.'",
+          "expr": "shocked",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "She says you've stood here since 2006. She worries about you.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I have never had one day off.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Ask your mother if she's taking new patients.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "She is, bro. She's also my job reference.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin calls in sick with a doctor's note from the most trusted doctor he knows: his mum. Barry is not amused... until he reads the prescription. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "doctors note",
+        "work humor",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [6, 7, 7]; score 6/10; 3.8s-19.0s: Continuity glitch with a duplicated prop. Kevin hands over the doctor's note, yet both Barry and Kevin hold an identical envelope at the same time (3.8s, 7.6s, 11.4s, 15.2s, 19.0s).; 22.8s: The note then jumps back to Barry only, and Kevin's has vanished. The prop state is inconsistent from shot to shot.; 11.4s / 15.2s: Kevin's outstretched arm and fist overlap and clip into Barry's hand and envelope, making a muddled clump of hands and props between the characters.; 22.8s: Kevin's pointing arm clips through the green-screen register or box prop on the right counter.; 19.0s: Kevin's crying face doesn't match the beat. Barry is the one complaining about never having a day off, so Kevin's tears read as a wrong-expression mistake.; 26.6s: Hard jump cut from the skit to the giveaway card with no transition. The giveaway segment takes roughly 4+ seconds of a ~30s short, which makes the ending feel like an ad bolted on. | to reach 9: Use a single envelope: once Kevin hands the note to Barry, remove it from Kevin's hand in every following shot (3.8s-19.0s).; Keep the note consistently in Barry's hand through 22.8s, or animate it being handed back.; Re-pose Kevin's reaching arm at 11.4s/15.2s so his fist doesn't intersect Barry's hand and envelope.; Re-pose Kevin's pointing arm at 22.8s so it doesn't clip through the register prop.; Give Kevin a smug or neutral expression at 19.0s instead of tears, or make Barry the sad one.; Add a quick transition (wipe or zoom) into the giveaway card and shorten it so the punchline lands cleanly. || score 7/10; 3.8s\u201319.0s: both characters hold an identical envelope at the same time. Barry is reading the note while Kevin still holds his copy, so the prop is duplicated and the continuity is broken.; 22.8s: Kevin's outstretched hand clips into the cash register on the counter at the right. The register's lid also looks disturbed or glitched there.; 22.8s: the note has jumped from Kevin to Barry, who now holds it low at his hip with no visible handoff. This prop continuity jump is noticeable.; 26.6s: the cut from the shop skit to the giveaway card is abrupt and lands right after the punchline. There is no beat or transition, so the ending feels tacked on.; 26.6s/29.8s: Barry's head reads as slightly detached and floating above his torso behind the gift boxes. | to reach 9: Fix prop continuity so only one note exists: Kevin holds it until he hands it over, then only Barry holds it.; Pull Kevin's pointing arm at 22.8s back so it stops short of the register, or move the register so there is no clipping.; Add a short reaction beat or transition after the punchline before the giveaway card, such as a fade or whoosh, so the outro feels intentional.; Lower Barry or raise the counter in the giveaway scene so his neck/torso connection reads naturally. || score 7/10; 3.8s\u201319.0s: prop continuity glitch \u2013 Barry holds the doctor's note while Kevin still holds an identical note, so the single note appears duplicated.; 22.8s: Kevin's outstretched fist clips into the cash register/box on the counter instead of pointing near it.; 22.8s: the note jumps to Barry's other hand at waist level and Kevin's copy vanishes with no handoff, making the prop continuity jumpy.; 26.6s: hard cut from the skit to the giveaway card with no transition; the skit's last line gets no reaction beat. | to reach 9: Animate a single note being handed from Kevin to Barry around 2\u20133s, so only one character holds it at any time.; Pull Kevin's pointing arm at 22.8s back so the fist stops short of the register, or aim the point at empty space.; Keep the note in the same hand for Barry across shots, and show Kevin's hands empty after the handoff.; Add a short reaction beat or transition (whip, zoom or fade) between the punchline at about 24s and the giveaway card."
+      ],
+      "at": "2026-12-09T02:53:55Z"
     }
   ]
 }
