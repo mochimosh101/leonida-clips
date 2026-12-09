@@ -713,7 +713,7 @@ def captions(img, words, t):
         total = sum(widths) + space * (len(texts) - 1)
     lines = [list(range(len(chunk)))]
     if sum(len(s) + 1 for s in texts) > 24 and len(chunk) > 1:     # long clause: two balanced lines, never edge to edge
-        f = font("black", 80)
+        f = font("black", 62 if CAPTION_WHOLE[0] else 80)       # stream: smaller, so the stack never crowds the sub line
         widths = [d.textlength(s, font=f) for s in texts]
         best = min(range(1, len(chunk)), key=lambda j: abs(sum(widths[:j]) - sum(widths[j:])))
         lines = [list(range(best)), list(range(best, len(chunk)))]
@@ -721,7 +721,7 @@ def captions(img, words, t):
             f = font("black", f.size - 4)
             widths = [d.textlength(s, font=f) for s in texts]
     for li, ln in enumerate(lines):
-        lift = 0.6 if CAPTION_WHOLE[0] else 0.25          # stream: keep a two-line caption clear of the footer
+        lift = 0.3 if CAPTION_WHOLE[0] else 0.25          # stream: keep a two-line caption clear of the footer
         y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - lift) * (f.size + 14))
         x = (W - (sum(widths[i] for i in ln) + space * (len(ln) - 1))) / 2
         for i in ln:
