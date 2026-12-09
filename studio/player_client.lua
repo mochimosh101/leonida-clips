@@ -110,7 +110,7 @@ local function prop(name)
 		local gold = C(250, 200, 50)
 		part(Vector3.new(0.9, 0.9, 0.9), gold, Enum.Material.Metal, Enum.PartType.Cylinder, CFrame.new(0, 0.85, 0) * CFrame.Angles(0, 0, math.rad(90)))
 		part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(0, 0.25, 0))
-		part(Vector3.new(0.75, 0.22, 0.75), C(70, 45, 30), nil, nil, CFrame.new(0, -0.05, 0))
+		part(Vector3.new(0.6, 0.18, 0.6), gold, Enum.Material.Metal, nil, CFrame.new(0, -0.05, 0))   -- take 24: a brown base read as "a brown box"
 		part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(-0.55, 0.9, 0)); part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(0.55, 0.9, 0))
 	elseif name == "wand" then part(Vector3.new(0.08, 1.3, 0.08), C(70, 45, 30), nil, nil, CFrame.new(0, 0.5, 0)); part(Vector3.new(0.35, 0.35, 0.35), C(255, 225, 75), Enum.Material.Neon, Enum.PartType.Ball, CFrame.new(0, 1.2, 0))
 	elseif name == "map" then part(Vector3.new(1.2, 0.85, 0.04), C(228, 205, 150))
@@ -334,7 +334,11 @@ local function actPose(r, c, b, u, t, spk, turn)
 	if c.hold and c.hold ~= "" then
 		-- VM test of PR #186: "show" at 1.15 brought the gift up over the face in tight shots; lower and out to the side
 		local show = c.action == "show"
-		P.rs = CFrame.Angles((show and 0.95 or 0.75) + breathe, 0, show and 0.38 or 0.12); P.re = CFrame.Angles(show and 0.6 or 0.9, 0, 0)
+		-- take 24: every holder had the same "arm out holding a box" pose; at rest the prop is cradled low in front of
+		-- the belly (upper arm down, forearm forward), lifted only for "show" or on the holder's own words
+		local _, wage, wtalk = wordState(c.words, u)
+		local lift = show and 1 or (wtalk and 0.5 * ease(wage / 0.3) or 0)
+		P.rs = CFrame.Angles(0.35 + 0.55 * lift + breathe, 0, 0.06 + 0.3 * lift); P.re = CFrame.Angles(1.35 - 0.7 * lift, 0, 0)
 	end
 	local a = c.action or ""
 	if a == "facepalm" then P.rs = CFrame.Angles(2.4, 0, -0.3); P.re = CFrame.Angles(1.6, 0, 0); neckP = neckP + 0.2
