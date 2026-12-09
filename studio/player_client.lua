@@ -271,7 +271,7 @@ local function wordState(words, u)
 	end
 	return idx, age, talking
 end
-local function act(r, c, b, u, t, spk, turn)
+local function actPose(r, c, b, u, t, spk, turn)
 	local P = {neck = CFrame.new(), waist = CFrame.new(), rs = CFrame.new(), ls = CFrame.new(), re = CFrame.new(), le = CFrame.new()}
 	local seed = #c.id * 1.7 + (string.byte(c.id) or 0) * 0.01
 	local expr = c.expr or "neutral"
@@ -434,7 +434,7 @@ conn = Run.RenderStepped:Connect(function()
 		if EMOTE[anim] and u > EMOTE[anim] then anim = "idle" end
 		if b.scene == "shop" and c.id == "barry" and anim ~= "point" then anim = "idle" end
 		play(r, anim)
-		pcall(act, r, c, b, u, t, spk, turn)
+		pcall(actPose, r, c, b, u, t, spk, turn)
 		hold(r, c.hold)
 	end
 	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end
