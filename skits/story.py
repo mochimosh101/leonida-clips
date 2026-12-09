@@ -467,7 +467,7 @@ def _chunks(words, n=2):
     return out
 
 
-CAP_Y = 1180   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
+CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
 def overlay(frame, t, beats, draw):

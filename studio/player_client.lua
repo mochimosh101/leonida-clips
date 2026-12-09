@@ -90,7 +90,10 @@ local function prop(name)
 	elseif name == "egg" then part(Vector3.new(0.9, 1.15, 0.9), C(250, 238, 214), nil, Enum.PartType.Ball)
 	elseif name == "clock" then part(Vector3.new(0.2, 1.1, 1.1), C(255, 255, 255), nil, Enum.PartType.Cylinder, CFrame.Angles(0, math.rad(90), 0))
 	elseif name == "sword" then part(Vector3.new(0.2, 2.6, 0.06), C(210, 220, 235), Enum.Material.Metal, nil, CFrame.new(0, 1.4, 0)); part(Vector3.new(0.9, 0.16, 0.2), C(214, 170, 60), nil, nil, CFrame.new(0, 0.1, 0))
-	elseif name == "book" then part(Vector3.new(0.8, 1.05, 0.25), C(190, 50, 60))
+	elseif name == "book" then   -- take 19: a 0.25 slab "read as a flat red card"; a fat spell book with pages and a gold star
+		part(Vector3.new(1.0, 1.25, 0.5), C(130, 40, 150)); part(Vector3.new(0.9, 1.15, 0.52), C(250, 240, 215), nil, nil, CFrame.new(0.08, 0, 0))
+		part(Vector3.new(0.12, 1.27, 0.54), C(110, 30, 130), nil, nil, CFrame.new(-0.46, 0, 0))
+		part(Vector3.new(0.4, 0.4, 0.04), C(255, 210, 60), Enum.Material.Neon, nil, CFrame.new(0, 0.1, -0.27) * CFrame.Angles(0, 0, math.rad(45)))
 	elseif name == "cup" then   -- take 20: a plain white cup in the hand "read as a pale, off-colour hand"; a pink milkshake with lid and straw
 		part(Vector3.new(0.8, 0.6, 0.6), C(240, 110, 170), nil, Enum.PartType.Cylinder, CFrame.new(0, 0.1, 0) * CFrame.Angles(0, 0, math.rad(90)))
 		part(Vector3.new(0.12, 0.66, 0.66), C(250, 250, 250), nil, Enum.PartType.Cylinder, CFrame.new(0, 0.55, 0) * CFrame.Angles(0, 0, math.rad(90)))
@@ -103,7 +106,12 @@ local function prop(name)
 		local lens = part(Vector3.new(0.4, 0.1, 0.4), C(255, 250, 200), Enum.Material.Neon, nil, CFrame.new(0, 0.5, 0))
 		local beam = Instance.new("SpotLight"); beam.Face = Enum.NormalId.Top; beam.Angle = 50; beam.Range = 24
 		beam.Brightness = 4; beam.Color = C(255, 244, 210); beam.Shadows = true; beam.Parent = lens   -- take 15: a visible beam at night
-	elseif name == "trophy" then part(Vector3.new(0.8, 0.9, 0.8), C(250, 200, 50), Enum.Material.Metal, nil, CFrame.new(0, 0.3, 0))
+	elseif name == "trophy" then   -- take 19: a single block "read as a flat yellow card"; cup, handles, stem and base
+		local gold = C(250, 200, 50)
+		part(Vector3.new(0.9, 0.9, 0.9), gold, Enum.Material.Metal, Enum.PartType.Cylinder, CFrame.new(0, 0.85, 0) * CFrame.Angles(0, 0, math.rad(90)))
+		part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(0, 0.25, 0))
+		part(Vector3.new(0.75, 0.22, 0.75), C(70, 45, 30), nil, nil, CFrame.new(0, -0.05, 0))
+		part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(-0.55, 0.9, 0)); part(Vector3.new(0.14, 0.5, 0.14), gold, Enum.Material.Metal, nil, CFrame.new(0.55, 0.9, 0))
 	elseif name == "wand" then part(Vector3.new(0.08, 1.3, 0.08), C(70, 45, 30), nil, nil, CFrame.new(0, 0.5, 0)); part(Vector3.new(0.35, 0.35, 0.35), C(255, 225, 75), Enum.Material.Neon, Enum.PartType.Ball, CFrame.new(0, 1.2, 0))
 	elseif name == "map" then part(Vector3.new(1.2, 0.85, 0.04), C(228, 205, 150))
 	elseif name == "ball" then part(Vector3.new(0.9, 0.9, 0.9), C(240, 120, 40), nil, Enum.PartType.Ball)
@@ -299,7 +307,7 @@ conn = Run.RenderStepped:Connect(function()
 	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
 	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or 14.5
-	L.ExposureCompensation = b.night and 0.2 or (b.scene == "spawn" and -0.45 or (b.scene == "shop" and -0.35 or 0))   -- gift takes 4-11: the pale storefront blew out
+	L.ExposureCompensation = b.night and 0.2 or (b.scene == "spawn" and -0.45 or (b.scene == "shop" and -0.1 or 0))   -- take 19: the shop read "very dark and muddy red" after the dark wood shelves went in   -- gift takes 4-11: the pale storefront blew out
 	L.OutdoorAmbient = b.night and C(150, 155, 180) or C(140, 140, 145)
 	stageFx(b, base, fxn)
 	-- take 23: at night the lead melts into the dark set; a soft key light just in front of them separates them
