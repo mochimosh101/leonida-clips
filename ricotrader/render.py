@@ -268,6 +268,42 @@ def _speech_span(path):
     return s0, max(s0 + 0.5, e0)
 
 
+def _script_words(ws, text, norm, difflib):
+    """Captions show the script's words (never an extra word Whisper heard, like a doubled 'GREEN.'),
+    timed by the Whisper words they line up with; unmatched script words are spread between neighbours."""
+    heard, hidx = [], []
+    for i, w in enumerate(ws):
+        for tok in norm(w["w"]):
+            heard.append(tok); hidx.append(i)
+    toks = text.split()
+    want, widx = [], []
+    for j, w in enumerate(toks):
+        for tok in norm(w):
+            want.append(tok); widx.append(j)
+    times = [None] * len(toks)
+    for a, b, n in difflib.SequenceMatcher(None, heard, want, autojunk=False).get_matching_blocks():
+        for k in range(n):
+            j, w = widx[b + k], ws[hidx[a + k]]
+            if times[j] is None:
+                times[j] = (w["t"], w["d"])
+    known = [j for j, x in enumerate(times) if x]
+    if not known:
+        return ws
+    for j in range(len(toks)):
+        if times[j] is None:
+            prev = max([k for k in known if k < j], default=None)
+            nxt = min([k for k in known if k > j], default=None)
+            if prev is not None and nxt is not None:
+                t0 = times[prev][0] + times[prev][1]
+                t = t0 + (times[nxt][0] - t0) * (j - prev) / (nxt - prev)
+            elif prev is not None:
+                t = times[prev][0] + times[prev][1] + 0.3 * (j - prev - 1)
+            else:
+                t = max(0.0, times[nxt][0] - 0.3 * (nxt - j))
+            times[j] = (t, 0.25)
+    return [{"t": t, "d": d, "w": w} for (t, d), w in zip(times, toks)]
+
+
 def _clip_words(path, text, s0, e0):
     """Word timings for captions: Whisper on the clip's own audio when available, else spread evenly."""
     try:
@@ -289,7 +325,7 @@ def _clip_words(path, text, s0, e0):
         heard, want = norm(" ".join(w["w"] for w in ws)), norm(text)
         ratio = difflib.SequenceMatcher(None, heard, want).ratio()
         if ws and ratio >= 0.75 and all(s0 - 0.5 <= w["t"] <= e0 + 0.5 for w in ws):
-            return ws
+            return _script_words(ws, text, norm, difflib)
         print(f"whisper text didn't match the line ({ratio:.2f}) for {path}: spreading the line over the speech")
     except Exception as e:                       # noqa: BLE001  (no whisper locally: fall back)
         print("whisper unavailable:", e)
@@ -685,7 +721,8 @@ def captions(img, words, t):
             f = font("black", f.size - 4)
             widths = [d.textlength(s, font=f) for s in texts]
     for li, ln in enumerate(lines):
-        y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - 0.25) * (f.size + 14))
+        lift = 0.6 if CAPTION_WHOLE[0] else 0.25          # stream: keep a two-line caption clear of the footer
+        y = CAPTION_Y[0] + (0 if len(lines) == 1 else (li - lift) * (f.size + 14))
         x = (W - (sum(widths[i] for i in ln) + space * (len(ln) - 1))) / 2
         for i in ln:
             active = chunk[i] is words[idx]
