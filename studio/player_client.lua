@@ -322,8 +322,9 @@ local function actPose(r, c, b, u, t, spk, turn)
 	end
 	-- props: held up in front of the chest (take 19-21: boxes "floated beside the hand"); "show" lifts it higher
 	if c.hold and c.hold ~= "" then
-		local up = (c.action == "show") and 1.15 or 0.75
-		P.rs = CFrame.Angles(up + breathe, 0, 0.12); P.re = CFrame.Angles(0.9, 0, 0)
+		-- VM test of PR #186: "show" at 1.15 brought the gift up over the face in tight shots; lower and out to the side
+		local show = c.action == "show"
+		P.rs = CFrame.Angles((show and 0.95 or 0.75) + breathe, 0, show and 0.38 or 0.12); P.re = CFrame.Angles(show and 0.6 or 0.9, 0, 0)
 	end
 	local a = c.action or ""
 	if a == "facepalm" then P.rs = CFrame.Angles(2.4, 0, -0.3); P.re = CFrame.Angles(1.6, 0, 0); neckP = neckP + 0.2
@@ -413,9 +414,19 @@ conn = Run.RenderStepped:Connect(function()
 		local r = rigFor(c.id); seen[c.id] = true
 		local x, z = c.x, c.z
 		local act = c.action or ""
-		if act == "walk_in" then x = x + math.max(0, 1 - u / 0.7) * 10 end
-		if act == "walk_out" then x = x + math.max(0, (u - (b.t1 - b.t0 - 0.7)) / 0.7) * 10 end   -- leaves at the end of the beat
 		local turn = math.rad(c.turn or 0)
+		-- walking (research 2026-12-09: walk_in "slides"): an eased 1.2 s walk over 8 studs, facing the way they go,
+		-- turning to the camera as they arrive; the walk cycle plays only while they move
+		local WALK, WD, moving = 1.2, 8, false
+		local function lerpA(a0, a1, k) return a0 + (a1 - a0) * k end
+		if act == "walk_in" then
+			local k = ease(u / WALK); x = x + (1 - k) * WD; moving = u < WALK
+			turn = lerpA(math.pi / 2, turn, ease((u - WALK + 0.35) / 0.35))
+		elseif act == "walk_out" then
+			local s0 = (b.t1 - b.t0) - WALK
+			local k = ease((u - s0) / WALK); x = x + k * WD; moving = u >= s0
+			turn = lerpA(turn, 3 * math.pi / 2, ease((u - s0) / 0.3))
+		end
 		if act == "spin" and u < 0.6 then turn = turn + u / 0.6 * math.pi * 2 end
 		local shake = (act == "shake" or act == "scared") and math.sin(t * 60) * 0.12 or 0
 		local hop = (b.scene == "shop" and c.id == "barry") and 2.4 or 0   -- on a step behind the counter
@@ -432,9 +443,10 @@ conn = Run.RenderStepped:Connect(function()
 		-- beat, then the acting layer (gestures, nods, looks) carries the shot
 		local EMOTE = {wave = 1.2, point = 1.1, cheer = 1.3, dance = 1.6, laugh = 1.4}
 		if EMOTE[anim] and u > EMOTE[anim] then anim = "idle" end
+		if (act == "walk_in" or act == "walk_out") and not moving then anim = "idle" end
 		if b.scene == "shop" and c.id == "barry" and anim ~= "point" then anim = "idle" end
-		play(r, anim)
-		pcall(actPose, r, c, b, u, t, spk, turn)
+		play(r, anim, anim == "walk" and SPEED * 0.6 or nil)   -- 8 studs in 1.2 s: the stock cycle at ~60% stops foot sliding
+		if not moving then pcall(actPose, r, c, b, u, t, spk, turn) else r.pose = nil end
 		hold(r, c.hold)
 	end
 	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end
