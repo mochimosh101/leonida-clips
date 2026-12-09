@@ -481,7 +481,12 @@ conn = Run.RenderStepped:Connect(function()
 				for _, q in ipairs(m:GetDescendants()) do if q:IsA("BasePart") then now[q] = true end end
 			end
 		end
-		for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; hidden[p] = nil end end
-		for p in pairs(now) do p.LocalTransparencyModifier = 1; hidden[p] = true end
+		-- take 23: a hidden wall still cast its shadow, so the close shop shot read "very dark red" while the wider one
+		-- was bright: hidden parts stop casting shadows too (restored when they come back)
+		for p in pairs(hidden) do if not now[p] then p.LocalTransparencyModifier = 0; p.CastShadow = hidden[p]; hidden[p] = nil end end
+		for p in pairs(now) do
+			if hidden[p] == nil then hidden[p] = p.CastShadow end
+			p.LocalTransparencyModifier = 1; p.CastShadow = false
+		end
 	end
 end)
