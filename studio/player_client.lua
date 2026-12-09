@@ -257,6 +257,98 @@ local rimPart = Instance.new("Part"); rimPart.Anchored = true; rimPart.CanCollid
 rimPart.Size = Vector3.new(0.2, 0.2, 0.2); rimPart.Parent = workspace
 local rim = Instance.new("PointLight"); rim.Brightness = 0.8; rim.Range = 12; rim.Color = C(200, 215, 255); rim.Shadows = false
 rim.Enabled = false; rim.Parent = rimPart
+-- ACTING LAYER (Mochi 2026-12-09, take 21: "they're not even animated, just doing emotes"). Every frame each
+-- character gets a pose on top of the idle animation: talk gestures on the words, nods, a lean, the listener
+-- turning to the speaker, breathing, emotion poses (sad slump, shocked recoil, angry lean, happy bounce, smug tilt)
+-- and props held up in front of the chest. Poses are written in RenderStepped and applied in Stepped, after the
+-- Animator, so the animation can't overwrite them.
+local function ease(x) x = math.clamp(x, 0, 1); return x * x * (3 - 2 * x) end
+local function pulse(age, len) if age < 0 or age > len then return 0 end; return math.sin(age / len * math.pi) end
+local function wordState(words, u)
+	local idx, age, talking = nil, 99, false
+	for i, w in ipairs(words or {}) do
+		if u >= w[1] then idx = i; age = u - w[1]; talking = u < w[2] + 0.12 end
+	end
+	return idx, age, talking
+end
+local function act(r, c, b, u, t, spk, turn)
+	local P = {neck = CFrame.new(), waist = CFrame.new(), rs = CFrame.new(), ls = CFrame.new(), re = CFrame.new(), le = CFrame.new()}
+	local seed = #c.id * 1.7 + (string.byte(c.id) or 0) * 0.01
+	local expr = c.expr or "neutral"
+	-- breathing and a slow weight shift: nobody stands frozen
+	local breathe = math.sin(t * 2.1 + seed) * 0.025
+	P.waist = CFrame.Angles(breathe, math.sin(t * 0.7 + seed) * 0.05, math.sin(t * 0.5 + seed) * 0.02)
+	P.rs = CFrame.Angles(0, 0, 0.06 + breathe); P.ls = CFrame.Angles(0, 0, -0.06 - breathe)
+	local neckP, neckY, neckR = 0, 0, 0
+	local idx, age, talking = wordState(c.words, u)
+	if talking and idx then
+		-- a beat gesture on every other word, alternating arms, plus a head nod on each word
+		local g = pulse(age, 0.42)
+		local which = math.noise(idx * 0.73, seed) > 0 and "rs" or "ls"
+		local big = 0.55 + 0.35 * (math.noise(idx * 1.31, seed + 3) + 0.5)
+		if idx % 2 == 1 or expr == "angry" or expr == "shocked" then
+			if which == "rs" then P.rs = P.rs * CFrame.Angles(big * g, 0, 0.25 * g); P.re = CFrame.Angles(0.9 * g, 0, 0)
+			else P.ls = P.ls * CFrame.Angles(big * g, 0, -0.25 * g); P.le = CFrame.Angles(0.9 * g, 0, 0) end
+		end
+		neckP = neckP - 0.1 * pulse(age, 0.25)
+		P.waist = P.waist * CFrame.Angles(-0.06 - 0.04 * g, 0, 0)          -- leans into the line
+	elseif spk and spk ~= c then
+		-- listening: turn head and chest toward whoever talks, small nods on their words
+		local dir = CFrame.Angles(0, turn, 0):VectorToObjectSpace(Vector3.new(spk.x - c.x, 0, (spk.z or 0) - (c.z or 0)))
+		local yaw = math.clamp(math.atan2(-dir.X, -dir.Z), -0.75, 0.75)
+		neckY = neckY + yaw * 0.6
+		P.waist = P.waist * CFrame.Angles(0, yaw * 0.35, 0)
+		local si, sage = wordState(spk.words, u)
+		if si and si % 3 == 0 then neckP = neckP - 0.08 * pulse(sage, 0.35) end
+	end
+	-- emotion poses
+	if expr == "sad" then
+		neckP = neckP + 0.28; P.waist = P.waist * CFrame.Angles(0.1, 0, 0)
+		P.rs = P.rs * CFrame.Angles(0.12, 0, -0.04); P.ls = P.ls * CFrame.Angles(0.12, 0, 0.04)
+	elseif expr == "shocked" then
+		local k = 1 - ease((u - 0.35) / 0.8) * 0.5                          -- a big recoil that settles
+		neckP = neckP - 0.18 * k; P.waist = P.waist * CFrame.Angles(-0.12 * k, 0, 0)
+		P.rs = P.rs * CFrame.Angles(1.3 * k * ease(u / 0.18), 0, 0.5 * k); P.re = P.re * CFrame.Angles(1.1 * k, 0, 0)
+		P.ls = P.ls * CFrame.Angles(1.3 * k * ease(u / 0.18), 0, -0.5 * k); P.le = P.le * CFrame.Angles(1.1 * k, 0, 0)
+	elseif expr == "angry" then
+		P.waist = P.waist * CFrame.Angles(-0.12, 0, 0); neckP = neckP - 0.08
+		P.rs = P.rs * CFrame.Angles(0.35, 0, 0.18); P.re = P.re * CFrame.Angles(0.8, 0, 0)
+		P.ls = P.ls * CFrame.Angles(0.35, 0, -0.18); P.le = P.le * CFrame.Angles(0.8, 0, 0)
+	elseif expr == "happy" then
+		neckR = neckR + math.sin(t * 3 + seed) * 0.06
+	elseif expr == "smug" then
+		neckR = neckR + 0.14; neckP = neckP - 0.06
+		P.ls = P.ls * CFrame.Angles(0.15, 0, -0.55); P.le = P.le * CFrame.Angles(1.5, 0, 0)   -- hand on hip
+	end
+	-- props: held up in front of the chest (take 19-21: boxes "floated beside the hand"); "show" lifts it higher
+	if c.hold and c.hold ~= "" then
+		local up = (c.action == "show") and 1.15 or 0.75
+		P.rs = CFrame.Angles(up + breathe, 0, 0.12); P.re = CFrame.Angles(0.9, 0, 0)
+	end
+	local a = c.action or ""
+	if a == "facepalm" then P.rs = CFrame.Angles(2.4, 0, -0.3); P.re = CFrame.Angles(1.6, 0, 0); neckP = neckP + 0.2
+	elseif a == "think" then P.rs = CFrame.Angles(1.6, 0, -0.35); P.re = CFrame.Angles(2.0, 0, 0); neckY = neckY + 0.15; neckP = neckP - 0.1
+	elseif a == "cry" then P.rs = CFrame.Angles(2.2, 0, -0.35); P.re = CFrame.Angles(1.9, 0, 0); P.ls = CFrame.Angles(2.2, 0, 0.35); P.le = CFrame.Angles(1.9, 0, 0); neckP = neckP + 0.4
+	elseif a == "scared" then P.rs = CFrame.Angles(1.1, 0, 0.3); P.re = CFrame.Angles(1.6, 0, 0); P.ls = CFrame.Angles(1.1, 0, -0.3); P.le = CFrame.Angles(1.6, 0, 0); neckP = neckP + 0.1
+	elseif a == "look_phone" or a == "check_time" then P.rs = CFrame.Angles(1.0, 0, -0.15); P.re = CFrame.Angles(1.3, 0, 0); neckP = neckP + 0.32
+	elseif a == "bow" then P.waist = P.waist * CFrame.Angles(0.45 * pulse(u, 1.4), 0, 0)
+	elseif a == "nod" then neckP = neckP + 0.18 * math.max(0, math.sin(u * 7)) * (u < 1.6 and 1 or 0)
+	elseif a == "shake" then neckY = neckY + math.sin(u * 14) * 0.25 * (u < 1.4 and 1 or 0) end
+	P.neck = CFrame.Angles(-neckP, neckY, neckR)
+	r.pose = P
+end
+local JOINTS = {neck = {"Head", "Neck"}, waist = {"UpperTorso", "Waist"}, rs = {"RightUpperArm", "RightShoulder"},
+	ls = {"LeftUpperArm", "LeftShoulder"}, re = {"RightLowerArm", "RightElbow"}, le = {"LeftLowerArm", "LeftElbow"}}
+Run.Stepped:Connect(function()
+	for _, r in pairs(cast) do
+		if r.pose and r.model.Parent then
+			for k, cf in pairs(r.pose) do
+				local j = JOINTS[k]; local m = j and motor(r.model, j[1], j[2])
+				if m then m.Transform = cf end
+			end
+		end
+	end
+end)
 local t0 = os.clock()
 local conn
 conn = Run.RenderStepped:Connect(function()
@@ -315,6 +407,8 @@ conn = Run.RenderStepped:Connect(function()
 	local ld = b.chars[1]
 	if ld then rimPart.CFrame = base * CFrame.new(ld.x, 6.5, (ld.z or 0) + 4) end
 	local seen = {}
+	local spk = nil
+	for _, c in ipairs(b.chars) do if c.words and #c.words > 0 then spk = c end end
 	for _, c in ipairs(b.chars) do
 		local r = rigFor(c.id); seen[c.id] = true
 		local x, z = c.x, c.z
@@ -326,26 +420,21 @@ conn = Run.RenderStepped:Connect(function()
 		local shake = (act == "shake" or act == "scared") and math.sin(t * 60) * 0.12 or 0
 		local hop = (b.scene == "shop" and c.id == "barry") and 2.4 or 0   -- on a step behind the counter
 		if act == "jump" and u < 0.8 then hop = hop + math.sin(u / 0.8 * math.pi) * 3 end
+		if c.expr == "shocked" then z = z - 0.6 * ease(u / 0.25) end      -- a startled step back
+		if c.expr == "happy" then
+			local _, _, tk = wordState(c.words, u)
+			if tk then hop = hop + math.abs(math.sin(t * 7)) * 0.12 end   -- bouncy while talking happily
+		end
 		r.model:PivotTo(base * CFrame.new(x + shake, 3 + hop, z) * CFrame.Angles(0, turn, 0))
 		local anim = ({walk_in = "walk", walk_out = "walk", run = "run", jump = "jump", fall = "fall", wave = "wave",
-			point = "point", show = "point", cheer = "cheer", dance = "dance", laugh = "laugh"})[act] or "idle"
+			point = "point", cheer = "cheer", dance = "dance", laugh = "laugh"})[act] or "idle"
+		-- take 21: looping emotes all beat long read as "just doing emotes": an emote plays once at the start of the
+		-- beat, then the acting layer (gestures, nods, looks) carries the shot
+		local EMOTE = {wave = 1.2, point = 1.1, cheer = 1.3, dance = 1.6, laugh = 1.4}
+		if EMOTE[anim] and u > EMOTE[anim] then anim = "idle" end
 		if b.scene == "shop" and c.id == "barry" and anim ~= "point" then anim = "idle" end
 		play(r, anim)
-		-- talking: a small head bob while their words are being said
-		local neck = motor(r.model, "Head", "Neck")
-		if neck then
-			local talking = false
-			for _, w in ipairs(c.words or {}) do if u >= w[1] and u < w[2] then talking = true break end end
-			local tilt = talking and math.sin(t * 18) * 0.06 or 0
-			if act == "cry" or act == "bow" then tilt = tilt + 0.45 end
-			if act == "look_phone" or act == "check_time" then tilt = tilt + 0.3 end
-			neck.Transform = CFrame.Angles(-tilt, 0, 0)
-		end
-		local sh = motor(r.model, "RightUpperArm", "RightShoulder")
-		if sh then
-			local ang = ({show = 1.6, look_phone = 1.2, check_time = 1.4, facepalm = 2.6, think = 2.3, cry = 2.5, scared = 2.2})[act]
-			if ang then sh.Transform = CFrame.Angles(ang, 0, 0) end
-		end
+		pcall(act, r, c, b, u, t, spk, turn)
 		hold(r, c.hold)
 	end
 	for id, r in pairs(cast) do if not seen[id] then r.model.Parent = nil else r.model.Parent = workspace end end

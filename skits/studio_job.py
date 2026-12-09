@@ -158,7 +158,7 @@ def job(beats, speed=1 / 3):
             lead = b.get("lead", 0.0)
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
-                              action=c.get("action", ""), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
+                              action=c.get("action") or ("nod" if c.get("nod") else ""), expr=c.get("expr", "neutral"), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
         _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
         seen.add(b["scene"])
         if len(chars) == 2 and abs(chars[0]["z"] - chars[1]["z"]) < 2.5 and b["scene"] != "shop":
