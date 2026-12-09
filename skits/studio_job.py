@@ -219,6 +219,8 @@ def _split_shot(shot, b):
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
     cam["dist"] = round(max(12.5, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props; take 22: gesturing arms cut at 11
+    if b["scene"] == "shop" and pick["id"] == "barry":   # take 23: at 12.5 the counter filled the lower half
+        cam["dist"] = 10.5
     if pick.get("hold"):   # take 16: a held gift box was cut at the left edge at 11 studs
         cam["dist"] = max(cam["dist"], 13.0)
     cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
