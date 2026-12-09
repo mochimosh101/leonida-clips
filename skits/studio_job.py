@@ -183,7 +183,7 @@ def job(beats, speed=1 / 3):
         # about half the frame height (FOV 40: frame height = 0.73 x dist; a 5.7-stud avatar at 15 is ~52%)
         cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 15.5, 21.0)[min(3, len(chars))]), 2)
         if b["scene"] == "shop" and len(chars) == 1:   # take 14: Barry small behind a big empty counter
-            cam["dist"] = round(min(cam["dist"], 11.5), 2)
+            cam["dist"] = round(min(cam["dist"], 10.5), 2)   # take 22: a third of the frame was empty wall above Barry
             cam["height"] = round(min(cam["height"], 4.8), 2)   # take 20: a 6.6 high angle put half his face in shadow
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
@@ -218,7 +218,7 @@ def _split_shot(shot, b):
     c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0), z=(pick["z"] if keep_z else 0.0), action="",
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
-    cam["dist"] = round(max(11.0, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props at the edge
+    cam["dist"] = round(max(12.5, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props; take 22: gesturing arms cut at 11
     if pick.get("hold"):   # take 16: a held gift box was cut at the left edge at 11 studs
         cam["dist"] = max(cam["dist"], 13.0)
     cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
