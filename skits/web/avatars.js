@@ -212,27 +212,29 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   // head (pivot at neck)
   const neckY = ty + B.torsoH;
   t.head.position.set(0, neckY, 0); t.headY = neckY;
-  const neck = box(0.5, 0.24, 0.5, spec.skin, 0.06); neck.position.y = 0.06; t.head.add(neck);
-  const hm = box(S, S * 0.98, S * 0.94, spec.skin, 0.3); hm.position.y = 0.16 + S * 0.49; t.head.add(hm);
-  const top = 0.16 + S * 0.98;
+  // Mochi 2026-12-09: "Barry has too long of a neck and the others": the head sits right on the shoulders now
+  const HO = 0.03;
+  const neck = box(0.5, 0.1, 0.5, spec.skin, 0.04); neck.position.y = 0.0; t.head.add(neck);
+  const hm = box(S, S * 0.98, S * 0.94, spec.skin, 0.3); hm.position.y = HO + S * 0.49; t.head.add(hm);
+  const top = HO + S * 0.98;
   let extraTop = 0;
   if (spec.hair && spec.hair.style !== "none") { hair(t.head, spec.hair, S, top); extraTop = S * 0.3; }
   if (spec.hat) extraTop = Math.max(extraTop, hat(t.head, spec.hat, S, top));
   if (spec.hoodie && spec.hoodie.up) {
     const hc = spec.hoodie.color;
     const hoodTop = box(S * 1.22, S * 0.26, S * 1.14, hc, 0.14); hoodTop.position.set(0, top + S * 0.06, -0.05); t.head.add(hoodTop);
-    const hoodBack = box(S * 1.22, S * 1.1, S * 0.26, hc, 0.12); hoodBack.position.set(0, 0.16 + S * 0.5, -S * 0.58); t.head.add(hoodBack);
-    for (const sx of [-1, 1]) { const s = box(S * 0.2, S * 1.08, S * 1.12, hc, 0.08); s.position.set(sx * S * 0.6, 0.16 + S * 0.5, -0.05); t.head.add(s); }
+    const hoodBack = box(S * 1.22, S * 1.1, S * 0.26, hc, 0.12); hoodBack.position.set(0, HO + S * 0.5, -S * 0.58); t.head.add(hoodBack);
+    for (const sx of [-1, 1]) { const s = box(S * 0.2, S * 1.08, S * 1.12, hc, 0.08); s.position.set(sx * S * 0.6, HO + S * 0.5, -0.05); t.head.add(s); }
     extraTop = S * 0.2;
   }
   if (spec.headphones) {
     const band = box(S * 1.3, 0.14, 0.2, [30, 30, 36], 0.05); band.position.set(0, top + S * 0.18, 0); t.head.add(band);
-    for (const sx of [-1, 1]) { const cup = box(0.26, 0.5, 0.5, spec.headphones, 0.1); cup.position.set(sx * S * 0.7, 0.16 + S * 0.55, 0); t.head.add(cup); }
+    for (const sx of [-1, 1]) { const cup = box(0.26, 0.5, 0.5, spec.headphones, 0.1); cup.position.set(sx * S * 0.7, HO + S * 0.55, 0); t.head.add(cup); }
   }
   t.headTopY = top + extraTop;
   if (face) {
     face.scale.setScalar((S * 0.9) / (t.headS * 0.92));
-    face.position.set(0, 0.16 + S * 0.47, S * 0.47 + 0.006);
+    face.position.set(0, HO + S * 0.47, S * 0.47 + 0.006);
     t.head.add(face);
   }
   const f = spec.face || {};
