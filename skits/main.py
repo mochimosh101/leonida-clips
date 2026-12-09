@@ -436,7 +436,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     SAFE_FRAC = (draw.SAFE_X1 - draw.SAFE_X0) / draw.W
     OFFSET_PX = 540 - draw.SAFE_CX    # centre shots in the safe area, not the raw frame
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
-    sm, turn = {}, {}
+    sm, turn, jsm = {}, {}, {}
     # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
     cam_x, cam_w = None, None
@@ -526,6 +526,15 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                 s[kk] = p[kk] if big else s[kk] + (p[kk] - s[kk]) * 0.3
             if not big:   # big sideways arm raises read as a stiff T-pose on blocky figures
                 s["arm_l"], s["arm_r"] = min(s["arm_l"], 70), min(s["arm_r"], 70)
+            # jointed acting for the v2 cast (Mochi 2026-12-09: "needs better rigging and animation")
+            widx = beat - 1 if speaking and beat > 0 else None
+            wage = (tt - cur["start"] - cur["words"][widx][0]) if widx is not None else 99.0
+            lside = (1.0 if xs[cur["who"]] > xs[c] else -1.0) if (cur is not None and cur["who"] in xs and cur["who"] != c) else 0.0
+            jp = anim.joints(tt, seeds[c], word_idx=widx, word_age=wage, talking=speaking, expr=expr, action=action,
+                             action_t=at, hold=held, listen_side=lside, expr_t=(tt - last["start"]) if last else 9.0)
+            js = jsm.setdefault(c, dict(jp))
+            for kk in anim.JOINT_KEYS:
+                js[kk] = jp[kk] if action in anim.BIG_ACTIONS else js[kk] + (jp[kk] - js[kk]) * 0.32
             look, tw = 0.0, 0.0
             if cur is not None and cur["who"] in xs and cur["who"] != c:
                 side = 1.0 if xs[cur["who"]] > xs[c] else -1.0
@@ -538,11 +547,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             wx = xs[c] + p["dx"] / 90.0 * side_out
             rots[c] = bool(p["rot"])
             chars.append(dict(id=c, x_st=round(wx, 3), dy_px=round(p["dy"] * pxu / 90.0, 1), rot=round(p["rot"], 1),
-                              squash=round(p["squash"], 3), arm_l=round(s["arm_l"], 1), arm_r=round(s["arm_r"], 1),
-                              leg=round(s["leg"], 1), head_tilt=round(s["head_tilt"], 1),
-                              head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
-                              blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1),
-                              nod=round(-env_v * 4, 1) if speaking else 0, hold=held))
+                              squash=round(p["squash"], 3), head_dy=round(s["head_dy"], 1), expr=expr, mouth=int(mouth),
+                              blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1), hold=held,
+                              **{kk: round(js[kk], 2) for kk in anim.JOINT_KEYS if kk != "nod"},
+                              nod=round(js["nod"] - env_v * 4, 2)))
         from skits.story import WORLDS as _WORLDS, STUDIO_CHARS as _SC, AVATARS as _AV, CINE as _CINE
         _w = {"world": _WORLDS[ep["scene"]]} if ep["scene"] in _WORLDS else {}
         states.append(dict(scene=ep["scene"], hide_sign=True, **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),

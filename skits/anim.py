@@ -136,3 +136,147 @@ def pose(t: float, seed: int, speaking: bool, env_v: float, beat: int, action: s
         p["nod"] = 35
         p["arm_l"] = p["arm_r"] = 5
     return p
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Jointed acting for the v2 cast (elbows, knees, waist, head). Mochi 2026-12-09: "the other one is better, just
+# needs better rigging and animation". Layers: idle life (breathing, weight shift, small looks) -> talking
+# gestures on each word -> listening (head and chest toward the speaker) -> emotion pose -> held prop -> action.
+JOINT_KEYS = ("arm_l", "arm_r", "out_l", "out_r", "elbow_l", "elbow_r", "leg_l", "leg_r", "knee_l", "knee_r",
+              "lean", "twist", "sway", "nod", "head_yaw", "head_tilt", "bob")
+BIG_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer", "wave"}
+
+
+def _ease(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def _pulse(age: float, length: float) -> float:
+    return math.sin(age / length * math.pi) if 0 <= age <= length else 0.0
+
+
+def joints(t: float, seed: int, *, word_idx: int | None = None, word_age: float = 99.0, talking: bool = False,
+           expr: str = "neutral", action: str = "", action_t: float = 0.0, hold: str = "",
+           listen_side: float = 0.0, expr_t: float = 9.0) -> dict:
+    """Full jointed pose at time t. word_idx/word_age: the word this character is saying now (talking=True),
+    listen_side: -1/1 when someone to the left/right is talking. expr_t: seconds since the expression started."""
+    br = math.sin(t * 2.1 + seed)
+    p = dict(arm_l=3 + br * 1.5, arm_r=3 - br * 1.5, out_l=6, out_r=6, elbow_l=14 + br * 2, elbow_r=14 - br * 2,
+             leg_l=0.0, leg_r=0.0, knee_l=0.0, knee_r=0.0,
+             lean=2 + br * 0.6, twist=math.sin(t * 0.7 + seed) * 4, sway=math.sin(t * 0.5 + seed) * 2,
+             nod=br * 1.2, head_yaw=math.sin(t * 0.45 + seed * 1.3) * 6, head_tilt=math.sin(t * 0.9 + seed) * 2.5,
+             bob=0.0)
+    shift = math.sin(t * 0.5 + seed * 0.7)                       # weight from one leg to the other
+    p["knee_l"], p["knee_r"] = max(0.0, shift) * 7, max(0.0, -shift) * 7
+
+    # talking: a gesture per word, varied by the word, with a nod and a lean into the line
+    if talking and word_idx is not None:
+        g = _pulse(word_age, 0.5)
+        kind = (word_idx * 7 + seed) % 6
+        if kind == 0:
+            p.update(arm_r=32 + 22 * g, elbow_r=72 + 18 * g, out_r=10)
+        elif kind == 1:
+            p.update(arm_l=26 + 14 * g, arm_r=26 + 14 * g, elbow_l=62, elbow_r=62, out_l=22 + 12 * g, out_r=22 + 12 * g)
+        elif kind == 2:
+            p.update(arm_l=34 + 22 * g, elbow_l=76 + 14 * g, out_l=10)
+        elif kind == 3:
+            p.update(arm_r=70 + 8 * g, elbow_r=12, out_r=8)                 # point at the listener
+        elif kind == 4:
+            p.update(arm_r=24, elbow_r=112, out_r=-30)                      # hand to chest
+        else:
+            p.update(arm_l=18 + 10 * g, elbow_l=88, arm_r=40 + 20 * g, elbow_r=55, out_r=18)
+        p["nod"] += -7 * _pulse(word_age, 0.28)
+        p["lean"] += 5 + 3 * g
+        p["head_tilt"] += (5 if word_idx % 2 else -5) * g
+    elif listen_side:
+        p["head_yaw"] = 20 * listen_side + math.sin(t * 0.6 + seed) * 3
+        p["twist"] = 9 * listen_side
+        p["nod"] += 5 * max(0.0, math.sin(t * 2.4 + seed)) ** 6           # the odd little nod
+
+    # emotions
+    if expr == "sad":
+        p.update(lean=12, nod=p["nod"] + 18, head_tilt=p["head_tilt"] + 4)
+        if not talking:
+            p.update(arm_l=2, arm_r=2, elbow_l=6, elbow_r=6, out_l=3, out_r=3)
+    elif expr == "angry":
+        p["lean"] += 7
+        p["nod"] -= 4
+        if not talking:
+            p.update(arm_l=22, arm_r=22, elbow_l=96, elbow_r=96, out_l=20, out_r=20)   # fists up
+    elif expr == "shocked":
+        k = 1 - 0.45 * _ease((expr_t - 0.4) / 0.8)                                 # big recoil that settles
+        r = _ease(expr_t / 0.15)
+        if not talking:
+            p.update(arm_l=105 * k * r, arm_r=105 * k * r, elbow_l=65, elbow_r=65, out_l=30, out_r=30)
+        p["lean"] = -10 * k
+        p["nod"] -= 8 * k
+    elif expr == "happy":
+        p["head_tilt"] += math.sin(t * 3 + seed) * 4
+        if talking:
+            p["bob"] = abs(math.sin(t * 6.5)) * 0.06
+    elif expr == "smug":
+        p.update(head_tilt=p["head_tilt"] + 8, lean=p["lean"] - 4)
+        if not talking:                                                             # arms folded
+            p.update(arm_l=36, arm_r=40, elbow_l=104, elbow_r=100, out_l=-26, out_r=-30)
+
+    # a held prop sits in front of the chest; "show" holds it out to the camera, off to the side of the face
+    if hold:
+        if action == "show":
+            p.update(arm_r=58 + math.sin(t * 2.5) * 3, elbow_r=32, out_r=22)
+        else:
+            p.update(arm_r=26, elbow_r=78, out_r=6)
+
+    a, u = action, action_t
+    if a and u >= 0:
+        if a == "facepalm":
+            p.update(arm_r=112, elbow_r=138, out_r=-36, nod=18)
+        elif a == "think":
+            p.update(arm_r=56, elbow_r=140, out_r=-32, head_tilt=10 + math.sin(t * 2) * 3, head_yaw=-12, arm_l=22, elbow_l=95)
+        elif a == "cry":
+            p.update(arm_l=92, arm_r=92, elbow_l=130, elbow_r=130, out_l=-24, out_r=-24, nod=20, lean=9,
+                     head_tilt=math.sin(t * 9) * 3, bob=math.sin(t * 18) * 0.02)
+        elif a == "scared":
+            p.update(arm_l=70, arm_r=70, elbow_l=104, elbow_r=104, out_l=24, out_r=24, knee_l=16, knee_r=16, lean=-6,
+                     sway=math.sin(t * 40) * 1.5)
+        elif a == "look_phone":
+            p.update(arm_r=44, elbow_r=88, out_r=4, nod=26)
+        elif a == "check_time":
+            p.update(arm_l=52, elbow_l=92, out_l=4, nod=22, head_yaw=-14)
+        elif a == "point":
+            p.update(arm_r=86, elbow_r=4, out_r=8, lean=p["lean"] + 4)
+        elif a == "bow":
+            p.update(lean=40 * _pulse(u, 1.4), nod=12 * _pulse(u, 1.4), arm_l=4, arm_r=4)
+        elif a == "wave":
+            p.update(arm_r=150, out_r=28, elbow_r=22 + math.sin(t * 13) * 22)
+        elif a == "cheer":
+            p.update(arm_l=160, arm_r=160, out_l=24, out_r=24, elbow_l=18, elbow_r=18,
+                     bob=abs(math.sin(t * 7)) * 0.35, knee_l=abs(math.cos(t * 7)) * 14, knee_r=abs(math.cos(t * 7)) * 14)
+        elif a == "dance":
+            ph = t * 6
+            p.update(arm_l=70 + math.sin(ph) * 50, arm_r=70 - math.sin(ph) * 50, elbow_l=70, elbow_r=70, out_l=30, out_r=30,
+                     knee_l=max(0, math.sin(ph)) * 28, knee_r=max(0, -math.sin(ph)) * 28, twist=math.sin(ph) * 16,
+                     head_tilt=math.sin(ph) * 9, bob=abs(math.sin(ph)) * 0.2)
+        elif a == "jump" and u < 1.1:
+            if u < 0.18:                                   # anticipation: crouch
+                c = _ease(u / 0.18); p.update(knee_l=42 * c, knee_r=42 * c, lean=10 * c, arm_l=-20 * c, arm_r=-20 * c)
+            elif u < 0.8:                                  # in the air: stretch, arms up
+                p.update(arm_l=150, arm_r=150, elbow_l=20, elbow_r=20, out_l=20, out_r=20, knee_l=12, knee_r=24, lean=-4)
+            else:                                          # land and settle
+                c = 1 - _ease((u - 0.8) / 0.3); p.update(knee_l=34 * c, knee_r=34 * c, lean=8 * c)
+        elif a in ("walk_in", "walk_out", "run", "sneak"):
+            fast = a == "run"
+            ph = t * (17 if fast else 10)
+            amp = 40 if fast else 26
+            p.update(leg_l=math.sin(ph) * amp, leg_r=-math.sin(ph) * amp,
+                     knee_l=max(0.0, -math.sin(ph + 0.6)) * (60 if fast else 38), knee_r=max(0.0, math.sin(ph + 0.6)) * (60 if fast else 38),
+                     arm_l=-math.sin(ph) * amp * 0.9 + 6, arm_r=math.sin(ph) * amp * 0.9 + 6, out_l=6, out_r=6,
+                     elbow_l=(70 if fast else 25), elbow_r=(70 if fast else 25), lean=(14 if fast else 4),
+                     bob=abs(math.sin(ph)) * (0.18 if fast else 0.09), nod=0)
+            if a == "sneak":
+                p.update(knee_l=p["knee_l"] + 25, knee_r=p["knee_r"] + 25, lean=18, arm_l=30, arm_r=30, elbow_l=80, elbow_r=80)
+            if hold:
+                p.update(arm_r=26, elbow_r=78)
+        elif a == "fall":
+            p.update(arm_l=160, arm_r=160, elbow_l=20, elbow_r=20, out_l=40, out_r=40)
+    return p

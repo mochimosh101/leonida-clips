@@ -347,6 +347,7 @@ class Toy {
   }
   pose(p) {
     const D = Math.PI / 180;
+    if (this.elbows && this.upper) return this.pose2(p);
     // arms: positive = raised; swing out to the side and a bit forward so it reads from the front
     const al = (p.arm_l || 0) * D, ar = (p.arm_r || 0) * D;
     if (p.wave) this.arms[0].rotation.set(-0.15, 0, -al);   // straight up beside the head (a wave), not toward camera
@@ -362,6 +363,35 @@ class Toy {
     this.setFace(p);
   }
 }
+
+// Jointed pose for the v2 cast (elbows, knees, waist). Every field is optional; degrees.
+//   arm_l / arm_r      raise forward (0 hangs, 90 straight ahead, 170 overhead)
+//   out_l / out_r      raise out to the side;  elbow_l / elbow_r  forearm bend forward
+//   leg_l / leg_r      thigh swing (or leg = opposite swing);  knee_l / knee_r  bend
+//   lean, twist, sway  waist pitch / yaw / roll;  nod, head_yaw, head_tilt  head
+Toy.prototype.pose2 = function (p) {
+  const D = Math.PI / 180;
+  const al = (p.arm_l || 0) * D, ar = (p.arm_r || 0) * D;
+  const ol = (p.out_l ?? Math.min(12, (p.arm_l || 0) * 0.18)) * D, or = (p.out_r ?? Math.min(12, (p.arm_r || 0) * 0.18)) * D;
+  if (p.wave) this.arms[0].rotation.set(-0.15, 0, -al);
+  else this.arms[0].rotation.set(-al, 0, -ol);
+  this.arms[1].rotation.set(-ar, 0, or);
+  this.elbows[0].rotation.x = -(p.elbow_l ?? 10) * D;
+  this.elbows[1].rotation.x = -(p.elbow_r ?? 10) * D;
+  const lg = (p.leg || 0);
+  this.legs[0].rotation.x = -(p.leg_l ?? -lg) * D; this.legs[1].rotation.x = -(p.leg_r ?? lg) * D;
+  this.knees[0].rotation.x = (p.knee_l || 0) * D; this.knees[1].rotation.x = (p.knee_r || 0) * D;
+  this.upper.rotation.set((p.lean || 0) * D, (p.twist || 0) * D, -(p.sway || 0) * D);
+  this.head.rotation.set((p.nod || 0) * D, (p.head_yaw ?? (p.look || 0) * 12) * D, -(p.head_tilt || 0) * D);
+  this.head.position.y = (this.headY ?? 4.0) - (p.head_dy || 0) / 150;
+  this.body.rotation.z = -(p.rot || 0) * D;
+  this.body.scale.set(Math.max(0.06, p.squash ?? 1), 1, 1);
+  // crouch: bent knees lower the whole body so the feet stay on the floor
+  const kb = Math.max(p.knee_l || 0, p.knee_r || 0) * D;
+  this.body.position.y = -(1 - Math.cos(kb)) * 1.0 + (p.bob || 0);
+  this.root.rotation.y = (p.turn || 0) * D;
+  this.setFace(p);
+};
 
 // ---------------- sets ----------------
 function skyTex(top, bottom) {
@@ -786,7 +816,7 @@ function holdProp(t, name) {
   for (const k in t.props) t.props[k].visible = (k === name);
   if (!name || !PROP_MAKERS[name]) return;
   if (!t.props[name]) {
-    const arm = t.arms[1];
+    const arm = t.elbows ? t.elbows[1] : t.arms[1];
     let low = 0;                                   // lowest point of the arm in its own (shoulder-pivot) space = the hand
     for (const o of arm.children) if (o.isMesh) { o.geometry.computeBoundingBox(); low = Math.min(low, o.position.y + o.geometry.boundingBox.min.y * o.scale.y); }
     const p = PROP_MAKERS[name]();

@@ -128,20 +128,29 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   const face = t.head.children.find((o) => o.material && o.material.map === t.faceTex);
   for (const grp of [t.body, ...t.legs, ...t.arms, t.head]) for (const o of [...grp.children]) if (o.isMesh) grp.remove(o);
 
-  // legs + shoes (pivot at hip)
+  // legs + shoes (pivot at hip) with a knee: thigh in the hip group, shin + shoe in a knee group
+  t.knees = [];
   t.legs.forEach((g, i) => {
     const sx = i ? 1 : -1;
     g.position.set(sx * B.hipX, B.legH, 0);
-    const shoeH = 0.42, legLen = B.legH - shoeH;
+    const shoeH = 0.42, legLen = B.legH - shoeH, K = B.legH * 0.5;
+    const kn = new THREE.Group(); kn.position.y = -K; g.add(kn); t.knees.push(kn);
+    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.legW * w, y0 - y1, B.legW * w, c, 0.12); m.position.y = (y0 + y1) / 2; grp.add(m); };
     if (spec.shorts) {
-      const top = box(B.legW, legLen * 0.45, B.legW, spec.pants, 0.12); top.position.y = -legLen * 0.225; g.add(top);
-      const shin = box(B.legW * 0.86, legLen * 0.58, B.legW * 0.86, spec.skin, 0.12); shin.position.y = -legLen * 0.7; g.add(shin);
+      const sh = legLen * 0.45;
+      seg(g, 0, -Math.min(sh, K), spec.pants); if (sh < K) seg(g, -sh, -K, spec.skin, 0.86);
+      kn.add(box(B.legW * 0.86, B.legW * 0.7, B.legW * 0.86, spec.skin, 0.3));
+      seg(kn, 0, -(legLen - K), spec.skin, 0.86);
     } else {
-      const leg = box(B.legW, legLen, B.legW, spec.pants, 0.12); leg.position.y = -legLen / 2; g.add(leg);
-      if (spec.stripe) { const st = box(0.06, legLen * 0.9, B.legW * 0.3, spec.stripe, 0.02); st.position.set(sx * B.legW / 2, -legLen / 2, 0); g.add(st); }
+      seg(g, 0, -K, spec.pants);
+      kn.add(box(B.legW * 0.99, B.legW * 0.7, B.legW * 0.99, spec.pants, 0.3));
+      seg(kn, 0, -(legLen - K), spec.pants);
+      if (spec.stripe) for (const [grp, y0, y1] of [[g, 0, -K], [kn, 0, -(legLen - K)]]) {
+        const st = box(0.06, (y0 - y1) * 0.96, B.legW * 0.3, spec.stripe, 0.02); st.position.set(sx * B.legW / 2, (y0 + y1) / 2, 0); grp.add(st);
+      }
     }
-    const shoe = box(B.legW * 1.05, shoeH, B.legW * 1.28, spec.shoes, 0.14); shoe.position.set(0, -B.legH + shoeH / 2, B.legW * 0.12); g.add(shoe);
-    if (spec.soles) { const sole = box(B.legW * 1.08, 0.1, B.legW * 1.32, spec.soles, 0.04); sole.position.set(0, -B.legH + 0.05, B.legW * 0.12); g.add(sole); }
+    const shoe = box(B.legW * 1.05, shoeH, B.legW * 1.28, spec.shoes, 0.14); shoe.position.set(0, -(B.legH - K) + shoeH / 2, B.legW * 0.12); kn.add(shoe);
+    if (spec.soles) { const sole = box(B.legW * 1.08, 0.1, B.legW * 1.32, spec.soles, 0.04); sole.position.set(0, -(B.legH - K) + 0.05, B.legW * 0.12); kn.add(sole); }
   });
 
   // torso: chest + waist taper, optional skirt / apron / jacket / hoodie
@@ -191,22 +200,32 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
     const strap = box(0.08, B.torsoH * 1.05, 0.06, shade(spec.bag, 0.8), 0.02); strap.position.set(B.torsoW * 0.1, ty + B.torsoH * 0.58, B.torsoD / 2 + 0.05); strap.rotation.z = 0.55; t.body.add(strap);
   }
 
-  // arms (pivot at shoulder): sleeve + skin + hand
+  // arms (pivot at shoulder) with a real elbow (Mochi 2026-12-09: "better rigging and animation"): upper arm in the
+  // shoulder group, forearm + hand in an elbow group, a joint block at the elbow so a bend never shows a gap
   const shoulderY = ty + B.torsoH - 0.32;
+  t.elbows = [];
   t.arms.forEach((g, i) => {
     const sx = i ? 1 : -1;
     g.position.set(sx * (B.torsoW / 2 + B.armW / 2 + 0.03), shoulderY, 0);
     const sleeveC = spec.jacket ? spec.jacket.color : spec.hoodie ? spec.hoodie.color : spec.shirt;
-    const L = B.armL, handL = 0.62;
-    const sleeveLen = spec.sleeves === "short" ? L * 0.38 : spec.sleeves === "rolled" ? L * 0.55 : L - handL;
-    const sl = box(B.armW, sleeveLen + 0.3, B.armW, sleeveC, 0.12); sl.position.y = 0.3 - (sleeveLen + 0.3) / 2; g.add(sl);
-    if (sleeveLen < L - handL) {
-      const fore = box(B.armW * 0.9, L - handL - sleeveLen, B.armW * 0.9, spec.skin, 0.1); fore.position.y = -sleeveLen - (L - handL - sleeveLen) / 2; g.add(fore);
-      if (spec.sleeves === "rolled") { const roll = box(B.armW * 1.06, 0.2, B.armW * 1.06, shade(sleeveC, 0.9), 0.06); roll.position.y = -sleeveLen + 0.05; g.add(roll); }
-    } else {
-      const cuff = box(B.armW * 1.02, 0.16, B.armW * 1.02, shade(sleeveC, 0.82), 0.05); cuff.position.y = -sleeveLen + 0.06; g.add(cuff);
-    }
-    const hand = box(B.armW * 0.92, handL, B.armW * 0.92, spec.skin, 0.2); hand.position.y = -L + handL / 2; g.add(hand);
+    const L = B.armL, handL = 0.62, U = L * 0.48, F = L - U;          // upper arm, forearm (incl. hand)
+    const sleeveLen = spec.sleeves === "short" ? L * 0.38 : spec.sleeves === "rolled" ? L * 0.6 : L - handL;
+    const el = new THREE.Group(); el.position.y = -U; g.add(el); t.elbows.push(el);
+    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.armW * w, y0 - y1, B.armW * w, c, 0.1); m.position.y = (y0 + y1) / 2; grp.add(m); };
+    // upper arm: sleeve from just above the shoulder down to the elbow (or to the short sleeve's end, then skin)
+    seg(g, 0.3, -Math.min(sleeveLen, U), sleeveC);
+    if (sleeveLen < U) seg(g, -sleeveLen, -U, spec.skin, 0.9);
+    // elbow joint block (sleeve colour if the sleeve covers it)
+    const jc = sleeveLen > U ? sleeveC : spec.skin, jw = sleeveLen > U ? 0.99 : 0.9;
+    const joint = box(B.armW * jw, B.armW * 0.9, B.armW * jw, jc, 0.3); el.add(joint);
+    // forearm: rest of the sleeve, then skin, then the hand
+    const sl2 = Math.max(0, sleeveLen - U);
+    seg(el, 0, -Math.min(sl2, F - handL), sleeveC);
+    if (sl2 < F - handL) seg(el, -sl2, -(F - handL), spec.skin, 0.9);
+    if (spec.sleeves === "rolled") { const roll = box(B.armW * 1.06, 0.2, B.armW * 1.06, shade(sleeveC, 0.9), 0.06); roll.position.y = -sl2 + 0.05; el.add(roll); }
+    else if (sleeveLen >= L - handL) { const cuff = box(B.armW * 1.02, 0.16, B.armW * 1.02, shade(sleeveC, 0.82), 0.05); cuff.position.y = -(F - handL) + 0.06; el.add(cuff); }
+    const hand = box(B.armW * 0.92, handL, B.armW * 0.92, spec.skin, 0.2); hand.position.y = -F + handL / 2; el.add(hand);
+    el.userData.handY = -F;
   });
 
   // head (pivot at neck)
@@ -232,6 +251,16 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
     for (const sx of [-1, 1]) { const cup = box(0.26, 0.5, 0.5, spec.headphones, 0.1); cup.position.set(sx * S * 0.7, HO + S * 0.55, 0); t.head.add(cup); }
   }
   t.headTopY = top + extraTop;
+  // waist pivot: the chest, arms and head move together for leans, twists and slumps
+  if (!t.upper) {
+    t.upper = new THREE.Group(); t.upper.position.y = ty + 0.1; t.body.add(t.upper);
+    for (const o of [...t.body.children]) {
+      if (o === t.upper || t.legs.includes(o)) continue;
+      if (o.isMesh && o.position.y < ty + 0.2) continue;                // belt, skirt stay with the hips
+      t.body.remove(o); o.position.y -= ty + 0.1; t.upper.add(o);
+    }
+    t.headY -= ty + 0.1;
+  }
   if (face) {
     face.scale.setScalar((S * 0.9) / (t.headS * 0.92));
     face.position.set(0, HO + S * 0.47, S * 0.47 + 0.006);
