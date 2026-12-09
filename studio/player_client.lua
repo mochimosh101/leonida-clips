@@ -174,7 +174,17 @@ local mark = Instance.new("Frame"); mark.Size = UDim2.fromScale(1, 1); mark.Back
 pcall(function() game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen() end)
 cam.CameraType = Enum.CameraType.Scriptable
 cam.FieldOfView = job.fov or 40
-task.wait(12)   -- Roblox shows no PlayerGui for the first ~6 s of Play on the CPU; hold the marker past that
+-- VM check 2026-12-09: the first few seconds after the marker were dark and flat, then the lighting popped to normal
+-- mid-hook (lighting settling where the camera first lands). Park the camera on the first shot with its exposure
+-- while the marker is still up, and hold 8 s longer so the scene is lit before recording starts.
+do
+	local b1 = job.beats[1]
+	local st1 = STAGES[b1.scene] or STAGES.shop
+	local base1 = CFrame.new(st1.o) * CFrame.Angles(0, math.rad(st1.face), 0)
+	cam.CFrame = CFrame.lookAt(base1 * Vector3.new(b1.cam.x, b1.cam.height, b1.cam.dist), base1 * Vector3.new(b1.cam.x, b1.cam.look_y, 0))
+	L.ExposureCompensation = b1.night and 0.2 or (b1.scene == "spawn" and -0.45 or (b1.scene == "shop" and -0.1 or 0))
+end
+task.wait(20)   -- Roblox shows no PlayerGui for the first ~6 s of Play on the CPU, then the lighting needs to settle
 mark:Destroy()
 print("STUDIO_PLAY_START")
 
