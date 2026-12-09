@@ -2,45 +2,6 @@
   "queue": [
     {
       "series": "Espacio",
-      "premise": "¿Y si la Tierra tuviera anillos como Saturno?",
-      "on_screen_hook": "¿La Tierra con anillos?",
-      "hook": "Si la Tierra tuviera anillos, el cielo sería otro.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Verías un arco brillante cruzando el cielo de día.",
-          "image_prompt": "Photorealistic vertical image of a wide desert landscape under a blue sky with a giant pale planetary ring arc stretching across the sky, surreal, no text",
-          "mood": "mindblown"
-        },
-        {
-          "line": "De noche, brillaría tanto que casi no harían falta faroles.",
-          "image_prompt": "Photorealistic vertical image of a quiet village at night lit by a glowing ring arc in the starry sky, silver light on rooftops, no text",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y su sombra enfriaría regiones enteras durante meses.",
-          "image_prompt": "Photorealistic vertical image of a snowy landscape under a dim sky with a huge dark ring shadow band across the horizon, cold atmosphere, no text",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: los anillos de Saturno son casi todo hielo de agua.",
-      "fact_mood": "mindblown",
-      "ending": "¿Los querrías en tu cielo? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si la Tierra tuviera anillos?",
-      "description": "Unos anillos como los de Saturno harían el cielo espectacular, pero también cambiarían el clima. Y los de Saturno son casi puro hielo.",
-      "tags": [
-        "anillos",
-        "saturno",
-        "tierra con anillos",
-        "espacio",
-        "astronomía",
-        "y si",
-        "cielo"
-      ]
-    },
-    {
-      "series": "Espacio",
       "premise": "¿Y si un día durara más que un año?",
       "on_screen_hook": "¿Un día más largo que un año?",
       "hook": "Hoy amanece, y no anochece en meses.",
@@ -372,7 +333,8 @@
     "¿Y si internet se apagara un día entero?",
     "¿Y si no existieran los espejos?",
     "¿Y si dejáramos de parpadear?",
-    "¿Y si los océanos fueran de agua dulce?"
+    "¿Y si los océanos fueran de agua dulce?",
+    "¿Y si la Tierra tuviera anillos como Saturno?"
   ],
   "posted": [
     {
@@ -611,6 +573,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-06T20:50:08Z"
+    },
+    {
+      "video_id": "f41HZo_b5jc",
+      "episode": 12,
+      "title": "¿Y si la Tierra tuviera anillos?",
+      "premise": "¿Y si la Tierra tuviera anillos como Saturno?",
+      "series": "Espacio",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 22.8,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-09T21:01:00Z"
     }
   ],
   "skipped": [
