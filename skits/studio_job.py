@@ -177,6 +177,8 @@ def job(beats, speed=1 / 3):
             mx = sum(c["x"] for c in chars) / len(chars)
             for c in chars:
                 c["x"] = round(c["x"] - mx, 2)
+            if len(chars) == 1 and chars[0]["hold"]:   # take 19: the held prop (right hand = screen left) poked off the left edge
+                chars[0]["x"] = 0.7
         # gift takes 6-9: "characters small in frame, empty road/floor below": cap the distance so a single fills
         # about half the frame height (FOV 40: frame height = 0.73 x dist; a 5.7-stud avatar at 15 is ~52%)
         cam["dist"] = round(min(cam["dist"], (15.0, 15.0, 15.5, 21.0)[min(3, len(chars))]), 2)
@@ -212,7 +214,7 @@ def _split_shot(shot, b):
         pick = next(c for c in chars if c is not speaker) if int(t0 * 10) % 2 == 0 else speaker
     # take 17: Barry's close-up at z 0 put him in front of the counter (and in its glare); keep him behind it
     keep_z = b["scene"] == "shop" and pick["id"] == "barry"
-    c2 = dict(pick, x=0.0, z=(pick["z"] if keep_z else 0.0), action="",
+    c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0), z=(pick["z"] if keep_z else 0.0), action="",
               words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
     cam = dict(shot["cam"])
     cam["dist"] = round(max(11.0, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props at the edge
