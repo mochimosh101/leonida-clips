@@ -646,9 +646,13 @@ def captions(img, words, t):
         # chunks that never cross a scene or a sentence/comma break; a clause of up to 5 words stays whole
         # (no orphan "NINE." fragments), longer clauses split into even chunks of about 4
         clauses, cur = [], []
+        per_scene = {}
+        for w in words:
+            per_scene[w.get("scene")] = per_scene.get(w.get("scene"), 0) + 1
         for i, w in enumerate(words):
+            whole = CAPTION_WHOLE[0] and per_scene[w.get("scene")] <= CAPTION_WHOLE[0]   # short line: keep it all on screen
             if cur and (w.get("scene") != words[i - 1].get("scene")
-                        or words[i - 1]["w"].rstrip().endswith((".", ",", "!", "?", ":", ";"))):
+                        or (not whole and words[i - 1]["w"].rstrip().endswith((".", ",", "!", "?", ":", ";")))):
                 clauses.append(cur); cur = []
             cur.append(w)
         if cur:
@@ -693,6 +697,7 @@ def captions(img, words, t):
 
 PANEL = [60, 1130, 1020, 1580]   # stream layout moves these
 CAPTION_Y = [1060]
+CAPTION_WHOLE = [0]   # >0: a spoken line of up to this many words is captioned whole (stream layout)
 QUOTE_Y = [1180]
 
 

@@ -600,6 +600,7 @@ def render_stream(ep, out_path, work=None):
     work = work or tempfile.mkdtemp()
     R.PANEL[:] = [40, CAM_H + 320, W - 40, CAM_H + 770]
     R.CAPTION_Y[0] = 520 + 820
+    R.CAPTION_WHOLE[0] = 8          # reviewer: a frame must never show half a line ("GREEN." without "Barely")
     R.QUOTE_Y[0] = 1050
     scenes = ep["scenes"]
     voice = ep.get("voice", "en-US-AvaMultilingualNeural")
@@ -620,7 +621,7 @@ def render_stream(ep, out_path, work=None):
             ws = [w for w in words if w["scene"] == i]
             gaps = [(w1["t"] + w1["d"], w2["t"]) for w1, w2 in zip(ws, ws[1:])] + [(ws[-1]["t"] + ws[-1]["d"], b_)] if ws else []
             best = min(gaps, key=lambda g: abs(g[0] - want) - 0.6 * (g[1] - g[0]), default=(want, want))
-            ft = best[0] + 0.05
+            ft = best[0] + (0.05 if ws else 0.0)      # quiet scenes: card, marker and big number land together
             f["at"] = max(0.0, min(1.0, (ft - a_) / max(0.1, b_ - a_)))
             fill_times.append(ft)
             fill_times_by_scene.setdefault(i, []).append(ft)
