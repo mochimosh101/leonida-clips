@@ -1,0 +1,386 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-12-03",
+ "date_label": "THU DEC 3, 2026",
+ "style": "quiet",
+ "opening": "side-glance",
+ "title": "5 trades, 0 losses... and I made $5.99",
+ "description": "Thursday Dec 3: a perfect but tiny day. A bot QQQ call made +$2 in 48 seconds, then the bot bought SQQQ three times as QQQ slid (+$1.90, +$0.55, +$1.07), plus an overnight TQQQ trade for +$0.47. 5 trades, 5 winners, +$5.99 total. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "options trading",
+  "trading bot",
+  "QQQ",
+  "SQQQ",
+  "green day"
+ ],
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-12-03.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      678.75,
+      240,
+      661.25,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      677.5,
+      675.0,
+      672.5,
+      670.0,
+      667.5,
+      665.0,
+      662.5
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   12.84,
+   670.53
+  ],
+  "blur": {},
+  "no_pointer": true,
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
+ },
+ "toasts": false,
+ "scenes": [
+  {
+   "say": "Five trades today. Zero losses. Guess the total?",
+   "clip": "ricotrader/clips/say-2026-12-03-0.mp4",
+   "clip_from": 2.0,
+   "clip_to": 6.3,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pop": {
+    "text": "5 FOR 5",
+    "sub": "zero losses \u00b7 total at the end",
+    "still": true
+   },
+   "note": "Thu Dec 3 \u00b7 my real trades"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-03-1.mp4",
+   "dur": 3.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [
+     {
+      "x": 715.1,
+      "y": 456.1,
+      "side": "buy",
+      "label": "BUY CALL",
+      "at": 0.03,
+      "below": true,
+      "right": true,
+      "stem": 34
+     },
+     {
+      "x": 716.9,
+      "y": 447.4,
+      "side": "sell",
+      "label": "+$2",
+      "at": 0.06,
+      "below": false,
+      "beside": true
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "QQQ CALL \u00b7 1 contract \u00b7 bot",
+    "entry": 1.32,
+    "qty": 1,
+    "marks": [
+     1.33,
+     1.33,
+     1.28,
+     1.3,
+     1.39,
+     1.34
+    ],
+    "start": 0,
+    "final": 2,
+    "levels": [],
+    "from_i": 5,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$2",
+    "sub": "bot call \u00b7 held 48 seconds",
+    "color": "green",
+    "still": true
+   },
+   "note": "8:15 AM \u00b7 bot call"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-3.mp4",
+   "dur": 3.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [
+     {
+      "x": 1020.3,
+      "y": 459.2,
+      "side": "buy",
+      "label": "BUY SQQQ",
+      "at": 0.03,
+      "below": false,
+      "stem": 34
+     },
+     {
+      "x": 1052.4,
+      "y": 526.9,
+      "side": "sell",
+      "label": "+$1.90",
+      "at": 0.06,
+      "below": true
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "SQQQ \u00b7 5 shares \u00b7 bot",
+    "entry": 0,
+    "path": [
+     0,
+     1.9
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$1.90",
+    "sub": "SQQQ = bet on QQQ falling \u00b7 10:27 to 10:41",
+    "color": "green",
+    "still": true
+   },
+   "note": "10:27 AM \u00b7 bot SQQQ"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
+   "dur": 3.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [
+     {
+      "x": 1100.1,
+      "y": 510.7,
+      "side": "sell",
+      "label": "+$0.55",
+      "at": 0.06,
+      "below": false
+     },
+     {
+      "x": 1165.3,
+      "y": 528.2,
+      "side": "sell",
+      "label": "+$1.07",
+      "at": 0.06,
+      "below": true
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "SQQQ \u00b7 2 more trades \u00b7 bot",
+    "entry": 0,
+    "path": [
+     0,
+     0.55,
+     1.62
+    ],
+    "from_i": 2,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$1.62",
+    "sub": "2 more SQQQ wins \u00b7 +$0.55 \u00b7 +$1.07",
+    "color": "green",
+    "still": true
+   },
+   "note": "10:50 to 11:30 AM \u00b7 bot SQQQ"
+  },
+  {
+   "say": "Five trades, five wins. Five ninety-nine total.",
+   "clip": "ricotrader/clips/say-2026-12-03-4.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU DEC 3 \u00b7 ALL 5 TRADES",
+    "entry": 0,
+    "path": [
+     0,
+     0.47,
+     2.47,
+     4.37,
+     4.92,
+     5.99
+    ],
+    "from_i": 5,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$5.99",
+    "sub": "call +$2 \u00b7 SQQQ +$3.52 \u00b7 TQQQ +$0.47",
+    "color": "green",
+    "still": true
+   },
+   "note": "Thu Dec 3 \u00b7 final"
+  }
+ ]
+}

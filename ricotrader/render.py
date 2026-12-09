@@ -389,7 +389,7 @@ def build_audio_clips(scenes, work):
         s0, e0 = _speech_span(sc["clip"])
         cf = float(sc.get("clip_from", 0))
         cdur = probe_duration(sc["clip"])
-        end = min(cdur, e0 + 0.35) - cf          # scene length, counted from clip_from
+        end = min(cdur, e0 + 0.35, float(sc.get("clip_to", cdur))) - cf          # scene length, counted from clip_from (clip_to trims a bad tail)
         wav_i = os.path.join(work, f"c{i}.wav")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{cf:.3f}", "-i", sc["clip"], "-vn", "-t", f"{end:.3f}", "-ac", "1",
                         "-ar", "48000", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,afade=t=out:st=%.3f:d=0.12" % max(0, end - 0.12), wav_i], check=True)
