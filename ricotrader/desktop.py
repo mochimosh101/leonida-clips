@@ -263,7 +263,7 @@ class ScreenCam:
         for j in range(si + 1):
             sc = scenes[j].get("screen", {})
             for f in sc.get("fills", []):
-                a = 1.0 if j < si else ease((p - f.get("at", 0.25)) / 0.08)
+                a = 1.0 if j < si or f.get("at", 0.25) <= 0 else ease((p - f.get("at", 0.25)) / 0.08)   # at 0: on screen with the card
                 if a > 0:
                     fills.append((f, a))
             for r in sc.get("rows", []):

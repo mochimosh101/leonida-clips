@@ -306,7 +306,7 @@ def app_chrome(ep):
             d.rectangle([x, y + 128, x + d.textlength(tab, font=font("bold", 28)), y + 132], fill=CYAN)
         x += d.textlength(tab, font=font("bold", 28)) + 48
     d.line([0, y + 140, W, y + 140], fill=APP_LINE, width=2)
-    d.text((W // 2, 1898), "Not financial advice", font=font("medium", 20), fill=(52, 56, 72), anchor="mm")
+    d.text((W // 2, 1898), "Not financial advice", font=font("medium", 24), fill=(150, 156, 175), anchor="mm")
     return img
 
 
@@ -318,7 +318,7 @@ def screen_chrome(ep, y_screen_end):
     tag = ep["screen"].get("tag", "")
     if tag:
         d.text((W // 2, 1845), tag, font=font("bold", 28), fill=CYAN, anchor="mm")
-    d.text((W // 2, 1898), "Not financial advice", font=font("medium", 20), fill=(52, 56, 72), anchor="mm")
+    d.text((W // 2, 1898), "Not financial advice", font=font("medium", 24), fill=(150, 156, 175), anchor="mm")
     return img
 
 
