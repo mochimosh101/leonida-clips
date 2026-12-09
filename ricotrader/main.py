@@ -47,6 +47,8 @@ def main():
     # screen, then no pop-up toasts / reaction punch-ins.
     import copy as _copy
     variants = [{}, {"scr_h": 520, "cards_below": True}, {"scr_h": 520, "cards_below": True, "_calm": True}]
+    if (ep.get("screen") or {}).get("scr_h"):     # episode already sets a chart-only strip: a shorter one shows app text
+        variants = [{}, {"_calm": True}, {"_calm": True}]
     errs = []
     for vi, var in enumerate(variants if ep.get("layout") == "stream" else [{}]):
         e2 = _copy.deepcopy(ep)

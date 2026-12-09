@@ -120,9 +120,19 @@
     "fills": [],
     "rows": []
    },
+   "pnl": {
+    "label": "THU DEC 3 \u00b7 5 TRADES",
+    "dots": [
+     "n",
+     "n",
+     "n",
+     "n",
+     "n"
+    ]
+   },
    "pop": {
     "text": "5 FOR 5",
-    "sub": "zero losses \u00b7 total at the end",
+    "sub": "",
     "still": true
    },
    "note": "Thu Dec 3 \u00b7 my real trades"
@@ -331,6 +341,70 @@
     "still": true
    },
    "note": "10:50 to 11:30 AM \u00b7 bot SQQQ"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-10.mp4",
+   "dur": 3.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     670.53
+    ],
+    "fills": [
+     {
+      "x": 1100.1,
+      "y": 510.7,
+      "side": "sell",
+      "label": "+$0.55",
+      "at": 0.06,
+      "below": false
+     },
+     {
+      "x": 1165.3,
+      "y": 528.2,
+      "side": "sell",
+      "label": "+$1.07",
+      "at": 0.06,
+      "below": true
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "TQQQ \u00b7 1 share \u00b7 bot \u00b7 overnight",
+    "entry": 0,
+    "path": [
+     0,
+     0.47
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$0.47",
+    "sub": "overnight TQQQ \u00b7 sold 12:55 AM",
+    "color": "green",
+    "still": true
+   },
+   "note": "overnight \u00b7 bot TQQQ"
   },
   {
    "say": "Five trades, five wins. Five ninety-nine total.",

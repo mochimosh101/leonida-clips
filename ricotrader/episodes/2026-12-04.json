@@ -96,7 +96,7 @@
   {
    "say": "My bot held this put for seven seconds.",
    "clip": "ricotrader/clips/say-2026-12-04-0b.mp4",
-   "clip_from": 3.7,
+   "clip_from": 4.75,
    "mood": "calm",
    "screen": {
     "page": "xpro",
@@ -116,8 +116,26 @@
      12.84,
      654.74
     ],
-    "fills": [],
+    "fills": [
+     {
+      "x": 585.7,
+      "y": 579.7,
+      "side": "buy",
+      "label": "BUY PUT",
+      "at": 0.0,
+      "below": true,
+      "right": true,
+      "stem": 34
+     }
+    ],
     "rows": []
+   },
+   "pnl": {
+    "label": "FRI DEC 4 \u00b7 2 TRADES",
+    "dots": [
+     "n",
+     "n"
+    ]
    },
    "pop": {
     "text": "7 SECONDS",

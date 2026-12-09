@@ -418,9 +418,31 @@ def _pnl_series(v):
     return vals
 
 
+def tally_card(img, v, y0):
+    """Hook/ending card: one dot per trade (green win, red loss, grey not shown yet) + a short label."""
+    x0, x1, h = W / 2 - 330, W / 2 + 330, 200
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x0, y0, x1, y0 + h], radius=22, fill=(12, 15, 24, 230), outline=(90, 100, 130, 255), width=3)
+    d.text((x0 + 24, y0 + 30), v.get("label", "TRADES"), font=font("bold", 24), fill=(200, 205, 225, 255), anchor="lm")
+    dots = v.get("dots", [])
+    n = max(1, len(dots))
+    r = 26 if n <= 8 else 18
+    gap = min(90, (x1 - x0 - 80) / n)
+    sx = W / 2 - gap * (n - 1) / 2
+    for i, c in enumerate(dots):
+        col = GREEN if c == "w" else RED if c == "l" else (110, 116, 140)
+        cx, cy = sx + i * gap, y0 + 105
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (255,), outline=(0, 0, 0, 255), width=3)
+    if v.get("sub"):
+        d.text((W / 2, y0 + 168), v["sub"], font=font("bold", 26), fill=(200, 205, 225, 255), anchor="mm")
+
+
 def pnl_card(img, v, p, y0):
     """Live position card: the P&L number and its line move with the real price while the trade is open."""
     if not v:
+        return
+    if v.get("dots") is not None:
+        tally_card(img, v, y0)
         return
     vals = _pnl_series(v)
     if len(vals) < 2:
