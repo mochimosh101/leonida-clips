@@ -103,9 +103,21 @@ def main() -> int:
     except HttpError as e:
         print(f"couldn't read comments ({e.status_code}); skipping this run")
         return 0
+    # Mochi 2026-12-10: "why isn't Barry replying". YouTube holds many comments "for review" (very common on
+    # kid-heavy channels and giveaway posts); those never show up in the normal list, so they were never answered.
+    # Read them too; a held comment that passes the same safety check is approved, then answered.
+    held = []
+    try:
+        held = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=my_id,
+                                        maxResults=100, moderationStatus="heldForReview",
+                                        textFormat="plainText").execute().get("items", [])
+    except HttpError as e:
+        print(f"couldn't read held comments ({e.status_code})")
+    print(f"comments: {len(resp.get('items', []))} published, {len(held)} held for review")
+    held_ids = {th["snippet"]["topLevelComment"]["id"] for th in held}
     titles = {}
     fresh = []
-    for th in resp.get("items", []):
+    for th in resp.get("items", []) + held:
         top = th["snippet"]["topLevelComment"]
         sn = top["snippet"]
         cid = top["id"]
@@ -184,6 +196,8 @@ def main() -> int:
         print(f"reply {d.id}: {by_id[d.id]['text'][:60]!r} -> {txt!r}")
         if not args.dry_run:
             try:
+                if d.id in held_ids:
+                    yt.comments().setModerationStatus(id=d.id, moderationStatus="published").execute()
                 yt.comments().insert(part="snippet", body={"snippet": {"parentId": by_id[d.id]["parent"],
                                                                         "textOriginal": txt}}).execute()
             except HttpError as e:
