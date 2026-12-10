@@ -461,7 +461,7 @@ def pnl_card(img, v, p, y0):
     y = y0 + (1 - k) * 40
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    cents = abs(cur) < 10 and abs(round(cur, 2) - round(cur)) >= 0.005   # small days: show +$1.90, not +$2
+    cents = v.get("cents") or abs(cur) < 10 and abs(round(cur, 2) - round(cur)) >= 0.005   # small days: show +$1.90, not +$2
     cur = (round(cur, 2) if cents else round(cur)) or 0             # never show "-$0"
     col = GREEN if cur >= 0 else RED
     d.rounded_rectangle([x0, y, x1, y + h], radius=22, fill=(12, 15, 24, int(230 * k)), outline=col + (int(255 * k),), width=4)
@@ -622,6 +622,8 @@ def render_stream(ep, out_path, work=None):
             gaps = [(w1["t"] + w1["d"], w2["t"]) for w1, w2 in zip(ws, ws[1:])] + [(ws[-1]["t"] + ws[-1]["d"], b_)] if ws else []
             best = min(gaps, key=lambda g: abs(g[0] - want) - 0.6 * (g[1] - g[0]), default=(want, want))
             ft = best[0] + (0.05 if ws else 0.0)      # quiet scenes: card, marker and big number land together
+            if f.get("at", 0.25) <= 0:
+                ft = a_                                 # at 0: on screen from the first frame of the scene
             f["at"] = max(0.0, min(1.0, (ft - a_) / max(0.1, b_ - a_)))
             fill_times.append(ft)
             fill_times_by_scene.setdefault(i, []).append(ft)
