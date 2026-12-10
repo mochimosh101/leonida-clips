@@ -258,25 +258,36 @@ def states(beats, total):
                 action = ""
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
             p = anim.pose(t, hash(cid) % 7, False, 0.0, 0, action, at, expr)
+            # jointed acting (Mochi 2026-12-09: "needs better rigging and animation"): gestures on each spoken word,
+            # listeners turn to the speaker, emotion poses, props held at the chest, real walks and jumps
+            me_talk, widx, wage = False, None, 99.0
+            if talking and cid == s.get("voice"):
+                for wi, (a0, b0, _) in enumerate(s["words"]):
+                    if u >= a0 + s["lead"]:
+                        widx, wage, me_talk = wi, u - a0 - s["lead"], u < b0 + s["lead"] + 0.15
+            spk = s.get("voice") if talking else None
+            side = 0.0
+            if spk and spk != cid and spk in s["cast"]:
+                side = 1.0 if s["cast"][spk]["x"] > c["x"] else -1.0
+            et = u - c.get("from_t", 0.0) if "expr0" in c else u
+            jp = anim.joints(t, hash(cid) % 7, word_idx=widx, word_age=wage, talking=me_talk, expr=expr,
+                             action=action, action_t=at, hold=c.get("hold", ""), listen_side=side, expr_t=et)
             key = (cid, s["t"][0])
             prev = sm.get(key)
-            arms = c.get("arms")
-            if arms is not None and not action:
-                p["arm_l"] = p["arm_r"] = arms + 3 * math.sin(t * 2.0)
-            if prev and not action:
-                for k in ("arm_l", "arm_r", "head_tilt"):
-                    p[k] = prev[k] + (p[k] - prev[k]) * 0.3
-            sm[key] = p
+            if prev and action not in anim.BIG_ACTIONS:
+                for k in anim.JOINT_KEYS:
+                    jp[k] = prev[k] + (jp[k] - prev[k]) * 0.32
+            sm[key] = jp
+            p["head_tilt"] = jp["head_tilt"]
             size = c.get("size", 1.0)
             na = c.get("nod_at", 99)
-            nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + p.get("nod", 0)
+            nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + jp["nod"]
             mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0
             chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
                               dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
-                              squash=round(p["squash"], 3), arm_l=round(p["arm_l"], 1), arm_r=round(p["arm_r"], 1),
-                              leg=round(p["leg"], 1), head_tilt=round(p["head_tilt"], 1),
-                              head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
-                              blink=bool(anim.blink(t, hash(cid) % 7)), look=0.0, turn=_turn(c, u), nod=round(nod, 2), hold=c.get("hold", "")))
+                              squash=round(p["squash"], 3), head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
+                              blink=bool(anim.blink(t, hash(cid) % 7)), look=side, turn=_turn(c, u), hold=c.get("hold", ""),
+                              **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
         extra = {}
         world = WORLDS.get(s["scene"])
         if world:
