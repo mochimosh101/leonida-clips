@@ -294,7 +294,9 @@ class Toy {
       g.add(sleeve, hand); this.body.add(g); return g;
     });
     // head (pivot at the neck)
-    this.head = new THREE.Group(); this.head.position.set(0, legH + torsoH, 0); this.body.add(this.head);
+    // Mochi 2026-12-10: "Barry still has a long neck": the head sits 0.16 lower, into the collar
+    this.headY = legH + torsoH - 0.16;
+    this.head = new THREE.Group(); this.head.position.set(0, this.headY, 0); this.body.add(this.head);
     const neck = block(0.6, 0.3, 0.6, c.skin, 0.08); neck.position.y = 0.08; this.head.add(neck);
     const hm = block(headS, headS * 0.96, headS * 0.94, c.skin, 0.36); hm.position.y = 0.2 + headS * 0.48; this.head.add(hm);
     this.headTopY = 0.2 + headS;

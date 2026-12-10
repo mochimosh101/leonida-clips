@@ -59,6 +59,7 @@ def _state(envs, t, seed, idle_expr):
             break
     p = anim.pose(t, seed, speaking, env_v, beat, expr=expr)
     p["env_v"] = env_v
+    p["beat"] = beat
     return p, expr, mouth, speaking
 
 
@@ -79,15 +80,19 @@ def _overlay_3d(cid, envs, dur, out, scale, seed, idle_expr):
             for i in range(n):
                 t = i / FPS
                 p, expr, mouth, speaking = _state(envs, t, seed, idle_expr)
-                keys = ("arm_l", "arm_r", "head_tilt", "head_dy")
-                sm = {k: p[k] for k in keys} if sm is None else {k: sm[k] + (p[k] - sm[k]) * 0.3 for k in keys}
+                # Mochi 2026-12-10: "Barry still has a long neck": the clip host used the old toy; it now uses the
+                # same v2 cast as the stories (short neck, elbows, knees) with the jointed acting
+                wi = p.get("beat", 0)
+                jp = anim.joints(t, seed, word_idx=(wi if speaking else None), word_age=(t % 0.55),
+                                 talking=speaking, expr=expr)
+                sm = dict(jp) if sm is None else {k: sm[k] + (jp[k] - sm[k]) * 0.3 for k in anim.JOINT_KEYS}
                 turn += ((0.0 if speaking else -16.0) - turn) * 0.12
-                f.write(json.dumps(dict(scene="none", transparent=True, frame_w=6.4, floor_frac=0.965,
-                                        cam_y=3.4, chars=[dict(id=cid, x_px=540, dy_px=round(p["dy"] * 0.6, 1),
-                                        arm_l=round(sm["arm_l"], 1), arm_r=round(sm["arm_r"], 1),
-                                        head_tilt=round(sm["head_tilt"], 1), head_dy=round(sm["head_dy"], 1),
-                                        expr=expr, mouth=int(mouth), blink=bool(anim.blink(t, seed)),
-                                        look=0.0 if speaking else -0.9, turn=round(turn, 1),
-                                        nod=round(-p["env_v"] * 4, 1))]), separators=(",", ":")) + "\n")
+                ch = dict(id=cid, x_px=540, dy_px=round(p["dy"] * 0.6, 1), head_dy=round(p["head_dy"], 1),
+                          expr=expr, mouth=int(mouth), blink=bool(anim.blink(t, seed)),
+                          look=0.0 if speaking else -0.9, turn=round(turn, 1),
+                          **{k: round(sm[k], 2) for k in anim.JOINT_KEYS if k != "nod"},
+                          nod=round(sm["nod"] - p["env_v"] * 4, 2))
+                f.write(json.dumps(dict(scene="none", transparent=True, avatars="v2", frame_w=6.4, floor_frac=0.965,
+                                        cam_y=3.4, chars=[ch]), separators=(",", ":")) + "\n")
         subprocess.run(["node", os.path.join(root, "render3d.mjs"), jl], check=True, timeout=1800)
     return out
