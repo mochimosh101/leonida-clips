@@ -1,1492 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612100126-1",
-   "part": 1,
-   "parts": 3,
-   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄",
-   "description": "In Town 41, every wand casts your best memory, except Kevin's. With the Wand Trial at sunrise and his sister's handmade wand on the line, Kevin needs it to work by morning.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "wand",
-    "magic",
-    "underdog",
-    "sister",
-    "stone guardian",
-    "castle",
-    "cliffhanger",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every wand shows your best memory. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "point",
-      "cheer"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's wand blasts out a dragon made of lightning.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared",
-      "cheer"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia's wand rains gold coins from her first big trade.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "mia",
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "jump",
-      "facepalm"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My turn! Okay, wand. Show them something good.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One tiny spark. It pops like a sad bubble.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Bro, your best memory is literally nothing.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Maybe it's buffering. Give it a minute.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But tomorrow at sunrise is the Wand Trial at the castle.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "nod",
-      "check_time"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fail the Trial and they snap your wand. Forever.",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin runs to the one guy who sells weird stuff.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ah. The boy with the quiet wand. Afternoon.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, can you fix it? I have until sunrise.",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fix it? Some wands face outward, lad. Not in.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I have no idea what that means.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "think"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Neither do I. It just came out of my mouth.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin walks home with a wand nobody believes in.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His big sister carved it before she moved three towns away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Her note is still taped above his bed.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It works when it matters. Love,",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His voice stops right before her name.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "At midnight, the wand starts shaking on its own.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "shake",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It casts a memory. But it isn't Kevin's.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "glitch",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612100126-1",
-   "part": 2,
-   "parts": 3,
-   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄 (Part 2)",
-   "description": "Kevin's wand finally glows, but it shows someone else's memory. Then the practice goes badly wrong, Slayer cracks the wand, and the Trial comes early.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "wand",
-    "magic",
-    "underdog",
-    "sister",
-    "stone guardian",
-    "castle",
-    "cliffhanger",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "My wand finally worked. It showed someone else's memory.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "In the glow, a small boy gives away his last coin.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Wait. That's me. Why am I watching me?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "So at school, Kevin tries to do it again.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "look_phone",
-      "nod"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch this, everybody. Memory, go!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "point",
-      "think"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The wand sneezes smoke over the whole classroom.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "cheer",
-      "facepalm"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ten out of ten. Best fog machine in town.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin. Last night. What exactly did it show?",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Some little kid giving away a coin. It was me.",
-     "voice": "kevin",
-     "mood": "calm",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "shake"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia goes very quiet. She stares at her shoes.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So after school, he practices alone in the forest.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But Slayer sneaks behind a tree, filming everything.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "sneak"
-     ],
-     "holds": [
-      "wand",
-      "camera"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Third try. Kevin swings with everything he has.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "spin"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A giant pizza drops from the sky. Right on Slayer.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      "wand"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My hair! You are so done, noob.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer grabs the wand and bends it. Crack.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Oops. Guess it shows nothing now, too.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "fall"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin picks up two pieces of his sister's wand.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "She said it works when it matters.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I guess I just don't",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then Barry walks into the campsite with a roll of tape.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "forest_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Shop's closed. I am also, technically, not here.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "forest_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "think"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It was never broken, lad. Just pointed wrong.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "forest_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then the castle horn blasts. The Trial starts now.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "check_time"
-     ],
-     "holds": [
-      "wand",
-      "clock"
-     ],
-     "fx": "alarm",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612100126-1",
-   "part": 3,
-   "parts": 3,
-   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄 (Part 3)",
-   "description": "At the Wand Trial, the Stone Guardian only stops for a memory it has never seen. When Slayer is in danger, Kevin finally points his taped wand the right way.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "wand",
-    "magic",
-    "underdog",
-    "sister",
-    "stone guardian",
-    "castle",
-    "cliffhanger",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "My wand is taped together, and the Trial starts now.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "point",
-      "wave"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "In the courtyard, the Stone Guardian wakes up.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It only stops for a memory it has never seen.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer goes first. Lightning dragon. The Guardian yawns.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia's coins rain down. It bites one and keeps walking.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every kid casts. Every kid gets swatted into the hay.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "fall",
-      "fall"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "This is rigged! Hey, rock face, look at me!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer blasts it right in the face. Big mistake.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "explosion",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The Guardian raises a stone fist over Slayer.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "shake",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin, don't! You'll lose your wand forever!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "run"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -8220,6 +6733,1495 @@
     }
    ],
    "qa": "median score 6/10 over [6, 7, 6]\nscore 6/10; 34.0s: The 'BARRY' speaker label and 'NOT.' caption sit directly over Barry's mustache, mouth and chin. This covers the speaking character's face.; 34.0s: Barry is shown tilted, slumped low behind the counter, and partly cut by the caption block. The shot reads as awkwardly framed.; 25.5s: The 'RAN' caption overlaps the bottom of kevin's face and chin while he runs toward the camera.; 59.5s: kevin is cropped at the left frame edge, and half his face sits inside the left red UI zone.; 59.5s: The upper half of the frame is an empty blank wall, and the characters are pushed low. The composition is unbalanced.; 51.0s: The top two-thirds of the frame is a mostly empty wall, and the 'KING' sign is cut off at the top edge. The layout looks sparse.; 1.0s: The characters are tiny in the opening wide shot, and the 'PART 1 TOWN,' caption sits on top of the group, overlapping the egg and arms. The hook is weak and cluttered.; 8.5s/17.0s: The caption block overlaps the characters' torsos and the egg prop. Background characters' heads are half-hidden behind the foreground figures. | to reach 9: Move the caption and speaker label lower (around y≈700-760) or reframe Barry higher in the 34.0s shot so no text covers his face.; Upright and center Barry in the 34.0s shot instead of having him slump low and tilted.; Reframe 59.5s so kevin is either fully in frame or fully out, and tighten the camera so the characters fill the frame instead of leaving a"
+  },
+  {
+   "story": "202612100126-1",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄",
+   "description": "In Town 41, every wand casts your best memory, except Kevin's. With the Wand Trial at sunrise and his sister's handmade wand on the line, Kevin needs it to work by morning.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "wand",
+    "magic",
+    "underdog",
+    "sister",
+    "stone guardian",
+    "castle",
+    "cliffhanger",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every wand shows your best memory. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's wand blasts out a dragon made of lightning.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared",
+      "cheer"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia's wand rains gold coins from her first big trade.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "mia",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "jump",
+      "facepalm"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My turn! Okay, wand. Show them something good.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One tiny spark. It pops like a sad bubble.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Bro, your best memory is literally nothing.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Maybe it's buffering. Give it a minute.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tomorrow at sunrise is the Wand Trial at the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "nod",
+      "check_time"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fail the Trial and they snap your wand. Forever.",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin runs to the one guy who sells weird stuff.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah. The boy with the quiet wand. Afternoon.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, can you fix it? I have until sunrise.",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fix it? Some wands face outward, lad. Not in.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I have no idea what that means.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Neither do I. It just came out of my mouth.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin walks home with a wand nobody believes in.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His big sister carved it before she moved three towns away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Her note is still taped above his bed.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It works when it matters. Love,",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His voice stops right before her name.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "At midnight, the wand starts shaking on its own.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It casts a memory. But it isn't Kevin's.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "glitch",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [7, 6, 7]\nscore 7/10; 26.2s: background characters clip into each other: the blonde-haired figure's head intersects the blue-haired figure's head behind Kevin and reads as one malformed head.; 26.2s: a background character on the far left is cut off by the frame edge, with half the face inside the red side area.; 17.4s: the 'MIA / IT'S' caption block sits right against Kevin's lower face and chin and crowds both characters in a tight two-shot.; 43.6s: the 'BARRY' label nearly touches Barry's open mouth and chin, so the label crowds the speaking face.; 61.1s: the single-word caption 'IT' lands directly on the smiley logo on Kevin's shirt, which looks messy and makes the word harder to read. The shot is also mostly empty wall with the character small in the lower half.; 52.3s and 61.1s: the bedroom shots leave the whole upper half as a flat empty wall, an awkward and unbalanced composition. | to reach 9: Fix the 26.2s crowd so background NPCs keep spacing and no heads intersect, and keep any partial NPC fully out of frame or fully inside it.; Move the caption block lower (around y≈700, still above the bottom UI zone) in close-ups so the caption and speaker labels never touch a face (17.4s, 43.6s).; Avoid placing caption words over busy shirt graphics (61.1s), for example with a stronger caption backing or a different position.; Reframe the bedroom shots (52.3s, 61.1s) with a tighter camera so Kevin fills the frame instead of sitting under a big empty wall"
+  },
+  {
+   "story": "202612100126-1",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄 (Part 2)",
+   "description": "Kevin's wand finally glows, but it shows someone else's memory. Then the practice goes badly wrong, Slayer cracks the wand, and the Trial comes early.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "wand",
+    "magic",
+    "underdog",
+    "sister",
+    "stone guardian",
+    "castle",
+    "cliffhanger",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "My wand finally worked. It showed someone else's memory.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "In the glow, a small boy gives away his last coin.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Wait. That's me. Why am I watching me?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So at school, Kevin tries to do it again.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "look_phone",
+      "nod"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch this, everybody. Memory, go!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point",
+      "think"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The wand sneezes smoke over the whole classroom.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "cheer",
+      "facepalm"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ten out of ten. Best fog machine in town.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin. Last night. What exactly did it show?",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Some little kid giving away a coin. It was me.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "shake"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia goes very quiet. She stares at her shoes.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So after school, he practices alone in the forest.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Slayer sneaks behind a tree, filming everything.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "sneak"
+     ],
+     "holds": [
+      "wand",
+      "camera"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Third try. Kevin swings with everything he has.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "spin"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A giant pizza drops from the sky. Right on Slayer.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      "wand"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My hair! You are so done, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer grabs the wand and bends it. Crack.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Oops. Guess it shows nothing now, too.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "fall"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin picks up two pieces of his sister's wand.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "She said it works when it matters.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I guess I just don't",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then Barry walks into the campsite with a roll of tape.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "forest_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Shop's closed. I am also, technically, not here.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "forest_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "think"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It was never broken, lad. Just pointed wrong.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "forest_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the castle horn blasts. The Trial starts now.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "check_time"
+     ],
+     "holds": [
+      "wand",
+      "clock"
+     ],
+     "fx": "alarm",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [7, 6, 7]\nscore 7/10; 26.2s: background characters clip into each other: the blonde-haired figure's head intersects the blue-haired figure's head behind Kevin and reads as one malformed head.; 26.2s: a background character on the far left is cut off by the frame edge, with half the face inside the red side area.; 17.4s: the 'MIA / IT'S' caption block sits right against Kevin's lower face and chin and crowds both characters in a tight two-shot.; 43.6s: the 'BARRY' label nearly touches Barry's open mouth and chin, so the label crowds the speaking face.; 61.1s: the single-word caption 'IT' lands directly on the smiley logo on Kevin's shirt, which looks messy and makes the word harder to read. The shot is also mostly empty wall with the character small in the lower half.; 52.3s and 61.1s: the bedroom shots leave the whole upper half as a flat empty wall, an awkward and unbalanced composition. | to reach 9: Fix the 26.2s crowd so background NPCs keep spacing and no heads intersect, and keep any partial NPC fully out of frame or fully inside it.; Move the caption block lower (around y≈700, still above the bottom UI zone) in close-ups so the caption and speaker labels never touch a face (17.4s, 43.6s).; Avoid placing caption words over busy shirt graphics (61.1s), for example with a stronger caption backing or a different position.; Reframe the bedroom shots (52.3s, 61.1s) with a tighter camera so Kevin fills the frame instead of sitting under a big empty wall"
+  },
+  {
+   "story": "202612100126-1",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, your wand shows your best memory. Mine shows nothing 🪄 (Part 3)",
+   "description": "At the Wand Trial, the Stone Guardian only stops for a memory it has never seen. When Slayer is in danger, Kevin finally points his taped wand the right way.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "wand",
+    "magic",
+    "underdog",
+    "sister",
+    "stone guardian",
+    "castle",
+    "cliffhanger",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "My wand is taped together, and the Trial starts now.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "wave"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "In the courtyard, the Stone Guardian wakes up.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It only stops for a memory it has never seen.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer goes first. Lightning dragon. The Guardian yawns.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia's coins rain down. It bites one and keeps walking.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every kid casts. Every kid gets swatted into the hay.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "fall",
+      "fall"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "This is rigged! Hey, rock face, look at me!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer blasts it right in the face. Big mistake.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The Guardian raises a stone fist over Slayer.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, don't! You'll lose your wand forever!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "run"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [7, 6, 7]\nscore 7/10; 26.2s: background characters clip into each other: the blonde-haired figure's head intersects the blue-haired figure's head behind Kevin and reads as one malformed head.; 26.2s: a background character on the far left is cut off by the frame edge, with half the face inside the red side area.; 17.4s: the 'MIA / IT'S' caption block sits right against Kevin's lower face and chin and crowds both characters in a tight two-shot.; 43.6s: the 'BARRY' label nearly touches Barry's open mouth and chin, so the label crowds the speaking face.; 61.1s: the single-word caption 'IT' lands directly on the smiley logo on Kevin's shirt, which looks messy and makes the word harder to read. The shot is also mostly empty wall with the character small in the lower half.; 52.3s and 61.1s: the bedroom shots leave the whole upper half as a flat empty wall, an awkward and unbalanced composition. | to reach 9: Fix the 26.2s crowd so background NPCs keep spacing and no heads intersect, and keep any partial NPC fully out of frame or fully inside it.; Move the caption block lower (around y≈700, still above the bottom UI zone) in close-ups so the caption and speaker labels never touch a face (17.4s, 43.6s).; Avoid placing caption words over busy shirt graphics (61.1s), for example with a stronger caption backing or a different position.; Reframe the bedroom shots (52.3s, 61.1s) with a tighter camera so Kevin fills the frame instead of sitting under a big empty wall"
   }
  ],
  "posted": [
