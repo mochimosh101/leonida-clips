@@ -38,47 +38,10 @@
         "y si",
         "curiosidades del espacio",
         "astronomia"
-      ]
-    },
-    {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si los humanos tuviéramos cola?",
-      "on_screen_hook": "¿Y si tuviéramos cola?",
-      "hook": "¿Qué harías con una cola propia?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Los pantalones vendrían con un agujero extra",
-          "image_prompt": "Photorealistic vertical image of a pair of jeans hanging in a clothing store with a small round opening at the back, soft retail lighting",
-          "mood": "smirk"
-        },
-        {
-          "line": "Mentir sería imposible: tu cola te delataría",
-          "image_prompt": "Photorealistic vertical image of a person seen from behind in a living room with a furry tail wagging nervously, cozy warm lighting, face not visible",
-          "mood": "shock"
-        },
-        {
-          "line": "Y en el bus, todos pisando colas",
-          "image_prompt": "Photorealistic vertical image of a crowded city bus interior seen from the aisle, passengers from behind with long tails on the floor, humorous everyday scene",
-          "mood": "yikes"
-        }
       ],
-      "fact": "Lo curioso es que todos tuvimos cola unas semanas antes de nacer.",
-      "fact_mood": "mindblown",
-      "ending": "¿Y si tuviéramos alas? Parte 2 mañana.",
-      "ending_style": "E2",
-      "title": "¿Y si los humanos tuviéramos cola?",
-      "description": "Ropa con agujero, colas que delatan tus emociones y caos en el bus. Y lo más loco: todos tuvimos cola antes de nacer.",
-      "tags": [
-        "cola humana",
-        "cuerpo humano",
-        "coxis",
-        "evolucion",
-        "embrion",
-        "y si",
-        "curiosidades",
-        "biologia"
-      ]
+      "takes": {
+        "a": 1
+      }
     },
     {
       "series": "Animales",
@@ -334,7 +297,8 @@
     "¿Y si no existieran los espejos?",
     "¿Y si dejáramos de parpadear?",
     "¿Y si los océanos fueran de agua dulce?",
-    "¿Y si la Tierra tuviera anillos como Saturno?"
+    "¿Y si la Tierra tuviera anillos como Saturno?",
+    "¿Y si los humanos tuviéramos cola?"
   ],
   "posted": [
     {
@@ -596,6 +560,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-09T21:01:00Z"
+    },
+    {
+      "video_id": "c0OgrgP7CAc",
+      "episode": 13,
+      "title": "¿Y si los humanos tuviéramos cola?",
+      "premise": "¿Y si los humanos tuviéramos cola?",
+      "series": "Cuerpo humano",
+      "hook_style": "H1",
+      "ending_style": "E2",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.5,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-10T07:43:46Z"
     }
   ],
   "skipped": [
