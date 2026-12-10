@@ -1,453 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612081710-gift",
-   "part": 1,
-   "parts": 1,
-   "title": "In THIS town, a box shows who you'll become. Kevin's was empty 🎁",
-   "description": "Every kid in town gets a box that shows their future. Kevin's is empty, until he finds out what empty boxes are for.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "birthday",
-    "gift box",
-    "underdog",
-    "friendship",
-    "barry",
-    "kevin2013",
-    "xX_SLAYER_Xx",
-    "MiaTradez",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, on your tenth birthday, a box shows who you'll become.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's box? A golden trophy. Of course.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "trophy",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia's box? A spell book.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "mia"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      "book"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then Kevin opens his.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It's empty.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "shake",
-     "actions": [
-      "shake"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Empty box, empty future, bro. Tough.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "cry"
-     ],
-     "holds": [
-      "trophy",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry. Did the box break? Is there something wrong with me?",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "think",
-     "actions": [
-      "think",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "gift"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Empty boxes are rare, Kevin. They're the ones you get to fill.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin tries. A sword. He drops it on his foot.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "fall",
-     "actions": [
-      "fall"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A milkshake. Brain freeze. Still no power.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "facepalm",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A soccer ball. It bounces off his own face.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "facepalm",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "ball"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then Kevin finds Mia alone. Her spell book just went blank.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry",
-      "walk_in"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Everyone's going to laugh at me now.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry",
-      "think"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I know that feeling. Sit with me. We'll be nobodies together.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "wave",
-     "actions": [
-      "wave",
-      "nod"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin writes one word on a letter and drops it in his box. Friend.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The box starts to glow.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Told you. The empty ones are the best ones.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Across town, Slayer opens his box again. It's empty.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "gift"
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    }
-   ],
-   "restaged": true,
-   "restaged_fx": true
-  },
-  {
    "story": "202612072043-1",
    "part": 2,
    "parts": 3,
@@ -5278,6 +4831,454 @@
     }
    ],
    "qa": "median score 7/10 over [7, 7, 6]\nscore 7/10; 36.2s: Barry's outstretched fist intersects Kevin's red cap, so his hand appears to clip into Kevin's head.; 45.3s: In the Kevin close-up, the 'ANYTHING?' caption sits right on top of the brim of his red cap, nearly touching it. It looks crowded.; 45.3s: Kevin's raised hand and the key extend into the right-side UI zone and partly cut off the frame edge. The composition feels cramped.; 54.3s: The top half of the frame is an empty orange wall with only the caption. Both characters are squeezed into the lower third, which looks unbalanced.; 54.3s: A large flat yellow disc floats beside Mia's hand at the right edge and reads as an odd prop glitch. Kevin's hand and the key cord also tangle into Mia's arm.; 1.0s: The opening wide shot shows the characters tiny in the lower-left corner, so the hook frame has weak focus on them. | to reach 9: At 36.2s, re-pose or shift Barry so his pointing hand stops short of Kevin's head instead of clipping into the cap.; At 45.3s, either frame Kevin slightly lower or move the caption up so there is clear space between the text and his cap.; At 54.3s, frame the camera tighter on Kevin and Mia so the top half isn't empty wall. Remove or fix the floating yellow disc, and separate Kevin's hand from Mia's arm and the cord.; At 1.0s, push the camera in on the trio so the characters fill the safe center area in the opening frame.\nscore 7/10; 36.2s: Barry's outstretched fist clips into or touches Kevin's red c"
+  },
+  {
+   "story": "202612081710-gift",
+   "part": 1,
+   "parts": 1,
+   "title": "In THIS town, a box shows who you'll become. Kevin's was empty 🎁",
+   "description": "Every kid in town gets a box that shows their future. Kevin's is empty, until he finds out what empty boxes are for.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday",
+    "gift box",
+    "underdog",
+    "friendship",
+    "barry",
+    "kevin2013",
+    "xX_SLAYER_Xx",
+    "MiaTradez",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, on your tenth birthday, a box shows who you'll become.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's box? A golden trophy. Of course.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia's box? A spell book.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "mia"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "book"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Kevin opens his.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's empty.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "shake",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Empty box, empty future, bro. Tough.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry. Did the box break? Is there something wrong with me?",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Empty boxes are rare, Kevin. They're the ones you get to fill.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin tries. A sword. He drops it on his foot.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A milkshake. Brain freeze. Still no power.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A soccer ball. It bounces off his own face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "facepalm",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "ball"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Kevin finds Mia alone. Her spell book just went blank.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "walk_in"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone's going to laugh at me now.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I know that feeling. Sit with me. We'll be nobodies together.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave",
+      "nod"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin writes one word on a letter and drops it in his box. Friend.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The box starts to glow.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Told you. The empty ones are the best ones.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Across town, Slayer opens his box again. It's empty.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "gift"
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "restaged": true,
+   "restaged_fx": true,
+   "qa": "median score 6/10 over [6, 6, 7]\nscore 6/10; 14.4s: Kevin's outstretched left arm and fist clip straight into Barry's extended arm in front of the counter; the two characters' limbs intersect and look glitchy.; 21.6s: The shot is an empty room with a blank window and floor and no character in it while the narration continues ('TRIES.'). It reads as a dead or missing-asset frame.; 36.1s: The green 'KEVIN' speaker label sits right under Kevin's mouth, nearly touching his chin and crowding his face.; 36.1s: A background character standing behind Kevin has its face fully hidden by Kevin's hat, leaving only a headless-looking orange-capped stub.; 28.9s: The orange ball Kevin holds completely covers the face of the red-capped background character, so that figure reads as faceless.; 7.2s: Mia stands directly in front of the group, hiding most of the faces of the characters behind her and making a cluttered stack of heads.; 1.0s: Kevin is tiny in the lower-left of a wide shot with lots of empty pavement, so there is a weak focal point for an opening frame. | to reach 9: Re-pose or offset Kevin and Barry at 14.4s so their arms don't intersect, e.g. Kevin a step forward or Barry's arm lowered behind the counter.; Replace the empty room shot at 21.6s with a shot that shows Kevin or the relevant character acting out 'tries'.; Move the 'KEVIN' label at 36.1s lower, or move the caption block down, so there is clear space between the label and Kevin's mouth.; Stage the background extras at "
   }
  ],
  "posted": [
