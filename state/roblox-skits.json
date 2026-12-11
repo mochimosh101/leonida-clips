@@ -1,100 +1,192 @@
 {
   "queue": [
     {
-      "title": "Tryhard buys a stage skip that skips nothing \ud83d\udc80 Roblox",
-      "hook": "Stage skip. Only 500 robux.",
-      "scene": "obby",
+      "title": "Noob pays Robux for FREE Robux \ud83d\udc80 Roblox",
+      "hook": "Free Robux. 100 Robux each.",
+      "scene": "trade",
       "start_cast": [
-        "slayer"
+        "mia",
+        "barry"
       ],
       "lines": [
         {
-          "who": "slayer",
-          "text": "Stage 1. Attempt 112. This jump is RIGGED!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
           "who": "mia",
-          "text": "Stage skip key. Limited. Only 500 robux.",
+          "text": "Free Robux! Only 100 Robux each!",
           "expr": "smug",
-          "action": "walk_in",
-          "hold": "key"
+          "action": "wave",
+          "hold": "coin"
         },
         {
-          "who": "slayer",
-          "text": "Take my money! Skipping to stage 2!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "key"
-        },
-        {
-          "who": "slayer",
-          "text": "It sent me back to the start!",
-          "expr": "shocked",
-          "action": "spin",
+          "who": "barry",
+          "text": "That's not free, Mia. That's a price.",
+          "expr": "neutral",
+          "action": "",
           "hold": ""
         },
         {
+          "who": "kevin",
+          "text": "Free? Bro, I'll take ten!",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "money"
+        },
+        {
           "who": "mia",
-          "text": "You were at the start. Working as intended.",
+          "text": "Wonderful. That's 1,000 Robux, darling.",
+          "expr": "happy",
+          "action": "",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "Now I'm broke. I need more free Robux.",
+          "expr": "sad",
+          "action": "",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "Kevin, those are your own coins.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "My mum said always invest, bro.",
           "expr": "smug",
           "action": "",
           "hold": ""
         },
         {
+          "who": "kevin",
+          "text": "Mia! Free Robux? Only 200 each.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Hmm. Honestly? That's a fair price.",
+          "expr": "happy",
+          "action": "",
+          "hold": "coin"
+        },
+        {
           "who": "barry",
-          "text": "That's the back door key to my shop.",
-          "expr": "neutral",
+          "text": "I'm an NPC. I've seen things. Not this.",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez is selling free Robux. For Robux. Kevin is buying. Then it gets worse. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "free robux",
+        "roblox scam",
+        "roblox noob",
+        "roblox trading",
+        "roblox funny",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Time traveller warns Barry about one cake slice \ud83d\udc80 Roblox",
+      "hook": "From 2046. Don't eat that.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Barry! I'm from 2046. Don't eat that cake!",
+          "expr": "shocked",
           "action": "walk_in",
+          "hold": "clock"
+        },
+        {
+          "who": "barry",
+          "text": "It's one slice. Kevin left it.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "slayer",
+          "text": "In 2046, that slice starts a war!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "A cake war.",
+          "expr": "neutral",
+          "action": "",
           "hold": ""
         },
         {
           "who": "slayer",
-          "text": "I just want to see stage 2. People say there's grass.",
+          "text": "Cake War Three. We lost all the frosting.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "There is. I planted it in 2006.",
+          "text": "I'm afraid to ask about One and Two.",
           "expr": "neutral",
           "action": "",
           "hold": ""
         },
         {
           "who": "slayer",
-          "text": "Attempt 113. Hold on, grass!",
-          "expr": "angry",
-          "action": "fall",
+          "text": "I trained forty years to stop this bite.",
+          "expr": "sad",
+          "action": "",
           "hold": ""
         },
         {
-          "who": "mia",
-          "text": "Grass viewing tickets. 500 robux. Totally fair.",
+          "who": "barry",
+          "text": "Hm. Delicious. Worth a war, honestly.",
           "expr": "smug",
-          "action": "wave",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "slayer",
+          "text": "Wait. Nothing happened?",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. Who ate my cake? This means war.",
+          "expr": "angry",
+          "action": "walk_in",
           "hold": ""
         }
       ],
-      "description": "xX_SLAYER_Xx is still stuck on stage 1. Mia has the perfect product. It skips nothing. #shorts #roblox #obby",
+      "description": "A time traveller from 2046 has one mission: stop Barry eating the last slice of cake. #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox obby",
-        "tryhard",
-        "stage skip",
-        "roblox scam",
-        "barrys shop",
-        "shorts"
+        "funny skit",
+        "comedy animation",
+        "time traveller",
+        "cake",
+        "sketch comedy",
+        "barrys shop"
       ]
     },
     {
-      "title": "Barry's shop server is SO laggy \ud83d\udc80 Roblox",
-      "hook": "One pizza. Very laggy server.",
-      "scene": "shop",
+      "title": "Noob's tycoon made ONE coin in 3 weeks \ud83d\udc80 Roblox",
+      "hook": "Three weeks. One coin.",
+      "scene": "spawn",
       "start_cast": [
         "kevin",
         "barry"
@@ -102,85 +194,269 @@
       "lines": [
         {
           "who": "kevin",
-          "text": "One pizza please, bro!",
-          "expr": "happy",
-          "action": "",
-          "hold": "coin"
-        },
-        {
-          "who": "barry",
-          "text": "One pizza. Enjoy.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "pizza"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, it's still warm!",
+          "text": "Bro, my tycoon finally made a coin!",
           "expr": "happy",
           "action": "jump",
-          "hold": "pizza"
-        },
-        {
-          "who": "barry",
-          "text": "...One pizza. Enjoy.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "pizza"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro! It lagged back! My coin's back too!",
-          "expr": "shocked",
-          "action": "shake",
           "hold": "coin"
         },
         {
           "who": "barry",
-          "text": "Server lag. This server's been up since 2006.",
+          "text": "How long did that take?",
           "expr": "neutral",
           "action": "",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Bro, I just walked backwards into the door!",
-          "expr": "shocked",
-          "action": "spin",
+          "text": "Three weeks. I'm basically a billionaire, bro.",
+          "expr": "smug",
+          "action": "dance",
           "hold": ""
         },
         {
-          "who": "barry",
-          "text": "It's tired, Kevin. It's older than you.",
+          "who": "kevin",
+          "text": "Grandad started his bakery with one coin.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
+          "who": "barry",
+          "text": "Then guard it with your life, Kevin.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Kevin! Swap that coin for a limited rock?",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
           "who": "kevin",
-          "text": "One pizza please, bro!",
+          "text": "A limited rock? Bro, deal!",
+          "expr": "happy",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "Pleasure doing business, darling.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": "coin"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, now I've got a rock AND a tycoon.",
           "expr": "happy",
           "action": "",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "I'm an NPC. I've seen things. Mostly this.",
+          "text": "Three weeks to earn. Three seconds to lose.",
           "expr": "neutral",
           "action": "facepalm",
           "hold": ""
         }
       ],
-      "description": "Kevin just wants one pizza. The 2006 server has other plans. #shorts #roblox #lag",
+      "description": "Kevin's tycoon finally earned its first coin. It did not stay his for long. The limited rock returns. #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox lag",
-        "laggy server",
-        "noob",
-        "barrys shop",
+        "roblox tycoon",
+        "roblox noob",
+        "roblox trading",
+        "limited item",
         "roblox funny",
-        "shorts"
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Customer tries to pay for pizza with a balloon \ud83d\udc80 Roblox",
+      "hook": "Pizza for a balloon?",
+      "scene": "shop",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "One pizza, please. I'll pay with this balloon.",
+          "expr": "happy",
+          "action": "",
+          "hold": "balloon"
+        },
+        {
+          "who": "barry",
+          "text": "The pizza is twelve pounds, madam.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "pizza"
+        },
+        {
+          "who": "mia",
+          "text": "Balloon plus a smile. Final offer.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "We don't accept smiles. Or air.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's a limited balloon. Only one exists.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's what you said about the rock.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I've never paid full price. It's my whole personality.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. One pizza, one balloon.",
+          "expr": "smug",
+          "action": "",
+          "hold": "balloon"
+        },
+        {
+          "who": "mia",
+          "text": "Wait. What's that balloon worth now?",
+          "expr": "shocked",
+          "action": "",
+          "hold": "pizza"
+        },
+        {
+          "who": "barry",
+          "text": "Twelve pounds. Fancy buying it back?",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Waiter Barry versus a customer who has never paid full price in her life. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "restaurant skit",
+        "waiter comedy",
+        "haggling",
+        "barrys shop"
+      ]
+    },
+    {
+      "title": "Noob thinks lag is his superpower \ud83d\udc80 Roblox Obby",
+      "hook": "9,000 ping. Superpower.",
+      "scene": "obby",
+      "start_cast": [
+        "kevin",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I can teleport now. Watch.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's lag! Your ping is 9,000!",
+          "expr": "angry",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "9,000 ping. That's my power level, bro.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Watch me float over the lava.",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "You're not floating! You're frozen midair!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's the first obby I've ever beaten.",
+          "expr": "sad",
+          "action": "",
+          "hold": "trophy"
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. How do I get lag?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Download six games at once, bro.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I'm teleporting! I'm unstoppable! I'm...",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Stage one. Attempt 48.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin discovered his secret power: terrible internet. xX_SLAYER_Xx wants it too. Attempt 48. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "roblox lag",
+        "roblox noob",
+        "roblox tryhard",
+        "roblox funny",
+        "barrys shop"
       ]
     }
   ],
@@ -272,9 +548,17 @@
       "youtube_id": "rPL4yIQP-1A",
       "format": "skit",
       "posted_at": "2026-12-10T17:09:44Z"
+    },
+    {
+      "part": 12,
+      "title": "Student says a dragon ate his homework \ud83d\udc80 Roblox (Part 12)",
+      "hook": "A dragon ate my homework?",
+      "youtube_id": "XP9ajs7_vXs",
+      "format": "skit",
+      "posted_at": "2026-12-11T21:31:49Z"
     }
   ],
-  "next_part": 12,
+  "next_part": 13,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -13917,6 +14201,199 @@
         "median 5/10 over [5, 5, 5]; score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides 'YOUR PAS\u2026WORD', so the hook line can't be read in the first second.; 1.0s: The speaker (the jumping yellow character, kevin2013) has no name tag, though he is tagged in every later frame. It is unclear who is talking.; 26.8s: MiaTradez is speaking, but the right half of her face sits inside the right-side red UI zone (like/comment buttons) and would be covered on phones.; 26.8s: The three name tags are packed edge to edge, and the kevin2013 and MiaTradez tags almost touch, so the layout looks crowded.; 4.5s\u201322.3s: The upper half of the playable frame is empty sky above the bubbles, while the characters are squeezed into the bottom. The composition looks bottom-heavy and plain. | to reach 9: Move or time the 'BOING!' effect so it never overlaps bubble text. For example, place it next to the jumping character's feet, or show it before the bubble appears.; Show the kevin2013 name tag during the opening jump shot.; In the 26.8s three-character scene, move the group left or scale it down so MiaTradez's face sits fully inside the safe area (left of about x=450), and space the name tags apart.; Use the empty upper space better: raise the bubbles and characters a little, or add a stronger background or set element, so the frame feels balanced. || score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides the end of 'YOUR PASSWORD', so the hook line can't be read.; 1.0s: The speaking character (kevin2013, mid-jump) has no name tag, but he has one in every later frame. It is inconsistent, and viewers can't tell who is talking.; 1.0s: The 'BOING!' text also sits right on the bubble's tail, so the tail's link to the speaker is muddled.; 26.8s: MiaTradez is speaking, and the right side of her face and her hair bun reach into the right-side red UI area where the like/comment buttons sit.; 26.8s: Three characters plus three name tags are packed tightly; the 'kevin2013' and 'MiaTradez' tags nearly touch, and Kevin's and Mia's arms overlap the neighbouring characters, so the layout feels crowded. | to reach 9: Move the 'BOING!' text off the speech bubble, for example beside Kevin's raised arm at about y=450-500 inside the safe area, or drop it until the bubble has faded out.; Show the kevin2013 name tag during the jump at 1.0s, as in the other shots.; At 26.8s, shift the three characters left and space them closer to the centre so Mia's whole face sits left of x\u2248440, clear of the right-side red area.; At 26.8s, leave at least 10px between name tags and keep the arms from crossing the neighbouring characters' bodies. || score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides the word 'PASSWORD' ('YOUR PAS...'). The hook line can't be read in the most important frame.; 1.0s: Kevin has no name tag while he speaks, though every later frame has one. This is inconsistent and leaves it unclear who is talking.; 1.0s: The speech-bubble tail touches the top of Kevin's head, and the text block crowds right up against the jumping character.; 26.8s: MiaTradez is the speaking character, but her face sits partly inside the right-side red UI zone (x\u2248450+). The like/comment buttons would cover part of her face.; 26.8s: The three-character lineup is cramped. The name tags nearly touch each other ('kevin2013' and 'MiaTradez' almost collide), and Kevin's and Mia's arms cross into neighbouring characters.; 22.3s: Barry's outstretched arm reaches across into Kevin's space and visually merges with Kevin's raised arm, which looks like clipping. | to reach 9: Move or delay the 'BOING!' effect at 1.0s so it doesn't overlap any bubble text, for example placing it lower-right near Kevin's feet or showing it before the bubble appears.; Show Kevin's 'kevin2013' name tag at 1.0s, consistent with the rest of the video.; At 26.8s, shift the three-character lineup left or scale it down so Mia's face sits fully inside the safe area (x < ~440), and space out the name tags so they have clear gaps.; At 22.3s, adjust Barry's arm pose so it doesn't intersect Kevin's arm.; Give the bubble tail at 1.0s clearance from the character's head."
       ],
       "at": "2026-12-11T08:24:41Z"
+    },
+    {
+      "title": "Tryhard buys a stage skip that skips nothing \ud83d\udc80 Roblox",
+      "hook": "Stage skip. Only 500 robux.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage 1. Attempt 112. This jump is RIGGED!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Stage skip key. Limited. Only 500 robux.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "key"
+        },
+        {
+          "who": "slayer",
+          "text": "Take my money! Skipping to stage 2!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "key"
+        },
+        {
+          "who": "slayer",
+          "text": "It sent me back to the start!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "You were at the start. Working as intended.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's the back door key to my shop.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I just want to see stage 2. People say there's grass.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "There is. I planted it in 2006.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Attempt 113. Hold on, grass!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Grass viewing tickets. 500 robux. Totally fair.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx is still stuck on stage 1. Mia has the perfect product. It skips nothing. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard",
+        "stage skip",
+        "roblox scam",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 4/10 over [4, 4, 4]; score 4/10; 10.0s: 'BOING!' sound-effect text overlaps the speech bubble 'TAKE MY MONEY! ...TO STAGE 2!', hiding part of the dialogue so it reads poorly; 10.0s: Speech bubble covers xX_SLAYER_Xx's name tag (name tag unreadable behind bubble); 10.0s: Green health bar sits behind/clipped by character head; a yellow bar floats between characters (pointing out of Mia's chest area) and looks like a glitch; 15.0s: Floating yellow bar behind Mia/Slayer looks like stray UI/prop glitch; 20.0s, 25.0s, 30.0s: Name tags 'MiaTradez' and 'Barry_the_NPC' overlap, so 'MiaTradez' is cut to 'MiaTrad'; 20.0s: xX_SLAYER_Xx speaking with face partly at the left edge, arm exits frame; crowded three-character layout; 30.0s: 'NOOO!' text overlaps the speech bubble, covering 'TOTALLY' so the line reads 'ALLY FAIR'; 30.0s: xX_SLAYER_Xx has vanished from the scene while 'NOOO!' is shown with no visible speaker; 1.0s-30.0s: Large empty sky area above characters in middle scenes; characters' lower bodies sit near bottom red zone; 39.4s: 'COMMENT TO ENTER!' bubble partially sits in left red zone edge | to reach 9: Place sound-effect words (BOING!, NOOO!) in clear space away from speech bubbles, never covering dialogue; Offset/stagger name tags so MiaTradez and Barry_the_NPC never overlap; keep bubbles from covering name tags; Remove or properly anchor the floating yellow/green bars so they don't look like glitches; Keep the speaker (xX_SLAYER_Xx) visible on screen when he shouts NOOO!, or point the effect at his location; Space three characters evenly inside the safe area with faces fully clear of edges; Shift the giveaway speech bubble fully inside the safe zone || score 4/10; 10.0s: 'BOING!' sound-effect text overlaps the speech bubble 'TAKE MY MONEY! ...TO STAGE 2!', hiding part of the dialogue so it is unreadable; 10.0s: speech bubble covers the xX_SLAYER_Xx name tag (tag text is obscured behind/under the bubble); 10.0s: health bar overlaps the character's head area / name tag region; 20.0s, 25.0s, 30.0s: 'MiaTradez' name tag is overlapped and cut off by 'Barry_the_NPC' tag ('MiaTrad'); 30.0s: 'NOOO!' sound-effect text overlaps the speech bubble, covering 'TOTALLY' so the line reads 'ALLY FAIR'; 30.0s: 'NOOO!' is shouted by xX_SLAYER_Xx who is no longer on screen; the effect floats with no source; 20.0s, 25.0s: xX_SLAYER_Xx's face and body sit inside the left red crop zone; his arm is cut off by the frame edge; 15.0s: xX_SLAYER_Xx's health bar overlaps his name tag area and floats oddly next to his head; yellow bar behind Mia's shoulder looks like a stray glitchy prop; 25.0s: Barry is speaking but his face sits partly inside the right red UI zone; 39.4s: 'COMMENT TO ENTER!' bubble partially sits in the left red side zone | to reach 9: Position sound-effect text (BOING!, NOOO!) so it never overlaps speech bubbles\u2014place it near the source character in empty space, or delay it until the bubble is gone; Space name tags apart (or stagger heights) so 'MiaTradez' and 'Barry_the_NPC' never overlap; keep tags from colliding with bubbles; Keep all three characters inside the safe center rectangle\u2014shift the trio rightward/narrow spacing so no speaking face enters red zones; Fix the floating health/stray yellow bars so they attach cleanly above characters' heads without clashing with tags; Only show 'NOOO!' while the reacting character is on screen || score 4/10; 10.0s: 'BOING!' sound-effect text overlaps the speech bubble, covering 'TAKE MY MONEY... STAGE 2!' so it is unreadable, and the bubble also covers the xX_SLAYER_Xx name tag; 10.0s: xX_SLAYER_Xx's name tag is covered by his own speech bubble, which also overlaps his green health bar; 20.0s and 25.0s: 'MiaTradez' and 'Barry_the_NPC' name tags overlap, cutting 'MiaTradez' off to 'MiaTrad'; 30.0s: same name-tag overlap ('MiaTrad' cut off by Barry_the_NPC); 30.0s: 'NOOO!' text overlaps the speech bubble and hides 'TOTALLY' (shows 'ALLY FAIR'); it sits partly outside the bubble near the left edge; 30.0s: xX_SLAYER_Xx has vanished from the scene with no clear visual cause, and 'NOOO!' floats with no visible speaker; 15.0s: xX_SLAYER_Xx's green health bar floats detached beside his head, overlapping his name-tag area; a yellow bar sticks out from behind Mia; 20.0s: xX_SLAYER_Xx's arm and face sit at the left red edge zone; his face is partly within the side-crop area; 5.0s: long static shot of a single character with a large empty sky area, a weak layout after the title disappears | to reach 9: Place sound-effect text (BOING!, NOOO!) in clear space away from speech bubbles, never covering dialogue; Space the characters or offset the name tags vertically so tags never overlap or truncate; Keep name tags and health bars visible, not hidden under speech bubbles; anchor health bars directly over each character's head; Show xX_SLAYER_Xx being knocked off (falling into the lava) when he says NOOO!, so the line has a visible speaker; Keep all faces inside the safe center region (move the left character inward at 15-25s)"
+      ],
+      "at": "2026-12-11T19:38:19Z"
+    },
+    {
+      "title": "Barry's shop server is SO laggy \ud83d\udc80 Roblox",
+      "hook": "One pizza. Very laggy server.",
+      "scene": "shop",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "One pizza please, bro!",
+          "expr": "happy",
+          "action": "",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "One pizza. Enjoy.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "pizza"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's still warm!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "pizza"
+        },
+        {
+          "who": "barry",
+          "text": "...One pizza. Enjoy.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "pizza"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! It lagged back! My coin's back too!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "Server lag. This server's been up since 2006.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I just walked backwards into the door!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's tired, Kevin. It's older than you.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "One pizza please, bro!",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Mostly this.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin just wants one pizza. The 2006 server has other plans. #shorts #roblox #lag",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox lag",
+        "laggy server",
+        "noob",
+        "barrys shop",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 7/10 over [7, 6, 7]; score 7/10; 1.0s and 4.0s: arms clip through the other character's arm and body during the hand-off, with no visible pizza being passed, so the gesture reads as an awkward overlap.; 1.0s\u201323.7s: Kevin's head sits on the right edge of the safe area (about x 450\u2013455). Its right side is close to the like/comment button column, so the face is not comfortably clear.; 27.7s\u201331.0s: the giveaway end card cuts hard from the flat 2D skit to a 3D-rendered Barry and set. The style break feels like a bolted-on ad rather than part of the episode.; 0\u201323.7s: the 'BARRY'S SHOP' sign sits in the top UI red zone and will be partly hidden by YouTube's top bar.; 4.0s\u201323.7s: the layout is static. Both characters stand in the same spots with only bubble changes, and there is no visual gag showing the 'laggy server' (no stutter, freeze or pizza duplication effect). | to reach 9: Show an actual pizza prop being handed over, and stop the arms from intersecting the other character's body at 1.0s and 4.0s.; Shift Kevin 20\u201330px left so his whole head sits clearly inside the safe area.; Add a visual lag gag (frame stutter, rubber-banding, a duplicated pizza or a glitch effect) to sell the hook beyond the dialogue.; Lower the 'BARRY'S SHOP' sign below about y=110, or treat it purely as set dressing.; Blend the giveaway card into the episode with a transition, or use the same 2D art style for it. || score 6/10; 1.0s\u201323.7s: the 'BARRY'S SHOP' sign (y\u224845\u201395) sits entirely inside the top red UI zone, so YouTube's top bar would partly cover this on-screen sign on phones.; 1.0s: the 'PART 12' badge and the two-line title overlap the shelf products, which makes the top of the frame look cluttered and the badge hard to separate from the background.; 4.0s: Barry says 'ONE PIZZA. ENJOY.' and pushes his arm into Kevin's chest, but no pizza prop is visible. The core gag of the episode has nothing on screen.; 7.9s: the bubble only changes to '...ONE PIZZA. ENJOY.' and nothing visual shows the 'laggy server' (no rubber-banding, freeze or duplicate pizza). The hook isn't delivered visually.; 11.9s and 23.7s: Barry's arm swings far out into the left red zone at an awkward angle and looks nearly detached from the shoulder.; 15.8s: Kevin's head edges toward the right-side red zone (x\u2248455) while he is speaking.; 27.7s\u201331.0s: the giveaway end card switches abruptly from the flat 2D style to a blurred 3D render with no transition, which feels jarring and pasted on.; All dialogue frames: the camera and set stay completely static, with the same two-shot for 25s, so the layout feels flat and repetitive. | to reach 9: Move the 'BARRY'S SHOP' sign down into the safe area, or drop it during the title card so it doesn't stack with the title.; Give the PART 12 badge and title a solid backing panel, or place them above the shelves, so they don't overlap the products.; Add a visible pizza prop that glitches: teleports back, duplicates, or freezes mid-handoff. This makes the 'laggy server' hook visual.; Add lag effects such as stutter frames, a 'ping: 9999ms' overlay or rubber-banding when Kevin 'walks backwards into the door'.; Fix Barry's arm pivot so his gestures stay attached and inside the frame.; Add camera punch-ins or reaction close-ups on the punchlines (2006 server, 'older than you').; Add a transition or matching style into the giveaway end card. || score 7/10; 1.0s: The title card ('PART 12' badge and the two-line 'ONE PIZZA. VERY LAGGY SERVER.' banner) sits directly on top of the shelf bottles, which peek out between and around the boxes. The hook frame looks cluttered.; 1.0s: Kevin's extended arm crosses into Barry's shoulder area. The limb overlap reads as clipping rather than a hand-off.; 11.9s and 23.7s: Barry's left arm sticks out stiffly at an odd angle, with a pale, washed-out hand. The pose looks like a rig glitch more than a gesture.; 4.0s\u201323.7s: Kevin's head sits right against the right-side UI safe zone (right edge around x\u2248455). It is not covered, but there is no margin.; 27.7s\u201331.0s: The giveaway outro switches abruptly from the flat 2D cartoon look to a blurred 3D render. The jump in art style feels like a pasted-on ad and cheapens the ending.; Overall: The scene is one static wide shot for about 25 seconds, with no camera moves, cuts or zooms on punchlines. That makes it feel low-effort. | to reach 9: Give the opening title its own clean backing panel, or place it over an empty wall area, so no shelf props poke through between the lines.; Fix the arm poses: keep Kevin's arm from crossing into Barry's body at 1.0s, and replace Barry's stiff outstretched arm at 11.9s and 23.7s with a natural gesture.; Shift Kevin about 15\u201320px left so his head has clear margin from the right UI zone.; Add punch-in zooms or a quick shake on the lag and 'walked backwards into the door' beats so the gag lands visually.; Restyle the giveaway outro to match the 2D flat art of the skit, or add a styled transition into it, so it doesn't feel like a different video."
+      ],
+      "at": "2026-12-11T20:41:01Z"
     }
   ]
 }
