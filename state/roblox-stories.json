@@ -1,1476 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612102231-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, the stone gives every kid a sword. Except Kevin ⚔️",
-   "description": "Every kid in Town 41 pulls a sword from the castle stone. Kevin pulls out a rusty little key, and the tournament is tomorrow.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "underdog",
-    "sword",
-    "kevin",
-    "barry",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, the stone gives every kid a sword. Except me.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "sword",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer pulled out a lightning blade. Crackling, of course.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "jump",
-      "nod"
-     ],
-     "holds": [
-      "sword",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I pulled so hard my feet left the ground.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Out came one tiny, rusty key.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "point"
-     ],
-     "holds": [
-      "key",
-      "sword"
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A key? What, you gonna lock me out?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "sword",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Maybe it opens a really big sword?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "key",
-      "sword"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, the tournament is tomorrow.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No sword, and your name comes off the wall.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Off the wall? Like, forever?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "key",
-      "clock"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Forever. That's the rule.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandpa's name is the very first one up there.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran to the woods to train.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "wave"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Key versus tree. Let's go!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The key bounced off and smacked my forehead.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Okay. Point to the tree.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I tried Barry's shop.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Key upgrade, sir. Very rare. Two coins.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "coin",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It was a keyring. With a tiny bell.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Does the bell do damage?",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Only to your dignity, sir.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Two fails. One night left.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_out"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night I went back to the wall.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "check_time"
-     ],
-     "holds": [
-      "key",
-      "clock"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "You're still here? It's nearly midnight.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      "key"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandpa always said heroes open doors.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then the key got warm in my hand.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin. Nobody's opened that tower in fifty years.",
-     "voice": "mia",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Its keyhole was glowing. The exact shape of my key.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612102231-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, the stone gives every kid a sword. Except Kevin ⚔️ (Part 2)",
-   "description": "Tournament day. Kevin's key fails a third time, but when Slayer gets trapped in the locked tower, only Kevin can open the door.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "underdog",
-    "sword",
-    "kevin",
-    "barry",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "One rusty key. One morning to keep my name.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "alarm",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Okay key. Today you become a sword. Please.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Did you tell anyone about that glowing door?",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Who'd believe a kid with a keyring?",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Me. Obviously. Now go win.",
-     "voice": "mia",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "walk_out"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Tournament day. The whole town packed the courtyard.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "dance",
-      "cheer"
-     ],
-     "holds": [
-      "key",
-      "sword",
-      ""
-     ],
-     "fx": "spotlight",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Next up, the kid with the keyring!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "sad",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm",
-      "shake"
-     ],
-     "holds": [
-      "sword",
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The crowd laughed. My tiny bell jingled.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "point"
-     ],
-     "holds": [
-      "key",
-      "sword"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer swung. I blocked with the key.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "key"
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The key went left. I went right. Into a hay cart.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "dance"
-     ],
-     "holds": [
-      "key",
-      "sword"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three fails, noob. Watch a real sword.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "sword",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He swung at full power. Lightning everywhere.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "key",
-      ""
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It hit the old tower. The whole thing shook.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "key",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer stumbled inside. The iron door slammed shut.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [
-      "sword",
-      "key"
-     ],
-     "fx": "door_slam",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It's locked! Somebody, please, open it!",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "think"
-     ],
-     "holds": [
-      "sword",
-      "key"
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Bricks were falling. Nobody had a key. Except me.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin. Leave the arena and you forfeit.",
-     "voice": "barry",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My name comes off the wall?",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Forever, I'm afraid.",
-     "voice": "barry",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then take it off.",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "point"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Click. For the first time, the key fit something.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      "sword"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I dragged Slayer out as the tower crumbled.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "fall"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Why? I laughed at you all year.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandpa said heroes open doors.",
-     "voice": "kevin",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "bow"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then the key grew. Brighter. Longer. Into a sword.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared",
-      "cheer"
-     ],
-     "holds": [
-      "sword",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Kevin! Your name is glowing on the wall!",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "mia",
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "jump",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "sword",
-      ""
-     ],
-     "fx": "spotlight",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Right under Grandpa's. In gold.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "cheer"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Odd. Your grandpa's was a key too. I sold him the stone.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "glitch",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -18319,6 +16848,1478 @@
     }
    ],
    "qa": "median score 6/10 over [5, 6, 6]\nscore 5/10; 31.4s: The 'BARRY / WELL.' caption sits directly over Barry's face, covering his mustache, mouth and glasses area while he is the speaking character.; 7.8s: The 'SLAYER' label overlaps the right side of Kevin's face. Slayer's hand also intersects Kevin's head area, and the background characters' faces are hidden behind Slayer.; 15.7s: A red ball clips between Kevin and Slayer. A background character's raised arm and prop poke out from behind Slayer's head, and the blue-haired character's face is fully hidden, so the crowd reads as a jumble.; 23.5s: A red ball clips behind and through Kevin's arm and torso.; 39.2s: A brown board or prop intersects Kevin's hand and arm.; 47.1s: A red ball is embedded in Kevin's belly, with a stray white line artifact next to the 'HIS' caption.; 54.9s: A white paper prop clips through Kevin's arm.; 39.2s–54.9s: Kevin is framed small and low, leaving the top half of the frame empty pastel wall, which feels awkward and amateur.; 1.0s: The characters are crammed into the lower-left corner with large empty plaza space. The 'PART 1' caption overlaps the pink character's body. | to reach 9: Move the caption block for Barry's lines (e.g. to y≈720–780, over the counter) so it never covers his face; apply the same rule to every speaking character's face.; Offset the speaker-name label so it doesn't overlap Kevin's face at 7.8s.; Fix prop and character intersections: the red ball at 15.7s, 23.5s and 47.1s, the "
+  },
+  {
+   "story": "202612102231-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, the stone gives every kid a sword. Except Kevin ⚔️",
+   "description": "Every kid in Town 41 pulls a sword from the castle stone. Kevin pulls out a rusty little key, and the tournament is tomorrow.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "underdog",
+    "sword",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, the stone gives every kid a sword. Except me.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "sword",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer pulled out a lightning blade. Crackling, of course.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "jump",
+      "nod"
+     ],
+     "holds": [
+      "sword",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I pulled so hard my feet left the ground.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Out came one tiny, rusty key.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A key? What, you gonna lock me out?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Maybe it opens a really big sword?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, the tournament is tomorrow.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No sword, and your name comes off the wall.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Off the wall? Like, forever?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "key",
+      "clock"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Forever. That's the rule.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandpa's name is the very first one up there.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran to the woods to train.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "wave"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Key versus tree. Let's go!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The key bounced off and smacked my forehead.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay. Point to the tree.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I tried Barry's shop.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Key upgrade, sir. Very rare. Two coins.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "coin",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It was a keyring. With a tiny bell.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Does the bell do damage?",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Only to your dignity, sir.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Two fails. One night left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night I went back to the wall.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "check_time"
+     ],
+     "holds": [
+      "key",
+      "clock"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "You're still here? It's nearly midnight.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandpa always said heroes open doors.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the key got warm in my hand.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin. Nobody's opened that tower in fifty years.",
+     "voice": "mia",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Its keyhole was glowing. The exact shape of my key.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 1.0s: the 'PART 1 / STONE' title sits on top of the character group. 'PART 1' covers Kevin's lower face and body, and the trio is squeezed into the bottom-left with a lot of empty floor, so the opening frame looks cluttered and unbalanced.; 1.0s: a cropped purple object pokes in at the top-left edge, which reads as a stray prop or framing glitch.; 43.0s: the 'BARRY' speaker label and 'ONLY' caption sit directly over Barry's mustache, mouth and chin, covering the speaking character's face.; 51.6s: the 'KEVIN' label and 'ALWAYS' caption run across Kevin's face (mouth and eye area), hiding the speaker's expression.; 25.8s: 'THERE.' covers Kevin's shirt logo and butts against Mia's arm. The caption crowds both characters instead of sitting in clear space. | to reach 9: Move the word-by-word caption block (and the speaker label) to a fixed clear band that never intersects faces, e.g. around y≈720–780 below the characters' heads, or shift it up into the empty sky/wall area in two-shots.; At 43.0s, reframe Barry lower or push the caption below the counter line so his face is fully visible while he talks.; At 51.6s, offset the caption away from Kevin's head, or frame the two-shot so the heads sit above the caption zone.; Rework the 1.0s opening: center and enlarge the trio, place the 'PART 1 STONE' title in the empty upper area above the wall, and remove or reframe the cropped purple object at the top-left.\nscore 6/10; 43.0s: the 'BARRY' n"
+  },
+  {
+   "story": "202612102231-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, the stone gives every kid a sword. Except Kevin ⚔️ (Part 2)",
+   "description": "Tournament day. Kevin's key fails a third time, but when Slayer gets trapped in the locked tower, only Kevin can open the door.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "underdog",
+    "sword",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "One rusty key. One morning to keep my name.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "alarm",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay key. Today you become a sword. Please.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Did you tell anyone about that glowing door?",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Who'd believe a kid with a keyring?",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Me. Obviously. Now go win.",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tournament day. The whole town packed the courtyard.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "dance",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      "sword",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Next up, the kid with the keyring!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "sad",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm",
+      "shake"
+     ],
+     "holds": [
+      "sword",
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The crowd laughed. My tiny bell jingled.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "point"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer swung. I blocked with the key.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The key went left. I went right. Into a hay cart.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three fails, noob. Watch a real sword.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He swung at full power. Lightning everywhere.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "key",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It hit the old tower. The whole thing shook.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "key",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer stumbled inside. The iron door slammed shut.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "door_slam",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's locked! Somebody, please, open it!",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "think"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Bricks were falling. Nobody had a key. Except me.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin. Leave the arena and you forfeit.",
+     "voice": "barry",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My name comes off the wall?",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Forever, I'm afraid.",
+     "voice": "barry",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then take it off.",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "point"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Click. For the first time, the key fit something.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I dragged Slayer out as the tower crumbled.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "fall"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Why? I laughed at you all year.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandpa said heroes open doors.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "bow"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then the key grew. Brighter. Longer. Into a sword.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Kevin! Your name is glowing on the wall!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "mia",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "jump",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "sword",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Right under Grandpa's. In gold.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Odd. Your grandpa's was a key too. I sold him the stone.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "glitch",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 1.0s: the 'PART 1 / STONE' title sits on top of the character group. 'PART 1' covers Kevin's lower face and body, and the trio is squeezed into the bottom-left with a lot of empty floor, so the opening frame looks cluttered and unbalanced.; 1.0s: a cropped purple object pokes in at the top-left edge, which reads as a stray prop or framing glitch.; 43.0s: the 'BARRY' speaker label and 'ONLY' caption sit directly over Barry's mustache, mouth and chin, covering the speaking character's face.; 51.6s: the 'KEVIN' label and 'ALWAYS' caption run across Kevin's face (mouth and eye area), hiding the speaker's expression.; 25.8s: 'THERE.' covers Kevin's shirt logo and butts against Mia's arm. The caption crowds both characters instead of sitting in clear space. | to reach 9: Move the word-by-word caption block (and the speaker label) to a fixed clear band that never intersects faces, e.g. around y≈720–780 below the characters' heads, or shift it up into the empty sky/wall area in two-shots.; At 43.0s, reframe Barry lower or push the caption below the counter line so his face is fully visible while he talks.; At 51.6s, offset the caption away from Kevin's head, or frame the two-shot so the heads sit above the caption zone.; Rework the 1.0s opening: center and enlarge the trio, place the 'PART 1 STONE' title in the empty upper area above the wall, and remove or reframe the cropped purple object at the top-left.\nscore 6/10; 43.0s: the 'BARRY' n"
   }
  ],
  "posted": [
