@@ -1,49 +1,6 @@
 {
   "queue": [
     {
-      "series": "Espacio",
-      "premise": "¿Y si un día durara más que un año?",
-      "on_screen_hook": "¿Un día más largo que un año?",
-      "hook": "Hoy amanece, y no anochece en meses.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "El desayuno dura semanas bajo el mismo sol",
-          "image_prompt": "Photorealistic vertical shot of a quiet suburban kitchen table with breakfast, harsh unmoving sunlight through a window, long frozen shadows, warm golden tones",
-          "mood": "think"
-        },
-        {
-          "line": "Un lado hierve mientras el otro se congela",
-          "image_prompt": "Photorealistic vertical split landscape, left half a scorched cracked desert under blazing sun, right half a frozen icy plain under dark starry sky, dramatic contrast",
-          "mood": "yikes"
-        },
-        {
-          "line": "Cumples años antes de que termine el día",
-          "image_prompt": "Photorealistic vertical image of a birthday cake with lit candles on a table outdoors under a bright midday sun, festive balloons, no people",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: en Venus un día dura más que su año.",
-      "fact_mood": "mindblown",
-      "ending": "¿Día eterno o noche eterna? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si un día durara más que un año?",
-      "description": "Imagina un sol que no se mueve en meses: días eternos, un lado ardiendo y otro congelado. En Venus eso ya pasa.",
-      "tags": [
-        "venus",
-        "dia en venus",
-        "espacio",
-        "planetas",
-        "sistema solar",
-        "y si",
-        "curiosidades del espacio",
-        "astronomia"
-      ],
-      "takes": {
-        "a": 1
-      }
-    },
-    {
       "series": "Animales",
       "premise": "¿Y si las hormigas fueran del tamaño de un perro?",
       "on_screen_hook": "Hormigas tamaño perro",
@@ -298,7 +255,8 @@
     "¿Y si dejáramos de parpadear?",
     "¿Y si los océanos fueran de agua dulce?",
     "¿Y si la Tierra tuviera anillos como Saturno?",
-    "¿Y si los humanos tuviéramos cola?"
+    "¿Y si los humanos tuviéramos cola?",
+    "¿Y si un día durara más que un año?"
   ],
   "posted": [
     {
@@ -583,6 +541,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-10T07:43:46Z"
+    },
+    {
+      "video_id": "eX2YtizvlYg",
+      "episode": 14,
+      "title": "¿Y si un día durara más que un año?",
+      "premise": "¿Y si un día durara más que un año?",
+      "series": "Espacio",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.7,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-11T20:55:02Z"
     }
   ],
   "skipped": [
