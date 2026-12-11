@@ -1,1795 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612110533-1",
-   "part": 1,
-   "parts": 3,
-   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂",
-   "description": "Every kid turning thirteen bakes a wish cake. Kevin's candle has never lit, and tonight is his last chance before midnight.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "birthday",
-    "wish cake",
-    "kevin",
-    "underdog",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, birthday cakes grant wishes. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Light the candle, make a wish, and it comes true.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "dance",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "cake",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin's cakes can't even light a match.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "This year is different. I have Grandma's recipe!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma baked all twelve of my birthday cakes.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "This is the first one without her.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      ""
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Wish Night is at midnight, Kev. Tonight.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No flame by midnight means no wish. Ever.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then I'd better start baking!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "walk_out"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Cake number one went into the oven.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "walk_in"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But it came out flat as a pancake.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Is that a cake or a coaster?",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin tried again. Double sugar.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But cake number two exploded.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "explosion",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Wait. One word in the recipe is smudged!",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry sells weird stuff. Go ask him.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "home_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "walk_out"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, what goes in a wish cake?",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Flour, eggs, and the bit you're missing.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I'm afraid that bit isn't for sale.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "money"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But the town clock struck nine. Three hours left.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "check_time"
-     ],
-     "holds": [
-      "",
-      "clock"
-     ],
-     "fx": "alarm",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Hold that card to the light, young man.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "show"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Half the smudge glowed. Three words appeared.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Bake it for... who?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "spotlight",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612110533-1",
-   "part": 2,
-   "parts": 3,
-   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂 (Part 2)",
-   "description": "Three hours, one recipe, zero working cakes. Wish Night arrives, and Slayer hides a secret.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "birthday",
-    "wish cake",
-    "kevin",
-    "underdog",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "I had three hours, one recipe, and zero working cakes.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "smoke",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Maybe it's for me? It's my birthday!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "facepalm"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "That's not how smudges work, Kev.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "So he baked cake number three. Triple sugar.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But it rose. And rose. And kept rising.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "shake",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin, your cake is eating my shoes!",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "fall"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It collapsed on him with a giant wet splat.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "smoke",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "That was the last of the flour.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "One small slice survived. He carried it out.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "wave"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Barry, it won't even light.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "show"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then it isn't finished yet, is it?",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "At eleven, the castle filled with glowing cakes.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "show",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "cake",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Nice slice, noob. Did a pigeon bake it?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It's Grandma's recipe. It will work.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "He blew. Nothing. Not even a spark.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "",
-      "dance"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The whole courtyard laughed. Kevin didn't look up.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "cake",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But a gust of wind hit Slayer's cake.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "think",
-      "point"
-     ],
-     "holds": [
-      "cake",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "His giant flame went out. Underneath was a sparkler. Taped on.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "smoke",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "Don't tell anyone. Mine never lit either.",
-     "voice": "slayer",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak",
-      "think"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Wait. Yours never worked? Not once?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The bell rang. Ten minutes to midnight.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared",
-      "point"
-     ],
-     "holds": [
-      "clock",
-      "",
-      ""
-     ],
-     "fx": "alarm",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612110533-1",
-   "part": 3,
-   "parts": 3,
-   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂 (Part 3)",
-   "description": "Ten minutes, one slice, and a rival's secret. Kevin finally learns who the cake was for.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "birthday",
-    "wish cake",
-    "kevin",
-    "underdog",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "Ten minutes, one slice, and my rival's secret.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "spotlight",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Every birthday I bake. Nobody ever even...",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "",
-      "think"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "He stopped. He stared at his shoes.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "",
-      "think"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked at the card. Bake it for...",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      ""
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Happy birthday, Slayer. This slice is yours.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Why? I called your cake pigeon food.",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandma always baked hers for someone else.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "bow",
-      ""
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "He handed over his last slice. His only wish.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The candle burst into golden fire.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The smudge glowed clear. Bake it for someone else.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "spotlight",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "Then I wish Kevin gets a wish too.",
-     "voice": "slayer",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin's empty plate lit up like a firework.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "cheer",
-      "point"
-     ],
-     "holds": [
-      "",
-      "cake",
-      ""
-     ],
-     "fx": "explosion",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kev, that's the brightest flame in the castle!",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "mia",
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "spin",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I wish Slayer gets a party every year.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "cry"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Midnight struck. Both wishes came true.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "dance",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "cake",
-      ""
-     ],
-     "fx": "thunder",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "One year later, Slayer's party had forty guests.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "walk_in",
-      "wave"
-     ],
-     "holds": [
-      "balloon",
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin baked it? Is it pigeon safe?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It exploded. Everybody cheered anyway.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "cake",
-      "",
-      ""
-     ],
-     "fx": "explosion",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin's cakes still never grant his wishes.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They just grant everybody else's.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "wave"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your gran wrote that recipe at this counter.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "show"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Back when this town didn't have a number.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "glitch",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -25554,6 +23764,1798 @@
     }
    ],
    "qa": "median score 6/10 over [5, 6, 6]\nscore 5/10; 49.3s: The 'BARRY' label and 'THAT' caption sit directly over Barry's face while he speaks. His glasses, mustache and mouth are hidden, and only the top of his head shows above the text.; 49.3s: Barry is crouched so low behind the counter that most of him is out of view. His right arm reads as a detached white cylinder poking out sideways, so the character looks broken.; 32.9s: The 'KEVIN' speaker label overlaps the bottom of Kevin's face (chin and mouth) on his sad close-up.; 16.4s: The 'SLAYER' label and 'SPEED!' caption cover both characters' torsos and Kevin's hand. A stray red triangle sits beside the label and reads like a glitch or arrow.; 8.2s, 16.4s, 24.7s, 41.1s, 57.6s: Kevin's flat yellow coin repeatedly clips through his arm or hand or floats beside it. At 8.2s it pokes out sideways as a thin yellow bar across the caption area.; 24.7s: The 'TAILS' caption covers Kevin's fists and the coin, and the gold disk clips behind the caption outline.; 8.2s, 32.9s: A background character's red cap appears to float above a brown hair block with no visible face, which looks like a broken model.; 1.0s: The opening shot has the three main characters tiny and crammed at the far left edge with lots of empty floor. The 'PART 1 TOWN,' caption crowds against them, so the hook layout is weak. | to reach 9: Move the caption block lower (around y≈700-760) or raise the camera on close-ups so the 'KEVIN'/'BARRY' labels and captions never cross "
+  },
+  {
+   "story": "202612110533-1",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂",
+   "description": "Every kid turning thirteen bakes a wish cake. Kevin's candle has never lit, and tonight is his last chance before midnight.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday",
+    "wish cake",
+    "kevin",
+    "underdog",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, birthday cakes grant wishes. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Light the candle, make a wish, and it comes true.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "dance",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's cakes can't even light a match.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "This year is different. I have Grandma's recipe!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma baked all twelve of my birthday cakes.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "This is the first one without her.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      ""
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wish Night is at midnight, Kev. Tonight.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No flame by midnight means no wish. Ever.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then I'd better start baking!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cake number one went into the oven.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But it came out flat as a pancake.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Is that a cake or a coaster?",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin tried again. Double sugar.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But cake number two exploded.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wait. One word in the recipe is smudged!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry sells weird stuff. Go ask him.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, what goes in a wish cake?",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Flour, eggs, and the bit you're missing.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I'm afraid that bit isn't for sale.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "money"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But the town clock struck nine. Three hours left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "check_time"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "alarm",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Hold that card to the light, young man.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Half the smudge glowed. Three words appeared.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Bake it for... who?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "spotlight",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [6, 5, 6]\nscore 6/10; 36.7s: almost the whole frame is black. A fade-to-dark lands on spoken lines, so the 'KEVIN / BARRY,' caption is nearly unreadable and both characters are invisible. To a viewer this looks like a black-frame glitch.; 7.3s: the large white plate/cake disc in Slayer's hand fills the right side of the frame and runs into the right UI zone. It reads as a floating blank circle and partly blocks Slayer's torso.; 7.3s: the background characters' faces are hidden behind Kevin and Slayer, which makes the shot look crowded and messy.; 1.0s: the opening shot is very wide with tiny characters, and the 'PART 1 BIRTHDAY' title sits on top of Kevin and the cake, so the hook frame lacks a clear focal point.; 29.4s: the upper half of the frame is mostly empty wall, and the white plate disc again pushes into the right UI zone. | to reach 9: Remove or shorten the dark fade at about 36.7s so no caption appears while the screen is black. If it is a transition, keep captions off until the scene is lit, or cut straight to the shop.; At 7.3s and 29.4s, make the held cake/plate smaller or move it so it stays inside the safe area and reads clearly as a cake, not a blank white disc.; Open at 1.0s with a closer shot so the characters fill the frame, and place the title above them instead of over Kevin.; Stage the background extras at 7.3s so their faces are not cut by the foreground characters.\nscore 5/10; 1.0s: 'PART 1' title is drawn over Kevin's white cake"
+  },
+  {
+   "story": "202612110533-1",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂 (Part 2)",
+   "description": "Three hours, one recipe, zero working cakes. Wish Night arrives, and Slayer hides a secret.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday",
+    "wish cake",
+    "kevin",
+    "underdog",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "I had three hours, one recipe, and zero working cakes.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "smoke",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Maybe it's for me? It's my birthday!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "facepalm"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "That's not how smudges work, Kev.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So he baked cake number three. Triple sugar.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But it rose. And rose. And kept rising.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, your cake is eating my shoes!",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "fall"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It collapsed on him with a giant wet splat.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "smoke",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "That was the last of the flour.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "One small slice survived. He carried it out.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "wave"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Barry, it won't even light.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "show"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then it isn't finished yet, is it?",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "At eleven, the castle filled with glowing cakes.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Nice slice, noob. Did a pigeon bake it?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It's Grandma's recipe. It will work.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He blew. Nothing. Not even a spark.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "",
+      "dance"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The whole courtyard laughed. Kevin didn't look up.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But a gust of wind hit Slayer's cake.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "think",
+      "point"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "His giant flame went out. Underneath was a sparkler. Taped on.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "smoke",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Don't tell anyone. Mine never lit either.",
+     "voice": "slayer",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak",
+      "think"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Wait. Yours never worked? Not once?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The bell rang. Ten minutes to midnight.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 5, 6]\nscore 6/10; 36.7s: almost the whole frame is black. A fade-to-dark lands on spoken lines, so the 'KEVIN / BARRY,' caption is nearly unreadable and both characters are invisible. To a viewer this looks like a black-frame glitch.; 7.3s: the large white plate/cake disc in Slayer's hand fills the right side of the frame and runs into the right UI zone. It reads as a floating blank circle and partly blocks Slayer's torso.; 7.3s: the background characters' faces are hidden behind Kevin and Slayer, which makes the shot look crowded and messy.; 1.0s: the opening shot is very wide with tiny characters, and the 'PART 1 BIRTHDAY' title sits on top of Kevin and the cake, so the hook frame lacks a clear focal point.; 29.4s: the upper half of the frame is mostly empty wall, and the white plate disc again pushes into the right UI zone. | to reach 9: Remove or shorten the dark fade at about 36.7s so no caption appears while the screen is black. If it is a transition, keep captions off until the scene is lit, or cut straight to the shop.; At 7.3s and 29.4s, make the held cake/plate smaller or move it so it stays inside the safe area and reads clearly as a cake, not a blank white disc.; Open at 1.0s with a closer shot so the characters fill the frame, and place the title above them instead of over Kevin.; Stage the background extras at 7.3s so their faces are not cut by the foreground characters.\nscore 5/10; 1.0s: 'PART 1' title is drawn over Kevin's white cake"
+  },
+  {
+   "story": "202612110533-1",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, birthday cakes grant wishes. Except Kevin's 🎂 (Part 3)",
+   "description": "Ten minutes, one slice, and a rival's secret. Kevin finally learns who the cake was for.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday",
+    "wish cake",
+    "kevin",
+    "underdog",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "Ten minutes, one slice, and my rival's secret.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every birthday I bake. Nobody ever even...",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "",
+      "think"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He stopped. He stared at his shoes.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "",
+      "think"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at the card. Bake it for...",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      ""
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Happy birthday, Slayer. This slice is yours.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Why? I called your cake pigeon food.",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandma always baked hers for someone else.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      ""
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He handed over his last slice. His only wish.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The candle burst into golden fire.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The smudge glowed clear. Bake it for someone else.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "spotlight",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Then I wish Kevin gets a wish too.",
+     "voice": "slayer",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin's empty plate lit up like a firework.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "cheer",
+      "point"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "explosion",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kev, that's the brightest flame in the castle!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "mia",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "spin",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I wish Slayer gets a party every year.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cry"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Midnight struck. Both wishes came true.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "thunder",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "One year later, Slayer's party had forty guests.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "walk_in",
+      "wave"
+     ],
+     "holds": [
+      "balloon",
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin baked it? Is it pigeon safe?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It exploded. Everybody cheered anyway.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's cakes still never grant his wishes.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They just grant everybody else's.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "wave"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your gran wrote that recipe at this counter.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Back when this town didn't have a number.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 5, 6]\nscore 6/10; 36.7s: almost the whole frame is black. A fade-to-dark lands on spoken lines, so the 'KEVIN / BARRY,' caption is nearly unreadable and both characters are invisible. To a viewer this looks like a black-frame glitch.; 7.3s: the large white plate/cake disc in Slayer's hand fills the right side of the frame and runs into the right UI zone. It reads as a floating blank circle and partly blocks Slayer's torso.; 7.3s: the background characters' faces are hidden behind Kevin and Slayer, which makes the shot look crowded and messy.; 1.0s: the opening shot is very wide with tiny characters, and the 'PART 1 BIRTHDAY' title sits on top of Kevin and the cake, so the hook frame lacks a clear focal point.; 29.4s: the upper half of the frame is mostly empty wall, and the white plate disc again pushes into the right UI zone. | to reach 9: Remove or shorten the dark fade at about 36.7s so no caption appears while the screen is black. If it is a transition, keep captions off until the scene is lit, or cut straight to the shop.; At 7.3s and 29.4s, make the held cake/plate smaller or move it so it stays inside the safe area and reads clearly as a cake, not a blank white disc.; Open at 1.0s with a closer shot so the characters fill the frame, and place the title above them instead of over Kevin.; Stage the background extras at 7.3s so their faces are not cut by the foreground characters.\nscore 5/10; 1.0s: 'PART 1' title is drawn over Kevin's white cake"
   }
  ],
  "posted": [
