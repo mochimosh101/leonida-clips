@@ -1,282 +1,6 @@
 {
   "queue": [
     {
-      "title": "Employee shows up late with a note from his mum \ud83d\udc80 Roblox",
-      "hook": "Doctor's note. Signed: Mum.",
-      "scene": "shop",
-      "start_cast": [
-        "kevin",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Sorry I'm late, bro. Got a doctor's note.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": "letter"
-        },
-        {
-          "who": "barry",
-          "text": "It's signed 'Doctor Mum.'",
-          "expr": "neutral",
-          "action": "",
-          "hold": "letter"
-        },
-        {
-          "who": "kevin",
-          "text": "She's a doctor of mums, bro. Super rare.",
-          "expr": "smug",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "It says you need a biscuit and a cuddle.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Doctor's orders, bro. Can't argue with science.",
-          "expr": "happy",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "There's a gold star stuck to it.",
-          "expr": "shocked",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "She's my only reference too. She believes in me.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. One slice of cake. Doctor's orders.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro! She said you'd cave. Check the back.",
-          "expr": "happy",
-          "action": "dance",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "barry",
-          "text": "'Barry is doing a lovely job.' ...I'm keeping this.",
-          "expr": "happy",
-          "action": "",
-          "hold": "letter"
-        }
-      ],
-      "description": "Kevin's late to work again. Luckily he has a note from a very qualified doctor. His mum. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "doctors note",
-        "late for work",
-        "barrys shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Woman claims every item in the lost and found \ud83d\udc80 Roblox",
-      "hook": "Every lost item? All hers.",
-      "scene": "trade",
-      "start_cast": [
-        "barry",
-        "mia"
-      ],
-      "lines": [
-        {
-          "who": "barry",
-          "text": "Lost and found. Anyone lose a phone?",
-          "expr": "neutral",
-          "action": "",
-          "hold": "phone"
-        },
-        {
-          "who": "mia",
-          "text": "Mine! Totally mine. Lost it this morning.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "The lock screen is a photo of Kevin's mum.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "We're very close.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "A trophy. Engraved 'Stage 1, attempt 48.'",
-          "expr": "neutral",
-          "action": "",
-          "hold": "trophy"
-        },
-        {
-          "who": "mia",
-          "text": "Mine. I'm famously bad at stage one.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That's MINE! Two weeks of my life!",
-          "expr": "angry",
-          "action": "walk_in",
-          "hold": "trophy"
-        },
-        {
-          "who": "mia",
-          "text": "Nobody's ever come to the lost and found for me.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then up on the shelf you go. Someone might claim you.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "mia",
-          "text": "Ooh. Can my label say 'limited edition'?",
-          "expr": "happy",
-          "action": "spin",
-          "hold": ""
-        }
-      ],
-      "description": "Barry runs the lost and found. Mia has lost absolutely everything. Apparently. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "lost and found",
-        "customer service",
-        "barrys shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "The noob found a FREE robux website \ud83d\udc80 Roblox",
-      "hook": "Free robux? Just your password.",
-      "scene": "spawn",
-      "start_cast": [
-        "kevin",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, this site gives free robux! It needs your password.",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "phone"
-        },
-        {
-          "who": "barry",
-          "text": "Why does it need MY password?",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "It says 'not a scam, promise, pinky swear.'",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "The site is called totallynotascam dot scam.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, they wouldn't lie right there in the name.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "I wanted to buy you a hat. You've had none since 2006.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "...It's 'brick2006'. Lowercase.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro. Your shop just got sold.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'm an NPC. I've seen things. Not this.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Hi! New owner. Totally fair trade.",
-          "expr": "smug",
-          "action": "walk_in",
-          "hold": "money"
-        }
-      ],
-      "description": "Kevin found a website that gives free robux. It only needs Barry's password. What could go wrong. #shorts #roblox #robux",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "free robux",
-        "roblox scam",
-        "noob",
-        "barrys shop",
-        "roblox funny",
-        "shorts"
-      ]
-    },
-    {
       "title": "Tryhard buys a stage skip that skips nothing \ud83d\udc80 Roblox",
       "hook": "Stage skip. Only 500 robux.",
       "scene": "obby",
@@ -13904,6 +13628,295 @@
         "median 5/10 over [4, 5, 5]; score 4/10; 1.0s: The 'EPIC QUEST. FOR ONE BURGER.' title card sits on top of the speech bubble and hides its first line. The bubble's opening words are cut off; only 'SHOPKEEPER! I' peeks out.; 1.0s: The 'BOING!' sound-effect text covers the end of the bubble's last line ('ONE B...'), so the dialogue can't be read.; 1.0s: Three text elements (title, bubble, BOING!) are stacked on top of each other, which looks cluttered and amateur.; 1.0s: The xX_SLAYER_Xx name tag is missing while he is jumping, though it shows in every other frame.; 1.0s\u201329.0s: The green and yellow bars float behind the characters with no clear purpose. The green bar overlaps the end of the Barry_the_NPC name tag, and the yellow bar sticks out between the two characters like a clipping artifact.; 29.0s: The xX_SLAYER_Xx name tag jumps upward and nearly touches the speech bubble's tail. | to reach 9: Keep the speech bubble from showing during the 0\u20132s title card, or move the bubble lower so it never sits under the title.; Place 'BOING!' away from the bubble, for example near Slayer's feet or beside his head, so it never covers dialogue.; Keep the Slayer name tag visible and following his head during the jump.; Remove the green and yellow bars, or move them so they don't overlap name tags or show between the characters.; Add a little spacing between the name tags and the bubble tails. || score 5/10; 1.0s: The 'EPIC QUEST. FOR ONE BURGER.' title box overlaps the top of the speech bubble. The first line ('SHOPKEEPER! I') is partly hidden behind the title.; 1.0s: The 'BOING!' sound-effect text sits on top of the speech bubble's last line. 'ONE B...' is covered, so the hook line is unreadable.; 1.0s: The xX_SLAYER_Xx name tag is missing or hidden, so the opening speaker is unlabeled.; 4.8s\u201329.0s: The green health bar sits behind or touches Barry_the_NPC's name tag, which looks cluttered and accidental.; 4.8s\u201329.0s: A stray yellow bar floats between the two characters at chest height. It reads as a glitchy leftover element. || score 5/10; 1.0s: The title box 'ONE BURGER.' overlaps the top of the opening speech bubble and covers its first line ('SHOPKEEPER! I...').; 1.0s: The 'BOING!' sound-effect text sits on top of the speech bubble's last line, hiding the punchline ('ONE B...' \u2013 presumably 'ONE BURGER').; 1.0s: The jumping character xX_SLAYER_Xx has no name tag, while it appears in every later frame.; 1.0s\u201329.0s: A green health bar is glued to the right edge of the Barry_the_NPC name tag and touches it, which looks like a layout collision.; 1.0s\u201329.0s: A stray yellow bar floats between the two characters at chest height, partly hidden behind them, and reads as a glitchy leftover UI element.; 33.8s: The cut from the lava-island scene to the 3D-rendered giveaway shop is a jarring style change. | to reach 9: Move the opening speech bubble below the two-line title so the title never overlaps it; or delay the bubble until the title animates out.; Place the 'BOING!' sound effect away from all bubble text, for example near Slayer's feet or beside his body, so the full line 'I CROSSED NINE LAVA ISLANDS FOR ONE BURGER' is readable.; Keep Slayer's name tag visible and following him during the jump at 1.0s.; Give the green health bar clear spacing from the Barry name tag, or anchor it under the tag.; Remove the floating yellow bar between the characters, or make it a clearly intentional prop such as a shop counter.; Add a quick transition or bridge into the giveaway segment so the style switch feels intentional."
       ],
       "at": "2026-12-11T04:39:37Z"
+    },
+    {
+      "title": "Employee shows up late with a note from his mum \ud83d\udc80 Roblox",
+      "hook": "Doctor's note. Signed: Mum.",
+      "scene": "shop",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Sorry I'm late, bro. Got a doctor's note.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "It's signed 'Doctor Mum.'",
+          "expr": "neutral",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "She's a doctor of mums, bro. Super rare.",
+          "expr": "smug",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "It says you need a biscuit and a cuddle.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Doctor's orders, bro. Can't argue with science.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "There's a gold star stuck to it.",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "She's my only reference too. She believes in me.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. One slice of cake. Doctor's orders.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! She said you'd cave. Check the back.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "barry",
+          "text": "'Barry is doing a lovely job.' ...I'm keeping this.",
+          "expr": "happy",
+          "action": "",
+          "hold": "letter"
+        }
+      ],
+      "description": "Kevin's late to work again. Luckily he has a note from a very qualified doctor. His mum. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "doctors note",
+        "late for work",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 6/10 over [6, 6, 6]; score 6/10; 15.4s: The 'slice of cake' is a plain, flat cream-coloured disc with no texture, plate rim or cake detail. It reads as a placeholder or missing-texture prop, not cake.; 19.2s: Two identical blank white discs float in front of both characters. The one on kevin2013 covers most of his torso and smiley logo, and neither disc looks held. It reads as a rendering glitch.; 19.2s: The cake handoff makes no visual sense. Barry says 'ONE slice' but two identical discs appear, with no visible cake, plate or slice shape, so the punchline payoff is visually muddled. | to reach 9: Replace the flat white discs at 15.4s and 19.2s with a recognisable cake-slice model: a wedge with sponge layers and icing on a plate with a rim.; At 19.2s, show a single slice being handed from Barry to Kevin, gripped in a hand. Don't spawn two floating discs.; Keep the prop off Kevin's torso so his character design stays readable. Position it at hand height to the side of the body. || score 6/10; 15.4s: The 'slice of cake' Barry holds is a plain flat white disc with no cake detail. It looks like a missing prop or placeholder, not cake.; 19.2s: Both characters hold large blank white discs. Kevin's disc covers most of his torso and smiley shirt, and the scene reads as a rendering glitch rather than a cake payoff.; 11.6s: The doctor's note clips through Barry's hand and floats as a flat grey slab beside his fist, which looks disconnected.; 23.1s: The note again sits awkwardly across Barry's fist instead of being held.; 15.4s/19.2s: The same bubble line stays on screen for about 4 seconds with no visual change apart from the highlight. Not much happens visually at the punchline. | to reach 9: Replace the blank white discs at 15.4s and 19.2s with a recognizable cake slice: sponge layers, icing and a plate rim.; Keep Kevin's cake from covering his torso, or show it as a small plate in his hand.; Attach the note properly into the hand grip at 11.6s and 23.1s, with no clipping or floating.; Add a small visual beat during the 'doctor's orders' line, such as a reaction close-up on Kevin or a cake reveal, so the 15\u201320s stretch doesn't feel static. || score 6/10; 15.4s: The 'cake' Barry holds is a plain flat white disc with no cake detail. It reads as a missing texture or placeholder prop, and it floats between the two characters.; 19.2s: Two blank white circles cover Kevin's torso and Barry's hand. They look like broken or untextured props and hide most of Kevin's body, a clear visual glitch.; 15.4s/19.2s: The same line 'FINE. ONE SLICE OF CAKE. DOCTOR'S ORDERS.' stays on screen for about 4+ seconds across two shots with only the colour changing, so the pacing feels stalled.; 11.6s/23.1s: The note in Barry's hand renders as a thin grey/white plank sticking out sideways and doesn't clearly read as a paper note. | to reach 9: Replace the white discs at 15.4s and 19.2s with an actual readable cake prop (a plate with a visible slice: sponge layers, icing, a cherry), sized so it doesn't cover Kevin's torso.; Have Kevin hold his slice to the side or in his hand rather than flat against his chest, so his body and smiley shirt stay visible.; Shorten the hold on the 'one slice of cake' line, or add a reaction beat or new line during 15\u201319s so the scene doesn't stall.; Give the doctor's note a clearer paper look (an off-white sheet with scribble lines and a gold star visible) in the close-ups at 11.6s and 23.1s."
+      ],
+      "at": "2026-12-11T06:33:02Z"
+    },
+    {
+      "title": "Woman claims every item in the lost and found \ud83d\udc80 Roblox",
+      "hook": "Every lost item? All hers.",
+      "scene": "trade",
+      "start_cast": [
+        "barry",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Lost and found. Anyone lose a phone?",
+          "expr": "neutral",
+          "action": "",
+          "hold": "phone"
+        },
+        {
+          "who": "mia",
+          "text": "Mine! Totally mine. Lost it this morning.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The lock screen is a photo of Kevin's mum.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "We're very close.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "A trophy. Engraved 'Stage 1, attempt 48.'",
+          "expr": "neutral",
+          "action": "",
+          "hold": "trophy"
+        },
+        {
+          "who": "mia",
+          "text": "Mine. I'm famously bad at stage one.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's MINE! Two weeks of my life!",
+          "expr": "angry",
+          "action": "walk_in",
+          "hold": "trophy"
+        },
+        {
+          "who": "mia",
+          "text": "Nobody's ever come to the lost and found for me.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then up on the shelf you go. Someone might claim you.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "Ooh. Can my label say 'limited edition'?",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        }
+      ],
+      "description": "Barry runs the lost and found. Mia has lost absolutely everything. Apparently. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "lost and found",
+        "customer service",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 1.0s\u201326.1s: the dialogue scenes leave the upper safe area (roughly y 110\u2013340) as an empty flat orange wall. The characters sit low in the frame, so the layout feels bottom-heavy and sparse.; 26.1s: MiaTradez suddenly looks much smaller and thinner than in earlier shots. She seems turned sideways or placed farther back, which reads as an inconsistent scale or pose jump.; 30.4s: the 'COMMENT TO ENTER!' bubble is caught mid scale-in animation. It is tiny and unreadable, with a long thin tail stretching to Barry.; 30.4s: the cut from the skit to the giveaway segment is abrupt, with no story payoff or transition. It feels like an ad bolted on. | to reach 9: Frame the dialogue shots tighter, for example by moving the camera closer or raising it, so the characters and bubbles fill the safe rectangle instead of leaving a large empty wall above them.; Keep MiaTradez's scale and facing consistent at 26.1s so she matches the other shots.; Make the giveaway bubble pop in faster (under 0.2s) so no frame shows it tiny and unreadable.; Add a short transition or punchline beat before the giveaway card so the ending feels intentional. || score 7/10; 4.3s\u201326.1s: after the title card disappears, the top ~40% of the frame (y\u2248110\u2013340) is an empty flat orange wall. The layout looks bottom-heavy and sparse.; 26.1s: MiaTradez suddenly appears much smaller and farther back than in earlier shots (scale/position jump). It reads as a continuity glitch rather than a deliberate camera move.; 30.4s: the 'COMMENT TO ENTER!' bubble is caught mid-scale-in at a tiny, unreadable size, and the giveaway card overlaps the shelf props awkwardly during the transition.; 1.0s\u201326.1s: the characters are small in frame and the camera is static. Very little shot variety keeps it from feeling polished. | to reach 9: Fill the dead orange space at the top after the title fades. Either keep a persistent smaller episode title/part tag there, or frame the camera tighter so the characters and bubbles sit higher and larger in the safe area.; Keep MiaTradez's scale and position consistent at 26.1s, or make the change an obvious, motivated camera cut.; Add simple camera variety (punch-in on the reaction shots at 13.0s and 21.7s, or a two-shot vs close-up), so the static wide shot doesn't repeat for 26 seconds.; Make the giveaway bubble pop in fully within a few frames, so no frame shows unreadable micro-text. || score 7/10; 30.4s: the 'COMMENT TO ENTER!' bubble is tiny and unreadable, with an overly long tail stretching to Barry's head. It looks like a pop-in animation caught mid-scale and reads as a glitch.; 1.0s\u201326.1s: the upper third of the frame is mostly empty orange wall above the bubbles, which makes the composition feel bottom-heavy and sparse.; 26.1s: Mia is suddenly much smaller and farther back than Barry, an abrupt scale/depth jump from the previous shots. | to reach 9: Make the 'COMMENT TO ENTER!' bubble pop in quickly (within ~0.2s) with a short tail, so it is never visible at an unreadable size.; Push the camera closer or lower the horizon in the dialogue shots so the characters and bubbles fill more of the frame and the top third isn't empty wall.; Keep Mia at a consistent distance and scale relative to Barry across shots, or use a deliberate camera cut when she moves."
+      ],
+      "at": "2026-12-11T07:22:37Z"
+    },
+    {
+      "title": "The noob found a FREE robux website \ud83d\udc80 Roblox",
+      "hook": "Free robux? Just your password.",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, this site gives free robux! It needs your password.",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "Why does it need MY password?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "It says 'not a scam, promise, pinky swear.'",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The site is called totallynotascam dot scam.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, they wouldn't lie right there in the name.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I wanted to buy you a hat. You've had none since 2006.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "...It's 'brick2006'. Lowercase.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. Your shop just got sold.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Not this.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Hi! New owner. Totally fair trade.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "money"
+        }
+      ],
+      "description": "Kevin found a website that gives free robux. It only needs Barry's password. What could go wrong. #shorts #roblox #robux",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "free robux",
+        "roblox scam",
+        "noob",
+        "barrys shop",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 5/10 over [5, 5, 5]; score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides 'YOUR PAS\u2026WORD', so the hook line can't be read in the first second.; 1.0s: The speaker (the jumping yellow character, kevin2013) has no name tag, though he is tagged in every later frame. It is unclear who is talking.; 26.8s: MiaTradez is speaking, but the right half of her face sits inside the right-side red UI zone (like/comment buttons) and would be covered on phones.; 26.8s: The three name tags are packed edge to edge, and the kevin2013 and MiaTradez tags almost touch, so the layout looks crowded.; 4.5s\u201322.3s: The upper half of the playable frame is empty sky above the bubbles, while the characters are squeezed into the bottom. The composition looks bottom-heavy and plain. | to reach 9: Move or time the 'BOING!' effect so it never overlaps bubble text. For example, place it next to the jumping character's feet, or show it before the bubble appears.; Show the kevin2013 name tag during the opening jump shot.; In the 26.8s three-character scene, move the group left or scale it down so MiaTradez's face sits fully inside the safe area (left of about x=450), and space the name tags apart.; Use the empty upper space better: raise the bubbles and characters a little, or add a stronger background or set element, so the frame feels balanced. || score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides the end of 'YOUR PASSWORD', so the hook line can't be read.; 1.0s: The speaking character (kevin2013, mid-jump) has no name tag, but he has one in every later frame. It is inconsistent, and viewers can't tell who is talking.; 1.0s: The 'BOING!' text also sits right on the bubble's tail, so the tail's link to the speaker is muddled.; 26.8s: MiaTradez is speaking, and the right side of her face and her hair bun reach into the right-side red UI area where the like/comment buttons sit.; 26.8s: Three characters plus three name tags are packed tightly; the 'kevin2013' and 'MiaTradez' tags nearly touch, and Kevin's and Mia's arms overlap the neighbouring characters, so the layout feels crowded. | to reach 9: Move the 'BOING!' text off the speech bubble, for example beside Kevin's raised arm at about y=450-500 inside the safe area, or drop it until the bubble has faded out.; Show the kevin2013 name tag during the jump at 1.0s, as in the other shots.; At 26.8s, shift the three characters left and space them closer to the centre so Mia's whole face sits left of x\u2248440, clear of the right-side red area.; At 26.8s, leave at least 10px between name tags and keep the arms from crossing the neighbouring characters' bodies. || score 5/10; 1.0s: The 'BOING!' sound-effect text sits on top of the opening speech bubble and hides the word 'PASSWORD' ('YOUR PAS...'). The hook line can't be read in the most important frame.; 1.0s: Kevin has no name tag while he speaks, though every later frame has one. This is inconsistent and leaves it unclear who is talking.; 1.0s: The speech-bubble tail touches the top of Kevin's head, and the text block crowds right up against the jumping character.; 26.8s: MiaTradez is the speaking character, but her face sits partly inside the right-side red UI zone (x\u2248450+). The like/comment buttons would cover part of her face.; 26.8s: The three-character lineup is cramped. The name tags nearly touch each other ('kevin2013' and 'MiaTradez' almost collide), and Kevin's and Mia's arms cross into neighbouring characters.; 22.3s: Barry's outstretched arm reaches across into Kevin's space and visually merges with Kevin's raised arm, which looks like clipping. | to reach 9: Move or delay the 'BOING!' effect at 1.0s so it doesn't overlap any bubble text, for example placing it lower-right near Kevin's feet or showing it before the bubble appears.; Show Kevin's 'kevin2013' name tag at 1.0s, consistent with the rest of the video.; At 26.8s, shift the three-character lineup left or scale it down so Mia's face sits fully inside the safe area (x < ~440), and space out the name tags so they have clear gaps.; At 22.3s, adjust Barry's arm pose so it doesn't intersect Kevin's arm.; Give the bubble tail at 1.0s clearance from the character's head."
+      ],
+      "at": "2026-12-11T08:24:41Z"
     }
   ]
 }
