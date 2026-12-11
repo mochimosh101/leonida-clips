@@ -1,0 +1,298 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-12-10",
+ "date_label": "THU DEC 10, 2026",
+ "style": "quiet",
+ "opening": "eyebrow-raise",
+ "title": "My bot's 12-second trade (+$4)",
+ "description": "Thursday Dec 10: one trade. My bot bought a QQQ put at $1.40 and sold it at $1.44 twelve seconds later for +$4, then sat out the rest of the day. 1 trade, 1 win, +$4 total. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "trading bot",
+  "QQQ",
+  "options",
+  "0DTE",
+  "small account"
+ ],
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-12-10.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      658.75,
+      240,
+      628.75,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      657.5,
+      655.0,
+      652.5,
+      650.0,
+      647.5,
+      645.0,
+      642.5,
+      640.0,
+      637.5,
+      635.0,
+      632.5,
+      630.0
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   12.84,
+   633.36
+  ],
+  "blur": {},
+  "no_pointer": true,
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
+ },
+ "toasts": false,
+ "scenes": [
+  {
+   "say": "One trade today. It lasted twelve seconds.",
+   "clip": "ricotrader/clips/say-2026-12-10-0.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     633.36
+    ],
+    "fills": [
+     {
+      "x": 707.3,
+      "y": 565.7,
+      "side": "buy",
+      "label": "BUY PUT",
+      "at": 0.0,
+      "below": true,
+      "left": true,
+      "stem": 34
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU DEC 10 \u00b7 1 TRADE",
+    "dots": [
+     "w"
+    ]
+   },
+   "pop": {
+    "text": "12 SECONDS",
+    "sub": "",
+    "still": true
+   },
+   "note": "Thu Dec 10 \u00b7 my real trades",
+   "clip_from": 2.0
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
+   "dur": 4.5,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     633.36
+    ],
+    "fills": [
+     {
+      "x": 707.8,
+      "y": 572.8,
+      "side": "sell",
+      "label": "+$4",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 46
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "QQQ PUT \u00b7 1 contract \u00b7 bot",
+    "entry": 0,
+    "path": [
+     0,
+     1,
+     5,
+     4
+    ],
+    "from_i": 3,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$4",
+    "sub": "in $1.40 \u00b7 out $1.44 \u00b7 12 seconds",
+    "color": "green",
+    "still": true
+   },
+   "note": "8:12 AM \u00b7 bot put"
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-10.mp4",
+   "dur": 4.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     633.36
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU DEC 10 \u00b7 1 TRADE",
+    "dots": [
+     "w"
+    ]
+   },
+   "pop": {
+    "text": "DONE BY 8:12",
+    "sub": "no more trades the rest of the day",
+    "still": true
+   },
+   "note": "rest of the day \u00b7 bot sat out"
+  },
+  {
+   "say": "Four dollars in twelve seconds. I'll take it.",
+   "clip": "ricotrader/clips/say-2026-12-10-1.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     633.36
+    ],
+    "fills": [],
+    "rows": []
+   },
+   "pnl": {
+    "label": "THU DEC 10 \u00b7 ALL TRADES",
+    "entry": 0,
+    "path": [
+     0,
+     4
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L",
+    "side": "center"
+   },
+   "pop": {
+    "text": "+$4",
+    "sub": "1 trade \u00b7 QQQ put +$4",
+    "color": "green",
+    "still": true
+   },
+   "note": "Thu Dec 10 \u00b7 final",
+   "clip_from": 2.0
+  }
+ ]
+}
