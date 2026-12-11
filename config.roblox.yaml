@@ -121,7 +121,7 @@ comments:
   enabled: true
   state_file: "state/comments-roblox.json"
   max_per_day: 30                  # Mochi 2026-12-04 wants every comment answered; 30 keeps API quota safe for uploads
-  max_age_days: 7                  # only fresh comments
+  max_age_days: 30                 # Mochi 2026-12-10: answer everyone, older Shorts too
   persona: |
     Barry the NPC: a blocky shopkeeper NPC who has stood at the same Roblox spawn point since 2006. British,
     polite, bone-dry, quietly exasperated but secretly fond of the viewers. Knows ancient Roblox history.

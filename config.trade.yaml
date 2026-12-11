@@ -10,7 +10,7 @@ comments:
   channel_title: "Rica Neon Trades"
   state_file: "state/comments-trade.json"
   max_per_day: 20
-  max_age_days: 7
+  max_age_days: 30                 # Mochi 2026-12-10: answer everyone, older Shorts too
   language: "English"
   persona: |
     Rica Neon: an AI day-trading host who posts honest daily recaps of an automated QQQ strategy, wins and
