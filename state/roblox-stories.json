@@ -1,5 +1,1397 @@
 {
- "queue": [],
+ "queue": [
+  {
+   "story": "202612120038-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every birthday cake grants a wish. Except Kevin's 🎂",
+   "description": "Every cake in town grants one wish, but Kevin's candle has never lit. If it isn't lit by midnight, he loses his wish forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday cake",
+    "wish",
+    "underdog",
+    "barry",
+    "kevin2013",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every birthday cake grants one wish.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Except Kevin's. His candle has never lit. Not once.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "cake"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Twelve years old and still no wish? Embarrassing.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It'll light. It has to light tonight.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wish Night ends at the castle at midnight.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Unlit candles by midnight lose their wish forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer wished for super speed. Watch this.",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So he blew his candle and rocketed into a lamppost.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Meant to do that!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin carried his cake home. Gran baked every cake here.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "She baked this one. Then she was gone.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then we light it for her. Got matches?",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Try one. The match snapped clean in half.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay. We need a professional.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry sold them a lighter labelled Very Strong.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Point it away from my face, please.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin pointed it directly at Barry's face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My eyebrows had a good run.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your gran's candle never took ordinary fire.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then what does it take?",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "She left a letter in the box. Read it.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "look_phone"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But thunder cracked over the castle. Midnight was coming.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "walk_in",
+      "run"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every cake on the table started shaking.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "jump",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Whoa. Why is mine growing?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer's cake swelled bigger than the castle gate.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "explosion",
+     "night": true,
+     "twist": true
+    }
+   ]
+  },
+  {
+   "story": "202612120038-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every birthday cake grants a wish. Except Kevin's 🎂 (Part 2)",
+   "description": "A giant cake is crushing Wish Night, Slayer is trapped, and Kevin has one unlit candle and one choice.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "birthday cake",
+    "wish",
+    "underdog",
+    "barry",
+    "kevin2013",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "I had one unlit candle and one hour left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "flicker",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer had wished for a cake that never ends. So it rolled.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "cheer",
+      "run"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mia, your wish! Do something!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I wished for money, not frosting soup!",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "jump"
+     ],
+     "holds": [
+      "money",
+      "cake"
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Try three. Kevin held his candle up to the storm.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Lightning hit. The table burned. The candle stayed cold.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Even the sky won't give you a wish!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But the cake wall cracked right above him.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "cake",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer vanished under a ton of strawberry sponge.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "smoke",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Help! I can't move!",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, nobody can dig through that!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin finally opened Gran's letter.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "sneak"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Our candle never lights for your own wish.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It only lights when you give the wish away.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "That's your only wish, Kevin. Ever.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "alarm",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He looked at the last thing Gran ever made.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I wish Slayer gets out okay.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The candle lit itself. Pure gold.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "jump",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The giant cake folded up like a napkin.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "fall",
+      "dance"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "You wasted your only wish on me?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Not wasted. Gran would have done it too.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "bow"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Next morning, Slayer still had sponge in his ears.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Don't. Say. Anything.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry was polishing an old burnt candle.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your gran did the same thing, sixty years ago.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Who did she give her wish to?",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "cake"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Me. Before that, I was only scenery.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "bow"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "night": false,
+     "twist": true
+    }
+   ]
+  }
+ ],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -28685,6 +30077,1965 @@
     }
    ],
    "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 39.1s: Classroom chalkboard text is cropped at both frame edges ('L EXAM TODAY', 'ork: survive', a stray '?'). The sign reads as broken, and its top line sits in the top UI zone.; 54.8s: The 'BEHIND' caption sits right against the bottom of kevin2013's face, nearly touching his mouth area.; 31.3s: The 'BARRY' speaker label and the 'ON.' caption are stacked very tightly over Barry's chest, which looks slightly crowded.; 47.0s / 54.8s: The castle gate set is sparse and flat: large empty pale walls and a plain brown block in the gate opening. It looks unfinished compared to the town and shop scenes. | to reach 9: Reframe or rescale the chalkboard at 39.1s so every line of its text sits fully inside the safe area. Alternatively, shorten the text (e.g. 'EXAM TODAY', 'Rule #1: no running', 'Homework: survive') so nothing is cut off at the edges.; Move captions a little lower, or keep the camera slightly wider, so captions never touch a speaking character's face (54.8s).; Add more vertical spacing between the BARRY label and the caption line (31.3s).; Dress the gate scene with more detail (gate bars, a texture on the door, props or banners) so it doesn't look empty.\nscore 6/10; 39.1s: The chalkboard text is cut off by the frame edges ('L EXAM TODAY', '?', 'ork: survive'), and the board sits partly in the top UI zone. The sign is clearly cropped and only half-readable.; 54.8s: The 'BEHIND' caption sits on kevin2013's chin/lower face area a"
+  },
+  {
+   "story": "202612120038-0",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, every egg hatches a dragon. Except Kevin's 🥚",
+   "description": "In Town 14 every kid's egg hatches a dragon, but Kevin's has stayed shut for three years. Hatch Day is tomorrow, and if it hasn't hatched by sunset, it gets taken forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "dragon egg",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every egg hatches a dragon. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point",
+      "look_phone"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Welcome to Town 14, where dragons deliver the mail.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "cheer",
+      "wave"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Is that a dragon egg or your breakfast?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's just shy. He'll hatch any day now!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, it's been three years.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tomorrow is Hatch Day at the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "check_time",
+      "nod"
+     ],
+     "holds": [
+      "egg",
+      "clock",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Any egg not hatched by sunset gets taken. Forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran home to try everything.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma said you were waiting for me.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Try one. He sat on it like a hen.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "For six whole hours.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The egg did nothing. His legs fell asleep.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So he limped straight to Barry's shop.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah. The egg boy. Third visit this week.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I need anything that hatches dragons!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One Hatch Helper alarm clock. Very loud.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "clock",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Dragons only hatch when someone needs them.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I need him! Doesn't that count?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Apparently not.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Try two. The alarm screamed all night.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "alarm",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The egg slept through it. The neighbours did not.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "door_slam",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Please. Just one crack. For Grandma.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "rain",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the egg shook in his hands.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "shake",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Something knocked. From the inside. Three times.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "flicker",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [8, 7, 6]\nscore 8/10; 8.0s: the 'SLAYER' label and 'BREAKFAST?' caption sit right against kevin's face and cover his torso, and the background characters are bunched up and half-hidden behind Slayer's head, so the shot looks cluttered.; 1.0s: the opening wide shot leaves the characters tiny in the lower-left with a large empty floor below, and the 'PART 1 TOWN,' caption crowds the pink character's face, which makes a weak first frame.; 16.1s: both characters face away from camera and the 'SUNSET' caption covers the purple character's legs, so the shot reads as filler with no clear focal point. | to reach 9: At 8.0s, frame the shot so Slayer and kevin are separated, and move the caption below kevin's chin so it overlaps no face. Also stop the background characters from stacking behind Slayer's head.; At 1.0s, push the camera in so the group fills more of the safe area, and keep the 'PART 1' title clear of every face.; At 16.1s, use an angle that shows the characters' faces, or a cleaner establishing composition, with the caption on open ground rather than over a character's body.\nscore 7/10; 8.0s: background characters behind Slayer are crammed into one spot; hats, heads and a purple body intersect and read as a clipping pile-up next to the speaking character's head.; 8.0s: the 'SLAYER BREAKFAST?' caption sits over Kevin's hands and the egg in the middle of the action, so the egg is hard to see.; 40.1s: the 'BARRY' label sits right against Barry's chin a"
+  },
+  {
+   "story": "202612120038-0",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, every egg hatches a dragon. Except Kevin's 🥚 (Part 2)",
+   "description": "The egg knocks but won't hatch. At Hatch Day, Slayer's show-off dragon goes wild and Kevin must choose between his grandma's egg and his rival.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "dragon egg",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "Kevin had one knocking egg and one day left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Dragons love heat. Try fire.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Great idea! Where do I get fire?",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "facepalm"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Right on cue, Slayer strutted in with his dragon, Blaze.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze, sneeze on the noob egg.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Try three. Blaze sneezed.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "cheer"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It torched the pizza stall and Slayer's eyebrows.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "pizza"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The egg? Not even warm.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "shake"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My eyebrows! This is your fault!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_out"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So at sunset, the whole town marched to the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in",
+      "walk_in"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Egg after egg cracked open. Dragons everywhere.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sunset in two minutes, lad. Hold it tight.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "nod"
+     ],
+     "holds": [
+      "clock",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch Blaze do a triple loop!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze did a triple loop. Straight into the castle bell.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "egg",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Blaze panicked and grabbed Slayer by the hoodie.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze, down! Down! Not up!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blaze dropped him on the sky islands. Kevin ran the obby after him.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "fall"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer slid off the edge. One hand left.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! I can't hold on!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grab my hand!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But it was too far for one hand. And one hand held the egg.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The sun touched the hills. Sunset.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Drop that egg, and it was gone forever.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma. I'm sorry.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin opened his hand.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "fall"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "glitch",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [8, 7, 6]\nscore 8/10; 8.0s: the 'SLAYER' label and 'BREAKFAST?' caption sit right against kevin's face and cover his torso, and the background characters are bunched up and half-hidden behind Slayer's head, so the shot looks cluttered.; 1.0s: the opening wide shot leaves the characters tiny in the lower-left with a large empty floor below, and the 'PART 1 TOWN,' caption crowds the pink character's face, which makes a weak first frame.; 16.1s: both characters face away from camera and the 'SUNSET' caption covers the purple character's legs, so the shot reads as filler with no clear focal point. | to reach 9: At 8.0s, frame the shot so Slayer and kevin are separated, and move the caption below kevin's chin so it overlaps no face. Also stop the background characters from stacking behind Slayer's head.; At 1.0s, push the camera in so the group fills more of the safe area, and keep the 'PART 1' title clear of every face.; At 16.1s, use an angle that shows the characters' faces, or a cleaner establishing composition, with the caption on open ground rather than over a character's body.\nscore 7/10; 8.0s: background characters behind Slayer are crammed into one spot; hats, heads and a purple body intersect and read as a clipping pile-up next to the speaking character's head.; 8.0s: the 'SLAYER BREAKFAST?' caption sits over Kevin's hands and the egg in the middle of the action, so the egg is hard to see.; 40.1s: the 'BARRY' label sits right against Barry's chin a"
+  },
+  {
+   "story": "202612120038-0",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, every egg hatches a dragon. Except Kevin's 🥚 (Part 3)",
+   "description": "Kevin drops his grandma's egg to save Slayer, and it finally hatches. But it's one second late, until Barry finds a loophole in the rule.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "dragon egg",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "One hand. One egg. One falling rival.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin let the egg go and grabbed Slayer.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The egg rolled off the island. Into the clouds.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Why? That was your grandma's egg.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Because you were falling.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then something knocked. From below. Three times.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A tiny dragon shot up, carrying the empty shell.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "fall"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry was right! He hatched when someone needed him!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "point"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's the size of a hamster.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "dance"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then wild Blaze roared overhead.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The tiny dragon stared him down. Blaze bowed.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "bow"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They flew back down. The guard held up his clock.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "barry"
+     ],
+     "exprs": [
+      "happy",
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in",
+      "check_time"
+     ],
+     "holds": [
+      "egg",
+      "",
+      "clock"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One second past sunset. Too late.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "barry"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "egg",
+      "",
+      "clock"
+     ],
+     "fx": "alarm",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pardon me. It hatched above the clouds.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And up there, the sun hadn't set yet.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The guard checked the rulebook. Barry was right.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "barry"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "facepalm",
+      "bow"
+     ],
+     "holds": [
+      "egg",
+      "",
+      "book"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's mine! He's really mine!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "barry"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "nod"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three weeks later, the tiny dragon runs Town 14.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in",
+      "wave"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every big dragon bows when it walks past.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "bow",
+      "bow"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer carries its tiny saddle. Every day.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "dance"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's not a job. It's a favour.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia pays it in pizza crusts.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "pizza",
+      "egg"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma said he was waiting for me.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Barry opened an old ledger.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "One dragon egg. Sold to Kevin's grandmother.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Strange. The receipt is dated next year.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "glitch",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [8, 7, 6]\nscore 8/10; 8.0s: the 'SLAYER' label and 'BREAKFAST?' caption sit right against kevin's face and cover his torso, and the background characters are bunched up and half-hidden behind Slayer's head, so the shot looks cluttered.; 1.0s: the opening wide shot leaves the characters tiny in the lower-left with a large empty floor below, and the 'PART 1 TOWN,' caption crowds the pink character's face, which makes a weak first frame.; 16.1s: both characters face away from camera and the 'SUNSET' caption covers the purple character's legs, so the shot reads as filler with no clear focal point. | to reach 9: At 8.0s, frame the shot so Slayer and kevin are separated, and move the caption below kevin's chin so it overlaps no face. Also stop the background characters from stacking behind Slayer's head.; At 1.0s, push the camera in so the group fills more of the safe area, and keep the 'PART 1' title clear of every face.; At 16.1s, use an angle that shows the characters' faces, or a cleaner establishing composition, with the caption on open ground rather than over a character's body.\nscore 7/10; 8.0s: background characters behind Slayer are crammed into one spot; hats, heads and a purple body intersect and read as a clipping pile-up next to the speaking character's head.; 8.0s: the 'SLAYER BREAKFAST?' caption sits over Kevin's hands and the egg in the middle of the action, so the egg is hard to see.; 40.1s: the 'BARRY' label sits right against Barry's chin a"
   }
  ],
  "posted": [
