@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Planeta Tierra",
-      "premise": "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
-      "on_screen_hook": "Túnel al otro lado",
-      "hook": "Crees que caerías a China. Spoiler: no.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "A pocos kilómetros, la roca ya quema",
-          "image_prompt": "Photorealistic vertical image of a deep rocky tunnel glowing orange with heat, steam rising, industrial lights fading into darkness",
-          "mood": "yikes"
-        },
-        {
-          "line": "En el centro, casi tan caliente como el Sol",
-          "image_prompt": "Photorealistic vertical artistic view of a glowing molten metal core, bright orange and white swirling heat, dramatic and cinematic",
-          "mood": "shock"
-        },
-        {
-          "line": "Saltas, y oscilarías de lado a lado sin parar",
-          "image_prompt": "Photorealistic vertical image looking down a perfectly round endless tunnel through the Earth, a tiny silhouette of a person falling, dramatic perspective",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: el pozo más profundo jamás cavado apenas pasa los 12 kilómetros.",
-      "fact_mood": "think",
-      "ending": "Entonces… ¿seguro que caerías a China?",
-      "ending_style": "E3",
-      "title": "¿Qué pasa si cavas hasta el otro lado?",
-      "description": "Un túnel que atraviesa la Tierra: roca ardiente, un núcleo infernal y una caída sin fin. Y el humano apenas ha cavado 12 kilómetros.",
-      "tags": [
-        "tunel a traves de la tierra",
-        "nucleo de la tierra",
-        "pozo de kola",
-        "planeta tierra",
-        "geologia",
-        "y si",
-        "ciencia",
-        "curiosidades"
-      ]
-    },
-    {
       "series": "Historia",
       "premise": "¿Y si Cleopatra viajara al presente?",
       "on_screen_hook": "Cleopatra en 2026",
@@ -217,7 +177,8 @@
     "¿Y si la Tierra tuviera anillos como Saturno?",
     "¿Y si los humanos tuviéramos cola?",
     "¿Y si un día durara más que un año?",
-    "¿Y si las hormigas fueran del tamaño de un perro?"
+    "¿Y si las hormigas fueran del tamaño de un perro?",
+    "¿Y si cavaras un túnel hasta el otro lado de la Tierra?"
   ],
   "posted": [
     {
@@ -548,6 +509,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-12T09:43:04Z"
+    },
+    {
+      "video_id": "YhzFsn2ni38",
+      "episode": 16,
+      "title": "¿Qué pasa si cavas hasta el otro lado?",
+      "premise": "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
+      "series": "Planeta Tierra",
+      "hook_style": "H3",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 23.7,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-12T20:45:19Z"
     }
   ],
   "skipped": [
