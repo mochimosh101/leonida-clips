@@ -1,38 +1,38 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-11T04:47:18Z",
-      "videos_scored": 70,
+      "updated": "2026-12-12T04:32:07Z",
+      "videos_scored": 72,
       "weights": {
         "caption_style": {
-          "A": 0.333,
-          "B": 0.333,
-          "C": 0.333
+          "A": 0.18,
+          "B": 0.237,
+          "C": 0.583
         },
         "hook_style": {
-          "H1": 0.143,
-          "H2": 0.143,
-          "H3": 0.143,
-          "H4": 0.143,
-          "H5": 0.143,
-          "H6": 0.143,
-          "H7": 0.143
+          "H1": 0.046,
+          "H2": 0.109,
+          "H3": 0.058,
+          "H4": 0.106,
+          "H5": 0.296,
+          "H6": 0.088,
+          "H7": 0.296
         },
         "verdict_style": {
-          "V1": 0.167,
-          "V2": 0.167,
-          "V3": 0.167,
-          "V4": 0.167,
-          "V5": 0.167,
-          "V6": 0.167
+          "V1": 0.047,
+          "V2": 0.144,
+          "V3": 0.264,
+          "V4": 0.062,
+          "V5": 0.399,
+          "V6": 0.085
         },
         "title_style": {
-          "count": 0.5,
-          "utility": 0.5
+          "count": 0.367,
+          "utility": 0.633
         },
         "look": {
-          "clean": 0.5,
-          "sticker": 0.5
+          "clean": 0.772,
+          "sticker": 0.228
         }
       },
       "tested": {
@@ -59,40 +59,46 @@
           "V6": 7
         },
         "title_style": {
-          "count": 16,
+          "count": 18,
           "utility": 17
         },
         "look": {
-          "clean": 16,
-          "sticker": 17
+          "clean": 17,
+          "sticker": 18
         }
       },
-      "lessons": []
+      "lessons": [
+        "Series hooks must promise a specific secret or unlockable (e.g. 'secret radio station called The Vault'), not generic advice like carrying cash.",
+        "Prefer '7 GTA 6 Secrets' count titles over 'Easiest Way to...' or 'Hidden Mechanics' series, whose later parts got zero views.",
+        "Clip hooks should name the streamer plus a mystery or conflict (stolen cargo, angry partner), not a neutral 'Does Leonida agree?' question.",
+        "Use a clean look and caption style C; sticker look and captions A/B scored roughly half as well.",
+        "Use a punchy one-line joke verdict tied to the hook's claim, like the 'misclick' payoff, and avoid V1 verdicts, the weakest."
+      ]
     },
     "es": {
-      "updated": "2026-12-11T04:47:18Z",
-      "videos_scored": 79,
+      "updated": "2026-12-12T04:32:15Z",
+      "videos_scored": 83,
       "weights": {
         "caption_style": {
-          "A": 0.543,
+          "A": 0.579,
           "B": 0.131,
-          "C": 0.327
+          "C": 0.29
         },
         "hook_style": {
-          "H1": 0.178,
-          "H2": 0.373,
-          "H3": 0.148,
+          "H1": 0.148,
+          "H2": 0.406,
+          "H3": 0.149,
           "H4": 0.048,
           "H5": 0.048,
-          "H6": 0.157,
+          "H6": 0.154,
           "H7": 0.048
         },
         "verdict_style": {
           "V1": 0.095,
           "V2": 0.106,
-          "V3": 0.156,
-          "V4": 0.142,
-          "V5": 0.412,
+          "V3": 0.168,
+          "V4": 0.125,
+          "V5": 0.416,
           "V6": 0.09
         },
         "title_style": {
@@ -106,24 +112,24 @@
       },
       "tested": {
         "caption_style": {
-          "A": 37,
+          "A": 40,
           "B": 13,
-          "C": 29
+          "C": 30
         },
         "hook_style": {
-          "H1": 25,
-          "H2": 7,
+          "H1": 26,
+          "H2": 9,
           "H3": 33,
           "H4": 1,
           "H5": 1,
-          "H6": 11,
+          "H6": 12,
           "H7": 1
         },
         "verdict_style": {
           "V1": 10,
           "V2": 3,
-          "V3": 21,
-          "V4": 31,
+          "V3": 24,
+          "V4": 32,
           "V5": 1,
           "V6": 13
         },
@@ -137,38 +143,38 @@
         }
       },
       "lessons": [
-        "Hooks should set up a small, relatable social situation (a person, a request, an unlocked car) rather than vehicle stunts like helicopters, planes or highway races.",
-        "Name the streamer first and put one concrete stake in the hook (10 mil pavos, la señora pidió una cosa); avoid vague 'Qué podría salir mal' without a stake.",
-        "Prefer V3 practical advice or V4 predictions tied to the clip's punchline; limit V6 'opinión impopular' and V1 scores, which underperform.",
-        "Use caption style A by default and C as the alternate; drop caption B, which scores about half the average.",
-        "Try H2 'romance o negocio' style either-or hooks more often; they lead the hook tests, though the sample is small."
+        "Hooks should show a human situation with a person or social stake (theft, a lady's house, a hug, cash), not vehicle stunts like helicopters, planes or patrol cars.",
+        "Drop the generic '¿Qué podría salir mal?' unless there's a concrete stake like '10 mil pavos'; name the exact thing at risk.",
+        "Prefer H2 (a choice between two readings, e.g. '¿Romance o negocio?') and H3 teasers that hide who or what acts next.",
+        "Favor V3 'Consejo de Rico' tips tied to Leonida life; avoid V6 contrarian takes that deny what viewers just watched.",
+        "Use caption style A by default and stop using B; lean on IlloJuan and Staryuuki and limit AuronPlay clips."
       ]
     },
     "roblox": {
-      "updated": "2026-12-11T04:47:26Z",
-      "videos_scored": 16,
+      "updated": "2026-12-12T04:32:22Z",
+      "videos_scored": 18,
       "weights": {
         "caption_style": {
-          "A": 0.42,
-          "B": 0.316,
-          "C": 0.264
+          "A": 0.451,
+          "B": 0.33,
+          "C": 0.22
         },
         "hook_style": {
-          "H1": 0.153,
-          "H2": 0.164,
-          "H3": 0.111,
-          "H4": 0.164,
-          "H5": 0.156,
-          "H6": 0.087,
-          "H7": 0.164
+          "H1": 0.156,
+          "H2": 0.176,
+          "H3": 0.126,
+          "H4": 0.099,
+          "H5": 0.172,
+          "H6": 0.094,
+          "H7": 0.176
         },
         "verdict_style": {
-          "V1": 0.201,
-          "V2": 0.139,
-          "V3": 0.11,
-          "V4": 0.171,
-          "V5": 0.19,
-          "V6": 0.19
+          "V1": 0.135,
+          "V2": 0.156,
+          "V3": 0.124,
+          "V4": 0.175,
+          "V5": 0.205,
+          "V6": 0.205
         },
         "title_style": {
           "count": 0.5,
@@ -183,22 +189,22 @@
         "caption_style": {
           "A": 9,
           "B": 3,
-          "C": 4
+          "C": 6
         },
         "hook_style": {
-          "H1": 5,
+          "H1": 6,
           "H2": 0,
           "H3": 9,
-          "H4": 0,
+          "H4": 1,
           "H5": 1,
           "H6": 1,
           "H7": 0
         },
         "verdict_style": {
-          "V1": 1,
+          "V1": 2,
           "V2": 3,
           "V3": 7,
-          "V4": 5,
+          "V4": 6,
           "V5": 0,
           "V6": 0
         },
@@ -212,11 +218,11 @@
         }
       },
       "lessons": [
-        "Prefer CaseOh and KreekCraft clips; both average above typical. Treat small streamers (heihaan_khan, LilSampy, bundun) as lower priority.",
-        "Open the hook with the streamer's name plus a concrete, surprising subject (exploding toilet, Lily's closet, fan dumping girlfriend), not a game mechanic.",
-        "Make the title name a clear injustice or twist (Gets Robbed, Finds Out the Truth, Wrong Closet); avoid dry mechanics like stat resets.",
-        "Favour question hooks (H1) and Prediction or brick-rating verdicts; cut back on 'Tip:' verdicts, which average 0.70.",
-        "Avoid 5-7 PM PT posting slots; they scored 0.51-0.66. Use late-night or late-morning slots instead."
+        "Prioritise CaseOh and KreekCraft clips; they lead every table. Treat unknown streamers (heihaan_khan, bundun, LilSampy) as low-priority filler.",
+        "Hook formula: famous streamer's name, a concrete action or choice, then a twist ('Then the scoreboard disagreed'). Avoid opening with a question about an obscure streamer.",
+        "Titles should name a known streamer plus a vivid object or betrayal (robbed, wrong closet, minigun). Skip niche game jargon like stat names or Wreck the Nexus.",
+        "Never write first-person rating hooks ('I gave X twenty percent') or flat 'Bold choice' hooks; both underperformed.",
+        "Prefer caption style A and avoid C. Verdicts should stay short and punchy; prediction verdicts (V4) scored best, and tips only work with a funny, specific detail."
       ]
     }
   }
