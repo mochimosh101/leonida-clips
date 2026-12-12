@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Animales",
-      "premise": "¿Y si las hormigas fueran del tamaño de un perro?",
-      "on_screen_hook": "Hormigas tamaño perro",
-      "hook": "Hormigas del tamaño de tu perro. Corre.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Tu picnic desaparecería en dos segundos",
-          "image_prompt": "Photorealistic vertical image of a giant ant the size of a dog standing next to a picnic blanket in a sunny park, food basket tipped over",
-          "mood": "shock"
-        },
-        {
-          "line": "Cargarían tu auto como si fuera una miga",
-          "image_prompt": "Photorealistic vertical image of several enormous ants lifting a small car on a suburban street, cinematic lighting, slightly humorous",
-          "mood": "mindblown"
-        },
-        {
-          "line": "Pero se asfixiarían: no pueden respirar tan grandes",
-          "image_prompt": "Photorealistic vertical macro-style image of a giant ant lying still on green grass, soft morning light, calm and not gory",
-          "mood": "think"
-        }
-      ],
-      "fact": "Dato real: hace 300 millones de años hubo libélulas de casi 70 centímetros.",
-      "fact_mood": "shock",
-      "ending": "¿Te quedarías con una de mascota?",
-      "ending_style": "E1",
-      "title": "¿Y si las hormigas fueran gigantes?",
-      "description": "Hormigas del tamaño de un perro robarían tu picnic y levantarían autos, pero su forma de respirar lo hace imposible. Aunque hubo insectos gigantes.",
-      "tags": [
-        "hormigas gigantes",
-        "insectos",
-        "meganeura",
-        "libelula gigante",
-        "animales",
-        "y si",
-        "prehistoria",
-        "curiosidades animales"
-      ]
-    },
-    {
       "series": "Planeta Tierra",
       "premise": "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
       "on_screen_hook": "Túnel al otro lado",
@@ -256,7 +216,8 @@
     "¿Y si los océanos fueran de agua dulce?",
     "¿Y si la Tierra tuviera anillos como Saturno?",
     "¿Y si los humanos tuviéramos cola?",
-    "¿Y si un día durara más que un año?"
+    "¿Y si un día durara más que un año?",
+    "¿Y si las hormigas fueran del tamaño de un perro?"
   ],
   "posted": [
     {
@@ -564,6 +525,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-11T20:55:02Z"
+    },
+    {
+      "video_id": "71wmaP-IxSQ",
+      "episode": 15,
+      "title": "¿Y si las hormigas fueran gigantes?",
+      "premise": "¿Y si las hormigas fueran del tamaño de un perro?",
+      "series": "Animales",
+      "hook_style": "H4",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 20.4,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-12T09:43:04Z"
     }
   ],
   "skipped": [
