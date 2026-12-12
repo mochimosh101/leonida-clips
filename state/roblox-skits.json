@@ -1,281 +1,6 @@
 {
   "queue": [
     {
-      "title": "Time traveller warns Barry about one cake slice \ud83d\udc80 Roblox",
-      "hook": "From 2046. Don't eat that.",
-      "scene": "spawn",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Barry! I'm from 2046. Don't eat that cake!",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": "clock"
-        },
-        {
-          "who": "barry",
-          "text": "It's one slice. Kevin left it.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "slayer",
-          "text": "In 2046, that slice starts a war!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "A cake war.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Cake War Three. We lost all the frosting.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'm afraid to ask about One and Two.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I trained forty years to stop this bite.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Hm. Delicious. Worth a war, honestly.",
-          "expr": "smug",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "slayer",
-          "text": "Wait. Nothing happened?",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro. Who ate my cake? This means war.",
-          "expr": "angry",
-          "action": "walk_in",
-          "hold": ""
-        }
-      ],
-      "description": "A time traveller from 2046 has one mission: stop Barry eating the last slice of cake. #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "time traveller",
-        "cake",
-        "sketch comedy",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Noob's tycoon made ONE coin in 3 weeks \ud83d\udc80 Roblox",
-      "hook": "Three weeks. One coin.",
-      "scene": "spawn",
-      "start_cast": [
-        "kevin",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, my tycoon finally made a coin!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "coin"
-        },
-        {
-          "who": "barry",
-          "text": "How long did that take?",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Three weeks. I'm basically a billionaire, bro.",
-          "expr": "smug",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Grandad started his bakery with one coin.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then guard it with your life, Kevin.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Kevin! Swap that coin for a limited rock?",
-          "expr": "smug",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "A limited rock? Bro, deal!",
-          "expr": "happy",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "mia",
-          "text": "Pleasure doing business, darling.",
-          "expr": "smug",
-          "action": "walk_out",
-          "hold": "coin"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, now I've got a rock AND a tycoon.",
-          "expr": "happy",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Three weeks to earn. Three seconds to lose.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        }
-      ],
-      "description": "Kevin's tycoon finally earned its first coin. It did not stay his for long. The limited rock returns. #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox tycoon",
-        "roblox noob",
-        "roblox trading",
-        "limited item",
-        "roblox funny",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Customer tries to pay for pizza with a balloon \ud83d\udc80 Roblox",
-      "hook": "Pizza for a balloon?",
-      "scene": "shop",
-      "start_cast": [
-        "mia",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "One pizza, please. I'll pay with this balloon.",
-          "expr": "happy",
-          "action": "",
-          "hold": "balloon"
-        },
-        {
-          "who": "barry",
-          "text": "The pizza is twelve pounds, madam.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "pizza"
-        },
-        {
-          "who": "mia",
-          "text": "Balloon plus a smile. Final offer.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "We don't accept smiles. Or air.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "It's a limited balloon. Only one exists.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's what you said about the rock.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "I've never paid full price. It's my whole personality.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. One pizza, one balloon.",
-          "expr": "smug",
-          "action": "",
-          "hold": "balloon"
-        },
-        {
-          "who": "mia",
-          "text": "Wait. What's that balloon worth now?",
-          "expr": "shocked",
-          "action": "",
-          "hold": "pizza"
-        },
-        {
-          "who": "barry",
-          "text": "Twelve pounds. Fancy buying it back?",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        }
-      ],
-      "description": "Waiter Barry versus a customer who has never paid full price in her life. #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "restaurant skit",
-        "waiter comedy",
-        "haggling",
-        "barrys shop"
-      ]
-    },
-    {
       "title": "Noob thinks lag is his superpower \ud83d\udc80 Roblox Obby",
       "hook": "9,000 ping. Superpower.",
       "scene": "obby",
@@ -472,9 +197,17 @@
       "youtube_id": "ItruZHjigTk",
       "format": "skit",
       "posted_at": "2026-12-12T06:14:21Z"
+    },
+    {
+      "part": 14,
+      "title": "Customer tries to pay for pizza with a balloon \ud83d\udc80 (Part 14)",
+      "hook": "Pizza for a balloon?",
+      "youtube_id": "j9QGCMcyh58",
+      "format": "skit",
+      "posted_at": "2026-12-12T17:32:34Z"
     }
   ],
-  "next_part": 14,
+  "next_part": 15,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -14310,6 +14043,197 @@
         "median 7/10 over [7, 6, 7]; score 7/10; 1.0s and 4.0s: arms clip through the other character's arm and body during the hand-off, with no visible pizza being passed, so the gesture reads as an awkward overlap.; 1.0s\u201323.7s: Kevin's head sits on the right edge of the safe area (about x 450\u2013455). Its right side is close to the like/comment button column, so the face is not comfortably clear.; 27.7s\u201331.0s: the giveaway end card cuts hard from the flat 2D skit to a 3D-rendered Barry and set. The style break feels like a bolted-on ad rather than part of the episode.; 0\u201323.7s: the 'BARRY'S SHOP' sign sits in the top UI red zone and will be partly hidden by YouTube's top bar.; 4.0s\u201323.7s: the layout is static. Both characters stand in the same spots with only bubble changes, and there is no visual gag showing the 'laggy server' (no stutter, freeze or pizza duplication effect). | to reach 9: Show an actual pizza prop being handed over, and stop the arms from intersecting the other character's body at 1.0s and 4.0s.; Shift Kevin 20\u201330px left so his whole head sits clearly inside the safe area.; Add a visual lag gag (frame stutter, rubber-banding, a duplicated pizza or a glitch effect) to sell the hook beyond the dialogue.; Lower the 'BARRY'S SHOP' sign below about y=110, or treat it purely as set dressing.; Blend the giveaway card into the episode with a transition, or use the same 2D art style for it. || score 6/10; 1.0s\u201323.7s: the 'BARRY'S SHOP' sign (y\u224845\u201395) sits entirely inside the top red UI zone, so YouTube's top bar would partly cover this on-screen sign on phones.; 1.0s: the 'PART 12' badge and the two-line title overlap the shelf products, which makes the top of the frame look cluttered and the badge hard to separate from the background.; 4.0s: Barry says 'ONE PIZZA. ENJOY.' and pushes his arm into Kevin's chest, but no pizza prop is visible. The core gag of the episode has nothing on screen.; 7.9s: the bubble only changes to '...ONE PIZZA. ENJOY.' and nothing visual shows the 'laggy server' (no rubber-banding, freeze or duplicate pizza). The hook isn't delivered visually.; 11.9s and 23.7s: Barry's arm swings far out into the left red zone at an awkward angle and looks nearly detached from the shoulder.; 15.8s: Kevin's head edges toward the right-side red zone (x\u2248455) while he is speaking.; 27.7s\u201331.0s: the giveaway end card switches abruptly from the flat 2D style to a blurred 3D render with no transition, which feels jarring and pasted on.; All dialogue frames: the camera and set stay completely static, with the same two-shot for 25s, so the layout feels flat and repetitive. | to reach 9: Move the 'BARRY'S SHOP' sign down into the safe area, or drop it during the title card so it doesn't stack with the title.; Give the PART 12 badge and title a solid backing panel, or place them above the shelves, so they don't overlap the products.; Add a visible pizza prop that glitches: teleports back, duplicates, or freezes mid-handoff. This makes the 'laggy server' hook visual.; Add lag effects such as stutter frames, a 'ping: 9999ms' overlay or rubber-banding when Kevin 'walks backwards into the door'.; Fix Barry's arm pivot so his gestures stay attached and inside the frame.; Add camera punch-ins or reaction close-ups on the punchlines (2006 server, 'older than you').; Add a transition or matching style into the giveaway end card. || score 7/10; 1.0s: The title card ('PART 12' badge and the two-line 'ONE PIZZA. VERY LAGGY SERVER.' banner) sits directly on top of the shelf bottles, which peek out between and around the boxes. The hook frame looks cluttered.; 1.0s: Kevin's extended arm crosses into Barry's shoulder area. The limb overlap reads as clipping rather than a hand-off.; 11.9s and 23.7s: Barry's left arm sticks out stiffly at an odd angle, with a pale, washed-out hand. The pose looks like a rig glitch more than a gesture.; 4.0s\u201323.7s: Kevin's head sits right against the right-side UI safe zone (right edge around x\u2248455). It is not covered, but there is no margin.; 27.7s\u201331.0s: The giveaway outro switches abruptly from the flat 2D cartoon look to a blurred 3D render. The jump in art style feels like a pasted-on ad and cheapens the ending.; Overall: The scene is one static wide shot for about 25 seconds, with no camera moves, cuts or zooms on punchlines. That makes it feel low-effort. | to reach 9: Give the opening title its own clean backing panel, or place it over an empty wall area, so no shelf props poke through between the lines.; Fix the arm poses: keep Kevin's arm from crossing into Barry's body at 1.0s, and replace Barry's stiff outstretched arm at 11.9s and 23.7s with a natural gesture.; Shift Kevin about 15\u201320px left so his head has clear margin from the right UI zone.; Add punch-in zooms or a quick shake on the lag and 'walked backwards into the door' beats so the gag lands visually.; Restyle the giveaway outro to match the 2D flat art of the skit, or add a styled transition into it, so it doesn't feel like a different video."
       ],
       "at": "2026-12-11T20:41:01Z"
+    },
+    {
+      "title": "Time traveller warns Barry about one cake slice \ud83d\udc80 Roblox",
+      "hook": "From 2046. Don't eat that.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Barry! I'm from 2046. Don't eat that cake!",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": "clock"
+        },
+        {
+          "who": "barry",
+          "text": "It's one slice. Kevin left it.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "slayer",
+          "text": "In 2046, that slice starts a war!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "A cake war.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Cake War Three. We lost all the frosting.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm afraid to ask about One and Two.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I trained forty years to stop this bite.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Hm. Delicious. Worth a war, honestly.",
+          "expr": "smug",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "slayer",
+          "text": "Wait. Nothing happened?",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. Who ate my cake? This means war.",
+          "expr": "angry",
+          "action": "walk_in",
+          "hold": ""
+        }
+      ],
+      "description": "A time traveller from 2046 has one mission: stop Barry eating the last slice of cake. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "time traveller",
+        "cake",
+        "sketch comedy",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 7/10 over [7, 6, 7]; score 7/10; 8.4s\u201316.8s: Barry holds a plain blank cream disc that doesn't read as a cake slice or a plate of cake. It looks like a missing texture, which hurts the 'that slice' joke.; 8.4s\u201312.6s: the disc floats beside Barry's hand and slightly overlaps his body, which looks like clipping.; 16.8s\u201321.0s: xX_SLAYER_Xx's head and torso are twisted so the camera sees the back or side of his head. The pose reads as a broken rig rather than a deliberate turn.; 25.2s: abrupt cut to a new set and a new character (kevin2013) with no transition. The punchline lands slightly confusingly.; 29.4s\u201333.0s: the giveaway end card takes almost 20% of the runtime and feels like a separate ad tacked on, not part of the episode. | to reach 9: Replace the blank disc with a recognizable cake slice on a plate (frosting layers, colour), attached firmly to Barry's hand without clipping into his body.; Fix SLAYER's pose at 16.8s\u201321.0s so his face or a clean 3/4 profile is visible instead of the twisted back of his head.; Add a quick transition or establishing beat (e.g. a 'MEANWHILE' card or a whip-pan) before kevin2013 appears at 25.2s.; Shorten the giveaway outro to about 2s, or add a small transition into it, so it doesn't feel bolted on. || score 6/10; 8.4s & 12.6s: the 'cake slice' is a plain, featureless cream-colored disc that doesn't read as cake. It hovers beside Barry's chest instead of being clearly held in his hand.; 16.8s: the cream disc floats in mid-air to the right of Barry while his hand is far off to the left, a detached-prop glitch.; 21.0s: the cake disappears between shots with no eating beat, so 'Delicious' lands without a visual payoff.; 8.4s\u201321.0s: xX_SLAYER_Xx holds a red clock/plate object that is never explained and reads as a stray prop.; 16.8s & 21.0s: xX_SLAYER_Xx turns fully away so his face is a black blank block, which looks a bit broken.; 29.4s\u201333.0s: the giveaway end card is a hard cut to a different set with no transition, so it feels tacked on. | to reach 9: Replace the blank disc with a recognizable cake slice (frosting layers, wedge shape) and parent it to Barry's hand so it moves with him in every shot, especially 16.8s.; Add a short beat of Barry taking a bite before 21.0s so the cake disappearing is motivated.; Either remove the clock prop from xX_SLAYER_Xx or make it clearly a time-travel device that is referenced in the dialogue.; Keep xX_SLAYER_Xx angled three-quarters toward camera so his face stays visible while Barry talks.; Add a quick transition or bridging line into the giveaway card. || score 7/10; 8.4s\u201316.8s: The 'cake slice' Barry holds reads as a flat, blank cream disc with no cake detail. It looks like a placeholder or missing texture, so the 'that slice starts a war' joke has no visible payoff.; 8.4s\u201321.0s: The prop xX_SLAYER_Xx holds looks like a red wall clock or pizza plate, not anything cake-related. The props don't clearly tell the story.; 4.2s\u201312.6s: Barry's hair shows a flat grey band on the side that reads like a texture or geometry glitch.; 16.8s\u201321.0s: xX_SLAYER_Xx is turned away with his face hidden for several seconds. The two-shot feels static and empty while Barry delivers the punchline.; 29.4s\u201333.0s: The giveaway outro is a long static hold of about 4+ seconds with little motion, and the lower bunting sits in the bottom UI zone. | to reach 9: Replace the blank disc with a clearly modeled cake slice (frosting layer, sponge, maybe a cherry) so the cake gag reads instantly.; Give Slayer an obviously cake-related or future-tech prop, or remove the clock/plate prop, so it doesn't confuse viewers.; Fix the grey band on Barry's hair model in the 4.2\u201312.6s shots.; Keep Slayer facing the camera or reacting at 16.8\u201321.0s, or cut to a closer reaction shot, so the scene has energy.; Add an eating beat (Barry taking a bite) between 16.8s and 21.0s so 'Delicious' is shown, not just said.; Shorten the giveaway outro or add motion to it, and keep the decorations above the bottom UI zone."
+      ],
+      "at": "2026-12-12T15:58:53Z"
+    },
+    {
+      "title": "Noob's tycoon made ONE coin in 3 weeks \ud83d\udc80 Roblox",
+      "hook": "Three weeks. One coin.",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, my tycoon finally made a coin!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "How long did that take?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Three weeks. I'm basically a billionaire, bro.",
+          "expr": "smug",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Grandad started his bakery with one coin.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then guard it with your life, Kevin.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Kevin! Swap that coin for a limited rock?",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "A limited rock? Bro, deal!",
+          "expr": "happy",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "Pleasure doing business, darling.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": "coin"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, now I've got a rock AND a tycoon.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Three weeks to earn. Three seconds to lose.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin's tycoon finally earned its first coin. It did not stay his for long. The limited rock returns. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox tycoon",
+        "roblox noob",
+        "roblox trading",
+        "limited item",
+        "roblox funny",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 3.8s: kevin2013's raised arm clips straight through his torso; a flat yellow slab cuts across the smiley shirt.; 11.4s: kevin2013's forearm again intersects his body as a flat paddle, and his head is tilted at an odd angle that looks like a rig glitch.; 22.9s: Barry_the_NPC's raised hand and arm cover the lower half of his face while he is the one speaking, and his hat looks deformed mid-gesture.; 1.0s: the hook stack (PART 14 badge, two title lines and Kevin's bubble) is dense and fills the whole top third; the title and bubble nearly touch, so the opening feels crowded.; 26.7s-29.9s: the giveaway end card runs over 3 seconds of a static layout with only Barry bobbing, so the pacing drags. | to reach 9: Fix the arm-pose keyframes at 3.8s and 11.4s so Kevin's arms stay outside his torso mesh. Use a proper bent-elbow point instead of a flat slab through the shirt.; Re-time Barry's gesture at 22.9s so his hand stays below chin level while he talks, keeping his face fully visible, and check his hat mesh isn't distorted.; At 1.0s, add more vertical spacing between the 'ONE COIN.' title and Kevin's speech bubble, or delay the bubble until the title animates out.; Shorten the giveaway card to about 2s or add motion to it (bouncing gifts, card pop-in) so the ending doesn't feel static. || score 7/10; 3.8s: kevin2013's right arm clips through his own torso; a flat yellow slab sticks out across his shirt, so the pose looks broken.; 11.4s: kevin2013's arm again passes through his body, with the yellow hand plate floating in front of his chest.; 22.9s: Barry_the_NPC's raised arm intersects his head and face, partly hiding his face while he speaks.; 1.0s: the coin kevin holds drifts into the right-side red zone behind his hand, and his speech bubble has no clear tail pointing to him.; 3.8s\u201322.9s: the same two-shot of the fountain is reused with almost no camera variation, so the middle of the video feels static. | to reach 9: Fix kevin2013's arm poses at 3.8s and 11.4s so the hand stays outside the torso mesh, for example by angling the arm outward or holding the coin at his side.; Re-pose Barry at 22.9s so his gesturing arm stays clear of his head and face.; Add a tail from the 1.0s speech bubble to kevin2013, and pull the coin left so it stays inside the safe area.; Add a couple of camera cuts (close-ups or reaction shots) in the 3.8\u201322.9s dialogue so the shots don't repeat. || score 7/10; 3.8s: Kevin's coin prop renders as a flat yellow bar stabbing through his chest and arm. It reads as a clipping glitch, not a coin.; 7.6s and 11.4s: The same flat yellow bar sticks out of Kevin's hand and clips into his arm. The coin from 1.0s is no longer recognizable as a coin.; 1.0s: Kevin's speech bubble has no visible tail. It floats just above his name tag, so who is speaking is less clear than in later frames.; 22.9s: Barry, the speaker, raises his arm across his lower face, partly covering his face while he talks.; 15.3s: Kevin's line 'A LIMITED ROCK?' refers to a rock, but no rock is visible in Mia's hands or anywhere in the frame. The beat is visually unsupported. | to reach 9: Fix the coin prop so it is a round gold coin held cleanly in Kevin's hand at 3.8s, 7.6s and 11.4s, with no geometry clipping through his torso or arm.; Add a tail to the 1.0s bubble pointing at Kevin.; Change Barry's gesture at 22.9s so his hand stays clear of his face.; Show the 'limited rock' prop in Mia's hand at 15.3s so the trade beat reads visually."
+      ],
+      "at": "2026-12-12T16:42:56Z"
     }
   ]
 }
