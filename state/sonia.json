@@ -1,49 +1,6 @@
 {
   "queue": [
     {
-      "series": "Historia",
-      "premise": "¿Y si Cleopatra viajara al presente?",
-      "on_screen_hook": "Cleopatra en 2026",
-      "hook": "¿Y si Cleopatra aterrizara en tu ciudad?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Le darían miedo los autos, no los leones",
-          "image_prompt": "Photorealistic vertical image of a woman in ancient Egyptian royal attire seen from behind, standing on a busy modern city crosswalk with traffic, face not visible",
-          "mood": "smirk"
-        },
-        {
-          "line": "Hablaría griego, y nadie le entendería nada",
-          "image_prompt": "Photorealistic vertical image of a woman in ancient Egyptian royal dress seen from behind in a modern coffee shop, confused onlookers blurred in background",
-          "mood": "think"
-        },
-        {
-          "line": "Y vería las pirámides... ya antiguas para ella",
-          "image_prompt": "Photorealistic vertical image of the Great Pyramid of Giza at golden sunset with a lone figure in ancient royal robes gazing at it from a distance",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Lo curioso es que Cleopatra vivió más cerca de nosotros que de la Gran Pirámide.",
-      "fact_mood": "mindblown",
-      "ending": "¿Y si Einstein viniera? Parte 2 mañana.",
-      "ending_style": "E2",
-      "title": "¿Y si Cleopatra viajara al presente?",
-      "description": "Cleopatra perdida entre autos y cafeterías, hablando griego. Y lo más loco: vivió más cerca de nuestra época que de la construcción de la Gran Pirámide.",
-      "tags": [
-        "cleopatra",
-        "antiguo egipto",
-        "piramides",
-        "historia",
-        "viaje en el tiempo",
-        "y si",
-        "gran piramide",
-        "datos historicos"
-      ],
-      "takes": {
-        "c": 1
-      }
-    },
-    {
       "series": "Cotidiano",
       "premise": "¿Y si el café desapareciera del mundo?",
       "on_screen_hook": "Un mundo sin café",
@@ -142,7 +99,8 @@
     "¿Y si un día durara más que un año?",
     "¿Y si las hormigas fueran del tamaño de un perro?",
     "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
-    "¿Y si tu celular viajara a 1969?"
+    "¿Y si tu celular viajara a 1969?",
+    "¿Y si Cleopatra viajara al presente?"
   ],
   "posted": [
     {
@@ -519,6 +477,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-13T07:38:44Z"
+    },
+    {
+      "video_id": "eWn2obRXLhw",
+      "episode": 18,
+      "title": "¿Y si Cleopatra viajara al presente?",
+      "premise": "¿Y si Cleopatra viajara al presente?",
+      "series": "Historia",
+      "hook_style": "H1",
+      "ending_style": "E2",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 22.7,
+      "moods": [
+        "hook",
+        "scene",
+        "host",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-13T20:55:14Z"
     }
   ],
   "skipped": [
