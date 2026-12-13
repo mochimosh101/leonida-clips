@@ -1,1286 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612130513-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, you float to school. Kevin's balloon won't 🎈",
-   "description": "Everyone in Town 41 floats to school by balloon. Kevin's faded red balloon, the last thing his grandma left him, barely lifts him two inches. Fail the Sky Trial tomorrow and he stays grounded forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "balloon",
-    "underdog",
-    "kevin",
-    "barry",
-    "sky islands",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, everyone floats to school by balloon. Except Kevin.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "jump",
-      "wave"
-     ],
-     "holds": [
-      "balloon",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every kid in Town 41 drifts over the rooftops. Kevin walks.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "spin",
-      "dance"
-     ],
-     "holds": [
-      "balloon",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey noob, the sidewalk misses you!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My balloon works fine. It's just shy.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, it's lifting you two inches.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "jump"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A pigeon landed on it. It sank.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "facepalm"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But tomorrow is the Sky Trial.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod",
-      "look_phone"
-     ],
-     "holds": [
-      "balloon",
-      "",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Float to the sky islands, or stay grounded forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "balloon",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grounded kids sweep the streets. Bring a broom, Kevin.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked at the faded red balloon.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma tied this to my wrist. Right before she left.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out"
-     ],
-     "holds": [
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin ran straight to Barry's shop.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "door_slam",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ah. Grandma's balloon. Haven't seen that in years.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Can you fix it? Please? I'll pay anything!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "coin"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Helium, one coin. Won't help, mind you.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "jump"
-     ],
-     "holds": [
-      "coin",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin pumped it full. It swelled like a beach ball.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "smoke",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It launched him straight into the ceiling fan.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "spin"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Told you. Mind the stock on your way down.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night, Kevin found a note tucked in the string.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "Never fly alone, kid. Love, Grandma.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But everyone flies alone. That's the whole test.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "balloon"
-     ],
-     "fx": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Trial day. Every kid stepped off the edge and rose.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "See you never, ground boy!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin took a breath and stepped off too.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "point"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His balloon gave one sad squeak. Kevin dropped like a rock.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612130513-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, you float to school. Kevin's balloon won't 🎈 (Part 2)",
-   "description": "Kevin's balloon fails at the Sky Trial, but when Slayer loses his own balloon mid-air, Kevin jumps after him and discovers what Grandma's balloon was really built for.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "balloon",
-    "underdog",
-    "kevin",
-    "barry",
-    "sky islands",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "One sinking balloon. One trial. Zero second chances.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Got you! Why is your balloon allergic to air?",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "obby_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It hates me. It only ever liked Grandma.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "nod"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But high above them, Slayer was showing off.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "think"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch this! Triple backflip, no hands!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "point"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His string slipped right off his wrist.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "thunder",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No no no! Somebody help me!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "shake",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every kid floated higher. Nobody looked down.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "shake"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, your balloon can't even lift you!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then I guess I'll fall with him.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin jumped off the island after Slayer.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "fall"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "spotlight",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He caught Slayer's hand in midair.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Never fly alone. Right, Grandma?",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The faded balloon glowed bright red and shot upward, carrying both.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "spin"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "sparkle",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Wait. Your junk balloon is flying!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "jump"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It was never broken. It was built for two.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They hit the highest island first. The whole town cheered.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "dance"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "explosion",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One week later, Slayer still floats to school with Kevin.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "facepalm"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "This does not mean we are friends.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You're literally holding my hand, Slayer.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "balloon",
-      ""
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin floated into Barry's shop to say thanks.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your grandmother bought that balloon here, you know.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Really? Did she say anything?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "balloon"
-     ],
-     "fx": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Funny thing. She bought two. One's still out there.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -44306,6 +43025,1288 @@
     }
    ],
    "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 30.8s: the 'MIA' label and 'RECIPE?' caption sit on top of Kevin's bowed face, hiding his mouth and lower face.; 15.4s: the 'MIA' name tag is jammed right under Mia's chin and very close to Kevin's face, so the caption cluster feels crowded against both faces.; 1.0s: the characters are tiny, crammed into the lower-left, and partly covered by the 'PART 1 / TOWN,' caption. A white circular blob (a hand or prop) sits right beside the caption and reads like a glitch.; 23.1s / 30.8s / 38.4s: in the house scenes the top 55% of the frame is empty flat wall. The characters are pushed to the bottom, so the layout looks empty and amateur.; 38.4s: Mia stands alone at the far left with the caption across her torso and a large empty area to her right. The framing is unbalanced. | to reach 9: Move the captions (or reframe the camera) so no caption or name tag ever overlaps a face, especially Kevin's at 30.8s. Either place captions in a fixed band below the characters' heads or raise the camera.; Frame the house scenes closer (medium shots with the characters filling the frame) so the empty wall above them is gone, and center a lone speaker like Mia at 38.4s.; At 1.0s, push the camera in on the characters, keep the caption clear of their bodies, and remove or fix the stray white circular object.; Keep a consistent gap between the speaker label and the speaker's face at 15.4s so it never crowds the chin.\nscore 6/10; 30.8s: the 'RECIPE?' caption an"
+  },
+  {
+   "story": "202612130513-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, you float to school. Kevin's balloon won't 🎈",
+   "description": "Everyone in Town 41 floats to school by balloon. Kevin's faded red balloon, the last thing his grandma left him, barely lifts him two inches. Fail the Sky Trial tomorrow and he stays grounded forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "balloon",
+    "underdog",
+    "kevin",
+    "barry",
+    "sky islands",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, everyone floats to school by balloon. Except Kevin.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "jump",
+      "wave"
+     ],
+     "holds": [
+      "balloon",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every kid in Town 41 drifts over the rooftops. Kevin walks.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "spin",
+      "dance"
+     ],
+     "holds": [
+      "balloon",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey noob, the sidewalk misses you!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My balloon works fine. It's just shy.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, it's lifting you two inches.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A pigeon landed on it. It sank.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "facepalm"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tomorrow is the Sky Trial.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod",
+      "look_phone"
+     ],
+     "holds": [
+      "balloon",
+      "",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Float to the sky islands, or stay grounded forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "balloon",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grounded kids sweep the streets. Bring a broom, Kevin.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at the faded red balloon.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma tied this to my wrist. Right before she left.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran straight to Barry's shop.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "door_slam",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah. Grandma's balloon. Haven't seen that in years.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Can you fix it? Please? I'll pay anything!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "coin"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Helium, one coin. Won't help, mind you.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "jump"
+     ],
+     "holds": [
+      "coin",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin pumped it full. It swelled like a beach ball.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "smoke",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It launched him straight into the ceiling fan.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "spin"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Told you. Mind the stock on your way down.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Kevin found a note tucked in the string.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Never fly alone, kid. Love, Grandma.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But everyone flies alone. That's the whole test.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "balloon"
+     ],
+     "fx": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Trial day. Every kid stepped off the edge and rose.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "See you never, ground boy!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin took a breath and stepped off too.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His balloon gave one sad squeak. Kevin dropped like a rock.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 66.3s: the 'BALLOON' caption sits directly on Kevin's shirt smiley. The smiley's edge pokes out right after the word and reads like 'BALLOON9', so the caption looks glitched.; 66.3s: Kevin's head sits at the far right, and the right part of his face reaches into the right-side red UI area (like/comment buttons).; 56.8s: Kevin is shot from an odd back/top angle with his face hidden while the 'KEVIN' speaker label is shown. The 'KEVIN BUT' caption sits on his body and the upper frame is a big empty wall, so the shot looks awkward and empty.; 9.5s: the 'SLAYER' label overlaps the red triangle logo on Slayer's hoodie, which cuts contrast and makes the label harder to read.; 37.9s / 47.3s: captions sit over Kevin's torso, a busy background that makes them less crisp (minor). | to reach 9: At 66.3s, frame both characters inside the safe zone: move Kevin left so his whole face sits left of x≈450.; At 66.3s, add a stronger caption backing or stroke, or move the caption off the smiley shirt, so 'BALLOON' doesn't merge with the shirt graphic.; At 56.8s, use a front or three-quarter angle with Kevin's face visible while he speaks, and frame him larger to remove the empty wall space.; Give the speaker-name labels a solid backing pill so they stay readable over busy clothing, e.g. the Slayer hoodie at 9.5s.\nscore 6/10; 56.8s: Kevin is shown from behind or turned away with his face hidden, and the 'KEVIN / BUT' caption sits on his head and shoul"
+  },
+  {
+   "story": "202612130513-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, you float to school. Kevin's balloon won't 🎈 (Part 2)",
+   "description": "Kevin's balloon fails at the Sky Trial, but when Slayer loses his own balloon mid-air, Kevin jumps after him and discovers what Grandma's balloon was really built for.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "balloon",
+    "underdog",
+    "kevin",
+    "barry",
+    "sky islands",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "One sinking balloon. One trial. Zero second chances.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Got you! Why is your balloon allergic to air?",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "obby_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It hates me. It only ever liked Grandma.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "nod"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But high above them, Slayer was showing off.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "think"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch this! Triple backflip, no hands!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "point"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His string slipped right off his wrist.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "thunder",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No no no! Somebody help me!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "shake",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every kid floated higher. Nobody looked down.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "shake"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, your balloon can't even lift you!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then I guess I'll fall with him.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin jumped off the island after Slayer.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "fall"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "spotlight",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He caught Slayer's hand in midair.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Never fly alone. Right, Grandma?",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The faded balloon glowed bright red and shot upward, carrying both.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "spin"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "sparkle",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Wait. Your junk balloon is flying!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It was never broken. It was built for two.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They hit the highest island first. The whole town cheered.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "explosion",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One week later, Slayer still floats to school with Kevin.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "facepalm"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "This does not mean we are friends.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You're literally holding my hand, Slayer.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "balloon",
+      ""
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin floated into Barry's shop to say thanks.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your grandmother bought that balloon here, you know.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Really? Did she say anything?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "balloon"
+     ],
+     "fx": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Funny thing. She bought two. One's still out there.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 66.3s: the 'BALLOON' caption sits directly on Kevin's shirt smiley. The smiley's edge pokes out right after the word and reads like 'BALLOON9', so the caption looks glitched.; 66.3s: Kevin's head sits at the far right, and the right part of his face reaches into the right-side red UI area (like/comment buttons).; 56.8s: Kevin is shot from an odd back/top angle with his face hidden while the 'KEVIN' speaker label is shown. The 'KEVIN BUT' caption sits on his body and the upper frame is a big empty wall, so the shot looks awkward and empty.; 9.5s: the 'SLAYER' label overlaps the red triangle logo on Slayer's hoodie, which cuts contrast and makes the label harder to read.; 37.9s / 47.3s: captions sit over Kevin's torso, a busy background that makes them less crisp (minor). | to reach 9: At 66.3s, frame both characters inside the safe zone: move Kevin left so his whole face sits left of x≈450.; At 66.3s, add a stronger caption backing or stroke, or move the caption off the smiley shirt, so 'BALLOON' doesn't merge with the shirt graphic.; At 56.8s, use a front or three-quarter angle with Kevin's face visible while he speaks, and frame him larger to remove the empty wall space.; Give the speaker-name labels a solid backing pill so they stay readable over busy clothing, e.g. the Slayer hoodie at 9.5s.\nscore 6/10; 56.8s: Kevin is shown from behind or turned away with his face hidden, and the 'KEVIN / BUT' caption sits on his head and shoul"
   }
  ],
  "posted": [
