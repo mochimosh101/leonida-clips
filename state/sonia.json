@@ -38,47 +38,10 @@
         "y si",
         "gran piramide",
         "datos historicos"
-      ]
-    },
-    {
-      "series": "Tecnología",
-      "premise": "¿Y si tu celular viajara a 1969?",
-      "on_screen_hook": "Tu celular en 1969",
-      "hook": "Tu celular en 1969 sería una supercomputadora.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Los científicos pensarían que es tecnología alienígena",
-          "image_prompt": "Photorealistic vertical image of a 1960s laboratory with scientists in white coats seen from behind gathered around a small object on a table, vintage film look",
-          "mood": "shock"
-        },
-        {
-          "line": "Una sola selfie llenaría una computadora entera",
-          "image_prompt": "Photorealistic vertical image of a huge 1960s room-sized computer with tape reels and blinking panels, retro color film aesthetic, no people",
-          "mood": "mindblown"
-        },
-        {
-          "line": "Podrías guiar a la NASA hasta la Luna",
-          "image_prompt": "Photorealistic vertical image of a Saturn V style rocket launching at dawn, massive plume of smoke and fire, vintage cinematic look",
-          "mood": "smirk"
-        }
       ],
-      "fact": "Dato real: tu celular supera por mucho a la computadora que llevó al Apolo 11.",
-      "fact_mood": "think",
-      "ending": "¿Qué app les mostrarías primero? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si tu celular viajara a 1969?",
-      "description": "Un smartphone en 1969 parecería tecnología alienígena. Tu celular es muchísimo más potente que la computadora que llevó humanos a la Luna.",
-      "tags": [
-        "apolo 11",
-        "celular",
-        "tecnologia",
-        "nasa",
-        "llegada a la luna",
-        "y si",
-        "computadoras antiguas",
-        "viaje en el tiempo"
-      ]
+      "takes": {
+        "c": 1
+      }
     },
     {
       "series": "Cotidiano",
@@ -178,7 +141,8 @@
     "¿Y si los humanos tuviéramos cola?",
     "¿Y si un día durara más que un año?",
     "¿Y si las hormigas fueran del tamaño de un perro?",
-    "¿Y si cavaras un túnel hasta el otro lado de la Tierra?"
+    "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
+    "¿Y si tu celular viajara a 1969?"
   ],
   "posted": [
     {
@@ -532,6 +496,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-12T20:45:19Z"
+    },
+    {
+      "video_id": "x6WcuutRF9o",
+      "episode": 17,
+      "title": "¿Y si tu celular viajara a 1969?",
+      "premise": "¿Y si tu celular viajara a 1969?",
+      "series": "Tecnología",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 22.9,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-13T07:38:44Z"
     }
   ],
   "skipped": [
