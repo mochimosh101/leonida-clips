@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si durmiéramos con medio cerebro como los delfines?",
-      "on_screen_hook": "Dormir con medio cerebro",
-      "hook": "Crees que dormir es apagarse. Los delfines no.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Dormirías con un ojo abierto, literalmente",
-          "image_prompt": "Photorealistic vertical image of a dolphin resting near the calm ocean surface at dusk, one eye visible and open, soft blue light",
-          "mood": "listen"
-        },
-        {
-          "line": "Medio cerebro sueña; la otra mitad lava platos",
-          "image_prompt": "Photorealistic vertical image of a cozy kitchen at night with a sink full of soapy dishes and a person in pajamas seen from behind, warm lamp light",
-          "mood": "smirk"
-        },
-        {
-          "line": "Y jamás perderías un domingo entero durmiendo",
-          "image_prompt": "Photorealistic vertical image of a bright sunny Sunday morning bedroom with an empty neatly made bed and open window, cheerful light",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: los delfines duermen apagando solo una mitad del cerebro a la vez.",
-      "fact_mood": "mindblown",
-      "ending": "¿Qué harías con tu mitad despierta?",
-      "ending_style": "E1",
-      "title": "¿Y si durmieras con medio cerebro?",
-      "description": "Dormir con un ojo abierto y la mitad del cerebro trabajando. Suena a ciencia ficción, pero los delfines lo hacen todas las noches.",
-      "tags": [
-        "delfines",
-        "sueño",
-        "medio cerebro",
-        "cuerpo humano",
-        "dormir",
-        "y si",
-        "cerebro",
-        "curiosidades animales"
-      ]
-    },
-    {
       "series": "Espacio",
       "premise": "¿Y si la Tierra tuviera dos soles?",
       "on_screen_hook": "¿Y si tuviéramos dos soles?",
@@ -381,7 +341,8 @@
     "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
     "¿Y si tu celular viajara a 1969?",
     "¿Y si Cleopatra viajara al presente?",
-    "¿Y si el café desapareciera del mundo?"
+    "¿Y si el café desapareciera del mundo?",
+    "¿Y si durmiéramos con medio cerebro como los delfines?"
   ],
   "posted": [
     {
@@ -804,6 +765,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-14T08:01:57Z"
+    },
+    {
+      "video_id": "7zDIWpztavw",
+      "episode": 20,
+      "title": "¿Y si durmieras con medio cerebro?",
+      "premise": "¿Y si durmiéramos con medio cerebro como los delfines?",
+      "series": "Cuerpo humano",
+      "hook_style": "H3",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.0,
+      "moods": [
+        "hook",
+        "scene",
+        "host",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-14T15:45:05Z"
     }
   ],
   "skipped": [
