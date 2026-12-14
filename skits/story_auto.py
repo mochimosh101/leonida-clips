@@ -321,6 +321,8 @@ def to_beats(ep) -> list[dict]:
             c = dict(x=x, z=z, expr=expr, arms=0, turn=turn)
             acts = list(b.get("actions") or [])
             act = acts[k] if k < len(acts) else (b["action"] if k == 0 else "")
+            if act == "walk_in" and any(x.get("action") == "walk_in" for x in cast.values()):
+                act = "wave"   # two walking in from the same side overlap at the frame edge: the second is already there
             if act == "nod":
                 c.update(nod=12, nod_at=1.0)
             elif act:

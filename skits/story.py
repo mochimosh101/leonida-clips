@@ -248,12 +248,13 @@ def _shot(s, u, bi=0):
             fw, fl, cx = s["alt"]
         return dict(wide, fw=fw, fl=fl, cx=cx, yaw=0)
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
-        return dict(wide, yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
-    cu = lambda c, yaw: dict(fw=5.0, fl=1.08, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+        return dict(wide, fl=min(fl, 0.97), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
+    # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
+    cu = lambda c, yaw: dict(fw=5.0, fl=0.97, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
         # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
-        menu += [dict(wide, fw=fw * (1.0 if len(ids) > 1 else 0.85), yaw=(-6 * side if len(ids) == 2 else 0), lift=-1.3)]
+        menu += [dict(wide, fw=fw * (1.06 if len(ids) > 1 else 0.85), yaw=(-6 * side if len(ids) == 2 else 0), lift=-0.6)]
     else:
         menu += [cu(lead, 22 * side)]
         if others:
