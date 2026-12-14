@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cotidiano",
-      "premise": "¿Y si el café desapareciera del mundo?",
-      "on_screen_hook": "Un mundo sin café",
-      "hook": "Mañana desaparece el café. Prepárate.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Las oficinas, llenas de zombis bostezando",
-          "image_prompt": "Photorealistic vertical image of a sleepy open office in the morning, workers seen from behind slumped over desks, gray light, humorous mood",
-          "mood": "smirk"
-        },
-        {
-          "line": "Tu cafetería favorita vendería solo té",
-          "image_prompt": "Photorealistic vertical image of a cozy cafe counter filled with teapots and tea cups, no coffee machines, warm light, no people",
-          "mood": "yikes"
-        },
-        {
-          "line": "Y millones de agricultores cambiarían de cultivo",
-          "image_prompt": "Photorealistic vertical image of lush green coffee plantation hills in Latin America at sunrise with mist, empty rows of plants",
-          "mood": "think"
-        }
-      ],
-      "fact": "Dato real: el grano de café es la semilla de una fruta roja.",
-      "fact_mood": "mindblown",
-      "ending": "Tómate uno hoy, por si acaso.",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si el café desapareciera?",
-      "description": "Oficinas zombis, cafeterías de té y campos enteros que cambiarían. Y el grano que tanto amamos en realidad es la semilla de una fruta.",
-      "tags": [
-        "cafe",
-        "mundo sin cafe",
-        "cereza de cafe",
-        "cotidiano",
-        "cafeina",
-        "y si",
-        "curiosidades",
-        "cultivo de cafe"
-      ]
-    },
-    {
       "series": "Cuerpo humano",
       "premise": "¿Y si durmiéramos con medio cerebro como los delfines?",
       "on_screen_hook": "Dormir con medio cerebro",
@@ -420,7 +380,8 @@
     "¿Y si las hormigas fueran del tamaño de un perro?",
     "¿Y si cavaras un túnel hasta el otro lado de la Tierra?",
     "¿Y si tu celular viajara a 1969?",
-    "¿Y si Cleopatra viajara al presente?"
+    "¿Y si Cleopatra viajara al presente?",
+    "¿Y si el café desapareciera del mundo?"
   ],
   "posted": [
     {
@@ -820,6 +781,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-13T20:55:14Z"
+    },
+    {
+      "video_id": "c8BNwgX8RfE",
+      "episode": 19,
+      "title": "¿Qué pasaría si el café desapareciera?",
+      "premise": "¿Y si el café desapareciera del mundo?",
+      "series": "Cotidiano",
+      "hook_style": "H4",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 19.2,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-14T08:01:57Z"
     }
   ],
   "skipped": [
