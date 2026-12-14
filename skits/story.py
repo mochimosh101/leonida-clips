@@ -241,7 +241,8 @@ def _shot(s, u, bi=0):
     others = [c for c in ids if c != lead]
     act = cast[lead].get("action", "")
     side = (1 if cast[lead]["x"] < cx else -1) if len(ids) > 1 else (1 if bi % 2 else -1)
-    wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-12 if bi % 2 else 12) if len(ids) > 1 else 0, lift=0.0, roll=0.0)
+    # a crowd stays straight-on (an angle put Slayer in front of Kevin, preview 2026-12-14 at 34.1 s); a pair swings a little
+    wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
     if s.get("alt"):
         if si % 2 == 1:
             fw, fl, cx = s["alt"]
@@ -251,7 +252,8 @@ def _shot(s, u, bi=0):
     cu = lambda c, yaw: dict(fw=5.0, fl=1.08, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
-        menu += [dict(wide, fw=fw * 0.82, cx=cast[lead]["x"] * 0.5 + cx * 0.5, yaw=-18 * side, lift=-1.6)]
+        # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
+        menu += [dict(wide, fw=fw * (1.0 if len(ids) > 1 else 0.85), yaw=(-6 * side if len(ids) == 2 else 0), lift=-1.3)]
     else:
         menu += [cu(lead, 22 * side)]
         if others:

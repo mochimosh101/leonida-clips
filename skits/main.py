@@ -487,9 +487,9 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                 toward = (1 if xs[others[0]] > xs[pair[0]] else -1) if others else (1 if k % 2 else -1)
                 cam_ang = (20 * toward, -0.3, 0.0)
             elif (nxt or {}).get("action") in ("jump", "fall", "spin", "dance", "shake"):
-                cam_ang = (14 if k % 2 else -14, -1.5, 0.0)
+                cam_ang = (6 if k % 2 else -6, -1.3, 0.0)
             else:
-                cam_ang = (12 if k % 2 else -12, 0.0, 0.0)
+                cam_ang = ((8 if k % 2 else -8) if len(pair) == 2 else 0.0, 0.0, 0.0)
         else:
             cam_x = cam_x + (want_x - cam_x) * 0.14
             cam_w = cam_w + (want_w - cam_w) * 0.14
