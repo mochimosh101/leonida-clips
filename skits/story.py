@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 WORLDS = {"spawn": "town", "obby": "sky", "bedroom": "bedroom", "classroom": "classroom", "home": "home",
           "forest": "forest", "castle": "castle"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
-ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
+ESTABLISH = 0.9              # seconds of fly-in over the world at the start of a story
 EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
@@ -248,9 +248,9 @@ def _shot(s, u, bi=0):
             fw, fl, cx = s["alt"]
         return dict(wide, fw=fw, fl=fl, cx=cx, yaw=0)
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
-        return dict(wide, fl=min(fl, 0.97), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
+        return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
     # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
-    cu = lambda c, yaw: dict(fw=5.0, fl=0.97, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+    cu = lambda c, yaw: dict(fw=5.4, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
         # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
@@ -282,9 +282,7 @@ def states(beats, total):
         fw, fl, cx = shot["fw"], shot["fl"], shot["cx"]
         fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
         # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
-        whip = 0.0
-        if bi and beats[bi - 1]["scene"] != s["scene"] and u < 0.2:
-            whip = (1 - u / 0.2) ** 2 * (3.5 if bi % 2 else -3.5)
+        whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
         # zoom punch + a little shake on the emphasised word
         k = max([math.exp(-(t - h) / 0.12) for h in hits if 0 <= t - h < 0.45] or [0.0])
         fw *= 1 - 0.07 * k
