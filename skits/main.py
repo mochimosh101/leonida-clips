@@ -96,7 +96,9 @@ Comedy rules:
   (lighthouses, Elias, "little did they know", a moral at the end, everyone learning a lesson).
 - Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
-  walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage.
+  walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage. Mochi
+  (2026-12-14): skits felt like "not much going on", so give at least every other line a physical action, and make
+  each heighten something the viewer SEES happen (a fall, a spin, a prop shoved at the camera), not only hears.
 - SHOW THE SUBJECT (Mochi 2026-12-08: "they don't even show the subject like a cake or photo"). If the joke is
   about an object, someone HOLDS it on screen from their first line about it: set "hold" on that line. Props:
   phone, egg, clock, sword, book, cup, key, coin, letter, gift, flashlight, trophy, wand, map, ball, pizza, cake, cake_slice (a plate with one slice left, for a half-eaten cake), photo, burger, balloon, camera, money. Pick the episode's object from this list (write the cake joke, not a vase joke), and
@@ -440,6 +442,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
     cam_x, cam_w = None, None
+    cam_ang = (0.0, 0.0, 0.0)
     was_close = False
     pair, last_pair = [], []
     n = int(total * FPS)
@@ -476,6 +479,17 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         # pan between pairs left a half-cut Barry at the frame edge (cake preview, 14.5 s)
         if fi == 0 or close != was_close or set(pair) != set(last_pair):
             cam_x, cam_w, cam_fl = want_x, want_w, want_fl
+            # a new angle on every cut (Mochi 2026-12-14: "not much going on"): 3/4 close-ups turned toward the
+            # listener, two-shots that swing side to side, and a low angle when someone does something big
+            k = (nxt or {}).get("idx", fi)
+            if close:
+                others = [c for c in xs if c != pair[0]]
+                toward = (1 if xs[others[0]] > xs[pair[0]] else -1) if others else (1 if k % 2 else -1)
+                cam_ang = (20 * toward, -0.3, 0.0)
+            elif (nxt or {}).get("action") in ("jump", "fall", "spin", "dance", "shake"):
+                cam_ang = (14 if k % 2 else -14, -1.5, 0.0)
+            else:
+                cam_ang = (12 if k % 2 else -12, 0.0, 0.0)
         else:
             cam_x = cam_x + (want_x - cam_x) * 0.14
             cam_w = cam_w + (want_w - cam_w) * 0.14
@@ -555,6 +569,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         _w = {"world": _WORLDS[ep["scene"]]} if ep["scene"] in _WORLDS else {}
         states.append(dict(scene=ep["scene"], hide_sign=True, **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),
                            cam_x_st=round(cam_st + 0.04 * np.sin(tt * 0.7), 3),
+                           cam_yaw=round(cam_ang[0] + 2.0 * np.sin(tt * 0.5), 2), cam_lift=cam_ang[1],
                            sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
     jl = os.path.join(work, "states.jsonl")

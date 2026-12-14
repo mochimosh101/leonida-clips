@@ -873,6 +873,21 @@ window.renderFrame = function (st) {
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const pitch = Math.atan2(camY, dist) - (floorFrac - 0.5) * vfov;
   camera.rotation.set(-pitch, 0, 0);
+  // angled shots (Mochi 2026-12-14: "not much scenes and not much going on"): orbit the camera around the point
+  // it aims at on the stage plane, so a shot can be a 3/4 view, a low hero angle or a dutch tilt instead of
+  // always the same straight-on view. cam_yaw / cam_roll in degrees, cam_lift in studs (negative = low angle).
+  if (!st.cam_pos && (st.cam_yaw || st.cam_lift || st.cam_roll)) {
+    camera.updateMatrixWorld();
+    const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+    const aim = camera.position.clone().addScaledVector(dir, camera.position.z / -dir.z);
+    const rel = camera.position.clone().sub(aim);
+    rel.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(st.cam_yaw || 0));
+    if (st.cam_lift) rel.y = Math.max(0.35 - aim.y, rel.y + st.cam_lift);
+    camera.position.copy(aim).add(rel);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(aim);
+    if (st.cam_roll) camera.rotateZ(THREE.MathUtils.degToRad(st.cam_roll));
+  }
   if (st.cam_pos && st.cam_look) {          // free camera for establishing shots and fly-overs
     camera.position.set(...st.cam_pos);
     camera.lookAt(...st.cam_look);

@@ -114,12 +114,15 @@ FORMAT
   home_two [main, other] (living room and kitchen), forest_solo [one], forest_two [main, other] (campsite),
   castle_two [main, other], castle_crowd [main, left, right] (castle courtyard), obby_two [main, other] (floating
   sky islands), market_two [main, other]. Tell it in SCENES like a real
-  film: stay in one place for a run of 3 to 6 beats, then move on for a reason the viewer sees (someone walk_out,
-  then walk_in at the next place). Use 3 or 4 places per part; never hop back and forth between places beat by beat.
+  film: stay in one place for a run of 2 to 4 beats, then move on for a reason the viewer sees (someone walk_out
+  or run, then walk_in at the next place). Use 4 to 6 places per part (Mochi 2026-12-14: "not much scenes and not
+  much going on, people will swipe"); never hop back and forth between places beat by beat.
   Vary the setup inside a scene instead (forest_two -> forest_solo on the speaker -> forest_two). Barry's shop shots
   are his cutaways: use them only when Barry is really in the scene. Close-ups for reactions, dialogue and the twist.
   night=true for dark or scary stretches. Mark the single biggest reveal per part with twist=true.
-- MOVEMENT AND OBJECTS. Nobody just stands there: give most beats an action for each character (actions list, in
+- MOVEMENT AND OBJECTS. Nobody just stands there: EVERY beat gives the main character an action and most beats give
+  one to everyone else too, and something physical happens at least every other beat: a chase (run), a fall, a
+  jump, a scare, an object shown to camera, a door slam, an explosion (actions list, in
   the same order as chars): jump, fall, dance, wave, facepalm, spin, cheer, cry, run, point, show (holds the prop up
   to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
@@ -140,7 +143,7 @@ FORMAT
   HEARS it: flicker (lights flicker), blackout (lights go out), thunder (flash + rumble), rain, shake (ground/screen
   shakes), door_slam, phone_ring, alarm (red flashing), glitch (the world glitches), smoke, sparkle (magic), explosion,
   spotlight (everything dark but the hero). If the narrator says "the lights started flickering", that beat MUST have
-  fx "flicker". Use fx on about a third of the beats, always on the hook, the turn and the twist. Never describe an
+  fx "flicker". Use fx on about half of the beats, always on the hook, the turn and the twist. Never describe an
   event the video can't show without tagging it.
 """
 
