@@ -114,7 +114,8 @@ def write_batch(cfg: dict, done: list[str], n: int) -> list[Episode]:
               f"{'; '.join(done[-80:]) or 'ninguna'}.\n"
               "Buenas premisas: cosas que todos se han preguntado o que dan un giro inesperado "
               "(¿Y si dejaras de dormir? ¿Y si la Tierra girara al revés? ¿Y si los humanos tuviéramos cola?). "
-              "Las image_prompt en inglés, fotorrealistas, sin texto ni letras en la imagen.")
+              "Las image_prompt en inglés, fotorrealistas, sin texto ni letras en la imagen."
+              + (f"\nLo que mejor funciona según las vistas: {cfg['writer_hint']}" if cfg.get("writer_hint") else ""))
     resp = client.messages.parse(
         model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"},
         system=SYSTEM, messages=[{"role": "user", "content": prompt}], output_format=Batch,
