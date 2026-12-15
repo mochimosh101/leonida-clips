@@ -23,7 +23,7 @@ FPS = 30
 WORLDS = {"spawn": "town", "obby": "sky", "bedroom": "bedroom", "classroom": "classroom", "home": "home",
           "forest": "forest", "castle": "castle"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
 ESTABLISH = 0.9              # seconds of fly-in over the world at the start of a story
-EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
+EXTRAS = 5                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06

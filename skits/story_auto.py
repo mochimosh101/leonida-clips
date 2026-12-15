@@ -30,7 +30,7 @@ SETUPS = {
     "street_solo": dict(scene="spawn", cam=(8.2, 0.90, -8.3), push=0.6, slots=[(-8.3, 0.0, 0)]),
     "street_two": dict(scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5, slots=[(-7.1, 0.0, -12), (-10.0, -1.6, 20)]),
     "street_crowd": dict(scene="spawn", cam=(10.0, 0.86, -8.3), push=0.6,
-                         slots=[(-8.3, 0.2, 0), (-10.7, -2.2, 26), (-6.0, -2.2, -26)]),
+                         slots=[(-8.3, 0.2, 0), (-11.2, -2.2, 26), (-5.4, -2.2, -26)]),
     "obby_two": dict(scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6), slots=[(1.8, 0.0, -14), (-1.8, 0.0, 18)]),
     "market_two": dict(scene="trade", cam=(9.4, 0.86, 0.0), slots=[(1.9, 0.0, -18), (-1.9, 0.0, 18)]),
     # more places (Mochi 2026-12-07: "we're reusing too many scenes")
@@ -38,13 +38,13 @@ SETUPS = {
     "bedroom_two": dict(scene="bedroom", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "classroom_two": dict(scene="classroom", cam=(9.8, 0.86, 1.0), push=0.4, slots=[(2.9, 0.0, -14), (-0.9, 0.0, 16)]),
     "classroom_crowd": dict(scene="classroom", cam=(11.0, 0.86, 1.0), push=0.5,
-                            slots=[(1.0, 0.2, 0), (-1.6, -2.0, 22), (3.6, -2.0, -22)]),
+                            slots=[(1.0, 0.2, 0), (-2.0, -2.0, 22), (4.0, -2.0, -22)]),
     "home_two": dict(scene="home", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "forest_solo": dict(scene="forest", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
     "forest_two": dict(scene="forest", cam=(9.6, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "castle_two": dict(scene="castle", cam=(9.8, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "castle_crowd": dict(scene="castle", cam=(11.0, 0.86, 0.0), push=0.5,
-                         slots=[(0.0, 0.2, 0), (-2.6, -2.0, 22), (2.6, -2.0, -22)]),
+                         slots=[(0.0, 0.2, 0), (-3.0, -2.0, 22), (3.0, -2.0, -22)]),
 }
 CAST = ["barry", "kevin", "mia", "slayer"] + [f"townie{i}" for i in range(1, 9)]   # townies: silent one-shot townsfolk
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]

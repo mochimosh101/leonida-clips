@@ -763,8 +763,8 @@ const PROP_MAKERS = {
       const gr = c.createLinearGradient(0, 0, 0, n); gr.addColorStop(0, "#58b8ff"); gr.addColorStop(1, "#b36bff"); c.fillStyle = gr; c.fillRect(0, 0, n, n);
       c.fillStyle = "#fff"; for (let i = 0; i < 4; i++) c.fillRect(30, 40 + i * 52, n - 60, 30); }) }));
     scr.position.z = 0.07; g.add(scr); return g; },
-  egg: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), plastic([250, 238, 214])); m.scale.set(1, 1.3, 1); m.castShadow = true;
-    const g = new THREE.Group(); g.add(m); for (const [x, y] of [[0.3, 0.2], [-0.25, -0.15], [0.05, 0.45]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), plastic([120, 190, 110])); sp.position.set(x, y, 0.48); g.add(sp); } return g; },
+  egg: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), plastic([250, 238, 214])); m.scale.set(1, 1.3, 1); m.castShadow = true;
+    const g = new THREE.Group(); g.add(m); for (const [x, y] of [[0.23, 0.15], [-0.19, -0.11], [0.04, 0.34]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), plastic([120, 190, 110])); sp.position.set(x, y, 0.37); g.add(sp); } return g; },
   clock: () => { const g = new THREE.Group(); const rim = cylinder(0.7, 0.2, [220, 60, 60]); rim.rotation.x = Math.PI / 2; g.add(rim);
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), new THREE.MeshStandardMaterial({ map: faceTex((c, n) => {
       c.fillStyle = "#fff"; c.fillRect(0, 0, n, n); c.strokeStyle = "#222"; c.lineWidth = 14; c.beginPath(); c.moveTo(n / 2, n / 2); c.lineTo(n / 2, n * 0.16); c.moveTo(n / 2, n / 2); c.lineTo(n * 0.76, n * 0.58); c.stroke();
