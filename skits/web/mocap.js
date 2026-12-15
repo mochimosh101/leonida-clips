@@ -183,9 +183,9 @@ export function applyClip(t, ch) {
     aim(t.arms[i], t.root, up);
     t.arms[i].updateMatrixWorld(true);
     aim(t.elbows[i], t.root, fore);
-    aim(t.legs[i], t.root, filt("thigh" + sd, "calf" + sd));
-    t.legs[i].updateMatrixWorld(true);
-    aim(t.knees[i], t.root, filt("calf" + sd, "foot" + sd));
+    // legs keep the plain clip: a filtered leg kicked out stiffly (reviewer 12-15, Mia at 9.6 s) and slides the feet
+    aim(t.legs[i], t.root, ldir(s, "thigh" + sd, "calf" + sd));
+    aim(t.knees[i], t.root, ldir(s, "calf" + sd, "foot" + sd));
   });
   t.root.rotation.y = (ch.turn || 0) * Math.PI / 180;
   t.setFace(ch);

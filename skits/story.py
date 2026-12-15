@@ -599,7 +599,8 @@ def overlay(frame, t, beats, draw):
                        fill=col_talk if on else (255, 255, 255), stroke_width=12, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
-    if s.get("voice") in SPEAKER_COLORS and u < end_cut:
+    focus = _shot(s, u, beats.index(s)).get("focus")      # a reaction shot shows someone else: no name label over
+    if s.get("voice") in SPEAKER_COLORS and u < end_cut and focus in (None, s.get("voice")):   # them (reviewer 12-15)
         f = draw.font(60)                                     # take 20: 44 px names were hard to read on a phone
         d.text((draw.SAFE_CX, CAP_Y - 104), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],
