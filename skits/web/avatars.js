@@ -76,9 +76,10 @@ function hair(head, h, S, top) {
     }
   } else if (h.style === "long") {
     const cap = box(S * 1.1, S * 0.3, S * 1.06, c, 0.14); cap.position.set(0, top + S * 0.06, 0); g.add(cap);
-    const back = box(S * 1.14, S * 1.55, S * 0.34, c, 0.14); back.position.set(0, top - S * 0.62, -S * 0.42); g.add(back);
+    const back = box(S * 1.1, S * 1.4, S * 0.3, c, 0.14); back.position.set(0, top - S * 0.56, -S * 0.44); g.add(back);
     for (const sx of [-1, 1]) {
-      const lock = box(S * 0.26, S * 1.25, S * 0.44, dark, 0.12); lock.position.set(sx * S * 0.55, top - S * 0.55, S * 0.06); g.add(lock);
+      // thinner locks set back a little: from a 3/4 view the old ones merged with the back into one slab over the face
+      const lock = box(S * 0.18, S * 1.1, S * 0.36, dark, 0.1); lock.position.set(sx * S * 0.56, top - S * 0.5, -S * 0.04); lock.rotation.z = sx * 0.06; g.add(lock);
     }
     const fringe = box(S * 0.9, S * 0.2, S * 0.18, c, 0.08); fringe.position.set(S * 0.08, top - S * 0.06, S * 0.47); fringe.rotation.z = -0.15; g.add(fringe);
     if (h.bow) for (const sx of [-1, 1]) {
