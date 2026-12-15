@@ -242,6 +242,10 @@ def _shot(s, u, bi=0):
     act = cast[lead].get("action", "")
     side = (1 if cast[lead]["x"] < cx else -1) if len(ids) > 1 else (1 if bi % 2 else -1)
     # a crowd stays straight-on (an angle put Slayer in front of Kevin, preview 2026-12-14 at 34.1 s); a pair swings a little
+    if len(ids) <= 2 and fw > 8.0:   # fill the frame: wide two-shots left the top half an empty wall (reviewer 2026-12-15)
+        fw = max(8.0, fw * 0.86)
+    if fw >= 6.5:                    # lift the cast so heads sit above the caption line (CAP_Y), not behind the words
+        fl = min(fl, 0.79)
     wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
     if s.get("alt"):
         if si % 2 == 1:
