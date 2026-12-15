@@ -10,6 +10,10 @@ on:
         description: "Make the episode but don't upload"
         type: boolean
         default: false
+      fresh:
+        description: "Write a new story first instead of using the queue (tests a writer change)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,6 +42,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SKIT_STAGE: prep
+          STORY_FRESH: ${{ inputs.fresh && '1' || '' }}
         run: |
           python -m skits.story_auto --dry-run
           cp state/roblox-stories.json "$SKIT_WORKDIR/"
