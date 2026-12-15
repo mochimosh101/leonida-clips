@@ -644,6 +644,36 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
         return None
     return L
 
+def _graphics(frame, s, u, draw):
+    """Cheap 2D graphics that carry a beat (watch log session 2: the 111M/65M "HUSS" videos and the letter/blocks hits):
+    a location or time sign banner up top ("LUNCH", "DAY 7") and a big popping number or short label over the scene
+    ("100", "-40", "12M VIEWS")."""
+    from PIL import Image, ImageDraw
+    sign, count = (s.get("sign") or "").strip().upper(), (s.get("count") or "").strip().upper()
+    if not sign and not count:
+        return
+    d = ImageDraw.Draw(frame)
+    if sign:
+        k = min(1.0, u / 0.18)                               # slides down into place
+        f = draw.font(64)
+        w = d.textlength(sign, font=f) + 70
+        y = 300 - 80 * (1 - k)
+        L = Image.new("RGBA", (int(w) + 40, 140), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(L)
+        dl.rounded_rectangle((20, 20, w + 20, 120), 18, fill=(214, 40, 48, 255), outline=(255, 255, 255, 255), width=6)
+        dl.text(((w + 40) / 2, 70), sign, font=f, anchor="mm", fill=(255, 255, 255), stroke_width=4, stroke_fill=(90, 10, 14))
+        L = L.rotate(-4, expand=True, resample=Image.BICUBIC)
+        frame.alpha_composite(L, (int(draw.SAFE_CX - L.width / 2), int(y - L.height / 2)))
+    if count:
+        a = u - 0.25
+        if a > 0:
+            pop = 1.0 + 0.45 * max(0.0, 1 - a / 0.16)            # pops big, settles
+            f = draw.font(int((150 if len(count) <= 5 else 104) * pop))
+            neg = count.startswith("-")
+            col = (255, 80, 80) if neg else (255, 222, 60)
+            d.text((draw.SAFE_CX, 560), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
+
+
 def overlay(frame, t, beats, draw):
     from PIL import Image, ImageDraw
     s = _beat_at(beats, t)
@@ -665,6 +695,7 @@ def overlay(frame, t, beats, draw):
         fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
         if fl is not None:
             frame.alpha_composite(fl)
+    _graphics(frame, s, u, draw)
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):

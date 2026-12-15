@@ -160,6 +160,13 @@ FORMAT
   spotlight (everything dark but the hero). If the narrator says "the lights started flickering", that beat MUST have
   fx "flicker". Use fx on about half of the beats, always on the hook, the turn and the twist. Never describe an
   event the video can't show without tagging it.
+- GRAPHICS (watch log session 2: the 111M and 65M "HUSS" videos and the 10M "100 blocks a day" hit lean on cheap
+  on-screen graphics). When a number, a time or a place matters, put it on screen: count = a big popping number or
+  short label over the scene ("100", "-40", "DAY 21", "12M VIEWS", "$1,000"), sign = a red banner naming the place or
+  time ("LUNCH", "TOWN HALL", "DAY 7"). Use count on the beats where the rule's number changes, sign when a montage
+  jumps to a new place or a time skip. Each on at most a third of the beats.
+- A HERO PEOPLE REMEMBER (the 111M video): the hero has one signature thing (a prop they always carry, one look)
+  and a one- or two-word shout that is the running gag, said on a hard cut with fx speedlines each time.
 """
 
 
@@ -179,6 +186,8 @@ class Beat(BaseModel):
     actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]  per character
     holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]  prop in each hand
     fx: Literal[tuple(FX)] = ""  # type: ignore[valid-type]   what happens on screen in this moment
+    sign: str = ""   # optional banner up top: a place or time label, 1-2 words ("LUNCH", "DAY 7", "TOWN HALL")
+    count: str = ""  # optional big popping number or label over the scene ("100", "-40", "12M VIEWS", "$1,000")
     night: bool = False
     twist: bool = False
 
@@ -349,6 +358,9 @@ def to_beats(ep) -> list[dict]:
             cast[cid] = c
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
                     twist=bool(b.get("twist")), fx=b.get("fx", ""))
+        for gk, gn in (("sign", 18), ("count", 12)):      # 2D graphics (watch log session 2)
+            if (b.get(gk) or "").strip():
+                beat[gk] = b[gk].strip()[:gn]
         if b["voice"] != "narrator" and b["voice"] in cast:
             beat["voice"] = b["voice"]
         beat["mood"] = b.get("mood", "")
