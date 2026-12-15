@@ -624,7 +624,9 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
     elif fx == "fire":
         for i in range(30):
             ph = rng.uniform(0, 1); a = (u * 1.4 + ph) % 1
-            x = rng.uniform(150, 930) + 20 * math.sin(u * 7 + i); y = 1500 - 520 * a; r = 40 * (1 - a) + 8
+            # montage run 12-15: flames rising through the frame read as "a stray orange blob" over legs and captions;
+            # keep them a low band of flames along the bottom edge, under the caption
+            x = rng.uniform(60, 1020) + 20 * math.sin(u * 7 + i); y = 1880 - 300 * a; r = 46 * (1 - a) + 8
             d.ellipse((x - r, y - r * 1.4, x + r, y + r), fill=(255, int(80 + 150 * a), 30, int(200 * (1 - a))))
         L = L.filter(ImageFilter.GaussianBlur(6))
     elif fx == "alarm":
@@ -650,19 +652,28 @@ def _graphics(frame, s, u, draw):
     ("100", "-40", "12M VIEWS")."""
     from PIL import Image, ImageDraw
     sign, count = (s.get("sign") or "").strip().upper(), (s.get("count") or "").strip().upper()
+    # montage run 12-15 (median 6): "3 DAYS" popped over the "DAYS." caption, and the sign sat on top of in-scene text
+    # for the whole beat. Counters are numbers only ("100", "-40", "$1,000", "12M"); words belong to the caption. The
+    # sign is a place tag that flashes in for the first 1.6 s and then gets out of the way.
+    if not re.fullmatch(r"[+\-]?[$]?[\d,.]+[KMB%]?", count):
+        count = ""
+    if sign and u > 1.6:
+        sign = ""
     if not sign and not count:
         return
     d = ImageDraw.Draw(frame)
     if sign:
-        k = min(1.0, u / 0.18)                               # slides down into place
+        k = min(1.0, u / 0.18) * min(1.0, max(0.0, (1.6 - u) / 0.2))   # slides in, fades out by 1.6 s
         f = draw.font(64)
         w = d.textlength(sign, font=f) + 70
-        y = 300 - 80 * (1 - k)
+        y = 300 - 80 * (1 - min(1.0, u / 0.18))
         L = Image.new("RGBA", (int(w) + 40, 140), (0, 0, 0, 0))
         dl = ImageDraw.Draw(L)
         dl.rounded_rectangle((20, 20, w + 20, 120), 18, fill=(214, 40, 48, 255), outline=(255, 255, 255, 255), width=6)
         dl.text(((w + 40) / 2, 70), sign, font=f, anchor="mm", fill=(255, 255, 255), stroke_width=4, stroke_fill=(90, 10, 14))
         L = L.rotate(-4, expand=True, resample=Image.BICUBIC)
+        if k < 1:
+            L.putalpha(L.getchannel("A").point(lambda v: int(v * k)))
         frame.alpha_composite(L, (int(draw.SAFE_CX - L.width / 2), int(y - L.height / 2)))
     if count:
         a = u - 0.25

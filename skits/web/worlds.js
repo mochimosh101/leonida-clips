@@ -262,8 +262,13 @@ export function buildClassroom() {
   const g = room(new THREE.Group(), "#f2e2b6", "#a8b4bf", null);
   const board = canvasPlane(26, 9, (c, w, h) => {
     c.fillStyle = "#2f5e3f"; c.fillRect(0, 0, w, h); c.strokeStyle = "#8a5a2b"; c.lineWidth = 30; c.strokeRect(0, 0, w, h);
-    c.fillStyle = "rgba(255,255,255,0.85)"; c.font = "bold 70px sans-serif"; c.fillText("FINAL EXAM TODAY", 70, 130);
-    c.font = "50px sans-serif"; c.fillText("1 + 1 = ?   rule #1: no running", 70, 230); c.fillText("homework: survive", 70, 320);
+    // reviewer 12-15: sentence text got cropped at the frame edges in close shots and clashed with our sign banner;
+    // chalk doodles and one short centred sum read as a board from any framing
+    c.fillStyle = "rgba(255,255,255,0.85)"; c.strokeStyle = "rgba(255,255,255,0.6)"; c.lineWidth = 6;
+    c.textAlign = "center"; c.font = "bold 90px sans-serif"; c.fillText("1 + 1 = ?", w / 2, 200);
+    for (const [x0, y0] of [[90, 90], [120, 260], [820, 110], [790, 270]]) {
+      c.beginPath(); c.moveTo(x0, y0); for (let k = 1; k < 8; k++) c.lineTo(x0 + k * 16, y0 + (k % 2 ? -14 : 14)); c.stroke();
+    }
   }, 1024, 360);
   board.position.set(2, 12, -11.85); g.add(board);
   wallClock(g, 20, 17);

@@ -161,9 +161,9 @@ FORMAT
   fx "flicker". Use fx on about half of the beats, always on the hook, the turn and the twist. Never describe an
   event the video can't show without tagging it.
 - GRAPHICS (watch log session 2: the 111M and 65M "HUSS" videos and the 10M "100 blocks a day" hit lean on cheap
-  on-screen graphics). When a number, a time or a place matters, put it on screen: count = a big popping number or
-  short label over the scene ("100", "-40", "DAY 21", "12M VIEWS", "$1,000"), sign = a red banner naming the place or
-  time ("LUNCH", "TOWN HALL", "DAY 7"). Use count on the beats where the rule's number changes, sign when a montage
+  on-screen graphics). When a number, a time or a place matters, put it on screen: count = a big popping NUMBER over the
+  scene, digits only with an optional $, sign or K/M ("100", "-40", "$1,000", "12M"; never words), sign = a red banner that flashes the place or
+  time for a second ("LUNCH", "TOWN HALL", "DAY 7", "3 DAYS LATER"). Use count on the beats where the rule's number changes, sign when a montage
   jumps to a new place or a time skip. Each on at most a third of the beats.
 - EVERY LINE INVENTS (watch log session 4: Gelo's 17.5M "nobody steps on the ground" against 1K copycats with the
   same captions and counters). Never restate the rule: each montage line shows a NEW invention the town made to live
@@ -192,7 +192,7 @@ class Beat(BaseModel):
     holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]  prop in each hand
     fx: Literal[tuple(FX)] = ""  # type: ignore[valid-type]   what happens on screen in this moment
     sign: str = ""   # optional banner up top: a place or time label, 1-2 words ("LUNCH", "DAY 7", "TOWN HALL")
-    count: str = ""  # optional big popping number or label over the scene ("100", "-40", "12M VIEWS", "$1,000")
+    count: str = ""  # optional big popping number over the scene, digits only ("100", "-40", "12M", "$1,000")
     night: bool = False
     twist: bool = False
 
