@@ -316,6 +316,11 @@ def states(beats, total):
             at = u - c.get("act_at", 0.0)
             if action in ("walk_out", "fall"):   # leave at the end of the beat, not at its start: an exit early in
                 at = u - max(c.get("act_at", 0.0), s["t"][1] - s["t"][0] - 1.1)   # a long beat left an empty frame
+            if action == "walk_in":   # dry run 12-15 (median 5): Kevin said "OKAY." from off the right edge while running in
+                if s.get("voice") == cid:
+                    action = ""           # whoever talks is already in place
+                else:
+                    at += 0.3             # start the entrance part way in, never a whole empty frame
             if action and at < 0:
                 action = ""
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
@@ -630,15 +635,15 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
             d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 205, int(90 * max(0, 1 - u / 3))))
         L = L.filter(ImageFilter.GaussianBlur(18))
     elif fx == "ice":
-        # try 3 (12-15): snowflakes over an indoor face read as "a stray effect layer"; frost creeps in from the
-        # frame edges instead, with a light cold tint, and never crosses the middle
-        k = min(1.0, u / 0.6)
-        yy, xx = np.mgrid[0:H:4, 0:W:4]
-        edge = np.minimum(np.minimum(xx, W - xx), np.minimum(yy, H - yy)).astype(np.float32)
-        a = np.clip(1 - edge / (230 * k + 1), 0, 1) ** 1.6 * 200 + 40 * k
-        rgba = np.zeros(a.shape + (4,), np.uint8)
-        rgba[..., 0], rgba[..., 1], rgba[..., 2], rgba[..., 3] = 225, 242, 255, np.clip(a, 0, 255).astype(np.uint8)
-        L = Image.fromarray(rgba, "RGBA").resize((W, H), Image.BILINEAR)
+        # try 4 (12-15): a blurred edge gradient read as "pink haze, a smeared transition frame". Crisp icicles grow
+        # down from the top edge and a thin frost line hugs the sides: clearly drawn, never over the middle
+        k = min(1.0, u / 0.5)
+        for i in range(14):
+            x = 20 + i * 78 + rng.uniform(-15, 15); w = rng.uniform(30, 52); h = rng.uniform(70, 190) * k
+            d.polygon([(x - w / 2, 0), (x + w / 2, 0), (x, h)], fill=(225, 244, 255, 235), outline=(150, 200, 235, 255))
+        d.rectangle((0, 0, W, 26), fill=(235, 248, 255, 240))
+        for sx in (0, W - 18):
+            d.rectangle((sx, 0, sx + 18, H), fill=(225, 244, 255, int(170 * k)))
     elif fx == "fire":       # montage runs 12-15: drawn flames read as "stray orange bokeh blobs" twice; a warm
         for k in range(24):  # flickering glow rising from the bottom edge reads as firelight instead
             y0 = H - 40 * k
