@@ -165,6 +165,11 @@ FORMAT
   short label over the scene ("100", "-40", "DAY 21", "12M VIEWS", "$1,000"), sign = a red banner naming the place or
   time ("LUNCH", "TOWN HALL", "DAY 7"). Use count on the beats where the rule's number changes, sign when a montage
   jumps to a new place or a time skip. Each on at most a third of the beats.
+- EVERY LINE INVENTS (watch log session 4: Gelo's 17.5M "nobody steps on the ground" against 1K copycats with the
+  same captions and counters). Never restate the rule: each montage line shows a NEW invention the town made to live
+  with it (houses joined by rope bridges, grandma shops by zipline, the mailman delivers by fishing rod, the dog has
+  four stilts). And plant a MYSTERY early ("they say the ground is alive") that the twist pays off with something
+  big the viewer can see (the town is on a sleeping giant).
 - A HERO PEOPLE REMEMBER (the 111M video): the hero has one signature thing (a prop they always carry, one look)
   and a one- or two-word shout that is the running gag, said on a hard cut with fx speedlines each time.
 """
