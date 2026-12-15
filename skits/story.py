@@ -23,10 +23,11 @@ FPS = 30
 WORLDS = {"spawn": "town", "obby": "sky", "bedroom": "bedroom", "classroom": "classroom", "home": "home",
           "forest": "forest", "castle": "castle"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
 ESTABLISH = 0.9              # seconds of fly-in over the world at the start of a story
-EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
+EXTRAS = 5                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
+NARR_PITCH = 1.36     # narrator pitch factor (1.0 = Edge's own voice)
 PAD = 0.08            # breath after each line. Was 0.45: Mochi's 2026-12-07 "too slow"; the viral reference talks at ~270 wpm
 # with no dead air (research_notes/Roblox story pacing and emotion/mochi_reference_ironman.md)
 
@@ -173,6 +174,14 @@ def voice_beats(work):
                                 "-c:a", "libmp3lame", "-q:a", "2", cut], check=True)
                 mp3, dur = cut, (probe(cut) or z - a)
                 words = [(w0 - a, w1 - a, w) for w0, w1, w in words]
+                if b.get("voice", "narr") == "narr" and NARR_PITCH != 1.0:
+                    # the format's "tiny fast voice" is a normal voice pitched up ~1.36x (watch log session 6,
+                    # luvellydreamer's measurement of the big channels); keep Edge's speed, raise only the pitch
+                    hi = mp3[:-4] + "p.mp3"
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+                                    f"asetrate=24000*{NARR_PITCH},aresample=24000,atempo={1 / NARR_PITCH:.4f}",
+                                    "-c:a", "libmp3lame", "-q:a", "2", hi], check=True)
+                    mp3 = hi
         except Exception as e:  # noqa: BLE001 - local preview without network TTS
             print(f"TTS unavailable ({type(e).__name__}); estimating timings")
             toks = b["say"].split()
@@ -224,6 +233,9 @@ CUT = 1.25                   # seconds per shot inside a beat (Mochi 2026-12-14:
 WIDE_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer"}
 
 
+INSERT_FW, INSERT_FL, INSERT_DX = 5.2, 0.98, 0.8   # prop and the whole face (a half face read as a mis-zoom, 12-15)
+
+
 def _shot(s, u, bi=0):
     """Camera for this moment of a beat: a dict with frame_w, floor_frac, cam_x and the angle (yaw/lift/roll).
 
@@ -254,7 +266,7 @@ def _shot(s, u, bi=0):
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
         return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
     # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
-    cu = lambda c, yaw: dict(fw=5.4, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+    cu = lambda c, yaw: dict(fw=6.0, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
         # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
@@ -263,6 +275,9 @@ def _shot(s, u, bi=0):
         menu += [cu(lead, 22 * side)]
         if others:
             menu += [cu(others[0], -22 * side)]
+        hold = cast[lead].get("hold", "")
+        if hold and hold not in ("balloon",):        # an insert on the prop in the hand (watch log session 5: GibbsonTV's
+            menu.insert(2, dict(cu(lead, 16 * side), fw=INSERT_FW, fl=INSERT_FL, lift=-0.4, cx=cast[lead]["x"] + INSERT_DX))   # 14M Short lives on inserts)
         if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake"):
             menu += [dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)]
     if s.get("twist") and si == n - 1:
@@ -284,6 +299,8 @@ def states(beats, total):
         bi = beats.index(s)
         shot = _shot(s, u, bi)
         fw, fl, cx = shot["fw"], shot["fl"], shot["cx"]
+        if shot.get("focus"):     # dry run 12-15: a grown Slayer's head left the top of a close-up; frame the size
+            fw *= max(1.0, s["cast"].get(shot["focus"], {}).get("size", 1.0))
         fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
         # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
         whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
@@ -295,12 +312,17 @@ def states(beats, total):
         talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
-            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 3.4:
+            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 4.6:   # 3.4 let an arm intrude at the edge (12-15)
                 continue          # a close-up holds only its character: no stray arm at the frame edge
             action = c.get("action", "")
             at = u - c.get("act_at", 0.0)
             if action in ("walk_out", "fall"):   # leave at the end of the beat, not at its start: an exit early in
                 at = u - max(c.get("act_at", 0.0), s["t"][1] - s["t"][0] - 1.1)   # a long beat left an empty frame
+            if action == "walk_in":   # dry run 12-15 (median 5): Kevin said "OKAY." from off the right edge while running in
+                if s.get("voice") == cid:
+                    action = ""           # whoever talks is already in place
+                else:
+                    at += 0.3             # start the entrance part way in, never a whole empty frame
             if action and at < 0:
                 action = ""
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
@@ -537,6 +559,159 @@ def _chunks(words, n=2):
 CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
+
+# ---------- on-screen effects (watch log 2026-12-15: the hits SHOW the rule: +$1 coins, glitter, lightning) ----------
+def _fx_layer(fx, u, seed, W=1080, H=1920):
+    """RGBA layer for a beat's fx at u seconds into the beat (None when nothing to draw). Drawn by code, no assets."""
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(seed)
+    cx, cy = 540, 860
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    if fx in ("thunder", "explosion", "lightning"):
+        k = max(0.0, 1 - u / 0.12) if u < 0.12 else (0.5 if 0.3 <= u < 0.36 else 0)   # a white pop, not a washed-out frame (12-15)
+        col = (255, 255, 255) if fx != "explosion" else (255, 170, 60)
+        if k > 0:
+            d.rectangle((0, 0, W, H), fill=col + (int(150 * k),))
+        if fx in ("thunder", "lightning") and u < 0.5:          # a jagged bolt
+            x, y, pts = (rng.uniform(80, 260) if rng.uniform(0, 1) < 0.5 else rng.uniform(820, 1000)), 0, []   # beside the cast, never
+            while y < 760:                                                                          # through a face
+                pts.append((x, y)); x += rng.uniform(-70, 70); y += rng.uniform(50, 110)
+            d.line(pts, fill=(255, 255, 210, 255), width=14); d.line(pts, fill=(255, 255, 255, 255), width=5)
+        if fx == "explosion":
+            for i in range(26):
+                a = rng.uniform(0, 6.283); v = rng.uniform(250, 900); r = rng.uniform(10, 34) * max(0.2, 1 - u)
+                x, y = cx + math.cos(a) * v * u, cy + math.sin(a) * v * u + 300 * u * u
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(rng.uniform(90, 200)), 40, int(255 * max(0, 1 - u / 1.4))))
+    elif fx in ("sparkle", "confetti", "glitter", "stars"):
+        n = 60 if fx in ("confetti", "glitter") else 12      # sparkles: a few twinkles around the cast, not a sky
+        for i in range(n):                                    # full of them ("generic filler", montage run 12-15)
+            x0, y0 = ((rng.uniform(60, 330) if i % 2 else rng.uniform(750, 1020)), rng.uniform(150, 500)) if n == 60 else (rng.uniform(260, 820), rng.uniform(640, 1150))
+            ph = rng.uniform(0, 1.5)
+            if fx in ("confetti", "glitter"):
+                y = y0 + 200 * ((u + ph) % 2.0);       # confetti stays at the sides, above the caption band (12-15)
+                x = x0 + 30 * math.sin((u + ph) * 5)
+                c = [(255, 90, 200), (255, 220, 60), (90, 200, 255), (140, 255, 140)][i % 4]
+                w = 14; d.rectangle((x, y, x + w, y + w * 0.6), fill=c + (230,))
+            else:
+                tw = abs(math.sin((u + ph) * 6)); r = 6 + 18 * tw
+                d.polygon([(x0, y0 - r), (x0 + r * 0.3, y0), (x0, y0 + r), (x0 - r * 0.3, y0)], fill=(255, 248, 200, int(255 * tw)))
+                d.polygon([(x0 - r, y0), (x0, y0 - r * 0.3), (x0 + r, y0), (x0, y0 + r * 0.3)], fill=(255, 248, 200, int(255 * tw)))
+    elif fx == "coins":                                        # "+$1" pop-ups rising with gold coins
+        f = None
+        try:
+            from skits import draw as _d
+            f = _d.font(64)
+        except Exception:
+            pass
+        for i in range(7):
+            ph = i * 0.33
+            a = (u - ph) % 2.3
+            if a > 1.4:
+                continue
+            x = 260 + (i * 157) % 560; y = 1050 - 380 * a
+            al = int(255 * min(1, a / 0.12) * max(0, 1 - (a - 1.0) / 0.4))
+            d.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(255, 200, 40, al), outline=(190, 120, 10, al), width=6)
+            d.text((x, y), "$", fill=(170, 100, 0, al), anchor="mm", font=f)
+            d.text((x + 90, y - 10), "+$1", fill=(255, 230, 80, al), anchor="mm", font=f, stroke_width=8, stroke_fill=(60, 40, 0, al))
+    elif fx == "speedlines" or fx == "shake":
+        if u < 0.8:
+            al = int(200 * (1 - u / 0.8))
+            for i in range(40):
+                a = rng.uniform(0, 6.283); r0 = rng.uniform(380, 520)
+                d.line([(cx + math.cos(a) * r0, cy + math.sin(a) * r0), (cx + math.cos(a) * 1500, cy + math.sin(a) * 1500)],
+                       fill=(255, 255, 255, al), width=int(rng.uniform(4, 12)))
+    elif fx == "hearts":
+        for i in range(10):
+            ph = i * 0.21; a = (u - ph) % 1.8
+            x = 300 + (i * 131) % 480 + 25 * math.sin(a * 4); y = 1100 - 420 * a; r = 26
+            al = int(255 * max(0, 1 - a / 1.8))
+            d.ellipse((x - r, y - r, x, y), fill=(255, 70, 120, al)); d.ellipse((x, y - r, x + r, y), fill=(255, 70, 120, al))
+            d.polygon([(x - r, y - r / 2), (x + r, y - r / 2), (x, y + r)], fill=(255, 70, 120, al))
+    elif fx == "rain":
+        for i in range(140):
+            x = rng.uniform(0, W); y = (rng.uniform(0, H) + u * 2400) % H
+            d.line([(x, y), (x - 8, y + 46)], fill=(190, 210, 255, 120), width=3)
+    elif fx == "smoke":
+        for i in range(10):
+            r = 90 + 60 * u + i * 8; x = cx + rng.uniform(-300, 300); y = 1200 - 120 * u - rng.uniform(0, 300)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 205, int(90 * max(0, 1 - u / 3))))
+        L = L.filter(ImageFilter.GaussianBlur(18))
+    elif fx == "ice":
+        # try 4 (12-15): a blurred edge gradient read as "pink haze, a smeared transition frame". Crisp icicles grow
+        # down from the top edge and a thin frost line hugs the sides: clearly drawn, never over the middle
+        k = min(1.0, u / 0.5)
+        for i in range(14):
+            x = 20 + i * 78 + rng.uniform(-15, 15); w = rng.uniform(30, 52); h = rng.uniform(70, 190) * k
+            d.polygon([(x - w / 2, 0), (x + w / 2, 0), (x, h)], fill=(225, 244, 255, 235), outline=(150, 200, 235, 255))
+        d.rectangle((0, 0, W, 26), fill=(235, 248, 255, 240))
+        for sx in (0, W - 18):
+            d.rectangle((sx, 0, sx + 18, H), fill=(225, 244, 255, int(170 * k)))
+    elif fx == "fire":       # montage runs 12-15: drawn flames read as "stray orange bokeh blobs" twice; a warm
+        for k in range(24):  # flickering glow rising from the bottom edge reads as firelight instead
+            y0 = H - 40 * k
+            al = int(120 * (1 - k / 24) ** 2 * (0.85 + 0.15 * math.sin(u * 13 + k)))
+            d.rectangle((0, y0 - 40, W, y0), fill=(255, 120, 30, al))
+    elif fx == "alarm":
+        if int(u * 4) % 2 == 0:
+            d.rectangle((0, 0, W, H), fill=(255, 30, 30, 70))
+    elif fx in ("flicker", "glitch"):
+        if (int(u * 14) * 7919 + seed) % 5 < 2:
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, 150))
+    elif fx == "blackout":
+        if u > 0.3:
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(200 * min(1, (u - 0.3) / 0.4))))
+    elif fx == "spotlight":
+        d.rectangle((0, 0, W, H), fill=(0, 0, 0, 160))
+        d.ellipse((cx - 330, cy - 520, cx + 330, cy + 620), fill=(0, 0, 0, 0))
+        L = L.filter(ImageFilter.GaussianBlur(40))
+    else:
+        return None
+    return L
+
+def _graphics(frame, s, u, draw, wide=True):
+    """Cheap 2D graphics that carry a beat (watch log session 2: the 111M/65M "HUSS" videos and the letter/blocks hits):
+    a location or time sign banner up top ("LUNCH", "DAY 7") and a big popping number or short label over the scene
+    ("100", "-40", "12M VIEWS")."""
+    from PIL import Image, ImageDraw
+    sign, count = (s.get("sign") or "").strip().upper(), (s.get("count") or "").strip().upper()
+    # montage run 12-15 (median 6): "3 DAYS" popped over the "DAYS." caption, and the sign sat on top of in-scene text
+    # for the whole beat. Counters are numbers only ("100", "-40", "$1,000", "12M"); words belong to the caption. The
+    # sign is a place tag that flashes in for the first 1.6 s and then gets out of the way.
+    if not re.fullmatch(r"[+\-]?[$]?[\d,.]+[KMB%]?", count):
+        count = ""
+    if sign and u > 1.6:
+        sign = ""
+    if sign and set(re.findall(r"[A-Z0-9']+", sign)) & set(re.findall(r"[A-Z0-9']+", (s.get("say") or "").upper())):
+        sign = ""         # dry run 12-15: "TOMORROW" sign over the "TOMORROW," caption read as clutter
+    if not wide:          # try 3 (12-15): "12" stamped on Kevin's forehead in a close-up; numbers float over wide shots only
+        count = ""
+    if not sign and not count:
+        return
+    d = ImageDraw.Draw(frame)
+    if sign:
+        k = min(1.0, u / 0.18) * min(1.0, max(0.0, (1.6 - u) / 0.2))   # slides in, fades out by 1.6 s
+        f = draw.font(64)
+        w = d.textlength(sign, font=f) + 70
+        y = 300 - 80 * (1 - min(1.0, u / 0.18))
+        L = Image.new("RGBA", (int(w) + 40, 140), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(L)
+        dl.rounded_rectangle((20, 20, w + 20, 120), 18, fill=(214, 40, 48, 255), outline=(255, 255, 255, 255), width=6)
+        dl.text(((w + 40) / 2, 70), sign, font=f, anchor="mm", fill=(255, 255, 255), stroke_width=4, stroke_fill=(90, 10, 14))
+        L = L.rotate(-4, expand=True, resample=Image.BICUBIC)
+        if k < 1:
+            L.putalpha(L.getchannel("A").point(lambda v: int(v * k)))
+        frame.alpha_composite(L, (int(draw.SAFE_CX - L.width / 2), int(y - L.height / 2)))
+    if count:
+        a = u - 0.25
+        if a > 0:
+            pop = 1.0 + 0.45 * max(0.0, 1 - a / 0.16)            # pops big, settles
+            f = draw.font(int((150 if len(count) <= 5 else 104) * pop))
+            neg = count.startswith("-")
+            col = (255, 80, 80) if neg else (255, 222, 60)
+            d.text((draw.SAFE_CX, 470), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
+
+
 def overlay(frame, t, beats, draw):
     from PIL import Image, ImageDraw
     s = _beat_at(beats, t)
@@ -554,6 +729,11 @@ def overlay(frame, t, beats, draw):
         dr.polygon([(draw.SAFE_CX - 46, 1330), (draw.SAFE_CX - 30, 1288), (draw.SAFE_CX + 22, 1280), (draw.SAFE_CX + 48, 1312),
                     (draw.SAFE_CX + 30, 1350), (draw.SAFE_CX - 20, 1356)], fill=(255, 236, 150, int(255 * k)),
                    outline=(255, 190, 60, int(255 * k)))
+    if s.get("fx"):
+        fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
+        if fl is not None:
+            frame.alpha_composite(fl)
+    _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):
@@ -599,7 +779,8 @@ def overlay(frame, t, beats, draw):
                        fill=col_talk if on else (255, 255, 255), stroke_width=12, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
-    if s.get("voice") in SPEAKER_COLORS and u < end_cut:
+    focus = _shot(s, u, beats.index(s)).get("focus")      # a reaction shot shows someone else: no name label over
+    if s.get("voice") in SPEAKER_COLORS and u < end_cut and focus in (None, s.get("voice")):   # them (reviewer 12-15)
         f = draw.font(60)                                     # take 20: 44 px names were hard to read on a phone
         d.text((draw.SAFE_CX, CAP_Y - 104), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],

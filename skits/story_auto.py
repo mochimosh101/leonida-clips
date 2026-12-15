@@ -31,7 +31,7 @@ SETUPS = {
     "street_solo": dict(scene="spawn", cam=(8.2, 0.90, -8.3), push=0.6, slots=[(-8.3, 0.0, 0)]),
     "street_two": dict(scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5, slots=[(-7.1, 0.0, -12), (-10.0, -1.6, 20)]),
     "street_crowd": dict(scene="spawn", cam=(10.0, 0.86, -8.3), push=0.6,
-                         slots=[(-8.3, 0.2, 0), (-10.7, -2.2, 26), (-6.0, -2.2, -26)]),
+                         slots=[(-8.3, 0.2, 0), (-11.2, -2.2, 26), (-5.4, -2.2, -26)]),
     "obby_two": dict(scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6), slots=[(1.8, 0.0, -14), (-1.8, 0.0, 18)]),
     "market_two": dict(scene="trade", cam=(9.4, 0.86, 0.0), slots=[(1.9, 0.0, -18), (-1.9, 0.0, 18)]),
     # more places (Mochi 2026-12-07: "we're reusing too many scenes")
@@ -39,15 +39,15 @@ SETUPS = {
     "bedroom_two": dict(scene="bedroom", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "classroom_two": dict(scene="classroom", cam=(9.8, 0.86, 1.0), push=0.4, slots=[(2.9, 0.0, -14), (-0.9, 0.0, 16)]),
     "classroom_crowd": dict(scene="classroom", cam=(11.0, 0.86, 1.0), push=0.5,
-                            slots=[(1.0, 0.2, 0), (-1.6, -2.0, 22), (3.6, -2.0, -22)]),
+                            slots=[(1.0, 0.2, 0), (-2.0, -2.0, 22), (4.0, -2.0, -22)]),
     "home_two": dict(scene="home", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "forest_solo": dict(scene="forest", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
     "forest_two": dict(scene="forest", cam=(9.6, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "castle_two": dict(scene="castle", cam=(9.8, 0.86, 0.0), push=0.5, slots=[(1.9, 0.0, -16), (-1.9, 0.0, 16)]),
     "castle_crowd": dict(scene="castle", cam=(11.0, 0.86, 0.0), push=0.5,
-                         slots=[(0.0, 0.2, 0), (-2.6, -2.0, 22), (2.6, -2.0, -22)]),
+                         slots=[(0.0, 0.2, 0), (-3.0, -2.0, 22), (3.0, -2.0, -22)]),
 }
-CAST = ["barry", "kevin", "mia", "slayer"]
+CAST = ["barry", "kevin", "mia", "slayer"] + [f"townie{i}" for i in range(1, 9)]   # townies: silent one-shot townsfolk
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "wave", "facepalm", "spin", "cheer", "cry",
            "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow",
@@ -110,6 +110,15 @@ FORMAT
 - Original stories only: never copy a real creator's story, never mention real YouTubers or brands like Marvel, no
   gore, no real violence, no romance, nothing mean about real people. Safe for teens. Invent a NEW premise that
   doesn't resemble any already posted (list below).
+- MONTAGE FIRST (watch log 2026-12-15: 12 hits at 3.7M-17.4M views all work this way). The first 6-10 beats
+  are a fast montage that SHOWS the town's rule working: every beat is a NEW vignette, a new place and usually a
+  new person (townie1..townie8 are silent townsfolk you can cast: the mayor, a gym bro, a mailman, a grandma; the
+  narrator says who they are), each doing ONE clear action that proves the rule, with an fx that draws it on
+  screen (coins = "+$1" pops for a money rule, confetti/glitter, lightning, ice, fire, hearts, stars, speedlines on
+  the hook word). Example: "In this town, every time someone says your name, you get $1." -> the mayor in a
+  street shot (coins) -> a gym bro flexing (coins) -> a kid on a scooter (coins) -> then the hero, who has the one
+  name nobody says. Show the gag, never just say it: "tall" is a low angle up the dad; "the twins can't stand each
+  other" is a tight two-shot. Then the story follows the hero in short scenes of 2-3 beats. Townies never speak.
 - PLACES. For each beat choose a setup and fill its characters in order:
   shop_counter [barry, customer], shop_barry_closeup [barry], shop_customer_closeup [one character],
   street_solo [one], street_two [main, other], street_crowd [main, left, right] (town square),
@@ -152,11 +161,31 @@ FORMAT
   spotlight (everything dark but the hero). If the narrator says "the lights started flickering", that beat MUST have
   fx "flicker". Use fx on about half of the beats, always on the hook, the turn and the twist. Never describe an
   event the video can't show without tagging it.
+- GRAPHICS (watch log session 2: the 111M and 65M "HUSS" videos and the 10M "100 blocks a day" hit lean on cheap
+  on-screen graphics). When a number, a time or a place matters, put it on screen: count = a big popping NUMBER over the
+  scene, digits only with an optional $, sign or K/M ("100", "-40", "$1,000", "12M"; never words), sign = a red banner that flashes the place or
+  time for a second ("LUNCH", "TOWN HALL", "DAY 7", "3 DAYS LATER"). Use count on the beats where the rule's number changes, sign when a montage
+  jumps to a new place or a time skip. Each on at most a third of the beats.
+- WHAT SEPARATES HITS FROM FLOPS (watch log session 6: a creator compared 45 hits with 16 flops from the same
+  channels; same look, same cutting, only the story differed). (1) The rule fits in one sentence, is said in the first
+  3-4 seconds, and by second 10 the viewer knows the PRICE of breaking it. (2) A kid-sized fear or wish (a monster,
+  something that sounds exactly like your mom, being the weakest kid in school), never grown-up sadness like grief or
+  getting old. (3) The hero is weak and wins BECAUSE of that weakness (the kid with snail powers is the only one who
+  can stick to the wet cliff). (4) SHOW the twist in one picture (no breath comes out of dad's mouth in the cold),
+  never explain it in three sentences. And let it ESCALATE: a street, then the town, then the kingdom or the world.
+- EVERY LINE INVENTS (watch log session 4: Gelo's 17.5M "nobody steps on the ground" against 1K copycats with the
+  same captions and counters). Never restate the rule: each montage line shows a NEW invention the town made to live
+  with it (houses joined by rope bridges, grandma shops by zipline, the mailman delivers by fishing rod, the dog has
+  four stilts). And plant a MYSTERY early ("they say the ground is alive") that the twist pays off with something
+  big the viewer can see (the town is on a sleeping giant).
+- A HERO PEOPLE REMEMBER (the 111M video): the hero has one signature thing (a prop they always carry, one look)
+  and a one- or two-word shout that is the running gag, said on a hard cut with fx speedlines each time.
 """
 
 
 FX = ["", "flicker", "blackout", "thunder", "rain", "shake", "door_slam", "phone_ring", "alarm", "glitch", "smoke",
-      "sparkle", "explosion", "spotlight"]
+      "sparkle", "explosion", "spotlight", "coins", "confetti", "lightning", "speedlines", "hearts", "ice", "fire",
+      "stars"]
 
 
 class Beat(BaseModel):
@@ -170,6 +199,8 @@ class Beat(BaseModel):
     actions: list[Literal[tuple(ACTIONS)]] = Field(default_factory=list)  # type: ignore[valid-type]  per character
     holds: list[Literal[tuple(PROPS)]] = Field(default_factory=list)  # type: ignore[valid-type]  prop in each hand
     fx: Literal[tuple(FX)] = ""  # type: ignore[valid-type]   what happens on screen in this moment
+    sign: str = ""   # optional banner up top: a place or time label, 1-2 words ("LUNCH", "DAY 7", "TOWN HALL")
+    count: str = ""  # optional big popping number over the scene, digits only ("100", "-40", "12M", "$1,000")
     night: bool = False
     twist: bool = False
 
@@ -340,6 +371,9 @@ def to_beats(ep) -> list[dict]:
             cast[cid] = c
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
                     twist=bool(b.get("twist")), fx=b.get("fx", ""))
+        for gk, gn in (("sign", 18), ("count", 12)):      # 2D graphics (watch log session 2)
+            if (b.get(gk) or "").strip():
+                beat[gk] = b[gk].strip()[:gn]
         if b["voice"] != "narrator" and b["voice"] in cast:
             beat["voice"] = b["voice"]
         beat["mood"] = b.get("mood", "")
@@ -377,6 +411,11 @@ def main() -> int:
     # A finish run (split or Studio render) has only that one recording; a QA block drops the part and the next
     # scheduled slot makes a fresh one, instead of re-rendering here without the render machines.
     attempts = 1 if os.environ.get("SKIT_STAGE") == "finish" else int(cfg.get("story_attempts", 3))
+    if os.environ.get("STORY_FRESH") and os.environ.get("SKIT_STAGE") == "prep":   # test a writer change now
+        fresh = write_batch(cfg, state)
+        if fresh:
+            state["queue"] = fresh + state["queue"]
+            save_state(state)
     while tries < attempts:
         tries += 1
         if not state["queue"]:

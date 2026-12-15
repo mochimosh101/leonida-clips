@@ -138,7 +138,7 @@ function drawFace(g, c, f) {
   g.clearRect(0, 0, S, S);
   g.lineCap = "round"; g.lineJoin = "round";
   const { expr, mouth, blink, look } = f;
-  const ey = cy - 18, ex = 50;
+  const ey = cy - 18, ex = 56;
   // blush
   g.fillStyle = "rgba(255,110,110,0.28)";
   for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * 78, cy + 30, 22, 12, 0, 0, 7); g.fill(); }
@@ -154,7 +154,7 @@ function drawFace(g, c, f) {
       g.beginPath(); g.moveTo(cx + 92, ey - 56); g.lineTo(cx + 24, ey - 36); g.stroke();
     }
   } else {
-    const er = expr === "shocked" ? 27 : 21;
+    const er = expr === "shocked" ? 31 : 25;   // bigger eyes and mouth: reference faces fill the head (12-15)
     for (const sx of [-1, 1]) {
       const x = cx + sx * ex;
       if (blink || expr === "happy") {
@@ -198,7 +198,7 @@ function drawFace(g, c, f) {
     }
   }
   const my = cy + 52;
-  const mw = 32;
+  const mw = 60;
   g.strokeStyle = INK; g.lineWidth = 6;
   if (mouth > 0) {
     const h = 10 + 13 * mouth, w2 = mw * (0.72 + 0.12 * mouth);
@@ -562,8 +562,10 @@ function buildSet(name) {
 
 // lights
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0x6b5a48, 1.25); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2dd, 2.6);
-key.position.set(8, 18, 14); key.castShadow = true;
+// Roblox daylight (watch log session 6, measured on the big channels): a pure white sun 45 degrees to the side and a
+// little above the faces (a key from the camera's direction left faces flat), blue sky spill, pale grey shadows
+const key = new THREE.DirectionalLight(0xffffff, 2.6);
+key.position.set(13, 16, 13); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -6, near: 1, far: 60 });
 key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 4;
@@ -761,8 +763,8 @@ const PROP_MAKERS = {
       const gr = c.createLinearGradient(0, 0, 0, n); gr.addColorStop(0, "#58b8ff"); gr.addColorStop(1, "#b36bff"); c.fillStyle = gr; c.fillRect(0, 0, n, n);
       c.fillStyle = "#fff"; for (let i = 0; i < 4; i++) c.fillRect(30, 40 + i * 52, n - 60, 30); }) }));
     scr.position.z = 0.07; g.add(scr); return g; },
-  egg: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), plastic([250, 238, 214])); m.scale.set(1, 1.3, 1); m.castShadow = true;
-    const g = new THREE.Group(); g.add(m); for (const [x, y] of [[0.3, 0.2], [-0.25, -0.15], [0.05, 0.45]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), plastic([120, 190, 110])); sp.position.set(x, y, 0.48); g.add(sp); } return g; },
+  egg: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), plastic([250, 238, 214])); m.scale.set(1, 1.3, 1); m.castShadow = true;
+    const g = new THREE.Group(); g.add(m); for (const [x, y] of [[0.23, 0.15], [-0.19, -0.11], [0.04, 0.34]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), plastic([120, 190, 110])); sp.position.set(x, y, 0.37); g.add(sp); } return g; },
   clock: () => { const g = new THREE.Group(); const rim = cylinder(0.7, 0.2, [220, 60, 60]); rim.rotation.x = Math.PI / 2; g.add(rim);
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), new THREE.MeshStandardMaterial({ map: faceTex((c, n) => {
       c.fillStyle = "#fff"; c.fillRect(0, 0, n, n); c.strokeStyle = "#222"; c.lineWidth = 14; c.beginPath(); c.moveTo(n / 2, n / 2); c.lineTo(n / 2, n * 0.16); c.moveTo(n / 2, n / 2); c.lineTo(n * 0.76, n * 0.58); c.stroke();
@@ -901,15 +903,18 @@ window.renderFrame = function (st) {
   }
   camera.updateMatrixWorld();
   // key light follows the camera a little so shadows stay in frame
-  key.position.set(camX + 8, 18, 14); key.target.position.set(camX, 0, 0);
+  key.position.set(camX + 13, 16, 13); key.target.position.set(camX, 0, 0);
 
   const seen = new Set();
   const anchors = {};
   for (const ch of st.chars) {
     let t;
-    const v2 = st.avatars === "v2" && AVATARS[ch.id];
+    // townsfolk (townie1..townie8): one-shot characters for montage vignettes, each a fixed random look
+    const townie = /^townie(\d+)$/.exec(ch.id);
+    const v2 = st.avatars === "v2" && (AVATARS[ch.id] || townie);
     const tk = ch.id + (v2 ? "|v2" : studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
-    if (toys[tk] === undefined) toys[tk] = v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
+    if (toys[tk] === undefined) toys[tk] = townie ? buildAvatar(new Toy("barry"), "extra", extraSpec(40 + Number(townie[1])))
+      : v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
     t = toys[tk];
     if (!t.root.parent) scene.add(t.root);
     seen.add(tk);
