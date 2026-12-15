@@ -42,9 +42,19 @@ export async function loadMocap() {
   LIB.rest = snapshot();
   // which mannequin side sits at our -x (arms[0] / legs[0])?
   LIB.leftAtNegX = rot(LIB.rest.pos.upperarm_l).x < 0;
+  // posture: the library's idle stands with bent knees and a forward lean, which on a blocky Roblox body reads as a
+  // hunch (Mochi 2026-12-15: "they're just hunching"). Re-zero every bone on the idle's first frame instead of the
+  // A-pose, so idle is the upright Roblox stance and every clip plays relative to it.
+  LIB.base = sample("Idle_Loop", 0) || LIB.rest;
+  LIB.corr = {};
+  for (const [a, b] of LIMBS) LIB.corr[a] = new THREE.Quaternion().setFromUnitVectors(dir(LIB.base, a, b), DOWN);
+  LIB.mixer.stopAllAction();
   LIB.ready = true;
 }
 
+const DOWN = new THREE.Vector3(0, -1, 0);
+const LIMBS = [["upperarm_l", "lowerarm_l"], ["lowerarm_l", "hand_l"], ["upperarm_r", "lowerarm_r"], ["lowerarm_r", "hand_r"],
+  ["thigh_l", "calf_l"], ["calf_l", "foot_l"], ["thigh_r", "calf_r"], ["calf_r", "foot_r"]];
 function rot(v) { return v.clone().applyQuaternion(LIB.fix); }
 
 function snapshot() {
@@ -71,10 +81,11 @@ function sample(name, t) {
 
 // rotation change of a bone from rest, in our character space
 function delta(s, n) {
-  const d = s.q[n].clone().multiply(LIB.rest.q[n].clone().invert());
+  const d = s.q[n].clone().multiply((LIB.base || LIB.rest).q[n].clone().invert());
   return LIB.fix.clone().multiply(d).multiply(LIB.fix.clone().invert());
 }
 function dir(s, a, b) { return rot(s.pos[b].clone().sub(s.pos[a])).normalize(); }
+function ldir(s, a, b) { const d = dir(s, a, b); return LIB.corr && LIB.corr[a] ? d.applyQuaternion(LIB.corr[a]) : d; }
 
 // world-in-character rotation of a group's parent (our rig has no scale/rotation above root other than root itself)
 function parentQ(g, root) {
@@ -85,7 +96,6 @@ function parentQ(g, root) {
   for (const p of chain) q.multiply(p.quaternion);
   return q;
 }
-const DOWN = new THREE.Vector3(0, -1, 0);
 function aim(g, root, d) {
   const local = d.clone().applyQuaternion(parentQ(g, root).invert());
   g.quaternion.setFromUnitVectors(DOWN, local.normalize());
@@ -110,7 +120,7 @@ export function applyClip(t, ch) {
   // hips: rotation from the pelvis, position from the pelvis (relative to the rig's root bone on the ground)
   const hipQ = delta(s, "pelvis");
   t.body.quaternion.copy(hipQ);
-  const p = rot(s.pos.pelvis.clone().sub(LIB.rest.pos.pelvis));
+  const p = rot(s.pos.pelvis.clone().sub(LIB.base.pos.pelvis));
   const travel = ch.clip_travel ? 0 : 1;          // keep sideways drift unless Python moves the root itself
   const hipNow = new THREE.Vector3(p.x * k * travel, legH + p.y * k, p.z * k * travel);
   t.body.position.copy(hipNow.sub(new THREE.Vector3(0, legH, 0).applyQuaternion(hipQ)));
@@ -125,10 +135,10 @@ export function applyClip(t, ch) {
   // limbs aim along the bones
   t.root.updateMatrixWorld(true);
   sides.forEach((sd, i) => {
-    aim(t.arms[i], t.root, dir(s, "upperarm" + sd, "lowerarm" + sd));
-    aim(t.elbows[i], t.root, dir(s, "lowerarm" + sd, "hand" + sd));
-    aim(t.legs[i], t.root, dir(s, "thigh" + sd, "calf" + sd));
-    aim(t.knees[i], t.root, dir(s, "calf" + sd, "foot" + sd));
+    aim(t.arms[i], t.root, ldir(s, "upperarm" + sd, "lowerarm" + sd));
+    aim(t.elbows[i], t.root, ldir(s, "lowerarm" + sd, "hand" + sd));
+    aim(t.legs[i], t.root, ldir(s, "thigh" + sd, "calf" + sd));
+    aim(t.knees[i], t.root, ldir(s, "calf" + sd, "foot" + sd));
   });
   t.root.rotation.y = (ch.turn || 0) * Math.PI / 180;
   t.setFace(ch);
