@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Espacio",
-      "premise": "¿Y si la Tierra tuviera dos soles?",
-      "on_screen_hook": "¿Y si tuviéramos dos soles?",
-      "hook": "Dos soles. Y la noche casi desaparece.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Dos sombras te siguen a todas partes",
-          "image_prompt": "Photorealistic vertical photo of a lone hiker standing on a desert dune casting two distinct shadows in different directions, two bright suns in a clear sky, warm golden light",
-          "mood": "shock"
-        },
-        {
-          "line": "Atardeceres dobles que parecen no terminar",
-          "image_prompt": "Photorealistic vertical landscape of an ocean horizon at sunset with two suns, one orange and one smaller red, setting at different heights, dramatic pink and purple clouds",
-          "mood": "mindblown"
-        },
-        {
-          "line": "Las estaciones se volverían un caos total",
-          "image_prompt": "Photorealistic vertical image of a forest split between snow on one side and bright summer greenery on the other, under a sky with two suns, surreal but realistic",
-          "mood": "yikes"
-        }
-      ],
-      "fact": "Dato real: el planeta Kepler-16b gira alrededor de dos estrellas.",
-      "fact_mood": "mindblown",
-      "ending": "¿Sol rojo o amarillo? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Qué pasaría con dos soles en el cielo?",
-      "description": "Sonia imagina una Tierra con dos soles: sombras dobles, atardeceres eternos y estaciones locas. Y sí, existen planetas así.",
-      "tags": [
-        "dos soles",
-        "kepler 16b",
-        "planetas",
-        "espacio",
-        "astronomía",
-        "y si",
-        "curiosidades del espacio",
-        "tatooine real"
-      ]
-    },
-    {
       "series": "Cuerpo humano",
       "premise": "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
       "on_screen_hook": "¿Y si te regeneraras?",
@@ -342,7 +302,8 @@
     "¿Y si tu celular viajara a 1969?",
     "¿Y si Cleopatra viajara al presente?",
     "¿Y si el café desapareciera del mundo?",
-    "¿Y si durmiéramos con medio cerebro como los delfines?"
+    "¿Y si durmiéramos con medio cerebro como los delfines?",
+    "¿Y si la Tierra tuviera dos soles?"
   ],
   "posted": [
     {
@@ -788,6 +749,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-14T15:45:05Z"
+    },
+    {
+      "video_id": "_xRwvCOKT9Y",
+      "episode": 21,
+      "title": "¿Qué pasaría con dos soles en el cielo?",
+      "premise": "¿Y si la Tierra tuviera dos soles?",
+      "series": "Espacio",
+      "hook_style": "H2",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 20.1,
+      "moods": [
+        "hook",
+        "host",
+        "host",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-15T14:03:55Z"
     }
   ],
   "skipped": [
