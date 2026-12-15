@@ -138,7 +138,7 @@ function drawFace(g, c, f) {
   g.clearRect(0, 0, S, S);
   g.lineCap = "round"; g.lineJoin = "round";
   const { expr, mouth, blink, look } = f;
-  const ey = cy - 18, ex = 50;
+  const ey = cy - 18, ex = 56;
   // blush
   g.fillStyle = "rgba(255,110,110,0.28)";
   for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * 78, cy + 30, 22, 12, 0, 0, 7); g.fill(); }
@@ -154,7 +154,7 @@ function drawFace(g, c, f) {
       g.beginPath(); g.moveTo(cx + 92, ey - 56); g.lineTo(cx + 24, ey - 36); g.stroke();
     }
   } else {
-    const er = expr === "shocked" ? 27 : 21;
+    const er = expr === "shocked" ? 31 : 25;   // bigger eyes and mouth: reference faces fill the head (12-15)
     for (const sx of [-1, 1]) {
       const x = cx + sx * ex;
       if (blink || expr === "happy") {
@@ -198,7 +198,7 @@ function drawFace(g, c, f) {
     }
   }
   const my = cy + 52;
-  const mw = 32;
+  const mw = 60;
   g.strokeStyle = INK; g.lineWidth = 6;
   if (mouth > 0) {
     const h = 10 + 13 * mouth, w2 = mw * (0.72 + 0.12 * mouth);

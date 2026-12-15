@@ -44,9 +44,9 @@ const INK = "#1c1a1e";
 
 // body types: proportions in studs
 const BODY = {
-  classic: { legH: 2.0, legW: 0.92, hipX: 0.5, torsoW: 1.95, torsoH: 2.0, torsoD: 1.0, waistW: 1.95, armW: 0.88, armL: 1.95, headS: 1.42 },
+  classic: { legH: 2.0, legW: 0.92, hipX: 0.5, torsoW: 1.95, torsoH: 2.0, torsoD: 1.0, waistW: 1.95, armW: 0.88, armL: 1.95, headS: 1.28 },
   slender: { legH: 2.6, legW: 0.62, hipX: 0.36, torsoW: 1.5, torsoH: 1.95, torsoD: 0.8, waistW: 1.22, armW: 0.56, armL: 2.25, headS: 1.3 },
-  sturdy: { legH: 2.1, legW: 0.92, hipX: 0.52, torsoW: 2.1, torsoH: 2.1, torsoD: 1.18, waistW: 2.15, armW: 0.82, armL: 2.0, headS: 1.36 },
+  sturdy: { legH: 2.1, legW: 0.92, hipX: 0.52, torsoW: 2.1, torsoH: 2.1, torsoD: 1.18, waistW: 2.15, armW: 0.82, armL: 2.0, headS: 1.26 },
   athletic: { legH: 2.5, legW: 0.72, hipX: 0.42, torsoW: 1.95, torsoH: 2.05, torsoD: 0.92, waistW: 1.42, armW: 0.7, armL: 2.2, headS: 1.3 },
 };
 
@@ -100,7 +100,33 @@ function hair(head, h, S, top) {
     const cap = box(S * 1.08, S * 0.3, S * 1.04, c, 0.14); cap.position.set(0, top + S * 0.05, 0); g.add(cap);
     const bun = ball(S * 0.3, c); bun.position.set(0, top + S * 0.38, -S * 0.25); g.add(bun);
   }
+  // strands: hair on the reference channels has texture and shine, ours was a smooth plastic block (12-15)
+  const hm = hairTex(c);
+  g.traverse((o) => { if (o.isMesh && !(h.bow && o.material.color && o.material.color.equals(C(h.bow)))) o.material = hm; });
+  g.scale.setScalar(1.05);
   return g;
+}
+
+const hairCache = new Map();
+function hairTex(c) {
+  const k = c.join(",");
+  if (hairCache.has(k)) return hairCache.get(k);
+  const t = tex(128, 128, (g, w, h) => {
+    g.fillStyle = `rgb(${c})`; g.fillRect(0, 0, w, h);
+    let seed = 99 + c[0] + c[1] * 3;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 90; i++) {                                   // strands: light and dark streaks
+      const x = rnd() * w, f = rnd() < 0.5 ? 0.78 : 1.22, lw = 1 + rnd() * 2.5;
+      g.strokeStyle = `rgb(${c.map((v) => Math.min(255, Math.round(v * f)))})`; g.lineWidth = lw;
+      g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 6, h * 0.3, x - 6, h * 0.7, x + 3, h); g.stroke();
+    }
+    const sh = g.createLinearGradient(0, h * 0.2, 0, h * 0.45);       // a shine band
+    sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,0.22)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  });
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.55 });
+  hairCache.set(k, m);
+  return m;
 }
 
 function hat(head, h, S, top) {
@@ -120,6 +146,48 @@ function hat(head, h, S, top) {
   return 0;
 }
 
+
+// Fabric (Mochi 12-15: "models look like shit"; reference channels' clothes are fabric, not flat plastic): every
+// clothing part gets a woven texture with painted fold shading toward its edges, jeans get a denim twill.
+const clothCache = new Map();
+function clothTex(c, denim) {
+  const k = c.join(",") + (denim ? "d" : "c");
+  if (clothCache.has(k)) return clothCache.get(k);
+  const t = tex(128, 128, (g, w, h) => {
+    const img = g.createImageData(w, h);
+    let seed = 1234 + c[0] * 7 + c[1] * 13 + c[2];
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const ex = Math.min(x, w - 1 - x) / (w / 2), ey = Math.min(y, h - 1 - y) / (h / 2);
+      let f = 0.8 + 0.2 * Math.min(1, Math.min(ex, ey) * 3.2);          // folds: darker toward the edges
+      f *= 0.95 + rnd() * 0.1;                                          // weave grain
+      if (denim) f *= ((x + y) % 4 < 2 ? 1.06 : 0.94);                   // twill diagonals
+      else f *= (y % 3 === 0 ? 0.97 : 1.0);                             // knit rows
+      if (Math.min(x, w - 1 - x) === 5) f *= denim ? 1.25 : 0.88;       // a stitched seam line
+      const i = (y * w + x) * 4;
+      img.data[i] = Math.min(255, c[0] * f); img.data[i + 1] = Math.min(255, c[1] * f); img.data[i + 2] = Math.min(255, c[2] * f); img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  });
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.88 });
+  clothCache.set(k, m);
+  return m;
+}
+function dressUp(t, spec) {
+  const skin = C(spec.skin), pants = spec.pants && C(spec.pants);
+  const groups = [t.body, ...t.legs, ...t.arms];
+  for (const g of groups) g.traverse((o) => {
+    if (!o.isMesh || Array.isArray(o.material) || !o.material.color || o.material.map) return;
+    const col = o.material.color;
+    if (col.equals(skin)) return;
+    const rgb = [Math.round(col.r * 255), Math.round(col.g * 255), Math.round(col.b * 255)];
+    // material colours are linear; convert back to the sRGB triple the spec used
+    const s = col.clone().convertLinearToSRGB();
+    const c = [Math.round(s.r * 255), Math.round(s.g * 255), Math.round(s.b * 255)];
+    o.material = clothTex(c, !!(pants && col.equals(pants)));
+  });
+}
+
 // Build the parts into an existing Toy-like object t (rig groups already exist). Returns t.
 export function buildAvatar(t, id, spec = AVATARS[id]) {
   const B = BODY[spec.body] || BODY.classic;
@@ -135,7 +203,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
     g.position.set(sx * B.hipX, B.legH, 0);
     const shoeH = 0.42, legLen = B.legH - shoeH, K = B.legH * 0.5;
     const kn = new THREE.Group(); kn.position.y = -K; g.add(kn); t.knees.push(kn);
-    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.legW * w, y0 - y1, B.legW * w, c, 0.12); m.position.y = (y0 + y1) / 2; grp.add(m); };
+    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.legW * w, y0 - y1, B.legW * w, c, 0.04); m.position.y = (y0 + y1) / 2; grp.add(m); };
     if (spec.shorts) {
       const sh = legLen * 0.45;
       seg(g, 0, -Math.min(sh, K), spec.pants); if (sh < K) seg(g, -sh, -K, spec.skin, 0.86);
@@ -143,7 +211,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
       seg(kn, 0, -(legLen - K), spec.skin, 0.86);
     } else {
       seg(g, 0, -K, spec.pants);
-      kn.add(box(B.legW * 0.99, B.legW * 0.7, B.legW * 0.99, spec.pants, 0.3));
+      kn.add(box(B.legW * 0.99, B.legW * 0.7, B.legW * 0.99, spec.pants, 0.04));
       seg(kn, 0, -(legLen - K), spec.pants);
       if (spec.stripe) for (const [grp, y0, y1] of [[g, 0, -K], [kn, 0, -(legLen - K)]]) {
         const st = box(0.06, (y0 - y1) * 0.96, B.legW * 0.3, spec.stripe, 0.02); st.position.set(sx * B.legW / 2, (y0 + y1) / 2, 0); grp.add(st);
@@ -168,7 +236,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
       })
     : box(B.torsoW, B.torsoH * 0.62, B.torsoD, shirtC, 0.14);
   chest.position.y = ty + B.torsoH * 0.69; t.body.add(chest);
-  const waist = box(B.waistW, B.torsoH * 0.42, B.torsoD * 0.94, spec.skirt ? spec.shirt : shirtC, 0.12); waist.position.y = ty + B.torsoH * 0.21; t.body.add(waist);
+  const waist = box(B.waistW, B.torsoH * 0.42, B.torsoD * 0.94, spec.skirt ? spec.shirt : shirtC, 0.05); waist.position.y = ty + B.torsoH * 0.21; t.body.add(waist);
   const belt = box(B.waistW * 1.02, 0.16, B.torsoD * 0.97, spec.skirt ? spec.pants : shade(spec.pants, 0.75), 0.04); belt.position.y = ty + 0.06; t.body.add(belt);
   if (spec.skirt) {
     const sk = new THREE.Mesh(new THREE.CylinderGeometry(B.waistW * 0.56, B.waistW * 0.78, 0.8, 4, 1), mat(spec.pants));
@@ -211,13 +279,13 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
     const L = B.armL, handL = 0.62, U = L * 0.48, F = L - U;          // upper arm, forearm (incl. hand)
     const sleeveLen = spec.sleeves === "short" ? L * 0.38 : spec.sleeves === "rolled" ? L * 0.6 : L - handL;
     const el = new THREE.Group(); el.position.y = -U; g.add(el); t.elbows.push(el);
-    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.armW * w, y0 - y1, B.armW * w, c, 0.1); m.position.y = (y0 + y1) / 2; grp.add(m); };
+    const seg = (grp, y0, y1, c, w = 1) => { if (y0 - y1 < 0.02) return; const m = box(B.armW * w, y0 - y1, B.armW * w, c, 0.04); m.position.y = (y0 + y1) / 2; grp.add(m); };
     // upper arm: sleeve from just above the shoulder down to the elbow (or to the short sleeve's end, then skin)
     seg(g, 0.3, -Math.min(sleeveLen, U), sleeveC);
     if (sleeveLen < U) seg(g, -sleeveLen, -U, spec.skin, 0.9);
     // elbow joint block (sleeve colour if the sleeve covers it)
     const jc = sleeveLen > U ? sleeveC : spec.skin, jw = sleeveLen > U ? 0.99 : 0.9;
-    const joint = box(B.armW * jw, B.armW * 0.9, B.armW * jw, jc, 0.3); el.add(joint);
+    const joint = box(B.armW * jw, B.armW * 0.9, B.armW * jw, jc, 0.04); el.add(joint);
     // forearm: rest of the sleeve, then skin, then the hand
     const sl2 = Math.max(0, sleeveLen - U);
     seg(el, 0, -Math.min(sl2, F - handL), sleeveC);
@@ -266,6 +334,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
     face.position.set(0, HO + S * 0.47, S * 0.47 + 0.006);
     t.head.add(face);
   }
+  dressUp(t, spec);
   const f = spec.face || {};
   t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor };
   t.v2 = true;
