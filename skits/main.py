@@ -22,6 +22,7 @@ from PIL import Image
 from pydantic import BaseModel, Field
 
 from . import anim, draw
+from autoclip.caching import cached_system
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = anim.FPS
@@ -138,7 +139,7 @@ def write_batch(cfg, state) -> list[dict]:
     queued = [f"(queued) {e['title']}" for e in state["queue"]]
     notes = cfg.get("skit_notes", "")
     resp = anthropic.Anthropic().messages.parse(
-        model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"}, system=SYSTEM,
+        model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"}, system=cached_system(SYSTEM),
         messages=[{"role": "user", "content":
                    f"Write {cfg.get('skits_per_batch', 6)} new episodes. Vary the scene and who stars.\n"
                    f"Episodes so far:\n" + ("\n".join(done + queued) or "(none: this batch starts the series, "

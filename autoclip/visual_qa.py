@@ -18,6 +18,7 @@ import subprocess
 import sys
 
 from pydantic import BaseModel, Field
+from autoclip.caching import cache_last
 
 MIN_SCORE = 9   # Mochi 2026-12-03: "can it not be 10/10 or at least 9/10?"
 
@@ -85,7 +86,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
         import anthropic
         resp = anthropic.Anthropic().messages.parse(
             model=model, max_tokens=4000, output_config={"effort": "medium"},
-            messages=[{"role": "user", "content": content}], output_format=Verdict)
+            messages=[{"role": "user", "content": cache_last(content)}], output_format=Verdict)   # the median-of-3 repeats read the frames from cache
         v = resp.parsed_output
         if v is None:
             return False, "reviewer gave no verdict"

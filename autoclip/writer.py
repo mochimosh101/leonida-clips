@@ -3,6 +3,7 @@ import base64
 
 import anthropic
 from pydantic import BaseModel, Field
+from autoclip.caching import cached_system
 
 SYSTEM = """You write for "Leonida Clips", a YouTube Shorts channel of GTA 6 stream highlights.
 Every Short is narrated by the channel's fictional host, Rico Neon: a washed-up Vice City getaway
@@ -75,7 +76,7 @@ def write_copy(model: str, clip_title: str, streamer: str, transcript: str,
         model=model,
         max_tokens=16000,
         output_config={"effort": "low"},
-        system=(system or SYSTEM) + (f"\n\nLANGUAGE: {language}" if language else ""),
+        system=cached_system((system or SYSTEM) + (f"\n\nLANGUAGE: {language}" if language else "")),
         messages=[{
             "role": "user",
             "content": images + [{"type": "text", "text": (
