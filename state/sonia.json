@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
-      "on_screen_hook": "¿Y si te regeneraras?",
-      "hook": "¿Y si te volviera a crecer un brazo?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Pierdes un dedo... y vuelve en semanas",
-          "image_prompt": "Photorealistic vertical photo of a person in a bright kitchen looking amazed at their raised arm, soft natural light, cheerful mood, hands not in close-up",
-          "mood": "shock"
-        },
-        {
-          "line": "Las cicatrices dejarían de existir para siempre",
-          "image_prompt": "Photorealistic vertical portrait of a smiling athlete on a running track at sunrise, smooth healthy skin, confident pose",
-          "mood": "think"
-        },
-        {
-          "line": "Hasta tu corazón podría repararse solo",
-          "image_prompt": "Photorealistic vertical image of a pink axolotl swimming in a clear aquarium with green plants, soft glowing light",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Y lo más loco: el ajolote regenera patas, cola y hasta partes del corazón.",
-      "fact_mood": "mindblown",
-      "ending": "Parte 2 mañana: ¿y si fuéramos inmortales?",
-      "ending_style": "E2",
-      "title": "¿Y si te crecieran partes como al ajolote?",
-      "description": "¿Qué pasaría si los humanos pudiéramos regenerarnos como el ajolote? Sonia lo lleva al extremo con un dato real increíble.",
-      "tags": [
-        "ajolote",
-        "regeneración",
-        "cuerpo humano",
-        "biología",
-        "y si",
-        "curiosidades",
-        "axolotl",
-        "ciencia"
-      ]
-    },
-    {
       "series": "Planeta Tierra",
       "premise": "¿Y si dejara de llover para siempre?",
       "on_screen_hook": "¿Y si nunca más lloviera?",
@@ -303,7 +263,8 @@
     "¿Y si Cleopatra viajara al presente?",
     "¿Y si el café desapareciera del mundo?",
     "¿Y si durmiéramos con medio cerebro como los delfines?",
-    "¿Y si la Tierra tuviera dos soles?"
+    "¿Y si la Tierra tuviera dos soles?",
+    "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?"
   ],
   "posted": [
     {
@@ -772,6 +733,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-15T14:03:55Z"
+    },
+    {
+      "video_id": "t4Up0B-t6kw",
+      "episode": 22,
+      "title": "¿Y si te crecieran partes como al ajolote?",
+      "premise": "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
+      "series": "Cuerpo humano",
+      "hook_style": "H1",
+      "ending_style": "E2",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.6,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-15T20:24:44Z"
     }
   ],
   "skipped": [
