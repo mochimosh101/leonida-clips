@@ -29,6 +29,7 @@ import tempfile
 import requests
 import yaml
 from pydantic import BaseModel, Field
+from autoclip.caching import cached_system
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIPS = os.path.join(ROOT, "sonia", "clips")
@@ -118,7 +119,7 @@ def write_batch(cfg: dict, done: list[str], n: int) -> list[Episode]:
               + (f"\nLo que mejor funciona según las vistas: {cfg['writer_hint']}" if cfg.get("writer_hint") else ""))
     resp = client.messages.parse(
         model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"},
-        system=SYSTEM, messages=[{"role": "user", "content": prompt}], output_format=Batch,
+        system=cached_system(SYSTEM), messages=[{"role": "user", "content": prompt}], output_format=Batch,
     )
     eps = resp.parsed_output.episodes if resp.parsed_output else []
     return [e for e in eps if len(e.beats) == 3]
