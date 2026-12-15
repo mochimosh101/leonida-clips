@@ -299,6 +299,8 @@ def states(beats, total):
         bi = beats.index(s)
         shot = _shot(s, u, bi)
         fw, fl, cx = shot["fw"], shot["fl"], shot["cx"]
+        if shot.get("focus"):     # dry run 12-15: a grown Slayer's head left the top of a close-up; frame the size
+            fw *= max(1.0, s["cast"].get(shot["focus"], {}).get("size", 1.0))
         fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
         # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
         whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
@@ -679,6 +681,8 @@ def _graphics(frame, s, u, draw, wide=True):
         count = ""
     if sign and u > 1.6:
         sign = ""
+    if sign and set(re.findall(r"[A-Z0-9']+", sign)) & set(re.findall(r"[A-Z0-9']+", (s.get("say") or "").upper())):
+        sign = ""         # dry run 12-15: "TOMORROW" sign over the "TOMORROW," caption read as clutter
     if not wide:          # try 3 (12-15): "12" stamped on Kevin's forehead in a close-up; numbers float over wide shots only
         count = ""
     if not sign and not count:
