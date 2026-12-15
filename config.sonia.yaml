@@ -1,0 +1,46 @@
+# SONIA "¿Y si...?" channel (5th channel, Dec 2026): Spanish what-if Shorts hosted by Sonia, an AI presenter.
+# Used by .github/workflows/sonia.yml (python -m sonia.main). See sonia/main.py for the layout.
+channel_key: "sonia"
+state_file: "state/sonia.json"
+writer_model: "claude-opus-5-5"
+# free picture maker on Mochi's Cloudflare (Workers AI, FLUX schnell); only answers this repo's GitHub Actions
+image_maker_url: "https://sonia-img.potato-mosh.workers.dev"
+image_steps: 6                       # ~230 free neurons per picture; free allowance is 10k a day
+check_model: "claude-sonnet-5-5"     # looks at each picture and the finished Short before posting
+episodes_per_batch: 8
+# v2 (Dec 1): Sonia says each episode herself in 3 grok.com clips (sonia/say.py); no TTS voice, no stock reactions
+mode: "say"
+layout: split                      # Dec 8 test (Mochi): story on top, code-drawn parkour below; posted[].layout records it
+clips_ahead: 3                     # keep speaking clips ready for this many queued episodes (3 = ~1.5 days; less grok waste)
+
+voice:                               # free Microsoft Edge voice (warm Latin American Spanish)
+  edge_voice: "es-MX-DaliaNeural"
+  edge_rate: "+6%"
+  edge_pitch: "+0Hz"
+  fallback_voices: ["es-US-PalomaNeural", "es-MX-DaliaNeural", "es-CO-SalomeNeural"]
+
+# Mochi 2026-12-01: "Just don't put AI" -> YouTube AI label OFF and no on-screen AI tag (same as Rica's label choice).
+# One plain line in the description still says Sonia is an AI presenter (policy safety net).
+synthetic_label: false
+
+youtube:
+  privacy_status: "public"
+  category_id: "27"                  # Education
+  made_for_kids: false
+  base_tags: ["y si", "que pasaria si", "curiosidades", "datos curiosos", "ciencia", "sonia", "shorts"]
+
+# ---- Comment replies (autoclip/comments.py, .github/workflows/comments.yml) ----
+comments:
+  enabled: true
+  channel_title: "Sonia ¿Y si...?"
+  state_file: "state/comments-sonia.json"
+  max_per_day: 20
+  max_age_days: 30                 # Mochi 2026-12-10: answer everyone, older Shorts too
+  language: "Latin American Spanish"
+  persona: |
+    Sonia: la presentadora del canal "¿Y si...?", curiosa, cálida y con humor. Le encantan las preguntas
+    imposibles y responde con un dato curioso o una pregunta de vuelta. Español latino neutro. Es una
+    presentadora creada con IA y nunca dice ser humana. Si alguien propone una pregunta "¿y si...?", dale las
+    gracias con entusiasmo (sin prometer un video).
+# Monday review (Dec 14): H1 hooks ~9 views/Short vs ~2-4 for others; E2 endings ~10 vs ~2. Small sample, tilt only.
+writer_hint: "Hooks con pregunta directa (H1) en la mitad de los episodios; finales 'parte 2 mañana' (E2) en un tercio, con una premisa de seguimiento clara. Sigue variando el resto."

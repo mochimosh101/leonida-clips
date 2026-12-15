@@ -1,0 +1,106 @@
+name: Reply to comments (all channels)
+
+on:
+  schedule:
+    # Mochi 2026-12-03: "automate the comments so our AI reads it and copies how Barry would talk".
+    # Mochi 2026-12-04: replies were ~7 hours late because GitHub's timer rarely fires here. Now each run keeps
+    # watching for ~5.5 hours, then starts the next run itself. The timer below only restarts the chain if it stops.
+    # Mochi 2026-12-08: "make sure all channels can react and will comment on the comments" -> every channel.
+    # Spawn Point is checked every 5 minutes, the others every 15 (keeps the YouTube API quota free for uploads).
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Write the replies but don't post them"
+        type: boolean
+        default: false
+      scheduled:
+        description: "Timer start (ignored here; the daily cap does the pacing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: barry-comments   # same group as the old Barry-only workflow, so the two never overlap
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python deps
+        run: pip install "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "google-api-python-client>=2.100" "google-auth>=2.23"
+
+      - name: Watch comments and reply on every channel (~5.5 hours)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CID_: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC_: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          TOK_: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CID_ES: ${{ secrets.YOUTUBE_CLIENT_ID_ES }}
+          CSEC_ES: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES }}
+          TOK_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          CID_FACTS: ${{ secrets.YOUTUBE_CLIENT_ID_FACTS }}
+          CSEC_FACTS: ${{ secrets.YOUTUBE_CLIENT_SECRET_FACTS }}
+          TOK_FACTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FACTS }}
+          CID_SONIA: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA }}
+          CSEC_SONIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA }}
+          TOK_SONIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+          CID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
+          CSEC_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
+          TOK_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          CID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          CSEC_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+          TOK_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          CID_ANGEL: ${{ secrets.YOUTUBE_CLIENT_ID_ANGEL }}
+          CSEC_ANGEL: ${{ secrets.YOUTUBE_CLIENT_SECRET_ANGEL }}
+          TOK_ANGEL: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ANGEL }}
+        run: |
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          # config file : secret suffix : check every N loops (a loop is 5 minutes)
+          CHANNELS="config.roblox.yaml:ROBLOX:1 config.yaml::3 config.es.yaml:ES:3 config.facts.yaml:FACTS:3 config.sonia.yaml:SONIA:3 config.trade.yaml:TRADE:3 config.angel.yaml:ANGEL:3"
+          end=$(( $(date +%s) + ${{ inputs.dry_run && '60' || '19800' }} ))
+          n=0
+          while :; do
+            git pull -q --rebase origin main || true
+            for ch in $CHANNELS; do
+              IFS=: read -r cfg sfx every <<< "$ch"
+              [ $(( n % every )) -eq 0 ] || continue
+              tok="TOK_$sfx"; cid="CID_$sfx"; csec="CSEC_$sfx"
+              if [ -z "${!tok}" ]; then echo "$cfg: channel not connected; skipping"; continue; fi
+              echo "--- $cfg"
+              YOUTUBE_REFRESH_TOKEN="${!tok}" YOUTUBE_CLIENT_ID="${!cid:-$CID_}" YOUTUBE_CLIENT_SECRET="${!csec:-$CSEC_}" \
+                python -m autoclip.comments --config "$cfg" ${{ inputs.dry_run && '--dry-run' || '' }} \
+                || echo "::warning title=Comments ($cfg)::reply run hit an error; trying again next check"
+            done
+            if [ "${{ inputs.dry_run }}" != "true" ]; then
+              git add state/comments-*.json 2>/dev/null || true
+              if ! git diff --cached --quiet; then
+                git commit -qm "Comment replies log [skip ci]"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done || true
+              fi
+            fi
+            [ $(date +%s) -ge $end ] && break
+            n=$(( n + 1 ))
+            sleep 300
+          done
+
+      - name: Start the next watch
+        if: ${{ !inputs.dry_run && always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run comments.yml --ref main -R ${{ github.repository }} || true
