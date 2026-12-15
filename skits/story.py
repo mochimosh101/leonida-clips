@@ -568,9 +568,9 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
                 x, y = cx + math.cos(a) * v * u, cy + math.sin(a) * v * u + 300 * u * u
                 d.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(rng.uniform(90, 200)), 40, int(255 * max(0, 1 - u / 1.4))))
     elif fx in ("sparkle", "confetti", "glitter", "stars"):
-        n = 60 if fx in ("confetti", "glitter") else 28
-        for i in range(n):
-            x0, y0 = rng.uniform(140, 940), rng.uniform(250, 1250)
+        n = 60 if fx in ("confetti", "glitter") else 12      # sparkles: a few twinkles around the cast, not a sky
+        for i in range(n):                                    # full of them ("generic filler", montage run 12-15)
+            x0, y0 = (rng.uniform(140, 940), rng.uniform(250, 1250)) if n == 60 else (rng.uniform(260, 820), rng.uniform(640, 1150))
             ph = rng.uniform(0, 1.5)
             if fx in ("confetti", "glitter"):
                 y = y0 + 220 * ((u + ph) % 2.0); x = x0 + 30 * math.sin((u + ph) * 5)
@@ -627,14 +627,11 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
             for k in range(3):
                 a = k * 1.047
                 d.line([(x - math.cos(a) * r, y - math.sin(a) * r), (x + math.cos(a) * r, y + math.sin(a) * r)], fill=(235, 250, 255, 230), width=4)
-    elif fx == "fire":
-        for i in range(30):
-            ph = rng.uniform(0, 1); a = (u * 1.4 + ph) % 1
-            # montage run 12-15: flames rising through the frame read as "a stray orange blob" over legs and captions;
-            # keep them a low band of flames along the bottom edge, under the caption
-            x = rng.uniform(60, 1020) + 20 * math.sin(u * 7 + i); y = 1880 - 300 * a; r = 46 * (1 - a) + 8
-            d.ellipse((x - r, y - r * 1.4, x + r, y + r), fill=(255, int(80 + 150 * a), 30, int(200 * (1 - a))))
-        L = L.filter(ImageFilter.GaussianBlur(6))
+    elif fx == "fire":       # montage runs 12-15: drawn flames read as "stray orange bokeh blobs" twice; a warm
+        for k in range(24):  # flickering glow rising from the bottom edge reads as firelight instead
+            y0 = H - 40 * k
+            al = int(120 * (1 - k / 24) ** 2 * (0.85 + 0.15 * math.sin(u * 13 + k)))
+            d.rectangle((0, y0 - 40, W, y0), fill=(255, 120, 30, al))
     elif fx == "alarm":
         if int(u * 4) % 2 == 0:
             d.rectangle((0, 0, W, H), fill=(255, 30, 30, 70))
