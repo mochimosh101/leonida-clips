@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 WORLDS = {"spawn": "town", "obby": "sky", "bedroom": "bedroom", "classroom": "classroom", "home": "home",
           "forest": "forest", "castle": "castle"}   # scene -> big Kenney-kit world (skits/web/worlds.js); others keep their own set
-ESTABLISH = 1.8              # seconds of fly-in over the world at the start of a story
+ESTABLISH = 0.9              # seconds of fly-in over the world at the start of a story
 EXTRAS = 7                   # background townsfolk strolling behind the cast (world scenes only)
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
@@ -220,17 +220,56 @@ def punches(beats):
     return out
 
 
-def _shot(s, u):
-    """Camera for this moment of a beat. Research (Dec 2026): top story Shorts change shot every 0.5-2.5 s, so a
-    long beat without its own alternate camera cuts to a tighter shot on its lead character every ~1.8 s."""
-    dur = s["t"][1] - s["t"][0]
-    if s.get("alt"):
-        return s["alt"] if int(u / 1.6) % 2 == 1 else s["cam"]
+CUT = 1.25                   # seconds per shot inside a beat (Mochi 2026-12-14: "not much scenes, not much going on")
+WIDE_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer"}
+
+
+def _shot(s, u, bi=0):
+    """Camera for this moment of a beat: a dict with frame_w, floor_frac, cam_x and the angle (yaw/lift/roll).
+
+    Every beat is cut into shots of about CUT seconds that cycle like an edited cartoon: the set-up shot, then a
+    3/4 close-up on whoever is talking, a reaction close-up on whoever is listening, a low hero angle on a big
+    action and a tilted push-in on the twist. Close-ups only hold the character they frame (see `focus`)."""
     fw, fl, cx = s["cam"]
-    if dur > 3.2 and len(s["cast"]) <= 2 and fw > 6.5 and int(u / 1.8) % 2 == 1:
-        lead_x = next(iter(s["cast"].values()))["x"]
-        return (fw * 0.74, min(1.05, fl + 0.06), cx + (lead_x - cx) * 0.6)
-    return s["cam"]
+    dur = s["t"][1] - s["t"][0]
+    n = max(1, round(dur / CUT))
+    si = min(n - 1, int(u / (dur / n)))
+    cast = s["cast"]
+    ids = list(cast)
+    spk = s.get("voice") if s.get("voice") in cast else None
+    lead = spk or ids[0]
+    others = [c for c in ids if c != lead]
+    act = cast[lead].get("action", "")
+    side = (1 if cast[lead]["x"] < cx else -1) if len(ids) > 1 else (1 if bi % 2 else -1)
+    # a crowd stays straight-on (an angle put Slayer in front of Kevin, preview 2026-12-14 at 34.1 s); a pair swings a little
+    if len(ids) <= 2 and fw > 8.0:   # fill the frame: wide two-shots left the top half an empty wall (reviewer 2026-12-15)
+        fw = max(8.0, fw * 0.86)
+    if fw >= 6.5:                    # lift the cast so heads sit above the caption line (CAP_Y), not behind the words
+        fl = min(fl, 0.79)
+    wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
+    if s.get("alt"):
+        if si % 2 == 1:
+            fw, fl, cx = s["alt"]
+        return dict(wide, fw=fw, fl=fl, cx=cx, yaw=0)
+    if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
+        return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
+    # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
+    cu = lambda c, yaw: dict(fw=5.4, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+    menu = [wide]
+    if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
+        # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
+        menu += [dict(wide, fw=fw * (1.06 if len(ids) > 1 else 0.85), yaw=(-6 * side if len(ids) == 2 else 0), lift=-0.6)]
+    else:
+        menu += [cu(lead, 22 * side)]
+        if others:
+            menu += [cu(others[0], -22 * side)]
+        if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake"):
+            menu += [dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)]
+    if s.get("twist") and si == n - 1:
+        return dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)
+    if n == 1:
+        return menu[1] if (spk and len(menu) > 1 and dur < 1.6) else wide
+    return menu[si % len(menu)]
 
 
 def states(beats, total):
@@ -242,8 +281,12 @@ def states(beats, total):
         t = i / FPS
         s = _beat_at(beats, t)
         u = t - s["t"][0]
-        fw, fl, cx = _shot(s, u)
-        fw = fw - s.get("push", 0.35) * u / (s["t"][1] - s["t"][0])
+        bi = beats.index(s)
+        shot = _shot(s, u, bi)
+        fw, fl, cx = shot["fw"], shot["fl"], shot["cx"]
+        fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
+        # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
+        whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
         # zoom punch + a little shake on the emphasised word
         k = max([math.exp(-(t - h) / 0.12) for h in hits if 0 <= t - h < 0.45] or [0.0])
         fw *= 1 - 0.07 * k
@@ -252,8 +295,12 @@ def states(beats, total):
         talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
+            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 3.4:
+                continue          # a close-up holds only its character: no stray arm at the frame edge
             action = c.get("action", "")
             at = u - c.get("act_at", 0.0)
+            if action in ("walk_out", "fall"):   # leave at the end of the beat, not at its start: an exit early in
+                at = u - max(c.get("act_at", 0.0), s["t"][1] - s["t"][0] - 1.1)   # a long beat left an empty frame
             if action and at < 0:
                 action = ""
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
@@ -299,7 +346,9 @@ def states(beats, total):
                 extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
                 extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
         out.append(dict(scene=s["scene"], **extra, avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
-                        cam_x_st=round(cx + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
+                        cam_x_st=round(cx + whip + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
+                        cam_yaw=round(shot.get("yaw", 0.0) + 2.5 * math.sin(t * 0.5), 2),
+                        cam_lift=shot.get("lift", 0.0), cam_roll=shot.get("roll", 0.0),
                         sway_y=round(0.03 * math.sin(t * 0.8) + shake, 3), sway_x=round(shake * 0.7, 3), chars=chars))
     return out
 
