@@ -165,6 +165,13 @@ FORMAT
   scene, digits only with an optional $, sign or K/M ("100", "-40", "$1,000", "12M"; never words), sign = a red banner that flashes the place or
   time for a second ("LUNCH", "TOWN HALL", "DAY 7", "3 DAYS LATER"). Use count on the beats where the rule's number changes, sign when a montage
   jumps to a new place or a time skip. Each on at most a third of the beats.
+- WHAT SEPARATES HITS FROM FLOPS (watch log session 6: a creator compared 45 hits with 16 flops from the same
+  channels; same look, same cutting, only the story differed). (1) The rule fits in one sentence, is said in the first
+  3-4 seconds, and by second 10 the viewer knows the PRICE of breaking it. (2) A kid-sized fear or wish (a monster,
+  something that sounds exactly like your mom, being the weakest kid in school), never grown-up sadness like grief or
+  getting old. (3) The hero is weak and wins BECAUSE of that weakness (the kid with snail powers is the only one who
+  can stick to the wet cliff). (4) SHOW the twist in one picture (no breath comes out of dad's mouth in the cold),
+  never explain it in three sentences. And let it ESCALATE: a street, then the town, then the kingdom or the world.
 - EVERY LINE INVENTS (watch log session 4: Gelo's 17.5M "nobody steps on the ground" against 1K copycats with the
   same captions and counters). Never restate the rule: each montage line shows a NEW invention the town made to live
   with it (houses joined by rope bridges, grandma shops by zipline, the mailman delivers by fishing rod, the dog has

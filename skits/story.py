@@ -27,6 +27,7 @@ EXTRAS = 7                   # background townsfolk strolling behind the cast (w
 CINE = True                  # cinematic post: AO, bloom, depth blur, grade (scene.js cinePipeline)
 AVATARS = "v2"               # modern Roblox-style cast (skits/web/avatars.js), Mochi 2026-12-06
 STUDIO_CHARS = True   # Roblox Studio R15 cast (assets/studio) in our own sets; Mochi picked this look 2026-12-06
+NARR_PITCH = 1.36     # narrator pitch factor (1.0 = Edge's own voice)
 PAD = 0.08            # breath after each line. Was 0.45: Mochi's 2026-12-07 "too slow"; the viral reference talks at ~270 wpm
 # with no dead air (research_notes/Roblox story pacing and emotion/mochi_reference_ironman.md)
 
@@ -173,6 +174,14 @@ def voice_beats(work):
                                 "-c:a", "libmp3lame", "-q:a", "2", cut], check=True)
                 mp3, dur = cut, (probe(cut) or z - a)
                 words = [(w0 - a, w1 - a, w) for w0, w1, w in words]
+                if b.get("voice", "narr") == "narr" and NARR_PITCH != 1.0:
+                    # the format's "tiny fast voice" is a normal voice pitched up ~1.36x (watch log session 6,
+                    # luvellydreamer's measurement of the big channels); keep Edge's speed, raise only the pitch
+                    hi = mp3[:-4] + "p.mp3"
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+                                    f"asetrate=24000*{NARR_PITCH},aresample=24000,atempo={1 / NARR_PITCH:.4f}",
+                                    "-c:a", "libmp3lame", "-q:a", "2", hi], check=True)
+                    mp3 = hi
         except Exception as e:  # noqa: BLE001 - local preview without network TTS
             print(f"TTS unavailable ({type(e).__name__}); estimating timings")
             toks = b["say"].split()

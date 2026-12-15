@@ -562,8 +562,10 @@ function buildSet(name) {
 
 // lights
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0x6b5a48, 1.25); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2dd, 2.6);
-key.position.set(8, 18, 14); key.castShadow = true;
+// Roblox daylight (watch log session 6, measured on the big channels): a pure white sun 45 degrees to the side and a
+// little above the faces (a key from the camera's direction left faces flat), blue sky spill, pale grey shadows
+const key = new THREE.DirectionalLight(0xffffff, 2.6);
+key.position.set(13, 16, 13); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -6, near: 1, far: 60 });
 key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 4;
@@ -901,7 +903,7 @@ window.renderFrame = function (st) {
   }
   camera.updateMatrixWorld();
   // key light follows the camera a little so shadows stay in frame
-  key.position.set(camX + 8, 18, 14); key.target.position.set(camX, 0, 0);
+  key.position.set(camX + 13, 16, 13); key.target.position.set(camX, 0, 0);
 
   const seen = new Set();
   const anchors = {};

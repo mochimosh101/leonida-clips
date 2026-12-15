@@ -108,7 +108,9 @@ function aim(g, root, d) {
 //    before every move and an overshoot after it;
 //  * push arm angles further (x ARM_GAIN), keep the torso calmer (x TORSO_GAIN) unless the move is big (falls, rolls),
 //  * straighten elbows and widen the arm swing in walks, jogs and idles (Roblox limbs are straight).
-const STYLE = { step: 15, A: 1.6, h: 0.08, ARM_GAIN: 1.35, LOCO_ARM_GAIN: 1.6, TORSO_GAIN: 0.55, STRAIGHT: 0.65 };
+const STYLE = { step: 15, A: 1.6, h: 0.08, ARM_GAIN: 1.35, LOCO_ARM_GAIN: 1.6, TORSO_GAIN: 0.55, STRAIGHT: 0.65, LOCO_BOB: 0.2, LOCO_KNEE: 0.45 };
+// Roblox walks (watch log session 6, luvellydreamer measured the big channels): legs swing straight from the hip, the
+// knee bends only in the step, the hips never drop. So walks and idles keep almost no bob and straighter knees.
 const LOCO = /^(Walk|Jog|Sprint|Idle|Crouch_Fwd|Zombie_Walk)/;
 
 function blended(ch, dt) {
@@ -158,7 +160,7 @@ export function applyClip(t, ch) {
   t.body.quaternion.copy(hipQ);
   const p = rot(s.pos.pelvis.clone().sub(LIB.base.pos.pelvis));
   const travel = ch.clip_travel ? 0 : 1;          // keep sideways drift unless Python moves the root itself
-  const hipNow = new THREE.Vector3(p.x * k * travel, legH + p.y * k * (loco ? 1.4 : 1.0), p.z * k * travel);   // a bigger walk bob
+  const hipNow = new THREE.Vector3(p.x * k * travel, legH + p.y * k * (loco ? STYLE.LOCO_BOB : 1.0), p.z * k * travel);   // a bigger walk bob
   t.body.position.copy(hipNow.sub(new THREE.Vector3(0, legH, 0).applyQuaternion(hipQ)));
   t.body.scale.set(1, 1, 1);
   // waist: spine_03 change relative to the hips
@@ -185,7 +187,9 @@ export function applyClip(t, ch) {
     aim(t.elbows[i], t.root, fore);
     // legs keep the plain clip: a filtered leg kicked out stiffly (reviewer 12-15, Mia at 9.6 s) and slides the feet
     aim(t.legs[i], t.root, ldir(s, "thigh" + sd, "calf" + sd));
-    aim(t.knees[i], t.root, ldir(s, "calf" + sd, "foot" + sd));
+    let shin = ldir(s, "calf" + sd, "foot" + sd);
+    if (loco) shin = shin.lerp(ldir(s, "thigh" + sd, "calf" + sd), STYLE.LOCO_KNEE).normalize();
+    aim(t.knees[i], t.root, shin);
   });
   t.root.rotation.y = (ch.turn || 0) * Math.PI / 180;
   t.setFace(ch);
