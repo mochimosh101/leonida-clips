@@ -233,7 +233,7 @@ CUT = 1.25                   # seconds per shot inside a beat (Mochi 2026-12-14:
 WIDE_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer"}
 
 
-INSERT_FW, INSERT_FL, INSERT_DX = 3.6, 1.12, 1.5
+INSERT_FW, INSERT_FL, INSERT_DX = 4.6, 0.98, 0.8   # prop and the whole face (a half face read as a mis-zoom, 12-15)
 
 
 def _shot(s, u, bi=0):
@@ -310,7 +310,7 @@ def states(beats, total):
         talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
-            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 3.4:
+            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 4.6:   # 3.4 let an arm intrude at the edge (12-15)
                 continue          # a close-up holds only its character: no stray arm at the frame edge
             action = c.get("action", "")
             at = u - c.get("act_at", 0.0)
@@ -630,12 +630,15 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
             d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 205, int(90 * max(0, 1 - u / 3))))
         L = L.filter(ImageFilter.GaussianBlur(18))
     elif fx == "ice":
-        d.rectangle((0, 0, W, H), fill=(140, 210, 255, int(60 * min(1, u / 0.4))))
-        for i in range(18):
-            x, y = rng.uniform(100, 980), rng.uniform(300, 1300); r = rng.uniform(14, 30) * min(1, u / 0.3)
-            for k in range(3):
-                a = k * 1.047
-                d.line([(x - math.cos(a) * r, y - math.sin(a) * r), (x + math.cos(a) * r, y + math.sin(a) * r)], fill=(235, 250, 255, 230), width=4)
+        # try 3 (12-15): snowflakes over an indoor face read as "a stray effect layer"; frost creeps in from the
+        # frame edges instead, with a light cold tint, and never crosses the middle
+        k = min(1.0, u / 0.6)
+        yy, xx = np.mgrid[0:H:4, 0:W:4]
+        edge = np.minimum(np.minimum(xx, W - xx), np.minimum(yy, H - yy)).astype(np.float32)
+        a = np.clip(1 - edge / (230 * k + 1), 0, 1) ** 1.6 * 200 + 40 * k
+        rgba = np.zeros(a.shape + (4,), np.uint8)
+        rgba[..., 0], rgba[..., 1], rgba[..., 2], rgba[..., 3] = 225, 242, 255, np.clip(a, 0, 255).astype(np.uint8)
+        L = Image.fromarray(rgba, "RGBA").resize((W, H), Image.BILINEAR)
     elif fx == "fire":       # montage runs 12-15: drawn flames read as "stray orange bokeh blobs" twice; a warm
         for k in range(24):  # flickering glow rising from the bottom edge reads as firelight instead
             y0 = H - 40 * k
@@ -658,7 +661,7 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
         return None
     return L
 
-def _graphics(frame, s, u, draw):
+def _graphics(frame, s, u, draw, wide=True):
     """Cheap 2D graphics that carry a beat (watch log session 2: the 111M/65M "HUSS" videos and the letter/blocks hits):
     a location or time sign banner up top ("LUNCH", "DAY 7") and a big popping number or short label over the scene
     ("100", "-40", "12M VIEWS")."""
@@ -671,6 +674,8 @@ def _graphics(frame, s, u, draw):
         count = ""
     if sign and u > 1.6:
         sign = ""
+    if not wide:          # try 3 (12-15): "12" stamped on Kevin's forehead in a close-up; numbers float over wide shots only
+        count = ""
     if not sign and not count:
         return
     d = ImageDraw.Draw(frame)
@@ -694,7 +699,7 @@ def _graphics(frame, s, u, draw):
             f = draw.font(int((150 if len(count) <= 5 else 104) * pop))
             neg = count.startswith("-")
             col = (255, 80, 80) if neg else (255, 222, 60)
-            d.text((draw.SAFE_CX, 560), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
+            d.text((draw.SAFE_CX, 470), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
 
 
 def overlay(frame, t, beats, draw):
@@ -718,7 +723,7 @@ def overlay(frame, t, beats, draw):
         fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
         if fl is not None:
             frame.alpha_composite(fl)
-    _graphics(frame, s, u, draw)
+    _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):
