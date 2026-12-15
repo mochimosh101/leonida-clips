@@ -34,6 +34,7 @@ import tempfile
 import requests
 import yaml
 from pydantic import BaseModel, Field
+from autoclip.caching import cached_system
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1080, 1920, 30
@@ -171,7 +172,7 @@ def write_batch(cfg: dict, topics: list[dict], recent_hooks: list[str]) -> list[
               f"Recent hooks (don't reuse): {'; '.join(recent_hooks[-40:]) or 'none'}.")
     resp = anthropic.Anthropic().messages.parse(
         model=cfg["writer_model"], max_tokens=12000, output_config={"effort": "medium"},
-        system=SYSTEM, messages=[{"role": "user", "content": prompt}], output_format=Batch)
+        system=cached_system(SYSTEM), messages=[{"role": "user", "content": prompt}], output_format=Batch)
     eps = resp.parsed_output.episodes if resp.parsed_output else []
     out = []
     for t, e in zip(topics, eps):

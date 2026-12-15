@@ -16,6 +16,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from skits import story
+from autoclip.caching import cached_system
 
 ROOT = story.ROOT
 STATE = os.path.join(ROOT, "state", "roblox-stories.json")
@@ -214,7 +215,7 @@ def _rank(client, cfg, stories) -> list:
             if i == j:
                 continue
             try:
-                r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=400, system=JUDGE,
+                r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=400, system=cached_system(JUDGE),
                                            messages=[{"role": "user", "content": f"A:\n{texts[i]}\n\nB:\n{texts[j]}"}])
                 pick = next((c.text for c in r.content if getattr(c, "type", "") == "text"), "A").strip().upper()[:1]
             except Exception as e:  # noqa: BLE001 - judging is a bonus, never block writing
@@ -248,7 +249,7 @@ def write_batch(cfg, state, n=3) -> list[dict]:
         try:
             resp = client.messages.parse(
                 model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=20000, output_config={"effort": "medium"},
-                system=SYSTEM, output_format=Story,
+                system=cached_system(SYSTEM), output_format=Story,
                 messages=[{"role": "user", "content": "Write 1 new multi-part story with a premise, hero wound and set "
                            "piece unlike anything below. Episodes already posted or written:\n" + avoid}])
         except Exception as e:  # noqa: BLE001 - one bad draft shouldn't sink the batch
@@ -293,7 +294,7 @@ def restage(cfg, ep) -> dict:
     try:
         r = anthropic.Anthropic().messages.parse(
             model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=12000, output_config={"effort": "low"},
-            system=SYSTEM, output_format=Restaged,
+            system=cached_system(SYSTEM), output_format=Restaged,
             messages=[{"role": "user", "content": "Re-stage this already-written part. Keep the words; for every beat (same "
                        f"count, same order: {len(ep['beats'])}) choose setup, chars (the speaker must be in chars), exprs, "
                        "actions, holds and fx following the PLACES, MOVEMENT AND OBJECTS and SHOW IT rules.\n" + lines}])
