@@ -280,3 +280,83 @@ def joints(t: float, seed: int, *, word_idx: int | None = None, word_age: float 
         elif a == "fall":
             p.update(arm_l=160, arm_r=160, elbow_l=20, elbow_r=20, out_l=40, out_r=40)
     return p
+
+
+# ---------- real animation clips (Quaternius UAL 1+2, CC0, assets/anims; played by skits/web/mocap.js) ----------
+# Mochi 2026-12-15: "the animation looks bad and actions are non existent". Each action plays a real clip; a
+# one-shot clip settles back into idle with a short crossfade. Actions with no clip keep the jointed poses above.
+CLIP_LEN = {
+    "Idle_Loop": 2.5, "Idle_Talking_Loop": 2.93, "Walk_Loop": 1.33, "Jog_Fwd_Loop": 0.93, "Sprint_Loop": 0.67,
+    "Jump_Start": 1.33, "Jump_Loop": 2.5, "Jump_Land": 1.27, "Death01": 2.4, "Dance_Loop": 1.0, "Hit_Chest": 0.33,
+    "Hit_Head": 0.43, "Hit_Knockback": 0.83, "Punch_Cross": 1.0, "Punch_Jab": 0.87, "Roll": 1.47, "Interact": 2.0,
+    "PickUp_Table": 0.83, "Crouch_Fwd_Loop": 2.0, "Crouch_Idle_Loop": 2.93, "Sitting_Idle_Loop": 1.67,
+    "Sitting_Talking_Loop": 2.93, "Push_Loop": 2.67, "Spell_Simple_Shoot": 0.5, "Sword_Regular_Combo": 3.0,
+    "Idle_FoldArms_Loop": 2.5, "Idle_No_Loop": 2.5, "Yes": 2.5, "Idle_TalkingPhone_Loop": 2.93, "OverhandThrow": 1.33,
+    "ClimbUp_1m": 0.67, "Slide_Loop": 2.0, "Consume": 1.33, "TreeChopping_Loop": 0.97, "Melee_Hook": 0.47,
+    "Zombie_Walk_Fwd_Loop": 1.33, "Zombie_Scratch": 1.8, "NinjaJump_Start": 0.97, "NinjaJump_Land": 1.27,
+}
+# action -> clip (speed); "jump" is a three-part sequence handled in clip_for
+ACTION_CLIPS = {
+    "walk_in": ("Sprint_Loop", 1.0), "walk_out": ("Sprint_Loop", 1.0), "run": ("Jog_Fwd_Loop", 1.0),
+    "sneak": ("Crouch_Fwd_Loop", 1.0), "dance": ("Dance_Loop", 1.0), "fall": ("Death01", 1.3),
+    "spin": ("Roll", 1.0), "think": ("Idle_FoldArms_Loop", 1.0), "nod": ("Yes", 1.0), "shake": ("Idle_No_Loop", 1.0),
+    "look_phone": ("Idle_TalkingPhone_Loop", 1.0), "show": ("Interact", 1.0),
+    # new actions the writers can use now that they look right
+    "punch": ("Punch_Cross", 1.0), "hit": ("Hit_Chest", 0.6), "knockback": ("Hit_Knockback", 0.8),
+    "sit": ("Sitting_Idle_Loop", 1.0), "climb": ("ClimbUp_1m", 0.7), "throw": ("OverhandThrow", 1.0),
+    "slide": ("Slide_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
+    "push": ("Push_Loop", 1.0), "eat": ("Consume", 1.0), "zombie": ("Zombie_Walk_Fwd_Loop", 1.0),
+    "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Melee_Hook", 0.8),
+}
+# first-reaction clips for a new expression (the face shows the emotion; the body sells it)
+EXPR_CLIPS = {"shocked": ("Hit_Chest", 0.5), "smug": ("Idle_FoldArms_Loop", 1.0), "angry": ("Idle_No_Loop", 1.0)}
+FADE = 0.3
+
+
+def _clip(name, ct):
+    return dict(clip=name, clip_t=round(ct, 3))
+
+
+def _then_idle(name, ct, idle, t):
+    """Play a one-shot, then crossfade into the idle loop."""
+    n = CLIP_LEN.get(name, 1.0)
+    if ct <= n or "Loop" in name or name == "Death01":
+        return _clip(name, ct)
+    k = min(1.0, (ct - n) / FADE)
+    return dict(clip=name, clip_t=round(n - 1e-3, 3), clip2=idle, clip2_t=round(t, 3), mix=round(k, 3))
+
+
+def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, talking: bool = False,
+             expr: str = "neutral", expr_t: float = 9.0, hold: str = "") -> dict | None:
+    """Clip state for one character this frame, or None to keep the jointed poses (holding a prop, or an action
+    without a clip: wave, cheer, facepalm, cry, point, bow, check_time)."""
+    tt = t + seed * 0.37                    # each character's idle runs out of step with the others
+    idle = "Idle_Talking_Loop" if talking else "Idle_Loop"
+    if action and action_t >= 0:
+        if action == "jump":
+            a, b = CLIP_LEN["Jump_Start"] * 0.5, CLIP_LEN["Jump_Land"]
+            ct = action_t * 1.6
+            if ct < a:
+                return _clip("Jump_Start", ct + CLIP_LEN["Jump_Start"] * 0.5)
+            return _then_idle("Jump_Land", ct - a, idle, tt)
+        if action in ACTION_CLIPS:
+            name, speed = ACTION_CLIPS[action]
+            return _then_idle(name, action_t * speed, idle, tt)
+        return None
+    if hold:
+        return None
+    if expr in EXPR_CLIPS and 0 <= expr_t < 1.6:
+        name, speed = EXPR_CLIPS[expr]
+        return _then_idle(name, expr_t * speed, idle, tt)
+    return _clip(idle, tt)
+
+
+def clip_turn(action: str, action_t: float, base: float) -> float:
+    """Face the way a clip moves: entrances run in from the right (toward -x), exits run off to the right."""
+    if action == "walk_in" and 0 <= action_t < 0.75:
+        return -90.0
+    if action == "walk_out" and action_t >= 0:
+        return 90.0
+    if action in ("run", "sneak", "zombie") and action_t >= 0:
+        return 65.0 if base >= 0 else -65.0
+    return base
