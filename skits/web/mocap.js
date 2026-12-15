@@ -108,7 +108,11 @@ function aim(g, root, d) {
 //    before every move and an overshoot after it;
 //  * push arm angles further (x ARM_GAIN), keep the torso calmer (x TORSO_GAIN) unless the move is big (falls, rolls),
 //  * straighten elbows and widen the arm swing in walks, jogs and idles (Roblox limbs are straight).
-const STYLE = { step: 15, A: 1.6, h: 0.08, ARM_GAIN: 1.35, LOCO_ARM_GAIN: 1.6, TORSO_GAIN: 0.55, STRAIGHT: 0.65, LOCO_BOB: 0.2, LOCO_KNEE: 0.45 };
+const STYLE = { step: 15, A: 1.6, h: 0.08, ARM_GAIN: 1.35, LOCO_ARM_GAIN: 1.6, TORSO_GAIN: 0.55, STRAIGHT: 0.65, LOCO_BOB: 0.2, LOCO_KNEE: 0.45,
+  LOCO_ARM_MAX: 70, LOCO_LEG_MAX: 55, ELBOW_MAX: 100, LOCO_ELBOW_MAX: 30 };
+// 12-15 motion study (larpniverse, zaylento, neyroblox23, vette_tv at 12 fps): Roblox runs swing straight arms about
+// 60 deg and legs about 50 deg; arms never fly overhead in a run, and an elbow never folds flat so the forearm never
+// floats beside the upper arm. Caps in degrees.
 // Roblox walks (watch log session 6, luvellydreamer measured the big channels): legs swing straight from the hip, the
 // knee bends only in the step, the hips never drop. So walks and idles keep almost no bob and straighter knees.
 const LOCO = /^(Walk|Jog|Sprint|Idle|Crouch_Fwd|Zombie_Walk)/;
@@ -131,6 +135,20 @@ function scaleQ(q, g) {          // rotation angle x g, same axis
   if (Math.abs(ang) < 1e-5) return q.clone();
   const ax = new THREE.Vector3(q.x, q.y, q.z).normalize();
   return new THREE.Quaternion().setFromAxisAngle(ax, ang * g);
+}
+function capDir(d, maxDeg) {     // limit the angle away from hanging straight down
+  const ang = d.angleTo(DOWN), mx = maxDeg * Math.PI / 180;
+  if (ang <= mx) return d;
+  const ax = new THREE.Vector3().crossVectors(DOWN, d);
+  if (ax.lengthSq() < 1e-8) return d;
+  return DOWN.clone().applyAxisAngle(ax.normalize(), mx);
+}
+function capBend(up, fore, maxDeg) {   // limit the bend between two segments
+  const ang = up.angleTo(fore), mx = maxDeg * Math.PI / 180;
+  if (ang <= mx) return fore;
+  const ax = new THREE.Vector3().crossVectors(up, fore);
+  if (ax.lengthSq() < 1e-8) return up.clone();
+  return up.clone().applyAxisAngle(ax.normalize(), mx);
 }
 function gainDir(d, g) {         // angle away from hanging straight down x g (capped short of straight up)
   const ang = d.angleTo(DOWN);
@@ -179,16 +197,23 @@ export function applyClip(t, ch) {
   t.root.updateMatrixWorld(true);
   sides.forEach((sd, i) => {
     const g = loco ? STYLE.LOCO_ARM_GAIN : STYLE.ARM_GAIN;
-    const up = gainDir(filt("upperarm" + sd, "lowerarm" + sd), g);
+    let up = gainDir(filt("upperarm" + sd, "lowerarm" + sd), g);
     let fore = gainDir(filt("lowerarm" + sd, "hand" + sd), g);
-    if (loco) fore = fore.lerp(up, STYLE.STRAIGHT).normalize();      // straight Roblox arms when walking or idling
+    if (loco) {                                                      // straight Roblox arms when walking or idling
+      up.x *= 0.35; up.normalize();                                  // swing front-to-back, not out to the side
+      up = capDir(up, STYLE.LOCO_ARM_MAX);
+      fore = fore.lerp(up, STYLE.STRAIGHT).normalize();
+    }
+    fore = capBend(up, fore, loco ? STYLE.LOCO_ELBOW_MAX : STYLE.ELBOW_MAX);
     aim(t.arms[i], t.root, up);
     t.arms[i].updateMatrixWorld(true);
     aim(t.elbows[i], t.root, fore);
     // legs keep the plain clip: a filtered leg kicked out stiffly (reviewer 12-15, Mia at 9.6 s) and slides the feet
-    aim(t.legs[i], t.root, ldir(s, "thigh" + sd, "calf" + sd));
+    let thigh = ldir(s, "thigh" + sd, "calf" + sd);
+    if (loco) { thigh.x *= 0.5; thigh = capDir(thigh.normalize(), STYLE.LOCO_LEG_MAX); }
+    aim(t.legs[i], t.root, thigh);
     let shin = ldir(s, "calf" + sd, "foot" + sd);
-    if (loco) shin = shin.lerp(ldir(s, "thigh" + sd, "calf" + sd), STYLE.LOCO_KNEE).normalize();
+    if (loco) shin = capBend(thigh, shin.lerp(thigh, STYLE.LOCO_KNEE).normalize(), 40);
     aim(t.knees[i], t.root, shin);
   });
   t.root.rotation.y = (ch.turn || 0) * Math.PI / 180;
