@@ -224,6 +224,9 @@ CUT = 1.25                   # seconds per shot inside a beat (Mochi 2026-12-14:
 WIDE_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer"}
 
 
+INSERT_FW, INSERT_FL, INSERT_DX = 3.6, 1.12, 1.5
+
+
 def _shot(s, u, bi=0):
     """Camera for this moment of a beat: a dict with frame_w, floor_frac, cam_x and the angle (yaw/lift/roll).
 
@@ -263,6 +266,9 @@ def _shot(s, u, bi=0):
         menu += [cu(lead, 22 * side)]
         if others:
             menu += [cu(others[0], -22 * side)]
+        hold = cast[lead].get("hold", "")
+        if hold and hold not in ("balloon",):        # an insert on the prop in the hand (watch log session 5: GibbsonTV's
+            menu.insert(2, dict(cu(lead, 16 * side), fw=INSERT_FW, fl=INSERT_FL, lift=-0.4, cx=cast[lead]["x"] + INSERT_DX))   # 14M Short lives on inserts)
         if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake"):
             menu += [dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)]
     if s.get("twist") and si == n - 1:
