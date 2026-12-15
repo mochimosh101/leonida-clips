@@ -1,187 +1,187 @@
 {
   "queue": [
     {
-      "title": "Student hands in a fake doctor's note \ud83d\udc80 Roblox",
-      "hook": "Signed: Doctor Mum.",
+      "title": "Customer service puts a man on hold IN PERSON \ud83d\udc80 Roblox",
+      "hook": "Face to face. Please hold.",
       "scene": "shop",
       "start_cast": [
         "barry",
-        "kevin"
+        "slayer"
       ],
       "lines": [
         {
-          "who": "kevin",
-          "text": "Doctor's note, bro. I can't do the test.",
-          "expr": "smug",
-          "action": "",
-          "hold": "letter"
-        },
-        {
           "who": "barry",
-          "text": "Signed Doctor Mum. In crayon.",
+          "text": "Barry's Shop, how can I help? Please hold.",
           "expr": "neutral",
           "action": "",
-          "hold": "letter"
+          "hold": "phone"
         },
         {
-          "who": "kevin",
-          "text": "She's a real doctor, bro. Of mums.",
-          "expr": "smug",
+          "who": "slayer",
+          "text": "I'm right here. I want to return this clock.",
+          "expr": "angry",
           "action": "",
-          "hold": "none"
+          "hold": "clock"
         },
         {
           "who": "barry",
-          "text": "It says you're allergic to Tuesdays.",
+          "text": "Your call is important to us.",
           "expr": "neutral",
           "action": "",
           "hold": ""
         },
         {
-          "who": "kevin",
-          "text": "Severe, bro. I break out in homework.",
-          "expr": "sad",
+          "who": "slayer",
+          "text": "I'm not calling! We're face to face!",
+          "expr": "angry",
           "action": "shake",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Diagnosis: too cool for maths.",
+          "text": "You are caller number three hundred.",
           "expr": "neutral",
           "action": "",
           "hold": ""
         },
         {
-          "who": "kevin",
-          "text": "Mum wrote it. She said I tried my best all week.",
+          "who": "slayer",
+          "text": "There's literally nobody else in the shop!",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Eighteen years in a call centre. Faces frighten me.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
-          "who": "barry",
-          "text": "Your mum was also your job reference, Kevin.",
-          "expr": "neutral",
+          "who": "slayer",
+          "text": "Fine. I'm calling you. From right here.",
+          "expr": "angry",
           "action": "facepalm",
-          "hold": ""
+          "hold": "phone"
         },
         {
-          "who": "kevin",
-          "text": "And my lawyer, bro.",
+          "who": "barry",
+          "text": "Hello, caller! A clock return? Wonderful.",
           "expr": "happy",
-          "action": "",
+          "action": "wave",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Then I'm excused too. Doctor Mum signed mine.",
-          "expr": "smug",
-          "action": "walk_out",
+          "text": "Please hold.",
+          "expr": "neutral",
+          "action": "",
           "hold": ""
         }
       ],
-      "description": "Substitute teacher Barry vs a doctor's note signed by Doctor Mum. In crayon. #shorts #comedy",
+      "description": "Slayer just wants to return a clock. Barry only knows how to do phones. #shorts #comedy #customerservice",
       "tags": [
         "roblox skit",
         "roblox animation",
         "funny skit",
         "comedy animation",
-        "fake doctors note",
-        "substitute teacher",
-        "school",
+        "customer service",
+        "on hold",
+        "relatable",
         "shorts"
       ]
     },
     {
-      "title": "Noob buys lava insurance from a trader \ud83d\udc80 Roblox Obby",
-      "hook": "Lava insurance. 50 Robux.",
-      "scene": "obby",
+      "title": "Trader tries to out-trade a 2006 NPC \ud83d\udc80 Roblox",
+      "hook": "Limited? Barry's older.",
+      "scene": "trade",
       "start_cast": [
         "mia",
-        "kevin"
+        "barry"
       ],
       "lines": [
         {
           "who": "mia",
-          "text": "Lava insurance, Kevin. Fifty Robux. Totally fair.",
+          "text": "Barry, limited trophy. Only fifty exist.",
           "expr": "smug",
           "action": "",
-          "hold": "letter"
+          "hold": "trophy"
         },
         {
-          "who": "kevin",
-          "text": "Bro, I'm covered! Watch this.",
-          "expr": "happy",
-          "action": "fall",
-          "hold": ""
+          "who": "barry",
+          "text": "I have a coin. Only one ever minted. 2006.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "coin"
         },
         {
-          "who": "kevin",
-          "text": "Bro, I still died. Where's my payout?",
-          "expr": "shocked",
+          "who": "mia",
+          "text": "Okay. Limited pet egg. Hatches tomorrow.",
+          "expr": "smug",
+          "action": "",
+          "hold": "egg"
+        },
+        {
+          "who": "barry",
+          "text": "I was there when that egg was laid. 2009.",
+          "expr": "neutral",
           "action": "",
           "hold": ""
         },
         {
           "who": "mia",
-          "text": "Fine print. It only covers green lava.",
+          "text": "Fine. My rarest thing. A photo of a rare sword.",
+          "expr": "angry",
+          "action": "",
+          "hold": "photo"
+        },
+        {
+          "who": "barry",
+          "text": "I took that photo.",
           "expr": "smug",
           "action": "",
           "hold": ""
         },
         {
-          "who": "kevin",
-          "text": "Then sell me orange lava insurance too!",
-          "expr": "happy",
-          "action": "",
-          "hold": "money"
-        },
-        {
           "who": "mia",
-          "text": "Done. Seventy Robux. Premium plan.",
-          "expr": "happy",
-          "action": "",
-          "hold": "money"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, this is red lava!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": "none"
-        },
-        {
-          "who": "kevin",
-          "text": "I just want to finish one obby before school.",
+          "text": "My first trade ever, someone scammed me. I never stopped.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
-          "who": "mia",
-          "text": "Wait, the platform's moving!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
+          "who": "barry",
+          "text": "Then have this. Fair trade. Coin for nothing.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "none"
         },
         {
-          "who": "kevin",
-          "text": "Lava insurance? Two hundred Robux, bro. Totally fair.",
-          "expr": "smug",
+          "who": "mia",
+          "text": "Barry... thank you. Truly.",
+          "expr": "happy",
           "action": "",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Kevin! Limited coin, only one exists. 500 Robux!",
+          "expr": "smug",
+          "action": "walk_out",
           "hold": ""
         }
       ],
-      "description": "MiaTradez sells kevin2013 lava insurance. Every lava turns out to be a different colour. #shorts #roblox #obby",
+      "description": "Mia pitches her rarest items to the one NPC who's older than all of them. #shorts #roblox #trading",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox obby",
-        "roblox scam",
-        "roblox noob",
-        "roblox lava",
-        "roblox funny",
-        "shorts"
+        "roblox trading",
+        "limited items",
+        "roblox npc",
+        "barry's shop",
+        "shorts",
+        "funny roblox"
       ]
     }
   ],
@@ -329,9 +329,17 @@
       "youtube_id": "tDtYmgXT_us",
       "format": "skit",
       "posted_at": "2026-12-14T15:49:16Z"
+    },
+    {
+      "part": 19,
+      "title": "Noob's tycoon made ONE coin in three years \ud83d\udc80 Roblox (Part 19)",
+      "hook": "Three years. One coin.",
+      "youtube_id": "1rABxbEsYD0",
+      "format": "skit",
+      "posted_at": "2026-12-15T00:22:16Z"
     }
   ],
-  "next_part": 19,
+  "next_part": 20,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -14454,6 +14462,488 @@
         "median 5/10 over [6, 5, 5]; score 6/10; 8.6s: The bubble 'KEVIN, THAT'S OUR ONLY SWORD.' points at kevin2013, but Kevin cannot be saying his own name. The line belongs to another character (likely the off-screen Barry), so the bubble is attributed to the wrong speaker.; 17.1s: The bubble 'TWENTY YEARS AT THIS COUNTER. GONE IN FOUR SECONDS.' points at kevin2013, but it is clearly Barry's line. Barry is not even in the shot, so the bubble effectively points at the wrong character.; 12.9s\u201321.4s: The sword prop in MiaTradez's hands clips through her torso and arm. Its placement is awkward and reads as a glitch.; 25.7s: There is an abrupt cut to Barry and Kevin with Kevin saying 'Welcome aboard, bro. First day?'. With no transition or flashback cue, it is confusing after 'she's the boss now'.; 30.0s: The 'COMMENT TO ENTER!' bubble is tiny and hard to read on a phone. It only becomes readable by 33.7s. | to reach 9: Give off-screen speakers proper attribution. Either show Barry on screen when he speaks (8.6s, 17.1s) or use an off-screen bubble style with a tail toward the frame edge or a name label. Never point a bubble at Kevin for lines he doesn't say.; Fix the sword prop attachment on Mia so it sits in her hand without clipping through her body.; Add a clear transition or a 'meanwhile'/'earlier' cue before the 25.7s scene change, or reorder the scenes so the story flows.; Make the giveaway 'COMMENT TO ENTER!' bubble full size from the start of the end card. || score 5/10; 8.6s: the bubble 'KEVIN, THAT'S OUR ONLY SWORD.' has its tail pointing at kevin2013, so Kevin appears to be talking to himself. The line clearly belongs to another character (Barry), who isn't in the shot, so the bubble points at the wrong speaker.; 17.1s: the bubble 'TWENTY YEARS AT THIS COUNTER. GONE IN FOUR SECONDS.' is Barry's lament but points at kevin2013, who is grinning. Barry is not on screen, so the bubble points at nobody correct.; 8.6s\u201321.4s: Mia holds the sword in an awkward, clipping grip against her body and hair. It reads as a glitchy prop attachment rather than a deliberate hold.; 25.7s: the scene jumps abruptly to Barry and Kevin with a different camera framing. This appears to be a flashback with no visual cue, which confuses the timeline after the 'sorry Barry' line.; 30.0s: the 'COMMENT TO ENTER!' bubble is tiny and its text is hard to read, with a long thin tail stretched across to Barry's face. At 33.7s it is enlarged, so the sizing is inconsistent and the early frame looks unfinished. | to reach 9: Show Barry on screen when he speaks at 8.6s and 17.1s (cut to him or put him in the two-shot), and point those bubbles' tails at Barry's head instead of Kevin's.; Fix Mia's sword attachment so it sits cleanly in her hand without clipping into her torso and hair.; Add a clear transition or label (e.g. 'EARLIER...' or a wipe) before the 25.7s Barry/Kevin scene, or reorder it so the story flows chronologically.; Render the giveaway 'COMMENT TO ENTER!' bubble at its final readable size from the first frame, with a short tail placed near Barry's mouth. || score 5/10; 8.6s: The line 'KEVIN, THAT'S OUR ONLY SWORD.' is clearly spoken by someone else (Barry, who is off-screen), but the bubble's tail points at kevin2013. Kevin appears to be addressing himself, which breaks the dialogue.; 17.1s: The line 'TWENTY YEARS AT THIS COUNTER. GONE IN FOUR SECONDS.' is Barry's lament, but the bubble points at kevin2013 again. Barry is not in the shot, so the bubble is attributed to the wrong character.; 12.9s\u201321.4s: The sword Mia is holding clips through her torso, hair and arm instead of resting in her hand.; 8.6s\u201321.4s: Mia stands frozen in nearly the same pose through every shot. The scene feels static, and the punchline 'He gave away the sword' is never shown.; 30.0s: The 'COMMENT TO ENTER!' bubble is tiny and hard to read on a phone. It is fixed by 33.7s, but the first appearance looks unfinished. | to reach 9: Put Barry on screen (or cut to him) for 'Kevin, that's our only sword' and 'Twenty years at this counter\u2026', and point those bubbles' tails at Barry, not Kevin.; Fix the sword attachment so it sits in Mia's hand with no clipping through her body or hair.; Add a visible beat of Kevin handing over the sword, with a reaction shot, so the joke lands visually.; Give Mia varied poses and expressions across the shots.; Make the giveaway's 'Comment to enter' bubble its full readable size from the first frame it appears."
       ],
       "at": "2026-12-13T16:09:35Z"
+    },
+    {
+      "title": "Student hands in a fake doctor's note \ud83d\udc80 Roblox",
+      "hook": "Signed: Doctor Mum.",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Doctor's note, bro. I can't do the test.",
+          "expr": "smug",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "Signed Doctor Mum. In crayon.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "She's a real doctor, bro. Of mums.",
+          "expr": "smug",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "It says you're allergic to Tuesdays.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Severe, bro. I break out in homework.",
+          "expr": "sad",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Diagnosis: too cool for maths.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Mum wrote it. She said I tried my best all week.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Your mum was also your job reference, Kevin.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "And my lawyer, bro.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then I'm excused too. Doctor Mum signed mine.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": ""
+        }
+      ],
+      "description": "Substitute teacher Barry vs a doctor's note signed by Doctor Mum. In crayon. #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "fake doctors note",
+        "substitute teacher",
+        "school",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [7, 8, 7]; score 7/10; 1.0s and 3.8s: the doctor's note Kevin holds clips through his torso, so a thin white line cuts across the smiley shirt instead of the paper sitting in his hand.; 7.5s\u201322.5s: Barry's held note pokes out awkwardly from his fist at an odd angle, and the prop reads as a floating sliver.; 1.0s/15.0s: Barry's grey hair block looks like a flat slab stuck to the side of his head, reading slightly like a model glitch.; 26.3s\u201329.4s: the giveaway end card is a hard tonal switch from the skit with a blurred background. It's acceptable, but the CTA screen feels generic compared to the episode. | to reach 9: Attach the note to Kevin's hand (parent it to the hand bone) so it never intersects his torso at 1.0s and 3.8s.; Fix Barry's note grip so the paper sits flat between his fingers rather than spearing out of his fist.; Clean up Barry's side-hair geometry so it wraps the head instead of looking like a detached slab.; Add a couple more reaction cuts or close-ups like the one at 18.8s (e.g., on Barry's punchline at 22.5s) to break up the static two-shot. || score 8/10; 7.5s\u201322.5s: the paper note in Barry's hand clips into his own fist and forearm instead of being gripped cleanly; noticeable on close inspection.; 18.8s: the cut to a solo Kevin close-up has no speech bubble or caption, so the beat reads as slightly empty. Minor.; 26.3s\u201329.4s: the giveaway end card is a hard tonal switch from the skit, with a blurred, re-dressed set. It reads as a pasted ad rather than part of the episode. Minor. | to reach 9: Fix the note prop so it sits between Barry's fingers rather than intersecting his hand mesh (7.5s, 11.3s, 15.0s, 22.5s).; Add a short reaction caption or sound-effect label to the 18.8s close-up so the frame isn't text-empty.; Ease the transition into the giveaway card, for example with a quick wipe or a Barry line leading into it, so it feels like part of the episode. || score 7/10; 1.0s and 3.8s: the note/paper held by kevin2013 clips straight through his torso, showing as a thin white line across the smiley shirt.; 7.5s\u201322.5s: the paper in Barry's hand intersects his fingers and clips through his hand instead of being gripped.; 1.0s\u201322.5s: Barry has a flat grey block on the side of his head that reads like a texture or geometry glitch rather than hair or headphones.; 18.8s: the close-up on kevin has no caption or bubble, so the beat feels empty and the punchline context is unclear.; 22.5s: the bubble text reads in mixed colours ('SIGNED' blue, 'MINE.' black), so the emphasis is inconsistent and slightly confusing. | to reach 9: Re-pose kevin's hand so the note sits in front of his body without passing through the torso (1.0s, 3.8s).; Attach the paper properly to Barry's hand so it doesn't clip through his fingers.; Fix or redesign the grey patch on Barry's head so it clearly reads as an intended accessory.; Add a reaction caption or sound-effect text to the 18.8s close-up so it lands as a beat rather than dead air.; Make keyword highlighting consistent across bubbles."
+      ],
+      "at": "2026-12-14T22:27:03Z"
+    },
+    {
+      "title": "Noob buys lava insurance from a trader \ud83d\udc80 Roblox Obby",
+      "hook": "Lava insurance. 50 Robux.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Lava insurance, Kevin. Fifty Robux. Totally fair.",
+          "expr": "smug",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'm covered! Watch this.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I still died. Where's my payout?",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine print. It only covers green lava.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Then sell me orange lava insurance too!",
+          "expr": "happy",
+          "action": "",
+          "hold": "money"
+        },
+        {
+          "who": "mia",
+          "text": "Done. Seventy Robux. Premium plan.",
+          "expr": "happy",
+          "action": "",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, this is red lava!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "I just want to finish one obby before school.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Wait, the platform's moving!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Lava insurance? Two hundred Robux, bro. Totally fair.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez sells kevin2013 lava insurance. Every lava turns out to be a different colour. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "roblox scam",
+        "roblox noob",
+        "roblox lava",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 4/10 over [4, 3, 4]; score 4/10; 23.7s: No characters on screen at all; the speech bubble 'LAVA INSURANCE? TWO HUNDRED ROBUX, BRO. TOTALLY FAIR.' points at empty sky. The scene shows only floating platforms, so the bubble points at nobody.; 19.8s: Kevin has disappeared from the scene and only Mia is shown. The yellow-colored line 'I JUST WANT TO FINISH ONE OBBY BEFORE SCHOOL.' uses Kevin's text color but is attached to Mia, so the speaker attribution looks wrong.; 1.0s\u201319.8s: The green obby platform floats directly behind/on top of the characters' heads and name tags (kevin2013 at 1.0\u201315.8s, MiaTradez at 19.8s). It reads like a glitchy floating bar stuck to their heads.; 4.0s, 7.9s, 11.9s: Kevin's yellow arm/a stray yellow platform pokes out from behind Mia's body, which looks like a clipping artifact.; Throughout: The un-tinted light-blue sky panel is a hard-edged rectangle with a notch on the right (visible at 19.8s and 23.7s). The background reads as a misaligned layer rather than a coherent sky.; Abrupt cut from the empty 23.7s scene to the giveaway end card (27.7s), with no punchline resolution on screen. | to reach 9: Keep both characters on screen for the final line at 23.7s, with the bubble tail pointing at the actual speaker (Mia).; Fix the 19.8s shot: show Kevin speaking his own line, or recolor and reassign the bubble so the speaker and color match.; Move the green and yellow obby platforms out from behind the characters' heads and bodies, or place them clearly in the background, so they don't collide with name tags or clip through limbs.; Make the sky background fill the frame cleanly instead of a notched rectangle with visible edges.; Add a clear punchline beat or reaction shot before the giveaway card, so the skit doesn't end on an empty scene. || score 3/10; 23.7s: No characters on screen. The speech bubble 'LAVA INSURANCE? TWO HUNDRED ROBUX, BRO.' points at empty sky with only two floating platform bars, so the punchline is said by nobody. This is a broken or empty frame.; 19.8s: Kevin has disappeared and Mia stands alone in the middle. The line 'I just want to finish one obby before school' fits Kevin's character, so the speaker attribution looks wrong and the scene jumps abruptly.; 1.0s\u201319.8s: A green obby platform bar floats right behind the characters' heads. It sits beside and under the kevin2013 tag and behind Mia's head at 19.8s, which looks like a layering glitch rather than set dressing.; 15.8s: A yellow platform bar pokes out between the two characters at chest height, which looks like a clipping artifact.; 1.0s, 4.0s: Mia's head and outstretched arm extend into the right-side red UI zone. The face is mostly clear, but the framing is tight.; 27.7s\u201331.0s: The episode cuts abruptly from the skit to a giveaway ad with a completely different 3D art style and no transition. | to reach 9: Keep the speaker visible in the 23.7s punchline shot so the bubble tail points at a character's face. Show Mia, or Kevin if it is his line.; Keep both characters on screen at 19.8s, or have Kevin deliver his own line with his name tag.; Move the green and yellow obby platform bars behind the set or out of the character area so they don't sit on heads or name tags.; Shift Mia slightly left so her head and arms stay inside the safe zone.; Add a short transition or end card between the skit and the giveaway segment. || score 4/10; 23.7s: Both characters are gone, leaving an empty set with only floating platforms. The speech bubble 'LAVA INSURANCE? TWO HUNDRED ROBUX, BRO. TOTALLY FAIR.' points at nobody.; 19.8s: Kevin has vanished and Mia stands alone. Her line 'I just want to finish one obby before school' reads like Kevin's line, so the speaker attribution looks wrong.; 1.0s-15.8s: The green obby platform sits directly behind Kevin's head and touches the 'kevin2013' name tag, so it looks like a stray bar stuck to his head.; 19.8s: The green platform pokes out behind Mia's head under her name tag, which looks like a glitch.; 4.0s/7.9s: A yellow platform bar is visible between the characters at shoulder height and reads like a detached arm or limb.; 23.7s: The scene feels unfinished with large empty space and no action, an awkward dead moment before the end card. | to reach 9: Keep a character on screen at 23.7s (e.g., Mia, or Kevin delivering the punchline) and point the bubble's tail at that character's head.; Fix the 19.8s staging so the right character speaks the 'finish one obby before school' line, with both characters visible or the correct one on screen.; Move the floating green and yellow platforms away from character heads and name tags, or remove them during dialogue, so nothing looks attached to the characters.; Add a clear visual payoff (e.g., Kevin falling into the lava, or a reaction shot) instead of the empty set before the giveaway card."
+      ],
+      "at": "2026-12-14T22:29:50Z"
+    },
+    {
+      "title": "Contestant phones a friend for EVERY question \ud83d\udc80 Roblox",
+      "hook": "Phone a friend. Already?",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "For the cake: what colour is the sky?",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake"
+        },
+        {
+          "who": "kevin",
+          "text": "Phone a friend, bro. Immediately.",
+          "expr": "happy",
+          "action": "",
+          "hold": "phone"
+        },
+        {
+          "who": "kevin",
+          "text": "Hello? Bro, should I phone a friend?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You've phoned a friend about phoning a friend.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Mum says never make big choices alone.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Hang on. My phone's ringing.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "Hello, Kevin. It's blue. Stop calling me.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Blue! Final answer, bro!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Correct. Question two: what's your name?",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake"
+        },
+        {
+          "who": "kevin",
+          "text": "Phone a friend, bro.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Game show host Barry asks the easiest question ever. Kevin's lifeline has a twist. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "game show",
+        "phone a friend",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 6/10 over [6, 6, 6]; score 6/10; 7.4s: Kevin's phone renders as a thin black rod that clips straight through his torso and across the smiley-face shirt logo, so it reads as a glitch rather than a phone.; 22.3s: Same phone clipping in the close-up. The black rod pierces through Kevin's chest and the smiley logo, and the close-up makes it very obvious.; 11.1s and 14.9s: Kevin's head is tilted sharply sideways relative to his body and his cap is skewed, so the neck looks twisted or broken instead of reading as a deliberate pose.; 1.0s\u20137.4s: The 'cake' Barry holds is a flat, plain white disc floating at his hand. It doesn't read as a cake. At 7.4s it swings up beside his face and looks like a prop glitch.; 22.3s: The close-up has no speech bubble or caption for about 3.7s, which creates a dead visual beat before the giveaway card. | to reach 9: Fix the phone pose so it sits in Kevin's hand in front of his body with no rod intersecting the torso (7.4s, 22.3s), or rotate it so it renders as a recognizable phone shape.; Limit Kevin's head tilt to a natural angle (about 15\u00b0 max) at 11.1s and 14.9s so the neck doesn't look broken.; Replace the white disc with a recognizable cake model (frosting, layers, candles) held firmly in Barry's hands.; Add a reaction bubble or caption to the 22.3s close-up (e.g. Kevin's punchline) so the beat isn't empty. || score 6/10; 7.4s: Kevin's phone renders as a thin black rod sticking straight through his chest/torso, a clear clipping glitch.; 22.3s: the same black rod pokes through Kevin's torso and out past the smiley logo in the close-up, so the clipping is very visible at full size.; 7.4s: Barry's raised hand clips into his own face and glasses, and the cake plate intersects his shoulder.; 3.7s: the cake plate Barry holds clips into his arm and torso.; 11.1s\u201318.6s: the cake Barry was holding vanishes with no explanation, a continuity break.; 11.1s and 14.9s: Kevin's head and cap tilt at an odd angle with his face half hidden under the cap brim, so his expression is hard to read. | to reach 9: Fix Kevin's phone prop so it sits in his hand as a flat phone instead of a rod through his body (7.4s, 22.3s).; Fix Barry's hand-to-face pose and the cake clipping into his arm and shoulder (3.7s, 7.4s).; Keep the cake visible, or show Barry putting it down, before he pulls out his phone.; Keep Kevin's head tilt small enough that his face stays readable under the cap. || score 6/10; 7.4s: Kevin's phone renders as a thin black rod sticking straight through his torso and the smiley logo on his shirt. This is a visible clipping glitch.; 22.3s: In the close-up on Kevin, the same black phone rod pierces horizontally through his chest and smiley logo. The clipping is very obvious at this zoom level.; 1.0s / 3.7s: The cake prop is a flat beige disc floating beside Barry rather than sitting clearly in his hands. At 3.7s it intersects his arm and shoulder, so it reads as a glitch rather than a cake.; 7.4s: Barry's hand goes up to his face while the cake disc is tilted behind his head. The prop clips into his arm and head area.; 11.1s / 14.9s: Kevin's head is tilted at an odd angle with the cap swallowing half his face, so he looks broken or squashed. At 14.9s his phone also clips into his hand.; 11.1s: Barry's phone hovers slightly off his hand instead of being held. | to reach 9: Fix the phone prop on Kevin so it is held in his hand instead of rendering as a rod through his torso (7.4s, 22.3s).; Give the cake a proper model (layers, frosting) and attach it to Barry's hands so it never intersects his arm or head (1.0s\u20137.4s).; Limit Kevin's head tilt so the cap doesn't cover his face, and attach the phones to the characters' hands (11.1s\u201318.6s).; Re-check the close-up shot at 22.3s for any remaining prop clipping, since the zoom magnifies every flaw."
+      ],
+      "at": "2026-12-14T23:06:29Z"
+    },
+    {
+      "title": "Tryhard buys a SKIP STAGE key from a trader \ud83d\udc80 Roblox Obby",
+      "hook": "Skip any stage. 500 Robux.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Skip-stage key. Skips any stage. Only 500 Robux.",
+          "expr": "smug",
+          "action": "",
+          "hold": "key"
+        },
+        {
+          "who": "slayer",
+          "text": "I don't need skips. I'm on a 500 win streak.",
+          "expr": "angry",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Stage one, attempt forty-eight, though?",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Watch this. Easiest jump in the game.",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My little brother beat this in four minutes.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Give me the key.",
+          "expr": "angry",
+          "action": "",
+          "hold": "key"
+        },
+        {
+          "who": "slayer",
+          "text": "It sent me back to the start!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It skips the stage you're on. Totally fair.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Let me show you how it's done.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Skip-stage key. Only a thousand Robux.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Slayer refuses help on stage one. Then he buys it. Then Mia tries the jump. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard",
+        "roblox trading",
+        "lava",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 5/10 over [5, 4, 5]; score 5/10; 25.1s: Both characters are gone and the stage is empty, yet the bubble 'SKIP-STAGE KEY. ONLY A THOUSAND ROBUX.' points at empty sky. It points at nobody and reads like a rendering glitch.; 16.7s and 20.9s: The green platform pokes out from behind MiaTradez's hat and name tag. It looks like a layering or clipping glitch.; 1.0s to 12.5s: The green floating platform sits right next to xX_SLAYER_Xx's name tag and head, and the yellow platform pokes out between the two characters. The set reads cluttered and the depth looks confused.; 8.4s: MiaTradez's arm and hand overlap xX_SLAYER_Xx's arm, so the characters visibly clip into each other.; 25.1s: The frame is mostly an empty scene, with the light-blue backdrop rectangle and bare platforms dominating the shot. | to reach 9: At 25.1s, keep the speaker (MiaTradez or the next seller) on screen so the bubble tail points at a visible character. Alternatively, cut away to a reaction shot of Slayer.; Move the green and yellow platforms so they don't sit behind name tags or heads, or render them behind the characters with clear spacing (for example, place the green platform higher and to the side).; Space the characters so arms don't intersect during gestures (8.4s), or put the gesturing arm on the outside.; Fill the empty frames with a character or a reaction so no shot shows just the bare set. || score 4/10; 25.1s: The speech bubble 'SKIP-STAGE KEY. ONLY A THOUSAND ROBUX.' points at empty space. Both characters are gone from the scene, so the line comes from nobody and the frame shows only two floating platforms.; 16.7s-20.9s: xX_SLAYER_Xx vanishes without any visible jump, fall or transition, and Mia abruptly jumps to center stage. Viewers can't tell what happened to the payoff.; 1.0s-20.9s: The green platform sits right behind the xX_SLAYER_Xx name tag and the top of his head. At 16.7s and 20.9s it is also behind Mia's name tag and hat, so it clips with the characters and looks cluttered.; 1.0s-12.5s: The yellow platform pokes out between the two characters at torso height, which reads as a clipping artifact rather than a deliberate prop.; 25.1s: The empty scene with no characters reads as broken or unfinished just before the giveaway card. | to reach 9: At 25.1s, keep the speaker on screen (Mia, now selling to the next victim) with the bubble tail pointing at her face.; Show xX_SLAYER_Xx's jump or fall between 12.5s and 16.7s so his disappearance is the visible punchline.; Move the green platform so it doesn't sit behind name tags or heads, for example higher up or off to the side.; Move the yellow platform clear of the space between the characters' bodies, or put it visibly in the background.; Add a short transition into the giveaway card instead of cutting from an empty scene. || score 5/10; 25.1s: Both characters are gone, leaving an empty set with two bare platforms. The speech bubble 'SKIP-STAGE KEY. ONLY A THOUSAND ROBUX.' points at empty space, so no one is shown saying the line.; 1.0s\u201312.5s: The floating green platform sits directly behind and against the xX_SLAYER_Xx name tag and the top of his head. It reads as a stray UI bar overlapping the label.; 16.7s and 20.9s: The green platform pokes out from behind MiaTradez's name tag and hat, which looks like a layering glitch.; 16.7s\u201320.9s: xX_SLAYER_Xx vanishes with no transition when the scene switches to Mia alone. This is jarring.; 1.0s\u201325.1s: The set has a large flat light-blue rectangle with an odd notched corner on the right, floating over the gradient sky. It looks like an unfinished placeholder background.; 4.2s\u201325.1s: The episode title cards disappear after the opening, so the hook text is gone after about 2s. This is minor. | to reach 9: At 25.1s, keep the speaking character (Mia or a new seller) on screen with the bubble tail pointing at their head, or cut the empty-stage shot entirely.; Move the green and yellow obstacle platforms so they don't sit behind or against name tags and heads. Put them clearly in the background, away from the characters, or remove them during dialogue.; Show xX_SLAYER_Xx leaving, for example jumping and falling into the lava, so his disappearance at 16.7s reads as a story beat instead of a pop-out.; Replace the flat notched blue rectangle with a full-bleed sky or a proper obby backdrop so the set looks finished."
+      ],
+      "at": "2026-12-14T23:08:15Z"
+    },
+    {
+      "title": "Wizard apprentice turns every spell into cake \ud83d\udc80 Roblox",
+      "hook": "Every spell. Just cake.",
+      "scene": "obby",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Watch, Master Barry. Fireball!",
+          "expr": "happy",
+          "action": "spin",
+          "hold": "wand"
+        },
+        {
+          "who": "barry",
+          "text": "That's a sponge cake, Kevin.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cake"
+        },
+        {
+          "who": "kevin",
+          "text": "Okay, okay. Lightning bolt!",
+          "expr": "angry",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Lemon drizzle. Still warm, to be fair.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, turn that dragon to stone!",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The dragon is now a wedding cake. Four tiers.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "My grandma ran a bakery. It's in my blood.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Give me that. Undo everything!",
+          "expr": "angry",
+          "action": "spin",
+          "hold": "wand"
+        },
+        {
+          "who": "barry",
+          "text": "Battenberg. It's contagious.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, the dragon says it's delicious.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin's first day of wizard school. Every spell comes out as a bake. #shorts #comedy #wizard",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "wizard",
+        "fantasy comedy",
+        "cake",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [6, 7, 7]; score 6/10; 3.8s and 7.6s: the 'cake' is a flat, untextured cream circle floating in mid-air between the characters. It reads as a placeholder or rendering glitch, not a sponge cake or lemon drizzle, which undercuts the 'just cake' punchline.; 11.4s and 15.2s: the cake prop is a flat disc pasted over Barry's arm/hand area with no visible grip, so it looks clipped through his body.; 22.9s: a grey translucent disc (the cake?) clips into Barry's head and hand while he eats, partially obscuring his face.; Payoff gap: the episode promises spells, but no fireball, stone or dragon effects are shown. Shots stay static two-shots, so the visual gag never lands on screen.; 26.7s\u201329.9s: the giveaway end card is unrelated to the skit and runs about 3+ seconds of near-static frames, which feels tacked on. | to reach 9: Replace the flat cream circle with an actual 3D cake model (sponge layers, lemon icing) held in Barry's hand, with no floating and no clipping through his arm or face.; Show a brief visual 'spell' moment (sparkle or poof) where the expected fireball or stone turns into cake, so the hook pays off visually.; Fix the eating animation at 22.9s so the cake doesn't intersect Barry's face.; Add slight camera moves or cuts between the static two-shots, and tighten the end card to under 2 seconds or add motion to it. || score 7/10; 3.8s and 7.6s: the 'cake' prop is a flat, featureless cream disc floating between the characters. It reads as a blank circle or a rendering glitch, not a sponge cake or lemon drizzle, so the punchline doesn't land visually.; 11.4s and 15.2s: the cake prop clips into Barry's hand and arm; it looks pasted on rather than held.; 22.9s: Barry's face is half hidden behind a grey disc and his arm while he eats, so his reaction is barely readable.; Whole skit (1.0s\u201322.9s): no spell effect ever appears (no fireball flash, no stone spell). The hook 'Every spell. Just cake.' is carried only by the dialogue, which feels low-effort.; Whole skit: the camera, background and character positions stay almost identical for about 23 seconds, so the staging feels static. | to reach 9: Replace the flat disc with a recognizable 3D cake model (layers, icing, a lemon slice for the lemon drizzle) and attach it properly to Barry's hand so it doesn't clip.; Add a short spell VFX burst (sparkles or a fireball poof) each time Kevin casts, resolving into the cake, to sell the gag visually.; At 22.9s, have Barry eat with the cake below his mouth or in profile so his face and reaction stay visible.; Add a couple of camera cuts or punch-ins (on Barry's deadpan, on Kevin's reaction) to break up the static two-shot. || score 7/10; 3.8s & 7.6s: the 'cake' is a flat, featureless cream circle floating between the characters. It reads like a placeholder or missing texture, not a sponge cake or lemon drizzle.; 11.4s & 15.2s: the cake is still a flat disc stuck to Barry's side and clips into his arm and apron.; 19.1s: Kevin's head is twisted sideways at an awkward angle, so his face is mostly turned away and looks broken while he reacts.; 22.9s: Barry's face is half-covered by his arm and a grey disc during the eating gag. The grey blob is hard to read as cake.; Whole skit: none of the 'spells' (fireball, stone, dragon) is visualized. No dragon or effect ever appears, so the payoff 'the dragon says it's delicious' points at nothing on screen.; Whole skit: static staging. Both characters stay in the same spots for ~24s with no cuts or camera moves. | to reach 9: Replace the flat disc with a proper 3D cake model (layers, icing, slice) that each character holds cleanly, with no clipping into arms or apron.; Add a quick visual payoff per spell: a puff or sparkle as Barry casts, the cake appearing, and a cartoon dragon briefly shown for the 'turn the dragon to stone' and 'delicious' beats.; Fix Kevin's head rotation at 19.1s so his face stays visible to camera.; Keep Barry's face visible while eating at 22.9s, e.g. a side bite with the cake below his mouth.; Add a couple of camera punch-ins or angle cuts on key lines to break up the static two-shot."
+      ],
+      "at": "2026-12-14T23:46:28Z"
     }
   ]
 }
