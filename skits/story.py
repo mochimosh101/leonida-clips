@@ -233,7 +233,7 @@ CUT = 1.25                   # seconds per shot inside a beat (Mochi 2026-12-14:
 WIDE_ACTIONS = {"jump", "fall", "dance", "spin", "walk_in", "walk_out", "run", "sneak", "cheer"}
 
 
-INSERT_FW, INSERT_FL, INSERT_DX = 4.6, 0.98, 0.8   # prop and the whole face (a half face read as a mis-zoom, 12-15)
+INSERT_FW, INSERT_FL, INSERT_DX = 5.2, 0.98, 0.8   # prop and the whole face (a half face read as a mis-zoom, 12-15)
 
 
 def _shot(s, u, bi=0):
@@ -266,7 +266,7 @@ def _shot(s, u, bi=0):
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
         return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
     # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
-    cu = lambda c, yaw: dict(fw=5.4, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+    cu = lambda c, yaw: dict(fw=6.0, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
         # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
@@ -569,13 +569,13 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(L)
     if fx in ("thunder", "explosion", "lightning"):
-        k = max(0.0, 1 - u / 0.35) if u < 0.35 else (max(0.0, 1 - (u - 0.6) / 0.25) * 0.6 if 0.6 <= u < 0.85 else 0)
+        k = max(0.0, 1 - u / 0.12) if u < 0.12 else (0.5 if 0.3 <= u < 0.36 else 0)   # a white pop, not a washed-out frame (12-15)
         col = (255, 255, 255) if fx != "explosion" else (255, 170, 60)
         if k > 0:
-            d.rectangle((0, 0, W, H), fill=col + (int(170 * k),))
+            d.rectangle((0, 0, W, H), fill=col + (int(150 * k),))
         if fx in ("thunder", "lightning") and u < 0.5:          # a jagged bolt
-            x, y, pts = rng.uniform(300, 780), 0, []
-            while y < (1300 if fx == "lightning" else 900):
+            x, y, pts = (rng.uniform(80, 260) if rng.uniform(0, 1) < 0.5 else rng.uniform(820, 1000)), 0, []   # beside the cast, never
+            while y < 760:                                                                          # through a face
                 pts.append((x, y)); x += rng.uniform(-70, 70); y += rng.uniform(50, 110)
             d.line(pts, fill=(255, 255, 210, 255), width=14); d.line(pts, fill=(255, 255, 255, 255), width=5)
         if fx == "explosion":
@@ -586,10 +586,11 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
     elif fx in ("sparkle", "confetti", "glitter", "stars"):
         n = 60 if fx in ("confetti", "glitter") else 12      # sparkles: a few twinkles around the cast, not a sky
         for i in range(n):                                    # full of them ("generic filler", montage run 12-15)
-            x0, y0 = (rng.uniform(140, 940), rng.uniform(250, 1250)) if n == 60 else (rng.uniform(260, 820), rng.uniform(640, 1150))
+            x0, y0 = ((rng.uniform(60, 330) if i % 2 else rng.uniform(750, 1020)), rng.uniform(150, 500)) if n == 60 else (rng.uniform(260, 820), rng.uniform(640, 1150))
             ph = rng.uniform(0, 1.5)
             if fx in ("confetti", "glitter"):
-                y = y0 + 220 * ((u + ph) % 2.0); x = x0 + 30 * math.sin((u + ph) * 5)
+                y = y0 + 200 * ((u + ph) % 2.0);       # confetti stays at the sides, above the caption band (12-15)
+                x = x0 + 30 * math.sin((u + ph) * 5)
                 c = [(255, 90, 200), (255, 220, 60), (90, 200, 255), (140, 255, 140)][i % 4]
                 w = 14; d.rectangle((x, y, x + w, y + w * 0.6), fill=c + (230,))
             else:
