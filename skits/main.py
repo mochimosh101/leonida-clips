@@ -27,7 +27,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = anim.FPS
 CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
-ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out"]
+ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out", "punch", "fight",
+           "hit", "knockback", "throw", "sword", "magic", "push", "slide", "sit", "eat", "think", "nod", "look_phone",
+           "show", "pickup"]
 SCENES = ["shop", "obby", "spawn", "trade"]
 PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money"]
 LAST_RENDER: dict = {}
@@ -96,7 +98,9 @@ Comedy rules:
   (lighthouses, Elias, "little did they know", a moral at the end, everyone learning a lesson).
 - Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
-  walk_in (a character enters on this line), walk_out (leaves after it). Max 3 characters on stage. Mochi
+  walk_in (a character enters on this line), walk_out (leaves after it), and real animated moves: punch, fight
+  (a hook), hit (gets hit), knockback (sent flying), throw, sword, magic (a spell), push, slide, sit, eat, think
+  (folds arms), nod, look_phone, show, pickup. Max 3 characters on stage. Mochi
   (2026-12-14): skits felt like "not much going on", so give at least every other line a physical action, and make
   each heighten something the viewer SEES happen (a fall, a spin, a prop shoved at the camera), not only hears.
 - SHOW THE SUBJECT (Mochi 2026-12-08: "they don't even show the subject like a cake or photo"). If the joke is
@@ -404,7 +408,7 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
         ms = int(ln["start"] * 1000)
         parts.append(f"[{k}:a]adelay={ms}|{ms},volume=1.5[a{k}]")
         k += 1
-        kind = {"jump": "boing", "fall": "whoosh", "facepalm": "bonk", "shake": "bonk", "spin": "pop", "walk_in": "pop"}.get(ln["action"])
+        kind = {"jump": "boing", "fall": "whoosh", "facepalm": "bonk", "shake": "bonk", "spin": "pop", "walk_in": "pop", "punch": "bonk", "fight": "bonk", "hit": "bonk", "knockback": "whoosh", "throw": "whoosh", "slide": "whoosh", "magic": "pop", "sword": "whoosh"}.get(ln["action"])
         if kind:
             ins += ["-i", sfx(kind, os.path.join(work, f"sfx{k}.wav"))]
             at = ln["start"] + (ln["dur"] - 0.3 if ln["action"] == "fall" else 0) - (0.5 if ln["action"] == "walk_in" else 0)
@@ -438,6 +442,7 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     SAFE_FRAC = (draw.SAFE_X1 - draw.SAFE_X0) / draw.W
     OFFSET_PX = 540 - draw.SAFE_CX    # centre shots in the safe area, not the raw frame
     SMOOTH = ("arm_l", "arm_r", "head_tilt", "head_dy", "leg")
+    from skits.story import AVATARS as _AV3D
     sm, turn, jsm = {}, {}, {}
     # fixed left-to-right marks for the whole episode, centred on the set (newcomers stand at the right end)
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
@@ -546,6 +551,8 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             lside = (1.0 if xs[cur["who"]] > xs[c] else -1.0) if (cur is not None and cur["who"] in xs and cur["who"] != c) else 0.0
             jp = anim.joints(tt, seeds[c], word_idx=widx, word_age=wage, talking=speaking, expr=expr, action=action,
                              action_t=at, hold=held, listen_side=lside, expr_t=(tt - last["start"]) if last else 9.0)
+            cl = anim.clip_for(tt, seeds[c], action=action, action_t=at, talking=bool(cur is not None and cur["who"] == c),
+                               expr=expr, expr_t=(tt - last["start"]) if last else 9.0, hold=held) if _AV3D == "v2" else None
             js = jsm.setdefault(c, dict(jp))
             for kk in anim.JOINT_KEYS:
                 js[kk] = jp[kk] if action in anim.BIG_ACTIONS else js[kk] + (jp[kk] - js[kk]) * 0.32
@@ -565,6 +572,11 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1), hold=held,
                               **{kk: round(js[kk], 2) for kk in anim.JOINT_KEYS if kk != "nod"},
                               nod=round(js["nod"] - env_v * 4, 2)))
+            if cl:
+                if action in ("fall", "spin", "dance"):
+                    chars[-1].update(dy_px=0.0, rot=0.0, squash=1.0)
+                cl["turn"] = anim.clip_turn(action, at, turn[c])
+                chars[-1].update(cl)
         from skits.story import WORLDS as _WORLDS, STUDIO_CHARS as _SC, AVATARS as _AV, CINE as _CINE
         _w = {"world": _WORLDS[ep["scene"]]} if ep["scene"] in _WORLDS else {}
         states.append(dict(scene=ep["scene"], hide_sign=True, **_w, avatars=_AV, cine=_CINE, studio_chars=_SC, frame_w=round(cam_w, 3), floor_frac=round(cam_fl, 4),

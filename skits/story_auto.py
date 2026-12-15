@@ -49,7 +49,9 @@ SETUPS = {
 CAST = ["barry", "kevin", "mia", "slayer"]
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "wave", "facepalm", "spin", "cheer", "cry",
-           "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow"]
+           "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow",
+           "punch", "hit", "knockback", "sit", "climb", "throw", "slide", "sword", "chop", "push", "eat", "zombie", "magic",
+           "pickup", "fight"]
 PROPS = ["", "phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy",
          "wand", "map", "ball", "pizza",
          "cake", "photo", "burger", "balloon", "camera", "money"]
@@ -124,7 +126,11 @@ FORMAT
   one to everyone else too, and something physical happens at least every other beat: a chase (run), a fall, a
   jump, a scare, an object shown to camera, a door slam, an explosion (actions list, in
   the same order as chars): jump, fall, dance, wave, facepalm, spin, cheer, cry, run, point, show (holds the prop up
-  to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod. Use objects the story
+  to camera), look_phone, check_time, think, scared, sneak, bow, shake, walk_in, walk_out, nod, and real
+  animated moves (Mochi 2026-12-15 wants actual action): punch, fight (a hook), hit (gets hit), knockback (sent
+  flying back), throw, sword (a combo), magic (casts a spell), push, slide, climb, sit, eat, chop, pickup, zombie
+  (zombie walk). Use the animated moves for the hook, the conflict and the climax: someone gets knocked back, a
+  sword fight, a spell, a slide under a closing door. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
   flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money. Give a prop only when it matters to that beat, and never the same
   prop to two characters in one beat (a flashlight in every hand looks like a glitch). If the story centres on an

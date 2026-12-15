@@ -8,6 +8,7 @@ import { OBJLoader } from "./OBJLoader.js";
 import { MTLLoader } from "./MTLLoader.js";
 import { WORLDS, loadKit } from "./worlds.js";
 import { GLTFLoader } from "./GLTFLoader.js";
+import { loadMocap, applyClip, clipNames, clipLength } from "./mocap.js";
 
 // Models we build from code in Blender (skits/blender/build_*.py -> assets/blender/*.glb). Missing file = old set.
 const BLENDER = {};
@@ -349,7 +350,12 @@ class Toy {
   }
   pose(p) {
     const D = Math.PI / 180;
-    if (this.elbows && this.upper) return this.pose2(p);
+    if (this.elbows && this.upper && p.clip && applyClip(this, p)) return;
+    if (this.elbows && this.upper) {
+      for (const g of [this.body, this.upper, this.head, ...this.legs, ...this.knees, ...this.arms, ...this.elbows]) g.quaternion.identity();
+      this.body.position.set(0, 0, 0);
+      return this.pose2(p);
+    }
     // arms: positive = raised; swing out to the side and a bit forward so it reads from the front
     const al = (p.arm_l || 0) * D, ar = (p.arm_r || 0) * D;
     if (p.wave) this.arms[0].rotation.set(-0.15, 0, -al);   // straight up beside the head (a wave), not toward camera
@@ -960,7 +966,8 @@ window.setSize = function (w, h) {
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   window.__W = w; window.__H = h;
 };
-Promise.all([loadStudio(), loadBlender(), ...[...new Set(Object.values(WORLDS).flatMap((w) => w.parts))].map((n) => loadKit([n]))]).finally(() => { window.ready = true; });
+window.clipInfo = () => Object.fromEntries(clipNames().map((n) => [n, clipLength(n)]));
+Promise.all([loadMocap(), loadStudio(), loadBlender(), ...[...new Set(Object.values(WORLDS).flatMap((w) => w.parts))].map((n) => loadKit([n]))]).finally(() => { window.ready = true; });
 // Export one posed frame as GLB + camera, for offline renderers (Blender test, skits/blender/).
 window.exportGLB = async function (st) {
   window.renderFrame(st);
