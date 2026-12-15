@@ -46,7 +46,7 @@ SETUPS = {
     "castle_crowd": dict(scene="castle", cam=(11.0, 0.86, 0.0), push=0.5,
                          slots=[(0.0, 0.2, 0), (-2.6, -2.0, 22), (2.6, -2.0, -22)]),
 }
-CAST = ["barry", "kevin", "mia", "slayer"]
+CAST = ["barry", "kevin", "mia", "slayer"] + [f"townie{i}" for i in range(1, 9)]   # townies: silent one-shot townsfolk
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
 ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "wave", "facepalm", "spin", "cheer", "cry",
            "run", "point", "show", "look_phone", "check_time", "think", "scared", "sneak", "bow",
@@ -109,6 +109,15 @@ FORMAT
 - Original stories only: never copy a real creator's story, never mention real YouTubers or brands like Marvel, no
   gore, no real violence, no romance, nothing mean about real people. Safe for teens. Invent a NEW premise that
   doesn't resemble any already posted (list below).
+- MONTAGE FIRST (watch log 2026-12-15: 12 hits at 3.7M-17.4M views all work this way). The first 6-10 beats
+  are a fast montage that SHOWS the town's rule working: every beat is a NEW vignette, a new place and usually a
+  new person (townie1..townie8 are silent townsfolk you can cast: the mayor, a gym bro, a mailman, a grandma; the
+  narrator says who they are), each doing ONE clear action that proves the rule, with an fx that draws it on
+  screen (coins = "+$1" pops for a money rule, confetti/glitter, lightning, ice, fire, hearts, stars, speedlines on
+  the hook word). Example: "In this town, every time someone says your name, you get $1." -> the mayor in a
+  street shot (coins) -> a gym bro flexing (coins) -> a kid on a scooter (coins) -> then the hero, who has the one
+  name nobody says. Show the gag, never just say it: "tall" is a low angle up the dad; "the twins can't stand each
+  other" is a tight two-shot. Then the story follows the hero in short scenes of 2-3 beats. Townies never speak.
 - PLACES. For each beat choose a setup and fill its characters in order:
   shop_counter [barry, customer], shop_barry_closeup [barry], shop_customer_closeup [one character],
   street_solo [one], street_two [main, other], street_crowd [main, left, right] (town square),
@@ -155,7 +164,8 @@ FORMAT
 
 
 FX = ["", "flicker", "blackout", "thunder", "rain", "shake", "door_slam", "phone_ring", "alarm", "glitch", "smoke",
-      "sparkle", "explosion", "spotlight"]
+      "sparkle", "explosion", "spotlight", "coins", "confetti", "lightning", "speedlines", "hearts", "ice", "fire",
+      "stars"]
 
 
 class Beat(BaseModel):

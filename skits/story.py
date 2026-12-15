@@ -537,6 +537,113 @@ def _chunks(words, n=2):
 CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
+
+# ---------- on-screen effects (watch log 2026-12-15: the hits SHOW the rule: +$1 coins, glitter, lightning) ----------
+def _fx_layer(fx, u, seed, W=1080, H=1920):
+    """RGBA layer for a beat's fx at u seconds into the beat (None when nothing to draw). Drawn by code, no assets."""
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(seed)
+    cx, cy = 540, 860
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    if fx in ("thunder", "explosion", "lightning"):
+        k = max(0.0, 1 - u / 0.35) if u < 0.35 else (max(0.0, 1 - (u - 0.6) / 0.25) * 0.6 if 0.6 <= u < 0.85 else 0)
+        col = (255, 255, 255) if fx != "explosion" else (255, 170, 60)
+        if k > 0:
+            d.rectangle((0, 0, W, H), fill=col + (int(170 * k),))
+        if fx in ("thunder", "lightning") and u < 0.5:          # a jagged bolt
+            x, y, pts = rng.uniform(300, 780), 0, []
+            while y < (1300 if fx == "lightning" else 900):
+                pts.append((x, y)); x += rng.uniform(-70, 70); y += rng.uniform(50, 110)
+            d.line(pts, fill=(255, 255, 210, 255), width=14); d.line(pts, fill=(255, 255, 255, 255), width=5)
+        if fx == "explosion":
+            for i in range(26):
+                a = rng.uniform(0, 6.283); v = rng.uniform(250, 900); r = rng.uniform(10, 34) * max(0.2, 1 - u)
+                x, y = cx + math.cos(a) * v * u, cy + math.sin(a) * v * u + 300 * u * u
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(rng.uniform(90, 200)), 40, int(255 * max(0, 1 - u / 1.4))))
+    elif fx in ("sparkle", "confetti", "glitter", "stars"):
+        n = 60 if fx in ("confetti", "glitter") else 28
+        for i in range(n):
+            x0, y0 = rng.uniform(140, 940), rng.uniform(250, 1250)
+            ph = rng.uniform(0, 1.5)
+            if fx in ("confetti", "glitter"):
+                y = y0 + 220 * ((u + ph) % 2.0); x = x0 + 30 * math.sin((u + ph) * 5)
+                c = [(255, 90, 200), (255, 220, 60), (90, 200, 255), (140, 255, 140)][i % 4]
+                w = 14; d.rectangle((x, y, x + w, y + w * 0.6), fill=c + (230,))
+            else:
+                tw = abs(math.sin((u + ph) * 6)); r = 6 + 18 * tw
+                d.polygon([(x0, y0 - r), (x0 + r * 0.3, y0), (x0, y0 + r), (x0 - r * 0.3, y0)], fill=(255, 248, 200, int(255 * tw)))
+                d.polygon([(x0 - r, y0), (x0, y0 - r * 0.3), (x0 + r, y0), (x0, y0 + r * 0.3)], fill=(255, 248, 200, int(255 * tw)))
+    elif fx == "coins":                                        # "+$1" pop-ups rising with gold coins
+        f = None
+        try:
+            from skits import draw as _d
+            f = _d.font(64)
+        except Exception:
+            pass
+        for i in range(7):
+            ph = i * 0.33
+            a = (u - ph) % 2.3
+            if a > 1.4:
+                continue
+            x = 260 + (i * 157) % 560; y = 1050 - 380 * a
+            al = int(255 * min(1, a / 0.12) * max(0, 1 - (a - 1.0) / 0.4))
+            d.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(255, 200, 40, al), outline=(190, 120, 10, al), width=6)
+            d.text((x, y), "$", fill=(170, 100, 0, al), anchor="mm", font=f)
+            d.text((x + 90, y - 10), "+$1", fill=(255, 230, 80, al), anchor="mm", font=f, stroke_width=8, stroke_fill=(60, 40, 0, al))
+    elif fx == "speedlines" or fx == "shake":
+        if u < 0.8:
+            al = int(200 * (1 - u / 0.8))
+            for i in range(40):
+                a = rng.uniform(0, 6.283); r0 = rng.uniform(380, 520)
+                d.line([(cx + math.cos(a) * r0, cy + math.sin(a) * r0), (cx + math.cos(a) * 1500, cy + math.sin(a) * 1500)],
+                       fill=(255, 255, 255, al), width=int(rng.uniform(4, 12)))
+    elif fx == "hearts":
+        for i in range(10):
+            ph = i * 0.21; a = (u - ph) % 1.8
+            x = 300 + (i * 131) % 480 + 25 * math.sin(a * 4); y = 1100 - 420 * a; r = 26
+            al = int(255 * max(0, 1 - a / 1.8))
+            d.ellipse((x - r, y - r, x, y), fill=(255, 70, 120, al)); d.ellipse((x, y - r, x + r, y), fill=(255, 70, 120, al))
+            d.polygon([(x - r, y - r / 2), (x + r, y - r / 2), (x, y + r)], fill=(255, 70, 120, al))
+    elif fx == "rain":
+        for i in range(140):
+            x = rng.uniform(0, W); y = (rng.uniform(0, H) + u * 2400) % H
+            d.line([(x, y), (x - 8, y + 46)], fill=(190, 210, 255, 120), width=3)
+    elif fx == "smoke":
+        for i in range(10):
+            r = 90 + 60 * u + i * 8; x = cx + rng.uniform(-300, 300); y = 1200 - 120 * u - rng.uniform(0, 300)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 205, int(90 * max(0, 1 - u / 3))))
+        L = L.filter(ImageFilter.GaussianBlur(18))
+    elif fx == "ice":
+        d.rectangle((0, 0, W, H), fill=(140, 210, 255, int(60 * min(1, u / 0.4))))
+        for i in range(18):
+            x, y = rng.uniform(100, 980), rng.uniform(300, 1300); r = rng.uniform(14, 30) * min(1, u / 0.3)
+            for k in range(3):
+                a = k * 1.047
+                d.line([(x - math.cos(a) * r, y - math.sin(a) * r), (x + math.cos(a) * r, y + math.sin(a) * r)], fill=(235, 250, 255, 230), width=4)
+    elif fx == "fire":
+        for i in range(30):
+            ph = rng.uniform(0, 1); a = (u * 1.4 + ph) % 1
+            x = rng.uniform(150, 930) + 20 * math.sin(u * 7 + i); y = 1500 - 520 * a; r = 40 * (1 - a) + 8
+            d.ellipse((x - r, y - r * 1.4, x + r, y + r), fill=(255, int(80 + 150 * a), 30, int(200 * (1 - a))))
+        L = L.filter(ImageFilter.GaussianBlur(6))
+    elif fx == "alarm":
+        if int(u * 4) % 2 == 0:
+            d.rectangle((0, 0, W, H), fill=(255, 30, 30, 70))
+    elif fx in ("flicker", "glitch"):
+        if (int(u * 14) * 7919 + seed) % 5 < 2:
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, 150))
+    elif fx == "blackout":
+        if u > 0.3:
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(200 * min(1, (u - 0.3) / 0.4))))
+    elif fx == "spotlight":
+        d.rectangle((0, 0, W, H), fill=(0, 0, 0, 160))
+        d.ellipse((cx - 330, cy - 520, cx + 330, cy + 620), fill=(0, 0, 0, 0))
+        L = L.filter(ImageFilter.GaussianBlur(40))
+    else:
+        return None
+    return L
+
 def overlay(frame, t, beats, draw):
     from PIL import Image, ImageDraw
     s = _beat_at(beats, t)
@@ -554,6 +661,10 @@ def overlay(frame, t, beats, draw):
         dr.polygon([(draw.SAFE_CX - 46, 1330), (draw.SAFE_CX - 30, 1288), (draw.SAFE_CX + 22, 1280), (draw.SAFE_CX + 48, 1312),
                     (draw.SAFE_CX + 30, 1350), (draw.SAFE_CX - 20, 1356)], fill=(255, 236, 150, int(255 * k)),
                    outline=(255, 190, 60, int(255 * k)))
+    if s.get("fx"):
+        fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
+        if fl is not None:
+            frame.alpha_composite(fl)
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):

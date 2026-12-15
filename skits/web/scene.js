@@ -907,9 +907,12 @@ window.renderFrame = function (st) {
   const anchors = {};
   for (const ch of st.chars) {
     let t;
-    const v2 = st.avatars === "v2" && AVATARS[ch.id];
+    // townsfolk (townie1..townie8): one-shot characters for montage vignettes, each a fixed random look
+    const townie = /^townie(\d+)$/.exec(ch.id);
+    const v2 = st.avatars === "v2" && (AVATARS[ch.id] || townie);
     const tk = ch.id + (v2 ? "|v2" : studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
-    if (toys[tk] === undefined) toys[tk] = v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
+    if (toys[tk] === undefined) toys[tk] = townie ? buildAvatar(new Toy("barry"), "extra", extraSpec(40 + Number(townie[1])))
+      : v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
     t = toys[tk];
     if (!t.root.parent) scene.add(t.root);
     seen.add(tk);
