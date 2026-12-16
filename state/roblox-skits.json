@@ -1,5 +1,188 @@
 {
-  "queue": [],
+  "queue": [
+    {
+      "title": "Noob sells the trader's own scam egg back \ud83d\udc80 Roblox",
+      "hook": "Selling her own scam back.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Limited egg. Hatches tomorrow. Trust me, bro.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "egg"
+        },
+        {
+          "who": "mia",
+          "text": "That's MY egg. I sold you that!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Rarer now, bro. Unhatched since 2009.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. Ten coins.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "kevin",
+          "text": "Ten? Bro, it's got a certificate.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fifty coins and my limited rock.",
+          "expr": "happy",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "The rock's not limited, bro. Everyone knows.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "You taught me everything, Mia. I'm a trader now.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Ugh. My whole stall. Deal.",
+          "expr": "happy",
+          "action": "pickup",
+          "hold": "egg"
+        },
+        {
+          "who": "mia",
+          "text": "It's hatching! It's... another egg.",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin finally learned to trade. His teacher? Mia. His product? Her egg from 2009. #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "pet egg",
+        "noob",
+        "scam",
+        "barry's shop"
+      ]
+    },
+    {
+      "title": "Noob tries fake admin commands on Barry \ud83d\udc80 Roblox",
+      "hook": ":kick barry. Nothing happens.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bought admin, bro. Barry, prepare yourself.",
+          "expr": "smug",
+          "action": "look_phone",
+          "hold": "phone"
+        },
+        {
+          "who": "kevin",
+          "text": ":fly barry!",
+          "expr": "angry",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Still grounded. As usual since 2006.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": ":dance barry! :DANCE barry!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Slayer bought that same app. Last Tuesday.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I just wanted someone to listen to me.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Oh, alright. :dance kevin.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! I can't stop! My legs!",
+          "expr": "shocked",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": ":kick kevin.",
+          "expr": "smug",
+          "action": "push",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro's been admin this whole time?!",
+          "expr": "shocked",
+          "action": "knockback",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin bought admin commands to finally boss Barry around. Barry has been admin since 2006. #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "admin commands",
+        "roblox noob",
+        "fake admin",
+        "barry's shop",
+        "funny roblox"
+      ]
+    }
+  ],
   "posted": [
     {
       "part": 1,
@@ -14863,6 +15046,394 @@
         "3D renderer failed (2D fallback is not posted)"
       ],
       "at": "2026-12-15T23:02:09Z"
+    },
+    {
+      "title": "Wizard tries to fix a clock with magic \ud83d\udc80 Roblox",
+      "hook": "Fixing a clock. With magic.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "One job: fix my clock. No magic.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "clock"
+        },
+        {
+          "who": "slayer",
+          "text": "Magic IS my job. Stand back, shopkeeper.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "wand"
+        },
+        {
+          "who": "slayer",
+          "text": "Fixio Clockus!",
+          "expr": "angry",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's now running backwards.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fixed it! Wait. Why is it singing?",
+          "expr": "shocked",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's singing the shop jingle. Badly. In French.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My grandad's spells worked. I just want one to.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "MEGA ULTRA FIX SPELL!",
+          "expr": "angry",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's stuck. Forever. On 2006.",
+          "expr": "shocked",
+          "action": "knockback",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Finally. The correct time.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        }
+      ],
+      "description": "A wizard promises to fix Barry's clock with magic. Every spell makes it worse... until it's perfect. #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "wizard",
+        "magic gone wrong",
+        "barry's shop"
+      ],
+      "qa": [
+        "name outside the safe area at 23.9s",
+        "name outside the safe area at 24.0s",
+        "name outside the safe area at 24.2s",
+        "name outside the safe area at 24.3s",
+        "name outside the safe area at 24.4s",
+        "median 7/10 over [8, 6, 7]; score 8/10; 22.5s: Barry's raised arm and the clock clip into his head and cover his whole face. It reads as a facepalm, but the geometry visibly intersects.; 18.0s: a white block (the clock or his hand) partly covers Barry's mouth while he is the speaker, and it clips through his head.; 9.0s: the clock is held flat and clips into Barry's hand and torso, so it looks like a floating disc rather than a clock.; 1.0s: the clock overlaps Barry's torso with its bells and an odd white rectangle behind it, which looks slightly messy for the opening hook frame.; 27.0s: the clock is shown edge-on as a thin red bar, so the punchline 'stuck on 2006' can't be seen on the prop. | to reach 9: Fix the prop and arm poses so the clock never intersects Barry's head or hands (18.0s, 22.5s, 9.0s), keeping his face visible when he speaks.; Show the clock face toward the camera at 27.0s, ideally reading 2006, so the punchline lands visually.; Clean up the 1.0s hook composition so the clock is held clearly in front without overlapping clutter. || score 6/10; 18.0s: xX_SLAYER_Xx's head is rotated almost backwards, showing the back of the hood and headphone with only a sliver of face visible; it reads as a broken head rig rather than a deliberate pose.; 9.0s: The clock prop is flattened into a thin red disc that clips through Barry's hand and arm, so it no longer reads as the clock.; 18.0s: Barry's clock clips into his own face and hand area, and the yellow bell floats detached beside him.; 22.5s: Barry's raised arm and clock completely cover his face, so his reaction is unreadable and the prop clips through his head.; 27.0s: The clock has become a flat red slab poking out from Barry's hand, while at 13.5s it is a full round clock again; the prop shape is inconsistent and glitchy across shots.; 4.5s\u201327.0s: The lower third (floor and rug) is empty and both characters sit small in the frame, so the layout feels sparse and static.; 1.0s: The clock floats in front of Barry's body with a white paper shape sticking out behind it, and it is not clearly held in his hands. | to reach 9: Fix the head-turn at 18.0s so Slayer's face stays toward the camera, or cut past the mid-rotation frame.; Keep the clock as a proper round prop attached to Barry's hand in every shot, with no flattening into a disc or slab and no clipping through hands or face (9.0s, 18.0s, 22.5s, 27.0s).; At 22.5s, keep Barry's face visible, for example by holding the clock lower or to the side.; Frame the dialogue shots tighter (camera lower and closer) so the characters fill more of the safe area and the empty rug space shrinks.; Add some visual payoff for the magic: a spell effect at 9.0s and 22.5s, and a singing or 2006 clock display at 13.5s\u201327.0s, so the jokes aren't carried by text alone. || score 7/10; 4.5s & 13.5s: The clock floats in front of Barry's torso with no hand visibly gripping it, so it reads as a pasted-on prop.; 9.0s & 27.0s: The clock turns edge-on into a flat red slab and seems to clip into Barry's hand and arm, so it's hard to tell what he is holding.; 18.0s: xX_SLAYER_Xx is rotated with his face turned away from the camera, an awkward pose that looks like a rig or animation glitch.; 22.5s: Barry's face is almost fully hidden behind his raised arm and the clock (facepalm). Readable as a gag, but his reaction is lost.; 4.5s\u201327.0s: Both characters sit low in frame, leaving a large empty floor area at the bottom and making the shot feel static. The same wide camera is used for every beat, with no cuts or close-ups.; 31.5s\u201335.4s: The giveaway end card is about 8 seconds of a roughly 36-second Short, a long non-story tail that viewers may swipe away from. | to reach 9: Animate Barry's hands actually holding the clock, and keep it facing the camera (or angled clearly) instead of turning into a flat slab clipping into his arm at 9.0s and 27.0s.; Fix Slayer's turned-away pose at 18.0s so his face stays visible, or make it a clear deliberate reaction such as a slow head turn.; Add camera variety: punch-ins on the speaker for each line, a close-up on the clock for the 'singing' and 'stuck on 2006' payoffs, and a visible magic VFX burst on 'FIXIO CLOCKUS!' and 'MEGA ULTRA FIX SPELL!'.; Frame the characters larger and more centered vertically to remove the dead floor space.; Shorten the giveaway end card to about 3\u20134 seconds."
+      ],
+      "at": "2026-12-16T16:35:29Z"
+    },
+    {
+      "title": "Worker hands in a doctor's note written in crayon \ud83d\udc80 Roblox",
+      "hook": "Doctor's note. Written in crayon.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Can't work today, bro. Got a doctor's note.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "It's written in crayon.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Doctors are busy, bro. Look, it's signed.",
+          "expr": "smug",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Signed: Doctor Kevin. Not the same Kevin.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Different Kevin, bro. He's got a lab coat.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You're wearing the lab coat. Right now.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I've never had a sick day. Not one.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Fine. I'll co-sign. Doctor Barry.",
+          "expr": "smug",
+          "action": "pickup",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "Wait, you're a doctor too?",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "No. And you're fired. Get well soon.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin needs a day off, so his doctor wrote him a note. His doctor is also called Kevin. #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "doctors note",
+        "first job",
+        "barry's shop"
+      ],
+      "qa": [
+        "name outside the safe area at 10.0s",
+        "name outside the safe area at 10.1s",
+        "name outside the safe area at 10.2s",
+        "name outside the safe area at 10.3s"
+      ],
+      "at": "2026-12-16T17:28:11Z"
+    },
+    {
+      "title": "Alien tries to buy Earth with one coin \ud83d\udc80 Roblox",
+      "hook": "Buying Earth. For one coin.",
+      "scene": "trade",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Earthling. I wish to purchase your planet.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "With one coin.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Plus my spaceship. It's parked on your bins.",
+          "expr": "happy",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's crushed my bins. That's minus a spaceship.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. Final offer. TWO coins.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "My people saved this coin for nine hundred years.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Earth's not mine to sell. Tea's one coin.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "cup"
+        },
+        {
+          "who": "mia",
+          "text": "Worth all nine hundred years. Deal.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. One coin.",
+          "expr": "happy",
+          "action": "pickup",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Read the receipt. The planet came with the tea.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": ""
+        }
+      ],
+      "description": "An alien lands at the market to buy Earth. Barry offers tea instead. Big mistake. #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "aliens",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "name outside the safe area at 11.0s",
+        "name outside the safe area at 11.1s",
+        "name outside the safe area at 11.2s",
+        "median 7/10 over [6, 7, 7]; score 6/10; 8.2s: Mia's coin is oversized and floats at her hip/bag instead of in her hand, so it reads as a prop glitch.; 12.3s: the same oversized yellow disc hovers at Mia's hip, disconnected from her hands.; 16.3s: the coin again sits detached at Mia's hip, and her crouched pose with a bent leg looks awkward and broken.; 20.4s: Mia's tea cup floats at her hip rather than in her hand, and Barry's cup also hovers beside his hip.; 8.2s and 12.3s: Barry's arm completely covers his face while he is the speaker or reacting, so his expression is not readable.; 1.0s\u201324.5s: the top third of the safe frame is a large empty orange sky after the title disappears, so the layout feels bottom-heavy and empty. | to reach 9: Parent the coin and cup props to the characters' hand bones at a believable scale (coin about hand-sized) so nothing floats at the hip at 8.2s, 12.3s, 16.3s, 20.4s or 24.5s.; Fix Mia's crouch pose at 16.3s so the legs bend naturally, or swap in a cleaner reaction pose.; Keep Barry's face visible during his reaction shots at 8.2s and 12.3s, for example a hand-to-forehead gesture that leaves the eyes and mouth clear.; Frame the shot a bit tighter or lower the camera so the characters fill more of the safe area and the empty sky is reduced. || score 7/10; 8.2s and 12.3s: Barry's raised hand/arm clips into and covers most of his face, which reads as mesh clipping rather than a deliberate facepalm.; 8.2s, 12.3s, 16.3s: Mia's coin is oversized (roughly torso width) and floats at her hip or knee instead of sitting in her hand, so it reads as a detached prop.; 16.3s: Mia's crouch/kneel pose looks broken, with legs bent oddly and the coin overlapping her knee.; All dialogue frames (4.1s\u201324.5s): the camera is static on the same wide shot, leaving a large empty orange band above the bubbles and making the skit feel flat and low-effort.; 28.6s/32.1s: the giveaway end card is a hard cut to a different set with no transition from the skit. | to reach 9: Fix Barry's facepalm animation at 8.2s and 12.3s so the hand rests on his forehead or side without hiding his face or clipping through his head.; Scale the coin down to a believable hand size and parent it to Mia's hand bone in every shot, instead of leaving it floating at her waist or knee.; Clean up Mia's pose at 16.3s with a proper slump or kneel keyframe that has no odd leg bending.; Add camera variety (push-ins, close-ups on the speaker, a reaction cut for punchlines like 'The planet came with the tea') and frame the characters higher to fill the empty upper space.; Add a quick transition (whip or zoom) into the giveaway card so the ending doesn't feel like a stitched-on ad. || score 7/10; 8.2s: Barry's raised arm clips straight through his head and covers most of his face; it reads as a mesh-clipping glitch, not a clean facepalm.; 12.3s: Barry's arm again intersects his face and glasses.; 8.2s\u201316.3s: Mia's small yellow crossbody bag (normal size at 1.0s) becomes a huge yellow disc in front of her hips, about the size of her torso. It looks like a scaling or prop-swap error.; 16.3s: Mia's pose is awkward: a half-crouch with one leg jutting forward that looks like a broken animation frame.; 24.5s: The coin Barry holds is oversized and floats in front of his legs instead of sitting in his hand. | to reach 9: Fix the facepalm animation at 8.2s and 12.3s so the hand rests against the face instead of passing through the head mesh.; Keep Mia's bag its original small size throughout. If the coin needs to be shown, put it in her hand at a consistent scale, as at 4.1s.; Replace the 16.3s crouch with a clean reaction pose, such as a shoulder slump or arms out.; Scale the coin at 24.5s to fit Barry's hand and attach it to his grip."
+      ],
+      "at": "2026-12-16T18:05:17Z"
+    },
+    {
+      "title": "Tryhard didn't know obbies have stairs \ud83d\udc80 Roblox Obby",
+      "hook": "Six years jumping. Stairs existed.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage 9. Pixel-perfect jump. Watch and learn.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "LAG! That was LAG!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, why not just use the stairs?",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Obbies don't have stairs, noob.",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I'm at the top, bro. There's cake up here.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": "cake"
+        },
+        {
+          "who": "slayer",
+          "text": "Real players JUMP!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Six years of jumping. My thumbs have callouses.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Stairs were added in 2006. Read the update notes.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Taking the stupid stairs.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "HOW DO YOU FALL OFF STAIRS?!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx has been pixel-jumping stage 9 for years. Kevin just walked up the stairs. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard",
+        "noob vs pro",
+        "barry's shop",
+        "funny roblox"
+      ],
+      "qa": [
+        "bubble outside the safe area at 8.1s",
+        "median 5/10 over [5, 5, 5]; score 5/10; 1.0s: The 'STAGE 9. PIXEL-PERFECT JUMP. WATCH AND LEARN.' speech bubble sits right under the 'PART 21 / SIX YEARS JUMPING. STAIRS EXISTED.' title. Its long white tail runs up through the title text and cuts through 'YEARS' and 'STAIRS'.; 1.0s: The title card and speech bubble cover xX_SLAYER_Xx's face completely, so the hook frame shows a faceless speaker.; 1.0s: The speaker's name tag is hidden behind the bubble and title, so the opening frame looks cluttered and stacked.; 30.1s: The 'COMMENT TO ENTER!' bubble shows at a tiny, unreadable size with a long, thin tail stretched across the frame. It looks like a mid-scale pop-in glitch.; 8.6s: xX_SLAYER_Xx lies face-down with a pale block at the head position that reads like a detached or odd head piece. The fall gag is hard to read. | to reach 9: At 1.0s, move the title card higher, or the speech bubble lower and to the side, so the bubble tail never crosses the title text.; At 1.0s, make sure neither the title nor the bubble covers the speaker's face. Pull the camera back or reposition the character so the face is visible below the bubble.; Shorten the bubble tail at 1.0s so it points cleanly at the speaker's head without passing through other UI.; Make the giveaway bubble's pop-in animation finish quickly, or start it at a readable scale, so no frame shows an illegibly small bubble with a stretched tail (30.1s).; Frame the fall at 8.6s so the character's face or head is clearly readable, not a confusing pale block. || score 5/10; 1.0s: The speech bubble's tail runs up through the hook title, drawing a white line through 'SIX YEARS JUMPING.' and 'STAIRS EXISTED.' The bubble and the title card overlap.; 1.0s: The 'STAGE 9. PIXEL-PERFECT JUMP...' bubble covers the speaking character's face and head mid-jump, so the opening shot shows a faceless body. His name tag is also hidden.; 1.0s: The first frame is crowded. The PART tag, two title bars and a speech bubble are stacked on top of each other over the character, so the hook reads as cluttered.; 30.1s: The 'COMMENT TO ENTER!' bubble is tiny and unreadable, with an overly long thin tail stretched across the frame while it animates in. | to reach 9: At 1.0s, place the hook title (PART 21 / SIX YEARS JUMPING. STAIRS EXISTED.) so it does not overlap the speech bubble. Either delay the first speech bubble until the title clears, or anchor the bubble lower beside the character so its tail never crosses the title.; Keep the character's face and name tag fully visible in the opening shot. Frame him lower or smaller so the bubble sits above his head rather than over it.; Have the giveaway 'COMMENT TO ENTER!' bubble pop in at full size, or scale it in quickly with a short tail, so no frame shows an unreadable miniature bubble. || score 5/10; 1.0s: The speech bubble's long white tail runs straight up through the 'SIX YEARS JUMPING. / STAIRS EXISTED.' title text, slicing through the words 'YEARS' and 'STAIRS'.; 1.0s: The 'STAGE 9. PIXEL-PERFECT JUMP...' bubble and the title stack cover the speaking character's head and face entirely, so the opening hook shows no visible speaker.; 1.0s: The title card and the speech bubble crowd the same upper-center area, making the first frame cluttered and hard to read.; 30.1s: The 'COMMENT TO ENTER!' bubble is tiny and unreadable (mid scale-in), and its long thin tail looks awkward.; 8.6s: The fallen xX_SLAYER_Xx lies at the left edge with his head flattened or partly out of view, which reads slightly glitchy. | to reach 9: In the opening (1.0s), show the title card alone first, or move the speech bubble below the title, so the bubble tail never crosses the title text.; Keep the speaking character's face fully visible in the hook frame: position the bubble beside or above the head without overlapping it, and shift the title up if needed.; Make the giveaway bubble appear already at full size, or with a faster pop-in, so it is never caught tiny and unreadable.; Frame the fallen character at 8.6s so his head is clearly visible and reads as a deliberate fall, not a clipping glitch."
+      ],
+      "at": "2026-12-16T19:01:44Z"
     }
   ]
 }
