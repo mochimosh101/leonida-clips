@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "series": "Historia",
-      "premise": "¿Y si la imprenta nunca se hubiera inventado?",
-      "on_screen_hook": "¿Un mundo sin imprenta?",
-      "hook": "¿Un mundo donde cada libro es único?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Un solo libro costaría como una casa",
-          "image_prompt": "Photorealistic vertical photo of a single ornate leather-bound closed book on a velvet cushion inside a dim stone hall, candlelight",
-          "mood": "shock"
-        },
-        {
-          "line": "Leer sería un privilegio de muy pocos",
-          "image_prompt": "Photorealistic vertical image of a medieval monastery library with a lone monk in a robe seen from behind, warm window light",
-          "mood": "think"
-        },
-        {
-          "line": "Las noticias tardarían meses en llegarte",
-          "image_prompt": "Photorealistic vertical photo of a horse rider galloping along a dusty country road at dawn, cloak flowing, historical setting",
-          "mood": "yikes"
-        }
-      ],
-      "fact": "Dato real: antes de Gutenberg, los libros en Europa se copiaban a mano.",
-      "fact_mood": "think",
-      "ending": "Y este video... tampoco existiría.",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría sin la imprenta?",
-      "description": "Sin imprenta, los libros serían tesoros y las noticias viajarían a caballo. Sonia imagina la historia sin Gutenberg.",
-      "tags": [
-        "imprenta",
-        "gutenberg",
-        "historia",
-        "libros",
-        "edad media",
-        "y si",
-        "inventos",
-        "curiosidades históricas"
-      ]
-    },
-    {
       "series": "Tecnología",
       "premise": "¿Y si las baterías duraran para siempre?",
       "on_screen_hook": "¿Baterías eternas?",
@@ -186,7 +146,8 @@
     "¿Y si la Tierra tuviera dos soles?",
     "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
     "¿Y si dejara de llover para siempre?",
-    "¿Y si vieras como un camarón mantis?"
+    "¿Y si vieras como un camarón mantis?",
+    "¿Y si la imprenta nunca se hubiera inventado?"
   ],
   "posted": [
     {
@@ -701,6 +662,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-16T08:41:00Z"
+    },
+    {
+      "video_id": "TtcxFbaAgAY",
+      "episode": 24,
+      "title": "¿Qué pasaría sin la imprenta?",
+      "premise": "¿Y si la imprenta nunca se hubiera inventado?",
+      "series": "Historia",
+      "hook_style": "H1",
+      "ending_style": "E3",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 19.9,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-16T20:52:40Z"
     }
   ],
   "skipped": [
