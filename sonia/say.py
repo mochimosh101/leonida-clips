@@ -27,9 +27,9 @@ BASE_POST = "70455cdb-4ac6-44f6-92cf-1792bb79bf83"   # grok.com post of Sonia v3
 OUTFITS = {
     "rosa": {"base_post": BASE_POST, "dir": "", "weight": 1,
              "look": "a white sports crop top and an open pink hoodie"},
-    "negro": {"base_post": "", "dir": "negro", "weight": 1,
+    "negro": {"base_post": "41948e1f-25ea-4af7-abbd-eff10f8d5b96", "dir": "negro", "weight": 1,
               "look": "a fitted black off-the-shoulder long-sleeve top"},
-    "denim": {"base_post": "", "dir": "denim", "weight": 1,
+    "denim": {"base_post": "f84f436d-bce6-4c16-a4e7-b21ec8c1b67b", "dir": "denim", "weight": 1,
               "look": "a white ribbed tank top with an open light-blue denim jacket"},
     # crema (cream sweater) dropped Dec 5 to save grok usage; add back if the test needs a third look.
 }
