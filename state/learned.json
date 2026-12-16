@@ -1,8 +1,8 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-16T05:14:36Z",
-      "videos_scored": 80,
+      "updated": "2026-12-16T20:26:25Z",
+      "videos_scored": 82,
       "weights": {
         "caption_style": {
           "A": 0.18,
@@ -27,12 +27,12 @@
           "V6": 0.085
         },
         "title_style": {
-          "count": 0.606,
-          "utility": 0.394
+          "count": 0.621,
+          "utility": 0.379
         },
         "look": {
-          "clean": 0.692,
-          "sticker": 0.308
+          "clean": 0.668,
+          "sticker": 0.332
         }
       },
       "tested": {
@@ -59,47 +59,47 @@
           "V6": 7
         },
         "title_style": {
-          "count": 26,
+          "count": 28,
           "utility": 17
         },
         "look": {
-          "clean": 22,
-          "sticker": 21
+          "clean": 23,
+          "sticker": 22
         }
       },
       "lessons": [
-        "Series hooks should promise a concrete player action with a payoff (split Jason and Lucia, spot cops through walls), not describe a passive situation.",
-        "Prefer numbered titles ('5 Ways', '7 Secrets') over 'Easiest Way' or 'Hidden Mechanics' utility titles; count titles outscore utility titles.",
-        "Clip hooks should pose a mystery or conflict about the streamer (stole what, partner mad), not ask whether a plan was 'clean'.",
-        "Use caption style C and clean look by default; avoid sticker look and caption A, which consistently underperform.",
-        "Schedule at 10 AM PT rather than 1 PM or 7 PM; avoid V1 verdicts and favor V3 or contrarian V6 verdicts."
+        "Series hooks must promise a specific trick with named characters (e.g. 'Split up Jason and Lucia'); avoid vague passive hooks like 'Carrying a fat wad of cash'.",
+        "Prefer numbered secret/how-to titles ('5 Ways', '7 Secrets Hiding in Plain Sight') over 'Easiest Way' or 'Hidden Mechanics' utility titles.",
+        "Clip hooks should pose a mystery or conflict about the streamer (stolen cargo, angry partner, 'misclick'), not ask if a plan was clean.",
+        "Use caption style C and hook style H4 more; drop H1 and verdict V1, which score lowest with the most uses.",
+        "Post at 10 AM PT instead of 1 PM or 7 PM; keep thumbnails clean rather than sticker-heavy."
       ]
     },
     "es": {
-      "updated": "2026-12-16T05:14:44Z",
-      "videos_scored": 92,
+      "updated": "2026-12-16T20:26:33Z",
+      "videos_scored": 95,
       "weights": {
         "caption_style": {
-          "A": 0.588,
-          "B": 0.138,
-          "C": 0.274
+          "A": 0.572,
+          "B": 0.146,
+          "C": 0.282
         },
         "hook_style": {
-          "H1": 0.207,
-          "H2": 0.22,
-          "H3": 0.195,
-          "H4": 0.056,
-          "H5": 0.056,
-          "H6": 0.211,
-          "H7": 0.056
+          "H1": 0.208,
+          "H2": 0.241,
+          "H3": 0.213,
+          "H4": 0.058,
+          "H5": 0.058,
+          "H6": 0.164,
+          "H7": 0.058
         },
         "verdict_style": {
-          "V1": 0.098,
-          "V2": 0.109,
-          "V3": 0.157,
-          "V4": 0.113,
-          "V5": 0.431,
-          "V6": 0.093
+          "V1": 0.1,
+          "V2": 0.112,
+          "V3": 0.14,
+          "V4": 0.109,
+          "V5": 0.444,
+          "V6": 0.095
         },
         "title_style": {
           "count": 0.5,
@@ -112,24 +112,24 @@
       },
       "tested": {
         "caption_style": {
-          "A": 45,
+          "A": 46,
           "B": 13,
-          "C": 34
+          "C": 36
         },
         "hook_style": {
-          "H1": 32,
+          "H1": 34,
           "H2": 12,
           "H3": 33,
           "H4": 1,
           "H5": 1,
-          "H6": 12,
+          "H6": 13,
           "H7": 1
         },
         "verdict_style": {
           "V1": 10,
           "V2": 3,
-          "V3": 32,
-          "V4": 33,
+          "V3": 33,
+          "V4": 35,
           "V5": 1,
           "V6": 13
         },
@@ -143,38 +143,38 @@
         }
       },
       "lessons": [
-        "Use caption style A by default (1.53 vs B 0.57); never use caption B.",
-        "Hook: name the streamer plus a concrete object or stake (coche abierto, bóveda, 10 mil pavos), then a short tease or question.",
-        "Prioritize IlloJuan and Rubius clips with relatable everyday mishaps (robbery, house, street crossing); Staryuuki chase/accident clips flopped despite a high average.",
-        "Prefer V3 'Consejo de Rico' verdicts tied to the clip's exact object (seguro del coche, tráileres); avoid V6 contrarian and V1 scores.",
-        "Titles: 'Streamer y [objeto concreto] en GTA 6'; avoid vague mechanics like bugs, peajes or wrong-character mixups."
+        "Hooks: state a concrete situation plus stake or object (coche abierto, 10 mil pavos, bóveda), not an abstract '¿truco/bug funciona?' question.",
+        "Prefer IlloJuan, Staryuuki, TheGrefg, Vegetta777 clips; avoid Roier, AuronPlay and Cristinini unless the moment is exceptionally visual.",
+        "Titles: 'Streamer y el/la [objeto concreto] en GTA 6'; skip vague verbs like 'fue a ver' or 'se equivocó'.",
+        "Use caption style A by default; drop B. Favor hooks H2/H3/H1 and verdict V3 (Consejo de Rico) tied to the clip's object.",
+        "Verdicts should land a punchline about the streamer's own blunder; avoid side references to other streamers or unrelated characters."
       ]
     },
     "roblox": {
-      "updated": "2026-12-16T05:14:51Z",
-      "videos_scored": 26,
+      "updated": "2026-12-16T20:26:41Z",
+      "videos_scored": 28,
       "weights": {
         "caption_style": {
-          "A": 0.511,
-          "B": 0.228,
-          "C": 0.262
+          "A": 0.561,
+          "B": 0.16,
+          "C": 0.279
         },
         "hook_style": {
-          "H1": 0.121,
-          "H2": 0.22,
-          "H3": 0.095,
-          "H4": 0.126,
-          "H5": 0.101,
-          "H6": 0.117,
-          "H7": 0.22
+          "H1": 0.104,
+          "H2": 0.206,
+          "H3": 0.121,
+          "H4": 0.131,
+          "H5": 0.111,
+          "H6": 0.122,
+          "H7": 0.206
         },
         "verdict_style": {
-          "V1": 0.208,
-          "V2": 0.1,
-          "V3": 0.18,
-          "V4": 0.123,
-          "V5": 0.106,
-          "V6": 0.283
+          "V1": 0.162,
+          "V2": 0.086,
+          "V3": 0.227,
+          "V4": 0.155,
+          "V5": 0.109,
+          "V6": 0.261
         },
         "title_style": {
           "count": 0.5,
@@ -188,11 +188,11 @@
       "tested": {
         "caption_style": {
           "A": 11,
-          "B": 5,
+          "B": 7,
           "C": 10
         },
         "hook_style": {
-          "H1": 10,
+          "H1": 12,
           "H2": 0,
           "H3": 12,
           "H4": 1,
@@ -201,8 +201,8 @@
           "H7": 0
         },
         "verdict_style": {
-          "V1": 3,
-          "V2": 5,
+          "V1": 4,
+          "V2": 6,
           "V3": 7,
           "V4": 10,
           "V5": 1,
@@ -218,11 +218,11 @@
         }
       },
       "lessons": [
-        "Prioritise CaseOh and KreekCraft clips; they are the only streamers repeatedly beating typical views. Treat small or unknown streamers as low priority.",
-        "Hook must state a concrete, funny situation in plain words (exploding toilet, wrong closet, dumped girlfriend), not game jargon like Fortitude, stats or titans.",
-        "Use the 'did X, then Y' twist hook only when Y is a vivid surprise (scoreboard robbed him, they came through the vent), never vague (then came the debt).",
-        "Favour practical Tip verdicts (V3) and Barry rating verdicts (V1); use Prediction verdicts sparingly and only for big-name streamers.",
-        "Default to caption style A; avoid 7 AM and 2 PM PT slots, which score lowest."
+        "Prioritize KreekCraft and CaseOh clips; they beat average while one-off small streamers mostly underperform.",
+        "Hook formula: name the streamer, state a specific choice or action, then a twist ('Then the scoreboard disagreed').",
+        "Avoid vague 'How did X...' question hooks and nostalgia-opening hooks; put the concrete stake first, not Barry's 2008 lore.",
+        "Prefer V3 practical tips naming the game and a specific move; limit V2 brick ratings with 2008 comparisons.",
+        "Use caption style A by default; drop B. Avoid the 7 AM PT and 2 PM PT slots, which consistently score low."
       ]
     }
   }
