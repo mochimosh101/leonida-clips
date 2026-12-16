@@ -1,86 +1,6 @@
 {
   "queue": [
     {
-      "series": "Planeta Tierra",
-      "premise": "¿Y si dejara de llover para siempre?",
-      "on_screen_hook": "¿Y si nunca más lloviera?",
-      "hook": "Última gota de lluvia. Empieza la cuenta.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Primero se mueren los jardines y campos",
-          "image_prompt": "Photorealistic vertical photo of a dry cracked farm field with wilted crops under a harsh bright sun",
-          "mood": "yikes"
-        },
-        {
-          "line": "Los ríos se secan en pocos meses",
-          "image_prompt": "Photorealistic vertical aerial view of a dried riverbed winding through a brown landscape, a few small puddles left",
-          "mood": "shock"
-        },
-        {
-          "line": "Las nubes siguen ahí... pero nunca caen",
-          "image_prompt": "Photorealistic vertical image of heavy dark rain clouds over a parched desert, no rain falling, eerie dramatic light",
-          "mood": "think"
-        }
-      ],
-      "fact": "Dato real: en partes del desierto de Atacama casi nunca llueve.",
-      "fact_mood": "think",
-      "ending": "Y todo por la última gota...",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si nunca más lloviera?",
-      "description": "Sonia imagina un mundo sin lluvia: campos secos, ríos vacíos y nubes que no sueltan nada. Hay lugares en la Tierra que ya viven algo parecido.",
-      "tags": [
-        "lluvia",
-        "sequía",
-        "desierto de atacama",
-        "planeta tierra",
-        "clima",
-        "y si",
-        "curiosidades",
-        "agua"
-      ]
-    },
-    {
-      "series": "Animales",
-      "premise": "¿Y si vieras como un camarón mantis?",
-      "on_screen_hook": "¿Ojos de camarón mantis?",
-      "hook": "Crees que ves todo. Ni de cerca.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Verías colores que hoy no tienen nombre",
-          "image_prompt": "Photorealistic vertical photo of a vibrant coral reef glowing with unusual iridescent colors, sunlight rays through clear water",
-          "mood": "mindblown"
-        },
-        {
-          "line": "La luz polarizada sería visible para ti",
-          "image_prompt": "Photorealistic vertical image of shimmering light patterns rippling across a calm lake surface at midday, rainbow sheen",
-          "mood": "think"
-        },
-        {
-          "line": "Cada ojo miraría hacia un lado distinto",
-          "image_prompt": "Photorealistic vertical macro photo of a colorful mantis shrimp on the sea floor, its stalked eyes pointing in different directions",
-          "mood": "smirk"
-        }
-      ],
-      "fact": "Lo curioso es que el camarón mantis tiene más de doce receptores de color; nosotros, tres.",
-      "fact_mood": "mindblown",
-      "ending": "¿Qué color nuevo inventarías tú?",
-      "ending_style": "E1",
-      "title": "¿Y si vieras como un camarón mantis?",
-      "description": "El camarón mantis tiene una de las visiones más raras del planeta. Sonia imagina cómo sería el mundo con sus ojos.",
-      "tags": [
-        "camarón mantis",
-        "visión animal",
-        "colores",
-        "animales",
-        "ojos",
-        "y si",
-        "biología",
-        "océano"
-      ]
-    },
-    {
       "series": "Historia",
       "premise": "¿Y si la imprenta nunca se hubiera inventado?",
       "on_screen_hook": "¿Un mundo sin imprenta?",
@@ -264,7 +184,9 @@
     "¿Y si el café desapareciera del mundo?",
     "¿Y si durmiéramos con medio cerebro como los delfines?",
     "¿Y si la Tierra tuviera dos soles?",
-    "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?"
+    "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
+    "¿Y si dejara de llover para siempre?",
+    "¿Y si vieras como un camarón mantis?"
   ],
   "posted": [
     {
@@ -756,6 +678,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-15T20:24:44Z"
+    },
+    {
+      "video_id": "zzOV_ffli9A",
+      "episode": 23,
+      "title": "¿Y si vieras como un camarón mantis?",
+      "premise": "¿Y si vieras como un camarón mantis?",
+      "series": "Animales",
+      "hook_style": "H3",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.6,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-16T08:41:00Z"
     }
   ],
   "skipped": [
@@ -786,6 +731,18 @@
         "In the last frame a small black-and-white circle or dot icon sits on the presenter's chest, on the top of her crop top. It looks like a rendering glitch or stray overlay, and it draws attention to her chest in an odd way. It should be removed before posting."
       ],
       "at": "2026-12-06T20:44:58.329134+00:00"
+    },
+    {
+      "premise": "¿Y si dejara de llover para siempre?",
+      "problems": [
+        "Frames 2-5 and 7 show Sonia in a low-cut white top with her chest and cleavage prominent in the picture-in-picture inset, which reads as suggestive framing.",
+        "The top half in frames 2-5 is B-roll (desert field, dry river, dark storm clouds) with a small Sonia inset, which departs from the normal Sonia face-and-upper-body crop.",
+        "The banner in frame 1 reads '¿Y SI NUNCA MÁS LLOVIERA?', which is only a loose rewording of the premise and is not a real problem.",
+        "The first frame caption 'GOTA' and the last caption 'LA' are single words that cut off mid-sentence, so the captions feel fragmentary and disconnected from the premise.",
+        "Frame 6 shows Sonia drinking from a mug with her eyes closed under the 'DATO REAL' chip, which is slightly awkward and has little to do with the premise.",
+        "The bottom-half Minecraft-style parkour gameplay has nothing to do with rain or drought, so the visuals are weakly tied to the premise."
+      ],
+      "at": "2026-12-16T08:39:06.579897+00:00"
     }
   ],
   "old_queue_v1": [
