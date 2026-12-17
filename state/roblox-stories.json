@@ -1,1033 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612170208-1",
-   "part": 1,
-   "parts": 3,
-   "title": "In THIS town, the louder you shout, the stronger you get 📣",
-   "description": "In Town 41, your shout is your strength. Kevin's loudest shout barely scares a pigeon, and Friday's Shout Test could send him to Quiet Valley forever.",
-   "tags": [
-    "in this town",
-    "roblox story",
-    "spawn point",
-    "kevin",
-    "underdog",
-    "loud town",
-    "whisper",
-    "sleeping giant",
-    "barry",
-    "roblox animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, the louder you shout, the stronger you get.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "punch",
-     "actions": [],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "TOWN 41",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor yells good morning and lifts a whole bus.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "pickup",
-     "actions": [],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "120",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So every window in town is made of rubber.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma shouts bingo, and the whole hall flies sideways.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_crowd",
-     "chars": [
-      "townie4",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "knockback",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "140",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Babies wear earmuffs from the day they are born.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "townie7"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "dance",
-     "actions": [],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman delivers by yelling letters onto rooftops.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie8",
-      "townie1"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "scared"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "And they say the hill outside town snores at night.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then there is me, Kevin, the quietest kid alive.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "wave",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey everybody, look at me!",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "jump",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "3",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three. A pigeon landed on my head to nap.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Did a mouse just talk? Oh wait, it is Kevin.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer yelled once, and I flew into a bin.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "punch",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "150",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "See you in Quiet Valley, whisper boy.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612170208-1",
-   "part": 2,
-   "parts": 3,
-   "title": "In THIS town, the louder you shout, the stronger you get 📣 (Part 2)",
-   "description": "In Town 41, your shout is your strength. Kevin's loudest shout barely scares a pigeon, and Friday's Shout Test could send him to Quiet Valley forever.",
-   "tags": [
-    "in this town",
-    "roblox story",
-    "spawn point",
-    "kevin",
-    "underdog",
-    "loud town",
-    "whisper",
-    "sleeping giant",
-    "barry",
-    "roblox animation"
-   ],
-   "beats": [
-    {
-     "say": "Day one here, I said my name. Nobody heard. Nobody still has.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "sit",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But Friday is the Shout Test at the castle.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "FRIDAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Score under one hundred, and you go to Quiet Valley forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "100",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, do you sell anything that makes you loud?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Loud aisle is empty, mate. Everyone bought it.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "shake",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Quiet aisle is fully stocked, though. Nobody ever asks why.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "point",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Earplugs, two coins. You will want them Friday, Kevin.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "walk_in"
-     ],
-     "holds": [
-      "coin",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I do not need earplugs. I need a voice.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "think"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then practise up the hill, where nobody can hear you.",
-     "voice": "mia",
-     "mood": "hopeful",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "run"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I climbed the snoring hill at sunset.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "climb",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin is the loudest kid in town!",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "jump",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "4",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Four. A cricket answered louder.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But then the whole hill breathed in.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "And something huge under the dirt whispered back, again.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "fall",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612170208-1",
-   "part": 3,
-   "parts": 3,
-   "title": "In THIS town, the louder you shout, the stronger you get 📣 (Part 3)",
-   "description": "Kevin learns why the hill whispers, but at the Shout Test his tiny voice fails in front of everyone just as the town gets too loud.",
-   "tags": [
-    "in this town",
-    "roblox story",
-    "spawn point",
-    "kevin",
-    "underdog",
-    "loud town",
-    "whisper",
-    "sleeping giant",
-    "barry",
-    "roblox animation"
-   ],
-   "beats": [
-    {
-     "say": "I had the quietest voice in town and one day left.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "speedlines",
-     "sign": "THURSDAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I wrote it in my book. The hill is alive.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "walk_in"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The hill is alive? Did it read you a bedtime story?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It whispered. It said again. Please, just listen.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Here is my answer, mouse!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "punch",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "160",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every desk slid into the wall, and the teacher's wig flew off.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_crowd",
-     "chars": [
-      "townie2",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "slide",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, I believe you. Quietly. Do not tell anyone.",
-     "voice": "mia",
-     "mood": "whisper",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "sneak",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But why would a hill want people to stop shouting?",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "book",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ask the guy who has been here longer than the hill.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "run"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ah. You heard it. Most people only hear it snore.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "nod",
-     "actions": [],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It sleeps because this town used to be very quiet.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So every shout is like an alarm clock for it?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -66603,6 +65575,1036 @@
     }
    ],
    "qa": "median score 7/10 over [7, 7, 7]\nscore 7/10; 44.4s: kevin2013 is jammed into Barry's counter. His body and legs intersect the counter front and top instead of standing clearly in front of it, which reads as clipping. The dark object in Barry's hand also looks like a stray microphone prop.; 53.3s: Mia has a stray tan, spiky shape sticking out of the top of her hair that looks like a broken hair accessory or geometry glitch.; 53.3s: The upper half of the frame is a large, empty flat wall, so the layout feels bottom-heavy and unbalanced.; 62.2s: A blurry white glow or halo surrounds kevin's upper body and looks like a rendering or compositing artifact rather than an intentional effect.; 17.8s / 62.2s: The caption says 'NIGHT' but the forest is lit like daytime, with a bright blue sky and green grass. Only the character's lower body darkens into a muddy maroon gradient, which looks like a vignette error rather than a deliberate night grade.; 1.0s: The 'PART 1' and 'TOWN,' captions sit directly over the crying main character's torso and the egg in his hands, making the frame crowded. | to reach 9: Reposition kevin2013 at 44.4s so he stands fully in front of the counter with no mesh intersection, and remove or fix the black prop in Barry's hand.; Remove the broken spiky hair accessory on Mia at 53.3s.; Frame the 53.3s shot tighter so the characters fill the frame instead of leaving a big empty wall above them.; Remove the white halo artifact around kevin at 62.2s.; Make the night s"
+  },
+  {
+   "story": "202612170208-1",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, the louder you shout, the stronger you get 📣",
+   "description": "In Town 41, your shout is your strength. Kevin's loudest shout barely scares a pigeon, and Friday's Shout Test could send him to Quiet Valley forever.",
+   "tags": [
+    "in this town",
+    "roblox story",
+    "spawn point",
+    "kevin",
+    "underdog",
+    "loud town",
+    "whisper",
+    "sleeping giant",
+    "barry",
+    "roblox animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, the louder you shout, the stronger you get.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "punch",
+     "actions": [],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "TOWN 41",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor yells good morning and lifts a whole bus.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "pickup",
+     "actions": [],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "120",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So every window in town is made of rubber.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma shouts bingo, and the whole hall flies sideways.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_crowd",
+     "chars": [
+      "townie4",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "knockback",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "140",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Babies wear earmuffs from the day they are born.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "dance",
+     "actions": [],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers by yelling letters onto rooftops.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie8",
+      "townie1"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "scared"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And they say the hill outside town snores at night.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then there is me, Kevin, the quietest kid alive.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "wave",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey everybody, look at me!",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "jump",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three. A pigeon landed on my head to nap.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Did a mouse just talk? Oh wait, it is Kevin.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer yelled once, and I flew into a bin.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "150",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "See you in Quiet Valley, whisper boy.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 9.7s: the yellow '140' counter sits on top of the chalkboard equation '1 + 1 = ?' and collides with the bottom of the '1 + 1' characters. Two pieces of text overlap and both become hard to read.; 9.7s and 29.2s: the floating yellow numbers ('140', '150') have no label or context. They look like stray debug or counter overlays rather than intentional graphics. | to reach 9: Move the counter number (e.g. '140') off the chalkboard text, either below the board or into a clear zone, so it never overlaps scene text.; Give the number a clear purpose and style: a labeled badge or pill (e.g. a 'kevin2013 points' style tag) shown in the same consistent position every time. Otherwise remove it.; Keep a consistent minimum gap between all overlay graphics and any in-scene signs or text.\nscore 6/10; 9.7s: The yellow '140' counter overlaps the chalkboard equation '1 + 1 = ?'. It covers the bottom of the '1 + 1' characters, so two pieces of text collide and the equation is partly hidden.; 9.7s and 29.2s: The floating yellow numbers ('140', '150') appear with no context or label. They look like stray overlay elements and compete with the main caption.; 1.0s: A background character's face on the right edge is cut off by the frame and sits in the side UI zone. It is minor, but it adds clutter to the opening shot.; 34.1s to 38.3s: The giveaway segment switches abruptly to an unrelated shop scene with a large static card. It feels like a pasted-on ad r"
+  },
+  {
+   "story": "202612170208-1",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, the louder you shout, the stronger you get 📣 (Part 2)",
+   "description": "In Town 41, your shout is your strength. Kevin's loudest shout barely scares a pigeon, and Friday's Shout Test could send him to Quiet Valley forever.",
+   "tags": [
+    "in this town",
+    "roblox story",
+    "spawn point",
+    "kevin",
+    "underdog",
+    "loud town",
+    "whisper",
+    "sleeping giant",
+    "barry",
+    "roblox animation"
+   ],
+   "beats": [
+    {
+     "say": "Day one here, I said my name. Nobody heard. Nobody still has.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "sit",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Friday is the Shout Test at the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "FRIDAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Score under one hundred, and you go to Quiet Valley forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "100",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, do you sell anything that makes you loud?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Loud aisle is empty, mate. Everyone bought it.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "shake",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Quiet aisle is fully stocked, though. Nobody ever asks why.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "point",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Earplugs, two coins. You will want them Friday, Kevin.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "coin",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I do not need earplugs. I need a voice.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then practise up the hill, where nobody can hear you.",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "run"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I climbed the snoring hill at sunset.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "climb",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin is the loudest kid in town!",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "jump",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "4",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Four. A cricket answered louder.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But then the whole hill breathed in.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "And something huge under the dirt whispered back, again.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 9.7s: the yellow '140' counter sits on top of the chalkboard equation '1 + 1 = ?' and collides with the bottom of the '1 + 1' characters. Two pieces of text overlap and both become hard to read.; 9.7s and 29.2s: the floating yellow numbers ('140', '150') have no label or context. They look like stray debug or counter overlays rather than intentional graphics. | to reach 9: Move the counter number (e.g. '140') off the chalkboard text, either below the board or into a clear zone, so it never overlaps scene text.; Give the number a clear purpose and style: a labeled badge or pill (e.g. a 'kevin2013 points' style tag) shown in the same consistent position every time. Otherwise remove it.; Keep a consistent minimum gap between all overlay graphics and any in-scene signs or text.\nscore 6/10; 9.7s: The yellow '140' counter overlaps the chalkboard equation '1 + 1 = ?'. It covers the bottom of the '1 + 1' characters, so two pieces of text collide and the equation is partly hidden.; 9.7s and 29.2s: The floating yellow numbers ('140', '150') appear with no context or label. They look like stray overlay elements and compete with the main caption.; 1.0s: A background character's face on the right edge is cut off by the frame and sits in the side UI zone. It is minor, but it adds clutter to the opening shot.; 34.1s to 38.3s: The giveaway segment switches abruptly to an unrelated shop scene with a large static card. It feels like a pasted-on ad r"
+  },
+  {
+   "story": "202612170208-1",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, the louder you shout, the stronger you get 📣 (Part 3)",
+   "description": "Kevin learns why the hill whispers, but at the Shout Test his tiny voice fails in front of everyone just as the town gets too loud.",
+   "tags": [
+    "in this town",
+    "roblox story",
+    "spawn point",
+    "kevin",
+    "underdog",
+    "loud town",
+    "whisper",
+    "sleeping giant",
+    "barry",
+    "roblox animation"
+   ],
+   "beats": [
+    {
+     "say": "I had the quietest voice in town and one day left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "speedlines",
+     "sign": "THURSDAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I wrote it in my book. The hill is alive.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The hill is alive? Did it read you a bedtime story?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It whispered. It said again. Please, just listen.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Here is my answer, mouse!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "160",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every desk slid into the wall, and the teacher's wig flew off.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_crowd",
+     "chars": [
+      "townie2",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "slide",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, I believe you. Quietly. Do not tell anyone.",
+     "voice": "mia",
+     "mood": "whisper",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "sneak",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But why would a hill want people to stop shouting?",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ask the guy who has been here longer than the hill.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "run"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah. You heard it. Most people only hear it snore.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "nod",
+     "actions": [],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It sleeps because this town used to be very quiet.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So every shout is like an alarm clock for it?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 9.7s: the yellow '140' counter sits on top of the chalkboard equation '1 + 1 = ?' and collides with the bottom of the '1 + 1' characters. Two pieces of text overlap and both become hard to read.; 9.7s and 29.2s: the floating yellow numbers ('140', '150') have no label or context. They look like stray debug or counter overlays rather than intentional graphics. | to reach 9: Move the counter number (e.g. '140') off the chalkboard text, either below the board or into a clear zone, so it never overlaps scene text.; Give the number a clear purpose and style: a labeled badge or pill (e.g. a 'kevin2013 points' style tag) shown in the same consistent position every time. Otherwise remove it.; Keep a consistent minimum gap between all overlay graphics and any in-scene signs or text.\nscore 6/10; 9.7s: The yellow '140' counter overlaps the chalkboard equation '1 + 1 = ?'. It covers the bottom of the '1 + 1' characters, so two pieces of text collide and the equation is partly hidden.; 9.7s and 29.2s: The floating yellow numbers ('140', '150') appear with no context or label. They look like stray overlay elements and compete with the main caption.; 1.0s: A background character's face on the right edge is cut off by the frame and sits in the side UI zone. It is minor, but it adds clutter to the opening shot.; 34.1s to 38.3s: The giveaway segment switches abruptly to an unrelated shop scene with a large static card. It feels like a pasted-on ad r"
   }
  ],
  "posted": [
