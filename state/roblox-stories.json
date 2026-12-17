@@ -1,690 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612160335-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, your shadow fights for you 👤 (Part 2)",
-   "description": "The castle's giant shadow wakes and eats every fighting shadow, even Slayer's. Only a shadow that never fights can stop it.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "shadow",
-    "underdog",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "animation",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "My shadow ran from every fight. Now a monster woke.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "clock",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The castle's shadow swallowed the duel shadows one by one.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie6",
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "sad",
-      "shocked"
-     ],
-     "action": "fall",
-     "actions": [
-      "fall",
-      "run",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Shadow, fight it! I'm the champion!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "punch",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It grabbed Slayer's shadow and gulped it down.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "knockback",
-     "actions": [
-      "knockback",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "My shadow, it's gone. It's just gone.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry",
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin ran for the one person who'd know.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "sad"
-     ],
-     "action": "run",
-     "actions": [
-      "run",
-      "cry"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Barry! The castle shadow is eating everyone!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Yes. It wakes when shadows fight. It eats fighters.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mine never fights. Mine just runs.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "think",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "clock"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then perhaps it's finally the right shadow.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "point",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin's shadow was hiding in the town fountain.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "walk_in",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buddy, come on. Slayer needs us.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "wave",
-     "actions": [
-      "wave"
-     ],
-     "holds": [
-      "clock"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The monster reached for Slayer himself.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "angry",
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "run",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Hey! Leave him alone!",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "push",
-     "actions": [
-      "push",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Noob, what are you doing? Run!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "angry"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin didn't move. And behind him, his shadow stood up.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "point"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The monster grabbed it. Kevin dropped to his knees.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "fall",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Okay buddy. This time I mean it.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "think",
-     "actions": [
-      "think",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Do what you're best at. Shadow, RUN!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It slipped free and ran circles round every tower.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "cheer",
-     "actions": [
-      "cheer",
-      "jump",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The monster chased it and tied itself in a knot.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "fall",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "It spat out every shadow, Slayer's too.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "cheer",
-     "actions": [
-      "cheer",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your noodle shadow saved me. Don't tell anyone.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three days later, the knot is the town's swing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "sit",
-     "actions": [
-      "sit",
-      "cheer",
-      "wave"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "3 DAYS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin's shadow still runs from every fight. Nobody catches it.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "dance",
-     "actions": [
-      "dance"
-     ],
-     "holds": [
-      "clock"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Lovely. Mind you, I haven't had a shadow since Town 1.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "think",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -64167,6 +63482,691 @@
     }
    ],
    "qa": "median score 7/10 over [7, 7, 7]\nscore 7/10; 5.9s, 35.2s, 41.1s: the 'teacup' is a plain white untextured cylinder with no handle. It reads as a placeholder prop rather than a cup, and at 41.1s it is oversized and partly clips into the hand.; 17.6s: the white cup prop sits awkwardly between Kevin and Mia and appears to intersect Kevin's arm and side, which looks like clipping.; 29.4s: Barry's head is tilted at an odd angle relative to his torso, so the pose looks slightly stiff and broken.; Overall: many shots reuse the same town-square background and camera framing, so the middle section feels repetitive and low-effort. | to reach 9: Replace the white cylinder with a recognisable teacup model (handle, saucer, colour or pattern) and scale it properly to the hand.; Fix the cup and arm intersection at 17.6s so the prop sits cleanly in Kevin's hand without passing through his body.; Correct Barry's head rotation at 29.4s so the neck connects naturally to the torso.; Add camera variety in the town-square scenes (close-ups, angle changes, slight push-ins) so the shots stop feeling repetitive.\nscore 7/10; 5.9s: the teacup prop is a plain untextured white/pink cylinder that drifts into the right-side red UI area beside the character's hand, so it reads as a placeholder rather than a teacup.; 17.6s: the 'DAY.' caption sits directly over Kevin's hand and the white teacup cylinder, crowding the lower-left character group.; 17.6s: the blue-haired background character's head pokes out be"
+  },
+  {
+   "story": "202612160335-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, your shadow fights for you 👤 (Part 2)",
+   "description": "The castle's giant shadow wakes and eats every fighting shadow, even Slayer's. Only a shadow that never fights can stop it.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "shadow",
+    "underdog",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "animation",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My shadow ran from every fight. Now a monster woke.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The castle's shadow swallowed the duel shadows one by one.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie6",
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "sad",
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall",
+      "run",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Shadow, fight it! I'm the champion!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "punch",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It grabbed Slayer's shadow and gulped it down.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "knockback",
+     "actions": [
+      "knockback",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "My shadow, it's gone. It's just gone.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin ran for the one person who'd know.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "cry"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Barry! The castle shadow is eating everyone!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Yes. It wakes when shadows fight. It eats fighters.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mine never fights. Mine just runs.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then perhaps it's finally the right shadow.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "point",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin's shadow was hiding in the town fountain.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "walk_in",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buddy, come on. Slayer needs us.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The monster reached for Slayer himself.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "angry",
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "run",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Hey! Leave him alone!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "push",
+     "actions": [
+      "push",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Noob, what are you doing? Run!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin didn't move. And behind him, his shadow stood up.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "point"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The monster grabbed it. Kevin dropped to his knees.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Okay buddy. This time I mean it.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Do what you're best at. Shadow, RUN!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It slipped free and ran circles round every tower.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "cheer",
+     "actions": [
+      "cheer",
+      "jump",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The monster chased it and tied itself in a knot.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "fall",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "It spat out every shadow, Slayer's too.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "cheer",
+     "actions": [
+      "cheer",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your noodle shadow saved me. Don't tell anyone.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, the knot is the town's swing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "sit",
+     "actions": [
+      "sit",
+      "cheer",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's shadow still runs from every fight. Nobody catches it.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "dance",
+     "actions": [
+      "dance"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lovely. Mind you, I haven't had a shadow since Town 1.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "think",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [8, 7, 7]\nscore 8/10; 9.7s: Slayer, lying on the floor at the right, has his face partly covered by the 'SHADOW' caption. Part of his head also sits in the right-side red UI zone, so his face is barely readable during this beat.; 48.7s: The dense white speed-line burst cuts across both characters and right up to the 'DO' caption. It looks busy and slightly hurts caption legibility.; 1.0s: The 'PART 2 / FROM' caption sits over Kevin's chest and the centre of the group. That is acceptable, but the layout is a little crowded. | to reach 9: At 9.7s, frame the knocked-down Slayer so his face sits above the caption band and left of x≈450, or shift the camera left so his head clears both the caption and the right UI zone.; At 48.7s, thin out or lower the opacity of the speed lines, especially behind the caption block, and keep them off the characters' faces.; Keep captions in a consistent band that never crosses a visible face. Nudge the camera or character placement per shot rather than letting captions land on faces.\nscore 7/10; 9.7s: the 'SHADOW' caption sits directly over Slayer's face as he lies on the floor, so his face is mostly hidden behind the text.; 9.7s: Slayer's fallen body and head are crowded against the right side and partly inside the right-side UI zone, which makes the shot look awkwardly framed.; 48.7s: dense white speed lines cross the 'KEVIN / DO' caption and the characters, which slightly hurts readability. | to reach 9: Reframe the 9.7s "
   }
  ],
  "posted": [
