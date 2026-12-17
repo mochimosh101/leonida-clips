@@ -1,717 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612170339-0",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, every kid's egg hatches a dragon 🐉 (Part 2)",
-   "description": "Kevin's egg cracks at the trial but nothing hatches. When Slayer's showing off sets the castle ablaze and traps him, Kevin risks his only egg to save his rival.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "dragon egg",
-    "ice dragon",
-    "underdog",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "My egg cracked at my own trial. Then everything froze.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "egg",
-      "",
-      ""
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ha! Even your egg is scared of me.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But the crack stopped. Nothing came out.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "dance"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hatch time?",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [
-      "egg"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The judge carried Kevin's egg toward the lava pit.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "scared"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "LAVA PIT",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch this. My dragon's the hero of Town 41!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His dragon showed off with a fireball. A huge one.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It hit the tower. Every flag caught fire.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "run",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So every dragon panicked and breathed even more fire.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie4",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run",
-      "spin"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fire dragons fighting fire. Genius plan, everyone.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "In the chaos, Kevin snatched his egg back.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "townie1"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "pickup",
-      "fall"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But the tower cracked, and Slayer was under it.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "point"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin! I can't get up! Help!",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "",
-      "egg"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Run, and his egg stays safe. Help, and it cooks.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "cry"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sorry, buddy. He needs you more than I do.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      "egg"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin slid under the flames and held the egg up.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "slide",
-      "scared"
-     ],
-     "holds": [
-      "egg",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "HATCH TIME!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "egg"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The egg burst open. A tiny ice dragon sneezed.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "shake"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Every flame in the castle froze into glass.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The weakest, coldest dragon was the only one that could.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "pickup",
-      "sit"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You saved me? With the potato?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His name is Potato now. You named him.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One week later, Potato keeps the whole market's ice cream frozen.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "eat"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "ice",
-     "sign": "1 WEEK LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Cold eggs come in pairs, lad.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The other one hatched up that breathing mountain.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Up on the mountain, the snow cracked open, and blinked.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612170339-1",
    "part": 1,
    "parts": 3,
@@ -68779,6 +68068,718 @@
     }
    ],
    "qa": "median score 6/10 over [7, 6, 6]\nscore 7/10; 9.7s: the yellow '140' counter sits on top of the chalkboard equation '1 + 1 = ?' and collides with the bottom of the '1 + 1' characters. Two pieces of text overlap and both become hard to read.; 9.7s and 29.2s: the floating yellow numbers ('140', '150') have no label or context. They look like stray debug or counter overlays rather than intentional graphics. | to reach 9: Move the counter number (e.g. '140') off the chalkboard text, either below the board or into a clear zone, so it never overlaps scene text.; Give the number a clear purpose and style: a labeled badge or pill (e.g. a 'kevin2013 points' style tag) shown in the same consistent position every time. Otherwise remove it.; Keep a consistent minimum gap between all overlay graphics and any in-scene signs or text.\nscore 6/10; 9.7s: The yellow '140' counter overlaps the chalkboard equation '1 + 1 = ?'. It covers the bottom of the '1 + 1' characters, so two pieces of text collide and the equation is partly hidden.; 9.7s and 29.2s: The floating yellow numbers ('140', '150') appear with no context or label. They look like stray overlay elements and compete with the main caption.; 1.0s: A background character's face on the right edge is cut off by the frame and sits in the side UI zone. It is minor, but it adds clutter to the opening shot.; 34.1s to 38.3s: The giveaway segment switches abruptly to an unrelated shop scene with a large static card. It feels like a pasted-on ad r"
+  },
+  {
+   "story": "202612170339-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every kid's egg hatches a dragon 🐉 (Part 2)",
+   "description": "Kevin's egg cracks at the trial but nothing hatches. When Slayer's showing off sets the castle ablaze and traps him, Kevin risks his only egg to save his rival.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "dragon egg",
+    "ice dragon",
+    "underdog",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My egg cracked at my own trial. Then everything froze.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      "",
+      ""
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ha! Even your egg is scared of me.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the crack stopped. Nothing came out.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "dance"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hatch time?",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The judge carried Kevin's egg toward the lava pit.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "LAVA PIT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch this. My dragon's the hero of Town 41!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His dragon showed off with a fireball. A huge one.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It hit the tower. Every flag caught fire.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "run",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So every dragon panicked and breathed even more fire.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie4",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run",
+      "spin"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fire dragons fighting fire. Genius plan, everyone.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "In the chaos, Kevin snatched his egg back.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "fall"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the tower cracked, and Slayer was under it.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "point"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! I can't get up! Help!",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "egg"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Run, and his egg stays safe. Help, and it cooks.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry, buddy. He needs you more than I do.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin slid under the flames and held the egg up.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "slide",
+      "scared"
+     ],
+     "holds": [
+      "egg",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "HATCH TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "egg"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The egg burst open. A tiny ice dragon sneezed.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Every flame in the castle froze into glass.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The weakest, coldest dragon was the only one that could.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "sit"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You saved me? With the potato?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His name is Potato now. You named him.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One week later, Potato keeps the whole market's ice cream frozen.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "eat"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "ice",
+     "sign": "1 WEEK LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cold eggs come in pairs, lad.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The other one hatched up that breathing mountain.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Up on the mountain, the snow cracked open, and blinked.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [6, 7, 7]\nscore 6/10; 1.0s: A pale pink border with icicle shapes runs along the top and side edges of the frame. It looks like a leftover transition or overlay artifact, not part of the scene.; 1.0s: The held white egg/ball floats awkwardly beside Kevin's head and overlaps the pink character's raised arm area.; 18.5s: Slayer's outstretched arm clips through the blue-haired character's head and face, so the face is hidden and the figures interpenetrate.; 18.5s: The blue-haired character's pose (leaning with a leg kicked out) reads as a broken or mid-ragdoll pose rather than an intended action.; 46.2s: The same pale strip appears again along the top edge of the frame (glitch or transition artifact).; 46.2s: Kevin's raised fists overlap the blue-haired character's face on the left and partly cover the yellow-shirt girl's face on the right, so the three figures are jammed together.; 9.2s / 27.7s: The caption block slightly overlaps the egg Kevin is holding, which makes the bottom-center a little crowded. | to reach 9: Remove the pale pink/icicle border overlay at 1.0s and 46.2s, or finish the transition before the frame is shown, so no edge strips remain.; Space the characters apart in the 18.5s group shot so Slayer's arm doesn't pass through the blue-haired character's head, and give that character a clean pose.; Spread the three characters wider at 46.2s, or lower Kevin's arms, so no fist covers another character's face.; Position the held egg so it sits"
   }
  ],
  "posted": [
