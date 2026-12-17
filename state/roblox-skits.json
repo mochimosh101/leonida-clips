@@ -1,448 +1,6 @@
 {
   "queue": [
     {
-      "title": "Wizard's spell turns everything into cups \ud83d\udc80 Roblox",
-      "hook": "Every spell makes a cup.",
-      "scene": "obby",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Abracadabra! Your coin becomes solid gold!",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "wand"
-        },
-        {
-          "who": "barry",
-          "text": "It's a cup. My coin is now a cup.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "cup"
-        },
-        {
-          "who": "mia",
-          "text": "Warm-up spell. Now, behold, I summon a dragon!",
-          "expr": "happy",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, my whole sword just turned into a cup.",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": "cup"
-        },
-        {
-          "who": "barry",
-          "text": "That's not a dragon. That's a second cup.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Wizard school cost Gran's savings. Cups is all I passed.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then we're a caf\u00e9 now. Kevin, take an order.",
-          "expr": "happy",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, one sword, please. To go.",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Abracadabra!",
-          "expr": "smug",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "One cup. Enjoy your sword.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": ""
-        }
-      ],
-      "description": "A wizard promises gold, dragons and storms. Every single spell makes a cup. Barry adapts. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "wizard",
-        "magic fail",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Tryhard rage-quits ten times in one minute \ud83d\udc80 Roblox Obby",
-      "hook": "Rage-quit. Rejoined. Again.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Stage 1 again? I'm leaving this trash game!",
-          "expr": "angry",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's his ninth rage-quit. Before lunch.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "clock"
-        },
-        {
-          "who": "slayer",
-          "text": "I'm back. Only because my streak matters.",
-          "expr": "smug",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "LAG! That was LAG!",
-          "expr": "angry",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Uninstalling. Forever. Goodbye, Barry!",
-          "expr": "angry",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Forever lasted four seconds. A new record.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "My squad quit on me. This obby's all I've got.",
-          "expr": "sad",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then stay. I'll rage-quit for you.",
-          "expr": "neutral",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Barry? BARRY! Who runs the checkpoint now?",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'm back. Rage-quitting is rather addictive.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": ""
-        }
-      ],
-      "description": "xX_SLAYER_Xx quits forever. Every four seconds. Then Barry tries it. #shorts #roblox #obby",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "rage quit",
-        "tryhard",
-        "roblox funny",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Two thieves plan a heist for FREE cake \ud83d\udc80",
-      "hook": "A heist. For free cake.",
-      "scene": "shop",
-      "start_cast": [
-        "mia",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "The plan. We steal Barry's last slice of cake.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "map"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, I brought a flashlight. It's daytime.",
-          "expr": "happy",
-          "action": "spin",
-          "hold": "flashlight"
-        },
-        {
-          "who": "mia",
-          "text": "Kevin, distract him. I'm going under the counter.",
-          "expr": "smug",
-          "action": "slide",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Barry! Look over there! It's... a second Barry!",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "The cake's free. The sign says free.",
-          "expr": "neutral",
-          "action": "walk_in",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "mia",
-          "text": "Free? I've planned this heist for three weeks!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Nothing's ever been free for me. I wanted to earn it.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. Rob me then. Make it convincing.",
-          "expr": "neutral",
-          "action": "nod",
-          "hold": "none"
-        },
-        {
-          "who": "mia",
-          "text": "Hands up! The cake is mine!",
-          "expr": "happy",
-          "action": "fight",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "barry",
-          "text": "Brilliant heist. The plate is twelve pounds.",
-          "expr": "smug",
-          "action": "show",
-          "hold": ""
-        }
-      ],
-      "description": "Three weeks of planning, a map and a flashlight. To steal a free slice of cake. #shorts #comedy #heist",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "heist",
-        "cake",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Trader sells the noob an INVISIBLE hat \ud83d\udc80 Roblox",
-      "hook": "Only cool people see it.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Invisible Hat. Ultra limited. Only cool people see it.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "gift"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, I see it! My first limited since 2013!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "money"
-        },
-        {
-          "who": "mia",
-          "text": "All your Robux? Friend price. Wear it proudly.",
-          "expr": "smug",
-          "action": "pickup",
-          "hold": "money"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, look at the drip. Feel it.",
-          "expr": "happy",
-          "action": "dance",
-          "hold": "gift"
-        },
-        {
-          "who": "slayer",
-          "text": "Why is the noob dancing with an empty box?",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Only cool people see it, bro.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "...Oh. There it is. Wow. Gorgeous.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Mia! Ten of them. Right now!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": "money"
-        },
-        {
-          "who": "mia",
-          "text": "Sold out. They're invisible, so I can't find them.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": ""
-        }
-      ],
-      "description": "MiaTradez sells an ultra limited invisible hat. Kevin loves it. Slayer pretends to see it. #shorts #roblox #trading",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox trading",
-        "roblox scam",
-        "noob",
-        "limited item",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Customer tries to return a participation trophy \ud83d\udc80",
-      "hook": "Returning a participation trophy.",
-      "scene": "shop",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "I'd like to return this. It says 'Participant'.",
-          "expr": "angry",
-          "action": "walk_in",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "Do you have the receipt? Or a win?",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I came 47th. Out of 47. That's top 47!",
-          "expr": "smug",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Technically correct. Spiritually, no.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Swap it. Gold one. Shiny. Taller than me.",
-          "expr": "angry",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Dad's got a whole shelf. I've got one participant.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "Very well. One trophy, upgraded.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "trophy"
-        },
-        {
-          "who": "slayer",
-          "text": "It says... 'Participant Plus'!",
-          "expr": "happy",
-          "action": "dance",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "Plus means you also attended the ceremony.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": "none"
-        }
-      ],
-      "description": "He came 47th out of 47 and wants a refund on his trophy. Barry upgrades it. Sort of. #shorts #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "customer service",
-        "trophy",
-        "returns",
-        "shorts"
-      ]
-    },
-    {
       "title": "Noob becomes mayor and makes ridiculous laws \ud83d\udc80 Roblox",
       "hook": "Noob mayor. Weird laws.",
       "scene": "spawn",
@@ -702,9 +260,17 @@
       "youtube_id": "drAjSdtIOcc",
       "format": "skit",
       "posted_at": "2026-12-16T22:44:28Z"
+    },
+    {
+      "part": 22,
+      "title": "Customer tries to return a participation trophy \ud83d\udc80 (Part 22)",
+      "hook": "Returning a participation trophy.",
+      "youtube_id": "8hZTOVxwIN8",
+      "format": "skit",
+      "posted_at": "2026-12-17T21:37:56Z"
     }
   ],
-  "next_part": 22,
+  "next_part": 23,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -16464,6 +16030,388 @@
         "median 6/10 over [6, 6, 6]; score 6/10; 7.1s: Barry's raised arm and hand clip into his own head, covering part of his face while he is speaking.; 10.7s: Barry's arm still passes through his face and head, so most of his face is hidden behind a block. It reads as a rigging glitch, not a facepalm.; 14.2s: Kevin's crouch/sit pose has his legs crossing and interpenetrating. He looks broken or mid-glitch, and the letter floats at an odd angle.; 7.1s\u201317.8s: a dark green debris prop floats in mid-air to Kevin's right with no visible base. It looks like a stray or glitched asset.; 17.8s: Kevin's legs and feet look misaligned, with his feet overlapping each other.; 24.9s/27.9s: the giveaway end card is a static hold of about 6 seconds with near-identical frames. It feels padded. | to reach 9: Fix Barry's facepalm animation at 7.1s and 10.7s so his hand stops in front of his face instead of passing through his head, or swap it for a pose that keeps his face visible.; Correct Kevin's crouch pose at 14.2s so the legs don't interpenetrate, and attach the letter properly to his hand.; Remove the floating green debris prop, or ground it properly in the set.; Clean up Kevin's foot placement at 17.8s.; Shorten the giveaway end card or add motion so it doesn't sit static for about 6 seconds. || score 6/10; 7.1s: Barry's raised arm/hand clips into the lower half of his face, covering his mouth while he is the one speaking.; 10.7s: Barry's arm clips through his face and hides most of it. This reads as a rigging glitch.; 7.1s\u201317.8s: A dark green plant/rock prop appears to float mid-air to the right of kevin2013 with no visible ground contact. It looks like a stray asset.; 14.2s: kevin2013's crouch/sit pose has his legs folding through each other and his body sinking into the ground, so the pose looks broken.; 24.9s\u201327.9s: The giveaway end card runs about 3+ seconds of static layout after a 21-second skit, which feels padded and tacked on. | to reach 9: Fix Barry's arm animation at 7.1s and 10.7s so the hand stays clear of his face, e.g. a scratch-head or shrug pose instead of a face-palm through the head.; Ground or remove the floating green prop beside kevin2013 from 7.1s to 17.8s.; Clean up kevin2013's pose at 14.2s so his legs don't intersect each other or the floor.; Give kevin2013 a visible cop element (badge or police hat) so the 'first day as cop' line reads visually.; Trim the giveaway end card to about 2 seconds, or add motion to it. || score 6/10; 7.1s: Barry's raised arm and hand clip into his head and cover part of his face. It reads as a mesh-intersection glitch, not a deliberate gesture.; 10.7s: Barry is turned and his arm again passes through his face/head, hiding most of it. Visible clipping.; 3.6s\u201317.8s: a dark green leafy prop floats in mid-air at the right edge, unattached to the ground or any object. It looks like a stray or glitched asset.; 14.2s: Kevin's crouch pose looks broken. His legs fold through each other and the letter intersects his torso and arm.; 17.8s: Kevin's letter clips through his body instead of being held in his hand.; 1.0s/3.6s: the paper in Kevin's raised hand is detached from his hand, floating beside it. | to reach 9: Fix Barry's face-touch animation at 7.1s and 10.7s so his hand stops in front of his face instead of passing through his head.; Remove the floating green plant prop on the right, or ground it on a planter or the floor.; Attach Kevin's letter/paper to his hand bone so it never floats or clips into his torso (1.0s, 3.6s, 14.2s, 17.8s).; Replace the 14.2s crouch with a clean pose (e.g., a shrug or nod) with no self-intersecting legs."
       ],
       "at": "2026-12-17T17:57:31Z"
+    },
+    {
+      "title": "Wizard's spell turns everything into cups \ud83d\udc80 Roblox",
+      "hook": "Every spell makes a cup.",
+      "scene": "obby",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Abracadabra! Your coin becomes solid gold!",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "wand"
+        },
+        {
+          "who": "barry",
+          "text": "It's a cup. My coin is now a cup.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "cup"
+        },
+        {
+          "who": "mia",
+          "text": "Warm-up spell. Now, behold, I summon a dragon!",
+          "expr": "happy",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, my whole sword just turned into a cup.",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "That's not a dragon. That's a second cup.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Wizard school cost Gran's savings. Cups is all I passed.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then we're a caf\u00e9 now. Kevin, take an order.",
+          "expr": "happy",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, one sword, please. To go.",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Abracadabra!",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "One cup. Enjoy your sword.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": ""
+        }
+      ],
+      "description": "A wizard promises gold, dragons and storms. Every single spell makes a cup. Barry adapts. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "wizard",
+        "magic fail",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 8]; score 7/10; 17.1s and 21.4s: MiaTradez is in a seated pose with nothing under her, so she looks like she is floating in mid-air. It reads as a pose/animation glitch.; 12.9s and 17.1s: Barry's raised hand and cup cover much of his face and look like they clip into his head while he is the speaker (12.9s) or reacting (17.1s).; 30.0s: the 'COMMENT TO ENTER!' bubble is tiny and hard to read on a phone. Its tail is long and thin, which looks unfinished. It is properly sized by 33.7s, so it pops or scales awkwardly.; 25.7s: the punchline 'Enjoy your sword' has no visual payoff; no sword or cup transformation is shown. The joke lands weakly visually.; 1.0s\u201325.7s: the large empty sky in the upper middle after the title disappears makes the layout feel slightly bare. | to reach 9: Give Mia a prop to sit on (rock, stool or ledge) at 17.1s and 21.4s, or switch her to a standing slumped pose.; Animate Barry's cup to stop below his mouth so his face stays readable and nothing intersects his head.; Show the 'spell' visually: a sparkle or poof effect when the coin, dragon and sword turn into cups.; Make the 'COMMENT TO ENTER!' bubble full size from the first giveaway frame, with a short, clean tail.; Add a cut to a closer shot or a reaction zoom on the punchlines to fill the empty upper frame and add energy. || score 7/10; 17.1s and 21.4s: MiaTradez is in a seated pose with no seat under her, so she looks like she is sitting on air with her legs bent awkwardly. A viewer will read this as an animation glitch.; 12.9s: Barry's raised arm and the cup cross in front of the lower part of his face, and the arm geometry looks crumpled and clipped while he is the one speaking.; 17.1s: Barry's arm and cup intersect his face mesh while he drinks, a visible clipping artifact.; 30.0s: the 'COMMENT TO ENTER!' bubble starts very small, so its text is unreadable until it scales up later (it is full size by 33.7s). Its long thin tail stretching across the scene to Barry looks unpolished.; 25.7s: the payoff line 'Enjoy your sword' has no visual setup on screen (no sword or order is shown), so the ending lands weakly and feels abrupt before the giveaway cut. | to reach 9: Give Mia a standing sad pose (or add a crate or bench under her) in the 17\u201322s section so she is not sitting on air.; Fix Barry's cup-holding animation at 12.9s and 17.1s so the arm and cup stay clear of his face, e.g. hold the cup at chest height or tilt it from the side.; Show the 'COMMENT TO ENTER!' bubble at full readable size from the start of the giveaway segment, with a short tail attached close to Barry.; Add a quick visual beat for the 'sword' payoff (e.g. a customer or a cup labeled 'SWORD') so the ending reads clearly. || score 8/10; 30.0s: the 'COMMENT TO ENTER!' bubble is mid-scale-in and tiny, so its text is unreadable on a phone, and its long thin tail looks like a stray line.; 1.0s\u201325.7s: the characters are small and placed low, leaving a large empty band of green ground below about y=690 and a lot of empty sky above the bubbles. The dialogue scenes feel sparse.; 25.7s: the punchline 'Enjoy your sword' has no visible sword or cup reveal. Barry just holds a cup at his side, so the visual payoff is weak. | to reach 9: Frame the dialogue shots tighter, about 20\u201325% closer, so the characters fill the safe area and the empty ground and sky shrink.; Show the cup appearing at each spell (4.3s, 12.9s) with a clear pop or sparkle effect, and stage the 25.7s punchline with the cup held prominently.; Have the 'COMMENT TO ENTER!' bubble pop in quickly (under 0.3s) at full size, or start it at full size, so it is never shown as a tiny unreadable bubble."
+      ],
+      "at": "2026-12-17T19:48:05Z"
+    },
+    {
+      "title": "Tryhard rage-quits ten times in one minute \ud83d\udc80 Roblox Obby",
+      "hook": "Rage-quit. Rejoined. Again.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage 1 again? I'm leaving this trash game!",
+          "expr": "angry",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's his ninth rage-quit. Before lunch.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "clock"
+        },
+        {
+          "who": "slayer",
+          "text": "I'm back. Only because my streak matters.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "LAG! That was LAG!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Uninstalling. Forever. Goodbye, Barry!",
+          "expr": "angry",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Forever lasted four seconds. A new record.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My squad quit on me. This obby's all I've got.",
+          "expr": "sad",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then stay. I'll rage-quit for you.",
+          "expr": "neutral",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Barry? BARRY! Who runs the checkpoint now?",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm back. Rage-quitting is rather addictive.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx quits forever. Every four seconds. Then Barry tries it. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "rage quit",
+        "tryhard",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 5/10 over [4, 5, 5]; score 4/10; 5.1s: Slayer has disappeared but his 'xX_SLAYER_Xx' name tag still floats over empty space, labeling nobody.; 1.0s\u201325.6s: the green platform sits right on top of Barry's 'Barry_the_NPC' name tag, overlapping it in every two-character shot. At 20.5s and 25.6s it pokes out behind his head.; 5.1s, 10.3s, 15.4s: Barry's pointing arm clips through the yellow platform behind him.; 10.3s: Barry's and Slayer's outstretched arms pass through each other, so the limbs visibly clip and merge.; 20.5s: Barry's outstretched arm ends abruptly at the right with a flat, sliced-looking hand, as if the mesh is cropped.; 30.8s: the stage is completely empty, with no characters on screen. The bubble 'BARRY? BARRY! WHO RUNS THE CHECKPOINT NOW?' points at nobody, and only two floating platforms are left, which looks unfinished.; 1.0s, 10.3s, 15.4s: Slayer's head and ear sit right at the edge of the right-side UI zone, and his body extends into the red area. It is a tight fit for a speaking character.; Throughout: the backdrop is a flat light-blue rectangle with a notched corner floating over a purple gradient. The hard rectangle edges look like a misplaced layer rather than intentional scenery, which reads as cheap. | to reach 9: Hide Slayer's name tag whenever Slayer is off screen (5.1s, 20.5s, 25.6s).; At 30.8s, keep the speaker visible (Slayer re-entering or on screen) with the bubble tail on him, or point the tail clearly off-screen with an off-screen voice indicator. Don't leave an empty stage.; Move the green platform or the name tags so the tags never overlap the platform or sit behind heads.; Adjust arm poses and depth so arms don't clip through each other or through the yellow platform, and fix the truncated hand at 20.5s.; Shift Slayer about 30\u201340px left so his face clears the right-side UI zone comfortably.; Replace the hard-edged light-blue rectangle with a full-bleed sky or scene so the background doesn't look like a misplaced layer. || score 5/10; 5.1s: The 'xX_SLAYER_Xx' name tag floats over empty space after the character has left. It is an orphaned label with nobody under it.; 1.0s\u201325.6s: The green floating platform sits right behind the name tags and heads. At 1.0s\u201315.4s the 'Barry_the_NPC' tag overlaps the green bar. At 20.5s/25.6s the bar pokes out from behind Barry's head. It looks like a layering glitch.; 1.0s\u201315.4s: The yellow platform shows through behind Barry's and Slayer's outstretched arms, which reads as clutter or clipping.; 30.8s: The speech bubble's tail points at an empty spot with no character. The frame is just a bubble and two floating platforms, an awkward empty layout with an unanchored speaker.; 20.5s/25.6s: Barry is centered alone with a large empty right half and the leftover floating platforms, so the composition feels unfinished.; 1.0s/10.3s: Slayer's head sits right at the edge of the right-side UI zone and his arm extends deep into the like/comment area. His face is borderline. | to reach 9: Hide each character's name tag when that character leaves the scene (5.1s).; Move or remove the green and yellow floating platforms so they never sit behind heads, name tags, or arms. Alternatively, render the name tags above them with clear spacing.; At 30.8s, either show Slayer (or a phone/screen icon for him) as the speaker or use an off-screen-voice bubble style without a tail. Don't leave a bubble pointing at nothing over an empty set.; Shift Slayer about 30\u201340px left so his face sits clearly inside the safe area.; Fill the solo-Barry shots (20.5s, 25.6s) with a tighter framing or a reaction element so they don't look half-empty. || score 5/10; 5.1s: xX_SLAYER_Xx's name tag floats over empty space with no character under it; it looks like a leftover glitch.; 10.3s: Barry's pointing arm and Slayer's outstretched arm pass through each other. The arms visibly clip.; 15.4s: Barry's extended arm sinks into Slayer's torso and shoulder (clipping).; 30.8s: The speech bubble ('BARRY? BARRY! WHO RUNS THE CHECKPOINT NOW?') points at nobody. The scene is empty except for two floating platforms, so it reads as broken rather than an intentional off-screen line.; 1.0s\u201325.6s: The green platform sits directly behind and against Barry's name tag and head area, which looks like a layering accident.; 1.0s\u201315.4s: The yellow platform pokes out from behind the characters' arms, cluttering the layout.; 20.5s: Barry's extended arm ends in a flat, abrupt cut at the right, which looks unfinished. | to reach 9: Hide xX_SLAYER_Xx's name tag whenever the character is off-screen (5.1s).; Fix the gestures so Barry's arm never intersects Slayer: shorten the point, or space the characters further apart (10.3s, 15.4s).; At 30.8s, either show Slayer (for example, peeking in from an edge or as a small rejoin pop-in) or make the bubble's tail point clearly off-screen in a styled 'offscreen voice' bubble.; Move the green and yellow platforms so they don't sit behind name tags or poke out between characters, or push them further back.; Make sure Barry's extended arm at 20.5s shows a complete hand and no abrupt cut."
+      ],
+      "at": "2026-12-17T19:49:32Z"
+    },
+    {
+      "title": "Two thieves plan a heist for FREE cake \ud83d\udc80",
+      "hook": "A heist. For free cake.",
+      "scene": "shop",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "The plan. We steal Barry's last slice of cake.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "map"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I brought a flashlight. It's daytime.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": "flashlight"
+        },
+        {
+          "who": "mia",
+          "text": "Kevin, distract him. I'm going under the counter.",
+          "expr": "smug",
+          "action": "slide",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Barry! Look over there! It's... a second Barry!",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The cake's free. The sign says free.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "mia",
+          "text": "Free? I've planned this heist for three weeks!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Nothing's ever been free for me. I wanted to earn it.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. Rob me then. Make it convincing.",
+          "expr": "neutral",
+          "action": "nod",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "Hands up! The cake is mine!",
+          "expr": "happy",
+          "action": "fight",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "barry",
+          "text": "Brilliant heist. The plate is twelve pounds.",
+          "expr": "smug",
+          "action": "show",
+          "hold": ""
+        }
+      ],
+      "description": "Three weeks of planning, a map and a flashlight. To steal a free slice of cake. #shorts #comedy #heist",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "heist",
+        "cake",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "name outside the safe area at 3.8s",
+        "name outside the safe area at 3.9s",
+        "name outside the safe area at 4.0s",
+        "name outside the safe area at 4.1s",
+        "median 7/10 over [7, 7, 7]; score 7/10; 1.0s\u201321.9s: Mia's flat paper/bag prop clips through her torso and legs, especially at 17.5s and 21.9s, where the sheet cuts diagonally through her body.; 13.1s and 17.5s: Barry's raised hand holds a semi-transparent stick or spatula prop that intersects his arm and reads as a rendering glitch.; 26.3s: the pink plate hangs in mid-air beside Mia's knees, not held by anyone and not resting on anything, so the punchline prop looks detached.; 8.8s\u201317.5s: Mia sits slumped on the floor with an outstretched arm for several shots in a pose that looks like a ragdoll or animation fallback rather than an intended action.; 4.4s: Kevin's crouched pose shoves the flashlight forward awkwardly, and his hand\u2013flashlight contact looks unconvincing.; 30.7s\u201334.4s: the giveaway end card is static for about 4+ seconds with little motion and feels tacked on after the skit. | to reach 9: Parent Mia's paper/bag prop to her hand with correct offset, or remove it, so it stops clipping through her body.; Fix Barry's held prop at 13.1s and 17.5s: make it fully opaque and attached to his grip with no intersection with his arm.; At 26.3s, put the plate in Mia's hand or on the floor or counter so it isn't floating.; Replace Mia's long floor-slump pose (8.8s\u201317.5s) with deliberate sneaking or standing animations that match the heist beats.; Add small motion to the giveaway card, such as a bounce-in or pulsing shine, and trim it to about 3s. || score 7/10; 17.5s and 21.9s: MiaTradez is stuck in a seated/crouched pose with nothing under her. She looks like she is hovering or squatting awkwardly instead of standing or sitting on something.; 26.3s: the plate is a flat disk floating at Mia's waist and clipping near her hand. It reads as a prop glitch, not something she is holding.; 13.1s and 17.5s: Barry's held item (a pink paddle/cake slice) clips through his hand and arm and looks malformed.; 8.8s and 13.1s: Mia lies sprawled on the floor across two shots with no clear on-screen cause, so the staging is confusing.; 30.7s to 34.4s: the giveaway end card switches abruptly to a different blurred-background layout, which feels pasted on rather than part of the episode.; 13.1s to 26.3s: framing barely changes, the same two-shot repeats with static characters, and it feels flat. | to reach 9: Give Mia a proper idle or standing pose, or put a stool under her, at 17.5s and 21.9s so she isn't floating in a crouch.; Attach the plate to Mia's hand, or rest it on the counter, at 26.3s so it doesn't float or clip.; Fix the clipping of Barry's held item, with a clean grip and a recognizable cake slice, at 13.1s to 17.5s.; Add a visible cause for Mia falling over (a trip or a pratfall beat) so 8.8s reads clearly.; Vary the shots with a close-up on the punchline faces (the 'second Barry' line and the 'twelve pounds' reveal) instead of the same wide two-shot.; Blend into the giveaway card with a transition, or keep the shop scene visible, so the end card feels part of the episode. || score 7/10; 26.3s: The plate prop at MiaTradez's hip floats beside her and clips through her leg instead of sitting in her hand. This is a visible prop glitch on the punchline beat.; 13.1s\u201321.9s: Barry's raised hand holds a semi-transparent white cylinder with a thin pink stick poking out at an angle. It reads as a broken or ghosted prop, not a clear cake or knife.; 8.8s\u201321.9s: MiaTradez is stuck in the same sprawled floor pose with one arm stiffly extended across four shots, including while she delivers an emotional line at 17.5s. It looks like a frozen or broken animation state.; 1.0s\u201326.3s: Barry does not appear until 13.1s, yet 'Barry' is the target from the opening. The 8.8s 'Look over there' gag points off-screen at no one, so the payoff is weak visually. | to reach 9: Parent the plate/cake prop to Mia's hand at 26.3s so it does not float or clip through her leg.; Replace or fix Barry's translucent held object (13.1s\u201321.9s) with a solid, readable cake plate.; Give Mia a proper sit or stand-up transition after her fall at 8.8s, and use a distinct emotional pose for her 17.5s line instead of the frozen sprawl.; Show Barry in frame (or a reaction cut to him) during kevin's 'look over there' line at 8.8s so the gag lands visually."
+      ],
+      "at": "2026-12-17T20:28:34Z"
+    },
+    {
+      "title": "Trader sells the noob an INVISIBLE hat \ud83d\udc80 Roblox",
+      "hook": "Only cool people see it.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Invisible Hat. Ultra limited. Only cool people see it.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "gift"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I see it! My first limited since 2013!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "money"
+        },
+        {
+          "who": "mia",
+          "text": "All your Robux? Friend price. Wear it proudly.",
+          "expr": "smug",
+          "action": "pickup",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, look at the drip. Feel it.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "gift"
+        },
+        {
+          "who": "slayer",
+          "text": "Why is the noob dancing with an empty box?",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Only cool people see it, bro.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "...Oh. There it is. Wow. Gorgeous.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Mia! Ten of them. Right now!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": "money"
+        },
+        {
+          "who": "mia",
+          "text": "Sold out. They're invisible, so I can't find them.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez sells an ultra limited invisible hat. Kevin loves it. Slayer pretends to see it. #shorts #roblox #trading",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "roblox scam",
+        "noob",
+        "limited item",
+        "shorts"
+      ],
+      "qa": [
+        "name outside the safe area at 16.1s",
+        "name outside the safe area at 16.2s",
+        "name outside the safe area at 16.3s",
+        "name outside the safe area at 16.4s"
+      ],
+      "at": "2026-12-17T20:57:51Z"
     }
   ]
 }
