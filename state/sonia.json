@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cotidiano",
-      "premise": "¿Y si la sal desapareciera del mundo?",
-      "on_screen_hook": "¿Un mundo sin sal?",
-      "hook": "Mañana desaparece la sal. Tic, tac.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Tu comida favorita sabría a cartón mojado",
-          "image_prompt": "Photorealistic vertical photo of a person at a dinner table making a disappointed face at a plate of french fries, warm restaurant lighting",
-          "mood": "yikes"
-        },
-        {
-          "line": "Las carreteras heladas serían pistas de patinaje",
-          "image_prompt": "Photorealistic vertical photo of a snowy icy city street in winter with cars moving slowly, cold blue light",
-          "mood": "shock"
-        },
-        {
-          "line": "Y tu propio cuerpo la extrañaría muchísimo",
-          "image_prompt": "Photorealistic vertical image of white sea salt flats stretching to the horizon under a blue sky, mirror-like reflections",
-          "mood": "think"
-        }
-      ],
-      "fact": "Lo curioso es que 'salario' viene del latín salarium, ligado a la sal.",
-      "fact_mood": "think",
-      "ending": "¿Qué comida extrañarías primero?",
-      "ending_style": "E1",
-      "title": "¿Qué pasaría si la sal desapareciera?",
-      "description": "Sin sal, la comida, las carreteras en invierno y hasta tu cuerpo cambiarían. Y la palabra salario esconde su historia.",
-      "tags": [
-        "sal",
-        "salario",
-        "comida",
-        "cotidiano",
-        "curiosidades",
-        "y si",
-        "historia de las palabras",
-        "cocina"
-      ],
-      "outfit": "rosa"
-    },
-    {
       "series": "Espacio",
       "premise": "¿Y si cayeras dentro de Júpiter?",
       "on_screen_hook": "¿Y si cayeras en Júpiter?",
@@ -161,7 +120,8 @@
         "insomnio",
         "récord sin dormir",
         "curiosidades"
-      ]
+      ],
+      "outfit": "negro"
     },
     {
       "series": "Planeta Tierra",
@@ -431,7 +391,8 @@
     "¿Y si dejara de llover para siempre?",
     "¿Y si vieras como un camarón mantis?",
     "¿Y si la imprenta nunca se hubiera inventado?",
-    "¿Y si las baterías duraran para siempre?"
+    "¿Y si las baterías duraran para siempre?",
+    "¿Y si la sal desapareciera del mundo?"
   ],
   "posted": [
     {
@@ -992,6 +953,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-17T07:22:57Z"
+    },
+    {
+      "video_id": "w7yFrvNfQw8",
+      "episode": 26,
+      "title": "¿Qué pasaría si la sal desapareciera?",
+      "premise": "¿Y si la sal desapareciera del mundo?",
+      "series": "Cotidiano",
+      "hook_style": "H4",
+      "ending_style": "E1",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 21.1,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-17T20:51:59Z"
     }
   ],
   "skipped": [
