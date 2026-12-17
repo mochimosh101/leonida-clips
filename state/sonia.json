@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Tecnología",
-      "premise": "¿Y si las baterías duraran para siempre?",
-      "on_screen_hook": "¿Baterías eternas?",
-      "hook": "Tu celular nunca más pedirá cargador.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Adiós cables, enchufes y el temido 1%",
-          "image_prompt": "Photorealistic vertical photo of a relaxed young person lying in a hammock outdoors, smiling, holding a phone at a distance, no visible screen",
-          "mood": "smirk"
-        },
-        {
-          "line": "Autos eléctricos cruzando continentes sin parar",
-          "image_prompt": "Photorealistic vertical image of a sleek electric car driving on an endless empty highway through a desert at sunset",
-          "mood": "shock"
-        },
-        {
-          "line": "Satélites y sondas funcionando durante siglos",
-          "image_prompt": "Photorealistic vertical image of a space probe drifting in deep space with a distant blue planet and stars behind it",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Y lo más loco: en Oxford hay una campana sonando con baterías desde 1840.",
-      "fact_mood": "mindblown",
-      "ending": "Parte 2 mañana: sin electricidad.",
-      "ending_style": "E2",
-      "title": "¿Qué pasaría con baterías infinitas?",
-      "description": "Sonia imagina un mundo donde las baterías nunca se agotan. Y existe una campana que casi lo logra desde 1840.",
-      "tags": [
-        "baterías",
-        "tecnología",
-        "energía",
-        "campana de oxford",
-        "celular",
-        "y si",
-        "inventos",
-        "curiosidades"
-      ],
-      "outfit": "rosa"
-    },
-    {
       "series": "Cotidiano",
       "premise": "¿Y si la sal desapareciera del mundo?",
       "on_screen_hook": "¿Un mundo sin sal?",
@@ -150,7 +109,8 @@
     "¿Y si pudiéramos regenerar partes del cuerpo como el ajolote?",
     "¿Y si dejara de llover para siempre?",
     "¿Y si vieras como un camarón mantis?",
-    "¿Y si la imprenta nunca se hubiera inventado?"
+    "¿Y si la imprenta nunca se hubiera inventado?",
+    "¿Y si las baterías duraran para siempre?"
   ],
   "posted": [
     {
@@ -688,6 +648,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-16T20:52:40Z"
+    },
+    {
+      "video_id": "MHwTs9Y3H7I",
+      "episode": 25,
+      "title": "¿Qué pasaría con baterías infinitas?",
+      "premise": "¿Y si las baterías duraran para siempre?",
+      "series": "Tecnología",
+      "hook_style": "H2",
+      "ending_style": "E2",
+      "outfit": "rosa",
+      "layout": "split",
+      "duration": 20.4,
+      "moods": [
+        "hook",
+        "host",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-17T07:22:57Z"
     }
   ],
   "skipped": [
