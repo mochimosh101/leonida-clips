@@ -2,47 +2,6 @@
   "queue": [
     {
       "series": "Espacio",
-      "premise": "¿Y si cayeras dentro de Júpiter?",
-      "on_screen_hook": "¿Y si cayeras en Júpiter?",
-      "hook": "Crees que aterrizarías. No hay dónde.",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Caes entre nubes de colores durante horas",
-          "image_prompt": "Photorealistic vertical image of swirling orange, cream and brown cloud bands of a gas giant seen from inside its upper atmosphere",
-          "mood": "shock"
-        },
-        {
-          "line": "La presión aumenta sin parar a tu alrededor",
-          "image_prompt": "Photorealistic vertical image of a small space capsule descending through thick dark storm clouds lit by distant lightning",
-          "mood": "yikes"
-        },
-        {
-          "line": "Al final, el gas se vuelve casi líquido",
-          "image_prompt": "Photorealistic vertical image of a deep glowing hazy ocean-like layer of dense gas, dark and mysterious, faint orange glow",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: Júpiter no tiene una superficie sólida donde pararse.",
-      "fact_mood": "mindblown",
-      "ending": "Y sigues cayendo... sin tocar suelo.",
-      "ending_style": "E3",
-      "title": "¿Qué pasaría si cayeras en Júpiter?",
-      "description": "Sonia imagina una caída dentro de Júpiter, un planeta sin suelo firme donde solo hay nubes, presión y más presión.",
-      "tags": [
-        "júpiter",
-        "espacio",
-        "planetas",
-        "gigante gaseoso",
-        "sistema solar",
-        "y si",
-        "astronomía",
-        "curiosidades del espacio"
-      ],
-      "outfit": "negro"
-    },
-    {
-      "series": "Espacio",
       "premise": "¿Y si la Luna estuviera a la mitad de distancia?",
       "on_screen_hook": "¿La Luna a mitad de camino?",
       "hook": "¿Y si la Luna se acercara a la mitad?",
@@ -161,7 +120,8 @@
         "clima",
         "ciencia",
         "verano e invierno"
-      ]
+      ],
+      "outfit": "denim"
     },
     {
       "series": "Animales",
@@ -392,7 +352,8 @@
     "¿Y si vieras como un camarón mantis?",
     "¿Y si la imprenta nunca se hubiera inventado?",
     "¿Y si las baterías duraran para siempre?",
-    "¿Y si la sal desapareciera del mundo?"
+    "¿Y si la sal desapareciera del mundo?",
+    "¿Y si cayeras dentro de Júpiter?"
   ],
   "posted": [
     {
@@ -976,6 +937,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-17T20:51:59Z"
+    },
+    {
+      "video_id": "ygq7xP-lGaI",
+      "episode": 27,
+      "title": "¿Qué pasaría si cayeras en Júpiter?",
+      "premise": "¿Y si cayeras dentro de Júpiter?",
+      "series": "Espacio",
+      "hook_style": "H3",
+      "ending_style": "E3",
+      "outfit": "negro",
+      "layout": "split",
+      "duration": 20.8,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-18T06:40:55Z"
     }
   ],
   "skipped": [
