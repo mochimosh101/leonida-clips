@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Espacio",
-      "premise": "¿Y si la Luna estuviera a la mitad de distancia?",
-      "on_screen_hook": "¿La Luna a mitad de camino?",
-      "hook": "¿Y si la Luna se acercara a la mitad?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Se vería cuatro veces más grande",
-          "image_prompt": "Photo-real vertical shot of an enormous full moon rising over a quiet desert horizon at dusk, moon filling a large part of the sky, warm and cool tones",
-          "mood": "shock"
-        },
-        {
-          "line": "Las mareas serían unas ocho veces más fuertes",
-          "image_prompt": "Photo-real vertical image of huge powerful ocean waves crashing over a rocky coastline under a giant moon, dramatic evening light",
-          "mood": "yikes"
-        },
-        {
-          "line": "Las playas se tragarían pueblos dos veces al día",
-          "image_prompt": "Photo-real vertical aerial view of a small coastal village with seawater flooding its empty streets at twilight, no people",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: la Luna se aleja de la Tierra casi 4 cm al año.",
-      "fact_mood": "mindblown",
-      "ending": "Parte 2 mañana: ¿y dos lunas?",
-      "ending_style": "E2",
-      "title": "¿Y si la Luna estuviera más cerca?",
-      "description": "Si la Luna estuviera a la mitad de distancia, el cielo y los océanos cambiarían por completo. Sonia te muestra qué pasaría.",
-      "tags": [
-        "luna",
-        "mareas",
-        "espacio",
-        "y si",
-        "ciencia",
-        "astronomía",
-        "luna más cerca",
-        "curiosidades"
-      ],
-      "outfit": "denim"
-    },
-    {
       "series": "Cuerpo humano",
       "premise": "¿Y si dejaras de dormir?",
       "on_screen_hook": "¿Y si dejaras de dormir?",
@@ -161,7 +120,8 @@
         "nariz de perro",
         "curiosidades",
         "ciencia"
-      ]
+      ],
+      "outfit": "negro"
     },
     {
       "series": "Historia",
@@ -353,7 +313,8 @@
     "¿Y si la imprenta nunca se hubiera inventado?",
     "¿Y si las baterías duraran para siempre?",
     "¿Y si la sal desapareciera del mundo?",
-    "¿Y si cayeras dentro de Júpiter?"
+    "¿Y si cayeras dentro de Júpiter?",
+    "¿Y si la Luna estuviera a la mitad de distancia?"
   ],
   "posted": [
     {
@@ -960,6 +921,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-18T06:40:55Z"
+    },
+    {
+      "video_id": "SCDUOEr9bys",
+      "episode": 28,
+      "title": "¿Y si la Luna estuviera más cerca?",
+      "premise": "¿Y si la Luna estuviera a la mitad de distancia?",
+      "series": "Espacio",
+      "hook_style": "H1",
+      "ending_style": "E2",
+      "outfit": "denim",
+      "layout": "split",
+      "duration": 21.0,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-18T20:51:02Z"
     }
   ],
   "skipped": [
