@@ -1,0 +1,325 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-12-18",
+ "date_label": "FRI DEC 18, 2026",
+ "style": "quiet",
+ "opening": "lip-press",
+ "title": "One small win, one bigger loss (-$0.84)",
+ "description": "Friday Dec 18: two share trades by my bot. Overnight TQQQ made +$0.03, then a midday SQQQ trade lost -$0.87 (5 shares, in $39.805, out $39.63). 2 trades, 1 win, -$0.84 total. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "trading bot",
+  "QQQ",
+  "TQQQ",
+  "SQQQ",
+  "small account",
+  "red day"
+ ],
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-12-18.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      681.25,
+      240,
+      661.25,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      680.0,
+      677.5,
+      675.0,
+      672.5,
+      670.0,
+      667.5,
+      665.0,
+      662.5
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   12.84,
+   676.98
+  ],
+  "blur": {},
+  "no_pointer": true,
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
+ },
+ "toasts": false,
+ "scenes": [
+  {
+   "say": "Two trades today. The big one went red.",
+   "clip": "ricotrader/clips/say-2026-12-18-0.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     676.98
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 735.2,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT +$0.03",
+      "at": 0.0,
+      "below": true,
+      "right": true,
+      "stem": 60
+     },
+     {
+      "x": 909.5,
+      "y": 400.9,
+      "side": "buy",
+      "label": "BUY SQQQ",
+      "at": 0.0,
+      "below": true,
+      "stem": 60
+     },
+     {
+      "x": 1096.9,
+      "y": 374.6,
+      "side": "loss",
+      "label": "-$0.87",
+      "at": 0.0,
+      "below": false,
+      "stem": 60
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "FRI DEC 18 \u00b7 2 TRADES",
+    "dots": [
+     "w",
+     "l"
+    ]
+   },
+   "pop": {
+    "text": "2 TRADES",
+    "sub": "",
+    "still": true
+   },
+   "note": "Fri Dec 18 \u00b7 my real trades",
+   "clip_from": 2.0
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-11-20-1.mp4",
+   "dur": 2.0,
+   "clip_from": 2.0,
+   "mood": "pain",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     676.98
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 735.2,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT +$0.03",
+      "at": 0.0,
+      "below": true,
+      "right": true,
+      "stem": 60
+     },
+     {
+      "x": 909.5,
+      "y": 400.9,
+      "side": "buy",
+      "label": "BUY SQQQ",
+      "at": 0.0,
+      "below": true,
+      "stem": 60
+     },
+     {
+      "x": 1096.9,
+      "y": 374.6,
+      "side": "loss",
+      "label": "-$0.87",
+      "at": 0.0,
+      "below": false,
+      "stem": 60
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "SQQQ \u00b7 5 shares \u00b7 midday",
+    "entry": 0,
+    "path": [
+     0,
+     -0.4,
+     -0.87
+    ],
+    "from_i": 2,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center",
+    "cents": true
+   },
+   "pop": {
+    "text": "-$0.87",
+    "sub": "in $39.805 \u00b7 out $39.63",
+    "color": "red",
+    "still": true
+   },
+   "note": "the SQQQ loss"
+  },
+  {
+   "say": "One win, one loss. Down eighty-four cents.",
+   "clip": "ricotrader/clips/say-2026-12-18-1.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     676.98
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 735.2,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT +$0.03",
+      "at": 0.0,
+      "below": true,
+      "right": true,
+      "stem": 60
+     },
+     {
+      "x": 909.5,
+      "y": 400.9,
+      "side": "buy",
+      "label": "BUY SQQQ",
+      "at": 0.0,
+      "below": true,
+      "stem": 60
+     },
+     {
+      "x": 1096.9,
+      "y": 374.6,
+      "side": "loss",
+      "label": "-$0.87",
+      "at": 0.0,
+      "below": false,
+      "stem": 60
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "FRI DEC 18 \u00b7 ALL 2 TRADES",
+    "entry": 0,
+    "path": [
+     0,
+     0.03,
+     -0.84
+    ],
+    "from_i": 2,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L",
+    "side": "center",
+    "cents": true
+   },
+   "pop": {
+    "text": "-$0.84",
+    "sub": "+$0.03 \u00b7 -$0.87",
+    "color": "red",
+    "still": true
+   },
+   "note": "Fri Dec 18 \u00b7 final",
+   "clip_from": 3.3
+  }
+ ]
+}
