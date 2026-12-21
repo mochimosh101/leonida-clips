@@ -21,7 +21,7 @@ Each step makes a key; paste each into the GitHub repo under **Settings > Secret
 3. **Twitch keys** (free, 2 min). dev.twitch.tv/console > Register Your Application. Name: anything. OAuth redirect: `http://localhost`. Category: Application Integration. Copy the Client ID, then New Secret.
    Secrets: `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`
 4. **Claude key.** console.anthropic.com > API Keys > Create key. Cost is a few cents a day at 3 Shorts/day.
-   Secret: `ANTHROPIC_API_KEY`
+   Secret: `ANTHROPIC_API_KEY`. To replace it later, run `python scripts/set_ai_key.py` (opens the Console, picks the copied key off the clipboard, tests it and saves the secret). Every run checks the key first, and the "Video checker key health" workflow opens an issue if it stops working.
 5. **YouTube upload access** (15 min).
    - console.cloud.google.com > create a project > APIs & Services > Library > enable **YouTube Data API v3**.
    - OAuth consent screen: External, add the channel's Gmail as a test user, then **Publish app** (otherwise the token expires every 7 days).
