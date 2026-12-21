@@ -31,6 +31,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Check the video checker key (free, never prints it)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/check_ai_key.py
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
