@@ -1,30 +1,30 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-21T20:27:42Z",
+      "updated": "2026-12-22T18:17:57Z",
       "videos_scored": 91,
       "weights": {
         "caption_style": {
-          "A": 0.179,
-          "B": 0.229,
-          "C": 0.592
+          "A": 0.186,
+          "B": 0.181,
+          "C": 0.633
         },
         "hook_style": {
           "H1": 0.045,
           "H2": 0.109,
-          "H3": 0.059,
-          "H4": 0.107,
-          "H5": 0.296,
-          "H6": 0.088,
-          "H7": 0.296
+          "H3": 0.046,
+          "H4": 0.108,
+          "H5": 0.301,
+          "H6": 0.089,
+          "H7": 0.301
         },
         "verdict_style": {
           "V1": 0.047,
-          "V2": 0.146,
-          "V3": 0.251,
-          "V4": 0.062,
-          "V5": 0.408,
-          "V6": 0.087
+          "V2": 0.148,
+          "V3": 0.258,
+          "V4": 0.063,
+          "V5": 0.42,
+          "V6": 0.064
         },
         "title_style": {
           "count": 0.698,
@@ -68,15 +68,15 @@
         }
       },
       "lessons": [
-        "Series hooks should promise an active trick the player performs (split up Jason and Lucia, car drives itself), not passive warnings like 'carrying cash'.",
-        "Prefer numbered 'X Ways'/'X Secrets' titles over 'Easiest Way'/'Hidden Mechanics' titles; count titles score 0.83 vs utility 0.57.",
-        "Clip hooks: name the streamer plus a mystery or real-life stake (Shroud's unknown cargo, DrDonut's mad partner); avoid 'he called it clean' setups.",
-        "Use caption style C and hook styles H4/H2; retire caption A, hook H1 and verdicts V1/V4. Test untried H5, H7, V5.",
-        "Post at 10 AM PT; drop the 1 PM and 7 PM slots, which score far lower."
+        "Series hooks should promise a concrete in-game action with a payoff, like 'Split up Jason and Lucia to clear Heat', not describe a risky situation.",
+        "Use 'N Ways/N Things/N Secrets' count titles (score 0.89) over 'Easiest Way' or 'Hidden Mechanics' utility titles (0.52).",
+        "For clips, use caption style C and H4 mystery hooks ('Shroud stole something... Does he know why?'); avoid caption A/B and H1.",
+        "Prefer V3 verdicts (0.76); V1, V4 and V6 average under 0.3, so reserve them for test slots only.",
+        "Schedule at 10 AM PT with the clean look; stop posting at 7 PM PT (0.21) and cut 1 PM PT slots."
       ]
     },
     "es": {
-      "updated": "2026-12-21T20:27:45Z",
+      "updated": "2026-12-22T18:18:06Z",
       "videos_scored": 106,
       "weights": {
         "caption_style": {
@@ -85,7 +85,7 @@
           "C": 0.383
         },
         "hook_style": {
-          "H1": 0.232,
+          "H1": 0.231,
           "H2": 0.219,
           "H3": 0.187,
           "H4": 0.069,
@@ -96,7 +96,7 @@
         "verdict_style": {
           "V1": 0.082,
           "V2": 0.121,
-          "V3": 0.107,
+          "V3": 0.106,
           "V4": 0.1,
           "V5": 0.49,
           "V6": 0.101
@@ -143,15 +143,15 @@
         }
       },
       "lessons": [
-        "Hook: streamer name plus a concrete situation and stake as a statement (H3), e.g. 'deja el coche abierto un segundo'; avoid vague '¿por qué...?' questions.",
-        "Never open with 'No hagas X como [streamer]' (H6 warning style); it scored 0.84 and produced three zero-view Shorts.",
-        "Favor IlloJuan, Staryuuki, Rubius, TheGrefg and Vegetta777; avoid Roier, AuronPlay, DanielaAzuaje_ and Cristinini unless the clip is exceptional.",
-        "Use caption style A; drop B (0.60). Prefer V3 'Consejo de Rico' verdicts tied to the clip's exact mishap over V4 predictions.",
-        "Titles: streamer name + one concrete object or stake (bóveda, 10 mil pavos, casa de la señora) + 'en GTA 6'; skip abstract 'truco' or 'rebelde' framing."
+        "Abre el hook con el streamer haciendo una acción concreta y un giro o pregunta abierta (¿Lo logra?, Adivina quién). Nunca abras con consejo o advertencia.",
+        "Pon una apuesta tangible en el hook: dinero exacto, bóveda, casa ajena, coche del jefe. Evita clips de bici, lancha o Lucía que no sigue.",
+        "Títulos: streamer + objeto o situación intrigante ('la bóveda imposible', 'el abrazo más sospechoso'); evita títulos descriptivos de fallo ('auto destrozado', 'sin Lucía').",
+        "Veredictos: remate absurdo o predicción con detalle concreto (seguro, tasación, checkpoint); evita V1 puntuación y consejos genéricos de 'cuenta a tu tripulación'.",
+        "Usa caption A, prioriza H1/H2, evita H6 y caption B; publica preferentemente a las 10 AM PT."
       ]
     },
     "roblox": {
-      "updated": "2026-12-21T20:27:47Z",
+      "updated": "2026-12-22T18:18:14Z",
       "videos_scored": 34,
       "weights": {
         "caption_style": {
@@ -218,11 +218,11 @@
         }
       },
       "lessons": [
-        "Prefer KreekCraft clips (1.59x over 6 videos); for CaseOh, favour Make That Sound judging moments over horror-game clips.",
-        "Hooks need a concrete stake or choice: robbed score, rifle over minigun, dumped girlfriend. Avoid vague 'how did X' questions and nostalgia openers.",
-        "Titles should name the streamer plus a clear conflict or regret verb (Gets Robbed, Regrets, Opens the Wrong). Skip odd detail-only titles like robe compliments.",
-        "Favour V4 prediction verdicts or specific gameplay tips tied to a mistake. Drop generic 'In 2008' nostalgia comparisons and Barry self-pity lines.",
-        "Use caption style A or C and avoid B (0.45). Avoid the 7 AM PT slot (0.44 over 10 videos)."
+        "Name the streamer plus a clear competitive stake or choice in the hook (judged, robbed, picked rifle over minigun), not a vague spooky event.",
+        "Avoid repeating 'horror game knows/reads your outfit' premises; three robe/shirt variants all flopped below 0.3x.",
+        "Favour KreekCraft clips; CaseOh works only with game-show judging (Make That Sound), not horror or weather clips.",
+        "Prefer H1 question hooks built on a bold claim ('swore it was fake', 'dumped his girlfriend'); H3 needs a concrete consequence, not mood.",
+        "Use V4 predictions or V1 brick ratings for verdicts; drop caption style B, which scores 0.6. Avoid the 7 AM PT slot."
       ]
     }
   }
