@@ -4,7 +4,7 @@
  "date": "2026-12-21",
  "date_label": "MON DEC 21, 2026",
  "style": "quiet",
- "opening": "head-tilt",
+ "opening": "silent-card",
  "title": "One overnight trade, one win (+$1.00)",
  "description": "Monday Dec 21: one trade by my bot. A TQQQ share held in the overnight session (in $53.76, out $54.76) made +$1.00 before the market opened. 1 trade, 1 win, +$1.00 total. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
  "tags": [
@@ -92,59 +92,9 @@
  "toasts": false,
  "scenes": [
   {
-   "say": "Just one trade today. It closed before sunrise.",
-   "clip": "ricotrader/clips/say-2026-12-21-0.mp4",
-   "mood": "calm",
-   "screen": {
-    "page": "xpro",
-    "focus": [
-     528,
-     400,
-     1386,
-     904
-    ],
-    "from_focus": [
-     528,
-     400,
-     1386,
-     904
-    ],
-    "now": [
-     12.84,
-     676.01
-    ],
-    "fills": [
-     {
-      "x": 483.9,
-      "y": 423.0,
-      "side": "sell",
-      "label": "TQQQ OVERNIGHT +$1.00",
-      "at": 0.0,
-      "below": true,
-      "right": true,
-      "stem": 60
-     }
-    ],
-    "rows": []
-   },
-   "pnl": {
-    "label": "MON DEC 21 \u00b7 1 TRADE",
-    "dots": [
-     "w"
-    ]
-   },
-   "pop": {
-    "text": "1 TRADE",
-    "sub": "",
-    "still": true
-   },
-   "note": "Mon Dec 21 \u00b7 my real trades",
-   "clip_from": 3.0
-  },
-  {
    "quiet": true,
    "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
-   "dur": 2.0,
+   "dur": 2.6,
    "clip_from": 2.0,
    "mood": "calm",
    "screen": {
@@ -200,7 +150,7 @@
     "color": "green",
     "still": true
    },
-   "note": "the overnight trade"
+   "note": "Mon Dec 21 \u00b7 my one trade"
   },
   {
    "say": "One trade, one win. Up a dollar.",
