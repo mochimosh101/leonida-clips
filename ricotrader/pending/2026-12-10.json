@@ -267,5 +267,13 @@
    "note": "Thu Dec 10 \u00b7 final",
    "clip_from": 2.0
   }
- ]
+ ],
+ "_pending": {
+  "why": "Held at 8/10 many times. Don't re-check the unchanged video; build a new version (coordinator, Dec 22).",
+  "todo": [
+   "New ending clip say-2026-12-10-2 on grok, with a fresh prompt: same framing as the quiet-lib clips (head and shoulders centred, headset on, facing camera, eyes open), line: \"Four dollars in twelve seconds. I'll take it.\"",
+   "Put it in scene 2 (clip_from where start_diff>=12), render, check the 15 frames for a framing jump vs scene 1, then queue as a new file and dispatch once"
+  ],
+  "queue_as": "026-thu-dec10.json"
+ }
 }
