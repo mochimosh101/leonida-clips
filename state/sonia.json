@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Planeta Tierra",
-      "premise": "¿Y si la Tierra no estuviera inclinada?",
-      "on_screen_hook": "Tierra derechita = sin estaciones",
-      "hook": "Sin esos 23 grados, adiós estaciones.",
-      "hook_style": "H4",
-      "beats": [
-        {
-          "line": "Ni verano ni invierno: clima eterno",
-          "image_prompt": "Photo-real vertical landscape of a temperate green valley under a flat gray-blue sky, unchanging calm weather, no people",
-          "mood": "think"
-        },
-        {
-          "line": "Días de doce horas en todo el planeta",
-          "image_prompt": "Photo-real vertical image of the sun sitting exactly on the horizon over a calm sea, symmetrical sunset, golden light",
-          "mood": "listen"
-        },
-        {
-          "line": "Y los polos, congelados para siempre",
-          "image_prompt": "Photo-real vertical image of a vast frozen polar landscape with endless ice and a pale low sun, cold blue tones",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Lo curioso es que las estaciones existen porque el eje terrestre está inclinado.",
-      "fact_mood": "think",
-      "ending": "Gracias, 23 grados, por el verano.",
-      "ending_style": "E3",
-      "title": "¿Y si la Tierra no estuviera inclinada?",
-      "description": "Si el eje de la Tierra fuera recto, no habría estaciones. Sonia te cuenta cómo cambiaría el planeta.",
-      "tags": [
-        "estaciones",
-        "eje de la tierra",
-        "inclinación",
-        "planeta tierra",
-        "y si",
-        "clima",
-        "ciencia",
-        "verano e invierno"
-      ],
-      "outfit": "denim"
-    },
-    {
       "series": "Animales",
       "premise": "¿Y si tuviéramos el olfato de un perro?",
       "on_screen_hook": "Nariz de perro, versión humana",
@@ -161,7 +120,8 @@
         "inventos",
         "historia de la aviación",
         "curiosidades"
-      ]
+      ],
+      "outfit": "negro"
     },
     {
       "series": "Cotidiano",
@@ -275,7 +235,8 @@
     "¿Y si la sal desapareciera del mundo?",
     "¿Y si cayeras dentro de Júpiter?",
     "¿Y si la Luna estuviera a la mitad de distancia?",
-    "¿Y si dejaras de dormir?"
+    "¿Y si dejaras de dormir?",
+    "¿Y si la Tierra no estuviera inclinada?"
   ],
   "posted": [
     {
@@ -928,6 +889,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-22T00:24:29Z"
+    },
+    {
+      "video_id": "vdgNHgmquZs",
+      "episode": 30,
+      "title": "¿Y si la Tierra no estuviera inclinada?",
+      "premise": "¿Y si la Tierra no estuviera inclinada?",
+      "series": "Planeta Tierra",
+      "hook_style": "H4",
+      "ending_style": "E3",
+      "outfit": "denim",
+      "layout": "split",
+      "duration": 20.9,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-22T07:04:13Z"
     }
   ],
   "skipped": [
