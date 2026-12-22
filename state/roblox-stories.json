@@ -1,1451 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612220037-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, a weak wand gets SNAPPED forever 🪄",
-   "description": "Every kid in town casts real magic, except Kevin, whose wand only tickles. If it fails the castle trial at sunset, it gets snapped forever, and his sister carved it.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "magic",
-    "wand",
-    "underdog",
-    "stone giant",
-    "funny",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every kid casts magic. Except Kevin.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "magic",
-      "magic"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman flicks letters straight through mail slots.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "sparkle",
-     "sign": "MAIN STREET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma bakes cakes with one fire spell.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "cheer"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro lifts a cart with his pinky.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor shoots confetti after every sentence.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie7"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ice spell for two fire spells. Final offer.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "townie8"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "coin",
-      ""
-     ],
-     "fx": "ice",
-     "sign": "MARKET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Tickle-O!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My wand does exactly one thing. It tickles.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My big sister carved it before she moved away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nice twig, noob. Gonna tickle me to death?",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His fire spell blasted my hat clean off.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "knockback"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Trial's at sunset. Fail, and they snap it.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "SUNSET TRIAL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They can't. It's the only thing she left...",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "sit"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran to the only weird shop in town.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A tickle wand. Rare, that. Older than the castle.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "BARRY'S SHOP",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Can you make it shoot fire instead?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No refunds on destiny, mate.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mind the castle statue. They say it's never laughed.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch this, Barry. Tickle-O!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry giggled and knocked over forty teacups.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "facepalm"
-     ],
-     "holds": [
-      "cup",
-      "wand"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "40",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sunset. The castle trial. The whole town watching.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "wave",
-      "nod"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "CASTLE TRIAL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's fireball turned the target dummy to toast.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ice. Frozen solid. Next.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Please work. Tickle-O!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "think"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The dummy giggled. The whole crowd laughed at me.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "point",
-      "point"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Judges? Snap the twig.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But behind us, the stone statue opened its eyes.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612220037-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, a weak wand gets SNAPPED forever 🪄 (Part 2)",
-   "description": "The castle's stone guardian wakes up and stomps into town. Fire and ice bounce off it, but Kevin's tickle wand might be the one spell it can't resist.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "magic",
-    "wand",
-    "underdog",
-    "stone giant",
-    "funny",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "One tickle wand. One angry giant. Zero chances.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The castle statue stood up, taller than the towers.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "run"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ah. He wakes every hundred years. Grumpy, mostly.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry? Why are you even here?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "eat"
-     ],
-     "holds": [
-      "wand",
-      "pizza"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Trials sell snacks, mate.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "eat",
-      "facepalm"
-     ],
-     "holds": [
-      "pizza",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Old rule: make the guardian kneel, become town wizard.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "think",
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "TOWN WIZARD",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Easy. Watch a real wand work.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His fireball bounced back and blasted him into a fountain.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "knockback",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My turn. Ice beats rock.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The guardian sneezed a blizzard right back at her.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So it stomped down into the town square.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Market stalls flew. The mayor's hat flew higher.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Tickle-O!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It twitched. Once. Then kept stomping.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Move, noob. I'll handle it.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But his fire hit its elbow. Rocks rained down.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer was pinned. A giant foot came down.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer, get out of there!",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I shoved him clear. The giant grabbed me instead.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "push",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "My wand slipped and fell fifty feet.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "50",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Noob! Catch!",
-     "voice": "slayer",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "throw",
-      "jump"
-     ],
-     "holds": [
-      "wand",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Come on, sis. Just once. Tickle-O!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The guardian laughed for the first time in a hundred years.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "cheer",
-      "jump",
-      "jump"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "100",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It laughed so hard it fell to its knees.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "fall",
-      "cheer"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A tickle wizard. Nobody saw that coming.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "bow"
-     ],
-     "holds": [
-      "",
-      "wand"
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A week later, pigeons nest in his stone beard.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "wave",
-      "dance",
-      "dance"
-     ],
-     "holds": [
-      "wand",
-      "",
-      ""
-     ],
-     "fx": "hearts",
-     "sign": "1 WEEK LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He hasn't stomped anyone since. He's too busy giggling.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "dance"
-     ],
-     "holds": [
-      "wand"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Last tickle wand built that castle. She looked like your sister.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -73062,6 +71616,1453 @@
     }
    ],
    "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 27.6s: a stray beige cone-shaped object sticks up from behind Kevin's cap, a visible clipping/prop artifact. His raised arm bends back over the shoulder at an unnatural angle and looks detached from the torso.; 27.6s: the whole shot is heavily darkened and muddy in what reads as a daytime interior, so it looks like a rendering or fade glitch rather than a deliberate look.; 9.2s: the red paddle floats between the yellow ball hands and clips into the purple torso. The grip reads as broken.; 36.8s: Kevin's red paddle pokes across into the gap between him and Mia, right where the 'MIA / I'LL' caption sits. The paddle, hand and caption pile up in one cluttered spot.; 64.5s: the 'IT' caption sits directly on the main character's chest logo, and the orange particle burst floats behind his head disconnected from anything, which looks cluttered.; 1.0s: the opening frame has a heavy magenta wash over the whole scene, which looks like a mid-transition frame rather than a clean hook shot. | to reach 9: Remove the stray cone prop behind Kevin's head at 27.6s and fix the arm pose so it attaches naturally to the shoulder.; Re-light the 27.6s interior shot to normal brightness, or make the darkness clearly intentional with a night color grade.; Attach the paddle properly to a hand (no floating yellow spheres, no torso clipping) in every shot where it appears (9.2s, 27.6s, 36.8s, 46.0s, 64.5s).; At 36.8s, move the paddle or the characters so the ca"
+  },
+  {
+   "story": "202612220037-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, a weak wand gets SNAPPED forever 🪄",
+   "description": "Every kid in town casts real magic, except Kevin, whose wand only tickles. If it fails the castle trial at sunset, it gets snapped forever, and his sister carved it.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "magic",
+    "wand",
+    "underdog",
+    "stone giant",
+    "funny",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every kid casts magic. Except Kevin.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "magic",
+      "magic"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman flicks letters straight through mail slots.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "sparkle",
+     "sign": "MAIN STREET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma bakes cakes with one fire spell.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro lifts a cart with his pinky.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor shoots confetti after every sentence.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ice spell for two fire spells. Final offer.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "townie8"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "coin",
+      ""
+     ],
+     "fx": "ice",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tickle-O!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My wand does exactly one thing. It tickles.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My big sister carved it before she moved away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nice twig, noob. Gonna tickle me to death?",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His fire spell blasted my hat clean off.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "knockback"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Trial's at sunset. Fail, and they snap it.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "SUNSET TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They can't. It's the only thing she left...",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "sit"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran to the only weird shop in town.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A tickle wand. Rare, that. Older than the castle.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "BARRY'S SHOP",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Can you make it shoot fire instead?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No refunds on destiny, mate.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mind the castle statue. They say it's never laughed.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch this, Barry. Tickle-O!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry giggled and knocked over forty teacups.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "facepalm"
+     ],
+     "holds": [
+      "cup",
+      "wand"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sunset. The castle trial. The whole town watching.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "wave",
+      "nod"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "CASTLE TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's fireball turned the target dummy to toast.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ice. Frozen solid. Next.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Please work. Tickle-O!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "think"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The dummy giggled. The whole crowd laughed at me.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "point",
+      "point"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Judges? Snap the twig.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But behind us, the stone statue opened its eyes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [7, 6, 7]\nscore 7/10; 1.0s: The 'PART 1 / TOWN,' caption sits over the lower half of the central red-cap character's face, covering his mouth and chin. This is the hook frame, so the main character's face is partly hidden right at the start.; 57.1s: A pale horizontal strip runs along the very top edge of the frame, like a render or compositing seam. It reads as a glitch.; 57.1s: The caption 'ICE.' and the 'MIA' label float in the gap between the two characters and touch Kevin's raised hand. The layout feels cramped, and it is unclear who is speaking.; 66.6s: Slayer's raised arm is visibly cropped at the shoulder against a nearly empty flat wall background. The shot looks sparse and unpolished compared to the others. | to reach 9: At 1.0s, move the caption block lower (below the chest, around y≈650–700) or frame the shot so the red-cap character's whole face is clear of all text.; Remove the pale strip at the top edge at 57.1s by fixing the render bounds or cropping it out.; At 57.1s, place the 'MIA' label and caption under Mia, and keep them clear of Kevin's hand so the speaker is obvious.; Give the 66.6s Slayer shot a more complete composition, with background detail and the full arm in frame, instead of a blank wall.\nscore 6/10; 1.0s: The 'PART 1' caption sits over the lower half of the centre yellow character's face, covering his mouth and chin. This is the opening hook frame, so a caption covering a face is a blocking issue.; 57.1s: A thin pale hori"
+  },
+  {
+   "story": "202612220037-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, a weak wand gets SNAPPED forever 🪄 (Part 2)",
+   "description": "The castle's stone guardian wakes up and stomps into town. Fire and ice bounce off it, but Kevin's tickle wand might be the one spell it can't resist.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "magic",
+    "wand",
+    "underdog",
+    "stone giant",
+    "funny",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "One tickle wand. One angry giant. Zero chances.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The castle statue stood up, taller than the towers.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "run"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah. He wakes every hundred years. Grumpy, mostly.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry? Why are you even here?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "eat"
+     ],
+     "holds": [
+      "wand",
+      "pizza"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Trials sell snacks, mate.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "eat",
+      "facepalm"
+     ],
+     "holds": [
+      "pizza",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Old rule: make the guardian kneel, become town wizard.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think",
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "TOWN WIZARD",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Easy. Watch a real wand work.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His fireball bounced back and blasted him into a fountain.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "knockback",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My turn. Ice beats rock.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The guardian sneezed a blizzard right back at her.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So it stomped down into the town square.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Market stalls flew. The mayor's hat flew higher.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Tickle-O!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It twitched. Once. Then kept stomping.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Move, noob. I'll handle it.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But his fire hit its elbow. Rocks rained down.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer was pinned. A giant foot came down.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer, get out of there!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I shoved him clear. The giant grabbed me instead.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "push",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "My wand slipped and fell fifty feet.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "50",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Noob! Catch!",
+     "voice": "slayer",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "throw",
+      "jump"
+     ],
+     "holds": [
+      "wand",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Come on, sis. Just once. Tickle-O!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The guardian laughed for the first time in a hundred years.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cheer",
+      "jump",
+      "jump"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "100",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It laughed so hard it fell to its knees.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "fall",
+      "cheer"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A tickle wizard. Nobody saw that coming.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "bow"
+     ],
+     "holds": [
+      "",
+      "wand"
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A week later, pigeons nest in his stone beard.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "dance",
+      "dance"
+     ],
+     "holds": [
+      "wand",
+      "",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "1 WEEK LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He hasn't stomped anyone since. He's too busy giggling.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "dance"
+     ],
+     "holds": [
+      "wand"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Last tickle wand built that castle. She looked like your sister.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [7, 6, 7]\nscore 7/10; 1.0s: The 'PART 1 / TOWN,' caption sits over the lower half of the central red-cap character's face, covering his mouth and chin. This is the hook frame, so the main character's face is partly hidden right at the start.; 57.1s: A pale horizontal strip runs along the very top edge of the frame, like a render or compositing seam. It reads as a glitch.; 57.1s: The caption 'ICE.' and the 'MIA' label float in the gap between the two characters and touch Kevin's raised hand. The layout feels cramped, and it is unclear who is speaking.; 66.6s: Slayer's raised arm is visibly cropped at the shoulder against a nearly empty flat wall background. The shot looks sparse and unpolished compared to the others. | to reach 9: At 1.0s, move the caption block lower (below the chest, around y≈650–700) or frame the shot so the red-cap character's whole face is clear of all text.; Remove the pale strip at the top edge at 57.1s by fixing the render bounds or cropping it out.; At 57.1s, place the 'MIA' label and caption under Mia, and keep them clear of Kevin's hand so the speaker is obvious.; Give the 66.6s Slayer shot a more complete composition, with background detail and the full arm in frame, instead of a blank wall.\nscore 6/10; 1.0s: The 'PART 1' caption sits over the lower half of the centre yellow character's face, covering his mouth and chin. This is the opening hook frame, so a caption covering a face is a blocking issue.; 57.1s: A thin pale hori"
   }
  ],
  "posted": [
