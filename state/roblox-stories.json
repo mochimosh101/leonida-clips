@@ -1,1447 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612220537-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, your sword grows every time you win ⚔️",
-   "description": "Every win makes your sword bigger. Kevin has never won anything, so his sword Pip is the size of a toothpick. At sunset, the Castle Trial crowns a knight, and losers get their swords melted forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "underdog",
-    "sword",
-    "golem",
-    "castle",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, your sword grows every time you win.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor won chess. His sword is a flagpole.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie2"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "wave",
-     "actions": [
-      "wave"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "stars",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro won arm wrestling. Now his sword's a bridge.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "push",
-     "actions": [
-      "push",
-      "cheer"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "+1",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma won bingo for forty years. She slices cake with a skyscraper.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "chop",
-     "actions": [
-      "chop",
-      "eat"
-     ],
-     "holds": [
-      "sword",
-      "cake"
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "40",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman delivers letters by stabbing them through windows.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "throw",
-     "actions": [
-      "throw",
-      "scared"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Except Kevin. He has never won anything. Ever.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grow, Pip!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Pip stayed toothpick sized. A pigeon flossed with it.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "facepalm",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At sunset, the Castle Trial crowns the town's knight.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "happy"
-     ],
-     "action": "cheer",
-     "actions": [
-      "cheer",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "sword",
-      "",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "CASTLE",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Lose the trial, and your sword gets melted. Forever.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Yours wouldn't even make a decent spoon.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "dance",
-     "actions": [
-      "dance",
-      "facepalm"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My sister made Pip before she moved away.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "She said it grows when it really matters.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "shake"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer swung once. The wind knocked Kevin flat.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword",
-      "knockback"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin ran to the weirdest shop in town.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "wave",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "BARRY'S SHOP",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Need a win? Call this coin. Easiest win in town.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "coin"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Heads! Grow, Pip!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "throw",
-     "actions": [
-      "throw"
-     ],
-     "holds": [
-      "coin"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The coin landed on its edge. Pip stayed tiny.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "think",
-     "actions": [
-      "think",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They say the castle guard has a keyhole nobody fills.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "point",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin ran to the market for a sure thing.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "wave",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "money",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'll lose a thumb war on purpose. Fifty coins.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "money",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "50",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Deal! Grow, Pip!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "fight",
-     "actions": [
-      "fight",
-      "fight"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia sneezed and pinned his thumb by accident.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "shake",
-     "actions": [
-      "shake",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But the castle bell rang. The trial started now.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "shocked"
-     ],
-     "action": "run",
-     "actions": [
-      "run",
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "sword",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "SUNSET",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Say goodbye to your toothpick, noob.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Behind the gate, a stone giant opened its eyes.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612220537-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, your sword grows every time you win ⚔️ (Part 2)",
-   "description": "A stone golem crashes the Castle Trial and chases the town to the cliffs. Kevin's tiny sword can't win a fight, but it might be the only thing small enough to stop it.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "underdog",
-    "sword",
-    "golem",
-    "castle",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "My sword was a toothpick, and the trial just began.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "sword"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The castle wall cracked, and a stone golem stood up.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "scared",
-      "fall"
-     ],
-     "holds": [
-      "sword",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "CASTLE TRIAL",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Relax, noob. Watch a real sword work.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword",
-      "think"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "His giant sword got stuck up the golem's nose.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "push",
-     "actions": [
-      "push",
-      "facepalm"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "My turn! Grow, Pip!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword",
-      "push"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Pip didn't grow. The golem flicked Kevin across the courtyard.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "knockback",
-     "actions": [
-      "knockback",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "0",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The golem roared and stomped straight into town.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "run",
-     "actions": [
-      "run",
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "sword",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! It's eating the market stalls!",
-     "voice": "mia",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "run"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "At the cliff, Slayer's giant sword dragged him over the edge.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "fall",
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "CLIFF",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! It's too heavy!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then let it go!",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "climb"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It's eleven years of wins!",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin dropped Pip and grabbed Slayer with both hands.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "pickup",
-     "actions": [
-      "pickup",
-      "climb"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Pip's all I have left of her. Grab on!",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "push",
-     "actions": [
-      "push",
-      "climb"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer let go. His giant sword fell forever.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "climb",
-     "actions": [
-      "climb",
-      "pickup"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Pip tumbled after it, but Slayer caught it with one finger.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "jump"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Pip started glowing. Saving someone counted as a win.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "1",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Behind them, the golem stomped. On its ankle: a tiny keyhole.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "No big sword could ever fit that.",
-     "voice": "slayer",
-     "mood": "whisper",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "think",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin slid under the giant stone foot.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "slide",
-     "actions": [
-      "slide",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grow, Pip!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "sword",
-     "actions": [
-      "sword"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Pip grew exactly one inch. Just enough to turn. Click.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "+1",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The golem knelt to Kevin, and the town went wild.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "cheer",
-     "actions": [
-      "cheer",
-      "bow"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three days later, the golem stacks shelves for Barry.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "wave"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "3 DAYS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Big swords win fights. Little ones open doors.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "sword"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Funny. My cellar door has that exact keyhole.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "point",
-     "actions": [
-      "point"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -75954,6 +74512,1449 @@
     }
    ],
    "qa": "median score 5/10 over [5, 6, 5]\nscore 5/10; 1.0s: The title card reads 'PART 1 / WHATEVER'. 'WHATEVER' looks like leftover placeholder text, not a real title, so the opening hook reads as unfinished and amateur.; 1.0s: The opening frame is crowded. The 'PART 1 / WHATEVER' title block sits over the central character's body and the yellow character's face area, competing with the characters.; 16.6s: Kevin's right arm looks broken. The blue sleeve block floats behind the red book, detached from the shoulder, and the 'KEVIN' label plus the 'I' caption sit stacked on his torso.; 41.6s: Kevin's raised arm clips into the red book and the dark prop behind it. The shoulder and sleeve read as disconnected.; 58.3s: Kevin's red hat is clipped and skewed, pushed back off his head so it looks broken. Slayer's raised arm on the right reads as detached from his body.; 58.3s: The 'IT' caption sits jammed between Kevin's hand and Slayer's papers instead of on a clean area, which hurts readability. | to reach 9: Replace the 'WHATEVER' placeholder with the real episode title, e.g. 'PART 1: THE ERASED KID'. Place the title block so it doesn't cover the characters.; Fix Kevin's rig and hat attachment so the hat sits on his head and the arm holding the book stays connected at the shoulder (16.6s, 41.6s, 58.3s).; Fix Slayer's arm connection in the castle scene (58.3s).; Keep the caption and name label on a consistent, uncluttered band. Don't let them land on hands or props or stack onto the charact"
+  },
+  {
+   "story": "202612220537-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, your sword grows every time you win ⚔️",
+   "description": "Every win makes your sword bigger. Kevin has never won anything, so his sword Pip is the size of a toothpick. At sunset, the Castle Trial crowns a knight, and losers get their swords melted forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "underdog",
+    "sword",
+    "golem",
+    "castle",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, your sword grows every time you win.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor won chess. His sword is a flagpole.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie2"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "stars",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro won arm wrestling. Now his sword's a bridge.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "push",
+     "actions": [
+      "push",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "+1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma won bingo for forty years. She slices cake with a skyscraper.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "chop",
+     "actions": [
+      "chop",
+      "eat"
+     ],
+     "holds": [
+      "sword",
+      "cake"
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers letters by stabbing them through windows.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "throw",
+     "actions": [
+      "throw",
+      "scared"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Except Kevin. He has never won anything. Ever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grow, Pip!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pip stayed toothpick sized. A pigeon flossed with it.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At sunset, the Castle Trial crowns the town's knight.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "cheer",
+     "actions": [
+      "cheer",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      "",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "CASTLE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lose the trial, and your sword gets melted. Forever.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Yours wouldn't even make a decent spoon.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "dance",
+     "actions": [
+      "dance",
+      "facepalm"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My sister made Pip before she moved away.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "She said it grows when it really matters.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "shake"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer swung once. The wind knocked Kevin flat.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword",
+      "knockback"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin ran to the weirdest shop in town.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "BARRY'S SHOP",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Need a win? Call this coin. Easiest win in town.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "coin"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Heads! Grow, Pip!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "throw",
+     "actions": [
+      "throw"
+     ],
+     "holds": [
+      "coin"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The coin landed on its edge. Pip stayed tiny.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They say the castle guard has a keyhole nobody fills.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "point",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin ran to the market for a sure thing.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "wave",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "money",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'll lose a thumb war on purpose. Fifty coins.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "money",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "50",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Deal! Grow, Pip!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "fight",
+     "actions": [
+      "fight",
+      "fight"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia sneezed and pinned his thumb by accident.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "shake",
+     "actions": [
+      "shake",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the castle bell rang. The trial started now.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "shocked"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "sword",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "SUNSET",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Say goodbye to your toothpick, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Behind the gate, a stone giant opened its eyes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 7/10 over [7, 7, 7]\nscore 7/10; 56.4s: the market-stall sign on the right is cut off at the frame edge (only a partial 'T' is visible). It reads as a cropped sign rather than a deliberate framing choice.; 65.8s: the whole frame is heavily washed out and low-contrast with a pale pink/white overlay. The characters look faded and muddy, more like a rendering or transition glitch than a styled effect.; 28.2s: an unidentified dark figure is sliced off at the left edge, which looks like an awkward framing leftover.; 9.4s and 47.0s: the floating counters ('40', '0') hover in empty space with no context or label, so they feel like stray UI.; 1.0s and 18.8s: the protagonist is shown only from behind, with the caption sitting on his back. The opening shot is not very engaging, though it is technically clean. | to reach 9: Reframe or shift the stall at 56.4s so the sign is either fully in frame or clearly out of frame.; Replace the washed-out look at 65.8s with a proper styled flashback grade (e.g. a sepia or vignette tint with full contrast), or shorten it to a quick flash.; Remove or reframe the partial character at the left edge at 28.2s.; Give the floating number counters a clear styled badge or label (e.g. a coin icon plus 'Robux') so they read as intentional UI.; Open with a front-facing shot of the speaking character instead of the back of a head, to strengthen the hook.\nscore 7/10; 1.0s: the 'PART 1 / SWORD' caption sits directly on the crouching main character's he"
+  },
+  {
+   "story": "202612220537-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, your sword grows every time you win ⚔️ (Part 2)",
+   "description": "A stone golem crashes the Castle Trial and chases the town to the cliffs. Kevin's tiny sword can't win a fight, but it might be the only thing small enough to stop it.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "underdog",
+    "sword",
+    "golem",
+    "castle",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "My sword was a toothpick, and the trial just began.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "sword"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The castle wall cracked, and a stone golem stood up.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "scared",
+      "fall"
+     ],
+     "holds": [
+      "sword",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "CASTLE TRIAL",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Relax, noob. Watch a real sword work.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword",
+      "think"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "His giant sword got stuck up the golem's nose.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "push",
+     "actions": [
+      "push",
+      "facepalm"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "My turn! Grow, Pip!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword",
+      "push"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Pip didn't grow. The golem flicked Kevin across the courtyard.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "knockback",
+     "actions": [
+      "knockback",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "0",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The golem roared and stomped straight into town.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "sword",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! It's eating the market stalls!",
+     "voice": "mia",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "run"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "At the cliff, Slayer's giant sword dragged him over the edge.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "CLIFF",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! It's too heavy!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then let it go!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "climb"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It's eleven years of wins!",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin dropped Pip and grabbed Slayer with both hands.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "pickup",
+     "actions": [
+      "pickup",
+      "climb"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Pip's all I have left of her. Grab on!",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "push",
+     "actions": [
+      "push",
+      "climb"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer let go. His giant sword fell forever.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "climb",
+     "actions": [
+      "climb",
+      "pickup"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Pip tumbled after it, but Slayer caught it with one finger.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "jump"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Pip started glowing. Saving someone counted as a win.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "1",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Behind them, the golem stomped. On its ankle: a tiny keyhole.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "No big sword could ever fit that.",
+     "voice": "slayer",
+     "mood": "whisper",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin slid under the giant stone foot.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "slide",
+     "actions": [
+      "slide",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grow, Pip!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "sword",
+     "actions": [
+      "sword"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Pip grew exactly one inch. Just enough to turn. Click.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "+1",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The golem knelt to Kevin, and the town went wild.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "cheer",
+     "actions": [
+      "cheer",
+      "bow"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, the golem stacks shelves for Barry.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "wave"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Big swords win fights. Little ones open doors.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Funny. My cellar door has that exact keyhole.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "point",
+     "actions": [
+      "point"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 7/10 over [7, 7, 7]\nscore 7/10; 56.4s: the market-stall sign on the right is cut off at the frame edge (only a partial 'T' is visible). It reads as a cropped sign rather than a deliberate framing choice.; 65.8s: the whole frame is heavily washed out and low-contrast with a pale pink/white overlay. The characters look faded and muddy, more like a rendering or transition glitch than a styled effect.; 28.2s: an unidentified dark figure is sliced off at the left edge, which looks like an awkward framing leftover.; 9.4s and 47.0s: the floating counters ('40', '0') hover in empty space with no context or label, so they feel like stray UI.; 1.0s and 18.8s: the protagonist is shown only from behind, with the caption sitting on his back. The opening shot is not very engaging, though it is technically clean. | to reach 9: Reframe or shift the stall at 56.4s so the sign is either fully in frame or clearly out of frame.; Replace the washed-out look at 65.8s with a proper styled flashback grade (e.g. a sepia or vignette tint with full contrast), or shorten it to a quick flash.; Remove or reframe the partial character at the left edge at 28.2s.; Give the floating number counters a clear styled badge or label (e.g. a coin icon plus 'Robux') so they read as intentional UI.; Open with a front-facing shot of the speaking character instead of the back of a head, to strengthen the hook.\nscore 7/10; 1.0s: the 'PART 1 / SWORD' caption sits directly on the crouching main character's he"
   }
  ],
  "posted": [
