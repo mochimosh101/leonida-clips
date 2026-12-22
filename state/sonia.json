@@ -45,47 +45,6 @@
       }
     },
     {
-      "series": "Historia",
-      "premise": "¿Y si los romanos hubieran tenido electricidad?",
-      "on_screen_hook": "Roma con electricidad",
-      "hook": "Roma con electricidad habría conquistado el futuro.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "El Coliseo, iluminado de noche como estadio",
-          "image_prompt": "Photo-real vertical image of an ancient Roman amphitheater glowing with bright electric lights at night, starry sky, no people",
-          "mood": "mindblown"
-        },
-        {
-          "line": "Mensajes cruzando el imperio en minutos",
-          "image_prompt": "Photo-real vertical image of an ancient Roman stone road lined with wooden poles and wires stretching to the horizon at sunset",
-          "mood": "think"
-        },
-        {
-          "line": "¿Cohetes romanos rumbo a la Luna?",
-          "image_prompt": "Photo-real vertical image of a rocket launching into a night sky above ancient Roman marble ruins, bright exhaust glow",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: la cúpula del Panteón de Roma sigue en pie desde hace casi 1.900 años.",
-      "fact_mood": "mindblown",
-      "ending": "Mañana: ¿y si Roma nunca cayera?",
-      "ending_style": "E2",
-      "title": "¿Y si Roma hubiera tenido electricidad?",
-      "description": "Imagina el Imperio romano con luz eléctrica y comunicaciones instantáneas. Sonia te muestra hasta dónde habría llegado.",
-      "tags": [
-        "roma",
-        "imperio romano",
-        "historia",
-        "electricidad",
-        "y si",
-        "historia alternativa",
-        "panteón",
-        "curiosidades"
-      ],
-      "outfit": "denim"
-    },
-    {
       "series": "Tecnología",
       "premise": "¿Y si nunca se hubieran inventado los aviones?",
       "on_screen_hook": "Un mundo sin aviones",
@@ -164,7 +123,8 @@
         "comunicación",
         "culturas",
         "curiosidades"
-      ]
+      ],
+      "outfit": "denim"
     },
     {
       "series": "Espacio",
@@ -239,7 +199,8 @@
     "¿Y si cayeras dentro de Júpiter?",
     "¿Y si la Luna estuviera a la mitad de distancia?",
     "¿Y si dejaras de dormir?",
-    "¿Y si la Tierra no estuviera inclinada?"
+    "¿Y si la Tierra no estuviera inclinada?",
+    "¿Y si los romanos hubieran tenido electricidad?"
   ],
   "posted": [
     {
@@ -915,6 +876,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-22T07:04:13Z"
+    },
+    {
+      "video_id": "_qn5oL_rEbk",
+      "episode": 31,
+      "title": "¿Y si Roma hubiera tenido electricidad?",
+      "premise": "¿Y si los romanos hubieran tenido electricidad?",
+      "series": "Historia",
+      "hook_style": "H2",
+      "ending_style": "E2",
+      "outfit": "denim",
+      "layout": "split",
+      "duration": 21.2,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-22T20:51:46Z"
     }
   ],
   "skipped": [
