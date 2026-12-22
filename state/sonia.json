@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cuerpo humano",
-      "premise": "¿Y si dejaras de dormir?",
-      "on_screen_hook": "¿Y si dejaras de dormir?",
-      "hook": "¿Qué pasa si nunca más duermes?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Día 1: ojeras y mal humor garantizado",
-          "image_prompt": "Photo-real vertical portrait of a tired young adult seen from the side sitting on a bed at night, dim lamp light, messy hair, face partly in shadow",
-          "mood": "smirk"
-        },
-        {
-          "line": "Día 3: tu cerebro se apaga a ratos",
-          "image_prompt": "Photo-real vertical image of a person seen from behind slumped over a desk in a dark room, soft blue light, sleepy atmosphere",
-          "mood": "yikes"
-        },
-        {
-          "line": "Día 5: empiezas a ver cosas que no están",
-          "image_prompt": "Photo-real vertical image of a dim hallway with strange soft shadows and blurry glowing shapes, dreamlike surreal mood, no people",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: en 1964, Randy Gardner estuvo once días seguidos sin dormir.",
-      "fact_mood": "shock",
-      "ending": "¿Cuánto aguantarías tú? Comenta.",
-      "ending_style": "E1",
-      "title": "Esto le pasa a tu cerebro sin dormir",
-      "description": "Sin dormir, tu cuerpo y tu mente empiezan a fallar día tras día. Mira hasta dónde llegaría.",
-      "tags": [
-        "dormir",
-        "sueño",
-        "cerebro",
-        "cuerpo humano",
-        "y si",
-        "insomnio",
-        "récord sin dormir",
-        "curiosidades"
-      ],
-      "outfit": "negro"
-    },
-    {
       "series": "Planeta Tierra",
       "premise": "¿Y si la Tierra no estuviera inclinada?",
       "on_screen_hook": "Tierra derechita = sin estaciones",
@@ -161,7 +120,8 @@
         "historia alternativa",
         "panteón",
         "curiosidades"
-      ]
+      ],
+      "outfit": "denim"
     },
     {
       "series": "Tecnología",
@@ -314,7 +274,8 @@
     "¿Y si las baterías duraran para siempre?",
     "¿Y si la sal desapareciera del mundo?",
     "¿Y si cayeras dentro de Júpiter?",
-    "¿Y si la Luna estuviera a la mitad de distancia?"
+    "¿Y si la Luna estuviera a la mitad de distancia?",
+    "¿Y si dejaras de dormir?"
   ],
   "posted": [
     {
@@ -944,6 +905,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-18T20:51:02Z"
+    },
+    {
+      "video_id": "scugCOAyNkE",
+      "episode": 29,
+      "title": "Esto le pasa a tu cerebro sin dormir",
+      "premise": "¿Y si dejaras de dormir?",
+      "series": "Cuerpo humano",
+      "hook_style": "H1",
+      "ending_style": "E1",
+      "outfit": "negro",
+      "layout": "split",
+      "duration": 20.3,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-22T00:24:29Z"
     }
   ],
   "skipped": [
