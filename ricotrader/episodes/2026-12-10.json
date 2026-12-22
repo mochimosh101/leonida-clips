@@ -122,14 +122,14 @@
     ],
     "fills": [
      {
-      "x": 707.3,
-      "y": 565.7,
-      "side": "buy",
-      "label": "BUY PUT",
+      "x": 707.8,
+      "y": 572.8,
+      "side": "sell",
+      "label": "PUT +$4 \u00b7 12 SEC",
       "at": 0.0,
-      "below": true,
-      "left": true,
-      "stem": 34
+      "below": false,
+      "right": true,
+      "stem": 60
      }
     ],
     "rows": []
@@ -150,8 +150,8 @@
   },
   {
    "quiet": true,
-   "clip": "ricotrader/clips/say-2026-11-20-1.mp4",
-   "dur": 2.4,
+   "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
+   "dur": 2.0,
    "mood": "calm",
    "screen": {
     "page": "xpro",
@@ -176,11 +176,11 @@
       "x": 707.8,
       "y": 572.8,
       "side": "sell",
-      "label": "+$4",
+      "label": "PUT +$4 \u00b7 12 SEC",
       "at": 0.0,
       "below": false,
       "right": true,
-      "stem": 46
+      "stem": 60
      }
     ],
     "rows": []
@@ -206,7 +206,8 @@
     "color": "green",
     "still": true
    },
-   "note": "8:12 AM \u00b7 bot put"
+   "note": "8:12 AM \u00b7 bot put",
+   "clip_from": 2.0
   },
   {
    "say": "Four dollars in twelve seconds. I'll take it.",
@@ -230,7 +231,18 @@
      12.84,
      633.36
     ],
-    "fills": [],
+    "fills": [
+     {
+      "x": 707.8,
+      "y": 572.8,
+      "side": "sell",
+      "label": "PUT +$4 \u00b7 12 SEC",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 60
+     }
+    ],
     "rows": []
    },
    "pnl": {
