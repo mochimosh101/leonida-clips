@@ -1,180 +1,6 @@
 {
   "queue": [
     {
-      "title": "Time traveller's urgent warnings are all tiny \ud83d\udc80 Roblox",
-      "hook": "From the year 3006. Urgent.",
-      "scene": "spawn",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Barry! I'm from the year 3006. Urgent warning!",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": "clock"
-        },
-        {
-          "who": "barry",
-          "text": "Go on then.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Tomorrow at noon, you will drop a cup.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Tragic. How will humanity cope.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "In 2050, someone says 'enjoy your meal.' You say 'you too.'",
-          "expr": "angry",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That one actually hurts.",
-          "expr": "shocked",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "In 3006 you're still here. Same spot. Same smile.",
-          "expr": "sad",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I came back because you're the only one who waved at me.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Right then. See you in a thousand years.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That's exactly what you said in 3006.",
-          "expr": "smug",
-          "action": "walk_out",
-          "hold": ""
-        }
-      ],
-      "description": "A time traveller crosses a thousand years to warn Barry about... a cup.",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "time traveller",
-        "barry the npc",
-        "shorts"
-      ]
-    },
-    {
-      "title": "The worst heist ever: he shouts every step \ud83d\udc80 Roblox",
-      "hook": "A secret heist. Very loud.",
-      "scene": "shop",
-      "start_cast": [
-        "kevin",
-        "mia"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "STEP ONE: WE SNEAK IN QUIETLY!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "flashlight"
-        },
-        {
-          "who": "mia",
-          "text": "Kevin, it's a heist. Inside voice.",
-          "expr": "angry",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Evening. The money's in the left drawer.",
-          "expr": "neutral",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Grab it and act natural.",
-          "expr": "smug",
-          "action": "pickup",
-          "hold": "money"
-        },
-        {
-          "who": "kevin",
-          "text": "ACTING NATURAL! NOTHING SUSPICIOUS HERE, BRO!",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Sorry. Dad says I'm bad at secrets. I told him that too.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Relax. That's toy money. I print it for heists.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Then where's the real money?",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Step one: I don't shout it.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        }
-      ],
-      "description": "Mia plans the perfect heist. Kevin announces every step of it. Barry is ready.",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "heist",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
       "title": "Trader charges Robux for every obby checkpoint \ud83d\udc80 Roblox",
       "hook": "Checkpoint 2? Ten Robux.",
       "scene": "obby",
@@ -648,9 +474,17 @@
       "youtube_id": "S-r9GdcThNw",
       "format": "skit",
       "posted_at": "2026-12-22T02:17:12Z"
+    },
+    {
+      "part": 26,
+      "title": "The worst heist ever: he shouts every step \ud83d\udc80 Roblox (Part 26)",
+      "hook": "A secret heist. Very loud.",
+      "youtube_id": "ZUeB94SQBaA",
+      "format": "skit",
+      "posted_at": "2026-12-22T20:22:45Z"
     }
   ],
-  "next_part": 26,
+  "next_part": 27,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -17865,6 +17699,104 @@
         "name outside the safe area at 7.2s"
       ],
       "at": "2026-12-22T18:38:56Z"
+    },
+    {
+      "title": "Time traveller's urgent warnings are all tiny \ud83d\udc80 Roblox",
+      "hook": "From the year 3006. Urgent.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Barry! I'm from the year 3006. Urgent warning!",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": "clock"
+        },
+        {
+          "who": "barry",
+          "text": "Go on then.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Tomorrow at noon, you will drop a cup.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Tragic. How will humanity cope.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "In 2050, someone says 'enjoy your meal.' You say 'you too.'",
+          "expr": "angry",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That one actually hurts.",
+          "expr": "shocked",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "In 3006 you're still here. Same spot. Same smile.",
+          "expr": "sad",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I came back because you're the only one who waved at me.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Right then. See you in a thousand years.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's exactly what you said in 3006.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": ""
+        }
+      ],
+      "description": "A time traveller crosses a thousand years to warn Barry about... a cup.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "time traveller",
+        "barry the npc",
+        "shorts"
+      ],
+      "qa": [
+        "name outside the safe area at 11.3s",
+        "name outside the safe area at 11.4s",
+        "name outside the safe area at 11.5s",
+        "name outside the safe area at 11.6s",
+        "median 7/10 over [7, 6, 7]; score 7/10; 9.0s: the large alarm clock floats in front of xX_SLAYER_Xx's torso and legs instead of being held, so it looks like a stray overlay pasted over his body.; 9.0s: xX_SLAYER_Xx's head is turned so the face sits on the side of the hood, which reads as awkward and slightly broken.; 18.1s: Barry's raised mug/arm block covers the lower half of his face, and xX_SLAYER_Xx's red paddle prop crosses his chin and mouth while his line is on screen.; 22.6s: Barry's mug again covers half his face, and the clock floats in front of xX_SLAYER_Xx's body while he speaks (clipping through the torso).; 27.1s: the red arrow/paddle prop clips straight through xX_SLAYER_Xx's torso.; 27.1s: Barry's waving arm intersects his shoulder awkwardly.; 1.0s-27.1s: a floating green debris/plant object hovers at the right edge with no clear grounding, and it reads as a glitchy stray prop. | to reach 9: Attach the alarm clock and paddle props to the character's hand bone, so they are held rather than floating through the body at 9.0s, 22.6s and 27.1s.; Re-pose Barry's mug-lift animation at 18.1s and 22.6s so the mug stays below his mouth and does not cover his face.; Keep xX_SLAYER_Xx's face oriented toward the camera (at most three-quarter view) at 9.0s.; Keep the red paddle away from the speaker's face at 18.1s.; Ground or remove the floating green debris prop at the right edge.; Fix the arm and shoulder intersection on Barry's wave at 27.1s. || score 6/10; 1.0s: the slayer's prop (the red clock seen as a flat red disc) floats behind his raised hand and is not clearly held, so it reads as a stray red blob.; 9.0s: the alarm clock hovers in front of the slayer's hip and legs, not attached to either hand. This is a visible floating-prop glitch.; 13.5s: the clock intersects the slayer's arm and torso instead of sitting in his grip.; 18.1s: the clock is seen edge-on as a red bar jutting from the slayer's face/shoulder area, which looks like clipping.; 22.6s: the clock floats over the slayer's body while he walks, again not held.; 27.1s: the clock appears as a red bar slicing straight through the slayer's chest, with obvious mesh clipping.; 1.0s\u201327.1s: a green broken-plant prop sits half inside the right-side UI zone and reads as a glitchy fragment rather than an intentional object.; All dialogue scenes: the bottom ~25% of the frame (below y\u2248770) is empty pink ground, so the composition feels top-heavy and unfinished. | to reach 9: Parent the clock prop to the slayer's hand bone so it is always gripped. Keep it from floating at 9.0s and 22.6s and from slicing through his body at 18.1s and 27.1s.; Orient the clock face-on to the camera whenever it is shown, so it never appears as a flat red disc or bar.; Remove or reposition the green debris prop at the right edge.; Frame the characters lower or larger (camera slightly closer/lower) so the empty ground below them is reduced and the scene fills the vertical frame. || score 7/10; 13.5s: the alarm clock prop clips straight through xX_SLAYER_Xx's arm and torso instead of sitting in his hand.; 13.5s: the red/black keyword highlight splits the quote 'ENJOY YOUR MEAL.' mid-phrase (red on 'ENJOY YOUR', black on 'MEAL.'), which looks arbitrary.; 18.1s: the red paddle prop clips into xX_SLAYER_Xx's face/chin. Barry's raised cup partly covers his face.; 22.6s: Barry's cup again overlaps his face. The clock clips through SLAYER's body while he walks.; 27.1s: the red paddle/arrow prop passes through SLAYER's chest (visible clipping).; 1.0s\u201327.1s: a stray dark green/black debris object floats beside SLAYER on the right edge throughout and looks like a broken asset.; 9.0s: SLAYER's head is turned so his face is barely visible while he is not speaking, which is slightly awkward staging. | to reach 9: Attach the clock and paddle props to the hand bone so they don't intersect SLAYER's torso, arm or face (13.5s, 18.1s, 22.6s, 27.1s).; Keep Barry's cup lower or off to the side so it doesn't cover his face (18.1s, 22.6s).; Remove or fix the floating green/black debris asset on the right side.; Highlight whole phrases consistently, e.g. color the entire quote 'ENJOY YOUR MEAL.' rather than splitting it."
+      ],
+      "at": "2026-12-22T19:48:35Z"
     }
   ]
 }
