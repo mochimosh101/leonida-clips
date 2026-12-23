@@ -155,7 +155,7 @@
   {
    "quiet": true,
    "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
-   "dur": 2.0,
+   "dur": 1.4,
    "mood": "calm",
    "screen": {
     "page": "xpro",
@@ -221,6 +221,76 @@
    },
    "note": "12:55 AM \u00b7 overnight",
    "clip_from": 2.0
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-22-1.mp4",
+   "clip_from": 6.5,
+   "dur": 1.4,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     668.03
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 412.3,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT -$1.48",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 40
+     },
+     {
+      "x": 1361.1,
+      "y": 461.7,
+      "side": "sell",
+      "label": "TQQQ AFTER HOURS +$0.02",
+      "at": 0.0,
+      "below": false,
+      "left": true,
+      "stem": 50
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "TQQQ \u00b7 1 share \u00b7 after hours",
+    "entry": 0,
+    "path": [
+     0,
+     0.02
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center",
+    "cents": true
+   },
+   "pop": {
+    "text": "+$0.02",
+    "sub": "TQQQ after hours \u00b7 in $52.30 \u00b7 out $52.32",
+    "color": "green",
+    "still": true
+   },
+   "note": "4:55 PM \u00b7 after hours"
   },
   {
    "say": "Down a dollar forty-eight, then back two cents.",
