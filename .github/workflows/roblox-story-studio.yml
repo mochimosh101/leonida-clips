@@ -82,6 +82,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
           SKIT_STAGE: finish
+          STORY_CAP_STYLE: soe        # SOE look (2026-12-23): small white captions a quarter down
           JOB: ${{ inputs.job }}
         run: |
           mkdir -p "$SKIT_WORKDIR"

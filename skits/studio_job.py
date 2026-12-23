@@ -33,7 +33,7 @@ def _cam(beat):
 
 
 HEAD_TOP = 5.7       # top of an R15 head above the stage floor (rig pivot at y 3)
-CAPTION_FLOOR = 0.24 # head tops a quarter down: take 14 at 0.15 left two-shots in the top third over empty floor
+CAPTION_FLOOR = 0.33 # SOE look (12-23): captions sit a quarter down over the sky, so heads start a third down. Was 0.24: head tops a quarter down: take 14 at 0.15 left two-shots in the top third over empty floor
 
 
 SIDE_SAFE = 0.8   # faces stay inside the middle 80% of the half-width (the like/comment column is on the right)
@@ -191,45 +191,54 @@ def job(beats, speed=1 / 3):
                      fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
                      cam=cam, chars=chars)
         out.extend(_split_shot(first, b))
-    return dict(speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
+    return dict(look="soe", speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
 
 
-SHOT_MAX = 2.4    # Mochi's reference (@onyxhim, 611k plays): a cut every ~1.6 s, no shot over ~4 s, tight close-ups
+SHOT_MAX = 1.6    # SOE Stories (12-23): median cut every 1.4 s over 15 reels. Was 2.4:
+SHOT_LEN = 1.3
+_OLD_SHOT_MAX = 2.4    # Mochi's reference (@onyxhim, 611k plays): a cut every ~1.6 s, no shot over ~4 s, tight close-ups
 ONE_SHOT_FX = {"thunder", "shake", "flash", "boom", "explosion", "glitch"}
 
 
 def _split_shot(shot, b):
-    """A line longer than SHOT_MAX gets a second angle halfway through: a close-up on the speaker (or the lead), a
-    reaction close-up on the listener in a two-shot, so every ~1.5-2 s the picture changes like the reference."""
+    """SOE Stories look (Mochi 2026-12-23): a new angle every ~1.3 s. A line longer than SHOT_MAX is cut into pieces
+    that rotate through a close-up on the speaker (or the lead), a reaction close-up on the listener in a two-shot,
+    a low hero angle and a high angle, so the picture keeps changing like the reference."""
     t0, t1 = shot["t0"], shot["t1"]
     if t1 - t0 <= SHOT_MAX or t0 < 0.5 or not shot["chars"]:
         return [shot]
-    mid = round(t0 + (t1 - t0) / 2, 3)
-    dt = mid - t0
-    a = dict(shot, t1=mid)
+    n = max(2, min(4, int(round((t1 - t0) / SHOT_LEN))))
+    cuts = [round(t0 + (t1 - t0) * k / n, 3) for k in range(n + 1)]
+    out = [dict(shot, t1=cuts[1])]
     chars = shot["chars"]
     speaker = next((c for c in chars if c["words"]), None)
-    pick = speaker or chars[0]
-    if len(chars) == 2 and speaker and not b.get("twist"):
-        # listener reaction on even lines, speaker close-up otherwise
-        pick = next(c for c in chars if c is not speaker) if int(t0 * 10) % 2 == 0 else speaker
-    # take 17: Barry's close-up at z 0 put him in front of the counter (and in its glare); keep him behind it
-    keep_z = b["scene"] == "shop" and pick["id"] == "barry"
-    c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0), z=(pick["z"] if keep_z else 0.0), action="",
-              words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
-    cam = dict(shot["cam"])
-    cam["dist"] = round(max(12.5, min(cam["dist"], 15.0) * 0.72), 2)   # take 14: 8.5 sliced held props; take 22: gesturing arms cut at 11
-    if b["scene"] == "shop" and pick["id"] == "barry":   # take 23: at 12.5 the counter filled the lower half
-        cam["dist"] = 10.5
-    if (pick.get("hold") or pick["words"]) and not keep_z:   # take 16: held props cut at 11; take 24: gesturing arms cut at 12.5-13
-        cam["dist"] = max(cam["dist"], 14.0)
-    cam["height"] = round(min(cam["height"], 3.4), 2)       # a touch low, like the reference's hero close-ups
-    cam["x"], cam["push"] = 0.0, 0.3
-    _headroom(cam, [c2], b["scene"])
-    bshot = dict(shot, t0=mid, cam=cam, chars=[c2], fx=("" if shot["fx"] in ONE_SHOT_FX else shot["fx"]))
-    return [a, bshot]
-
-
+    keep_z_scene = b["scene"] == "shop"
+    for k in range(1, n):
+        dt = cuts[k] - t0
+        kind = ["close", "react", "low", "high"][(k - 1 + int(t0 * 10)) % 4]
+        if kind == "react" and not (len(chars) == 2 and speaker and not b.get("twist")):
+            kind = "close"
+        if kind == "react":
+            pick = next(c for c in chars if c is not speaker)
+        else:
+            pick = speaker or chars[0]
+        keep_z = keep_z_scene and pick["id"] == "barry"   # take 17: Barry stays behind his counter
+        c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0), z=(pick["z"] if keep_z else 0.0), action="",
+                  words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
+        cam = dict(shot["cam"])
+        cam["x"], cam["push"] = 0.0, 0.25
+        if kind in ("close", "react"):     # SOE close-ups: head and chest fill the frame
+            cam["dist"], cam["height"] = (10.5 if keep_z else 9.0), 4.6
+        elif kind == "low":                # hero angle from knee height, looking up
+            cam["dist"], cam["height"] = 11.0, 1.6
+        else:                              # high angle looking down on them
+            cam["dist"], cam["height"] = 13.0, 9.5
+        if pick.get("hold") and kind != "high":
+            cam["dist"] = max(cam["dist"], 11.0)
+        _headroom(cam, [c2], b["scene"])
+        out.append(dict(shot, t0=cuts[k], t1=cuts[k + 1], cam=cam, chars=[c2],
+                        fx=("" if shot["fx"] in ONE_SHOT_FX else shot["fx"])))
+    return out
 
 
 if __name__ == "__main__":

@@ -556,6 +556,10 @@ def _chunks(words, n=2):
     return out
 
 
+# Studio look (Mochi 2026-12-23, SOE Stories reference): 2-3 word chunks in plain white, small, a quarter down the
+# frame over the sky, never over faces. "bold" keeps the one-big-word-mid-frame look of the three.js stories.
+CAP_STYLE = os.environ.get("STORY_CAP_STYLE", "bold")
+SOE_CAP_Y, SOE_CAP_PX = 470, 78
 CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
@@ -733,7 +737,8 @@ def overlay(frame, t, beats, draw):
         fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
         if fl is not None:
             frame.alpha_composite(fl)
-    _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
+    if not (CAP_STYLE == "soe" and t < 2.8 and STORY.get("title")):   # the sign would sit on the hook title
+        _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
     d = ImageDraw.Draw(frame)
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):
@@ -741,7 +746,23 @@ def overlay(frame, t, beats, draw):
         a = min(1.0, t / 0.25) * min(1.0, (2.8 - t) / 0.3)
         # take 22: the title floated far above the first caption; sit it right on top of the caption block
         y = CAP_Y - (200 if s.get("voice") in SPEAKER_COLORS else 112)
-        d.text((draw.SAFE_CX, y), STORY["title"], font=f, fill=(255, 214, 60, int(255 * a)), anchor="mm",
+        if CAP_STYLE == "soe":                               # fit the title to the safe width, up to 2 lines
+            y = SOE_CAP_Y - 200
+            f = draw.font(70)
+            words, lines, cur = STORY["title"].split(), [], ""
+            for w in words:
+                t2 = (cur + " " + w).strip()
+                if cur and d.textlength(t2, font=f) > draw.SAFE_X1 - draw.SAFE_X0 - 60:
+                    lines.append(cur); cur = w
+                else:
+                    cur = t2
+            lines.append(cur)
+            for li, line in enumerate(lines[:3]):
+                d.text((draw.SAFE_CX, y - (len(lines[:3]) - 1 - li) * 80), line, font=f, fill=(255, 214, 60, int(255 * a)),
+                       anchor="mm", stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
+            y = None
+        if y is not None:
+          d.text((draw.SAFE_CX, y), STORY["title"], font=f, fill=(255, 214, 60, int(255 * a)), anchor="mm",
                stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     # word-by-word captions: chunk of up to 4 words, the word being spoken pops in yellow
     tw = u - s["lead"]
@@ -750,7 +771,25 @@ def overlay(frame, t, beats, draw):
     # gift take 8: the Studio take can cut to the next shot a moment early, which left "SLAYER / TOUGH." over the next
     # character; a beat's caption and speaker label clear 0.1 s before its own cut (0.2 left a caption-less frame)
     end_cut = (s["t"][1] - s["t"][0]) - 0.0   # takes 13-15: any gap got sampled as a caption-less frame
-    chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"], n=1)
+    chs = [] if hook or (u >= end_cut and not s.get("end")) else _chunks(s["words"], n=(3 if CAP_STYLE == "soe" else 1))
+    if CAP_STYLE == "soe":
+        for ci, ch in enumerate(chs):
+            nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
+            if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
+                f = draw.font(SOE_CAP_PX)
+                lines, cur = [], ""
+                for w in ch:                                   # wrap to the safe width, at most 2 lines
+                    t2 = (cur + " " + w[2]).strip()
+                    if cur and d.textlength(t2, font=f) > draw.SAFE_X1 - draw.SAFE_X0 - 120:
+                        lines.append(cur); cur = w[2]
+                    else:
+                        cur = t2
+                lines.append(cur)
+                for li, line in enumerate(lines[:2]):
+                    d.text((draw.SAFE_CX, SOE_CAP_Y + li * (SOE_CAP_PX + 8)), line, font=f, anchor="mm",
+                           fill=(255, 255, 255), stroke_width=7, stroke_fill=(10, 10, 16))
+                break
+        chs = []
     for ci, ch in enumerate(chs):
         nxt = chs[ci + 1][0][0] - 0.05 if ci + 1 < len(chs) else 99
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
@@ -781,8 +820,8 @@ def overlay(frame, t, beats, draw):
             break
     focus = _shot(s, u, beats.index(s)).get("focus")      # a reaction shot shows someone else: no name label over
     if s.get("voice") in SPEAKER_COLORS and u < end_cut and focus in (None, s.get("voice")):   # them (reviewer 12-15)
-        f = draw.font(60)                                     # take 20: 44 px names were hard to read on a phone
-        d.text((draw.SAFE_CX, CAP_Y - 104), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+        f = draw.font(60 if CAP_STYLE != "soe" else 46)       # take 20: 44 px names were hard to read on a phone
+        d.text((draw.SAFE_CX, (CAP_Y - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],
                stroke_width=8, stroke_fill=(10, 10, 16))
     if hook:                                                  # Part 2 hook gets its own moment
