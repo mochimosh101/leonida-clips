@@ -43,10 +43,22 @@ def upload(path: str, title: str, description: str, tags: list[str], yt: dict,
                          {**body, "contentDetails": {"contentRating": {"ytRating": "ytAgeRestricted"}}})
             rating = resp.get("contentDetails", {}).get("contentRating", {}).get("ytRating")
             print(f"18+ requested for {resp['id']}: YouTube reports ytRating={rating}")
+            _instagram(path, title, tags)
             return resp["id"]
         except HttpError as e:
             print(f"18+ field refused ({e.status_code}); uploading without it")
-    return _send(path, "snippet,status", body)["id"]
+    vid = _send(path, "snippet,status", body)["id"]
+    _instagram(path, title, tags)
+    return vid
+
+
+def _instagram(path: str, title: str, tags: list[str]) -> None:
+    """Also post it as an Instagram Reel when the workflow passes IG_TOKEN and IG_USER_ID (never fails the run)."""
+    try:
+        from . import instagram
+        instagram.crosspost(path, title, tags)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Instagram cross-post skipped: {type(e).__name__}")
 
 
 class UploadLimitReached(Exception):
