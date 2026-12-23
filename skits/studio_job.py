@@ -187,7 +187,7 @@ def job(beats, speed=1 / 3):
             cam["height"] = round(min(cam["height"], 4.8), 2)   # take 20: a 6.6 high angle put half his face in shadow
         _side_safe(cam, chars)
         _headroom(cam, chars, b["scene"])
-        first = dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5,   # the hook frame is never in the dark
+        first = dict(t0=round(b["t"][0], 3), t1=round(b["t"][1], 3), scene=b["scene"], night=bool(b.get("night")) and b["t"][0] >= 0.5 and not SOE_DAY,   # the hook frame is never in the dark
                      fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
                      cam=cam, chars=chars)
         out.extend(_split_shot(first, b))
@@ -196,6 +196,8 @@ def job(beats, speed=1 / 3):
 
 SHOT_MAX = 1.6    # SOE Stories (12-23): median cut every 1.4 s over 15 reels. Was 2.4:
 SHOT_LEN = 1.3
+# SOE Stories are always bright daylight. Take 202612230808: night beats washed the frame lavender (reviewer 6/10).
+SOE_DAY = True
 # Studio lighting for the SOE look, read by player_client.lua (no paste needed to retune). 12-23 play test: brightness 3,
 # exposure 0 washed out whites and skin in a spawn close-up.
 LIGHT = dict(brightness=1.8, exposure=-0.7, spawn_exposure=-0.5, ambient=100, outdoor=135)   # take 202612230535: spawn read right at -0.5, every other set blew out at -0.3
