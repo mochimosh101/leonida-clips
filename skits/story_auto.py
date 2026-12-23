@@ -416,6 +416,9 @@ def main() -> int:
         if fresh:
             state["queue"] = fresh + state["queue"]
             save_state(state)
+    pick = int(os.environ.get("STORY_PICK") or 0)   # dry-run samples only: try a later queued part first
+    if pick and os.environ.get("SKIT_STAGE") == "prep" and pick < len(state.get("queue", [])):
+        state["queue"].insert(0, state["queue"].pop(pick))
     while tries < attempts:
         tries += 1
         if not state["queue"]:
