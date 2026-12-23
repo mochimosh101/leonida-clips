@@ -98,8 +98,23 @@ def wait_for_end(rec, region, secs):
         rec.communicate(b"q", timeout=30)
 
 
+def fit_studio():
+    """2026-12-23 take 202612230710: after the switch to 1920x1200 Studio stayed at its old window size, so the capture
+    area held half a viewport, a browser bar and the desktop wallpaper. Maximise Studio after every resolution change
+    and park the mouse in a corner (it showed mid-frame)."""
+    try:
+        from pywinauto import Application, mouse
+        app = Application(backend="uia").connect(title_re=".*Roblox Studio.*", timeout=20)
+        w = app.top_window()
+        w.restore(); time.sleep(1); w.maximize(); w.set_focus(); time.sleep(3)
+        mouse.move(coords=(1919, 1199))
+    except Exception as e:  # noqa: BLE001
+        print("fit_studio failed:", e, flush=True)
+
+
 def record(jid, job):
     hi = setres(1920, 1200)
+    fit_studio()
     try:
         return _record(jid, job, REGION_HI if hi else REGION)
     finally:
@@ -116,7 +131,7 @@ def _record(jid, job, region):
     # marker shows on screen.
     secs = j["total"] / speed * 1.5 + 240
     raw = os.path.join(WORK, f"{jid}-raw.mp4")
-    grab = ["-f", "gdigrab", "-framerate", "30"]
+    grab = ["-f", "gdigrab", "-framerate", "30", "-draw_mouse", "0"]
     if region:
         x, y, w, h = region.split(",")
         grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
