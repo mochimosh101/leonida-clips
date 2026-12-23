@@ -68,7 +68,7 @@ local function tweak(name, off, size)
 	end
 end
 local mouthK = {P["mouth"]}
-tweak("Mouth", function(c) return c end, Vector3.new(0.44, 0.22 * mouthK, 0.06))
+tweak("Mouth", function(c) return c end, Vector3.new(0.5, 0.26 * math.min(mouthK, 1.05), 0.04))
 local browMode = {P["brows"]}
 if browMode == 1 then tweak("BrowR", function(c) return c * CFrame.new(0, 0.07, 0) end) end
 if browMode == 2 then tweak("BrowR", function(c) return c * CFrame.new(0, 0.07, 0) end); tweak("BrowL", function(c) return c * CFrame.new(0, 0.07, 0) end) end
