@@ -112,6 +112,8 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN_ROBLOX }}       # Barry on Instagram: Reels cross-post, skipped until both are set
+          IG_USER_ID: ${{ secrets.IG_USER_ID_ROBLOX }}
           SKIT_STAGE: finish
         run: |
           cp "$SKIT_WORKDIR/roblox-stories.json" state/roblox-stories.json   # same episode prep voiced
