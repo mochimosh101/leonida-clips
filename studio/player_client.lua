@@ -93,7 +93,7 @@ local function ensureJoints(m)
 	local body, joined = {}, {}
 	for _, j in ipairs(R15) do local p = m:FindFirstChild(j[1]); if p then body[#body + 1] = p end end
 	for _, d in ipairs(m:GetDescendants()) do
-		if d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("RigidConstraint") then
+		if d:IsA("JointInstance") or d:IsA("WeldConstraint") then   -- RigidConstraint has no Part0: reading it errored and took the whole cast with it (take 202612230535)
 			if d.Part0 then joined[d.Part0] = true end
 			if d.Part1 then joined[d.Part1] = true end
 		end
@@ -117,7 +117,8 @@ local function rigFor(id)
 	local src = workspace:WaitForChild("Avatars"):WaitForChild(SRC[id] or "Kevin", 60)
 	src:WaitForChild("HumanoidRootPart", 60)
 	local m = src:Clone()
-	ensureJoints(m)
+	local okj, errj = pcall(ensureJoints, m)
+	if not okj then warn("STUDIO_JOINTS_FAILED " .. tostring(errj)) end
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false end end
 	m.HumanoidRootPart.Anchored = true
 	m.Parent = workspace

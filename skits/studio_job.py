@@ -198,7 +198,7 @@ SHOT_MAX = 1.6    # SOE Stories (12-23): median cut every 1.4 s over 15 reels. W
 SHOT_LEN = 1.3
 # Studio lighting for the SOE look, read by player_client.lua (no paste needed to retune). 12-23 play test: brightness 3,
 # exposure 0 washed out whites and skin in a spawn close-up.
-LIGHT = dict(brightness=2.3, exposure=-0.3, spawn_exposure=-0.5, ambient=110, outdoor=150)
+LIGHT = dict(brightness=1.8, exposure=-0.7, spawn_exposure=-0.5, ambient=100, outdoor=135)   # take 202612230535: spawn read right at -0.5, every other set blew out at -0.3
 _OLD_SHOT_MAX = 2.4    # Mochi's reference (@onyxhim, 611k plays): a cut every ~1.6 s, no shot over ~4 s, tight close-ups
 ONE_SHOT_FX = {"thunder", "shake", "flash", "boom", "explosion", "glitch"}
 
