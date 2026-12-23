@@ -726,7 +726,7 @@ def main() -> int:
         for _ in range(int(cfg.get("skit_reviews", 3))):
             _ok, rep = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
                               context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
-                              extra_rules=STYLE_NOTE)
+                              extra_rules=STYLE_NOTE, fatal=True)
             m = re.search(r"score (\d+)/10", rep)
             scores.append(int(m.group(1)) if m else 0)
             reports.append(rep)
