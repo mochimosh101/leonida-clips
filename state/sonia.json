@@ -1,50 +1,6 @@
 {
   "queue": [
     {
-      "series": "Animales",
-      "premise": "¿Y si tuviéramos el olfato de un perro?",
-      "on_screen_hook": "Nariz de perro, versión humana",
-      "hook": "Olerías la cena de tu vecino.",
-      "hook_style": "H2",
-      "beats": [
-        {
-          "line": "Sabrías quién pasó por tu casa horas antes",
-          "image_prompt": "Photo-real vertical image of an empty cozy living room entrance with a doormat and soft afternoon light, no people",
-          "mood": "smirk"
-        },
-        {
-          "line": "Olerías los nervios de quien tienes enfrente",
-          "image_prompt": "Photo-real vertical close portrait of a curious beagle dog sniffing the air, shallow depth of field, warm light",
-          "mood": "think"
-        },
-        {
-          "line": "Un supermercado sería una explosión insoportable",
-          "image_prompt": "Photo-real vertical image of a colorful fresh fruit and spice market stall overflowing with produce, vivid colors, no people",
-          "mood": "yikes"
-        }
-      ],
-      "fact": "Dato real: hay perros entrenados que detectan algunas enfermedades solo por el olor.",
-      "fact_mood": "mindblown",
-      "ending": "Parte 2 mañana: vista de águila.",
-      "ending_style": "E2",
-      "title": "¿Y si olieras como un perro?",
-      "description": "Con el olfato de un perro, el mundo sería un caos de olores. Sonia te cuenta lo que descubrirías.",
-      "tags": [
-        "olfato",
-        "perros",
-        "animales",
-        "y si",
-        "sentidos",
-        "nariz de perro",
-        "curiosidades",
-        "ciencia"
-      ],
-      "outfit": "negro",
-      "takes": {
-        "a": 2
-      }
-    },
-    {
       "series": "Cotidiano",
       "premise": "¿Y si todos habláramos el mismo idioma?",
       "on_screen_hook": "Un solo idioma para todos",
@@ -161,7 +117,8 @@
     "¿Y si dejaras de dormir?",
     "¿Y si la Tierra no estuviera inclinada?",
     "¿Y si los romanos hubieran tenido electricidad?",
-    "¿Y si nunca se hubieran inventado los aviones?"
+    "¿Y si nunca se hubieran inventado los aviones?",
+    "¿Y si tuviéramos el olfato de un perro?"
   ],
   "posted": [
     {
@@ -883,6 +840,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-23T07:20:11Z"
+    },
+    {
+      "video_id": "MPs3FOqPR80",
+      "episode": 33,
+      "title": "¿Y si olieras como un perro?",
+      "premise": "¿Y si tuviéramos el olfato de un perro?",
+      "series": "Animales",
+      "hook_style": "H2",
+      "ending_style": "E2",
+      "outfit": "negro",
+      "layout": "split",
+      "duration": 19.8,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "host",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-23T21:13:54Z"
     }
   ],
   "skipped": [
