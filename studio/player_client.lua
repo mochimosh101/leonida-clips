@@ -52,11 +52,67 @@ night.Name = "Night"
 -- cast: clones of the rigs in workspace.Avatars (Barry, Kevin, Mia, Slayer)
 local SRC = {barry = "Barry", kevin = "Kevin", mia = "Mia", slayer = "Slayer"}
 local cast = {}
+-- 2026-12-23: the new Barry was built in a Studio version that left his R15 rig with no Motor6D joints and every part
+-- anchored. Unanchored, he would fall apart, and act() could not pose him (it sets Motor6D.Transform by joint name).
+-- Rebuild the standard R15 joints from the rig attachments, or from part positions if that fails, and weld every
+-- loose costume part (hat, apron, mustache, "!" marker) to the nearest body part.
+local R15 = {
+	{"LowerTorso", "HumanoidRootPart", "Root"}, {"UpperTorso", "LowerTorso", "Waist"}, {"Head", "UpperTorso", "Neck"},
+	{"RightUpperArm", "UpperTorso", "RightShoulder"}, {"RightLowerArm", "RightUpperArm", "RightElbow"}, {"RightHand", "RightLowerArm", "RightWrist"},
+	{"LeftUpperArm", "UpperTorso", "LeftShoulder"}, {"LeftLowerArm", "LeftUpperArm", "LeftElbow"}, {"LeftHand", "LeftLowerArm", "LeftWrist"},
+	{"RightUpperLeg", "LowerTorso", "RightHip"}, {"RightLowerLeg", "RightUpperLeg", "RightKnee"}, {"RightFoot", "RightLowerLeg", "RightAnkle"},
+	{"LeftUpperLeg", "LowerTorso", "LeftHip"}, {"LeftLowerLeg", "LeftUpperLeg", "LeftKnee"}, {"LeftFoot", "LeftLowerLeg", "LeftAnkle"},
+}
+local function countMotors(m)
+	local n = 0
+	for _, d in ipairs(m:GetDescendants()) do if d:IsA("Motor6D") then n += 1 end end
+	return n
+end
+local function ensureJoints(m)
+	if countMotors(m) == 0 then
+		local hum = m:FindFirstChildOfClass("Humanoid")
+		if hum then pcall(function() hum:BuildRigFromAttachments() end) end
+	end
+	if countMotors(m) == 0 then
+		for _, j in ipairs(R15) do
+			local p1, p0 = m:FindFirstChild(j[1]), m:FindFirstChild(j[2])
+			if p1 and p0 and p1:IsA("BasePart") and p0:IsA("BasePart") then
+				-- pivot at the top of the child part (shoulder, elbow, hip, neck), at the centre for the root
+				local pivot = j[3] == "Root" and p0.CFrame or (p1.CFrame * CFrame.new(0, p1.Size.Y / 2, 0))
+				local mo = Instance.new("Motor6D"); mo.Name = j[3]; mo.Part0 = p0; mo.Part1 = p1
+				mo.C0 = p0.CFrame:Inverse() * pivot; mo.C1 = p1.CFrame:Inverse() * pivot
+				mo.Parent = p1
+			end
+		end
+	end
+	local body, joined = {}, {}
+	for _, j in ipairs(R15) do local p = m:FindFirstChild(j[1]); if p then body[#body + 1] = p end end
+	for _, d in ipairs(m:GetDescendants()) do
+		if d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("RigidConstraint") then
+			if d.Part0 then joined[d.Part0] = true end
+			if d.Part1 then joined[d.Part1] = true end
+		end
+	end
+	for _, d in ipairs(m:GetDescendants()) do
+		if d:IsA("BasePart") and not joined[d] and d.Name ~= "HumanoidRootPart" then
+			local best, bd = nil, math.huge
+			for _, b in ipairs(body) do
+				if b ~= d then
+					local dist = (b.Position - d.Position).Magnitude
+					if dist < bd then best, bd = b, dist end
+				end
+			end
+			if best then local w = Instance.new("WeldConstraint"); w.Part0 = best; w.Part1 = d; w.Parent = d end
+		end
+	end
+	print("STUDIO_JOINTS " .. m.Name .. " motors=" .. countMotors(m))
+end
 local function rigFor(id)
 	if cast[id] then return cast[id] end
 	local src = workspace:WaitForChild("Avatars"):WaitForChild(SRC[id] or "Kevin", 60)
 	src:WaitForChild("HumanoidRootPart", 60)
 	local m = src:Clone()
+	ensureJoints(m)
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false end end
 	m.HumanoidRootPart.Anchored = true
 	m.Parent = workspace
