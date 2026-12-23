@@ -19,7 +19,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt
+          pip install -q -r requirements.txt numpy
       - name: Fetch takes and study frames
         run: git fetch -q origin previews/story-v2:refs/remotes/origin/previews/story-v2 studio/jobs:refs/remotes/origin/studio/jobs previews/soe-refs-2026-12-23:refs/remotes/origin/previews/soe-refs-2026-12-23
       - name: Calibrate
