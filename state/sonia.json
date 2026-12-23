@@ -42,48 +42,8 @@
       "outfit": "negro",
       "takes": {
         "a": 1
-      }
-    },
-    {
-      "series": "Tecnología",
-      "premise": "¿Y si nunca se hubieran inventado los aviones?",
-      "on_screen_hook": "Un mundo sin aviones",
-      "hook": "Crees que viajar es fácil, pero...",
-      "hook_style": "H3",
-      "beats": [
-        {
-          "line": "Cruzar el océano: días enteros en barco",
-          "image_prompt": "Photo-real vertical image of a large ocean liner sailing on the open sea under a cloudy sky, no land in sight",
-          "mood": "think"
-        },
-        {
-          "line": "Tus cartas tardarían semanas en llegar",
-          "image_prompt": "Photo-real vertical image of a stack of sealed envelopes tied with string on a wooden ship deck, soft sea light",
-          "mood": "listen"
-        },
-        {
-          "line": "Medio mundo jamás conocería al otro medio",
-          "image_prompt": "Photo-real vertical image of an empty quiet airport-free coastline with a lone lighthouse facing a vast ocean at dusk",
-          "mood": "shock"
-        }
-      ],
-      "fact": "Dato real: el primer vuelo de los hermanos Wright duró apenas 12 segundos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Barco o tren? Te leo abajo.",
-      "ending_style": "E1",
-      "title": "Así sería el mundo sin aviones",
-      "description": "Sin aviones, el planeta sería enorme otra vez. Sonia te muestra cómo cambiarían los viajes y la vida.",
-      "tags": [
-        "aviones",
-        "hermanos wright",
-        "tecnología",
-        "viajes",
-        "y si",
-        "inventos",
-        "historia de la aviación",
-        "curiosidades"
-      ],
-      "outfit": "negro"
+      },
+      "stuck": true
     },
     {
       "series": "Cotidiano",
@@ -164,7 +124,8 @@
         "astronomía",
         "planetas",
         "curiosidades"
-      ]
+      ],
+      "outfit": "negro"
     }
   ],
   "done": [
@@ -200,7 +161,8 @@
     "¿Y si la Luna estuviera a la mitad de distancia?",
     "¿Y si dejaras de dormir?",
     "¿Y si la Tierra no estuviera inclinada?",
-    "¿Y si los romanos hubieran tenido electricidad?"
+    "¿Y si los romanos hubieran tenido electricidad?",
+    "¿Y si nunca se hubieran inventado los aviones?"
   ],
   "posted": [
     {
@@ -899,6 +861,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-22T20:51:46Z"
+    },
+    {
+      "video_id": "YhV_ewfsOz8",
+      "episode": 32,
+      "title": "Así sería el mundo sin aviones",
+      "premise": "¿Y si nunca se hubieran inventado los aviones?",
+      "series": "Tecnología",
+      "hook_style": "H3",
+      "ending_style": "E1",
+      "outfit": "negro",
+      "layout": "split",
+      "duration": 20.3,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-23T07:20:11Z"
     }
   ],
   "skipped": [
