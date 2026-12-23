@@ -103,11 +103,22 @@ def fit_studio():
     area held half a viewport, a browser bar and the desktop wallpaper. Maximise Studio after every resolution change
     and park the mouse in a corner (it showed mid-frame)."""
     try:
+        import ctypes
+        from ctypes import wintypes
         from pywinauto import Application, mouse
         app = Application(backend="uia").connect(title_re=".*Roblox Studio.*", timeout=20)
         w = app.top_window()
-        w.restore(); time.sleep(1); w.maximize(); w.set_focus(); time.sleep(3)
-        mouse.move(coords=(1919, 1199))
+        h, u, r = w.handle, ctypes.windll.user32, wintypes.RECT()
+        # VM check 2026-12-23: after a resolution switch Studio still reports "maximised" but keeps its old size
+        # (0,0,1280,752 on a 1920x1200 screen) and UIA restore/maximise did not resize it. The Win32 calls do.
+        for _ in range(3):
+            u.ShowWindow(h, 9); time.sleep(1); u.ShowWindow(h, 3); time.sleep(2)
+            u.GetWindowRect(h, ctypes.byref(r))
+            if r.right - r.left >= u.GetSystemMetrics(0):
+                break
+        w.set_focus(); time.sleep(1)
+        print("studio window", r.left, r.top, r.right, r.bottom, flush=True)
+        mouse.move(coords=(u.GetSystemMetrics(0) - 1, u.GetSystemMetrics(1) - 1))
     except Exception as e:  # noqa: BLE001
         print("fit_studio failed:", e, flush=True)
 
@@ -120,6 +131,7 @@ def record(jid, job):
     finally:
         if hi:
             setres(1280, 800)
+            fit_studio()                            # same stale-size problem on the way back down
 
 
 def _record(jid, job, region):
@@ -135,6 +147,7 @@ def _record(jid, job, region):
     if region:
         x, y, w, h = region.split(",")
         grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
+    studio_key("+{F5}"); time.sleep(3)                  # a take that lost focus can leave Studio in Play at the green end marker
     rec = subprocess.Popen(["ffmpeg", "-y", "-v", "error", *grab, "-i", "desktop", "-t", str(secs),
                             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw], stdin=subprocess.PIPE)
     time.sleep(1)
