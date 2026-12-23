@@ -38,13 +38,18 @@ end
 -- SOE look (Mochi 2026-12-23, @watchsoestories): plain, bright, saturated Roblox daylight with soft shadows, no blur
 -- and no moody grade. The earlier "Realistic" grade with bloom and depth of field read dark and muddy (takes 19-25).
 local SOE = (job.look or "soe") == "soe"
+-- 2026-12-23: tunable from the job (skits/studio_job.py LIGHT), so exposure fixes need no new paste into the place.
+-- First SOE play test: whites and skin washed out in a spawn close-up at Brightness 3 / exposure 0.
+local LT = job.light or {}
+local SOE_BRIGHT, SOE_EXPO, SOE_SPAWN_EXPO = LT.brightness or 2.3, LT.exposure or -0.3, LT.spawn_exposure or -0.5
+local SOE_AMB, SOE_OUT = LT.ambient or 110, LT.outdoor or 150
 pcall(function() L.LightingStyle = SOE and Enum.LightingStyle.Soft or Enum.LightingStyle.Realistic; L.PrioritizeLightingQuality = true end)
-L.ClockTime = SOE and 13 or 14.5; L.Brightness = SOE and 3 or 2; L.ExposureCompensation = 0; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 0.5
-L.Ambient = SOE and C(125, 125, 130) or C(90, 90, 95); L.OutdoorAmbient = SOE and C(165, 165, 170) or C(140, 140, 145); L.FogEnd = 100000
+L.ClockTime = SOE and 13 or 14.5; L.Brightness = SOE and SOE_BRIGHT or 2; L.ExposureCompensation = 0; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 0.5
+L.Ambient = SOE and C(SOE_AMB, SOE_AMB, SOE_AMB + 5) or C(90, 90, 95); L.OutdoorAmbient = SOE and C(SOE_OUT, SOE_OUT, SOE_OUT + 5) or C(140, 140, 145); L.FogEnd = 100000
 local function fx(cls, props) local e = Instance.new(cls); for k, v in pairs(props) do e[k] = v end; e.Parent = L; return e end
 fx("BloomEffect", {Intensity = SOE and 0 or 0.15, Size = 18, Threshold = 2})
 local dof = fx("DepthOfFieldEffect", {FarIntensity = SOE and 0 or 0.06, FocusDistance = 14, InFocusRadius = 14, NearIntensity = 0})
-fx("ColorCorrectionEffect", SOE and {Saturation = 0.12, Contrast = 0.06, Brightness = 0.02, TintColor = C(255, 255, 255)}
+fx("ColorCorrectionEffect", SOE and {Saturation = 0.12, Contrast = 0.08, Brightness = 0, TintColor = C(255, 255, 255)}
 	or {Saturation = 0.18, Contrast = 0.14, Brightness = -0.04, TintColor = C(255, 255, 255)})   -- gift takes 4-7: pale street wall read washed out
 local night = fx("ColorCorrectionEffect", {Brightness = 0, TintColor = C(255, 255, 255)})
 night.Name = "Night"
@@ -242,7 +247,7 @@ do
 	local st1 = STAGES[b1.scene] or STAGES.shop
 	local base1 = CFrame.new(st1.o) * CFrame.Angles(0, math.rad(st1.face), 0)
 	cam.CFrame = CFrame.lookAt(base1 * Vector3.new(b1.cam.x, b1.cam.height, b1.cam.dist), base1 * Vector3.new(b1.cam.x, b1.cam.look_y, 0))
-	L.ExposureCompensation = b1.night and 0.2 or (b1.scene == "spawn" and -0.45 or (b1.scene == "shop" and -0.1 or 0))
+	L.ExposureCompensation = b1.night and 0.2 or (SOE and (b1.scene == "spawn" and SOE_SPAWN_EXPO or SOE_EXPO) or (b1.scene == "spawn" and -0.45 or (b1.scene == "shop" and -0.1 or 0)))
 end
 task.wait(20)   -- Roblox shows no PlayerGui for the first ~6 s of Play on the CPU, then the lighting needs to settle
 mark:Destroy()
@@ -474,8 +479,8 @@ conn = Run.RenderStepped:Connect(function()
 	night.Brightness = bright                                           -- dusk, not dark: faces and feet stay readable
 	night.TintColor = tint or (b.night and C(225, 230, 255) or C(255, 255, 255))
 	L.ClockTime = b.night and 17.6 or (SOE and 13 or 14.5)
-	L.ExposureCompensation = b.night and 0.2 or (SOE and (b.scene == "spawn" and -0.2 or 0) or (b.scene == "spawn" and -0.45 or (b.scene == "shop" and -0.1 or 0)))   -- take 19: the shop read "very dark and muddy red" after the dark wood shelves went in   -- gift takes 4-11: the pale storefront blew out
-	L.OutdoorAmbient = b.night and C(150, 155, 180) or (SOE and C(165, 165, 170) or C(140, 140, 145))
+	L.ExposureCompensation = b.night and 0.2 or (SOE and (b.scene == "spawn" and SOE_SPAWN_EXPO or SOE_EXPO) or (b.scene == "spawn" and -0.45 or (b.scene == "shop" and -0.1 or 0)))   -- take 19: the shop read "very dark and muddy red" after the dark wood shelves went in   -- gift takes 4-11: the pale storefront blew out
+	L.OutdoorAmbient = b.night and C(150, 155, 180) or (SOE and C(SOE_OUT, SOE_OUT, SOE_OUT + 5) or C(140, 140, 145))
 	stageFx(b, base, fxn)
 	-- take 23: at night the lead melts into the dark set; a soft key light just in front of them separates them
 	rim.Enabled = b.night or fxn == "blackout" or fxn == "flicker"

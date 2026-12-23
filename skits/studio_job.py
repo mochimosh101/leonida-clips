@@ -191,11 +191,14 @@ def job(beats, speed=1 / 3):
                      fx=("flicker" if b["t"][0] < 0.5 and b.get("fx") in ("blackout", "spotlight") else b.get("fx", "")),   # bright hook lead=round(b.get("lead", 0.0), 3),
                      cam=cam, chars=chars)
         out.extend(_split_shot(first, b))
-    return dict(look="soe", speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
+    return dict(look="soe", light=LIGHT, speed=speed, fov=FOV, total=round(beats[-1]["t"][1], 3), beats=out)
 
 
 SHOT_MAX = 1.6    # SOE Stories (12-23): median cut every 1.4 s over 15 reels. Was 2.4:
 SHOT_LEN = 1.3
+# Studio lighting for the SOE look, read by player_client.lua (no paste needed to retune). 12-23 play test: brightness 3,
+# exposure 0 washed out whites and skin in a spawn close-up.
+LIGHT = dict(brightness=2.3, exposure=-0.3, spawn_exposure=-0.5, ambient=110, outdoor=150)
 _OLD_SHOT_MAX = 2.4    # Mochi's reference (@onyxhim, 611k plays): a cut every ~1.6 s, no shot over ~4 s, tight close-ups
 ONE_SHOT_FX = {"thunder", "shake", "flash", "boom", "explosion", "glitch"}
 
