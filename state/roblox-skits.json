@@ -1,279 +1,5 @@
 {
-  "queue": [
-    {
-      "title": "Tryhard rage-quits but can't find the leave button \ud83d\udc80 Roblox",
-      "hook": "Rage quit. No leave button.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "That's it! I'm LEAVING this obby forever!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Lovely. Leave button's top left.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Where?! I'm pressing everything!",
-          "expr": "angry",
-          "action": "dance",
-          "hold": "phone"
-        },
-        {
-          "who": "barry",
-          "text": "You've opened emotes. That's a dance, sir.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Then I'll jump in the lava!",
-          "expr": "angry",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Respawned?! Fine, I'll punch through the sky!",
-          "expr": "angry",
-          "action": "punch",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "You've hit a checkpoint. Progress saved.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Honestly? Nobody outside this obby says my name.",
-          "expr": "sad",
-          "action": "sit",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "Then stay. I've hidden the button for you.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, how do I leave? I've been here since 2013.",
-          "expr": "sad",
-          "action": "walk_in",
-          "hold": ""
-        }
-      ],
-      "description": "xX_SLAYER_Xx rage-quits the obby. He just can't find the leave button. \ud83d\udc80 #shorts #roblox",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "rage quit",
-        "tryhard",
-        "roblox funny",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Trader's 2009 egg finally hatches... another egg \ud83d\udc80 Roblox",
-      "hook": "It's hatching! Since 2009.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Barry! The 2009 egg is hatching! Today!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "egg"
-        },
-        {
-          "who": "barry",
-          "text": "Seventeen years of 'tomorrow.' I've brought a chair.",
-          "expr": "neutral",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "It's cracking! It's... another egg.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "An egg inside an egg. Very limited.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "It's hatching again! It's... a smaller egg!",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Like a deeply disappointing set of nesting dolls.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "I've told everyone 'tomorrow' since 2009. I need this.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Go on. Crack the last one. I'm invested now.",
-          "expr": "happy",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "It's... a tiny letter.",
-          "expr": "shocked",
-          "action": "show",
-          "hold": "letter"
-        },
-        {
-          "who": "barry",
-          "text": "'Hatches tomorrow.' Signed, the egg.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        }
-      ],
-      "description": "MiaTradez's famous 2009 egg finally hatches after 17 years. Inside? You won't believe it. \ud83d\udc80 #shorts #roblox",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox pets",
-        "pet egg",
-        "roblox trading",
-        "roblox funny",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Noob accidentally out-trades the best trader \ud83d\udc80 Roblox",
-      "hook": "Mystery gift. Trader wants it.",
-      "scene": "trade",
-      "start_cast": [
-        "kevin",
-        "mia"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, wanna trade for my mystery gift?",
-          "expr": "happy",
-          "action": "show",
-          "hold": "gift"
-        },
-        {
-          "who": "mia",
-          "text": "Mystery? Cute. I'll give you one coin.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "coin"
-        },
-        {
-          "who": "kevin",
-          "text": "Nah bro. It rattles.",
-          "expr": "smug",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "It rattles? Okay. One coin and my sword.",
-          "expr": "shocked",
-          "action": "show",
-          "hold": "sword"
-        },
-        {
-          "who": "kevin",
-          "text": "My mum gave it to me. She said priceless.",
-          "expr": "happy",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Fine! Sword, coin AND a limited red balloon!",
-          "expr": "angry",
-          "action": "push",
-          "hold": "balloon"
-        },
-        {
-          "who": "kevin",
-          "text": "Deal, bro!",
-          "expr": "happy",
-          "action": "dance",
-          "hold": "sword"
-        },
-        {
-          "who": "mia",
-          "text": "It's... a 2006 receipt for one brick?",
-          "expr": "shocked",
-          "action": "show",
-          "hold": "letter"
-        },
-        {
-          "who": "barry",
-          "text": "Ah. That's mine. 2006. I sold someone a brick.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Barry. Want to buy a very limited receipt?",
-          "expr": "smug",
-          "action": "show",
-          "hold": ""
-        }
-      ],
-      "description": "kevin2013 offers a mystery gift. MiaTradez can't resist. For once, the noob wins the trade. \ud83d\udc80 #shorts #roblox",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox trading",
-        "noob",
-        "roblox scam",
-        "roblox funny",
-        "barrys shop"
-      ]
-    }
-  ],
+  "queue": [],
   "posted": [
     {
       "part": 1,
@@ -490,9 +216,17 @@
       "youtube_id": "WxsGJDx3-Rw",
       "format": "skit",
       "posted_at": "2026-12-23T06:24:54Z"
+    },
+    {
+      "part": 28,
+      "title": "Noob accidentally out-trades the best trader \ud83d\udc80 (Part 28)",
+      "hook": "Mystery gift. Trader wants it.",
+      "youtube_id": "bAnHA1KaOxE",
+      "format": "skit",
+      "posted_at": "2026-12-23T21:49:58Z"
     }
   ],
-  "next_part": 28,
+  "next_part": 29,
   "rejected": [
     {
       "title": "Stuck on spawn in the laggiest server \ud83d\udc80 Roblox",
@@ -18286,6 +18020,201 @@
         "median 4/10 over [4, 4, 5]; score 4/10; 14.6s: The camera cuts to a solo close-up of kevin2013, the interviewer, standing still. Barry, whose 'skill' is standing still, is not shown at all, so the payoff beat lands on the wrong character and the joke reads as confused.; 14.6s: kevin's paper/CV is rendered as a thin flat plane sticking horizontally through his raised hand and arm. This is visible clipping.; 18.2s: kevin says 'Bro... that's beautiful. You're hired!' while alone in frame. The bubble is effectively addressed to nobody visible, and Barry, the person being hired, is off-screen.; 18.2s\u201321.9s: The CV prop vanishes from kevin's hand between shots, a continuity error.; 21.9s\u201328.6s: About 7+ seconds of dead air: the same static close-up of kevin smiling with arms down, with no dialogue, no caption and no action. It feels like the render ran long and makes the ending look unfinished and cheap.; Overall: The episode ends with no punchline or button after 'You're hired!', so the last third of the Short is empty. | to reach 9: Put the payoff close-up on Barry_the_NPC performing his 'stood still' skill, with kevin reacting, instead of a kevin solo shot.; Keep both characters in frame (or use a two-shot) when kevin says 'You're hired!' so the bubble clearly addresses Barry.; Cut the static tail after ~20s, or replace it with a final punchline line or reaction (e.g., Barry still not moving, a closing caption), so there is no dead air.; Fix the CV prop: hold it properly in the hand without passing through the arm, and keep it consistent across shots. || score 4/10; 14.6s: The camera cuts to a Kevin-only close-up and Barry disappears from the shot. The payoff (Barry 'standing still' as his one skill) is never shown on screen, so the joke lands on an empty beat.; 14.6s: The letter/CV in Kevin's hand has turned into a paper-thin white plane that clips through his hand and arm.; 18.2s: 'BRO... THAT'S BEAUTIFUL. YOU'RE HIRED!' is spoken by Kevin while only Kevin is in frame. With no reaction shot of Barry, it reads as Kevin praising himself and is confusing.; 21.9s: The letter Kevin was holding has vanished between shots (continuity error).; 21.9s\u201328.6s: About 7\u201310 seconds of dead air. Kevin stands in an identical idle pose with no dialogue, no caption and no camera movement. Viewers will swipe away, and it looks unfinished.; 7.3s: Kevin's jump pose has his legs crumpled and twisted under his body, which looks awkward and slightly broken mid-animation. | to reach 9: Keep Barry in frame (or cut to him) for the payoff. Show him standing perfectly still as the 'one skill' while Kevin reacts, so the joke is visible.; Put a two-shot or a reaction shot of Barry on 'YOU'RE HIRED!' so it's clear who is being hired.; Cut the static ending from about 20s onward, or fill it with a final gag line, Barry's reaction or a quick end card. Aim for no more than 1\u20132s without dialogue.; Fix the letter prop so it stays attached to the hand at proper thickness without clipping, and keep it consistent across shots.; Clean up the jump animation so the legs don't fold into the body. || score 5/10; 21.9s\u201328.6s: roughly 10 seconds of dead air at the end. Kevin stands alone in the same static mid-shot with no dialogue, no bubble and no new action. It looks unfinished, and viewers will swipe away before the loop.; 14.6s\u201328.6s: the camera stays locked on Kevin while the punchline is about Barry's one skill (standing still). Barry is never shown doing it, so 'Bro... that's beautiful' at 18.2s reacts to something off-screen and the payoff doesn't land visually.; 14.6s: the letter in Kevin's hand is a flat sliver that clips through his fist, which reads as a prop glitch.; 7.3s: Kevin's jump pose is a stiff crouch with the letter floating at his side. The jump looks low-effort and doesn't read clearly as a jump. | to reach 9: Cut the static tail after 'You're hired!' (end around 20s), or fill it with an actual beat: Barry's reaction shot, a final line, or a quick loop back to the opening.; At 14.6s\u201318.2s, show Barry performing the 'skill' (a dramatic close-up of him standing perfectly still, maybe with a held moment or zoom). Then cut to Kevin's reaction so the payoff is visible.; Fix the letter prop so it sits properly in Kevin's hand without clipping through his fist.; Give the jump at 7.3s a readable animation, such as Kevin actually leaving the ground, so the setup for 'I last jumped in 2008' is clear."
       ],
       "at": "2026-12-23T18:10:18Z"
+    },
+    {
+      "title": "Tryhard rage-quits but can't find the leave button \ud83d\udc80 Roblox",
+      "hook": "Rage quit. No leave button.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "That's it! I'm LEAVING this obby forever!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. Leave button's top left.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Where?! I'm pressing everything!",
+          "expr": "angry",
+          "action": "dance",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "You've opened emotes. That's a dance, sir.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Then I'll jump in the lava!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Respawned?! Fine, I'll punch through the sky!",
+          "expr": "angry",
+          "action": "punch",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You've hit a checkpoint. Progress saved.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Honestly? Nobody outside this obby says my name.",
+          "expr": "sad",
+          "action": "sit",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Then stay. I've hidden the button for you.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, how do I leave? I've been here since 2013.",
+          "expr": "sad",
+          "action": "walk_in",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx rage-quits the obby. He just can't find the leave button. \ud83d\udc80 #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "rage quit",
+        "tryhard",
+        "roblox funny",
+        "barrys shop"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 6/10 over [5, 6, 6]; score 5/10; 1.0s\u201329.1s: A green health-bar rectangle stays fixed at about x190\u2013270, y440\u2013465 and does not follow Barry. It overlaps the right end of his 'Barry_the_NPC' name tag and looks detached and glitchy.; 14.9s, 18.6s, 22.3s: Barry has moved to center stage, but the green bar stays in its old spot and now sits behind or on top of his hair and hat. This is a clear visual glitch.; 1.0s, 3.7s, 7.4s, 11.2s, 26.0s, 29.1s: A floating yellow rectangle sits between the two characters at chest height. It is not attached to anyone and reads as a stray prop or a clipping error.; 14.9s: The rage line 'RESPAWNED?! FINE, I'LL PUNCH THROUGH THE SKY!' (red-accented, xX_SLAYER_Xx's voice) has its bubble pointing at Barry. xX_SLAYER_Xx has vanished from the scene, so the line appears attributed to the wrong character.; 1.0s, 3.7s, 11.2s: The right side of xX_SLAYER_Xx's head (around x440\u2013460) edges into the right-side red UI zone.; 29.1s: The final frame has no bubble and no button, just two idle characters. The ending feels empty with no punchline beat on screen.; All frames: The plain red and blue bars at the bottom (y820\u2013855) are unexplained, flat UI-like blocks that look like leftover placeholders. | to reach 9: Attach the health bar to Barry's name tag so it moves with him (or remove it), and make sure it never overlaps the tag or his head.; Remove the floating yellow rectangle between the characters, or make it a clearly attached prop.; Keep xX_SLAYER_Xx on screen for the 14.9s line with the bubble tail pointing at him. Alternatively, fix the dialogue so the bubble belongs to the character shown.; Shift xX_SLAYER_Xx about 15px left so his whole head stays clear of the right-side UI zone.; End on a visible punchline beat, such as a reaction bubble or a zoom on kevin2013's face, instead of an empty idle frame.; Give the bottom red and blue bars a purpose (labeled platforms or health) or restyle them into scenery. || score 6/10; 1.0s\u201329.1s: The green health bar under Barry's name tag is offset to the right and overlaps the 'Barry_the_NPC' tag's bottom-right corner. It looks like a misplaced UI element in every two-character shot.; 14.9s, 18.6s, 22.3s: In the solo shots Barry's head is drawn over the green health bar, so the bar pokes out behind his hair. This is visible clipping.; 1.0s, 11.2s, 26.0s, 29.1s: A flat yellow rectangle floats between the two characters at chest height. It reads as a stray prop or glitch, not an intentional object.; All frames: The red and blue bars at the bottom are empty, unlabeled boxes with no purpose. They make the layout look unfinished.; 29.1s: The final beat has no bubble and nothing happening. It ends on a static, empty frame, so the punchline payoff is weak.; 7.4s: Slayer's raised arm overlaps Barry's head area and Slayer's body crowds the right edge. Slightly messy staging. | to reach 9: Center the green health bar directly under each name tag with a small gap so it never touches the tag, or remove it.; Layer the health bar and name tag above the character's head, or move them higher so the head never covers them in close shots.; Remove the floating yellow rectangle between the characters, or make it a clearly readable prop.; Label the bottom red and blue bars (e.g. platform or team names), or replace them with real ground or obby platforms.; End on a clear visual punchline at 29s (e.g. a reaction bubble or zoom), not an idle frame. || score 6/10; 1.0s\u201329.1s: Barry's name tag 'Barry_the_NPC' overlaps the green health bar, which is partly hidden behind the tag and looks misaligned (offset to the right of his head) instead of sitting cleanly under or above the name.; 14.9s\u201322.3s: When Barry is centered, the green bar stays at its old position (x\u2248190\u2013270), half-covered by his head and sticking out from behind it like a stray rectangle.; 1.0s, 3.7s, 7.4s, 11.2s, 26.0s, 29.1s: A flat yellow bar floats between the two characters at shoulder height behind their bodies. It reads as an unexplained glitchy prop rather than part of the set.; 1.0s\u201311.2s, 26.0s\u201329.1s: Only Barry has a health bar; the second character (xX_SLAYER_Xx / kevin2013) has none, so the HUD looks inconsistent.; 7.4s: SLAYER's tilted head and name tag crowd the right edge of the safe area, with the top-right of his head very close to the right-side UI zone.; 29.1s: The ending frame has no bubble or punchline text, just two idle characters under a large empty sky. The final beat feels dead.; Overall: The plain flat sky panel with large empty space above the bubbles, the bare bottom platforms and the lava strip make the set feel sparse and template-like. | to reach 9: Place the green health bar centered directly under each name tag with no overlap, and give every player a bar, or remove the bars entirely.; Make the health bar follow Barry when he moves to center frame (14.9s\u201322.3s) so it never sticks out from behind his head.; Remove the floating yellow bar between the characters, or turn it into a clearly readable prop.; Shift the right-hand character slightly left so his head and name tag keep a comfortable margin from the right UI zone, including during the 7.4s lean.; End on a visible punchline beat (bubble, reaction text or zoom) instead of the idle empty frame at 29.1s.; Fill the empty upper sky with light set dressing (obby platforms, checkpoint flag, a fake 'Leave' button prop) so the layout feels intentional rather than empty."
+      ],
+      "at": "2026-12-23T20:12:27Z"
+    },
+    {
+      "title": "Trader's 2009 egg finally hatches... another egg \ud83d\udc80 Roblox",
+      "hook": "It's hatching! Since 2009.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Barry! The 2009 egg is hatching! Today!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "egg"
+        },
+        {
+          "who": "barry",
+          "text": "Seventeen years of 'tomorrow.' I've brought a chair.",
+          "expr": "neutral",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's cracking! It's... another egg.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "An egg inside an egg. Very limited.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's hatching again! It's... a smaller egg!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Like a deeply disappointing set of nesting dolls.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I've told everyone 'tomorrow' since 2009. I need this.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Go on. Crack the last one. I'm invested now.",
+          "expr": "happy",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's... a tiny letter.",
+          "expr": "shocked",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "'Hatches tomorrow.' Signed, the egg.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez's famous 2009 egg finally hatches after 17 years. Inside? You won't believe it. \ud83d\udc80 #shorts #roblox",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox pets",
+        "pet egg",
+        "roblox trading",
+        "roblox funny",
+        "barrys shop"
+      ],
+      "qa": [
+        "name outside the safe area at 13.1s",
+        "name outside the safe area at 13.2s",
+        "name outside the safe area at 13.3s",
+        "name outside the safe area at 13.4s",
+        "median 6/10 over [6, 6, 6]; score 6/10; 1.0s: The opening speech bubble ('BARRY! THE 2009 EGG IS HATCHING! TODAY!') sits on top of Mia's name tag. Its bottom edge cuts off the top of 'MiaTradez', so the tag reads like 'MiaTradez' half-erased.; 1.0s: That opening bubble has no visible tail, so it doesn't clearly point at the speaker. The same line then reappears at 3.8s with a tail, which reads as a duplicated or glitchy bubble.; 1.0s: The title stack ('PART 28' / 'IT'S HATCHING!' / 'SINCE 2009.') plus the speech bubble directly under it make the top of the opening frame cramped. The bubble is jammed against Mia's head and tag.; 7.6s: Barry is in a crouched/sitting pose with nothing under him. He looks like he's hovering in a seated position, which reads as a pose or animation glitch.; 26.7s: Shot of Barry alone with no speech bubble or caption, and a large empty upper half. This beat feels dead and awkwardly framed. | to reach 9: At 1.0s, move the speech bubble down or to the side, or shrink the title stack, so the bubble never overlaps the 'MiaTradez' tag. Keep at least about 10px of clear space between them.; Give the opening bubble a tail pointing at Mia, or hold the bubble until the title fades, so the same line doesn't appear twice in two different styles.; Fix Barry's crouch at 7.6s: either put a seat or prop under him, or use a standing shocked reaction pose.; At 26.7s, add a dialogue bubble or caption, or reframe so Barry's head sits higher and the empty space above him is filled. || score 6/10; 1.0s: Mia's speech bubble sits on top of her 'MiaTradez' name tag, clipping the top of the letters so the tag reads 'MiaTradez' only partially. This is an overlapping bubble/label.; 1.0s: the opening bubble is jammed directly under the two title cards, so the top of the frame is crowded with three stacked text boxes.; 7.6s: Barry is in a seated/crouched pose with nothing under him. He looks like he is hovering in mid-air, which reads as a broken animation.; 19.1s: Barry's raised hand/arm block covers most of his face and appears to clip into his head. The facepalm looks like a mesh intersection rather than a clean gesture.; 26.7s: a long beat with no speech bubble and Barry framed in an awkward close-up. The upper half of the frame is empty and the stall sign is cut off at the left ('ADE'), so it feels like a dead shot.; Throughout: the egg prop jumps between Mia's hands and the bag on her hip between shots (3.8s held, 7.6s/11.4s on bag, 15.2s held again). This is a noticeable continuity inconsistency. | to reach 9: At 1.0s, move Mia's bubble up or her name tag down so there is clear space between them and the tag is fully readable. Alternatively, delay the first bubble until the title cards animate out.; Fix Barry's sit pose at 7.6s: add a seat/crate under him or replace it with a standing shocked reaction.; At 19.1s, rework the facepalm so the hand stays in front of the face without intersecting the head mesh, or use a head-shake instead.; At 26.7s, either add a bubble/reaction or reframe the close-up so the shot has a clear purpose and no awkward empty top half.; Keep the egg's position consistent between shots (always held, or always on the bag). || score 6/10; 1.0s: The 'BARRY! THE 2009 EGG IS HATCHING! TODAY!' speech bubble sits on top of the MiaTradez name tag. The tag is clipped and reads 'MiaTradez' only partially.; 1.0s: The opening speech bubble has no visible tail, so it isn't clearly attached to a speaker. It is also stacked tightly under the title cards, which makes the top third crowded.; 1.0s: Mia's pose (arms spread in a near T-pose, one leg kicked up) looks like an animation glitch or default pose rather than a deliberate action.; 3.8s\u201329.9s: Large empty space in the upper half of the safe area in most dialogue frames. The characters sit low and small, so the layout feels sparse.; 26.7s: No dialogue on screen and Barry is in a static close-up, which reads as a dead beat. | to reach 9: At 1.0s, move the speech bubble up or shrink it so it clears the MiaTradez name tag completely. Give it a tail pointing at Mia, with spacing between it and the title cards.; Replace Mia's T-pose-like jump at 1.0s with a clean excited animation, such as a hop while holding the egg.; Frame the two-shots tighter (zoom the camera in by about 20\u201330%) so the characters and bubbles fill the safe area instead of leaving the top half empty.; At 26.7s, add a reaction beat: a bubble, a facial expression change, or an egg-cracking visual/SFX cue so the close-up isn't static."
+      ],
+      "at": "2026-12-23T21:02:19Z"
     }
   ]
 }
