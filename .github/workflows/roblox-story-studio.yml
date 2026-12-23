@@ -16,6 +16,10 @@ on:
         description: "Make it but don't upload"
         type: boolean
         default: false
+      pick:
+        description: "Dry-run samples: queue index of the story part to record (0 = next)"
+        type: string
+        default: "0"
 
 permissions:
   contents: write
@@ -58,6 +62,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SKIT_STAGE: prep
+          STORY_PICK: ${{ inputs.dry_run && inputs.pick || '0' }}
         run: |
           python -m skits.story_auto --dry-run
           jid="$(date -u +%Y%m%d%H%M)"

@@ -152,13 +152,17 @@ def job(beats, speed=1 / 3):
         shop = b["scene"] == "shop"
         chars = []
         for cid, c in b["cast"].items():
+            if SOE_DAY and cid not in CAST:   # take 202612230921: townie extras fell back to Kevin's rig (three Kevins)
+                if any(k in CAST for k in b["cast"]) or chars:
+                    continue
+                cid = ("mia", "slayer", "kevin")[len(out) % 3]   # a townsfolk-only montage beat: one of our cast stands in
             z = min(2.5, (c.get("z", 0.0) + 0.9) * 1.34) if shop else c.get("z", 0.0) * K   # customers not right at the lens
             if shop and "barry" not in b["cast"]:   # take 14: a lone customer at z 2.5 filled the frame under the captions
                 z = 0.0
             lead = b.get("lead", 0.0)
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
-                              action=c.get("action") or ("nod" if c.get("nod") else ""), expr=c.get("expr", "neutral"), hold=HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", "")), words=words))
+                              action=c.get("action") or ("nod" if c.get("nod") else ""), expr=c.get("expr", "neutral"), hold=("" if SOE_DAY else HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", ""))), words=words))   # SOE takes 3-5: held props floated at the belly
         _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
         seen.add(b["scene"])
         if len(chars) == 2 and abs(chars[0]["z"] - chars[1]["z"]) < 2.5 and b["scene"] != "shop":
@@ -198,6 +202,7 @@ SHOT_MAX = 1.6    # SOE Stories (12-23): median cut every 1.4 s over 15 reels. W
 SHOT_LEN = 1.3
 # SOE Stories are always bright daylight. Take 202612230808: night beats washed the frame lavender (reviewer 6/10).
 SOE_DAY = True
+CAST = ("barry", "kevin", "mia", "slayer")   # rigs in workspace.Avatars; any other id plays as Kevin
 # Studio lighting for the SOE look, read by player_client.lua (no paste needed to retune). 12-23 play test: brightness 3,
 # exposure 0 washed out whites and skin in a spawn close-up.
 LIGHT = dict(brightness=1.8, exposure=-0.7, spawn_exposure=-0.5, ambient=100, outdoor=135)   # take 202612230535: spawn read right at -0.5, every other set blew out at -0.3
@@ -228,7 +233,7 @@ def _split_shot(shot, b):
         else:
             pick = speaker or chars[0]
         keep_z = keep_z_scene and pick["id"] == "barry"   # take 17: Barry stays behind his counter
-        c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0), z=(pick["z"] if keep_z else 0.0), action="",
+        c2 = dict(pick, x=(0.7 if pick.get("hold") else (0.0 if kind == "high" else (-1.0 if k % 2 else 1.0))),   # SOE: singles on a third, not dead centre z=(pick["z"] if keep_z else 0.0), action="",
                   words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
         cam = dict(shot["cam"])
         cam["x"], cam["push"] = 0.0, 0.25
