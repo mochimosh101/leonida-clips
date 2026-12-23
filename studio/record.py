@@ -98,6 +98,29 @@ def wait_for_end(rec, region, secs):
         rec.communicate(b"q", timeout=30)
 
 
+def _green(region):
+    """True while the green end marker is on screen (Studio still in Play at the end of a take)."""
+    try:
+        from PIL import ImageGrab
+        x, y = (int(v) + 8 for v in region.split(",")[:2]) if region else (8, 8)
+        r, g, b = ImageGrab.grab(bbox=(x, y, x + 1, y + 1)).getpixel((0, 0))[:3]
+        return g > 200 and r < 60 and b < 60
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def stop_play(region, always=True):
+    """Shift+F5 until the green end marker is gone. VM test 2026-12-23: one Stop keystroke was ignored and Studio
+    sat in Play, so the next take saw green at once and failed with 'markers not found'."""
+    for i in range(5):
+        if i or always or _green(region):
+            studio_key("+{F5}")
+            time.sleep(3)
+        if not _green(region):
+            return
+    print("stop_play: Studio still shows the end marker", flush=True)
+
+
 def fit_studio():
     """2026-12-23 take 202612230710: after the switch to 1920x1200 Studio stayed at its old window size, so the capture
     area held half a viewport, a browser bar and the desktop wallpaper. Maximise Studio after every resolution change
@@ -147,13 +170,13 @@ def _record(jid, job, region):
     if region:
         x, y, w, h = region.split(",")
         grab += ["-offset_x", x, "-offset_y", y, "-video_size", f"{w}x{h}"]
-    studio_key("+{F5}"); time.sleep(3)                  # a take that lost focus can leave Studio in Play at the green end marker
+    stop_play(region, always=False)                     # a lost Stop keystroke leaves Studio in Play at the green end marker
     rec = subprocess.Popen(["ffmpeg", "-y", "-v", "error", *grab, "-i", "desktop", "-t", str(secs),
                             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", raw], stdin=subprocess.PIPE)
     time.sleep(1)
     studio_key("{F5}")                                  # Play
     wait_for_end(rec, region, secs)
-    studio_key("+{F5}")                                 # Stop
+    stop_play(region)                                   # Stop, checked
     # find the magenta start marker and the green end marker (tiny 4x4 frames, top-left pixel)
     tiny = subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-vf", "scale=4:4,format=rgb24", "-f", "rawvideo", "-"],
                           capture_output=True).stdout
