@@ -233,7 +233,7 @@ def _split_shot(shot, b):
         else:
             pick = speaker or chars[0]
         keep_z = keep_z_scene and pick["id"] == "barry"   # take 17: Barry stays behind his counter
-        c2 = dict(pick, x=(0.7 if pick.get("hold") else (0.0 if kind == "high" else (-1.0 if k % 2 else 1.0))),   # SOE: singles on a third, not dead centre z=(pick["z"] if keep_z else 0.0), action="",
+        c2 = dict(pick, x=(0.7 if pick.get("hold") else 0.0),   # take 202612231001: singles at x +-1.0 cut faces at the frame edge in close-ups (4/10) z=(pick["z"] if keep_z else 0.0), action="",
                   words=[[round(max(0.0, w0 - dt), 3), round(w1 - dt, 3)] for w0, w1 in pick["words"] if w1 > dt])
         cam = dict(shot["cam"])
         cam["x"], cam["push"] = 0.0, 0.25
