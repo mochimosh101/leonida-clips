@@ -716,6 +716,20 @@ def _graphics(frame, s, u, draw, wide=True):
             d.text((draw.SAFE_CX, 470), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
 
 
+def _soe_glow(frame, lines, f, y0, step, cx):
+    """Soft dark glow behind SOE captions. Studio take 202612230843: the reviewer kept reading the caption against the
+    coloured string-light dots on the brick wall behind it."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = frame.size
+    top, bot = int(y0 - step), int(y0 + step * len(lines))
+    gl = Image.new("RGBA", (W, bot - top), (0, 0, 0, 0))
+    g = ImageDraw.Draw(gl)
+    for li, line in enumerate(lines):
+        g.text((cx, y0 - top + li * step), line, font=f, anchor="mm", fill=(0, 0, 0, 215), stroke_width=26, stroke_fill=(0, 0, 0, 215))
+    gl = gl.resize((W // 4, max(1, (bot - top) // 4))).filter(ImageFilter.GaussianBlur(5)).resize((W, bot - top))
+    frame.alpha_composite(gl, (0, max(0, top)))
+
+
 def overlay(frame, t, beats, draw):
     from PIL import Image, ImageDraw
     s = _beat_at(beats, t)
@@ -785,6 +799,7 @@ def overlay(frame, t, beats, draw):
                     else:
                         cur = t2
                 lines.append(cur)
+                _soe_glow(frame, lines[:2], f, SOE_CAP_Y, SOE_CAP_PX + 8, draw.SAFE_CX)
                 for li, line in enumerate(lines[:2]):
                     d.text((draw.SAFE_CX, SOE_CAP_Y + li * (SOE_CAP_PX + 8)), line, font=f, anchor="mm",
                            fill=(255, 255, 255), stroke_width=7, stroke_fill=(10, 10, 16))
