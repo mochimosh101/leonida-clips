@@ -918,16 +918,25 @@ def review_median(path, n=3):
     from skits.main import STYLE_NOTE
     intent = ("\nDELIBERATE CHOICES, not defects: night scenes are intentionally dark blue; captions are big "
               "word-by-word story captions with the spoken word highlighted; a 'BARRY' label marks his own line; "
-              "Barry stands behind his counter in the shop. Only judge real visual problems: clipping, cropped faces "
-              "or text, unreadable text, broken characters.")
+              "Barry stands behind his counter in the shop. Judge it the way a viewer would: broken characters, "
+              "pictures that don't match the story, and dull repetitive shots count as much as clipping or text.")
+    script = [dict(t0=b["t"][0], t1=b["t"][1], who=b.get("voice") or "narrator", text=b.get("say", ""))
+              for b in STORY.get("beats") or [] if b.get("t") and b.get("say")]
+    cast = ("The regular cast, and how to recognise them: Barry the shopkeeper NPC (green bowler hat, brown handlebar "
+            "moustache, green apron, yellow '!' above his head); kevin2013 (classic yellow noob, red 'R' cap, blue "
+            "shirt, green legs); MiaTradez (blonde girl, teal hoodie); Slayer (orange hair, black hoodie, headphones). "
+            "Anyone else the narration talks about (a grandma, a mayor, a teacher...) is a different person and must "
+            "not be shown as one of these four.")
     runs = []
     for _ in range(n):
         _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions",
-                        context="'In THIS town...' narrated story series with Barry the shopkeeper NPC, kevin2013, MiaTradez and Slayer; "
-                                "ends on a next-part hook.", extra_rules=STYLE_NOTE + intent)
+                        context="'In THIS town...' narrated story series; ends on a next-part hook. " + cast,
+                        extra_rules=STYLE_NOTE + intent, script=script, frames=16)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(sc for sc, _ in runs)
+    if sum("FATAL:" in r for _, r in runs) >= 2:   # two of three reviewers saw a fatal defect: fail outright
+        med = min(med, 3)
     return med, f"median score {med}/10 over {[sc for sc, _ in runs]}\n" + "\n".join(r for _, r in runs)
 
 

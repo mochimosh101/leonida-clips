@@ -28,6 +28,8 @@ class Verdict(BaseModel):
     score: int = Field(description="Overall visual quality 1-10 for a YouTube Short (10 = looks professional)")
     missing_for_9: list[str] = Field(default_factory=list, description="If the score is under 9: the specific, "
                                      "concrete changes that would raise it to 9-10 (not generic advice). Empty if 9+.")
+    fatal: list[str] = Field(default_factory=list, description="Every FATAL defect (see the FATAL list), each with "
+                             "its frame time. Any one fails the video outright, whatever else is good. Empty if none.")
     publish: bool = Field(description="true only if there are no blocking problems")
 
 
@@ -56,17 +58,40 @@ def _frame(path: str, t: float):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+FATAL_RULES = (
+    "FATAL defects (Mochi 2026-12-23 called a Studio take that scored 7 'a 1/10 ... not even worth rating'). If you see "
+    "any of these, list it under fatal and score 3 or lower, however good the rest looks:\n"
+    "- a broken body: a hand, arm or leg poking through a torso or another body, an arm bent backwards or behind the "
+    "back at an impossible angle, limbs detached or floating, a head or hair floating with no body, two characters "
+    "passing through each other\n"
+    "- the wrong character: the narration for that moment is about someone who is not the character shown (for example "
+    "the line is about Grandma, the mayor or a gym bro but the frame shows one of the regular cast instead), or one "
+    "regular cast member visibly plays two different roles\n"
+    "- the action is not shown: the narration says something visible is happening right now (a sneeze, an explosion, "
+    "a fall, a fight, an object appearing) and nothing in the frame shows it\n"
+    "- a caption or label covering a face\n"
+    "- the video is mostly the same thing: nearly every frame is one character standing still and facing the camera "
+    "in the middle of the frame, with nothing happening\n")
+
+
 def review(path: str, kind: str = "Short", context: str = "", model: str = "claude-opus-5-5",
-           extra_rules: str = "", min_score: int = MIN_SCORE) -> tuple[bool, str]:
+           extra_rules: str = "", min_score: int = MIN_SCORE, script: list | None = None,
+           frames: int = 9) -> tuple[bool, str]:
     """Return (ok_to_publish, report). Fails closed: any error means don't publish."""
     try:
         dur = _duration(path)
         if dur <= 0:
             return False, "could not read the video"
-        times = [min(1.0, dur * 0.05)] + [dur * k / 8 for k in range(1, 8)] + [max(0.0, dur - 0.6)]
+        n = max(3, frames)
+        times = [min(1.0, dur * 0.05)] + [dur * k / (n - 1) for k in range(1, n - 1)] + [max(0.0, dur - 0.6)]
         content = []
         for t in times:
-            content.append({"type": "text", "text": f"Frame at {t:.1f}s"})
+            say = ""
+            for line in script or []:   # what the narration says at this moment, so wrong-character / not-shown can be judged
+                if line["t0"] - 0.3 <= t <= line["t1"] + 0.3:
+                    say = f" | narration now ({line.get('who') or 'narrator'}): \"{line['text']}\""
+                    break
+            content.append({"type": "text", "text": f"Frame at {t:.1f}s{say}"})
             content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _frame(path, t)}})
         content.append({"type": "text", "text": (
             f"These are frames from a vertical YouTube Short ({kind}). {context}\n"
@@ -80,6 +105,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             "- speech bubbles or labels overlap each other or cover faces, or a bubble points at nobody\n"
             "- characters look broken (missing face, limbs detached), or there are glitches or black frames\n"
             "- it looks cheap or amateur overall\n"
+            + FATAL_RULES +
             "Score honestly: 9-10 means it looks like a polished, professional animated Short with zero visible problems.\n"
             f"{extra_rules}\n"
             "List each concrete problem with its frame time. If you score under 9, say exactly what would make it a 9.  Not problems: background props, hands, arms or feet reaching into the red areas, as long as every face and all text stay clear. Judge the whole video as a viewer would.")})
@@ -90,9 +116,11 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
         v = resp.parsed_output
         if v is None:
             return False, "reviewer gave no verdict"
-        ok = v.score >= min_score and (bool(v.publish) or v.score >= 9)
-        report = f"score {v.score}/10; " + ("; ".join(v.problems) if v.problems else "no problems found")
-        if v.score < 9 and v.missing_for_9:
+        score = min(v.score, 3) if v.fatal else v.score
+        ok = not v.fatal and score >= min_score and (bool(v.publish) or score >= 9)
+        report = f"score {score}/10; " + ("FATAL: " + "; ".join(v.fatal) + "; " if v.fatal else "") + \
+            ("; ".join(v.problems) if v.problems else "no problems found")
+        if score < 9 and v.missing_for_9:
             report += " | to reach 9: " + "; ".join(v.missing_for_9)
         return ok, report
     except Exception as e:  # noqa: BLE001
