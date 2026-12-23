@@ -163,6 +163,7 @@ def job(beats, speed=1 / 3):
             words = [[round(a + lead, 3), round(w1 + lead, 3)] for a, w1, _ in b.get("words", [])] if b.get("voice") == cid else []
             chars.append(dict(id=cid, x=round((c["x"] - cx) * K * SPREAD, 2), z=round(z, 2), turn=180 + c.get("turn", 0),
                               action=c.get("action") or ("nod" if c.get("nod") else ""), expr=c.get("expr", "neutral"), hold=("" if SOE_DAY else HOLD_ALIAS.get(c.get("hold", ""), c.get("hold", ""))), words=words))   # SOE takes 3-5: held props floated at the belly
+        seen_before = set(seen)
         _film_shot(b, cam, chars, run, dialog, first=b["scene"] not in seen)
         seen.add(b["scene"])
         if len(chars) == 2 and abs(chars[0]["z"] - chars[1]["z"]) < 2.5 and b["scene"] != "shop":
@@ -176,6 +177,12 @@ def job(beats, speed=1 / 3):
             other["z"] = round(min(other["z"], spk["z"]) - 2.0, 2)
             if other["action"] in ("cheer", "jump", "dance"):   # take 17: both "crouched oddly" in the handoff two-shot
                 other["action"] = ""
+        if SOE_DAY and len(chars) == 2 and b["scene"] in seen_before and b["t"][0] >= 0.5:
+            # take 202612231041: two-shots overlapped (an arm through a neighbour) or crowded the frame edge. SOE reels
+            # cut between singles, so after the first look at a place a two-shot becomes a single on the speaker.
+            keep = next((c for c in chars if c["words"]), None) or next((c for c in chars if c["id"] == "barry"), chars[0])
+            chars[:] = [keep]
+            keep["x"], keep["z"] = 0.0, (keep["z"] if b["scene"] == "shop" and keep["id"] == "barry" else 0.0)
         _min_gap(chars)
         if chars:   # centre the group under the captions
             mx = sum(c["x"] for c in chars) / len(chars)

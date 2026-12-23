@@ -419,6 +419,7 @@ def main() -> int:
     pick = int(os.environ.get("STORY_PICK") or 0)   # dry-run samples only: try a later queued part first
     if pick and os.environ.get("SKIT_STAGE") == "prep" and pick < len(state.get("queue", [])):
         state["queue"].insert(0, state["queue"].pop(pick))
+        save_state(state)   # take 202612231041: the finish run reads the saved queue, so unsaved it titled the wrong part
     while tries < attempts:
         tries += 1
         if not state["queue"]:
