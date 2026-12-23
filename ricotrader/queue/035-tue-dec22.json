@@ -1,0 +1,296 @@
+{
+ "layout": "stream",
+ "voice": "en-US-AvaNeural",
+ "date": "2026-12-22",
+ "date_label": "TUE DEC 22, 2026",
+ "style": "quiet",
+ "opening": "question",
+ "title": "Guess which trade stung (-$1.46)",
+ "description": "Tuesday Dec 22: two trades by my bot, both outside regular hours. A TQQQ share held overnight (in $54.00, out $52.52) lost $1.48, and an after-hours TQQQ trade (in $52.30, out $52.32) made back $0.02. 2 trades, -$1.46 total. Every fill and number is a real trade from my Desk Trader account. AI host presenting my real trades. Not financial advice.",
+ "tags": [
+  "day trading",
+  "trading bot",
+  "QQQ",
+  "TQQQ",
+  "small account",
+  "red day"
+ ],
+ "screen": {
+  "big": true,
+  "tag": "",
+  "title": "Desk Trader XPRO",
+  "pages": {
+   "xpro": "ricotrader/screens/xpro-2026-12-22.png"
+  },
+  "url": "trading.sichi.me/app/xpro",
+  "fit_height": [
+   "xpro"
+  ],
+  "overlays": {
+   "xpro": {
+    "list": {
+     "box": [
+      2,
+      722,
+      458,
+      900
+     ],
+     "bg": [
+      13,
+      17,
+      25
+     ]
+    },
+    "live": {
+     "time": [
+      6.5,
+      470,
+      139.23076923076923
+     ],
+     "price": [
+      673.75,
+      240,
+      661.25,
+      845
+     ],
+     "plot": [
+      470,
+      240,
+      1375,
+      845
+     ],
+     "axis": [
+      1382,
+      1446
+     ],
+     "step": 2.5,
+     "grid": [
+      672.5,
+      670.0,
+      667.5,
+      665.0,
+      662.5
+     ],
+     "bg": [
+      17,
+      22,
+      31
+     ]
+    }
+   }
+  },
+  "live_start": [
+   12.84,
+   668.03
+  ],
+  "blur": {},
+  "no_pointer": true,
+  "still": true,
+  "scr_h": 640,
+  "cards_below": true
+ },
+ "toasts": false,
+ "scenes": [
+  {
+   "say": "Two trades today. Guess which one stung?",
+   "clip": "ricotrader/clips/say-2026-12-22-0.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     668.03
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 412.3,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT -$1.48",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 40
+     },
+     {
+      "x": 1361.1,
+      "y": 461.7,
+      "side": "sell",
+      "label": "TQQQ AFTER HOURS +$0.02",
+      "at": 0.0,
+      "below": false,
+      "left": true,
+      "stem": 50
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "TUE DEC 22 \u00b7 2 TRADES",
+    "dots": [
+     "l",
+     "w"
+    ]
+   },
+   "pop": {
+    "text": "2 TRADES",
+    "sub": "",
+    "still": true
+   },
+   "note": "Tue Dec 22 \u00b7 my real trades",
+   "clip_from": 3.0
+  },
+  {
+   "quiet": true,
+   "clip": "ricotrader/clips/say-2026-12-01-9.mp4",
+   "dur": 2.0,
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     668.03
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 412.3,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT -$1.48",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 40
+     },
+     {
+      "x": 1361.1,
+      "y": 461.7,
+      "side": "sell",
+      "label": "TQQQ AFTER HOURS +$0.02",
+      "at": 0.0,
+      "below": false,
+      "left": true,
+      "stem": 50
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "TQQQ \u00b7 1 share \u00b7 overnight",
+    "entry": 0,
+    "path": [
+     0,
+     -1.48
+    ],
+    "from_i": 1,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "CLOSED",
+    "side": "center",
+    "cents": true
+   },
+   "pop": {
+    "text": "-$1.48",
+    "sub": "TQQQ overnight \u00b7 in $54.00 \u00b7 out $52.52",
+    "color": "red",
+    "still": true
+   },
+   "note": "12:55 AM \u00b7 overnight",
+   "clip_from": 2.0
+  },
+  {
+   "say": "Down a dollar forty-eight, then back two cents.",
+   "clip": "ricotrader/clips/say-2026-12-22-1.mp4",
+   "mood": "calm",
+   "screen": {
+    "page": "xpro",
+    "focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "from_focus": [
+     528,
+     400,
+     1386,
+     904
+    ],
+    "now": [
+     12.84,
+     668.03
+    ],
+    "fills": [
+     {
+      "x": 483.9,
+      "y": 412.3,
+      "side": "sell",
+      "label": "TQQQ OVERNIGHT -$1.48",
+      "at": 0.0,
+      "below": false,
+      "right": true,
+      "stem": 40
+     },
+     {
+      "x": 1361.1,
+      "y": 461.7,
+      "side": "sell",
+      "label": "TQQQ AFTER HOURS +$0.02",
+      "at": 0.0,
+      "below": false,
+      "left": true,
+      "stem": 50
+     }
+    ],
+    "rows": []
+   },
+   "pnl": {
+    "label": "TUE DEC 22 \u00b7 ALL TRADES",
+    "entry": 0,
+    "path": [
+     0,
+     -1.48,
+     -1.46
+    ],
+    "from_i": 2,
+    "t0": 0.0,
+    "t1": 0.05,
+    "tag": "DAY P&L",
+    "side": "center",
+    "cents": true
+   },
+   "pop": {
+    "text": "-$1.46",
+    "sub": "-$1.48 overnight \u00b7 +$0.02 after hours",
+    "color": "red",
+    "still": true
+   },
+   "note": "Tue Dec 22 \u00b7 final",
+   "clip_from": 2.7
+  }
+ ]
+}
