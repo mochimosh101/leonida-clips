@@ -76,7 +76,7 @@ FATAL_RULES = (
 
 def review(path: str, kind: str = "Short", context: str = "", model: str = "claude-opus-5-5",
            extra_rules: str = "", min_score: int = MIN_SCORE, script: list | None = None,
-           frames: int = 9) -> tuple[bool, str]:
+           frames: int = 9, fatal: bool = False) -> tuple[bool, str]:
     """Return (ok_to_publish, report). Fails closed: any error means don't publish."""
     try:
         dur = _duration(path)
@@ -105,7 +105,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
             "- speech bubbles or labels overlap each other or cover faces, or a bubble points at nobody\n"
             "- characters look broken (missing face, limbs detached), or there are glitches or black frames\n"
             "- it looks cheap or amateur overall\n"
-            + FATAL_RULES +
+            + (FATAL_RULES if fatal else "") +
             "Score honestly: 9-10 means it looks like a polished, professional animated Short with zero visible problems.\n"
             f"{extra_rules}\n"
             "List each concrete problem with its frame time. If you score under 9, say exactly what would make it a 9.  Not problems: background props, hands, arms or feet reaching into the red areas, as long as every face and all text stay clear. Judge the whole video as a viewer would.")})

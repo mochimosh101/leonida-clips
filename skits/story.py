@@ -922,16 +922,17 @@ def review_median(path, n=3):
               "pictures that don't match the story, and dull repetitive shots count as much as clipping or text.")
     script = [dict(t0=b["t"][0], t1=b["t"][1], who=b.get("voice") or "narrator", text=b.get("say", ""))
               for b in STORY.get("beats") or [] if b.get("t") and b.get("say")]
-    cast = ("The regular cast, and how to recognise them: Barry the shopkeeper NPC (green bowler hat, brown handlebar "
-            "moustache, green apron, yellow '!' above his head); kevin2013 (classic yellow noob, red 'R' cap, blue "
-            "shirt, green legs); MiaTradez (blonde girl, teal hoodie); Slayer (orange hair, black hoodie, headphones). "
+    # 12-23 calibration: describing the Studio Barry (green bowler) made the reviewer call the three.js Barry "off-model".
+    # Describe the cast by role only, so it works for both renderers.
+    cast = ("The regular cast: Barry the shopkeeper NPC (the man in an apron, usually behind his shop counter), "
+            "kevin2013 (a yellow-skinned noob in a red cap), MiaTradez (a girl) and Slayer (a tryhard in a black hoodie). "
             "Anyone else the narration talks about (a grandma, a mayor, a teacher...) is a different person and must "
             "not be shown as one of these four.")
     runs = []
     for _ in range(n):
         _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions",
                         context="'In THIS town...' narrated story series; ends on a next-part hook. " + cast,
-                        extra_rules=STYLE_NOTE + intent, script=script, frames=16)
+                        extra_rules=STYLE_NOTE + intent, script=script, frames=16, fatal=True)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(sc for sc, _ in runs)

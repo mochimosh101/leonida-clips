@@ -24,7 +24,7 @@ from skits import story  # noqa: E402
 from skits.main import STYLE_NOTE  # noqa: E402
 
 TMP = tempfile.mkdtemp()
-TAKES = {"studio take 8": "202612231120", "studio take 7": "202612231041", "studio take 4": "202612230843"}
+TAKES = {"studio take 8": "202612231120"}
 SOE = ["tiktok-7719774596118924557", "tiktok-7720378973624077581", "tiktok-7721241123250801933"]
 
 
@@ -37,7 +37,7 @@ def runs(path, context, script, extra):
     rs = []
     for _ in range(3):
         _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions", context=context,
-                        extra_rules=STYLE_NOTE + extra, script=script, frames=16)
+                        extra_rules=STYLE_NOTE + extra, script=script, frames=16, fatal=True)
         m = re.search(r"score (\d+)/10", r)
         rs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(s for s, _ in rs)
@@ -79,10 +79,9 @@ def soe(ref):
 
 
 def main():
-    cast = ("The regular cast: Barry the shopkeeper NPC (green bowler hat, brown handlebar moustache, green apron, "
-            "yellow '!' above his head); kevin2013 (classic yellow noob, red 'R' cap); MiaTradez (blonde girl, teal "
-            "hoodie); Slayer (orange hair, black hoodie, headphones). Anyone else the narration talks about is a "
-            "different person and must not be shown as one of these four.")
+    cast = ("The regular cast: Barry the shopkeeper NPC (the man in an apron, usually behind his shop counter), "
+            "kevin2013 (a yellow-skinned noob in a red cap), MiaTradez (a girl) and Slayer (a tryhard in a black hoodie). "
+            "Anyone else the narration talks about is a different person and must not be shown as one of these four.")
     extra = ("\nJudge it the way a viewer would: broken characters, pictures that don't match the story, and dull "
              "repetitive shots count as much as clipping or text.")
     results = []
@@ -92,12 +91,13 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"{label}: skipped ({e})"); continue
         results.append((label, *runs(mp4, "'In THIS town...' story series. " + cast, script, extra)))
-    passed = os.path.join(TMP, "current-style.mp4")
-    try:
-        open(passed, "wb").write(git("show", "origin/previews/story-v2:previews/story-202612152150-0-p1.mp4", raw=True))
-        results.append(("current style (passed 8 on 12-15)", *runs(passed, "'In THIS town...' story series. " + cast, None, extra)))
-    except Exception as e:  # noqa: BLE001
-        print(f"current style: skipped ({e})")
+    for name in ("story-202612152150-0-p1.mp4", "story-202612152150-0-p1-gw.mp4"):
+        passed = os.path.join(TMP, name)
+        try:
+            open(passed, "wb").write(git("show", f"origin/previews/story-v2:previews/{name}", raw=True))
+            results.append((f"current style {name}", *runs(passed, "'In THIS town...' story series. " + cast, None, extra)))
+        except Exception as e:  # noqa: BLE001
+            print(f"current style {name}: skipped ({e})")
     for ref in SOE:
         mp4, meta = soe(ref)
         ctx = (f"A popular 'In this town' Roblox story reel ({meta.get('views')} views), shown at 2 frames a second. "
