@@ -4,7 +4,7 @@
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 Players.CharacterAutoLoads = false
-local url = workspace:GetAttribute("StudioJobUrl") or "http://127.0.0.1:8766/studio/job.json"
+local url = workspace:GetAttribute("StudioJobUrl") or "http://localhost:8766/studio/job.json"   -- 2026-12-23: newer Studio refuses 127.0.0.1
 local ok, body = pcall(function() return HttpService:GetAsync(url, true) end)
 local v = Instance.new("StringValue"); v.Name = "StudioJob"
 v.Value = ok and body or ""
