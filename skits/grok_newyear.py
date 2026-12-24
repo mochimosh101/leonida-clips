@@ -23,20 +23,33 @@ TITLE = "Barry, don't touch that string! NEW YEAR GIVEAWAY 🎆 #roblox #shorts"
 # clip, who, words, from, to, zoom, x, y, caption height, extra hold, what is drawn on top
 LINES = [
     (1, "kevin", "Barry, what does this string do?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
-    (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 1.45, .45, .42, 350, 0, ""),
-    (1, "kevin", "Too late!", 3.7, 6.0, 1.0, .5, .45, 1300, .8, "launch"),
-    (2, "barry", "While I'm up here. New Year giveaway!", .2, 2.7, 1.0, .5, .45, 1290, .3, "title"),
-    (2, "barry", "Comment on three different videos of mine.", 2.6, 4.2, 1.0, .5, .45, 1290, .1, "step0"),
-    (2, "barry", "You could win a Roblox gift card.", 4.0, 5.9, 1.0, .5, .45, 1290, .2, "step1"),
-    (3, "mia", "Do likes count?", .2, 1.6, 1.5, .75, .58, 480, .05, ""),
-    (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.55, .5, .52, 330, .1, ""),
-    (3, "kevin", "When does it end?", .8, 2.0, 1.5, .25, .58, 480, .05, ""),
-    (2, "barry", "January first. Somebody fetch a ladder!", 3.0, 5.9, 1.0, .5, .45, 1290, .1, "step2"),
-    (3, "mia", "He's coming down!", 1.1, 3.6, 1.0, .5, .45, 480, .35, "crash"),
-    (3, "barry", "I said ladder, Kevin.", 3.9, 5.9, 1.25, .5, .66, 480, .9, ""),
+    (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 2.1, .44, .36, 420, 0, ""),
+    (1, "kevin", "Too late!", 3.7, 6.0, 1.25, .6, .55, 330, .8, "launch"),
+    (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
+    (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.15, .5, .5, 0, .5, "title"),
+    (3, "barry", "Comment on three different videos of mine.", .0, 1.2, 1.0, .5, .45, 640, .1, "step0"),
+    (2, "barry", "You could win a Roblox gift card.", 3.6, 5.9, 1.55, .5, .52, 1290, .25, "prize"),
+    (3, "mia", "Do likes count?", 1.0, 1.9, 1.15, .6, .55, 480, .1, ""),
+    (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.0, .5, .45, 1290, .1, ""),
+    (3, "kevin", "When does it end?", .1, 1.4, 1.0, .5, .45, 800, .5, "step2"),
+    (2, "barry", "January first. Somebody fetch a ladder!", 3.4, 5.9, 1.2, .5, .5, 1290, .1, ""),
+    (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
+    (3, "mia", "Happy New Year!", 3.02, 4.4, 1.0, .5, .45, 480, .3, "crash"),
+    (3, "barry", "I said ladder.", 4.2, 5.9, 1.0, .5, .5, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
         ("FREE, AGES 13+", "full rules in the description")]
+
+
+def darker_legs(im: Image.Image) -> Image.Image:
+    """The legs in the snow came out a brighter green than the trousers he wears everywhere else."""
+    a = np.asarray(im).copy()
+    box = a[700:1500, 330:760]
+    r, gr, b = (box[..., k].astype(np.int16) for k in range(3))
+    m = Image.fromarray(((gr > r * 1.7) & (gr > b * 1.6) & (gr > 45)).astype(np.uint8) * 255).filter(v.ImageFilter.GaussianBlur(2))
+    k = (np.asarray(m).astype(np.float32) / 255)[..., None]
+    a[700:1500, 330:760] = box * (1 - k) + box * np.array([.75, .62, .8], np.float32) * k
+    return Image.fromarray(a)
 
 
 def build(clips: str, out: str) -> list[dict]:
@@ -44,7 +57,7 @@ def build(clips: str, out: str) -> list[dict]:
     silent, snd, voices, script, starts, count = f"{work}/v.mp4", v.Sound(), [], [], [], 0
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-    fr = {n: v.frames_of(clips, n) for n in (1, 2, 3)}
+    fr = {n: v.frames_of(clips, n) for n in (1, 2, 3, 4)}
     big = [v.text_card("NEW YEAR", 150, (255, 255, 255), 800), v.text_card("GIVEAWAY!", 150, (255, 214, 64), 800)]
     prize = v.gift_card()
     last = 0
@@ -58,12 +71,12 @@ def build(clips: str, out: str) -> list[dict]:
             g.caption(text, f"{work}/{k}-{j}.png", g.VOICES[who]["colour"])
             caps.append((p, q, Image.open(f"{work}/{k}-{j}.png").copy()))
         for p, q, text in g.clauses(words, ws, dur):
-            script.append(dict(t0=t0 + p + .25, t1=t0 + q - .2, text=text, who=who))
+            script.append(dict(t0=t0 + p + .3, t1=t0 + q - .31, text=text, who=who))
         if n != last:
             starts.append(t0)
         last = n
         if extra == "title":
-            snd.fanfare(t0 + end * .5)
+            snd.fanfare(t0)
         if extra.startswith("step"):
             snd.pop(t0 + .05, .45)
         if extra in ("launch", "crash"):                     # rocket whoosh, or the thud into the snow
@@ -72,29 +85,26 @@ def build(clips: str, out: str) -> list[dict]:
             if extra == "launch":
                 snd.add(t0 + .15, hiss * np.minimum(1, m / .15) * np.exp(-m * 1.7) * 1.5)
             else:
-                hit = t0 + dur * .62
+                hit = t0
                 snd.add(hit, (hiss * 1.6 + np.sin(2 * np.pi * (45 + 70 * np.exp(-m * 20)) * m) * .7) * np.exp(-m * 9))
         card = v.steps_card(ROWS, int(extra[-1])) if extra.startswith("step") else None
         for i in range(round(dur * FPS)):
             t = i / FPS
-            at, flash = a + (b - a) * min(1, t / dur), 0.0
-            if extra == "crash":                              # the fall itself is too quick to show: cut from the sky to the thud
-                p = t / dur
-                at = 1.1 + 1.0 * p / .62 if p < .62 else 3.02 + 1.0 * (p - .62) / .38
-                flash = max(0.0, 1 - (p - .62) * dur / .12) if p >= .62 else 0.0
+            at = a + (b - a) * min(1, t / dur)
+            flash = max(0.0, 1 - t / .12) if extra == "crash" else 0.0
             im = v.shot(fr[n], at, z * (1 + .03 * t / dur), x, y)
+            if n == 3 and at > 3:
+                im = darker_legs(im)
             if flash:
                 im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), .8 * flash)
-            if extra == "title" and t > end * .5:
-                p = t - end * .5
-                v.paste(im, big[0], W / 2, 330, v.back(p / .2))
-                if p > .15:
-                    v.paste(im, big[1], W / 2, 500, v.back((p - .15) / .2))
+            if extra == "title":
+                v.paste(im, big[0], W / 2, 330, v.back(t / .2))
+                v.paste(im, big[1], W / 2, 500, v.back(t / .2))
             if card:
                 v.paste(im, card, W / 2, 485)
-            if extra == "step1" and t > .3:
-                v.paste(im, prize, 805, 800, v.back((t - .3) / .2) * .68)
-            for p, q, pic in caps:
+            if extra == "prize" and t > .3:
+                v.paste(im, prize, W / 2, 430, v.back((t - .3) / .2))
+            for p, q, pic in caps if cy else ():
                 if p <= t < q:
                     v.paste(im, pic, W / 2, cy, 1 + .12 * max(0, 1 - (t - p) / .1))
             enc.stdin.write(im.convert("RGB").tobytes())
@@ -124,7 +134,7 @@ def build(clips: str, out: str) -> list[dict]:
 CONTEXT = ("New Year giveaway announcement as a comedy sketch in the look of a real Roblox game: classic blocky avatars with flat printed faces "
            "that never move, also when they speak. Green captions are Barry (green bowler, brown moustache, green apron), yellow is Kevin (pink "
            "lampshade hat), pink is Mia (purple hair). Kevin launches Barry on a giant firework, Barry explains the giveaway hanging from a "
-           "cloud while the others shout up from the street, then he falls head first into a pile of snow. A line may play over the person "
+           "cloud while the others shout up from the street, then he falls head first into a pile of snow. The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
            "being spoken to. Check that the entry steps are easy to read.")
 
 

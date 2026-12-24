@@ -253,7 +253,7 @@ def build(clips: str, out: str) -> list[dict]:
             g.caption(text, f"{work}/{k}-{j}.png", g.VOICES[who]["colour"])
             caps.append((t + a, t + b, Image.open(f"{work}/{k}-{j}.png").copy()))
         for a, b, text in g.clauses(words, ws, max(dur or 0, end + .12)):
-            script.append(dict(t0=t + a + .25, t1=t + b - .2, text=text, who=who))
+            script.append(dict(t0=t + a + .3, t1=t + b - .31, text=text, who=who))
         return caps, end
 
     def captions(im: Image.Image, caps: list, t: float, y: int) -> None:
