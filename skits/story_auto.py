@@ -369,7 +369,8 @@ def _no_lonely_runs(src: list[dict]) -> list[dict]:
         if run >= limit and chars and chars[0] != "barry":
             two = place + "_two"
             mate = next((c for j, c in reversed(recent) if c != chars[0] and i - j <= 4), None)
-            if two in SETUPS and place != "bedroom" and mate:
+            moving = (b.get("actions") or [b.get("action", "")])[0] in ("walk_in", "walk_out", "run", "sneak", "strut", "carry", "zombie")
+            if two in SETUPS and place != "bedroom" and mate and not moving:   # a walker ran into the mate (sample 6)
                 last_other = mate
                 b["setup"] = two
                 b["chars"] = chars + [last_other]

@@ -335,7 +335,7 @@ def states(beats, total):
         talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
-            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 4.6:   # 3.4 let an arm intrude at the edge (12-15)
+            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 5.8:   # 3.4, then 4.6 let an arm intrude at the edge (12-15, 12-24)
                 continue          # a close-up holds only its character: no stray arm at the frame edge
             action = c.get("action", "")
             at = u - c.get("act_at", 0.0)
@@ -362,8 +362,11 @@ def states(beats, total):
             if spk and spk != cid and spk in s["cast"]:
                 side = 1.0 if s["cast"][spk]["x"] > c["x"] else -1.0
             et = u - c.get("from_t", 0.0) if "expr0" in c else u
+            # hands-to-face moves put the prop through the face or tangled both arms around it (sample 6, 12-24):
+            # the prop is pocketed for those moves
+            hold = "" if action in ("facepalm", "cry", "think", "scared", "hide") and at >= 0 else c.get("hold", "")
             jp = anim.joints(t, hash(cid) % 7, word_idx=widx, word_age=wage, talking=me_talk, expr=expr,
-                             action=action, action_t=at, hold=c.get("hold", ""), listen_side=side, expr_t=et)
+                             action=action, action_t=at, hold=hold, listen_side=side, expr_t=et)
             key = (cid, s["t"][0])
             prev = sm.get(key)
             if prev and action not in anim.BIG_ACTIONS:
@@ -372,7 +375,7 @@ def states(beats, total):
             sm[key] = jp
             p["head_tilt"] = jp["head_tilt"]
             cl = anim.clip_for(t, sum(map(ord, cid)) % 7, action=action, action_t=at, talking=s.get("voice") == cid,
-                               expr=expr, expr_t=et, hold=c.get("hold", "")) if AVATARS == "v2" else None
+                               expr=expr, expr_t=et, hold=hold) if AVATARS == "v2" else None
             if cl:
                 if action in ("fall", "spin", "dance", "jump"):
                     p["dy"], p["rot"], p["squash"] = (p["dy"] if action == "jump" else 0.0), 0.0, 1.0
@@ -389,7 +392,7 @@ def states(beats, total):
             chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
                               dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
-                              blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=c.get("hold", ""),
+                              blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
             if lie:
@@ -710,7 +713,8 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
             d.line([(x, y), (x - 8, y + 46)], fill=(190, 210, 255, 120), width=3)
     elif fx == "smoke":
         for i in range(10):
-            r = 90 + 60 * u + i * 8; x = cx + rng.uniform(-300, 300); y = 1200 - 120 * u - rng.uniform(0, 300)
+            # puffs along the floor at the sides: a big haze in the middle read as a render glitch (sample 6, 26.9 s)
+            r = 50 + 40 * u + i * 5; x = (rng.uniform(40, 300) if i % 2 else rng.uniform(780, 1040)); y = 1560 - 90 * u - rng.uniform(0, 160)
             d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 205, int(90 * max(0, 1 - u / 3))))
         L = L.filter(ImageFilter.GaussianBlur(18))
     elif fx == "ice":
@@ -912,8 +916,8 @@ def overlay(frame, t, beats, draw):
         lx = draw.SAFE_CX       # sample 3 (12-24): a centred name in a two-shot read as the other character's
         fi = int(round(t * FPS))
         an = ANCHORS[fi] if 0 <= fi < len(ANCHORS) and ANCHORS[fi] else {}
-        if an and s["voice"] not in an:          # speaking off screen: no name over nobody (sample 5, 40.3 s)
-            lx = None
+        if an and (s["voice"] not in an or not 80 < an[s["voice"]]["x"] < 1000):   # speaking off screen: no name
+            lx = None                                                                 # over nobody (samples 5-6)
         elif len(an) > 1:                        # lean toward the speaker but stay with the caption line (sample 5)
             lx = draw.SAFE_CX + max(-170, min(170, an[s["voice"]]["x"] - draw.SAFE_CX))
         if lx is not None:
