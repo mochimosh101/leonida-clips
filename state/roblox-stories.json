@@ -1,1412 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612232129-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, your key unlocks your superpower 🔑",
-   "description": "Every kid's key clicks open a door to their power. Kevin's tiny key has never clicked once, and tonight it melts forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "underdog",
-    "superpower",
-    "key",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, your key unlocks your superpower.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman opened a mailbox. Now he's lightspeed.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "speedlines",
-     "sign": "MAIN STREET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma unlocked her oven. Now she sneezes fire.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro's locker made him lift a bus.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "push",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The baker's key turns every cake into gold.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "$1,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor's key opened the sky.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "townie2",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "jump",
-      "wave"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But every key must click by Festival midnight.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      "",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "FESTIVAL TONIGHT",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "If it doesn't, it melts. Powerless forever.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "townie7"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then there's me. Kevin. Smallest key in town.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Six years. Every door. Not one click.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'm the only kid who still walks to school.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "run"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's golden key gave him thunder fists.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "classroom_crowd",
-     "chars": [
-      "slayer",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "punch",
-      "knockback",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "lightning",
-     "sign": "SCHOOL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nice key, Kevin. Does it open a lunchbox?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It opens something huge. I just haven't found it.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "dance"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Festival's at midnight, Kevin. Tick tock.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran to try every door in town.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ah, Kevin. My door again, is it?",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "CLICK!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nothing. I fell straight into his broom cupboard.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The castle has a door nobody's ever opened, you know.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "CLICK!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma's fridge dropped a giant cake on my head.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "fall",
-      "facepalm"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Midnight. Every kid lined up at the castle.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "walk_in",
-      "walk_in"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "MIDNIGHT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "CLICK!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "point"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The castle alarm screamed. Everyone laughed.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "dance",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "alarm",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then my key turned red hot. It was melting.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But the giant castle door slammed. Slayer was inside.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "scared",
-      "point"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "Kevin! It's freezing in here!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "cry"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612232129-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, your key unlocks your superpower 🔑 (Part 2)",
-   "description": "Slayer is trapped behind a door no key can open. Kevin's tiny key has one turn left before it melts.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "underdog",
-    "superpower",
-    "key",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "My key had minutes left. Slayer had less.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "check_time"
-     ],
-     "holds": [
-      "key",
-      "clock"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Inside, the whole castle was freezing solid.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "scared",
-      "cry"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! There's a little kid in here with me!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer threw his thunder fist at the door.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It bounced back. He flew across the room.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "knockback",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Outside, the gym bro pushed. Not one inch.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie7",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "push",
-      "scared",
-      "think"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mia had every kid jam their big keys in.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "mia",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "run",
-      "run"
-     ],
-     "holds": [
-      "",
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Snap. Snap. Snap. Every golden key broke.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "0",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Barry! You said there's a door nobody opened!",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "walk_in"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I did. Look lower, lad. Much lower.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Under the giant lock hid a keyhole tiny as a pea.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin held up his tiny, useless key.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin, wait. A key only turns once.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "shake",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Use it here, and you never get your power.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked at his melting key. His hand shook.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "cry"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Don't, Kevin. Not for me. I called you useless.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "sit",
-      "cry"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "You did. Now get the kid ready.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "CLICK!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "point"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The key turned. And every door in town flew open.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie4",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "jump",
-      "cheer",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "Lockers. Ovens. Mailboxes. The sky.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "townie8",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "spin",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer and the kid tumbled out in a pile.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie2",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "slide",
-      "fall",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Smallest key in town. Only one that fits every lock.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "bow"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three days later, I open doors for a living.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "3 DAYS LATER",
-     "count": "$1,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, my locker's stuck again. Please.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Say it.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fine. CLICK!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every door, lad. Except my cellar. Never that one.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -81747,6 +80340,1414 @@
     }
    ],
    "qa": "median score 7/10 over [7, 7, 7]\nscore 7/10; 8.1s: the stall sign on the right is cut off by the frame edge and only reads 'TR...', so it looks like accidental cropped text (background prop, minor).; 24.4s: the chalkboard text '1 + 1 = ?' is cropped at the top edge of the frame.; 32.6s: the 'SLAYER' speaker label sits directly on Slayer's neck and chest, and the 'NOBODY'S' caption covers the middle of all three characters, so the group shot feels crowded.; 40.7s: the camera is framed too tight on Kevin. His left arm is cut off at the frame edge, his feet are cropped at the bottom, and the framed picture he holds looks pasted onto his side.; 57.0s: the wand passes straight through Kevin's fist and the gem tip floats apart from the stick, a visible clipping glitch.; 64.6s: Kevin's hat pushes into the top UI zone and both hands are cropped at the sides; the framing feels slightly off-centre and too close. | to reach 9: Pull the camera back at 40.7s and 64.6s so Kevin's whole body, arms and the hat clearance fit in the safe area.; Fix the wand hold at 57.0s so the stick sits in the grip and the gem is attached to the tip.; At 32.6s, place the speaker label and caption below the characters' torsos or tighten the group so the faces and bodies read cleanly.; Reframe 8.1s so the stall sign is either fully readable or fully out of frame, instead of reading 'TR'.; At 24.4s, keep the full '1 + 1 = ?' chalkboard in frame or frame it out entirely.\nscore 7/10; 32.6s: the 'SLAYER' speaker l"
+  },
+  {
+   "story": "202612232129-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, your key unlocks your superpower 🔑",
+   "description": "Every kid's key clicks open a door to their power. Kevin's tiny key has never clicked once, and tonight it melts forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "underdog",
+    "superpower",
+    "key",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, your key unlocks your superpower.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman opened a mailbox. Now he's lightspeed.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "speedlines",
+     "sign": "MAIN STREET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma unlocked her oven. Now she sneezes fire.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro's locker made him lift a bus.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "push",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The baker's key turns every cake into gold.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor's key opened the sky.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But every key must click by Festival midnight.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "FESTIVAL TONIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "If it doesn't, it melts. Powerless forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then there's me. Kevin. Smallest key in town.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Six years. Every door. Not one click.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm the only kid who still walks to school.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "run"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's golden key gave him thunder fists.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "classroom_crowd",
+     "chars": [
+      "slayer",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "SCHOOL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nice key, Kevin. Does it open a lunchbox?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It opens something huge. I just haven't found it.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Festival's at midnight, Kevin. Tick tock.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran to try every door in town.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ah, Kevin. My door again, is it?",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "CLICK!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing. I fell straight into his broom cupboard.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The castle has a door nobody's ever opened, you know.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "CLICK!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma's fridge dropped a giant cake on my head.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "fall",
+      "facepalm"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Midnight. Every kid lined up at the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in",
+      "walk_in"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "CLICK!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "point"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The castle alarm screamed. Everyone laughed.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "dance",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then my key turned red hot. It was melting.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But the giant castle door slammed. Slayer was inside.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Kevin! It's freezing in here!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 5, 3]\nscore 3/10; FATAL: 27.3s: Kevin and the pink-hoodie kid's bodies seem to pass through each other while walking.; 63.6s: The narration says 'SLAMMED', but no slam is shown; Kevin just stands still.; 27.3s: Kevin and the pink-hoodie kid are bunched into one shape. The pink kid's torso and blue leg seem to run into Kevin's body, so the two figures look like they pass through each other.; 18.2s: The blond kid's arm folds across his chest to hold the key at an awkward angle. A figure with black legs sits directly behind him and seems to come out from under his purple arm, so the bodies look intersected. The two blue-haired heads behind his head also crowd the frame.; 22.7s: The key hangs beside Kevin with no clear hand holding it, and a half-visible orange figure is cut off at the left edge.; 45.4s: The single caption 'I' sits in an empty spot between Barry and Kevin, and Barry's raised hand is a blank white block.; 54.5s: Kevin's outstretched arm runs into Mia's hand and bag area, and the 'LINED' caption covers Kevin's body.; 22.7s, 31.8s, 36.3s, 63.6s, 67.5s: Many shots are one character standing still and facing the camera in the centre, which feels repetitive.; 63.6s: The narration says 'SLAMMED' (a door slamming), but the frame only shows Kevin standing with his arms up. No slam is shown. | to reach 9: Re-block the 27.3s walking shot so Kevin and the pink kid have clear space between them and no bodies overlap.; At 18.2s, separate the blond ki"
+  },
+  {
+   "story": "202612232129-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, your key unlocks your superpower 🔑 (Part 2)",
+   "description": "Slayer is trapped behind a door no key can open. Kevin's tiny key has one turn left before it melts.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "underdog",
+    "superpower",
+    "key",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My key had minutes left. Slayer had less.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "check_time"
+     ],
+     "holds": [
+      "key",
+      "clock"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Inside, the whole castle was freezing solid.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "scared",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! There's a little kid in here with me!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer threw his thunder fist at the door.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It bounced back. He flew across the room.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "knockback",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Outside, the gym bro pushed. Not one inch.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie7",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "push",
+      "scared",
+      "think"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mia had every kid jam their big keys in.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "mia",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "run",
+      "run"
+     ],
+     "holds": [
+      "",
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Snap. Snap. Snap. Every golden key broke.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "0",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Barry! You said there's a door nobody opened!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "walk_in"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I did. Look lower, lad. Much lower.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Under the giant lock hid a keyhole tiny as a pea.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin held up his tiny, useless key.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, wait. A key only turns once.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Use it here, and you never get your power.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at his melting key. His hand shook.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "cry"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Don't, Kevin. Not for me. I called you useless.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "sit",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "You did. Now get the kid ready.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "CLICK!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "point"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The key turned. And every door in town flew open.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie4",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "cheer",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Lockers. Ovens. Mailboxes. The sky.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "townie8",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "spin",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer and the kid tumbled out in a pile.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie2",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "slide",
+      "fall",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Smallest key in town. Only one that fits every lock.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "bow"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, I open doors for a living.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "3 DAYS LATER",
+     "count": "$1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, my locker's stuck again. Please.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Say it.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fine. CLICK!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every door, lad. Except my cellar. Never that one.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 5, 3]\nscore 3/10; FATAL: 27.3s: Kevin and the pink-hoodie kid's bodies seem to pass through each other while walking.; 63.6s: The narration says 'SLAMMED', but no slam is shown; Kevin just stands still.; 27.3s: Kevin and the pink-hoodie kid are bunched into one shape. The pink kid's torso and blue leg seem to run into Kevin's body, so the two figures look like they pass through each other.; 18.2s: The blond kid's arm folds across his chest to hold the key at an awkward angle. A figure with black legs sits directly behind him and seems to come out from under his purple arm, so the bodies look intersected. The two blue-haired heads behind his head also crowd the frame.; 22.7s: The key hangs beside Kevin with no clear hand holding it, and a half-visible orange figure is cut off at the left edge.; 45.4s: The single caption 'I' sits in an empty spot between Barry and Kevin, and Barry's raised hand is a blank white block.; 54.5s: Kevin's outstretched arm runs into Mia's hand and bag area, and the 'LINED' caption covers Kevin's body.; 22.7s, 31.8s, 36.3s, 63.6s, 67.5s: Many shots are one character standing still and facing the camera in the centre, which feels repetitive.; 63.6s: The narration says 'SLAMMED' (a door slamming), but the frame only shows Kevin standing with his arms up. No slam is shown. | to reach 9: Re-block the 27.3s walking shot so Kevin and the pink kid have clear space between them and no bodies overlap.; At 18.2s, separate the blond ki"
   }
  ],
  "posted": [
