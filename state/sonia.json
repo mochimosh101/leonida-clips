@@ -2,47 +2,6 @@
   "queue": [
     {
       "series": "Espacio",
-      "premise": "¿Y si saltaras con todas tus fuerzas en Marte?",
-      "on_screen_hook": "Salto en Marte",
-      "hook": "¿Qué tan alto saltarías en Marte?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Casi tres veces más alto que aquí",
-          "image_prompt": "Photo-real vertical image of an astronaut in a white spacesuit leaping high above red Martian rocky ground, dusty orange sky, visor reflective",
-          "mood": "shock"
-        },
-        {
-          "line": "Tu mochila pesada se sentiría liviana",
-          "image_prompt": "Photo-real vertical image of an astronaut carrying a large equipment backpack walking across a red Martian desert, reflective visor",
-          "mood": "listen"
-        },
-        {
-          "line": "Un clavado de básquet, sin esfuerzo",
-          "image_prompt": "Photo-real vertical image of a basketball hoop standing alone on a red Martian plain under a pale orange sky, a basketball floating mid-air",
-          "mood": "mindblown"
-        }
-      ],
-      "fact": "Dato real: en Marte pesarías aproximadamente un 38% de lo que pesas aquí.",
-      "fact_mood": "mindblown",
-      "ending": "Ahora vuelve a saltar... en Marte.",
-      "ending_style": "E3",
-      "title": "¿Qué tan alto saltarías en Marte?",
-      "description": "La gravedad de Marte es mucho menor que la de la Tierra. Sonia te muestra lo que podrías hacer allá.",
-      "tags": [
-        "marte",
-        "gravedad",
-        "espacio",
-        "saltar en marte",
-        "y si",
-        "astronomía",
-        "planetas",
-        "curiosidades"
-      ],
-      "outfit": "negro"
-    },
-    {
-      "series": "Espacio",
       "premise": "¿Y si viajaras a la velocidad de la luz?",
       "on_screen_hook": "¿A la velocidad de la luz?",
       "hook": "¿Viajar a la velocidad de la luz? Imagínalo.",
@@ -158,7 +117,8 @@
         "geografía",
         "planeta Tierra",
         "y si"
-      ]
+      ],
+      "outfit": "denim"
     },
     {
       "series": "Animales",
@@ -392,7 +352,8 @@
     "¿Y si los romanos hubieran tenido electricidad?",
     "¿Y si nunca se hubieran inventado los aviones?",
     "¿Y si tuviéramos el olfato de un perro?",
-    "¿Y si todos habláramos el mismo idioma?"
+    "¿Y si todos habláramos el mismo idioma?",
+    "¿Y si saltaras con todas tus fuerzas en Marte?"
   ],
   "posted": [
     {
@@ -1160,6 +1121,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-24T07:30:45Z"
+    },
+    {
+      "video_id": "-HCrNMLus5M",
+      "episode": 35,
+      "title": "¿Qué tan alto saltarías en Marte?",
+      "premise": "¿Y si saltaras con todas tus fuerzas en Marte?",
+      "series": "Espacio",
+      "hook_style": "H1",
+      "ending_style": "E3",
+      "outfit": "negro",
+      "layout": "split",
+      "duration": 19.4,
+      "moods": [
+        "hook",
+        "scene",
+        "host",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-24T20:44:40Z"
     }
   ],
   "skipped": [
