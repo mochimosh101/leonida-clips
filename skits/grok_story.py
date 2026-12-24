@@ -36,10 +36,10 @@ BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on
 MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 6      # Grok's weekly limit is shared by every story; past this the story is dropped
 
-STYLE = ("Same art style and lighting as this picture: a toy-like 3D video game world. Every person is built like the "
-         "shopkeeper in this picture: smooth rounded-cube head, box body, thick soft arms with the same simple rounded "
-         "mitten hands. Never a brick-toy minifigure: no claw hands, no studs, no cylinder heads. Clean plastic "
-         "materials, bright colours, vertical 9:16. No text, letters, numbers, signs or logos anywhere.")
+STYLE = ("Same art style and lighting as this picture: a toy-like 3D video game world. Every person has a smooth "
+         "rounded-cube head, a box body and thick soft arms; every hand is one solid smooth rounded block, closed like a "
+         "soft fist, the same width as the arm. Clean plastic materials, bright colours, vertical 9:16. "
+         "No text, letters, numbers, signs or logos anywhere.")   # naming claws or LEGO, even to forbid them, drew them
 QUIET = ("Nobody talks and every mouth stays closed. No music, no text. The camera holds still. The whole action is "
          "finished by second four.")
 
@@ -68,8 +68,11 @@ PICTURES. Each picture is an edit of one base picture: Barry standing outside hi
 - If a person returns in a later shot, set `same_as` to the first shot they were in, so the picture is edited from that
   one, and repeat their description.
 CLIPS. `clip` is one simple physical action with one clear cause and result that a viewer gets with no sound: something
-grows, falls, floats, bursts, tips over, slides away. Say exactly what moves, how, and what stays still. "Puffs up
-smoothly like a balloon" works; "gets bigger in jumps" makes copies. Never ask for talking, writing, hand gestures
+grows, falls, floats, bursts, tips over, slides away. Say exactly what moves, how, and what stays still. For something that
+  grows, name its shape, material and final size, and say it "grows larger in one smooth motion and keeps exactly the
+  same shape and colour, always one single object". Never compare it to a balloon (a real balloon appears, or the wrong
+  thing inflates) and never say it grows in jumps (copies appear). Say where it lands: in clear space in front of or
+  beside the person, never behind them. Only one thing grows, so say the people stay exactly the same size. Never ask for talking, writing, hand gestures
 with fingers, complicated handling of objects, crowds acting separately or a scene change.
 - `must_show` is the one thing a viewer has to see for the line to make sense."""
 
