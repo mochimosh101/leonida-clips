@@ -423,7 +423,7 @@ def build(clips: str, out: str) -> list[dict]:
     return script
 
 
-def check(path: str, script: list[dict]) -> float:
+def check(path: str, script: list[dict], about: str = "") -> float:
     import re
     import statistics
     from autoclip.visual_qa import review
@@ -436,7 +436,7 @@ def check(path: str, script: list[dict]) -> float:
            "the email address are easy to read.")
     runs = []
     for _ in range(3):
-        _, r = review(path, kind="Roblox-style 3D giveaway Short with captions", context=ctx, script=script, frames=28, fatal=True)
+        _, r = review(path, kind="Roblox-style 3D giveaway Short with captions", context=about or ctx, script=script, frames=28, fatal=True)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(s for s, _ in runs)
