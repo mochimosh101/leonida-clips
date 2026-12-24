@@ -38,7 +38,7 @@ def _active(g: dict) -> dict | None:
     if g.get("enabled") is False:
         return None
     o = g.get("outro") or {}
-    if not o.get("line") or not g.get("start") or not g.get("end"):
+    if not (o.get("line") or o.get("file")) or not g.get("start") or not g.get("end"):
         return None
     now = dt.datetime.now(dt.timezone.utc)
     start = _ts(o.get("from") or g["start"])
@@ -433,8 +433,12 @@ def maybe_append(video: str, cfg: dict) -> str:
     g = active(cfg)
     if not g:
         return video
+    ready = g["outro"].get("file")          # a finished card made ahead of time (autoclip/giveaway_card.py)
+    if ready and not os.path.exists(os.path.join(ROOT, ready)):
+        print("::notice title=Giveaway card not ready::posting without it")
+        return video
     try:
-        card = card_path(cfg, g)
+        card = os.path.join(ROOT, ready) if ready else card_path(cfg, g)
         if not os.path.exists(card):
             build(cfg, card, g)
         out = video[:-4] + "-gw.mp4"
