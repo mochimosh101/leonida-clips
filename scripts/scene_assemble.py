@@ -20,13 +20,13 @@ from skits import draw, story  # noqa: E402
 from skits.main import speak  # noqa: E402
 
 FPS, W, H = 30, 1080, 1920
-LINES = [   # (start s, voice, text): the narration written into the Luau scene
-    (0.0, "narr", "In THIS town, every time you sneeze, something GIANT falls from the sky."),
-    (3.6, "narr", "Kevin sneezed."),
-    (4.6, "narr", "A rubber duck the size of a bus."),
+LINES = [   # (start s, voice, text): take 3 of the Luau scene is timed to these starts
+    (0.0, "narr", "In THIS town, every sneeze drops something GIANT from the sky."),
+    (3.4, "narr", "Kevin sneezed."),
+    (5.4, "narr", "A rubber duck the size of a bus."),
     (7.4, "narr", "Everyone thought it was hilarious..."),
-    (9.0, "narr", "until Barry worked out who has hay fever."),
-    (11.0, "barry", "Kevin... achoo!"),
+    (9.4, "narr", "until Barry worked out who has hay fever."),
+    (11.6, "barry", "Kevin... achoo!"),
 ]
 NARRATION = " ".join(t for _, _, t in LINES)
 
@@ -77,11 +77,11 @@ def voices(tmp, total):
     def add(t, sig):
         s = int(t * sr)
         mix[s:s + len(sig)] += sig[:len(mix) - s]
-    for t in (3.3, 11.7):        # sneeze: a breathy burst
+    for t in (4.4, 12.9):        # sneeze: a breathy burst
         n = int(0.35 * sr)
         env = np.exp(-np.linspace(0, 6, n)) * np.minimum(1, np.linspace(0, 12, n))
         add(t, (rng.standard_normal(n) * env * 0.35).astype(np.float32))
-    for t, k in ((5.6, 1.0), (12.5, 0.4)):   # duck landing: a low thud with a squeak
+    for t, k in ((6.6, 1.0), (13.4, 0.6)):   # duck landing: a low thud with a squeak
         n = int(0.6 * sr)
         x = np.linspace(0, 0.6, n)
         thud = np.sin(2 * np.pi * (70 - 40 * x) * x) * np.exp(-x * 7) * 0.8
