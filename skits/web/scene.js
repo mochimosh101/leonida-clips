@@ -955,7 +955,7 @@ function carryPose(t, ch) {
   };
   if (LOW_CARRY.has(n)) set(1, 4 + bob * 0.4, 8, 0, 8);
   else if (BLADES.has(n)) set(1, 20 + bob, 16, -15, 60);
-  else if (TWO_HANDS.has(n)) { set(1, 22 + bob, 4, 45, 95); set(0, 22 + bob, 4, 45, 95); }
+  else if (TWO_HANDS.has(n)) { set(1, 8 + bob, 4, 40, 78); set(0, 8 + bob, 4, 40, 78); }   // at the belly: at the chest a teddy sat in the face (12-24 dry run, 280 frames)
   else if (n === "phone" && ch.look_phone) set(1, 30 + bob * 0.5, 4, 40, 125);
   else set(1, 18 + bob, 6, 50, 100);
 }
@@ -982,6 +982,7 @@ function holdProp(t, name) {
   if (t.carryTwo && t.elbows) {          // big things sit between both hands
     const h2 = t.elbows[0].localToWorld(new THREE.Vector3(0, t.handY, 0)); t.root.worldToLocal(h2);
     hand.add(h2).multiplyScalar(0.5);
+    hand.y -= 0.35;                      // cradled: the prop sits in the hands, not on top of them
   }
   const g = GRIP[name] || [0, 0.35, 0.2, 0];
   p.rotation.set(g[3], 0, 0);
