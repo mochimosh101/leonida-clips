@@ -8,6 +8,7 @@ Original story, our own 3D scenes (no Roblox Studio footage), narrator + Barry v
 """
 import argparse
 import json
+from collections import Counter
 import math
 import os
 import re
@@ -260,8 +261,10 @@ def _shot(s, u, bi=0):
         fl = min(fl, 0.79)
     wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
     if s.get("alt"):
-        if si % 2 == 1:
-            fw, fl, cx = s["alt"]
+        if si % 2 == 1:     # the alternate camera is a single on whoever stands nearest it: the other one's arm at
+            fw, fl, cx = s["alt"]   # the frame edge read as a floating limb (stage check 12-24)
+            near = min(ids, key=lambda c: abs(cast[c]["x"] - cx))
+            return dict(wide, fw=fw, fl=fl, cx=cx, yaw=0, focus=near)
         return dict(wide, fw=fw, fl=fl, cx=cx, yaw=0)
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
         return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
@@ -286,6 +289,12 @@ def _shot(s, u, bi=0):
         return menu[1] if (spk and len(menu) > 1 and dur < 1.6) else wide
     return menu[si % len(menu)]
 
+
+# moves that keep a held prop in hand; any other move pockets it while it plays (stage check 12-24: punch, fight,
+# pickup, eat and the hands-to-face moves put the cup or phone into the face)
+HOLD_OK = {"nod", "show", "carry", "walk_in", "walk_out", "run", "sneak", "strut", "point", "shake", "look_phone",
+           "check_time", "throw", "jump", "bow", "cheer", "wave", "spin", "zombie", "dance", "sleep", "fall", "knockback"}
+SWORD_MOVES = {"sword", "chop", "block", "fight", "punch"}
 
 LOW_ACTIONS = {"fall", "sleep", "fix", "hide", "plant", "get_up", "slide", "knockback"}
 
@@ -364,7 +373,9 @@ def states(beats, total):
             et = u - c.get("from_t", 0.0) if "expr0" in c else u
             # hands-to-face moves put the prop through the face or tangled both arms around it (sample 6, 12-24):
             # the prop is pocketed for those moves
-            hold = "" if action in ("facepalm", "cry", "think", "scared", "hide") and at >= 0 else c.get("hold", "")
+            hold = c.get("hold", "")
+            if at >= 0 and action and action not in HOLD_OK and not (hold == "sword" and action in SWORD_MOVES):
+                hold = ""        # a reach, punch or hands-to-face move put the prop through the face (stage check 12-24)
             jp = anim.joints(t, hash(cid) % 7, word_idx=widx, word_age=wage, talking=me_talk, expr=expr,
                              action=action, action_t=at, hold=hold, listen_side=side, expr_t=et)
             key = (cid, s["t"][0])
@@ -395,6 +406,10 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
+            if s["scene"] == "shop" and c.get("z", 0.0) <= -4.5:
+                # behind the counter Barry stands on a step: his hands hung inside the counter top in every pose
+                # (stage check 12-24); 0.85 up puts his resting hands on top of it
+                chars[-1]["lift"] = 0.85
             if lie:
                 chars[-1]["lie"] = round(lie, 1)
         _spread(chars)
@@ -612,7 +627,9 @@ def _cap_y(t, s, beats):
     if 0 <= i < len(ANCHORS) and ANCHORS[i]:
         from skits.draw import SAFE_CX
         boxes = []
-        for a in ANCHORS[i].values():   # head top to feet; works for someone lying down too (fx = feet x)
+        for k_, a in ANCHORS[i].items():
+            if k_.startswith("_"):
+                continue   # head top to feet; works for someone lying down too (fx = feet x)
             fx = a.get("fx", a["x"])
             L = math.hypot(a["feet"] - a["top"], fx - a["x"])
             if L > 40:
@@ -915,7 +932,7 @@ def overlay(frame, t, beats, draw):
         f = draw.font(60 if CAP_STYLE != "soe" else 46)       # take 20: 44 px names were hard to read on a phone
         lx = draw.SAFE_CX       # sample 3 (12-24): a centred name in a two-shot read as the other character's
         fi = int(round(t * FPS))
-        an = ANCHORS[fi] if 0 <= fi < len(ANCHORS) and ANCHORS[fi] else {}
+        an = {k: v for k, v in (ANCHORS[fi] if 0 <= fi < len(ANCHORS) and ANCHORS[fi] else {}).items() if not k.startswith("_")}
         if an and (s["voice"] not in an or not 80 < an[s["voice"]]["x"] < 1000):   # speaking off screen: no name
             lx = None                                                                 # over nobody (samples 5-6)
         elif len(an) > 1:                        # lean toward the speaker but stay with the caption line (sample 5)
@@ -981,6 +998,10 @@ def render(out):
                 ANCHORS.extend(json.load(open(ap)))
         except (OSError, ValueError) as e:
             print("caption placement: no anchors", e)
+        clash = Counter(c for a in ANCHORS if a for c in a.get("_clash", []))   # scene.js clashCheck (stage check)
+        if clash:
+            print(f"overlap check: {sum(1 for a in ANCHORS if a and a.get('_clash'))} of {len(ANCHORS)} frames;",
+                  ", ".join(f"{k} x{n}" for k, n in clash.most_common(8)))
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
         silent = os.path.join(work, "v.mp4")

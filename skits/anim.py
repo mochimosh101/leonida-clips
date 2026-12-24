@@ -316,7 +316,7 @@ ACTION_CLIPS = {
     "sit": ("Idle_Loop", 1.0),   # throw is jointed now: the mocap throw folded into a headstand (sample 4)
     "slide": ("Jog_Fwd_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
     "push": ("Push_Loop", 1.0), "eat": ("Consume", 1.0), "zombie": ("Zombie_Walk_Fwd_Loop", 1.0),
-    "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Melee_Hook", 0.8),
+    "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Punch_Cross", 1.2),   # Melee_Hook folded the body over (stage check 12-24)
     # more emotes (Mochi 2026-12-24: "better rigging and holding of items and emotes")
     "open": ("Chest_Open", 1.0), "carry": ("Walk_Carry_Loop", 1.0),
     "plant": ("Farm_PlantSeed", 1.0),
