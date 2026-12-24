@@ -1,14 +1,14 @@
--- 13-second R6 test scene in the SOE Stories style (2026-12-24). Not a story yet: one gag, staged shot by shot.
+-- 14.5-second R6 test scene in the SOE Stories style (2026-12-24). Not a story yet: one gag, staged shot by shot.
 -- Run once in Studio's command bar in barry_world.rbxl (Edit mode). It builds the cast and props on TownStreet and
 -- defines _G.SP_FRAME(t) (poses everything and places the camera for time t, seconds). The capture loop calls
--- _G.SP_FRAME(i / 30) for i = 0..389 and captures the viewport after each call (portrait display, 1200x1920).
+-- _G.SP_FRAME(i / 30) for i = 0..434 and captures the viewport after each call (portrait display, 1200x1920).
 -- _G.SP_SHOTS lists the shots for the edit. Narration, for the voice track added afterwards:
---   0.0  "In THIS town, every time you sneeze, something GIANT falls from the sky."
---   3.6  "Kevin sneezed."
---   4.6  "A rubber duck the size of a bus."
+--   0.0  "In THIS town, every sneeze drops something GIANT from the sky."
+--   3.4  "Kevin sneezed."
+--   5.4  "A rubber duck the size of a bus."
 --   7.4  "Everyone thought it was hilarious..."
---   9.0  "until Barry worked out who has hay fever."
---  11.0  "Kevin... achoo!"
+--   9.4  "until Barry worked out who has hay fever."
+--  11.6  "Kevin... achoo!"
 local Players = game:GetService("Players")
 local old = workspace:FindFirstChild("SP_Scene"); if old then old:Destroy() end
 local root = Instance.new("Folder"); root.Name = "SP_Scene"; root.Parent = workspace
@@ -149,37 +149,42 @@ local function shot(fov, from, to, shake)
 	cam.CFrame = CFrame.lookAt(O * from + s, O * to)
 end
 
+-- Take 3 timeline (2026-12-24): retimed to the narration as the Edge voices actually speak it (take 1's voice track ran
+-- 1.5-2 s behind the picture, so the reviewer saw "sneeze" captions over nothing happening). Lines start at
+-- 0.0, 3.4, 5.4, 7.4, 9.4 and 11.6 s; each event lands on its word.
 _G.SP_SHOTS = {
-	{0.0, 1.6, "wide high: street with the townsfolk"}, {1.6, 3.0, "medium: Kevin's nose twitches"},
-	{3.0, 3.8, "close-up: Kevin sneezes"}, {3.8, 5.6, "low angle: the duck falls"},
-	{5.6, 7.4, "wide: the duck lands, everyone jumps"}, {7.4, 9.0, "reaction: the townsfolk laugh and point"},
-	{9.0, 10.8, "three-quarter: Barry points at Kevin"}, {10.8, 13.0, "two-shot: Kevin sneezes again, a small duck lands on Barry"},
+	{0.0, 1.8, "wide high: street with the townsfolk"}, {1.8, 3.9, "medium: Kevin's nose twitches"},
+	{3.9, 4.9, "close-up: Kevin sneezes"}, {4.9, 6.6, "low angle: the duck falls"},
+	{6.6, 7.6, "wide: the duck lands, everyone jumps"}, {7.6, 9.3, "reaction: the townsfolk laugh and point"},
+	{9.3, 11.6, "Barry walks in and points at Kevin"}, {11.6, 14.5, "two-shot: Kevin sneezes again, a duck lands on Barry"},
 }
+local SNEEZE1, FALL0, LAND, SNEEZE2, DUCK2 = 4.4, 4.9, 6.6, 12.9, 13.05
 
 _G.SP_FRAME = function(t)
-	-- the crowd walks across the street until the duck lands, then jumps, then laughs
+	-- the crowd walks across the street until the duck lands, jumps, then laughs at Kevin
 	local spots = {{-9, 6, 90}, {8, 5, 270}, {-5, 10, 120}, {6, 11, 230}}
 	for i, r in ipairs(townsfolk) do
 		local sp = spots[i]
 		local dir = sp[3] < 180 and 1 or -1
-		local x1 = sp[1] + dir * 12.3
-		if t < 5.6 then
+		local x1 = sp[1] + dir * 2.2 * LAND
+		if t < LAND then
 			pose(r, at(sp[1] + dir * 2.2 * t, sp[2], dir > 0 and -90 or 90), "walk", t, 2.2 / 14.5 * 10)
-		elseif t < 7.4 then
-			pose(r, at(x1, sp[2], toward(x1, sp[2], 2, 20)), "jump", t - 5.6)          -- startled by the duck
+		elseif t < 7.5 then
+			pose(r, at(x1, sp[2], toward(x1, sp[2], 2, 20)), "jump", t - LAND)          -- startled by the duck
 		else
-			pose(r, at(x1, sp[2], toward(x1, sp[2], 0, 0)), (i % 2 == 0) and "point" or "laugh", t - 7.4)   -- at Kevin
+			pose(r, at(x1, sp[2], toward(x1, sp[2], 0, 0)), (i % 2 == 0) and "point" or "laugh", t - 7.5)   -- at Kevin
 		end
 	end
-	-- Kevin: idle, nose twitch (head back), sneeze (head snaps forward), again at 11.6
+	-- Kevin: idle, nose twitch (head back) on "Kevin sneezed", sneeze (head snaps forward), again on "achoo"
 	pose(kevin, at(0, 0, 0), "idle", t)
-	local back = smooth(1.8, 2.9, t) * (1 - smooth(3.2, 3.35, t)) + smooth(11.0, 11.5, t) * (1 - smooth(11.6, 11.75, t))
-	local fwd = smooth(3.2, 3.35, t) * (1 - smooth(3.6, 4.2, t)) + smooth(11.6, 11.75, t) * (1 - smooth(12.0, 12.6, t))
+	local back = smooth(3.4, 4.2, t) * (1 - smooth(SNEEZE1 - 0.15, SNEEZE1, t))
+		+ smooth(12.0, 12.7, t) * (1 - smooth(SNEEZE2 - 0.15, SNEEZE2, t))
+	local fwd = smooth(SNEEZE1 - 0.15, SNEEZE1, t) * (1 - smooth(SNEEZE1 + 0.25, SNEEZE1 + 0.8, t))
+		+ smooth(SNEEZE2 - 0.15, SNEEZE2, t) * (1 - smooth(SNEEZE2 + 0.25, SNEEZE2 + 0.8, t))
 	nod(kevin, -12 * back + 12 * fwd)   -- take 2: 28 deg forward hid his eyes under the cap
-	for i, p in ipairs(puffs) do   -- the cloud bursts forward from his face and fades
-		-- take 2: the puff covered his face at 3.5 s and ghosted it at 12.6 s; now it starts after the nod, blows out to
-		-- his side and is gone before the next shot
-		local u = (t >= 3.45 and t < 4.25) and (t - 3.45) / 0.8 or ((t >= 11.8 and t < 12.4) and (t - 11.8) / 0.6 or nil)
+	for i, p in ipairs(puffs) do   -- the cloud blows out to his side and is gone before the next shot
+		local u = (t >= SNEEZE1 + 0.05 and t < SNEEZE1 + 0.5) and (t - SNEEZE1 - 0.05) / 0.45
+			or ((t >= SNEEZE2 + 0.05 and t < SNEEZE2 + 0.6) and (t - SNEEZE2 - 0.05) / 0.55 or nil)
 		if u then
 			local a = i * 0.9
 			p.Size = Vector3.one * (0.4 + 1.0 * u); p.Transparency = 0.25 + 0.75 * u
@@ -188,34 +193,38 @@ _G.SP_FRAME = function(t)
 			p.Transparency = 1
 		end
 	end
-	-- Barry walks in from his shop side at 8.6, points at 9.2, then the small duck lands on his hat at 12.4
-	if t < 8.6 then
+	-- Barry walks in on "until Barry", points at Kevin, then the second duck lands on his head and knocks him down
+	if t < 9.3 then
 		pose(barry, at(-14, -2, toward(-14, -2, 0, 0)), "idle", t)
-	elseif t < 9.4 then
-		pose(barry, at(-14 + 10 * smooth(8.6, 9.4, t), -2, -90), "walk", t, 0.8)
-	elseif t < 12.4 then
-		pose(barry, at(-4, -1, toward(-4, -1, 0, -4)), "point", t - 9.4)   -- take 2: three-quarters to camera, not profile
+	elseif t < 10.1 then
+		pose(barry, at(-14 + 10 * smooth(9.3, 10.1, t), -2, -90), "walk", t, 0.8)
+	elseif t < DUCK2 + 0.35 then
+		pose(barry, at(-4, -1, toward(-4, -1, 0, -4)), "point", t - 10.1)   -- three-quarters to camera, not profile
 	else
-		pose(barry, at(-4, -1, toward(-4, -1, -1, -11)), "jump", t - 12.4)   -- the duck hits him; he turns to us
+		local k = smooth(DUCK2 + 0.35, DUCK2 + 0.6, t)                        -- flattened: he tips over backwards
+		pose(barry, at(-4, -1, toward(-4, -1, -1, -11)) * CFrame.Angles(math.rad(-70) * k, 0, 0), "jump", 0)
 	end
-	-- the big duck: falls 3.9-5.6 (hits at 5.6 with a squash), the small one drops on Barry 12.0-12.5
-	local fall = smooth(3.9, 5.6, t)
-	local squash = (t > 5.6 and t < 6.1) and (1 - 0.12 * math.sin((t - 5.6) / 0.5 * math.pi)) or 1
+	-- the big duck: falls on "a rubber duck", hits on "bus" with a squash; the second one (bigger than Barry) drops on him
+	local fall = smooth(FALL0, LAND, t) ^ 1.6
+	local squash = (t > LAND and t < LAND + 0.5) and (1 - 0.12 * math.sin((t - LAND) / 0.5 * math.pi)) or 1
 	placeDuck(at(2, 20, 20) * CFrame.new(0, 90 * (1 - fall), 0), squash)
-	if t >= 12.0 then
-		placeDuck(at(-4, -1, 0) * CFrame.new(0, 7.2 + 40 * (1 - smooth(12.0, 12.5, t)), 0), 0.12)
+	if t >= DUCK2 then
+		local d = smooth(DUCK2, DUCK2 + 0.35, t)
+		placeDuck(at(-4.5, -1.5, 15) * CFrame.new(0, 30 * (1 - d), 0), 0.38)
 	end
-	-- camera, shot by shot (SOE: FOV 60, low and three-quarter angles, a new shot every ~1.5 s)
-	if t < 1.6 then shot(60, Vector3.new(-6 + t, 14, -22), Vector3.new(0, 2, 4))
-	elseif t < 3.0 then shot(55, Vector3.new(2, 4.2, -8), Vector3.new(0, 4, 0))
-	elseif t < 3.8 then shot(45, Vector3.new(0.8, 4.0, -4.4), Vector3.new(0, 4.5, 0))   -- lower: eyes under the cap
-	elseif t < 5.6 then shot(65, Vector3.new(-2, 1.2, -9), Vector3.new(2, 30 * (1 - fall) + 10, 20))
-	elseif t < 7.4 then shot(65, Vector3.new(10, 9, -20), Vector3.new(1, 5, 10), t < 6.2 and t or nil)
-	elseif t < 9.0 then shot(65, Vector3.new(8, 6, -6), Vector3.new(0, 3.5, 8))    -- take 2: wide enough to the right that Kevin is out
-	elseif t < 10.8 then shot(55, Vector3.new(1, 4.8, -11), Vector3.new(-2, 3.8, -0.5))  -- take 2: Barry and Kevin both in frame
-	else shot(55, Vector3.new(-1, 5, -11), Vector3.new(-2, 4, 0)) end
+	-- camera, shot by shot (SOE: low and three-quarter angles, a new shot every 1-2 s). Every shot drifts a little
+	-- (take 1 review: static shots read as frozen frames).
+	local function push(a, b) return smooth(a, b, t) end
+	if t < 1.8 then shot(60, Vector3.new(-6 + t, 14 - t, -22 + 1.5 * t), Vector3.new(0, 2, 4))
+	elseif t < 3.9 then shot(55, Vector3.new(2, 4.2, -8 + 1.6 * push(1.8, 3.9)), Vector3.new(0, 4, 0))
+	elseif t < 4.9 then shot(45, Vector3.new(0.8, 4.0, -4.6 + 0.4 * push(3.9, 4.9)), Vector3.new(0, 5.2, 0))   -- head below the caption
+	elseif t < LAND then shot(65, Vector3.new(-2, 1.2, -9), Vector3.new(2, 30 * (1 - fall) + 10, 20))
+	elseif t < 7.6 then shot(65, Vector3.new(10, 9, -20), Vector3.new(1, 5, 10), t < LAND + 0.6 and t or nil)
+	elseif t < 9.3 then shot(65, Vector3.new(8 - push(7.6, 9.3), 6, -6 + 1.5 * push(7.6, 9.3)), Vector3.new(0, 3.5, 8))   -- Kevin out of frame
+	elseif t < 11.6 then shot(55, Vector3.new(1, 4.8, -11 + 1.5 * push(9.3, 11.6)), Vector3.new(-2, 3.8, -0.5))  -- Barry and Kevin both in
+	else shot(58, Vector3.new(-1, 5, -12 + 1.0 * push(11.6, 12.9)), Vector3.new(-2, 4.5, 0), (t > DUCK2 + 0.35 and t < DUCK2 + 0.9) and t or nil) end
 end
 _G.SP_FRAME(0)
 -- one still per shot, for checking before a full capture: _G.SP_FRAME(t) for each t in _G.SP_STILLS
-_G.SP_STILLS = {0.8, 2.6, 3.5, 4.9, 5.8, 8.2, 9.9, 12.6}
-print("SP_SCENE ready: 13.0 s, 390 frames at 30 fps; stills at 0.8 2.6 3.5 4.9 5.8 8.2 9.9 12.6")
+_G.SP_STILLS = {0.9, 3.0, 4.45, 5.9, 6.8, 8.6, 10.6, 13.6}
+print("SP_SCENE ready: 14.5 s, 435 frames at 30 fps; stills at 0.9 3.0 4.45 5.9 6.8 8.6 10.6 13.6")
