@@ -52,8 +52,11 @@ const BODY = {
 
 // the cast: body, skin and an outfit description
 export const AVATARS = {
-  barry: { body: "sturdy", skin: [240, 196, 158], shirt: [246, 246, 250], sleeves: "rolled", pants: [64, 66, 84], shoes: [70, 46, 34],
-           apron: [40, 118, 222], hair: { style: "swept", color: [120, 84, 52], grey: true }, face: { glasses: true, moustache: true } },
+  // Mochi 12-24 picked design 2 "Talking face" (roblox-channel/barry-designs): green bowler with a yellow band, big
+  // brown moustache, tall black eyes, a mouth that shows when he talks, white sleeves, green apron, navy trousers, yellow tag
+  barry: { body: "sturdy", skin: [236, 196, 150], shirt: [246, 246, 250], pants: [30, 42, 96], shoes: [50, 36, 30],
+           apron: [36, 128, 58], hair: { style: "none", color: [112, 72, 40] }, hat: { style: "bowler", color: [40, 140, 60], band: [232, 196, 40] },
+           face: { moustache: true, bean: true } },
   kevin: { body: "classic", skin: [245, 205, 48], shirt: [30, 110, 220], print: "smile", sleeves: "short", pants: [72, 172, 62],
            shorts: true, shoes: [236, 236, 240], soles: [72, 172, 62], hair: { style: "none" }, hat: { style: "cap", color: [230, 60, 60], back: true }, face: {} },
   mia: { body: "slender", skin: [244, 202, 176], shirt: [255, 255, 255], jacket: { color: [255, 116, 178], cropped: true }, pants: [92, 70, 160],
@@ -137,6 +140,14 @@ function hat(head, h, S, top) {
     brim.position.set(0, top - S * 0.16, (h.back ? -1 : 1) * S * 0.7); head.add(brim);
     const btn = box(S * 0.16, S * 0.08, S * 0.16, shade(h.color, 0.8), 0.04); btn.position.set(0, top + S * 0.2, 0); head.add(btn);
     return S * 0.35;
+  }
+  if (h.style === "bowler") {
+    const dome = ball(S * 0.5, h.color, 0.85); dome.position.set(0, top + S * 0.02, 0); head.add(dome);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(S * 0.505, S * 0.505, S * 0.12, 28), mat(h.band || shade(h.color, 0.6), 0.5));
+    band.position.set(0, top + S * 0.02, 0); head.add(band);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(S * 0.76, S * 0.76, S * 0.06, 32), mat(h.color, 0.6));
+    brim.position.set(0, top - S * 0.04, 0); brim.castShadow = true; head.add(brim);
+    return S * 0.45;
   }
   if (h.style === "beanie") {
     const b = box(S * 1.12, S * 0.5, S * 1.1, h.color, 0.2); b.position.set(0, top + S * 0.12, 0); head.add(b);
@@ -337,7 +348,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   }
   dressUp(t, spec);
   const f = spec.face || {};
-  t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor };
+  t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor, bean: !!f.bean };
   t.v2 = true;
   return t;
 }
