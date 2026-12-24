@@ -295,6 +295,8 @@ def _shot(s, u, bi=0):
 HOLD_OK = {"nod", "show", "carry", "walk_in", "walk_out", "run", "sneak", "strut", "point", "shake", "look_phone",
            "check_time", "throw", "jump", "bow", "cheer", "wave", "spin", "zombie", "dance", "sleep", "fall", "knockback"}
 SWORD_MOVES = {"sword", "chop", "block", "fight", "punch"}
+# moves that leave the arms free, so a held prop gets a real carry pose in the renderer (scene.js carryPose)
+CARRY_FREE = {"", "nod", "carry", "walk_in", "walk_out", "run", "sneak", "strut", "shake", "look_phone", "check_time", "bow"}
 
 LOW_ACTIONS = {"fall", "sleep", "fix", "hide", "plant", "get_up", "slide", "knockback"}
 
@@ -407,6 +409,10 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
+            if hold and (action if at >= 0 else "") in CARRY_FREE:
+                chars[-1]["carry"] = 1
+                if action == "look_phone":
+                    chars[-1]["look_phone"] = 1
             if s["scene"] == "shop" and c.get("z", 0.0) <= -4.5:
                 # behind the counter Barry stands on a step: his hands hung inside the counter top in every pose
                 # (stage check 12-24); 0.85 up puts his resting hands on top of it
