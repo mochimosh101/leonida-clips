@@ -85,10 +85,45 @@ def weighted_picks(ok: dict, g: dict, seed: str) -> list:
     return picks
 
 
+def announce_text(g: dict, winner: str, code: str) -> str:
+    return (f"GIVEAWAY WINNER! Congrats {winner}, you won the {g.get('prize', 'gift card')}! "
+            f"To claim within 7 days: 1) reply to THIS comment with your code {code} "
+            f"2) email {g.get('claim_email')} from your own email (a parent or guardian's if you're under 18). "
+            "The gift card code goes to that email only. Barry never asks for passwords, payment, or to chat on other apps. "
+            "Anyone else saying \"you won\" is a scam. Thanks to everyone who commented!")
+
+
+def post_announcement(yt, video: str, text: str) -> str:
+    """Top-level comment from the channel on the announcement Short. The YouTube API can't pin; pinning is one tap."""
+    r = yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": video, "topLevelComment": {
+        "snippet": {"textOriginal": text}}}}).execute()
+    return r["id"]
+
+
+def check_claim(yt, thread: str, winner: str, code: str) -> list:
+    """Replies under the winner comment; flags the one that carries the claim code from the winner's handle."""
+    out, token = [], None
+    while True:
+        r = yt.comments().list(part="snippet", parentId=thread, maxResults=100, textFormat="plainText",
+                               pageToken=token).execute()
+        for c in r.get("items", []):
+            sn = c["snippet"]
+            out.append({"name": sn.get("authorDisplayName", ""), "when": sn.get("publishedAt"),
+                        "has_code": code.lower() in sn.get("textDisplay", "").lower(),
+                        "is_winner": sn.get("authorDisplayName", "").lower() == winner.lower()})
+        token = r.get("nextPageToken")
+        if not token:
+            return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.roblox.yaml")
-    ap.add_argument("action", choices=["tally", "draw"])
+    ap.add_argument("action", choices=["tally", "draw", "announce", "check"])
+    ap.add_argument("--video", help="announce: the winner Short's video id")
+    ap.add_argument("--thread", help="check: the winner comment's id")
+    ap.add_argument("--winner", help="announce/check: the winner's @handle")
+    ap.add_argument("--code", help="announce/check: the claim code")
     ap.add_argument("--out", help="write the full draw result (every entrant's chances) here and print only a summary")
     args = ap.parse_args()
     g = (yaml.safe_load(open(os.path.join(ROOT, args.config))) or {}).get("giveaway") or {}
@@ -96,6 +131,18 @@ def main() -> int:
         print("no giveaway configured (set giveaway.start / giveaway.end)")
         return 0
     yt = _client()
+    if args.action == "announce":
+        cid = post_announcement(yt, args.video, announce_text(g, args.winner, args.code))
+        print(f"posted winner comment {cid} on {args.video} (pin it in YouTube Studio)")
+        return 0
+    if args.action == "check":
+        rs = check_claim(yt, args.thread, args.winner, args.code)
+        print(f"{len(rs)} replies")
+        for r in rs:
+            tag = "CLAIMED (winner, right code)" if r["is_winner"] and r["has_code"] else (
+                "right code, NOT the winner's handle" if r["has_code"] else "")
+            print(f"  {r['when']} {r['name']} {tag}")
+        return 0
     ok, skipped = tally(yt, g)
     print(f"{len(ok)} qualified entrants (>= {g.get('min_videos', 3)} Shorts commented); {len(skipped)} skipped")
     for s in skipped:
