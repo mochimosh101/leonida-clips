@@ -234,7 +234,7 @@ def joints(t: float, seed: int, *, word_idx: int | None = None, word_age: float 
         elif a == "think":
             p.update(arm_r=56, elbow_r=140, out_r=-32, head_tilt=10 + math.sin(t * 2) * 3, head_yaw=-12, arm_l=22, elbow_l=95)
         elif a == "cry":
-            p.update(arm_l=92, arm_r=92, elbow_l=130, elbow_r=130, out_l=-24, out_r=-24, nod=20, lean=9,
+            p.update(arm_l=18, arm_r=24, elbow_l=44, elbow_r=56, out_l=-6, out_r=-6, nod=18, lean=10,   # slumped sob: head down, arms hang forward (hands-to-face read as flexing and clipped the head, 12-24)
                      head_tilt=math.sin(t * 9) * 3, bob=math.sin(t * 18) * 0.02)
         elif a == "throw":                 # wind up over the shoulder, then the arm snaps forward and stays out
             k = _ease(min(1.0, max(0.0, (u - 0.25) / 0.15)))
