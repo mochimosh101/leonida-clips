@@ -287,6 +287,9 @@ def _shot(s, u, bi=0):
     return menu[si % len(menu)]
 
 
+LOW_ACTIONS = {"fall", "sleep", "fix", "hide", "plant", "get_up", "slide", "knockback"}
+
+
 def _spread(chars, gap=3.0):
     """Keep bodies apart: two characters standing closer than about a body width at the same depth overlap into one
     tangled shape (calibration 12-23: "tangled bodies" was the fatal defect in a passed story). Walkers and fallers
@@ -317,6 +320,11 @@ def states(beats, total):
         if shot.get("focus"):     # dry run 12-15: a grown Slayer's head left the top of a close-up; frame the size
             fw *= max(1.0, s["cast"].get(shot["focus"], {}).get("size", 1.0))
         fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
+        # someone on the floor (a fall, asleep, kneeling, hiding): drop the framing so the body sits mid-frame and
+        # reads, instead of a pile of limbs along the bottom edge under an empty wall (12-24 dry run, "ACHOO!")
+        if any(c.get("action") in LOW_ACTIONS and u - c.get("act_at", 0.0) >= 0.3 for c in s["cast"].values()):
+            fl = min(fl, 0.72)
+            fw = min(fw, 7.5)
         # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
         whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
         # zoom punch + a little shake on the emphasised word
@@ -373,6 +381,8 @@ def states(beats, total):
             lie = 0.0
             if action == "sleep":   # tips over onto its side over 0.4 s and stays down
                 lie = 88.0 * min(1.0, max(0.0, at) / 0.4)
+            elif action == "fall":  # topples after the knock-back and stays down
+                lie = 88.0 * min(1.0, max(0.0, at) / 0.3) ** 2
             na = c.get("nod_at", 99)
             nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + jp["nod"]
             mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0

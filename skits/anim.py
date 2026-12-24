@@ -347,6 +347,8 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
             if ct < a:
                 return _clip("Jump_Start", ct + CLIP_LEN["Jump_Start"] * 0.5)
             return _then_idle("Jump_Land", ct - a, idle, tt)
+        if action == "fall":             # the classic stiff Roblox "oof" topple, flat in one clean piece (the mocap
+            return _clip("Idle_Loop", 0.0)   # death fell toward the lens and read as a pile of limbs, 12-24 dry run)
         if action == "sleep":            # lies down and stays down, eyes shut (12-24 sample: "SNORING" over a crumpled sit)
             return _clip("Idle_Loop", 0.0)   # straight relaxed limbs; scene.js lays the whole body down (ch.lie)
         if action in ACTION_CLIPS:

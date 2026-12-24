@@ -988,6 +988,7 @@ window.renderFrame = function (st) {
   }
   // background extras strolling across the back of the set (st.extras = count, st.t = seconds)
   const nx = st.cam_pos ? 0 : (st.extras || 0), tt = st.t || 0;
+  const castX = st.chars.map((c) => c.x_st ?? 0);
   for (let i = 0; i < nx; i++) {
     const k = "extra|" + i;
     if (toys[k] === undefined) toys[k] = buildAvatar(new Toy("barry"), "extra", extraSpec(i));
@@ -996,6 +997,9 @@ window.renderFrame = function (st) {
     const x = camX + ((((i * 7.3 + dir * sp * tt) % span) + span) % span) - span / 2;
     const z = -9 - (i % 4) * 2.2 - (i % 3) * 0.7;
     t.root.scale.setScalar(1); t.root.position.set(x, 0, z);
+    // an extra passing right behind a cast member reads as a floating head or a second body growing out of them
+    // (12-24 dry run): it ducks out of sight while it's behind someone
+    t.root.visible = !castX.some((cx) => Math.abs(cx - x) < 2.6);
     const ph = tt * sp * 3.2 + i;
     t.pose({ leg: 24 * Math.sin(ph), arm_l: 10 - 18 * Math.sin(ph), arm_r: 10 + 18 * Math.sin(ph), turn: dir * 90, expr: "happy",
              blink: ((tt * 1.3 + i) % 4) < 0.12, look: 0 });
