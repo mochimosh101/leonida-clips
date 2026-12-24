@@ -282,9 +282,9 @@ def _shot(s, u, bi=0):
         if hold and hold not in ("balloon",):        # an insert on the prop in the hand (watch log session 5: GibbsonTV's
             menu.insert(2, dict(cu(lead, 16 * side), fw=INSERT_FW, fl=INSERT_FL, lift=-0.4, cx=cast[lead]["x"] + INSERT_DX))   # 14M Short lives on inserts)
         if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake"):
-            menu += [dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)]
+            menu += [dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)]
     if s.get("twist") and si == n - 1:
-        return dict(cu(lead, 8 * side), fw=4.2, roll=6.0 * side, lift=-0.9)
+        return dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)
     if n == 1:
         return menu[1] if (spk and len(menu) > 1 and dur < 1.6) else wide
     return menu[si % len(menu)]
@@ -329,6 +329,7 @@ def states(beats, total):
         if shot.get("focus"):     # dry run 12-15: a grown Slayer's head left the top of a close-up; frame the size
             fw *= max(1.0, s["cast"].get(shot["focus"], {}).get("size", 1.0))
         fw = fw - s.get("push", 0.35) * (fw / 9.0) * u / (s["t"][1] - s["t"][0])
+        fw = max(fw, 5.0)   # a push into a 4.2-wide twist close-up cut Kevin's head off the final frame (12-24)
         # someone on the floor (a fall, asleep, kneeling, hiding): drop the framing so the body sits mid-frame and
         # reads, instead of a pile of limbs along the bottom edge under an empty wall (12-24 dry run, "ACHOO!")
         if any(c.get("action") in LOW_ACTIONS and u - c.get("act_at", 0.0) >= 0.3 for c in s["cast"].values()):
@@ -571,7 +572,7 @@ def _grade(arr, night):
         g = a.mean(axis=2, keepdims=True)
         a = (a * 0.8 + g * 0.2)
         a = (a - 110) * 1.12 + 110
-        a = a * np.array([0.4, 0.47, 0.74]) + np.array([2, 6, 26])   # 12-24 sample 5: the old grade still read as day
+        a = a * np.array([0.56, 0.62, 0.86]) + np.array([4, 8, 26])   # 0.4 made a whole night story muddy (fresh test)   # 12-24 sample 5: the old grade still read as day
     else:
         a = (a - 128) * 1.05 + 130
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -624,10 +625,11 @@ def _cap_y(t, s, beats):
         return _CAPY[key]
     i = int(round(t * FPS))
     y = CAP_Y
-    if 0 <= i < len(ANCHORS) and ANCHORS[i]:
+    span = [j for j in range(i, i + int(CUT * FPS) + 1, 6) if 0 <= j < len(ANCHORS) and ANCHORS[j]]
+    if span:
         from skits.draw import SAFE_CX
         boxes = []
-        for k_, a in ANCHORS[i].items():
+        for k_, a in ((k, v) for j in span for k, v in ANCHORS[j].items()):   # every body over the shot
             if k_.startswith("_"):
                 continue   # head top to feet; works for someone lying down too (fx = feet x)
             fx = a.get("fx", a["x"])
@@ -648,6 +650,9 @@ def _cap_y(t, s, beats):
                 y = above
             elif below <= 1370 and not hits(below):
                 y = below
+            else:   # nothing is clear over the whole shot (a jump, a walk): the line that covers the fewest bodies
+                y = min([yy for yy in (above, below, 420, 1370, CAP_Y) if 380 <= yy <= 1370] or [CAP_Y],
+                        key=lambda yy: (len(hits(yy)), abs(yy - CAP_Y)))
     _CAPY[key] = y
     return y
 
