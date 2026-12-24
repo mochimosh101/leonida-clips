@@ -43,7 +43,7 @@
     "redo": "clip",
     "picture_post": "69ddf130-3e32-4f12-84d5-9f91d8a29eda",
     "check": {
-     "use_from": 1.2,
+     "use_from": 0.2,
      "use_to": 5.9,
      "face_x": 0.32,
      "face_y": 0.49,
@@ -62,7 +62,7 @@
     "redo": "clip",
     "picture_post": "f83acbd9-d084-448b-b04c-73921e722ead",
     "check": {
-     "use_from": 2.2,
+     "use_from": 0.5,
      "use_to": 6.0,
      "face_x": 0.7,
      "face_y": 0.47,
@@ -81,7 +81,7 @@
     "redo": "clip",
     "picture_post": "f7fed92d-6173-4ee6-817a-089e2d4c255b",
     "check": {
-     "use_from": 2.6,
+     "use_from": 0.5,
      "use_to": 6.0,
      "face_x": 0.5,
      "face_y": 0.43,
@@ -154,12 +154,12 @@
     "redo": "picture",
     "picture_post": "7dae2c09-fbc6-4c75-90af-4754ddb2cf89",
     "check": {
-     "use_from": 2.0,
+     "use_from": 0.2,
      "use_to": 5.9,
      "face_x": 0.5,
      "face_y": 0.45,
      "close_up": false,
-     "caption": "top"
+     "caption": "low"
     },
     "why": "final review"
    },
@@ -171,43 +171,44 @@
     "same_as": 1,
     "take": 2,
     "redo": "clip",
-    "picture_post": "138940a2-aa56-40c3-b01e-5594792cec44",
-    "check": null,
+    "picture_post": "4caaffa7-09f0-4d7e-a317-508608eba7e4",
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.54,
+     "face_y": 0.41,
+     "close_up": false,
+     "caption": "top"
+    },
     "why": "final review"
    },
    {
     "say": "My shop was suddenly lunchbox sized, so I dropped that too.",
-    "picture": "Giant Barry stands on the left among tiny houses, holding one tiny complete green shop the size of a lunchbox. The right side is open sky.",
-    "clip": "The tiny shop drops among the houses on the right and grows in one smooth motion into one enormous green shop beside Barry. Barry stays the same size.",
+    "picture": "Wide shot from far away of the same street as before. Giant Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands on the left with his whole body in frame. A lamppost beside him reaches only to his knee. On his open flat palm, held out in front of his chest, sits one tiny squat green shop the size of a lunchbox, with a green and white striped awning, a shop window, a brown door and a flower planter. The right side of the street is empty. Clear sky above.",
+    "clip": "The camera stays still. Barry lowers his hand and lets the tiny green shop drop onto the empty street on the right. It lands upright and grows in one smooth motion into one enormous squat green shop with the same green and white striped awning, window, brown door and planter, as tall as Barry. Barry stays the same size and smiles at it.",
     "must_show": "the shop growing to fit giant Barry",
     "same_as": 1,
-    "take": 2,
-    "redo": "clip",
+    "take": 3,
+    "redo": "picture",
     "picture_post": "ef2113f3-2e61-46d8-b63a-20f10ef571b9",
-    "check": {
-     "use_from": 0.2,
-     "use_to": 5.0,
-     "face_x": 0.27,
-     "face_y": 0.42,
-     "close_up": false,
-     "caption": "top"
-    }
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "Now I run the biggest shop in town, and the key fits perfectly.",
-    "picture": "Closer view of giant Barry and the big door of his green shop, from his knees up, open sky above his hat. He stands left of the closed door and his closed hand holds the round end of the golden key, which is in the golden keyhole.",
-    "clip": "Barry turns the golden key in the lock with his hand, the big door swings open and warm golden light spills out over him. He smiles proudly.",
+    "picture": "Closer view from his knees up. Giant Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands in the centre of the frame with his face in the middle, open sky above his hat. Beside him on the right is the closed brown front door of his enormous squat green shop with a green and white striped awning, a shop window and a flower planter, the same design as before. His closed hand holds the round end of a golden key that sits in a golden keyhole on the door. Nothing touches the left or right edges of the frame except the shop wall.",
+    "clip": "The camera stays still. Barry turns the golden key in the lock with his hand, the big door swings open and warm golden light spills out over him. He smiles proudly. His face stays in the centre of the frame the whole time.",
     "must_show": "the giant door opening with the giant key",
     "same_as": 1,
-    "take": 2,
+    "take": 3,
     "redo": "picture",
-    "picture_post": "ba81a032-f9c0-4b70-a16f-afad67f61989",
+    "picture_post": "20a59483-4548-4221-b7f5-408e7053a424",
     "check": null,
-    "why": "key floated beside the lock and the ending was static"
+    "why": "final review"
    }
   ],
-  "redos": 8,
-  "qa": "median 6/10 over [7, 6, 6]\nscore 7/10; 27.2s: giant Barry is framed so high that his hat and the top of his face enter the top red UI zone. His eyes sit right at the edge of the safe area.; 23.3s: the 'AND DROPPED MYSELF.' caption sits directly under Barry's chin. His pose against the crate reads awkwardly, with his legs and the crate merging and no clear fall motion.; 3.9s: Poppy's fork and pea are gone. Her hand holds an unclear green-brown blob, so 'dropped one pea' is not shown clearly in this frame.; 11.7s: the narration says the dog 'sleeps on top', but the dog is crouching awake rather than sleeping.; 28.5s–34.4s: six consecutive frames reuse nearly identical framing, with Barry static on the left and the shop on the right. Pacing feels static at the end.; 19.4s: the spare key on the ground has not grown yet, which undercuts the rule. It only grows at 20.7s. | to reach 9: Reframe the giant-Barry shots at 25.9s and 27.2s so his whole head sits well below the top safe line.; Show Poppy actually dropping the pea at 3.9s, with the pea visibly falling from the fork.; Show the dog curled asleep with eyes closed on the biscuit at 11.7s.; Make 23.3s a clear mid-fall pose off the crate, and move the caption off his face area.; Vary the camera at 28.5s–34.4s: push in on the key turning, then cut to a wide reveal of the door opening.; Have the dropped spare key at 19.4s already be visibly growing.\nscore 6/10; 27.2s: Barry, the narrator, is framed so high that his hat, eyes and moustache sit inside the top red UI zone, so his face would be covered on a phone.; 25.9s: Barry's hat and upper face push into the top red zone.; 23.3s: The 'AND DROPPED MYSELF.' caption sits right under Barry's moustache and nearly touches his face.; 3.9s: The narration says 'dropped one pea' but no falling or dropped pea is visible. Poppy just holds an unclear green blob, so the action reads weakly.; 28.5s–34.4s: The shop's design changes between shots (single-storey kiosk earlier, tall two-storey building later), which breaks continuity.; 22.0s: Barry floats awkwardly above the crate with his arms raised, and his feet don't clearly rest on it. | to reach 9: Reframe 25.9s and 27.2s (e.g. zoom out or lower the camera) so Barry's whole head sits inside the safe area below y≈110.; Move the 23.3s caption lower, or move Barry, so the text has clear space from his face.; At 3.9s show the pea actually falling from the fork or lying on the ground before it grows.; Keep the shop's design consistent across the whole story, so the giant shop matches the original kiosk.; At 22.0s plant Barry's feet clearly on the crate.\nscore 6/10; 3.9s: on 'Little Poppy dropped one pea' the drop is never shown. The fork and pea from 2.6s are gone, no pea is falling or on the ground, and her left hand holds an odd brownish-green blob that looks like a generation glitch.; 27.2s: giant Barry, the speaking narrator, is framed so high that his hat sits in the top red UI area and his eyes are right at its ed"
+  "redos": 10,
+  "qa": "median 7/10 over [8, 7, 7]\nscore 8/10; 22.0s: the 'ONTO A CRATE' caption sits right across Barry's bowler hat, hiding the yellow band and crowding the top of his head. It does not cover his face, but it looks sloppy.; 32.4s and 33.7s: Barry's head is framed far left. His hair and the left edge of his face push into the left red crop zone on tall phones.; 13.0s: a static close-up of Barry while the line says he dropped his key. The key only appears in the next shot, so the drop itself is never shown.; 6.5s: the letter just rests on the bike's handlebars rather than reading as 'dropped'. The action is a little unclear.; Many shots reuse the same composition: a character standing mid-frame in front of the same green shop at 6.5s, 14.3s, 15.6s, 22.0s and 23.3s. Camera variety is modest. | to reach 9: At 22.0s, move the caption higher or reframe the shot so the text sits in clear sky above Barry's hat.; At 31.1–33.7s, reframe the door scene so Barry's whole face sits inside the safe centre area, not touching the left crop zone.; At 13.0s, show the key actually slipping from Barry's hand onto the doorstep instead of a static sad close-up.; At 6.5s, show the letter falling from the postman's hand so 'dropped' reads clearly before it lands on the bike.; Vary the camera angles and add more motion in the repeated shop-front shots, for example a low angle as the key grows or a dynamic angle on the crate jump.\nscore 7/10; 22.0s: caption 'ONTO A CRATE' sits directly over Barry's hat and the top of his head; the text collides with the character, and his head is cropped by the caption zone.; 32.4s: Barry's head hugs the left edge, so the side of his hat and hair falls into the left red crop zone.; 33.7s: Barry's head is again pushed toward the left red edge, which is a tight, awkward framing.; Captions are split into fragments that read oddly on their own ('NOW HAS A' at 5.2s, 'WAS FINALLY THE' at 25.9s, 'NOW SLEEPS ON' at 11.7s, 'KEVIN OFFERED ME' at 18.1s). This feels machine-chunked rather than polished.; 6.5s: the letter lies flat on the bicycle seat like a tray instead of being shown falling or dropping, so the 'dropped a letter' beat reads weakly.; 28.5s: the shop floats tilted in mid-air with no clear sense of being lunchbox-sized next to Barry; the scale gag is unclear. | to reach 9: Re-frame 22.0s so Barry's head and hat sit well below the caption band, for example by pulling the camera back or lowering the crate.; Re-frame 31.1–33.7s so Barry's whole head sits inside the safe center area, at least 60px clear of the left edge.; Chunk captions on natural phrase boundaries so no line ends on 'A', 'THE' or 'ON' (e.g. 'NOW HAS A BOULDER', 'WAS FINALLY THE RIGHT SIZE').; Show the letter actually falling from the postman's hand at 6.5s, and show the lunchbox-sized shop held in Barry's hand at 28.5s so the scale joke lands.\nscore 7/10; 22.0s: the 'ONTO A CRATE' caption sits right on top of Barry's hat crown. It doesn't reach his face, but caption and characte"
  },
  "posted": [],
  "rejected": []
