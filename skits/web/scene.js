@@ -624,8 +624,8 @@ function applyNight(on, set, outdoors) {
     key.intensity = DAY_LIGHT.key[0]; key.color.setHex(DAY_LIGHT.key[1]); rim.intensity = DAY_LIGHT.rim; fill.intensity = DAY_LIGHT.fill;
     return;
   }
-  hemi.intensity = 0.4; hemi.color.setHex(0x5c74c0); hemi.groundColor.setHex(0x1a1c30);
-  key.intensity = 0.8; key.color.setHex(0x9fb6ff); rim.intensity = 1.5; fill.intensity = 0.35;   // faces stay readable
+  hemi.intensity = 0.6; hemi.color.setHex(0x6a82cc); hemi.groundColor.setHex(0x1a1c30);
+  key.intensity = 1.15; key.color.setHex(0xaec2ff); rim.intensity = 1.6; fill.intensity = 0.5;   // 0.8 key read muddy in dry run 51657194613   // faces stay readable
   if (!outdoors || !set) return;
   if (!NIGHT_SKY) NIGHT_SKY = canvasTex(256, 512, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#0b1030"); gr.addColorStop(1, "#2c3a74");
@@ -1187,7 +1187,7 @@ window.renderFrame = function (st) {
     cine.dof.uniforms.aperture.value = (st.dof_ap ?? 0.00012) * (14 / Math.max(6, fw));
     cine.ao.enabled = st.ao === true;      // opt-in: GTAO leaves a box artifact behind some poses (2026-12-06)
     const tm = renderer.toneMapping, ex = renderer.toneMappingExposure;
-    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = st.night ? 0.9 : 1.3;   // keeps sky blue + saturated; night darker
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = st.night ? 1.08 : 1.3;   // keeps sky blue + saturated; night darker
     cine.comp.render();
     renderer.toneMapping = tm; renderer.toneMappingExposure = ex;
   } else {
