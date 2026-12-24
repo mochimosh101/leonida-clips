@@ -3,7 +3,8 @@
 Order: story -> clip -> skit -> story ... One Short at a time, at least GAP hours apart, 7 AM-10 PM Pacific.
 A format only posts on its turn; if the due format hasn't managed to post within SKIP_AFTER hours of the last
 Short (no clip available, reviewer kept rejecting), the next format may go so the channel never stalls.
-usage: python scripts/rotation.py clip|skit|story   -> exit 0 = post now, 1 = not this format's turn yet
+Barry's Grok stories ("grok") share the story turn: a finished one posts first and the regular story waits.
+usage: python scripts/rotation.py clip|skit|story|grok   -> exit 0 = post now, 1 = not this format's turn yet
 """
 import datetime as dt
 import json
@@ -37,12 +38,28 @@ def posts():
     for p in _load("state/roblox-stories.json", "posted"):
         if p.get("posted_at"):
             out.append(("story", p["posted_at"]))
+    for p in _load("state/grok-stories.json", "posted"):
+        out.append(("story", p["posted_at"]))
     ts = lambda s: dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
     return sorted(((f, ts(t)) for f, t in out), key=lambda x: x[1])
 
 
+def grok_ready():
+    """A Grok story is cut, reviewed and allowed to post."""
+    cur = _load("state/grok-stories.json", "current") or {}
+    try:
+        on = "grok_story_post: true" in open(os.path.join(ROOT, "config.roblox.yaml")).read()
+    except FileNotFoundError:
+        on = False
+    return on and cur.get("status") == "ready"
+
+
 def decide(fmt, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
+    if fmt == "grok":
+        fmt = "story"
+    elif fmt == "story" and grok_ready():
+        return False, "a finished Grok story takes this story turn"
     local = now.astimezone(ZoneInfo("America/Los_Angeles"))
     if not DAY[0] <= local.hour < DAY[1]:
         return False, f"outside posting hours ({local:%H:%M} PT)"
