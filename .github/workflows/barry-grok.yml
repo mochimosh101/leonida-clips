@@ -46,13 +46,15 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-        run: python -m skits.grok_story /tmp/clips ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m skits.grok_giveaway /tmp/clips /tmp/give.mp4
+          else git fetch -q --depth 1 origin previews/grok-look && git show FETCH_HEAD:give.mp4 > /tmp/give.mp4 && python -m skits.grok_giveaway /tmp/clips /tmp/give.mp4 --post; fi
       - name: Keep the cut on a preview branch
         if: always()
         run: |
           git config --global user.name "autoclip-bot"
           git config --global user.email "autoclip-bot@users.noreply.github.com"
-          mkdir -p /tmp/pv && cp /tmp/clips/ready-2612241500.mp4 /tmp/clips/held-2612241500.mp4 state/grok-stories.json /tmp/pv/ 2>/dev/null || true
+          mkdir -p /tmp/pv && cp /tmp/give.mp4 /tmp/pv/ && cp /tmp/giveaway-posted.json /tmp/pv/ 2>/dev/null; cp /tmp/clips/ready-2612241500.mp4 /tmp/clips/held-2612241500.mp4 state/grok-stories.json /tmp/pv/ 2>/dev/null || true
           cd /tmp/pv && git init -q && git checkout -q -b pv && git add -A && git commit -qm "Grok look test"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           git push -qf origin pv:refs/heads/previews/grok-look
