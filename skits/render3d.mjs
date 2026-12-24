@@ -106,4 +106,5 @@ if (jobs.length > 1) {
   fs.rmSync(list, { force: true });
 }
 if (header.anchors && !range) fs.writeFileSync(header.anchors, JSON.stringify(results.flat()));
+if (header.anchors && range) fs.writeFileSync(finalOut + ".anchors.json", JSON.stringify(results.flat()));   // split: finish joins them
 console.error(`3d: ${states.length} frames with ${jobs.length} workers in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
