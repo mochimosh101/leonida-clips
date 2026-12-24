@@ -31,7 +31,9 @@ from autoclip.caching import cached_system
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "grok-stories.json")
 JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
-W, H, FPS, CAP_Y, ZOOM = 1080, 1920, 30, 430, 1.55
+W, H, FPS, ZOOM = 1080, 1920, 30, 1.55
+CAP_Y = {"top": 430, "low": 1180}      # both clear of YouTube's own buttons and title
+MAX_SPEED = 2.1
 BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on grok.com: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
@@ -103,8 +105,10 @@ class ClipCheck(BaseModel):
     use_to: float = Field(6.0, description="second where the usable stretch ends, after the gag has landed")
     face_x: float = Field(0.5, description="centre of the main face in the first frame, 0 left to 1 right")
     face_y: float = Field(0.35, description="centre of the main face in the first frame, 0 top to 1 bottom")
-    close_up: bool = Field(False, description="true if opening on a tight crop of that face works, then cutting wide "
-                           "for the gag")
+    close_up: bool = Field(False, description="true only if opening on a tight crop (the 65% of the frame around that "
+                           "face) still shows the object the line is about; then the cut goes wide for the gag")
+    caption: Literal["top", "low"] = Field("top", description="where a two-line caption never covers a face or hat in "
+                                           "the usable stretch: top is 17-28% down the frame, low is 56-67% down")
 
 
 class Fixes(BaseModel):
@@ -307,7 +311,7 @@ def shot_timing(voice_end: float, check: dict, clip_len: float, last: bool) -> t
     a = max(0.0, min(check["use_from"], clip_len - 3.0))
     b = min(clip_len - 0.05, max(check["use_to"], a + 2.5))
     dur = voice_end + (1.1 if last else 0.22)
-    speed = min(1.7, max(0.8, (b - a) / dur))
+    speed = min(MAX_SPEED, max(0.8, (b - a) / dur))
     if (b - a) / speed > dur + 0.05 and not last:       # still too long at top speed: keep the end, where the gag lands
         a = b - dur * speed
     return a, b - a, speed, dur
@@ -346,8 +350,8 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
         for j, (x, y, text) in enumerate(chunks(s["say"], words, dur)):
             p = f"{work}/c{i}-{j}.png"
             caption(text, p)
-            caps.append((p, t + x, t + y))
-        script.append(dict(t0=t, t1=t + dur, text=s["say"], who="Barry"))
+            caps.append((p, t + x, t + y, CAP_Y[ck.get("caption", "top")]))
+        script.append(dict(t0=t + 0.3, t1=t + dur - 0.31, text=s["say"], who="Barry"))   # the reviewer widens each line by 0.3 s
         t += dur
     fc.append("".join(f"[v{i}]" for i in range(total)) + f"concat=n={total}[v]")
     fc.append("".join(f"[fx{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1[fx]")
@@ -355,9 +359,9 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
     fc.append("[fx][nk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=250[fxd]")
     fc.append("[n][fxd]amix=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
     last = "v"
-    for c, (p, x, y) in enumerate(caps):
+    for c, (p, x, y, cy) in enumerate(caps):
         args += ["-i", p]
-        fc.append(f"[{last}][{2 * total + c}:v]overlay=0:{CAP_Y - 150}:enable='gte(t,{x:.3f})*lt(t,{y:.3f})'[o{c}]")
+        fc.append(f"[{last}][{2 * total + c}:v]overlay=0:{cy - 150}:enable='gte(t,{x:.3f})*lt(t,{y:.3f})'[o{c}]")
         last = f"o{c}"
     graph = f"{work}/graph.txt"
     open(graph, "w").write(";\n".join(fc))
@@ -425,7 +429,7 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         ck = check_clip(cfg, path, s)
         print(f"shot {n} take {s['take']}: {'ok' if ck.ok else 'redo ' + ck.redo + ': ' + ck.problem}")
         if ck.ok:
-            s["check"] = ck.model_dump(include={"use_from", "use_to", "face_x", "face_y", "close_up"})
+            s["check"] = ck.model_dump(include={"use_from", "use_to", "face_x", "face_y", "close_up", "caption"})
         elif not ask_redo(cur, n, "clip" if ck.redo == "none" else ck.redo, ck.better_picture, ck.better_clip, ck.problem):
             return drop(state, f"shot {n} kept failing: {ck.problem}")
         save_state(state)
