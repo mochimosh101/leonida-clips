@@ -37,14 +37,14 @@ JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
 W, H, FPS = 1080, 1920, 30
 CAP_Y = {"top": 430, "mid": 900, "low": 1270}      # below a face in the middle of the frame; both clear of YouTube's own buttons and title
 VOICES = {      # one voice per person, so a line of dialogue needs no "he said"; Barry also narrates
-    "narrator": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz", "colour": (255, 255, 255)},
-    "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+8%", "edge_pitch": "+6Hz", "colour": (150, 255, 140)},
-    "kevin": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+16%", "edge_pitch": "+14Hz", "colour": (255, 226, 60)},
-    "mia": {"edge_voice": "en-US-AvaMultilingualNeural", "edge_rate": "+14%", "edge_pitch": "+4Hz", "colour": (255, 160, 225)},
-    "villain": {"edge_voice": "en-US-ChristopherNeural", "edge_rate": "+4%", "edge_pitch": "-14Hz", "colour": (255, 120, 105)},
-    "tiny": {"edge_voice": "en-US-ChristopherNeural", "edge_rate": "+22%", "edge_pitch": "+90Hz", "colour": (255, 120, 105)},
-    "woman": {"edge_voice": "en-US-JennyNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
-    "man": {"edge_voice": "en-US-GuyNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
+    "narrator": {"edge_voice": "en-GB-RyanNeural", "spare": "en-GB-ThomasNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz", "colour": (255, 255, 255)},
+    "barry": {"edge_voice": "en-GB-RyanNeural", "spare": "en-GB-ThomasNeural", "edge_rate": "+8%", "edge_pitch": "+6Hz", "colour": (150, 255, 140)},
+    "kevin": {"edge_voice": "en-US-AndrewMultilingualNeural", "spare": "en-US-AndrewNeural", "edge_rate": "+16%", "edge_pitch": "+14Hz", "colour": (255, 226, 60)},
+    "mia": {"edge_voice": "en-US-AvaMultilingualNeural", "spare": "en-US-AvaNeural", "edge_rate": "+14%", "edge_pitch": "+4Hz", "colour": (255, 160, 225)},
+    "villain": {"edge_voice": "en-US-ChristopherNeural", "spare": "en-US-EricNeural", "edge_rate": "+4%", "edge_pitch": "-14Hz", "colour": (255, 120, 105)},
+    "tiny": {"edge_voice": "en-US-ChristopherNeural", "spare": "en-US-EricNeural", "edge_rate": "+22%", "edge_pitch": "+90Hz", "colour": (255, 120, 105)},
+    "woman": {"edge_voice": "en-US-JennyNeural", "spare": "en-US-AriaNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
+    "man": {"edge_voice": "en-US-GuyNeural", "spare": "en-US-BrianNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
 }
 MIN_SPEED, MAX_SPEED = 0.55, 2.1
 LEAD_IN = set("a an the my his her our their this that on in of to at with and so but or for from is was into than one".split())
@@ -335,16 +335,25 @@ def ask_redo(cur: dict, n: int, redo: str, picture: str, clip: str, why: str) ->
 
 
 async def _say(text: str, voice: dict, path: str) -> list:
+    """Speak one line. The free voice service drops a call now and then, so it gets five tries, the last two in a spare voice."""
     import edge_tts
-    c = edge_tts.Communicate(text, voice["edge_voice"], rate=voice["edge_rate"], pitch=voice["edge_pitch"], boundary="WordBoundary")
-    words = []
-    with open(path, "wb") as f:
-        async for x in c.stream():
-            if x["type"] == "audio":
-                f.write(x["data"])
-            elif x["type"] == "WordBoundary":
-                words.append([x["offset"] / 1e7, x["duration"] / 1e7, x["text"]])
-    return words
+    for k in range(5):
+        name = voice["edge_voice"] if k < 3 else voice["spare"]
+        words = []
+        try:
+            c = edge_tts.Communicate(text, name, rate=voice["edge_rate"], pitch=voice["edge_pitch"], boundary="WordBoundary")
+            with open(path, "wb") as f:
+                async for x in c.stream():
+                    if x["type"] == "audio":
+                        f.write(x["data"])
+                    elif x["type"] == "WordBoundary":
+                        words.append([x["offset"] / 1e7, x["duration"] / 1e7, x["text"]])
+            if words:
+                return words
+        except Exception as e:  # noqa: BLE001
+            print(f"voice {name}, try {k + 1}: {type(e).__name__}")
+        await asyncio.sleep(3 * (k + 1))
+    raise RuntimeError(f"no voice for: {text}")
 
 
 def chunks(say: str, words: list, dur: float) -> list[tuple[float, float, str]]:
