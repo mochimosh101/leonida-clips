@@ -921,16 +921,19 @@ const LOW_CARRY = new Set(["bag", "bucket"]);
 const BLADES = new Set(["sword", "wand", "flashlight"]);
 function carryPose(t, ch) {
   if (!ch.carry || !ch.hold || !t.elbows) return;
-  const D = Math.PI / 180, n = ch.hold, bob = Math.sin((ch.clip_t ?? 0) * 3.1) * 2.5;
-  const set = (i, fwd, out, elb) => {
-    t.arms[i].quaternion.identity(); t.arms[i].rotation.set(-fwd * D, 0, (i ? out : -out) * D);
+  // fwd: upper arm forward; out: away from the body; inn: forearm swung across the chest (a forearm pointing at the
+  // camera reads as a hanging arm from the front, 12-24 still); elb: forearm bend
+  const D = Math.PI / 180, n = ch.hold, bob = Math.sin((ch.clip_t ?? ch.t ?? 0) * 3.1) * 2.5;
+  const set = (i, fwd, out, inn, elb) => {
+    const sx = i ? 1 : -1;
+    t.arms[i].quaternion.identity(); t.arms[i].rotation.set(-fwd * D, -sx * inn * D, sx * out * D, "YXZ");
     t.elbows[i].quaternion.identity(); t.elbows[i].rotation.x = -elb * D;
   };
-  if (LOW_CARRY.has(n)) set(1, 4 + bob * 0.4, 6, 6);
-  else if (BLADES.has(n)) set(1, 28 + bob, 8, 62);
-  else if (TWO_HANDS.has(n)) { set(1, 30 + bob, -16, 84); set(0, 30 + bob, -16, 84); }
-  else if (n === "phone" && ch.look_phone) set(1, 42 + bob * 0.5, -10, 112);
-  else set(1, 26 + bob, -4, 92);
+  if (LOW_CARRY.has(n)) set(1, 4 + bob * 0.4, 8, 0, 8);
+  else if (BLADES.has(n)) set(1, 20 + bob, 16, -15, 60);
+  else if (TWO_HANDS.has(n)) { set(1, 22 + bob, 4, 45, 95); set(0, 22 + bob, 4, 45, 95); }
+  else if (n === "phone" && ch.look_phone) set(1, 30 + bob * 0.5, 4, 40, 125);
+  else set(1, 18 + bob, 6, 50, 100);
 }
 
 function holdProp(t, name) {
