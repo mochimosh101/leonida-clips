@@ -38,12 +38,12 @@ SCENES = [
          ("kevin", "I'm in there four hundred times!", 2.3, 4.6, 1.7, .86, .5, 400, .0),
          ("barry", "On one video, Kevin. That counts once.", 4.7, 6.0, 1.0, .5, .45, 400, .15)]),
     (4, []),
-    (3, [("barry", "We have a winner! Well done!", 2.0, 5.5, 1.0, .5, .45, 815, 1.6)]),
+    (3, [("barry", "We have a winner! Well done!", 2.0, 5.5, 1.0, .5, .45, 0, 1.6)]),
     (5, [("barry", "Winner, reply to my pinned comment, with the code in it.", .5, 3.0, 1.0, .5, .45, 1235, .1),
          ("barry", "Then email me, within seven days.", 3.0, 4.7, 1.0, .5, .45, 1235, .1),
          ("barry", "Under eighteen? Use a parent's email.", 4.7, 6.0, 1.0, .5, .45, 1235, .3)]),
     (6, [("barry", "I never ask for passwords, or payment.", .0, 1.1, 1.0, .5, .45, 400, .1),
-         ("barry", "Anyone who does, is a fake Barry.", 1.2, 6.0, 1.0, .5, .45, 400, 1.0)]),
+         ("barry", "Anyone who does is a fake Barry.", 1.2, 6.0, 1.0, .5, .45, 400, 1.0)]),
 ]
 
 
@@ -132,6 +132,19 @@ def text_card(text: str, size: int, fill, width: int = 960) -> Image.Image:
     im = im.filter(ImageFilter.GaussianBlur(9))
     ImageDraw.Draw(im).text((W // 2, size), text, font=f, anchor="mm", fill=(*fill, 255), stroke_width=11, stroke_fill=(16, 18, 34, 255))
     return im
+
+
+def gift_card() -> Image.Image:
+    """The prize, drawn plainly: no logo."""
+    s, w, h = 2, 430, 262
+    im = Image.new("RGBA", ((w + 60) * s, (h + 60) * s), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([34 * s, 42 * s, (w + 34) * s, (h + 42) * s], 30 * s, fill=(0, 0, 0, 130))
+    im = im.filter(ImageFilter.GaussianBlur(14))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([30 * s, 30 * s, (w + 30) * s, (h + 30) * s], 30 * s, fill=(22, 112, 58, 255), outline=(255, 205, 64, 255), width=9 * s)
+    d.text(((w / 2 + 30) * s, 118 * s), "$15", font=font(118 * s), anchor="mm", fill="white")
+    d.text(((w / 2 + 30) * s, 222 * s), "ROBLOX GIFT CARD", font=fit("ROBLOX GIFT CARD", 370 * s, 44 * s), anchor="mm", fill=(255, 214, 64))
+    return im.resize((w + 60, h + 60), Image.LANCZOS).rotate(4, resample=Image.BICUBIC, expand=True)
 
 
 def steps_card(rows: list[tuple[str, str]], lit: int) -> Image.Image:
@@ -249,9 +262,11 @@ def build(clips: str, out: str) -> list[dict]:
                 paste(im, pic, W / 2, y, 1 + .12 * max(0, 1 - (t - a) / .1))
 
     def the_wheel(fr: np.ndarray) -> None:
-        still, big_out = hub(), {n: text_card(n, 104, (255, 255, 255), 740) for n in OUT}
+        still, big_out = hub(), {n: text_card(n, 96, (255, 255, 255), 600) for n in OUT}
         stamp = text_card("OUT!", 150, (255, 84, 84))
-        shares, angle = dict.fromkeys(FIVE, 1.0), 200.0
+        plate = Image.new("RGBA", (2 * R - 30, 350), (0, 0, 0, 0))
+        ImageDraw.Draw(plate).rounded_rectangle([0, 0, plate.width - 1, 349], 46, fill=(16, 18, 34, 226), outline=(255, 84, 84, 255), width=9)
+        shares, angle, blur = dict.fromkeys(FIVE, 1.0), 40.0, 0.0
         base = wheel(shares)
 
         def draw(t: float, scale: float = 1.0, caps=(), extra=None, bump: float = 0, zoom: float = 1.0) -> None:
@@ -259,7 +274,11 @@ def build(clips: str, out: str) -> list[dict]:
             s = (count / FPS) % loop
             im = shot(fr, s if s < loop / 2 else loop - s)
             paste(im, wheel_shadow, CX + 6, CY + 16, scale)
-            paste(im, base.rotate(-angle, resample=Image.BICUBIC), CX, CY + bump, scale)
+            disc = base.rotate(-angle, resample=Image.BICUBIC)
+            if blur > 5:                                          # smear it while it is fast
+                for k in (1, 2):
+                    disc = Image.blend(disc, base.rotate(-angle + blur * k / 3, resample=Image.BICUBIC), 1 / (k + 1))
+            paste(im, disc, CX, CY + bump, scale)
             if scale > .97:
                 im.paste(still, (0, int(bump)), still)
             if extra:
@@ -267,16 +286,16 @@ def build(clips: str, out: str) -> list[dict]:
             captions(im, caps, t, 1052)
             if zoom > 1.004:
                 w, h = W / zoom, H / zoom
-                l, u = (W - w) * .55, (H - h) * .3
+                l, u = (W - w) * .62, (H - h) * .3
                 im = im.resize((W, H), Image.BILINEAR, box=(l, u, l + w, u + h))
             emit(im)
 
-        def react(who: str, words: str, x: float, y: float) -> None:
-            """Cut to one face for a line."""
-            t0 = count / FPS
-            caps, end = speak(who, words, t0)
-            for i in range(round((end + .2) * FPS)):
-                im = shot(fr, 1.2 + i / FPS, 2.1 + .1 * i / FPS, x, y)
+        def react(clip: np.ndarray, who: str, words: str, a: float, b: float, z: float, x: float, y: float) -> None:
+            """Cut to a close-up for a line."""
+            caps, end = speak(who, words, count / FPS)
+            n = round((end + .25) * FPS)
+            for i in range(n):
+                im = shot(clip, a + (b - a) * i / n, z * (1 + .05 * i / n), x, y)
                 captions(im, caps, count / FPS, 430)
                 emit(im)
         sh = Image.new("RGBA", (2 * R + 120, 2 * R + 120), (0, 0, 0, 0))
@@ -284,14 +303,15 @@ def build(clips: str, out: str) -> list[dict]:
         wheel_shadow = sh.filter(ImageFilter.GaussianBlur(20))
 
         t0 = count / FPS
-        caps, end = speak("barry", "Here are the final five. If it lands on you, you're out!", t0 + .1)
+        caps, end = speak("barry", "Here are the final five!", t0 + .1)
         snd.pop(t0 + .05, .5)
         for i in range(int((end + .3) * FPS)):
-            angle += 1.2
             draw(count / FPS, back(i / FPS / .4), caps)
-        talk = [None, ("mia", "So close!", .5, .68), ("kevin", "I can't look!", .78, .68), ("barry", "Final two. Don't blink!", .22, .66)]
+        kevin, pair = frames_of(clips, 7), frames_of(clips, 8)
+        react(pair, "barry", "If it lands on you, you're out!", .2, 2.2, 1.5, .27, .52)
+        talk = {2: (kevin, "kevin", "I can't look!", 2.9, 5.2, 1.5, .5, .53), 3: (pair, "barry", "Final two. Don't blink!", 1.2, 3.4, 1.12, .5, .6)}
         for k, gone in enumerate(OUT):
-            if talk[k]:
+            if k in talk:
                 react(*talk[k])
             spin = (1.9, 1.7, 1.7, 3.3)[k]
             a, total, mid = 0.0, sum(shares.values()), 0.0
@@ -312,20 +332,23 @@ def build(clips: str, out: str) -> list[dict]:
                     snd.tick(count / FPS)
                 speed = angle - prev
                 prev = angle
-                draw(count / FPS, zoom=1 + (.10 if k < 3 else .2) * (i / (spin * FPS)) ** 2, bump=(2 if i % 2 else -2) if speed > 12 else 0)
+                blur = speed
+                draw(count / FPS, zoom=1.16 if k == 1 else 1 + (.06 if k < 3 else .16) * (i / (spin * FPS)) ** 2, bump=(2 if i % 2 else -2) if speed > 12 else 0)
+            blur, view = 0.0, (1.06, 1.16, 1.06, 1.16)[k]
             t0 = count / FPS                                      # landed
             base = wheel(shares, gone, False)
             snd.pop(t0, .55)
             snd.note(t0 + .02, 58, .4, .16, 5, -7)
-            hold = .75 if k < 3 else .95
+            hold = 1.15
 
             def landed(im: Image.Image, t0=t0, gone=gone) -> None:
                 p = count / FPS - t0
-                paste(im, big_out[gone], CX, CY - 62, back(p / .16))
+                paste(im, plate, CX, CY, back(p / .16))
+                paste(im, big_out[gone], CX, CY - 72, back(p / .16))
                 if p > .12:
-                    paste(im, stamp, CX, CY + 82, back((p - .12) / .16))
+                    paste(im, stamp, CX, CY + 76, back((p - .12) / .16))
             for i in range(int(hold * FPS)):
-                draw(count / FPS, extra=landed, bump=8 * math.exp(-i / 2.5) * (-1) ** i)
+                draw(count / FPS, zoom=view, extra=landed, bump=8 * math.exp(-i / 2.5) * (-1) ** i)
             left = [n for n in FIVE if n in shares and n != gone]
             a0, old = angle, dict(shares)
             for i in range(9):                                    # the others grow into the gap
@@ -333,9 +356,10 @@ def build(clips: str, out: str) -> list[dict]:
                 shares = {n: (1.0 if n in left else max(1e-4, 1 - p)) for n in old}
                 base = wheel(shares, gone)
                 angle = a0 + 5 * p
-                draw(count / FPS)
+                draw(count / FPS, zoom=view)
             shares = dict.fromkeys(left, 1.0)
             base = wheel(shares)
+        react(pair, "mia", "No way!", 3.9, 5.8, 1.08, .5, .6)
 
     for n, lines in SCENES:
         fr = frames_of(clips, n)
@@ -347,6 +371,7 @@ def build(clips: str, out: str) -> list[dict]:
         wins = text_card("WINS!", 120, (255, 214, 64)) if n == 3 else None
         if n == 3:
             snd.fanfare(count / FPS)
+        prize = gift_card()
         if n in (1,):
             snd.fanfare(count / FPS + .75)
         rows = [("REPLY to the pinned comment", "with the code that is in it"), ("EMAIL within 7 days", EMAIL),
@@ -368,9 +393,12 @@ def build(clips: str, out: str) -> list[dict]:
                     paste(im, name, W / 2, 470, back(p) * (1 + .025 * math.sin(t * 7)))
                     if t > .3:
                         paste(im, wins, W / 2, 650, back((t - .3) / .2))
+                if n == 1 and k == 1 and t > .5:
+                    paste(im, prize, 740, 690, back((t - .5) / .2))
                 if card:
                     paste(im, card, W / 2, 250 + 235, 1)
-                captions(im, caps, count / FPS, cy)
+                if cy:
+                    captions(im, caps, count / FPS, cy)
                 emit(im)
     enc.stdin.close()
     enc.wait()
@@ -403,7 +431,8 @@ def check(path: str, script: list[dict]) -> float:
            "move, also when they speak. Barry hosts (green bowler, brown moustache, green apron); Kevin has a pink lampshade hat; Mia has "
            "purple hair. Five real entrants' YouTube handles are on a prize wheel. The name the red pointer on the right lands on is OUT, and "
            f"the last one left, {WINNER}, wins. Then the claim steps, then a purple impostor whose fake moustache falls off. Names on a "
-           "spinning wheel are at any angle and blurred while it turns; that is expected. Check that the winner's name, the claim steps and "
+           "spinning wheel are at any angle and blurred while it turns; that is expected. The line over the winner's title card has no caption on purpose, "
+           "because the title says it. Check that the winner's name, the claim steps and "
            "the email address are easy to read.")
     runs = []
     for _ in range(3):
