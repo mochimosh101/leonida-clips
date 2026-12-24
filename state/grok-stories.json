@@ -77,16 +77,16 @@
       {
        "use_from": 0,
        "use_to": 1.2,
-       "zoom": 1.7,
-       "x": 0.72,
-       "y": 0.42,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
        "caption": "top"
       },
       {
        "use_from": 1.3,
-       "use_to": 5.4,
-       "zoom": 1.15,
-       "x": 0.4,
+       "use_to": 3.8,
+       "zoom": 1.0,
+       "x": 0.5,
        "y": 0.45,
        "caption": "top",
        "hold": 0.35
@@ -98,11 +98,11 @@
     "lines": [
      {
       "who": "narrator",
-      "say": "Lie too much, and you vanish completely."
+      "say": "Our weatherman lied every single day."
      },
      {
       "who": "narrator",
-      "say": "That was our weatherman."
+      "say": "Now we just have his umbrella."
      }
     ],
     "picture": "A TV weatherman in a yellow suit holds a yellow umbrella in the road",
@@ -115,15 +115,15 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.6,
-       "use_to": 3.9,
+       "use_from": 0.2,
+       "use_to": 3.3,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "caption": "top"
       },
       {
-       "use_from": 4.1,
+       "use_from": 3.6,
        "use_to": 6.0,
        "zoom": 1.35,
        "x": 0.55,
@@ -227,9 +227,9 @@
       {
        "use_from": 4.4,
        "use_to": 6.0,
-       "zoom": 1.3,
-       "x": 0.45,
-       "y": 0.3,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
        "caption": "low"
       }
      ]
@@ -246,29 +246,29 @@
       "say": "Say that again, Kevin."
      }
     ],
-    "picture": "Kevin stands beside the hem of the villain's coat; two wooden poles stick out under it",
+    "picture": "Kevin, in his pink lampshade hat, stands beside the hem of the villain's coat; two wooden poles stick out under it",
     "clip": "The poles tap on the road, Kevin bends down to look, then straightens up shocked",
     "must_show": "wooden poles instead of feet",
     "same_as": 0,
-    "take": 1,
+    "take": 2,
     "redo": "picture",
-    "picture_post": "01edc5a0-4f7f-4d4a-9d74-b606ae2a3ce7",
+    "picture_post": "c8c2cb85-dbf0-47a3-ada1-9b8b78b046aa",
     "check": {
      "cuts": [
       {
-       "use_from": 1.0,
-       "use_to": 4.9,
+       "use_from": 0.4,
+       "use_to": 4.3,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "caption": "top"
       },
       {
-       "use_from": 5.45,
+       "use_from": 4.8,
        "use_to": 6.0,
-       "zoom": 1.5,
-       "x": 0.3,
-       "y": 0.42,
+       "zoom": 1.4,
+       "x": 0.36,
+       "y": 0.5,
        "caption": "low"
       }
      ]
@@ -308,14 +308,14 @@
       },
       {
        "use_from": 0.8,
-       "use_to": 4.4,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "mid"
+       "use_to": 3.5,
+       "zoom": 1.5,
+       "x": 0.35,
+       "y": 0.68,
+       "caption": "top"
       },
       {
-       "use_from": 4.4,
+       "use_from": 3.6,
        "use_to": 6.0,
        "zoom": 1.4,
        "x": 0.7,
