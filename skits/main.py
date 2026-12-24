@@ -30,7 +30,7 @@ CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out", "punch", "fight",
            "hit", "knockback", "throw", "sword", "magic", "push", "slide", "sit", "eat", "think", "nod", "look_phone",
-           "show", "pickup"]
+           "show", "pickup", "open", "carry", "ouch", "fix", "hide", "block", "strut"]
 SCENES = ["shop", "obby", "spawn", "trade"]
 PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money"]
 LAST_RENDER: dict = {}

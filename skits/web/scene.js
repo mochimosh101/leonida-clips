@@ -821,21 +821,40 @@ const PROP_MAKERS = {
     const band = block(0.2, 0.24, 0.52, [240, 210, 80], 0.01); band.position.y = 0.08; g.add(band); g.rotation.x = Math.PI / 2; return g; },
 };
 export const PROP_NAMES = Object.keys(PROP_MAKERS);
+// Grip: where the hand holds each prop (prop-local, before PROP_SCALE) and how it tilts toward the camera. The prop
+// used to hang off the forearm along its axis, so a phone held at the chest pointed out like a stick and a gift floated
+// past the fist (12-24 stills). Now it sits in the hand, upright, facing where the character faces, every frame.
+const PROP_SCALE = 1.2;
+const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt back (rad)
+  phone: [0, 0.45, 0.15, -0.35], book: [0, 0.4, 0.2, -0.3], letter: [0, 0.35, 0.15, -0.3], map: [0, 0.35, 0.15, -0.3],
+  photo: [0, 0.4, 0.15, -0.25], clock: [0, 0.55, 0.2, -0.1], sword: [0, 0.15, 0.15, 0.25], wand: [0, 0.1, 0.12, 0.2],
+  flashlight: [0, 0.1, 0.2, 1.2], key: [0, 0.3, 0.12, -0.1], coin: [0, 0.4, 0.15, -0.2], balloon: [0, 0, 0, 0],
+  cup: [0, 0.3, 0.1, 0], trophy: [0, 0.45, 0.15, 0], cake: [0, 0.35, 0.35, 0], cake_slice: [0, 0.35, 0.35, 0],
+  pizza: [0, 0.4, 0.3, -0.6], burger: [0, 0.35, 0.2, 0], gift: [0, 0.45, 0.3, 0], egg: [0, 0.5, 0.15, 0],
+  ball: [0, 0.5, 0.25, 0], camera: [0, 0.35, 0.3, 0], money: [0, 0.3, 0.2, -0.3],
+};
 function holdProp(t, name) {
   t.props = t.props || {};
   for (const k in t.props) t.props[k].visible = (k === name);
   if (!name || !PROP_MAKERS[name]) return;
+  const arm = t.elbows ? t.elbows[1] : t.arms[1];
   if (!t.props[name]) {
-    const arm = t.elbows ? t.elbows[1] : t.arms[1];
     let low = 0;                                   // lowest point of the arm in its own (shoulder-pivot) space = the hand
     for (const o of arm.children) if (o.isMesh) { o.geometry.computeBoundingBox(); low = Math.min(low, o.position.y + o.geometry.boundingBox.min.y * o.scale.y); }
+    t.handY = (low < -0.5 ? low : -2.4) + 0.25;
     const p = PROP_MAKERS[name]();
-    p.scale.setScalar(1.35);
-    p.position.set(0, (low < -0.5 ? low : -2.4) + 0.2, 0.6);
+    p.scale.setScalar(PROP_SCALE);
     p.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-    arm.add(p);
+    t.root.add(p);
     t.props[name] = p;
   }
+  const p = t.props[name];
+  t.root.updateMatrixWorld(true);
+  const hand = arm.localToWorld(new THREE.Vector3(0, t.handY, 0));
+  t.root.worldToLocal(hand);
+  const g = GRIP[name] || [0, 0.35, 0.2, 0];
+  p.rotation.set(g[3], 0, 0);
+  p.position.set(hand.x + g[0] * PROP_SCALE, hand.y + g[1] * PROP_SCALE, hand.z + g[2] * PROP_SCALE);
 }
 
 // state: {scene, zoom, focus_px, transparent, chars: [{id, x_px, dy_px, ...pose}]}

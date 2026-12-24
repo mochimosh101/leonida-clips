@@ -287,6 +287,21 @@ def _shot(s, u, bi=0):
     return menu[si % len(menu)]
 
 
+def _spread(chars, gap=3.0):
+    """Keep bodies apart: two characters standing closer than about a body width at the same depth overlap into one
+    tangled shape (calibration 12-23: "tangled bodies" was the fatal defect in a passed story). Walkers and fallers
+    keep their own path."""
+    still = [c for c in chars if c.get("clip") not in ("Sprint_Loop", "Jog_Fwd_Loop", "Death01", "Roll")]
+    still.sort(key=lambda c: c["x_st"])
+    for a, b in zip(still, still[1:]):
+        if abs(a.get("z", 0) - b.get("z", 0)) > 1.5:
+            continue
+        need = gap * (a.get("size", 1) + b.get("size", 1)) / 2 - (b["x_st"] - a["x_st"])
+        if need > 0:
+            a["x_st"] = round(a["x_st"] - need / 2, 3)
+            b["x_st"] = round(b["x_st"] + need / 2, 3)
+
+
 def states(beats, total):
     from skits import anim
     from skits.draw import SAFE_CX
@@ -364,6 +379,7 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)), look=side, turn=_turn(c, u), hold=c.get("hold", ""),
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
+        _spread(chars)
         extra = {}
         world = WORLDS.get(s["scene"])
         if world:

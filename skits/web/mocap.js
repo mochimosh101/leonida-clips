@@ -158,6 +158,21 @@ function gainDir(d, g) {         // angle away from hanging straight down x g (c
   return DOWN.clone().applyAxisAngle(ax, Math.min(Math.PI * 0.94, ang * g));
 }
 
+const TALK = /^(Idle_Talking_Loop|Idle_Loop|Sitting_Talking_Loop)$/;
+// Box arms hang from the shoulder at the side of a box torso, so an upper arm that swings inward, or a forearm that
+// folds back across the belly, goes straight through the body (12-24 stills: hands buried in torsos, "tangled
+// bodies" in the reviewer's notes). Keep the upper arm out to its own side, and let a forearm cross the body only
+// in front of it.
+function clearOfBody(up, fore, side) {
+  up = up.clone(); fore = fore.clone();
+  if (up.y < 0.2 && side * up.x < 0.06) { up.x = side * 0.06; up.normalize(); }
+  if (side * fore.x < -0.25 && fore.z < 0.45) {          // reaching across the body: bring it forward instead
+    fore.x = side * -0.25; fore.z = Math.max(fore.z, 0.45); fore.normalize();
+  }
+  if (fore.z < -0.35 && fore.y > -0.6) { fore.z = -0.35; fore.normalize(); }   // never folded back into the torso
+  return [up, fore];
+}
+
 // pose one of our toys from a clip sample. Returns false if the clip is missing (caller falls back to pose2).
 export function applyClip(t, ch) {
   if (!LIB.ready || !ch.clip || !LIB.clips[ch.clip]) return false;
@@ -204,7 +219,11 @@ export function applyClip(t, ch) {
       up = capDir(up, STYLE.LOCO_ARM_MAX);
       fore = fore.lerp(up, STYLE.STRAIGHT).normalize();
     }
+    if (TALK.test(ch.clip) && !(ch.clip2 && (ch.mix || 0) > 0.5)) {   // talking idles: gestures in front, not flung wide
+      up.x *= 0.55; up = capDir(up.normalize(), 50);                     // (12-24: Barry's arms out through the counter)
+    }
     fore = capBend(up, fore, loco ? STYLE.LOCO_ELBOW_MAX : STYLE.ELBOW_MAX);
+    [up, fore] = clearOfBody(up, fore, i === 0 ? -1 : 1);
     aim(t.arms[i], t.root, up);
     t.arms[i].updateMatrixWorld(true);
     aim(t.elbows[i], t.root, fore);
