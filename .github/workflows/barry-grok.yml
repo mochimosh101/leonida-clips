@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: barry-grok
+  group: barry-grok-look-test
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
+        with: { ref: claude/grok-look-test }
       - name: Get the clips
         run: |
           git fetch -q --depth 1 origin grok/clips && git worktree add -q /tmp/clips FETCH_HEAD && exit 0
@@ -47,19 +47,12 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
         run: python -m skits.grok_story /tmp/clips ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: Save the story and its cut
+      - name: Keep the cut on a preview branch
         if: always()
         run: |
-          git config user.name "autoclip-bot"
-          git config user.email "autoclip-bot@users.noreply.github.com"
-          cd /tmp/clips
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -qm "Barry Grok story cut"
-            for i in 1 2 3; do git push -q origin HEAD:refs/heads/grok/clips && break; git pull -q --rebase origin grok/clips; done
-          fi
-          cd "$GITHUB_WORKSPACE"
-          git add state/grok-stories.json state/grok-jobs.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -qm "Record Barry Grok story"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+          git config --global user.name "autoclip-bot"
+          git config --global user.email "autoclip-bot@users.noreply.github.com"
+          mkdir -p /tmp/pv && cp /tmp/clips/ready-2612241500.mp4 /tmp/clips/held-2612241500.mp4 state/grok-stories.json /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b pv && git add -A && git commit -qm "Grok look test"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git push -qf origin pv:refs/heads/previews/grok-look
