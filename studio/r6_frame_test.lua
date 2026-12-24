@@ -9,9 +9,16 @@ local root = workspace:FindFirstChild("SP_R6Test")
 if root then root:Destroy() end
 root = Instance.new("Folder"); root.Name = "SP_R6Test"; root.Parent = workspace
 
-local spawnSet = workspace:FindFirstChild("Sets") and workspace.Sets:FindFirstChild("spawn")
-local origin = spawnSet and spawnSet:GetPivot() or CFrame.new(0, 0, 0)
-local groundY = origin.Position.Y + 3
+-- Rerun 1 (12-24): there is no workspace.Sets; the sets sit in workspace (TownStreet, BarryShop, ...). Stand on the
+-- TownStreet floor, found by a raycast down from above its pivot.
+local street = workspace:FindFirstChild("TownStreet")
+assert(street, "workspace.TownStreet not found")
+local piv = street:GetPivot()
+local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {street}
+local hit = workspace:Raycast(piv.Position + Vector3.new(0, 80, 0), Vector3.new(0, -200, 0), params)
+local floorY = hit and hit.Position.Y or piv.Position.Y
+local origin = CFrame.new(piv.Position.X, floorY, piv.Position.Z) * (piv - piv.Position)
+print("SP_R6TEST floorY=" .. floorY .. (hit and (" on " .. hit.Instance:GetFullName()) or " (no hit, using pivot)"))
 
 -- one R6 character (Kevin's colours), no catalog items, so nothing depends on layered clothing
 local desc = Instance.new("HumanoidDescription")
@@ -29,6 +36,7 @@ print("SP_R6TEST rig motors=" .. motors .. " animationconstraints=" .. ajc)
 
 -- stock R6 walk clip, scrubbed by TimePosition (laSenu method)
 local hum = kid:FindFirstChildOfClass("Humanoid")
+hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None   -- rerun 1: the "TestKid" name tag showed
 local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
 local walkA = Instance.new("Animation"); walkA.AnimationId = "rbxassetid://180426354"
 local walk = animator:LoadAnimation(walkA); walk:Play(0); walk:AdjustSpeed(0)
@@ -59,7 +67,7 @@ _G.SP_FRAME = function(t)
 	local fx = x - 5
 	local step = math.sin(t * 9)
 	local base = origin * CFrame.new(fx, 0, 2) * CFrame.Angles(0, math.rad(90), 0)
-	body.CFrame = base * CFrame.new(0, 5.3 + 0.15 * math.abs(step), 0) * CFrame.Angles(0, 0, math.rad(4 * step))
+	body.CFrame = base * CFrame.new(0, 4.7 + 0.15 * math.abs(step), 0) * CFrame.Angles(0, 0, math.rad(4 * step))
 	handle.CFrame = body.CFrame * CFrame.new(1.25, 0.6, -1.25)
 	eyeL.CFrame = body.CFrame * CFrame.new(-0.6, 1.6, -1.25); eyeR.CFrame = body.CFrame * CFrame.new(0.6, 1.6, -1.25)
 	legL.CFrame = base * CFrame.new(-0.8, 1.6, 0) * CFrame.Angles(math.rad(30 * step), 0, 0) * CFrame.new(0, -0.5, 0)
