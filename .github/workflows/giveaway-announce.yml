@@ -9,6 +9,7 @@ on:
       thread: {description: "check: winner comment id", required: false}
       winner: {description: "winner @handle", required: true}
       code: {description: "claim code", required: true}
+      key: {description: "config section: giveaway or giveaway_newyear", required: false, default: "giveaway"}
 
 permissions:
   contents: read
@@ -33,4 +34,5 @@ jobs:
           THR: ${{ inputs.thread }}
           WIN: ${{ inputs.winner }}
           CODE: ${{ inputs.code }}
-        run: python -m autoclip.giveaway --config config.roblox.yaml "$ACT" --video "$VID" --thread "$THR" --winner "$WIN" --code "$CODE"
+          KEY: ${{ inputs.key || 'giveaway' }}
+        run: python -m autoclip.giveaway --config config.roblox.yaml --key "$KEY" "$ACT" --video "$VID" --thread "$THR" --winner "$WIN" --code "$CODE"

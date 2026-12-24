@@ -161,3 +161,39 @@ giveaway:
       - ["Rules in description", "Rules"]
   description: |
     🎁 GIVEAWAY: $15 Roblox digital gift card. Comment on at least 3 different Spawn Point Shorts between Dec 4 and Dec 22, 2026 (Pacific). Every different Short you comment on is one more chance (up to 10). One prize per person. Free to enter, no subscribe or like needed. 13+, under 18 needs a parent's OK. Winner drawn at random and named in a Short; claim within 7 days by emailing spawnpointbarry@outlook.com. Barry's only Roblox account is Barry_Spawnpoint. We never ask for passwords, payment, Telegram or WhatsApp. Not sponsored by YouTube or Roblox. Full rules: https://github.com/mochimosh101/leonida-clips/blob/main/docs/giveaway-rules-roblox.md
+
+# New Year giveaway (Mochi 2026-12-24: chances per Short plus "Barry's favorite comments"; likes and views never count).
+# Launched 2026-12-24 on Mochi's "Start it asap". Separate from the Dec 4-22 giveaway above. Rules: docs/giveaway-rules-roblox-newyear.md
+giveaway_newyear:
+  enabled: true
+  start: "2026-12-24T17:00:00Z"     # Dec 24, 9 AM Pacific
+  end: "2027-01-02T07:59:59Z"       # end of Jan 1 Pacific
+  min_videos: 3
+  max_tickets: 10
+  min_account_age_days: 30
+  backups: 2
+  picks:                           # one favourite comment a day, named in a public reply
+    hour: 17                       # from 5 PM Pacific
+    lookback_hours: 48
+    bonus: 3                       # extra chances per pick
+    max_per_person: 2              # so 10 + 6 = 16 chances at most
+  prize: "$15 Roblox digital gift card"
+  claim_email: "spawnpointbarry@outlook.com"
+  roblox_account: "Barry_Spawnpoint"
+  outro:
+    file: assets/giveaway/newyear-card.mp4   # finished card; Shorts post without a card until this file exists
+  card:                            # how that file is made (autoclip/giveaway_card.py, giveaway-card.yml): Grok clips + wording
+    clips: [assets/giveaway/newyear-gift.mp4, assets/giveaway/newyear-stage.mp4]
+    line: "New Year giveaway! Comment on three Shorts to win a fifteen dollar Roblox gift card! My favorites get bonus chances!"
+    rate: "+22%"
+    cut_at: "Comment"              # second clip starts on this word
+    title: [["NEW YEAR", 120], ["GIVEAWAY!", 112]]
+    lines:                         # text, size, colour, height on screen, spoken word that brings it in
+      - ["WIN A $15", 118, yellow, 330, cut]
+      - ["ROBLOX GIFT CARD", 66, yellow, 445, cut]
+      - ["Comment on 3 Shorts", 60, white, 590, cut]
+      - ["Barry's favorites", 54, white, 710, favorites]
+      - ["get bonus chances", 54, white, 780, favorites]
+      - ["Ends Jan 1. Rules below", 46, yellow, 905, bonus]
+  description: |
+    🎁 NEW YEAR GIVEAWAY: $15 Roblox digital gift card. Comment on at least 3 different Spawn Point Shorts from Dec 24, 2026 (9 AM Pacific) through Jan 1, 2027. This is a new giveaway, separate from the Dec 4-22 one, so earlier comments don't carry over. Every different Short you comment on is one chance (up to 10). Barry also picks one favorite comment a day for 3 bonus chances (up to 2 picks each). Likes and views don't count. One prize. Free to enter, no subscribe or like needed. 13+, under 18 needs a parent's OK. Winner drawn at random on Jan 2 and named in a Short; claim within 7 days by emailing spawnpointbarry@outlook.com. Barry's only Roblox account is Barry_Spawnpoint. We never ask for passwords, payment, Telegram or WhatsApp. Not sponsored by YouTube or Roblox. Full rules: https://github.com/mochimosh101/leonida-clips/blob/main/docs/giveaway-rules-roblox-newyear.md

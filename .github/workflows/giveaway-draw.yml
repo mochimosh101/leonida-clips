@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       action: {description: "draw, or tally (list who qualified, read-only, no draw)", required: true, default: "draw"}
+      key: {description: "config section: giveaway or giveaway_newyear", required: false, default: "giveaway"}
 
 permissions:
   contents: read
@@ -29,9 +30,10 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
           ACT: ${{ inputs.action }}
+          KEY: ${{ inputs.key || 'giveaway' }}
         run: |
-          if [ "$ACT" = tally ]; then python -m autoclip.giveaway --config config.roblox.yaml tally; echo '{}' > giveaway-draw.json
-          else python -m autoclip.giveaway --config config.roblox.yaml draw --out giveaway-draw.json; fi
+          if [ "$ACT" = tally ]; then python -m autoclip.giveaway --config config.roblox.yaml --key "$KEY" tally; echo '{}' > giveaway-draw.json
+          else python -m autoclip.giveaway --config config.roblox.yaml --key "$KEY" draw --out giveaway-draw.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: giveaway-draw
