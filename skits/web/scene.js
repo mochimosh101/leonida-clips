@@ -917,6 +917,9 @@ function clashCheck(st) {
     const torso = shrink(partBox(t.upper, [...t.arms, ...t.elbows, t.head, ...props]), 0.85);
     const head = shrink(partBox(t.head), 0.9);
     const hands = t.elbows.map((e) => shrink(partBox(e, props), 0.8));
+    const core = shrink(partBox(t.head), 0.72);             // own forearm through own head (cry pose, dry run 12-24)
+    const fists = t.elbows.map((e) => shrink(partBox(e, props), 0.55));
+    fists.forEach((f, i) => { if (f.intersectsBox(core)) out.push(ch.id + ":hand" + i + "-in-own-head"); });
     const prop = props.length && ch.hold !== "sword" ? shrink(partBox(props[0]), 0.8) : null;   // a blade's box always reaches the head
     parts.push({ id: ch.id, torso, head, hands, prop });
   }

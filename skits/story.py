@@ -933,6 +933,7 @@ def overlay(frame, t, beats, draw):
         if (ch[0][0] - 0.05 <= tw or ci == 0) and tw < nxt:
             f = draw.font(96)
             txt = [w[2].upper() for w in ch]
+            txt = [x.rstrip(".,;:") or x for x in txt]   # a lone 'FROM.' / 'WAY.' read as a broken fragment (12-24 reviewer)
             gap = d.textlength(" ", font=f) + 14   # the 10 px outline eats the space ("JUSTADMIT"); +28 read as a double gap
             widths = [d.textlength(x, font=f) for x in txt]
             total_w = sum(widths) + gap * (len(txt) - 1)
