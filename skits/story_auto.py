@@ -353,29 +353,32 @@ def restage(cfg, ep) -> dict:
 
 
 def _no_lonely_runs(src: list[dict]) -> list[dict]:
-    """Sample 3 (12-24) spent 20 s on Kevin alone in one forest set. A third solo beat in a row in the same place
-    gets the last other speaking character beside the hero (the place's two-shot), reacting with a nod."""
-    out, run, last_other = [], 0, None
-    for b in src:
+    """Sample 3 and 5 (12-24): the back half was Kevin alone, centred, facing the camera, shot after shot. In a run of
+    solo beats, the second solo beat in the back half (the third anywhere) gets the last other speaking character
+    beside the hero (the place's two-shot, reacting with a nod). Where that can't work (no two-shot, nobody yet, the
+    bedroom), the shot goes wide with the hero off centre (_wide)."""
+    out, run, recent, half, who = [], 0, [], len(src) // 2, None    # recent: (beat index, character)
+    for i, b in enumerate(src):
         b = dict(b)
         chars = [c for c in dict.fromkeys(b.get("chars") or []) if c in CAST]
         place = b["setup"].rsplit("_", 1)[0]
-        solo = len(chars) == 1 and b["setup"].endswith("_solo")
-        prev = out[-1] if out else None
-        same = prev is not None and prev["setup"].rsplit("_", 1)[0] == place
-        run = run + 1 if (solo and same and run) else (1 if solo else 0)
-        two = place + "_two"
-        if run >= 3 and two in SETUPS and last_other and last_other != chars[0]:
-            b["setup"] = two
-            b["chars"] = chars + [last_other]
-            b["exprs"] = list(b.get("exprs") or [])[:1] + ["shocked" if b.get("mood") in ("tense", "shocked") else "neutral"]
-            b["actions"] = list(b.get("actions") or [b.get("action", "")])[:1] + ["nod"]
+        solo = len(chars) == 1 and b["setup"].endswith(("_solo", "_closeup"))
+        run = run + 1 if (solo and chars[0] == who) else (1 if solo else 0)   # shot / reverse shot is not lonely
+        who = chars[0] if solo else None
+        limit = 2 if i >= half else 3
+        if run >= limit and chars and chars[0] != "barry":
+            two = place + "_two"
+            mate = next((c for j, c in reversed(recent) if c != chars[0] and i - j <= 4), None)
+            if two in SETUPS and place != "bedroom" and mate:
+                last_other = mate
+                b["setup"] = two
+                b["chars"] = chars + [last_other]
+                b["exprs"] = list(b.get("exprs") or [])[:1] + ["shocked" if b.get("mood") in ("tense", "shocked") else "neutral"]
+                b["actions"] = list(b.get("actions") or [b.get("action", "")])[:1] + ["nod"]
+            else:
+                b["_wide"] = True
             run = 0
-        for c in chars:
-            if c != (chars[0] if chars else None) and c != "barry":
-                last_other = c
-        if b.get("voice") in CAST and b["voice"] != (chars[0] if chars else None):
-            last_other = b["voice"]
+        recent += [(i, c) for c in chars if c != "barry" and not c.startswith("townie")]
         out.append(b)
     return out
 
@@ -408,7 +411,11 @@ def to_beats(ep) -> list[dict]:
             if k < len(holds) and holds[k]:
                 c["hold"] = holds[k]
             cast[cid] = c
-        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast,
+        cam = su["cam"]
+        if b.get("_wide"):     # a wider, off-centre frame so a solo run doesn't repeat the same centred shot
+            side = 1 if i % 2 else -1
+            cam = (max(cam[0], 9.4), min(cam[1], 0.84), cam[2] + 1.4 * side)
+        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=cam, cast=cast,
                     night=bool(b["night"] or re.search(r"\b(tonight|night|midnight)\b", b["say"] + " " + (b.get("sign") or ""), re.I)),
                     twist=bool(b.get("twist")), fx=b.get("fx", ""))
         for gk, gn in (("sign", 18), ("count", 12)):      # 2D graphics (watch log session 2)

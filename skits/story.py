@@ -553,7 +553,7 @@ def _grade(arr, night):
         g = a.mean(axis=2, keepdims=True)
         a = (a * 0.8 + g * 0.2)
         a = (a - 110) * 1.12 + 110
-        a = a * np.array([0.7, 0.8, 1.04]) + np.array([6, 10, 26])
+        a = a * np.array([0.4, 0.47, 0.74]) + np.array([2, 6, 26])   # 12-24 sample 5: the old grade still read as day
     else:
         a = (a - 128) * 1.05 + 130
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -909,14 +909,17 @@ def overlay(frame, t, beats, draw):
     focus = _shot(s, u, beats.index(s)).get("focus")      # a reaction shot shows someone else: no name label over
     if s.get("voice") in SPEAKER_COLORS and u < end_cut and focus in (None, s.get("voice")):   # them (reviewer 12-15)
         f = draw.font(60 if CAP_STYLE != "soe" else 46)       # take 20: 44 px names were hard to read on a phone
-        lx = draw.SAFE_CX       # sample 3 (12-24): a centred name in a two-shot read as the other character's;
-        fi = int(round(t * FPS))  # with someone else on screen it sits over the speaker instead
+        lx = draw.SAFE_CX       # sample 3 (12-24): a centred name in a two-shot read as the other character's
+        fi = int(round(t * FPS))
         an = ANCHORS[fi] if 0 <= fi < len(ANCHORS) and ANCHORS[fi] else {}
-        if len(an) > 1 and s["voice"] in an:
-            lx = max(draw.SAFE_X0 + 150, min(draw.SAFE_X1 - 150, an[s["voice"]]["x"]))
-        d.text((lx, (cy - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
-               fill=SPEAKER_COLORS[s["voice"]],
-               stroke_width=8, stroke_fill=(10, 10, 16))
+        if an and s["voice"] not in an:          # speaking off screen: no name over nobody (sample 5, 40.3 s)
+            lx = None
+        elif len(an) > 1:                        # lean toward the speaker but stay with the caption line (sample 5)
+            lx = draw.SAFE_CX + max(-170, min(170, an[s["voice"]]["x"] - draw.SAFE_CX))
+        if lx is not None:
+            d.text((lx, (cy - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+                   fill=SPEAKER_COLORS[s["voice"]],
+                   stroke_width=8, stroke_fill=(10, 10, 16))
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)
         f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))
