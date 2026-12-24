@@ -89,6 +89,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.roblox.yaml")
     ap.add_argument("action", choices=["tally", "draw"])
+    ap.add_argument("--out", help="write the full draw result (every entrant's chances) here and print only a summary")
     args = ap.parse_args()
     g = (yaml.safe_load(open(os.path.join(ROOT, args.config))) or {}).get("giveaway") or {}
     if not g.get("start") or not g.get("end"):
@@ -112,7 +113,17 @@ def main() -> int:
     result = {"seed": seed, "entrants": len(ok), "tickets": {ok[a]["name"]: tickets(ok[a], g) for a in sorted(ok)},
               "winner": {"channel": picks[0], "name": ok[picks[0]]["name"]},
               "backups": [{"channel": c, "name": ok[c]["name"]} for c in picks[1:]]}
-    print(json.dumps(result, indent=2))
+    result["drawn_on"] = dt.date.today().isoformat()
+    result["seed_source"] = "sha256(sorted qualified channel ids joined by ',' + '|' + drawn_on)"
+    if args.out:
+        with open(args.out, "w") as f:
+            json.dump(result, f, indent=2)
+        print(f"total chances {sum(result['tickets'].values())}; seed {seed}")
+        print(f"winner: {result['winner']['name']} ({result['tickets'][result['winner']['name']]} chances)")
+        for i, b in enumerate(result["backups"], 1):
+            print(f"backup {i}: {b['name']} ({result['tickets'][b['name']]} chances)")
+    else:
+        print(json.dumps(result, indent=2))
     return 0
 
 
