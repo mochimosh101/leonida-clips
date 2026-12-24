@@ -83,7 +83,7 @@ local barry = actor("Barry", C(234, 184, 146), C(245, 245, 245), C(40, 40, 50), 
 	hat(C(40, 160, 70), C(250, 210, 40))(m)
 	deco(m, "Torso", "Apron", Vector3.new(1.7, 1.9, 0.12), C(40, 150, 70), CFrame.new(0, -0.1, -0.52))
 	deco(m, "Torso", "Badge", Vector3.new(0.6, 0.25, 0.05), C(250, 210, 40), CFrame.new(0.45, 0.45, -0.6))
-	deco(m, "Head", "Moustache", Vector3.new(1.1, 0.22, 0.15), C(110, 70, 40), CFrame.new(0, -0.18, -0.62))
+	deco(m, "Head", "Moustache", Vector3.new(1.1, 0.22, 0.06), C(110, 70, 40), CFrame.new(0, -0.18, -0.6))   -- take 2: thicker read as a nose in profile
 	deco(m, "Head", "Mark", Vector3.new(0.35, 0.9, 0.35), C(255, 230, 0), CFrame.new(0, 2.4, 0))
 	deco(m, "Head", "MarkDot", Vector3.new(0.35, 0.35, 0.35), C(255, 230, 0), CFrame.new(0, 1.7, 0))
 end)
@@ -175,13 +175,15 @@ _G.SP_FRAME = function(t)
 	pose(kevin, at(0, 0, 0), "idle", t)
 	local back = smooth(1.8, 2.9, t) * (1 - smooth(3.2, 3.35, t)) + smooth(11.0, 11.5, t) * (1 - smooth(11.6, 11.75, t))
 	local fwd = smooth(3.2, 3.35, t) * (1 - smooth(3.6, 4.2, t)) + smooth(11.6, 11.75, t) * (1 - smooth(12.0, 12.6, t))
-	nod(kevin, -22 * back + 28 * fwd)
+	nod(kevin, -12 * back + 12 * fwd)   -- take 2: 28 deg forward hid his eyes under the cap
 	for i, p in ipairs(puffs) do   -- the cloud bursts forward from his face and fades
-		local u = (t >= 3.3 and t < 4.4) and (t - 3.3) / 1.1 or ((t >= 11.7 and t < 12.8) and (t - 11.7) / 1.1 or nil)
+		-- take 2: the puff covered his face at 3.5 s and ghosted it at 12.6 s; now it starts after the nod, blows out to
+		-- his side and is gone before the next shot
+		local u = (t >= 3.45 and t < 4.25) and (t - 3.45) / 0.8 or ((t >= 11.8 and t < 12.4) and (t - 11.8) / 0.6 or nil)
 		if u then
 			local a = i * 0.9
-			p.Size = Vector3.one * (0.6 + 1.6 * u); p.Transparency = 0.15 + 0.85 * u
-			p.CFrame = kevin.m.Head.CFrame * CFrame.new(math.cos(a) * 0.8 * u, math.sin(a) * 0.6 * u, -1 - 3.5 * u)
+			p.Size = Vector3.one * (0.4 + 1.0 * u); p.Transparency = 0.25 + 0.75 * u
+			p.CFrame = kevin.m.Head.CFrame * CFrame.new(1.2 + 2.2 * u + math.cos(a) * 0.5 * u, -0.3 + math.sin(a) * 0.5 * u, -1.2 - 2.0 * u)
 		else
 			p.Transparency = 1
 		end
@@ -192,7 +194,7 @@ _G.SP_FRAME = function(t)
 	elseif t < 9.4 then
 		pose(barry, at(-14 + 10 * smooth(8.6, 9.4, t), -2, -90), "walk", t, 0.8)
 	elseif t < 12.4 then
-		pose(barry, at(-4, -1, toward(-4, -1, 0, 0)), "point", t - 9.4)
+		pose(barry, at(-4, -1, toward(-4, -1, 0, -4)), "point", t - 9.4)   -- take 2: three-quarters to camera, not profile
 	else
 		pose(barry, at(-4, -1, toward(-4, -1, -1, -11)), "jump", t - 12.4)   -- the duck hits him; he turns to us
 	end
@@ -206,11 +208,11 @@ _G.SP_FRAME = function(t)
 	-- camera, shot by shot (SOE: FOV 60, low and three-quarter angles, a new shot every ~1.5 s)
 	if t < 1.6 then shot(60, Vector3.new(-6 + t, 14, -22), Vector3.new(0, 2, 4))
 	elseif t < 3.0 then shot(55, Vector3.new(2, 4.2, -8), Vector3.new(0, 4, 0))
-	elseif t < 3.8 then shot(45, Vector3.new(0.8, 4.6, -4.2), Vector3.new(0, 4.4, 0))
+	elseif t < 3.8 then shot(45, Vector3.new(0.8, 4.0, -4.4), Vector3.new(0, 4.5, 0))   -- lower: eyes under the cap
 	elseif t < 5.6 then shot(65, Vector3.new(-2, 1.2, -9), Vector3.new(2, 30 * (1 - fall) + 10, 20))
 	elseif t < 7.4 then shot(65, Vector3.new(10, 9, -20), Vector3.new(1, 5, 10), t < 6.2 and t or nil)
-	elseif t < 9.0 then shot(55, Vector3.new(5, 6.5, -6), Vector3.new(0, 3.5, 8))    -- past Kevin's side, not his back
-	elseif t < 10.8 then shot(55, Vector3.new(2, 4.5, -8), Vector3.new(-3, 3.8, -1))  -- Barry's front three-quarter
+	elseif t < 9.0 then shot(65, Vector3.new(8, 6, -6), Vector3.new(0, 3.5, 8))    -- take 2: wide enough to the right that Kevin is out
+	elseif t < 10.8 then shot(55, Vector3.new(1, 4.8, -11), Vector3.new(-2, 3.8, -0.5))  -- take 2: Barry and Kevin both in frame
 	else shot(55, Vector3.new(-1, 5, -11), Vector3.new(-2, 4, 0)) end
 end
 _G.SP_FRAME(0)
