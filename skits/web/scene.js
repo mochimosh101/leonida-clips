@@ -842,11 +842,11 @@ const PROP_MAKERS = {
   fish: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.4, 18, 12), plastic([255, 150, 60])); b.scale.set(1.5, 0.8, 0.5); g.add(b);
     const tl = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.45, 4), plastic([255, 120, 40])); tl.rotation.z = Math.PI / 2; tl.position.x = -0.75; g.add(tl);
     const e = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), plastic([20, 20, 20])); e.position.set(0.4, 0.08, 0.2); g.add(e); return g; },
-  teddy: () => { const g = new THREE.Group(); const br = [170, 110, 60];
+  teddy: () => { const g = new THREE.Group(); const br = [170, 110, 60];   // scaled 0.7 below: it was as big as a head
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), plastic(br)); b.scale.set(1, 1.15, 0.85); g.add(b);
     const h = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), plastic(br)); h.position.y = 0.62; g.add(h);
     for (const x of [-0.22, 0.22]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), plastic(br)); e.position.set(x, 0.88, 0); g.add(e); }
-    const sn = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), plastic([240, 210, 170])); sn.position.set(0, 0.57, 0.27); g.add(sn); return g; },
+    const sn = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), plastic([240, 210, 170])); sn.position.set(0, 0.57, 0.27); g.add(sn); g.scale.setScalar(0.7); const w = new THREE.Group(); w.add(g); return w; },
   potion: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 14), new THREE.MeshStandardMaterial({ color: 0xb04cff, emissive: 0x6a10c0, emissiveIntensity: 0.6, transparent: true, opacity: 0.85 })); g.add(b);
     const n = cylinder(0.1, 0.35, [210, 230, 255], 12); n.position.y = 0.45; g.add(n); const c = cylinder(0.12, 0.12, [150, 100, 60], 12); c.position.y = 0.66; g.add(c); return g; },
 };
