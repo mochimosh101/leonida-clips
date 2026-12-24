@@ -571,6 +571,10 @@ def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
 
 def advance(cfg: dict, state: dict, clips: str) -> None:
     """Move the current story on until it needs Grok, or is ready to post."""
+    if not state["current"] and state.get("next"):
+        state["current"] = state["next"].pop(0)        # a story a session made by hand waits here until the current one is posted
+        print(f"next up: {state['current']['title']}")
+        return
     if not state["current"]:
         state["current"] = write_story(cfg, state)
         if state["current"]:
