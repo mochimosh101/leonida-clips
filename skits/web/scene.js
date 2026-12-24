@@ -777,7 +777,10 @@ const PROP_MAKERS = {
   key: () => { const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.08, 10, 24), plastic([240, 200, 60], { metalness: 0.5 })); ring.position.y = 0.55; g.add(ring);
     const sh = block(0.12, 0.9, 0.1, [240, 200, 60], 0.03); g.add(sh); const t = block(0.3, 0.12, 0.1, [240, 200, 60], 0.03); t.position.set(0.12, -0.35, 0); g.add(t); return g; },
   coin: () => { const c = cylinder(0.55, 0.12, [250, 200, 50], 32, { metalness: 0.5 }); c.rotation.x = Math.PI / 2; return c; },
-  letter: () => { const g = new THREE.Group(); g.add(block(1.1, 0.75, 0.04, [250, 246, 232], 0.02)); const seal = cylinder(0.12, 0.05, [200, 40, 40]); seal.rotation.x = Math.PI / 2; seal.position.z = 0.04; g.add(seal); return g; },
+  letter: () => {   // an envelope: tan paper with a V flap (a red dot on white read as a flag, 12-24 sample 5)
+    const g = new THREE.Group(); g.add(block(1.1, 0.75, 0.04, [236, 214, 170], 0.02));
+    for (const s of [-1, 1]) { const e = block(0.66, 0.05, 0.02, [150, 118, 76], 0.01); e.rotation.z = s * 0.6; e.position.set(-s * 0.27, 0.17, 0.035); g.add(e); }
+    const seal = cylinder(0.08, 0.04, [190, 40, 40]); seal.rotation.x = Math.PI / 2; seal.position.set(0, -0.02, 0.05); g.add(seal); return g; },
   gift: () => { const g = new THREE.Group(); g.add(block(0.9, 0.8, 0.9, [80, 160, 240], 0.06)); g.add(block(0.2, 0.82, 0.92, [250, 220, 70], 0.03)); g.add(block(0.92, 0.82, 0.2, [250, 220, 70], 0.03)); return g; },
   flashlight: () => { const g = new THREE.Group(); const b = cylinder(0.16, 0.9, [60, 60, 70]); g.add(b); const h = cylinder(0.24, 0.3, [80, 80, 90]); h.position.y = 0.55; g.add(h);
     const l = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), new THREE.MeshBasicMaterial({ color: 0xfff6c0 })); l.rotation.x = -Math.PI / 2; l.position.y = 0.71; g.add(l); return g; },
