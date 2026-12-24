@@ -608,6 +608,34 @@ key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 4;
 scene.add(key); scene.add(key.target);
 const rim = new THREE.DirectionalLight(0xbfd8ff, 1.3); rim.position.set(-10, 10, -12); scene.add(rim);
 const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-6, 4, 12); scene.add(fill);
+// Real night in the 3D scene (dry run 12-24: "the caption reads NIGHT but the scene is lit like daytime"; a colour
+// grade on top of a sunny frame still read as day). Outdoors: navy sky with stars, a dim blue moon key, warm fill.
+const DAY_LIGHT = { hemi: [hemi.intensity, hemi.color.getHex(), hemi.groundColor.getHex()], key: [key.intensity, key.color.getHex()], rim: rim.intensity, fill: fill.intensity };
+let NIGHT_SKY = null;
+function applyNight(on, set, outdoors) {
+  if (set && set.userData.dayFog === undefined) set.userData.dayFog = scene.fog ? scene.fog.color.getHex() : null;
+  if (set && !on) {
+    scene.background = set.userData.bg || new THREE.Color(set.userData.bgColor || 0x000000);
+    if (scene.fog && set.userData.dayFog !== null) scene.fog.color.setHex(set.userData.dayFog);
+  }
+  if (set) set.traverse((o) => { if (o.name === "win_sky") o.material.color.setHex(on ? 0x1c2650 : 0xffffff); });   // windows go dark too
+  if (!on) {
+    hemi.intensity = DAY_LIGHT.hemi[0]; hemi.color.setHex(DAY_LIGHT.hemi[1]); hemi.groundColor.setHex(DAY_LIGHT.hemi[2]);
+    key.intensity = DAY_LIGHT.key[0]; key.color.setHex(DAY_LIGHT.key[1]); rim.intensity = DAY_LIGHT.rim; fill.intensity = DAY_LIGHT.fill;
+    return;
+  }
+  hemi.intensity = 0.4; hemi.color.setHex(0x5c74c0); hemi.groundColor.setHex(0x1a1c30);
+  key.intensity = 0.8; key.color.setHex(0x9fb6ff); rim.intensity = 1.5; fill.intensity = 0.35;   // faces stay readable
+  if (!outdoors || !set) return;
+  if (!NIGHT_SKY) NIGHT_SKY = canvasTex(256, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#0b1030"); gr.addColorStop(1, "#2c3a74");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { g.fillStyle = "rgba(255,255,255," + (0.4 + (i % 5) * 0.12) + ")"; g.fillRect((i * 97) % w, (i * 53) % (h * 0.7), 2, 2); }
+    g.fillStyle = "#f4f0d8"; g.beginPath(); g.arc(w * 0.75, h * 0.16, 18, 0, 7); g.fill();
+  });
+  scene.background = NIGHT_SKY;
+  if (scene.fog) scene.fog.color.setHex(0x26305e);
+}
 
 
 // ---------------- Roblox Studio assets (assets/studio, exported as OBJ in studs) ----------------
@@ -1049,6 +1077,7 @@ window.renderFrame = function (st) {
     if (curSet) { scene.add(curSet); scene.background = curSet.userData.bg || new THREE.Color(curSet.userData.bgColor || 0x000000); scene.fog = curSet.userData.fog; }
     else { scene.background = null; scene.fog = null; }
   }
+  applyNight(!!st.night, curSet, /^(world:|spawn|obby|trade)/.test(setKey));
   // camera: frame ~ 13 studs wide at 3 characters, closer for fewer (zoom = old 2D scale)
   const baseW = st.frame_w || 14.0 / (st.zoom || 0.8) * 0.8;
   const dist = baseW / frameWidthAt(1);
@@ -1158,7 +1187,7 @@ window.renderFrame = function (st) {
     cine.dof.uniforms.aperture.value = (st.dof_ap ?? 0.00012) * (14 / Math.max(6, fw));
     cine.ao.enabled = st.ao === true;      // opt-in: GTAO leaves a box artifact behind some poses (2026-12-06)
     const tm = renderer.toneMapping, ex = renderer.toneMappingExposure;
-    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.3;   // keeps sky blue + saturated
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = st.night ? 0.9 : 1.3;   // keeps sky blue + saturated; night darker
     cine.comp.render();
     renderer.toneMapping = tm; renderer.toneMappingExposure = ex;
   } else {

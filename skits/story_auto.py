@@ -31,22 +31,22 @@ SETUPS = {
     "shop_customer_closeup": dict(scene="shop", cam=(5.4, 1.02, 2.4), push=0.5, slots=[(2.4, -0.4, -24)]),   # -0.9 reached into the counter
     "street_solo": dict(scene="spawn", cam=(8.2, 0.90, -8.3), push=0.6, slots=[(-8.3, 0.0, 0)]),
     "street_two": dict(scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5, slots=[(-6.2, 0.0, -12), (-10.5, -0.4, 20)]),  # 12-24: the deep stagger read as two bodies fused
-    "street_crowd": dict(scene="spawn", cam=(10.8, 0.86, -8.3), push=0.6,
-                         slots=[(-8.3, 0.2, 0), (-12.1, -2.2, 26), (-4.5, -2.2, -26)]),
+    "street_crowd": dict(scene="spawn", cam=(11.2, 0.86, -8.3), push=0.2,   # 12-24: push 0.6 zoomed the side faces into the crop
+                         slots=[(-8.3, 0.2, 0), (-11.6, -2.2, 26), (-5.0, -2.2, -26)]),
     "obby_two": dict(scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6), slots=[(2.2, 0.0, -14), (-2.2, 0.0, 18)]),
     "market_two": dict(scene="trade", cam=(9.4, 0.86, 0.0), slots=[(2.2, 0.0, -18), (-2.2, 0.0, 18)]),
     # more places (Mochi 2026-12-07: "we're reusing too many scenes")
     "bedroom_solo": dict(scene="bedroom", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
     "bedroom_two": dict(scene="bedroom", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(2.1, 0.0, -16), (-2.1, 0.0, 16)]),
     "classroom_two": dict(scene="classroom", cam=(9.8, 0.86, 1.0), push=0.4, slots=[(3.1, 0.0, -14), (-1.1, 0.0, 16)]),
-    "classroom_crowd": dict(scene="classroom", cam=(11.0, 0.86, 1.0), push=0.5,
-                            slots=[(1.0, 0.2, 0), (-2.7, -2.0, 22), (4.7, -2.0, -22)]),
+    "classroom_crowd": dict(scene="classroom", cam=(11.2, 0.86, 1.0), push=0.2,
+                            slots=[(1.0, 0.2, 0), (-2.3, -2.0, 22), (4.3, -2.0, -22)]),
     "home_two": dict(scene="home", cam=(9.6, 0.86, 0.0), push=0.4, slots=[(2.1, 0.0, -16), (-2.1, 0.0, 16)]),
     "forest_solo": dict(scene="forest", cam=(8.2, 0.88, 0.0), push=0.6, slots=[(0.0, 0.0, 0)]),
     "forest_two": dict(scene="forest", cam=(9.6, 0.86, 0.0), push=0.5, slots=[(2.1, 0.0, -16), (-2.1, 0.0, 16)]),
     "castle_two": dict(scene="castle", cam=(9.8, 0.86, 0.0), push=0.5, slots=[(2.1, 0.0, -16), (-2.1, 0.0, 16)]),
-    "castle_crowd": dict(scene="castle", cam=(11.0, 0.86, 0.0), push=0.5,
-                         slots=[(0.0, 0.2, 0), (-3.7, -2.0, 22), (3.7, -2.0, -22)]),
+    "castle_crowd": dict(scene="castle", cam=(11.2, 0.86, 0.0), push=0.2,
+                         slots=[(0.0, 0.2, 0), (-3.3, -2.0, 22), (3.3, -2.0, -22)]),
 }
 CAST = ["barry", "kevin", "mia", "slayer"] + [f"townie{i}" for i in range(1, 9)]   # townies: silent one-shot townsfolk
 EXPR = ["neutral", "happy", "sad", "shocked", "angry", "smug"]
@@ -408,6 +408,8 @@ def to_beats(ep) -> list[dict]:
             act = acts[k] if k < len(acts) else (b["action"] if k == 0 else "")
             if act == "walk_in" and any(x.get("action") == "walk_in" for x in cast.values()):
                 act = "wave"   # two walking in from the same side overlap at the frame edge: the second is already there
+            if act == "jump" and su["scene"] == "shop":
+                act = "cheer"  # 12-24 dry run: a jump in front of the counter read as Kevin standing on it
             if act == "nod":
                 c.update(nod=12, nod_at=1.0)
             elif act:
