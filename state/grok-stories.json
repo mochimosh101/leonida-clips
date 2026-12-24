@@ -195,24 +195,18 @@
    },
    {
     "say": "Now I run the biggest shop in town, and the key fits perfectly.",
-    "picture": "Giant Barry stands on the left next to his enormous green shop on the right, a giant golden key in the lock of its big door, tiny houses at his ankles.",
-    "clip": "The giant golden key turns and the big door swings open with warm light inside. Barry smiles and nods.",
+    "picture": "Closer view of giant Barry and the big door of his green shop, from his knees up, open sky above his hat. He stands left of the closed door and his closed hand holds the round end of the golden key, which is in the golden keyhole.",
+    "clip": "Barry turns the golden key in the lock with his hand, the big door swings open and warm golden light spills out over him. He smiles proudly.",
     "must_show": "the giant door opening with the giant key",
     "same_as": 1,
-    "take": 1,
+    "take": 2,
     "redo": "picture",
     "picture_post": "ba81a032-f9c0-4b70-a16f-afad67f61989",
-    "check": {
-     "use_from": 0.3,
-     "use_to": 6.0,
-     "face_x": 0.26,
-     "face_y": 0.43,
-     "close_up": false,
-     "caption": "top"
-    }
+    "check": null,
+    "why": "key floated beside the lock and the ending was static"
    }
   ],
-  "redos": 7,
+  "redos": 8,
   "qa": "median 6/10 over [7, 6, 6]\nscore 7/10; 27.2s: giant Barry is framed so high that his hat and the top of his face enter the top red UI zone. His eyes sit right at the edge of the safe area.; 23.3s: the 'AND DROPPED MYSELF.' caption sits directly under Barry's chin. His pose against the crate reads awkwardly, with his legs and the crate merging and no clear fall motion.; 3.9s: Poppy's fork and pea are gone. Her hand holds an unclear green-brown blob, so 'dropped one pea' is not shown clearly in this frame.; 11.7s: the narration says the dog 'sleeps on top', but the dog is crouching awake rather than sleeping.; 28.5s–34.4s: six consecutive frames reuse nearly identical framing, with Barry static on the left and the shop on the right. Pacing feels static at the end.; 19.4s: the spare key on the ground has not grown yet, which undercuts the rule. It only grows at 20.7s. | to reach 9: Reframe the giant-Barry shots at 25.9s and 27.2s so his whole head sits well below the top safe line.; Show Poppy actually dropping the pea at 3.9s, with the pea visibly falling from the fork.; Show the dog curled asleep with eyes closed on the biscuit at 11.7s.; Make 23.3s a clear mid-fall pose off the crate, and move the caption off his face area.; Vary the camera at 28.5s–34.4s: push in on the key turning, then cut to a wide reveal of the door opening.; Have the dropped spare key at 19.4s already be visibly growing.\nscore 6/10; 27.2s: Barry, the narrator, is framed so high that his hat, eyes and moustache sit inside the top red UI zone, so his face would be covered on a phone.; 25.9s: Barry's hat and upper face push into the top red zone.; 23.3s: The 'AND DROPPED MYSELF.' caption sits right under Barry's moustache and nearly touches his face.; 3.9s: The narration says 'dropped one pea' but no falling or dropped pea is visible. Poppy just holds an unclear green blob, so the action reads weakly.; 28.5s–34.4s: The shop's design changes between shots (single-storey kiosk earlier, tall two-storey building later), which breaks continuity.; 22.0s: Barry floats awkwardly above the crate with his arms raised, and his feet don't clearly rest on it. | to reach 9: Reframe 25.9s and 27.2s (e.g. zoom out or lower the camera) so Barry's whole head sits inside the safe area below y≈110.; Move the 23.3s caption lower, or move Barry, so the text has clear space from his face.; At 3.9s show the pea actually falling from the fork or lying on the ground before it grows.; Keep the shop's design consistent across the whole story, so the giant shop matches the original kiosk.; At 22.0s plant Barry's feet clearly on the crate.\nscore 6/10; 3.9s: on 'Little Poppy dropped one pea' the drop is never shown. The fork and pea from 2.6s are gone, no pea is falling or on the ground, and her left hand holds an odd brownish-green blob that looks like a generation glitch.; 27.2s: giant Barry, the speaking narrator, is framed so high that his hat sits in the top red UI area and his eyes are right at its ed"
  },
  "posted": [],
