@@ -36,37 +36,58 @@
    {
     "say": "Little Poppy dropped one pea, so the bakery now has a boulder.",
     "picture": "Wide shot. Poppy, a small girl with black pigtails and a yellow dress, stands on the left outside a pink bakery with her whole body in frame. She holds her arm straight out over the empty road and pinches one bright green round pea between her finger and thumb. The pea is clearly visible against the grey road. The right side is empty road. Clear sky above.",
-    "clip": "Poppy opens her fingers and the green pea falls onto the empty road on the right, then grows in one smooth motion into one huge round green pea taller than Poppy. Poppy stays the same size. The camera stays still.",
+    "clip": "The pea rolls off the fork onto the empty road on the right and grows in one smooth motion into one huge solid round green pea taller than Poppy.",
     "must_show": "the pea growing into a giant green boulder",
     "same_as": 0,
-    "take": 3,
-    "redo": "picture",
+    "take": 2,
+    "redo": "clip",
     "picture_post": "69ddf130-3e32-4f12-84d5-9f91d8a29eda",
-    "check": null,
+    "check": {
+     "use_from": 0.0,
+     "use_to": 5.6,
+     "face_x": 0.32,
+     "face_y": 0.49,
+     "close_up": true,
+     "caption": "top"
+    },
     "why": "final review"
    },
    {
     "say": "The postman dropped a letter, and it flattened his own bicycle.",
     "picture": "Wide shot, full scene in frame. On the left, a red bicycle lies crushed flat on the road, its frame bent and both wheels buckled and sticking out from under one enormous white envelope that is as big as a mattress and lies flat on top of it. On the right, a postman with a grey beard, navy cap and navy uniform stands with his whole body in frame, hands on his cheeks, mouth open in shock. Clear sky above.",
-    "clip": "The postman stares at the crushed bicycle under the giant envelope and slowly puts his hands on his head. The envelope and the bicycle stay completely still. The camera stays still.",
+    "clip": "The white envelope drops onto the red bicycle and grows into one enormous heavy white envelope that crushes the bicycle flat. The bent red wheels stick out from under it.",
     "must_show": "a giant envelope squashing the bicycle",
     "same_as": 0,
-    "take": 3,
-    "redo": "picture",
+    "take": 2,
+    "redo": "clip",
     "picture_post": "f83acbd9-d084-448b-b04c-73921e722ead",
-    "check": null,
+    "check": {
+     "use_from": 2.2,
+     "use_to": 6.0,
+     "face_x": 0.7,
+     "face_y": 0.47,
+     "close_up": false,
+     "caption": "top"
+    },
     "why": "final review"
    },
    {
     "say": "Grandad Ron dropped one biscuit, so his dog now sleeps on top.",
     "picture": "Wide shot from a few metres away. Grandad Ron, an elderly man with a bald head, white tufts of hair at the sides and a purple cardigan, stands in the middle of a green lawn with his whole body in frame, from his shoes to above his head. He holds one round brown biscuit out at arm's length. A small brown dog sits fully visible on the grass in front of him, with space around it. Clear sky above.",
-    "clip": "Ron lets go and the biscuit falls onto the grass under the dog, then grows in one smooth motion into one enormous flat round biscuit as wide as a shed, lifting the dog up on top. The dog lies down and closes its eyes. Ron stays the same size. The camera stays still.",
+    "clip": "The biscuit drops onto the grass under the dog and grows into one enormous flat biscuit as wide as a shed, lifting the dog, which falls asleep on top.",
     "must_show": "the dog lying on top of a shed-sized biscuit",
     "same_as": 0,
-    "take": 3,
-    "redo": "picture",
+    "take": 2,
+    "redo": "clip",
     "picture_post": "f7fed92d-6173-4ee6-817a-089e2d4c255b",
-    "check": null,
+    "check": {
+     "use_from": 0.3,
+     "use_to": 5.0,
+     "face_x": 0.5,
+     "face_y": 0.43,
+     "close_up": false,
+     "caption": "top"
+    },
     "why": "final review"
    },
    {
@@ -79,7 +100,7 @@
     "redo": "picture",
     "picture_post": "3de7ee74-15a5-48ae-b425-ea1c609d6820",
     "check": {
-     "use_from": 0.2,
+     "use_from": 0.6,
      "use_to": 6.0,
      "face_x": 0.51,
      "face_y": 0.48,
@@ -115,7 +136,7 @@
     "redo": "clip",
     "picture_post": "20ccd759-ca5b-42dc-a300-2b673de59660",
     "check": {
-     "use_from": 0.2,
+     "use_from": 0.0,
      "use_to": 6.0,
      "face_x": 0.34,
      "face_y": 0.46,
@@ -189,7 +210,7 @@
     "redo": "picture",
     "picture_post": "ba81a032-f9c0-4b70-a16f-afad67f61989",
     "check": {
-     "use_from": 1.8,
+     "use_from": 0.3,
      "use_to": 6.0,
      "face_x": 0.26,
      "face_y": 0.43,
@@ -198,7 +219,7 @@
     }
    }
   ],
-  "redos": 9,
+  "redos": 6,
   "qa": "median 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 7.4s: action not shown. The narration says the letter flattened the bicycle, but the bike stands intact under a flat letter.; 7.4s: The narration says the dropped letter 'flattened his own bicycle', but the frame shows a flat letter resting on an intact, upright bike. The bike is not flattened, and the letter is barely 'enormous'. The punchline is not shown.; 3.7s: 'Little Poppy dropped one pea': no pea is visible falling or on the ground. She holds an unclear brownish object, so the cause of the next shot's boulder is never shown.; 9.3s: The dog is cut off at the bottom frame edge, half hidden, in an extreme close-up that crops Grandad Ron awkwardly.; 18.6s: Kevin's 'spare key' lies on the ground looking bent or broken at their feet while the narration says 'offered me'. Staging is confusing.; 22.3s / 24.2s / 26.0s: Caption position jumps from the top to the middle of the screen over Barry's body. This is inconsistent caption placement.; 26.0s: Barry's hat is pushed up toward the top bar area. Framing is tight.; 27.9s→31.6s: The shop is 'lunchbox sized' and then a full building with no visible drop or growth moment. 'So I dropped that too' is not shown as an action. | to reach 9: At 7.4s, show the giant letter actually crushing a visibly flattened or squashed bicycle, with the postman reacting.; At 3.7s, show a tiny green pea clearly falling from Poppy's fork toward the ground.; At 29.7s, show Barry letting the tiny shop fall, or the shop mid-growth, so the drop is visible.; At 18.6s, show Kevin holding out a normal-size spare key rather than one already on the ground.; Keep captions in one consistent upper-safe position across all shots.; Reframe 9.3s so Grandad Ron and the dog are both fully in frame.\nscore 3/10; FATAL: 7.4s: Action not shown. Narration says the letter flattened the postman's bicycle, but the bicycle is intact and the letter is not visibly enormous or crushing it.; 7.4s: Narration says the dropped letter 'flattened his own bicycle', but the bike stands intact. The letter is a large flat sheet resting on top of it, not an enormous crushing letter.; 7.4s: The letter's edge runs into the postman's hand and the bike seat, so the contact reads as clipping rather than a weight landing.; 3.7s: Narration is 'dropped one pea', but no pea is visible. Poppy holds a blurry, malformed fork-like object and nothing is shown falling.; 9.3s: Extreme close-up of Grandad Ron with the dog's head cut off at the bottom frame edge, which looks awkward.; 24.2s/26.0s: The giant Barry is composited stiffly in front of the shop, and the scale relationship to the shop and street is unclear.; 31.6s–34.7s: The last three frames are nearly identical static shots, so the ending drags with no payoff motion.; General: Captions frequently sit over character bodies (22.3s, 24.2s, 26.0s). Faces stay clear, but the layout feels cluttered. | to reach 9: Regenerate the 7.4s shot so a giant letter visibly crushes a squash"
  },
  "posted": [],

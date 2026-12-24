@@ -1,0 +1,54 @@
+# Barry's Grok stories: what one session does
+
+Goal: 4-6 finished stories a week from Grok's weekly limit (Mochi, 2026-12-23). A clean story uses about 10% of the
+week, one with 6 redos about 15%. Never buy credits, top-ups or a bigger plan.
+
+`barry-grok.yml` writes the story, checks each clip, cuts, reviews and posts. A session only makes what
+`state/grok-jobs.json` on `main` lists. The rest happens by itself.
+
+## Before opening the browser
+1. Read `state/grok-jobs.json` and `state/grok-stories.json` on `main`. No jobs: stop, there is nothing to make.
+2. Use only the clipping VM's Brave: Claude in Chrome device `91e9a14a-34f5-4ab0-a40b-eaaca74f4f80`. Never the gaming PC.
+   If it isn't connected, stop.
+3. Open `https://grok.com/?_s=usage`. At 85% or more of the week used, close the tab and stop until the reset
+   (Tuesdays 2:51 PM Pacific).
+4. If pages take minutes to load, Roblox Studio is probably open on the VM and using the CPU.
+
+## Pictures
+Open `https://grok.com/imagine/post/<edit_from>?scope=asset` and wait about 20 s. Click the edit box, pick image mode
+(first icon), put in `picture_prompt`, send, wait about 23 s. The new id is the last part of the page address.
+Look at every picture before making a clip from it. Fix these first, because pictures are cheap:
+- the wrong person, a second Barry, claw hands, text on signs
+- no empty space where the thing will land and grow: put the person on the left and ask for empty road on the right
+- the object isn't clearly visible, or is hidden behind the person
+
+## Clips
+On the picture's page: click the edit box, pick video mode (second icon), set 720p and 6s, put in `clip_prompt`,
+send, wait about 37 s. Never use the word "balloon" for something growing.
+
+Put text in with JavaScript. Typing long text freezes the tab:
+
+```js
+const e=[...document.querySelectorAll('[contenteditable=true]')].pop(); e.focus();
+document.execCommand('selectAll'); document.execCommand('insertText',false,TEXT)
+```
+
+Download each clip from its own page. The name must be `save_as` with the picture's id filled in:
+
+```js
+const id=location.pathname.split('/').pop();
+const r=await fetch('https://assets.grok.com/users/a7801b5c-8c0f-42b0-b331-a3e8cd37f54c/generated/'+id+'/generated_video.mp4',{credentials:'include'});
+if(!r.ok) throw new Error('not ready '+r.status);
+const a=document.createElement('a'); a.href=URL.createObjectURL(await r.blob()); a.download=NAME; document.body.appendChild(a); a.click()
+```
+
+The VM pushes the files to the branch `grok/clips` and starts `barry-grok.yml` about 3 minutes after the last one.
+
+## After the clips
+1. Look at the frames of every clip yourself (`grok/clips`, a few frames each). Read the workflow log.
+2. Make the redos it lists. A shot gets 2 redos and a story 10. If a redo prompt is vague, write a better one.
+3. A held cut is re-edited for free up to 3 times. If the story's status is "stuck", look at `held-<id>.mp4` and the log: the
+   `check` values of a shot in `state/grok-stories.json` set its stretch, close-up and caption place. Then set the
+   status back to "clips" and run the workflow.
+4. Watch the finished `ready-<id>.mp4` before it can post. It posts by itself on the next story turn.
+5. Set the clip length back to 10s, close every tab opened, and stop.
