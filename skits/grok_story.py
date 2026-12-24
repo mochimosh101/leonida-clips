@@ -1,9 +1,12 @@
 """Barry's stories made with Grok Imagine (Mochi 2026-12-23: Grok makes 4-6 Barry stories a week).
 
-Claude writes a story as 9-11 shots. A browser session on the clipping VM makes one picture and one 6 s clip per shot
-in grok.com (state/grok-jobs.json says what to make) and the VM uploads the files to the branch grok/clips. This
-module checks every clip, asks for a redo of the bad ones, cuts the story with Barry's voice and our captions, runs
-the same reviewer and pass mark as the other stories, and posts it on the story turn.
+Mochi 2026-12-24, after the first one: "It doesn't look like Roblox characters ... make it more like it and better and
+exciting stories and hooks". So: classic blocky Roblox avatars, a cast that talks, a rival and a twist.
+
+Claude writes a story as 10-14 shots with one to three spoken lines each. A browser session on the clipping VM makes one
+picture and one 6 s clip per shot in grok.com (state/grok-jobs.json says what to make) and the VM uploads the files to the
+branch grok/clips. This module checks every clip, asks for a redo of the bad ones, cuts each line to its own framing with
+its own voice, captions and music, runs the same reviewer and pass mark as the other stories, and posts it on the story turn.
 
     python -m skits.grok_story CLIPS_DIR [--dry-run]
 
@@ -31,58 +34,111 @@ from autoclip.caching import cached_system
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "grok-stories.json")
 JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
-W, H, FPS, ZOOM = 1080, 1920, 30, 1.55
-CAP_Y = {"top": 430, "low": 1270}      # below a face in the middle of the frame; both clear of YouTube's own buttons and title
-MAX_SPEED = 2.1
+W, H, FPS = 1080, 1920, 30
+CAP_Y = {"top": 430, "mid": 900, "low": 1270}      # below a face in the middle of the frame; both clear of YouTube's own buttons and title
+VOICES = {      # one voice per person, so a line of dialogue needs no "he said"; Barry also narrates
+    "narrator": {"edge_voice": "en-GB-RyanNeural", "spare": "en-GB-ThomasNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz", "colour": (255, 255, 255)},
+    "barry": {"edge_voice": "en-GB-RyanNeural", "spare": "en-GB-ThomasNeural", "edge_rate": "+8%", "edge_pitch": "+6Hz", "colour": (150, 255, 140)},
+    "kevin": {"edge_voice": "en-US-AndrewMultilingualNeural", "spare": "en-US-AndrewNeural", "edge_rate": "+16%", "edge_pitch": "+14Hz", "colour": (255, 226, 60)},
+    "mia": {"edge_voice": "en-US-AvaMultilingualNeural", "spare": "en-US-AvaNeural", "edge_rate": "+14%", "edge_pitch": "+4Hz", "colour": (255, 160, 225)},
+    "villain": {"edge_voice": "en-US-ChristopherNeural", "spare": "en-US-EricNeural", "edge_rate": "+4%", "edge_pitch": "-14Hz", "colour": (255, 120, 105)},
+    "tiny": {"edge_voice": "en-US-ChristopherNeural", "spare": "en-US-EricNeural", "edge_rate": "+22%", "edge_pitch": "+90Hz", "colour": (255, 120, 105)},
+    "woman": {"edge_voice": "en-US-JennyNeural", "spare": "en-US-AriaNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
+    "man": {"edge_voice": "en-US-GuyNeural", "spare": "en-US-BrianNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz", "colour": (150, 220, 255)},
+}
+MIN_SPEED, MAX_SPEED = 0.55, 2.1
 LEAD_IN = set("a an the my his her our their this that on in of to at with and so but or for from is was into than one".split())
 MAX_CUTS = 3                  # free re-edits in one run before a person or a Grok session looks
-BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on grok.com: every new picture is an edit of it
+BASE_PICTURE = "f119a5a3-a2b9-4e17-91f3-fdd6aef9119a"   # Barry as a classic Roblox avatar in his street: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
 
-STYLE = ("Same art style and lighting as this picture: a toy-like 3D video game world. Every person has a smooth "
-         "rounded-cube head, a box body and thick soft arms; every hand is one solid smooth rounded block, closed like a "
-         "soft fist, the same width as the arm. Clean plastic materials, bright colours, vertical 9:16. "
-         "No text, letters, numbers, signs or logos anywhere.")   # naming claws or LEGO, even to forbid them, drew them
-QUIET = ("Nobody talks and every mouth stays closed. No music, no text. The camera holds still. The whole action is "
-         "finished by second four.")
+STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avatars, smooth head with a flat printed 2D "
+         "face, box torso, every arm and leg one single straight solid block with a flat end. Same town and same shop, crisp "
+         "sun shadows, realistic clouds. Vertical 9:16. No text, letters, signs or logos.")
+QUIET = ("Avatar limbs stay straight solid blocks. Nobody talks and faces stay flat printed. No music, no text. The camera "
+         "holds still. The whole action is finished by second four.")
 
-SYSTEM = """You write "In this town..." story Shorts for Spawn Point, narrated by Barry, a dry, kind British
-shopkeeper in a toy-like blocky video game world. Each shot becomes one still picture and one silent 6-second video
-clip made by an AI video generator, with Barry's voice laid over it.
+SYSTEM = """You write "In this town..." comedy story Shorts for Spawn Point. They look like a real Roblox game: classic
+blocky avatars with printed faces that never move, so any character can speak at any time. Each shot becomes one still
+picture and one silent 6-second clip made by an AI video generator. Your lines are laid over it with a different voice for
+each person. The viewer decides in two seconds, so every line has to earn the next one.
 
-STORY
-- One absurd town rule, said in the first line in 12 words or fewer. The price of breaking it is clear by line 3.
-- 9 to 11 shots, one sentence each, 6 to 14 words, 95 to 130 words in total. Plain words that a text-to-speech voice
-  reads well: no digits, symbols, quotation marks or emojis.
-- Every shot is a new event you can SEE: a new place, person or escalation, joined by "but" and "so". Never restate
-  the rule. Three quick vignettes prove it, then Barry (or someone he cares about) gets caught by it, it gets worse,
-  a clever loophole in the rule turns it round, and the last line flips the opening or lands a joke that pays off an
-  early detail. Complete story, no "part two". No morals, no narrator naming feelings.
-- Deadpan and specific beats random. Jokes work for people who have never played the game.
-- Suitable for teens: no gore, weapons, romance, real people or brands. Do not resemble the earlier titles listed.
+THE STORY (45 to 60 seconds, 10 to 14 shots, 110 to 175 spoken words in total)
+1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
+   live under it. The rule has to be something you SEE happen to a body or an object at once.
+   Model: "In this town, every lie makes you shorter. And I'm a salesman."
+2. PROOF. Two or three fast gags, each a new person and place. One shows the worst that can happen (someone is gone, and
+   it is funny). One plants, as a throwaway joke, the exact detail that wins the ending.
+3. RIVAL. By a third of the way in, somebody smug arrives who seems to be immune to the rule or to profit from it. He
+   wants something Barry loves and sets a deadline: what is lost, and when.
+4. CLUE. A small odd detail about the rival that a sharp viewer can solve before Barry does.
+5. LOWEST POINT. Barry does the very thing the rule punishes, on purpose, in front of everyone. It looks like he lost.
+6. TWIST. The punishment was the plan: the rule itself beats the rival, and shows what he really is.
+7. BUTTON. The last two shots pay off an early joke, escalate it as far as it goes, and stop on the funniest word.
+   Never a moral, never "part two", never a summary, never a line after the joke.
+Shots are linked by "but" and "so", never "and then". Something new to look at every line. No line only describes what the
+picture already shows. Test every line: would a fourteen-year-old quote it to a friend? If not, sharpen it.
 
-PICTURES. Each picture is an edit of one base picture: Barry standing outside his small green shop on a sunny street.
-- `picture` describes the frame BEFORE the gag happens: who is there, what they wear, the place, the framing. Name
-  the subject once and clearly. At most three people matter; the main one is large, centred, seen from the front or
-  three-quarter, with clear space above the head for a caption.
-- Barry always looks the same: green bowler hat with a yellow band, brown handlebar moustache, white shirt, green
-  apron. When he is NOT in the shot, say "Replace Barry with ..." and describe a clearly different person (age, hair,
-  clothes, colours). Nobody else wears a green bowler, a green apron or a brown handlebar moustache.
-- If a person returns in a later shot, set `same_as` to the first shot they were in, so the picture is edited from that
-  one, and repeat their description.
-CLIPS. `clip` is one simple physical action with one clear cause and result that a viewer gets with no sound: something
-grows, falls, floats, bursts, tips over, slides away. Say exactly what moves, how, and what stays still. For something that
-  grows, name its shape, material and final size, and say it "grows larger in one smooth motion and keeps exactly the
-  same shape and colour, always one single object". Never compare it to a balloon (a real balloon appears, or the wrong
-  thing inflates) and never say it grows in jumps (copies appear). Say where it lands: in clear space in front of or
-  beside the person, never behind them. Only one thing grows, so say the people stay exactly the same size. Never ask for talking, writing, hand gestures
-with fingers, complicated handling of objects, crowds acting separately or a scene change.
-- `must_show` is the one thing a viewer has to see for the line to make sense."""
+THE LINES
+- One to three lines per shot, 2 to 11 words each. More than half of all lines are people talking to each other, short and
+  in character. Conflict in every exchange: someone wants something and does not get it.
+- `who` is one of: narrator (Barry looking back, first person, dry British shopkeeper), barry (Barry speaking in the
+  scene), kevin (keen, trusting, always slightly wrong), mia (sharp customer who notices everything), villain (smooth,
+  smug), tiny (the villain's voice when he is small and squeaky), woman, man (townspeople).
+- Plain spoken words a text-to-speech voice reads well: no digits, symbols, quotation marks, emojis or stage directions.
+- Jokes work for people who have never played Roblox. Suitable for teens: no gore, weapons, romance, real people or
+  brands. Do not resemble the earlier titles listed.
+
+PICTURES. Each picture is an edit of one base picture: Barry in the road outside his shop on a sunny street.
+- `picture` describes the frame BEFORE the action: who is there, what they wear, the place, the camera. At most three
+  people matter. Full bodies, faces towards us, clear space above the heads for captions. Name each person's clothes and
+  colours every time.
+- Vary place, size and angle from shot to shot: street, inside the shop behind the counter, town square with a fountain and
+  a crowd, a low camera looking up at a giant, road level beside someone's feet, inside something dark.
+- The cast always looks the same. Barry: green bowler hat with a yellow band, big brown handlebar moustache, white shirt,
+  green apron, green trousers. Kevin: bright yellow head and arms, plain blue torso, green legs, simple printed smile. Mia:
+  long purple hair, pink jacket, blue trousers. A rival gets one strong silhouette and colour of his own. When Barry is
+  not in the shot, say "The shopkeeper is gone" and say who stands there instead.
+- `same_as`: the earlier shot whose picture this one is edited from, when a place or a new person must look the same.
+CLIPS. `clip` is one big physical change that reads with no sound: someone shrinks, grows, topples, is swallowed by a hat, a
+crowd recoils. Say exactly what moves, how, and what stays still and the same size. For a change of size say "smoothly, all of
+him evenly in proportion, feet flat on the ground in the same spot". Never ask for talking, finger gestures, writing or a
+camera move.
+- `must_show` is the one thing a viewer has to see for the lines to make sense.
+
+A STORY THAT WORKED, lines only:
+[Barry shrinks to a hat in front of Mia] narrator: In this town, every lie makes you shorter. / narrator: And I'm a salesman.
+[shop counter] mia: Is this bread fresh? / barry: Baked this morning! [he sinks behind the counter]
+[a TV weatherman shrinks to nothing, only his umbrella is left] narrator: Lie too much, and you vanish completely. / narrator: That was our weatherman.
+[Kevin in a pink lampshade] kevin: Barry, does this hat suit me? / barry: You look like a bedroom lamp, Kevin. / narrator: The truth makes you taller. Just not popular.
+[a man in a long black coat, taller than the houses] narrator: Then he moved in. The tallest man in town. / villain: I have never told a lie in my life. / villain: Friday. The shorter man gives up his shop.
+[Kevin beside the hem of the coat, wooden poles under it] kevin: Barry, why do his feet go clack? / barry: Say that again, Kevin.
+[town square] villain: Any last words, shopkeeper? / barry: Yes. I love Mondays. [he shrinks to a mouse] / villain: You lose!
+[under the coat] barry: No. Now I fit. [he shoves a stilt]
+[the giant topples] villain: Wait. Wait! Not the legs!
+[a tiny man beside two stilts and an empty coat] narrator: He wasn't the tallest man in town. / narrator: He was the biggest liar. / tiny: I can explain!
+[tiny Barry and Kevin] kevin: So how do you get big again? / barry: Honesty. That hat is dreadful, Kevin. [he grows]
+[Barry above the houses] mia: And my bread? / barry: It was from March. [he grows into the clouds]
+Match that density, that many reversals and that kind of ending. Never reuse its rule, rival, props or jokes."""
+
+PUNCH_UP = """Here is the first draft of a story. Be the toughest comedy editor in the business, then return the whole story again,
+better. Go through it line by line:
+- Would the first two lines stop someone who is scrolling past? If another rule for the same idea is stronger, change it.
+- Is every line needed, and is it the shortest, most surprising way to say it? Cut or replace the flat ones.
+- Can a viewer who only sees the pictures follow the story? Is every clip one big, simple change?
+- Is the clue planted early and fair? Does the rule itself beat the rival? Does the last word get the biggest laugh?
+- Does each shot look clearly different from the one before it?
+Keep to every limit in your instructions."""
+
+
+class Line(BaseModel):
+    who: Literal["narrator", "barry", "kevin", "mia", "villain", "tiny", "woman", "man"]
+    say: str
 
 
 class Shot(BaseModel):
-    say: str
+    lines: list[Line] = Field(description="one to three spoken lines, in order")
     picture: str
     clip: str
     must_show: str
@@ -96,6 +152,18 @@ class Story(BaseModel):
     shots: list[Shot]
 
 
+class Cut(BaseModel):
+    """How one line is shown: a stretch of the shot's clip and a framing."""
+    use_from: float = Field(description="second of the clip where the picture for this line starts")
+    use_to: float = Field(description="second where it ends; the change the line is about must be inside")
+    zoom: float = Field(1.0, description="1 is the whole frame. 1.4 to 2.0 goes close on whoever speaks or reacts, for variety, "
+                        "but only when the thing the line is about stays in the crop")
+    x: float = Field(0.5, description="centre of the crop, 0 left to 1 right; only matters when zoom is above 1")
+    y: float = Field(0.45, description="centre of the crop, 0 top to 1 bottom")
+    caption: Literal["top", "mid", "low"] = Field("top", description="where a two-line caption never covers a face or hat in "
+                                                  "this framing: top is 17-28% down the frame you see, mid 42-53%, low 60-72%")
+
+
 class ClipCheck(BaseModel):
     ok: bool
     problem: str = Field("", description="what a viewer would notice, with the time; empty if ok")
@@ -103,15 +171,8 @@ class ClipCheck(BaseModel):
                                                      "movement went wrong; picture: the first frame itself is wrong")
     better_picture: str = Field("", description="full replacement picture description, only when redo is picture")
     better_clip: str = Field("", description="full replacement clip description, when redo is clip or picture")
-    use_from: float = Field(0.2, description="second where the usable stretch starts: as late as possible while the "
-                          "cause (the drop, the jump) is still seen, so the result lands while the line is being said")
-    use_to: float = Field(6.0, description="second where the usable stretch ends, after the gag has landed")
-    face_x: float = Field(0.5, description="centre of the main face in the first frame, 0 left to 1 right")
-    face_y: float = Field(0.35, description="centre of the main face in the first frame, 0 top to 1 bottom")
-    close_up: bool = Field(False, description="true only if opening on a tight crop (the 65% of the frame around that "
-                           "face) still shows the object the line is about; then the cut goes wide for the gag")
-    caption: Literal["top", "low"] = Field("top", description="where a two-line caption never covers a face or hat in "
-                                           "the usable stretch: top is 17-28% down the frame, low is 56-67% down")
+    cuts: list[Cut] = Field(description="one per spoken line, in order: later lines use later stretches, and the change lands "
+                            "while its line is said. Every cut to a new line changes the framing clearly")
 
 
 class Fix(BaseModel):
@@ -119,10 +180,7 @@ class Fix(BaseModel):
     how: Literal["edit", "clip", "picture"] = Field(description="edit: the clip holds what is needed but the cut shows the "
                                                     "wrong part or crops it, free to change; clip or picture: it must be "
                                                     "made again, which costs money")
-    use_from: float = Field(0.2, description="edit only: new start of the stretch, in seconds of the clip")
-    use_to: float = Field(6.0, description="edit only: new end of the stretch")
-    close_up: bool = Field(False, description="edit only: open on a tight crop of the face")
-    caption: Literal["top", "low"] = Field("top", description="edit only: where the captions sit")
+    cuts: list[Cut] = Field(default_factory=list, description="edit only: the full new list, one per spoken line of the shot")
     better_picture: str = ""
     better_clip: str = ""
 
@@ -144,11 +202,16 @@ def save_state(s: dict) -> None:
 
 def valid(st: Story) -> str:
     """Why a draft can't be used, or an empty string."""
-    if not 8 <= len(st.shots) <= 12:
+    if not 9 <= len(st.shots) <= 15:
         return f"{len(st.shots)} shots"
-    long = [i for i, s in enumerate(st.shots, 1) if not 3 <= len(s.say.split()) <= 17]
+    if any(not 1 <= len(s.lines) <= 3 for s in st.shots):
+        return "a shot needs one to three lines"
+    long = [i for i, s in enumerate(st.shots, 1) if any(not 1 <= len(x.say.split()) <= 15 for x in s.lines)]
     if long:
         return f"line length in shots {long}"
+    words = sum(len(x.say.split()) for s in st.shots for x in s.lines)
+    if not 90 <= words <= 195:
+        return f"{words} spoken words"
     if any(s.same_as < 0 or s.same_as >= i for i, s in enumerate(st.shots, 1)):
         return "same_as points forward"
     return ""
@@ -159,17 +222,20 @@ def write_story(cfg: dict, state: dict) -> dict | None:
     client = anthropic.Anthropic()
     other = json.load(open(os.path.join(ROOT, "state", "roblox-stories.json")))
     seen = [p["title"] for p in state["posted"] + state["rejected"] + other["posted"][-60:]]
+    model = cfg.get("writer_model", "claude-opus-5-5")
+    ask = ("Think of eight town rules. For each, picture the first two seconds and the final twist. Pick the one a stranger "
+           "would stop scrolling for and that has the cleverest ending, and write it. Earlier titles:\n" + ("\n".join(seen) or "(none)"))
+
+    def draft(content: str) -> Story | None:
+        return client.messages.parse(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
+                                     output_format=Story, messages=[{"role": "user", "content": content}]).parsed_output
     note = ""
     for _ in range(3):
-        r = client.messages.parse(
-            model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=20000, output_config={"effort": "high"},
-            system=cached_system(SYSTEM), output_format=Story,
-            messages=[{"role": "user", "content": "Think of five different town rules, pick the one with the funniest "
-                       "pictures and the cleverest loophole, and write that story. Earlier titles:\n"
-                       + ("\n".join(seen) or "(none)") + note}])
-        st = r.parsed_output
+        st = draft(ask + note)
         why = valid(st) if st else "no story returned"
         if not why:
+            better = draft(f"{PUNCH_UP}\n\nEarlier titles:\n" + "\n".join(seen) + "\n\nDRAFT\n" + st.model_dump_json(indent=1))
+            st = better if better and not valid(better) else st
             sid = dt.datetime.now(dt.timezone.utc).strftime("%y%m%d%H%M")
             shots = [{**s.model_dump(), "take": 1, "redo": "picture", "picture_post": "", "check": None} for s in st.shots]
             return {"id": sid, "status": "clips", "title": st.title, "description": st.description, "tags": st.tags,
@@ -177,6 +243,10 @@ def write_story(cfg: dict, state: dict) -> dict | None:
         print(f"draft not usable: {why}")
         note = f"\n\nYour last draft was not usable ({why}). Follow the limits exactly."
     return None
+
+
+def spoken(shot: dict) -> str:
+    return " / ".join(f"{x['who']}: {x['say']}" for x in shot["lines"])
 
 
 def clip_key(story: dict, n: int) -> str:
@@ -228,21 +298,25 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
         t = 0.05 + (d - 0.2) * k / 7
         content += [{"type": "text", "text": f"{t:.1f}s"}, _still(path, t)]
     content.append({"type": "text", "text": (
-        f"Frames from a {d:.1f} s silent clip for an animated story. The narrator says over it: \"{shot['say']}\"\n"
+        f"Frames from a {d:.1f} s silent clip for an animated story. Said over it, in order: {spoken(shot)}\n"
         f"Picture asked for: {shot['picture']}\nAction asked for: {shot['clip']}\nThe viewer must see: {shot['must_show']}\n"
         "Decide if it can go in a polished Short. It must be made again if: what the viewer must see is missing or "
         "unreadable; the wrong person is shown, or Barry (green bowler with yellow band, brown handlebar moustache, "
-        "green apron) looks different or appears where he shouldn't; someone has studs or a cylinder head like a brick-toy "
-        "minifigure (simple curved hands are the intended look); a body or object is broken, doubled, merged or melting; there is readable or garbled "
-        "text; someone is clearly talking (a mouth open in surprise is fine). Do not reject for small imperfections nobody would notice at full speed, and "
-        "first see whether a shorter stretch avoids the problem: use_from and use_to must keep the gag and leave at "
-        "least 3 seconds. If it must be redone, write a simpler and more exact prompt than the one that failed.")})
+        "green apron) looks different or appears where he shouldn't; it doesn't look like a classic blocky Roblox avatar (box "
+        "torso, solid block limbs, flat printed face); a body or object is broken, doubled, merged or melting; there is readable "
+        "or garbled text. Faces are printed and never move when someone speaks: that is right. Legs that bend a little are fine. Do "
+        "not reject for small imperfections nobody would notice at full speed, and first see whether shorter stretches avoid the "
+        f"problem. Then plan the edit: exactly {len(shot['lines'])} cuts, one per line, in order. If it must be redone, write a "
+        "simpler and more exact prompt than the one that failed.")})
     r = anthropic.Anthropic().messages.parse(
         model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=4000, output_config={"effort": "medium"},
         messages=[{"role": "user", "content": content}], output_format=ClipCheck)
     if r.parsed_output is None:
         raise RuntimeError("the clip check returned nothing")
-    return r.parsed_output
+    ck = r.parsed_output
+    if ck.ok and len(ck.cuts) != len(shot["lines"]):
+        raise RuntimeError(f"the clip check planned {len(ck.cuts)} cuts for {len(shot['lines'])} lines")
+    return ck
 
 
 def ask_redo(cur: dict, n: int, redo: str, picture: str, clip: str, why: str) -> bool:
@@ -261,16 +335,25 @@ def ask_redo(cur: dict, n: int, redo: str, picture: str, clip: str, why: str) ->
 
 
 async def _say(text: str, voice: dict, path: str) -> list:
+    """Speak one line. The free voice service drops a call now and then, so it gets five tries, the last two in a spare voice."""
     import edge_tts
-    c = edge_tts.Communicate(text, voice["edge_voice"], rate=voice.get("edge_rate", "+14%"), boundary="WordBoundary")
-    words = []
-    with open(path, "wb") as f:
-        async for x in c.stream():
-            if x["type"] == "audio":
-                f.write(x["data"])
-            elif x["type"] == "WordBoundary":
-                words.append([x["offset"] / 1e7, x["duration"] / 1e7, x["text"]])
-    return words
+    for k in range(5):
+        name = voice["edge_voice"] if k < 3 else voice["spare"]
+        words = []
+        try:
+            c = edge_tts.Communicate(text, name, rate=voice["edge_rate"], pitch=voice["edge_pitch"], boundary="WordBoundary")
+            with open(path, "wb") as f:
+                async for x in c.stream():
+                    if x["type"] == "audio":
+                        f.write(x["data"])
+                    elif x["type"] == "WordBoundary":
+                        words.append([x["offset"] / 1e7, x["duration"] / 1e7, x["text"]])
+            if words:
+                return words
+        except Exception as e:  # noqa: BLE001
+            print(f"voice {name}, try {k + 1}: {type(e).__name__}")
+        await asyncio.sleep(3 * (k + 1))
+    raise RuntimeError(f"no voice for: {text}")
 
 
 def chunks(say: str, words: list, dur: float) -> list[tuple[float, float, str]]:
@@ -320,7 +403,7 @@ def clauses(say: str, words: list, dur: float) -> list[tuple[float, float, str]]
     return out
 
 
-def caption(text: str, path: str) -> None:
+def caption(text: str, path: str, colour: tuple = (255, 255, 255)) -> None:
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     font = ImageFont.truetype(os.path.expanduser("~/.fonts/Montserrat-ExtraBold.ttf"), 84)
     lines = [""]
@@ -333,69 +416,109 @@ def caption(text: str, path: str) -> None:
     for blur in (True, False):
         d = ImageDraw.Draw(im)
         for i, line in enumerate(lines):
-            d.text((W // 2, y0 + 96 * i), line, font=font, anchor="mm", fill=(0, 0, 0, 170) if blur else (255, 255, 255, 255),
+            d.text((W // 2, y0 + 96 * i), line, font=font, anchor="mm", fill=(0, 0, 0, 170) if blur else (*colour, 255),
                    stroke_width=14 if blur else 8, stroke_fill=(0, 0, 0, 170 if blur else 255))
         if blur:
             im = im.filter(ImageFilter.GaussianBlur(9))
     im.save(path)
 
 
-def shot_timing(voice_end: float, check: dict, clip_len: float, last: bool) -> tuple[float, float, float, float]:
-    """(start in the clip, stretch used, speed, seconds on screen). The gag always finishes before the cut."""
-    a = max(0.0, min(check["use_from"], clip_len - 3.0))
-    b = min(clip_len - 0.05, max(check["use_to"], a + 2.5))
-    dur = voice_end + (0.8 if last else 0.22)
-    speed = min(MAX_SPEED, max(0.8, (b - a) / dur))
-    if (b - a) / speed > dur + 0.05 and not last:       # still too long at top speed: keep the end, where the gag lands
+def line_timing(voice_end: float, c: dict, clip_len: float, last: bool) -> tuple[float, float, float, float]:
+    """(start in the clip, stretch used, speed, seconds on screen). The change always finishes before the cut."""
+    b = min(clip_len - 0.05, c["use_to"])
+    a = max(0.0, min(c["use_from"], b - 0.3))
+    dur = voice_end + c.get("hold", 0.9 if last else 0.12)
+    speed = min(MAX_SPEED, max(MIN_SPEED, (b - a) / dur))
+    if (b - a) / speed > dur + 0.05:        # too long even at top speed: keep the end, where the change lands
         a = b - dur * speed
+    b = min(clip_len - 0.05, max(b, a + dur * speed))
     return a, b - a, speed, dur
 
 
+def bed(total: float, starts: list[float], path: str) -> None:
+    """Our own light, sneaky music plus a soft whoosh on every new shot. No samples, nothing to license."""
+    import wave
+
+    import numpy as np
+    sr = 48000
+    mix, rng = np.zeros(int(sr * (total + 2))), np.random.default_rng(7)
+
+    def add(t: float, x) -> None:
+        i = int(t * sr)
+        mix[i:i + x.size] += x[: max(0, mix.size - i)]
+
+    def pluck(midi: int, dur: float, gain: float):
+        t = np.arange(int(sr * dur)) / sr
+        f = 440 * 2 ** ((midi - 69) / 12)
+        tone = np.sin(2 * np.pi * f * t) + 0.45 * np.sin(4 * np.pi * f * t) + 0.18 * np.sin(6 * np.pi * f * t)
+        return tone * np.exp(-t * 11) * np.minimum(1, t / 0.004) * gain
+    beat = 60 / 116 / 2
+    bass = [45, None, 52, None, 45, None, 51, 52, 43, None, 50, None, 41, None, 40, None]      # tiptoe bass in A minor
+    top = [None, 69, None, 72, None, 71, 69, None, None, 67, None, 71, None, 69, 68, None]
+    for k in range(int(total / beat) + 1):
+        for note, gain, dur in ((bass[k % 16], 0.55, 0.45), (top[k % 16], 0.20, 0.3)):
+            if note:
+                add(k * beat, pluck(note, dur, gain))
+        if k % 2:
+            n = int(0.03 * sr)
+            add(k * beat, np.diff(rng.standard_normal(n + 1)) * np.exp(-np.arange(n) / sr * 160) * 0.05)
+    mix *= 0.09 / (np.abs(mix).max() + 1e-9)
+    for t in starts[1:]:
+        n = int(0.26 * sr)
+        x = np.convolve(rng.standard_normal(n), np.ones(10) / 10, mode="same") * np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+        add(max(0.0, t - 0.12), x * 0.12)
+    mix = mix[: int(sr * total)]
+    mix[-int(0.5 * sr):] *= np.linspace(1, 0, int(0.5 * sr))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
+
+
 def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
-    """Cut the story: close-up then wide on the gag, captions, Barry's voice over ducked clip sound."""
-    voice = {"edge_voice": "en-GB-RyanNeural", "edge_rate": cfg.get("grok_story_rate", "+14%")}
-    work = tempfile.mkdtemp(prefix="grokstory-")
+    """Cut the story: every line gets its own stretch, framing, voice and caption colour, over music and ducked clip sound."""
     from autoclip import pronounce
-    args, fc, caps, script, t = [], [], [], [], 0.0
-    total = len(cur["shots"])
-    for i, s in enumerate(cur["shots"]):
-        n, mp3, src, ck = i + 1, f"{work}/n{i}.mp3", find_clip(clips, cur, i + 1), s["check"]
-        words = asyncio.run(_say(pronounce.respell(s["say"]), voice, mp3))
-        end = words[-1][0] + words[-1][1]
-        a, used, speed, dur = shot_timing(end, ck, duration(src), n == total)
+    work = tempfile.mkdtemp(prefix="grokstory-")
+    args, fc, caps, script, starts, t, i = [], [], [], [], [], 0.0, 0
+    rows = [(n, s, k) for n, s in enumerate(cur["shots"], 1) for k in range(len(s["lines"]))]
+    wide = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.5,setsar=1"
+    for i, (n, s, k) in enumerate(rows):
+        line, c, mp3, src = s["lines"][k], s["check"]["cuts"][k], f"{work}/n{i}.mp3", find_clip(clips, cur, n)
+        voice = VOICES[line["who"]]
+        words = asyncio.run(_say(pronounce.respell(line["say"]), voice, mp3))
+        a, used, speed, dur = line_timing(words[-1][0] + words[-1][1], c, duration(src), i == len(rows) - 1)
         dur = round(dur * FPS) / FPS
+        if k == 0:
+            starts.append(t)
         args += ["-i", src, "-i", mp3]
-        v, m = 2 * i, 2 * i + 1
+        v, m, z = 2 * i, 2 * i + 1, max(1.0, min(2.2, c.get("zoom", 1.0)))
+        crop = (f"crop=iw/{z:.3f}:ih/{z:.3f}:clip(iw*{c['x']:.3f}-ow/2\\,0\\,iw-ow):clip(ih*{c['y']:.3f}-oh/2\\,0\\,ih-oh),"
+                if z > 1.01 else "")
         fc.append(f"[{v}:v]trim={a:.3f}:{a + used:.3f},setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS},"
-                  f"tpad=stop_mode=clone:stop_duration=3,trim=0:{dur:.4f},setpts=PTS-STARTPTS[r{i}]")
-        wide = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.5,setsar=1"
-        if ck["close_up"] and dur > 2.4:
-            c = round(dur * 0.4 * FPS) / FPS
-            fc.append(f"[r{i}]split[p{i}][q{i}]")
-            fc.append(f"[p{i}]trim=0:{c:.4f},setpts=PTS-STARTPTS,crop=iw/{ZOOM}:ih/{ZOOM}:"
-                      f"clip(iw*{ck['face_x']:.3f}-ow/2\\,0\\,iw-ow):clip(ih*{ck['face_y']:.3f}-oh*0.46\\,0\\,ih-oh),{wide}[pp{i}]")
-            fc.append(f"[q{i}]trim={c:.4f}:{dur:.4f},setpts=PTS-STARTPTS,{wide}[qq{i}]")
-            fc.append(f"[pp{i}][qq{i}]concat=n=2[v{i}]")
-        else:
-            fc.append(f"[r{i}]{wide}[v{i}]")
-        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume=0.55,"
-                  f"afade=t=out:st={max(0.0, dur - 0.12):.3f}:d=0.12,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[fx{i}]")
+                  f"tpad=stop_mode=clone:stop_duration=6,trim=0:{dur:.4f},setpts=PTS-STARTPTS,{crop}{wide}[v{i}]")
+        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume=0.5,"
+                  f"afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[fx{i}]")
         fc.append(f"[{m}:a]aresample=48000,volume=1.6,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[n{i}]")
-        for j, (x, y, text) in enumerate(chunks(s["say"], words, dur)):
+        for j, (x, y, text) in enumerate(chunks(line["say"], words, dur)):
             p = f"{work}/c{i}-{j}.png"
-            caption(text, p)
-            caps.append((p, t + x, t + y, CAP_Y[ck.get("caption", "top")]))
-        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who="Barry") for x, y, text in clauses(s["say"], words, dur)]
+            caption(text, p, voice["colour"])
+            caps.append((p, t + x, t + y, CAP_Y[c.get("caption", "top")]))
+        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who=line["who"]) for x, y, text in clauses(line["say"], words, dur)]
         t += dur
+    total = len(rows)
+    bed(t, starts, f"{work}/bed.wav")
+    args += ["-i", f"{work}/bed.wav"]
     fc.append("".join(f"[v{i}]" for i in range(total)) + f"concat=n={total}[v]")
-    fc.append("".join(f"[fx{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1[fx]")
+    fc.append("".join(f"[fx{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1[fxc]")
+    fc.append(f"[fxc][{2 * total}:a]amix=2:normalize=0[fx]")
     fc.append("".join(f"[n{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1,asplit[n][nk]")
-    fc.append("[fx][nk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=250[fxd]")
+    fc.append("[fx][nk]sidechaincompress=threshold=0.04:ratio=4:attack=15:release=250[fxd]")
     fc.append("[n][fxd]amix=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
     last = "v"
     for c, (p, x, y, cy) in enumerate(caps):
         args += ["-i", p]
-        fc.append(f"[{last}][{2 * total + c}:v]overlay=0:{cy - 150}:enable='gte(t,{x:.3f})*lt(t,{y:.3f})'[o{c}]")
+        fc.append(f"[{last}][{2 * total + 1 + c}:v]overlay=0:{cy - 150}:enable='gte(t,{x:.3f})*lt(t,{y:.3f})'[o{c}]")
         last = f"o{c}"
     graph = f"{work}/graph.txt"
     open(graph, "w").write(";\n".join(fc))
@@ -409,12 +532,14 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
     """Median of three reviews, with the same fatal rules as the other stories."""
     import statistics
     from autoclip.visual_qa import review
-    ctx = ("'In this town...' story narrated by Barry, a shopkeeper NPC (green bowler with a yellow band, brown "
-           "handlebar moustache, green apron). Anyone else the narration talks about must be a clearly different "
-           "person. Blocky toy people with simple mitten hands are the intended look.")
+    ctx = ("'In this town...' comedy story in the look of a real Roblox game: classic blocky avatars with solid block limbs and flat "
+           "printed faces that never move, also when they speak. The caption colour shows who speaks: white is the narrator, "
+           "who is Barry himself (green bowler with a yellow band, brown handlebar moustache, green apron), green is Barry "
+           "speaking, yellow is Kevin (yellow head, blue torso), pink is Mia (purple hair, pink jacket), red is the rival, light "
+           "blue is someone else in town. A line may play over the person being spoken to or about. Size changes are the story.")
     runs = []
     for _ in range(3):
-        _, r = review(path, kind="narrated toy-style 3D story Short with captions", context=ctx, script=script,
+        _, r = review(path, kind="Roblox-style 3D comedy story Short with captions", context=ctx, script=script,
                       frames=28, fatal=True)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
@@ -430,12 +555,12 @@ def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
     content = []
     for n, s in enumerate(cur["shots"], 1):
         path = find_clip(clips, cur, n)
-        content.append({"type": "text", "text": f"SHOT {n}: \"{s['say']}\"\ncurrent cut: {json.dumps(s['check'])}\npicture: "
+        content.append({"type": "text", "text": f"SHOT {n}: {spoken(s)}\ncurrent cuts: {json.dumps(s['check']['cuts'])}\npicture: "
                         f"{s['picture']}\nclip: {s['clip']}\nframes at 0.1, 1.5, 2.9, 4.3 and 5.7 s:"})
         content += [_still(path, t, 240) for t in (0.1, 1.5, 2.9, 4.3, 5.7)]
     content.append({"type": "text", "text": "Reviewers held this Short. Find the shots that caused it and fix each in the "
                     "cheapest way that really solves it. If its clip already shows the action, change the cut (start later "
-                    "so the action lands while the line is said, no close-up, captions elsewhere). Ask for a new clip or "
+                    "so the action lands while the line is said, another framing, captions elsewhere), and give all its cuts. Ask for a new clip or "
                     "picture only when the frames show the action is missing or wrong, with a full, simple, exact prompt. "
                     "Leave out shots whose only complaints are matters of taste.\n\nREVIEWS\n" + report})
     r = anthropic.Anthropic().messages.parse(
@@ -446,6 +571,10 @@ def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
 
 def advance(cfg: dict, state: dict, clips: str) -> None:
     """Move the current story on until it needs Grok, or is ready to post."""
+    if not state["current"] and state.get("next"):
+        state["current"] = state["next"].pop(0)        # a story a session made by hand waits here until the current one is posted
+        print(f"next up: {state['current']['title']}")
+        return
     if not state["current"]:
         state["current"] = write_story(cfg, state)
         if state["current"]:
@@ -463,7 +592,7 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         ck = check_clip(cfg, path, s)
         print(f"shot {n} take {s['take']}: {'ok' if ck.ok else 'redo ' + ck.redo + ': ' + ck.problem}")
         if ck.ok:
-            s["check"] = ck.model_dump(include={"use_from", "use_to", "face_x", "face_y", "close_up", "caption"})
+            s["check"] = ck.model_dump(include={"cuts"})
         elif not ask_redo(cur, n, "clip" if ck.redo == "none" else ck.redo, ck.better_picture, ck.better_clip, ck.problem):
             cur["status"], s["why"] = "stuck", ck.problem[:300]      # out of redos: a Grok session decides, eleven clips aren't thrown away
             print(f"::warning title=Grok story stuck::shot {n} kept failing: {ck.problem[:400]}")
@@ -485,10 +614,10 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         os.replace(out, os.path.join(clips, f"held-{cur['id']}.mp4"))
         fixes = fixes_for(cfg, cur, clips, report)
         for f in fixes:
-            print(f"fix shot {f.shot}: {f.how} {f.use_from}-{f.use_to} {f.caption} {f.better_clip}")
-        edits = [f for f in fixes if f.how == "edit"]
+            print(f"fix shot {f.shot}: {f.how} {[c.model_dump() for c in f.cuts]} {f.better_clip}")
+        edits = [f for f in fixes if f.how == "edit" and len(f.cuts) == len(cur["shots"][f.shot - 1]["lines"])]
         for f in edits:
-            cur["shots"][f.shot - 1]["check"].update(f.model_dump(include={"use_from", "use_to", "close_up", "caption"}))
+            cur["shots"][f.shot - 1]["check"] = f.model_dump(include={"cuts"})
         remade = [ask_redo(cur, f.shot, f.how, f.better_picture, f.better_clip, "final review") for f in fixes if f.how != "edit"]
         if any(remade):
             return

@@ -1,7 +1,10 @@
 # Barry's Grok stories: what one session does
 
 Goal: 4-6 finished stories a week from Grok's weekly limit (Mochi, 2026-12-23). A clean story uses about 10% of the
-week, one with 6 redos about 15%. Never buy credits, top-ups or a bigger plan.
+week, one with 6 redos about 15%. (12 shots in the Roblox look took about 12% on 2026-12-24, no redos needed.) Never buy credits, top-ups or a bigger plan.
+
+The look is a real Roblox game (Mochi, 2026-12-24): classic blocky avatars, one solid block per limb, flat printed faces.
+Reject any picture where people look like smooth toys. Every shot carries one to three spoken lines, each with its own voice.
 
 `barry-grok.yml` writes the story, checks each clip, cuts, reviews and posts. A session only makes what
 `state/grok-jobs.json` on `main` lists. The rest happens by itself.
@@ -33,13 +36,18 @@ const e=[...document.querySelectorAll('[contenteditable=true]')].pop(); e.focus(
 document.execCommand('selectAll'); document.execCommand('insertText',false,TEXT)
 ```
 
-Download each clip from its own page. The name must be `save_as` with the picture's id filled in:
+Work in two or three tabs at once: one makes a picture while another makes a clip. With four, Brave puts tabs to sleep. If a
+picture never appears and the box shows an old prompt, reload the page and send again.
+
+Download each clip from its own page. The browser silently blocks a second download without a real click, so put a link on
+the page and click it with the mouse, then check that the file arrives on `grok/clips` before leaving the page. The name must be `save_as` with the picture's id filled in:
 
 ```js
 const id=location.pathname.split('/').pop();
 const r=await fetch('https://assets.grok.com/users/a7801b5c-8c0f-42b0-b331-a3e8cd37f54c/generated/'+id+'/generated_video.mp4',{credentials:'include'});
 if(!r.ok) throw new Error('not ready '+r.status);
-const a=document.createElement('a'); a.href=URL.createObjectURL(await r.blob()); a.download=NAME; document.body.appendChild(a); a.click()
+const a=document.createElement('a'); a.href=URL.createObjectURL(await r.blob()); a.download=NAME; a.textContent='SAVE';
+a.style='position:fixed;left:0;top:0;width:400px;height:200px;z-index:99999;background:#fc0'; document.body.appendChild(a)   // then click it
 ```
 
 Look at every clip before downloading it. On the clip's page, draw six frames of it across the top, then take a screenshot:
@@ -61,7 +69,7 @@ The VM pushes the files to the branch `grok/clips` and starts `barry-grok.yml` a
 1. Look at the frames of every clip yourself (`grok/clips`, a few frames each). Read the workflow log.
 2. Make the redos it lists. A shot gets 2 redos and a story 10. If a redo prompt is vague, write a better one.
 3. A held cut is re-edited for free up to 3 times. If the story's status is "stuck" (free edits or redos ran out), look at `held-<id>.mp4` and the log: the
-   `check` values of a shot in `state/grok-stories.json` set its stretch, close-up and caption place. Then set the
+   `check.cuts` of a shot in `state/grok-stories.json` set the stretch, framing and caption place of each line. Then set the
    status back to "clips" and run the workflow.
 4. Watch the finished `ready-<id>.mp4` before it can post. It posts by itself on the next story turn.
 5. Set the clip length back to 10s, close every tab opened, and stop.
