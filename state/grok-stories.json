@@ -1,536 +1,543 @@
 {
- "current": {
-  "id": "2612241500",
-  "status": "ready",
-  "title": "In THIS town, every lie makes you SHORTER 🤥",
-  "description": "Barry sells bread for a living, and in this town every lie makes you shorter. Then the tallest man in town wants his shop.",
-  "tags": [
-   "Spawn Point",
-   "Barry",
-   "in this town",
-   "roblox story",
-   "roblox animation",
-   "funny",
-   "shorts",
-   "plot twist"
-  ],
-  "shots": [
-   {
-    "lines": [
-     {
-      "who": "narrator",
-      "say": "In this town, every lie makes you shorter."
-     },
-     {
-      "who": "narrator",
-      "say": "And I'm a salesman."
-     }
+  "current": {
+    "id": "2612241500",
+    "status": "ready",
+    "title": "In THIS town, every lie makes you SHORTER 🤥",
+    "description": "Barry sells bread for a living, and in this town every lie makes you shorter. Then the tallest man in town wants his shop.",
+    "tags": [
+      "Spawn Point",
+      "Barry",
+      "in this town",
+      "roblox story",
+      "roblox animation",
+      "funny",
+      "shorts",
+      "plot twist"
     ],
-    "picture": "Barry holds a loaf in the road, facing Mia (purple hair, pink jacket)",
-    "clip": "Barry shrinks until he only reaches Mia's knee, Mia bends over him in shock",
-    "must_show": "Barry shrinking in front of Mia",
-    "same_as": 0,
-    "take": 2,
-    "redo": "picture",
-    "picture_post": "21a846e5-4909-4385-9fdf-0f90f7596489",
-    "check": {
-     "cuts": [
+    "shots": [
       {
-       "use_from": 0.6,
-       "use_to": 4.5,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
+        "lines": [
+          {
+            "who": "narrator",
+            "say": "In this town, every lie makes you shorter."
+          },
+          {
+            "who": "narrator",
+            "say": "And I'm a salesman."
+          }
+        ],
+        "picture": "Barry holds a loaf in the road, facing Mia (purple hair, pink jacket)",
+        "clip": "Barry shrinks until he only reaches Mia's knee, Mia bends over him in shock",
+        "must_show": "Barry shrinking in front of Mia",
+        "same_as": 0,
+        "take": 2,
+        "redo": "picture",
+        "picture_post": "21a846e5-4909-4385-9fdf-0f90f7596489",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0.6,
+              "use_to": 4.5,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 4.5,
+              "use_to": 6.0,
+              "zoom": 1.9,
+              "x": 0.27,
+              "y": 0.68,
+              "caption": "top"
+            }
+          ]
+        }
       },
       {
-       "use_from": 4.5,
-       "use_to": 6.0,
-       "zoom": 1.9,
-       "x": 0.27,
-       "y": 0.68,
-       "caption": "top"
+        "lines": [
+          {
+            "who": "mia",
+            "say": "Is this bread fresh?"
+          },
+          {
+            "who": "barry",
+            "say": "Baked this morning!"
+          }
+        ],
+        "picture": "Barry and Mia at the shop counter with a loaf on it",
+        "clip": "Barry shrinks behind the counter until only his hat and eyes show, Mia leans over",
+        "must_show": "Barry sinking behind the counter",
+        "same_as": 0,
+        "take": 1,
+        "redo": "picture",
+        "picture_post": "355fb84a-7521-475d-9781-609f9058ede2",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 1.2,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 1.3,
+              "use_to": 3.8,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top",
+              "hold": 0.35
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "narrator",
+            "say": "Our weatherman lied every single day."
+          },
+          {
+            "who": "narrator",
+            "say": "Now we just have his umbrella."
+          }
+        ],
+        "picture": "A TV weatherman in a yellow suit holds a yellow umbrella in the road",
+        "clip": "He shrinks to nothing, the umbrella stays behind",
+        "must_show": "the man vanishing under his umbrella",
+        "same_as": 0,
+        "take": 1,
+        "redo": "picture",
+        "picture_post": "a9b125e6-1946-46dc-9e85-6958aeda1b59",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0.2,
+              "use_to": 2.9,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 3.6,
+              "use_to": 6.0,
+              "zoom": 1.35,
+              "x": 0.55,
+              "y": 0.62,
+              "caption": "top"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "kevin",
+            "say": "Barry, does this hat suit me?"
+          },
+          {
+            "who": "barry",
+            "say": "You look like a bedroom lamp, Kevin."
+          },
+          {
+            "who": "narrator",
+            "say": "The truth makes you taller. Just not popular."
+          }
+        ],
+        "picture": "Small Barry beside Kevin (yellow head, blue torso) who wears a pink lampshade as a hat",
+        "clip": "Barry's legs stretch until he is far taller than Kevin, Kevin's smile turns into a sad face",
+        "must_show": "Barry growing taller than Kevin",
+        "same_as": 0,
+        "take": 4,
+        "redo": "picture",
+        "picture_post": "4c992445-4830-4cb8-b609-1d9249f0c320",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 0.8,
+              "zoom": 1.6,
+              "x": 0.66,
+              "y": 0.42,
+              "caption": "top"
+            },
+            {
+              "use_from": 0.8,
+              "use_to": 3.8,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 3.8,
+              "use_to": 5.8,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "low"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "narrator",
+            "say": "Then came the tallest man in town."
+          },
+          {
+            "who": "villain",
+            "say": "I have never told a lie in my life."
+          },
+          {
+            "who": "villain",
+            "say": "Friday. The shorter man gives up his shop."
+          }
+        ],
+        "picture": "A giant villain in a black top hat and a long black coat to the ground towers over Barry",
+        "clip": "He leans down over Barry",
+        "must_show": "the giant looming over Barry",
+        "same_as": 0,
+        "take": 2,
+        "redo": "picture",
+        "picture_post": "c9f3f97c-a978-407c-b4a5-344608be120e",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 1.6,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "mid"
+            },
+            {
+              "use_from": 1.6,
+              "use_to": 3.8,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "mid"
+            },
+            {
+              "use_from": 3.8,
+              "use_to": 5.0,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "low"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "kevin",
+            "say": "Barry, why do his feet go clack?"
+          },
+          {
+            "who": "kevin",
+            "say": "Poor man. Terrible shoes."
+          }
+        ],
+        "picture": "Kevin, in his pink lampshade hat, stands beside the hem of the villain's coat; two wooden poles stick out under it",
+        "clip": "The poles tap on the road, Kevin bends down to look, then straightens up shocked",
+        "must_show": "wooden poles instead of feet",
+        "same_as": 0,
+        "take": 2,
+        "redo": "picture",
+        "picture_post": "c8c2cb85-dbf0-47a3-ada1-9b8b78b046aa",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 2.2,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 4.2,
+              "use_to": 6.0,
+              "zoom": 1.4,
+              "x": 0.36,
+              "y": 0.5,
+              "caption": "low"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "villain",
+            "say": "Any last words, shopkeeper?"
+          },
+          {
+            "who": "barry",
+            "say": "Yes. I love Mondays!"
+          },
+          {
+            "who": "villain",
+            "say": "You lose!"
+          }
+        ],
+        "picture": "Town square with a fountain and a crowd; Barry in front of the giant villain",
+        "clip": "Barry shrinks to the size of a mouse, the villain rocks back laughing",
+        "must_show": "Barry shrinking to a mouse",
+        "same_as": 0,
+        "take": 3,
+        "redo": "picture",
+        "picture_post": "1fa38668-9a4b-4c74-90f4-038f484f6d7f",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 0.9,
+              "zoom": 1.7,
+              "x": 0.6,
+              "y": 0.36,
+              "caption": "low"
+            },
+            {
+              "use_from": 0.9,
+              "use_to": 3.6,
+              "zoom": 1.6,
+              "x": 0.32,
+              "y": 0.69,
+              "caption": "top"
+            },
+            {
+              "use_from": 4.0,
+              "use_to": 6.0,
+              "zoom": 1.5,
+              "x": 0.62,
+              "y": 0.36,
+              "caption": "low"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "barry",
+            "say": "No. Now I fit."
+          }
+        ],
+        "picture": "In the street, the hem of the villain's coat hangs above two wooden stilts; Barry at their foot",
+        "clip": "Barry shoves one pole and it tips over",
+        "must_show": "Barry shoving the stilt",
+        "same_as": 0,
+        "take": 4,
+        "redo": "picture",
+        "picture_post": "47aafc46-7d69-452b-9132-66ad2306abf7",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0.8,
+              "use_to": 3.6,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top",
+              "hold": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "villain",
+            "say": "Wait. Wait! Not the legs!"
+          }
+        ],
+        "picture": "The villain on wooden poles tilts off balance behind the fountain",
+        "clip": "He topples and crashes in a cloud of dust, his hat flies off",
+        "must_show": "the giant falling over",
+        "same_as": 0,
+        "take": 2,
+        "redo": "picture",
+        "picture_post": "bee0035a-4dbe-4e64-a85b-68515cbdb5e4",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 1.0,
+              "use_to": 5.6,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "mid",
+              "hold": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "narrator",
+            "say": "He wasn't the tallest man in town."
+          },
+          {
+            "who": "narrator",
+            "say": "He was the biggest liar."
+          },
+          {
+            "who": "tiny",
+            "say": "I can explain!"
+          }
+        ],
+        "picture": "A tiny man in a black suit stands beside two long poles and a huge empty coat, the crowd behind him",
+        "clip": "The crowd leans in, his own top hat drops over him",
+        "must_show": "the tiny villain",
+        "same_as": 0,
+        "take": 2,
+        "redo": "picture",
+        "picture_post": "e34360b3-ad97-48cd-a93e-5887d2bfb3f1",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 1.4,
+              "zoom": 1.5,
+              "x": 0.5,
+              "y": 0.66,
+              "caption": "top"
+            },
+            {
+              "use_from": 1.4,
+              "use_to": 2.8,
+              "zoom": 2.0,
+              "x": 0.47,
+              "y": 0.72,
+              "caption": "top"
+            },
+            {
+              "use_from": 3.0,
+              "use_to": 4.8,
+              "zoom": 2.2,
+              "x": 0.47,
+              "y": 0.72,
+              "caption": "top",
+              "hold": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "kevin",
+            "say": "You're still tiny, Barry."
+          },
+          {
+            "who": "barry",
+            "say": "Not for long. That hat is dreadful, Kevin."
+          }
+        ],
+        "picture": "Tiny Barry looks up at Kevin in the pink lampshade",
+        "clip": "Barry grows past Kevin, whose smile turns into a frown",
+        "must_show": "Barry growing back beside Kevin",
+        "same_as": 0,
+        "take": 1,
+        "redo": "picture",
+        "picture_post": "eb0245d1-8833-46e3-880f-4f69dee2875e",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 1.5,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 1.5,
+              "use_to": 5.7,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "who": "mia",
+            "say": "And my bread?"
+          },
+          {
+            "who": "barry",
+            "say": "Baked last March."
+          }
+        ],
+        "picture": "Barry stands as a giant behind the houses, Kevin and Mia look up at him",
+        "clip": "Barry grows into the clouds, Kevin and Mia step back",
+        "must_show": "Barry growing into the clouds",
+        "same_as": 0,
+        "take": 3,
+        "redo": "picture",
+        "picture_post": "1b1a7c69-2c91-4379-9cc9-0b8ae751c7dd",
+        "check": {
+          "cuts": [
+            {
+              "use_from": 0,
+              "use_to": 0.9,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "top"
+            },
+            {
+              "use_from": 0.9,
+              "use_to": 3.4,
+              "zoom": 1.0,
+              "x": 0.5,
+              "y": 0.45,
+              "caption": "mid",
+              "hold": 1.0
+            }
+          ]
+        }
       }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "mia",
-      "say": "Is this bread fresh?"
-     },
-     {
-      "who": "barry",
-      "say": "Baked this morning!"
-     }
     ],
-    "picture": "Barry and Mia at the shop counter with a loaf on it",
-    "clip": "Barry shrinks behind the counter until only his hat and eyes show, Mia leans over",
-    "must_show": "Barry sinking behind the counter",
-    "same_as": 0,
-    "take": 1,
-    "redo": "picture",
-    "picture_post": "355fb84a-7521-475d-9781-609f9058ede2",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 1.2,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 1.3,
-       "use_to": 3.8,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top",
-       "hold": 0.35
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "narrator",
-      "say": "Our weatherman lied every single day."
-     },
-     {
-      "who": "narrator",
-      "say": "Now we just have his umbrella."
-     }
-    ],
-    "picture": "A TV weatherman in a yellow suit holds a yellow umbrella in the road",
-    "clip": "He shrinks to nothing, the umbrella stays behind",
-    "must_show": "the man vanishing under his umbrella",
-    "same_as": 0,
-    "take": 1,
-    "redo": "picture",
-    "picture_post": "a9b125e6-1946-46dc-9e85-6958aeda1b59",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0.2,
-       "use_to": 2.9,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 3.6,
-       "use_to": 6.0,
-       "zoom": 1.35,
-       "x": 0.55,
-       "y": 0.62,
-       "caption": "top"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "kevin",
-      "say": "Barry, does this hat suit me?"
-     },
-     {
-      "who": "barry",
-      "say": "You look like a bedroom lamp, Kevin."
-     },
-     {
-      "who": "narrator",
-      "say": "The truth makes you taller. Just not popular."
-     }
-    ],
-    "picture": "Small Barry beside Kevin (yellow head, blue torso) who wears a pink lampshade as a hat",
-    "clip": "Barry's legs stretch until he is far taller than Kevin, Kevin's smile turns into a sad face",
-    "must_show": "Barry growing taller than Kevin",
-    "same_as": 0,
-    "take": 4,
-    "redo": "picture",
-    "picture_post": "4c992445-4830-4cb8-b609-1d9249f0c320",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 0.8,
-       "zoom": 1.6,
-       "x": 0.66,
-       "y": 0.42,
-       "caption": "top"
-      },
-      {
-       "use_from": 0.8,
-       "use_to": 3.8,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 3.8,
-       "use_to": 5.8,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "low"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "narrator",
-      "say": "Then came the tallest man in town."
-     },
-     {
-      "who": "villain",
-      "say": "I have never told a lie in my life."
-     },
-     {
-      "who": "villain",
-      "say": "Friday. The shorter man gives up his shop."
-     }
-    ],
-    "picture": "A giant villain in a black top hat and a long black coat to the ground towers over Barry",
-    "clip": "He leans down over Barry",
-    "must_show": "the giant looming over Barry",
-    "same_as": 0,
-    "take": 2,
-    "redo": "picture",
-    "picture_post": "c9f3f97c-a978-407c-b4a5-344608be120e",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 1.6,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "mid"
-      },
-      {
-       "use_from": 1.6,
-       "use_to": 3.8,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "mid"
-      },
-      {
-       "use_from": 3.8,
-       "use_to": 5.0,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "low"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "kevin",
-      "say": "Barry, why do his feet go clack?"
-     },
-     {
-      "who": "kevin",
-      "say": "Poor man. Terrible shoes."
-     }
-    ],
-    "picture": "Kevin, in his pink lampshade hat, stands beside the hem of the villain's coat; two wooden poles stick out under it",
-    "clip": "The poles tap on the road, Kevin bends down to look, then straightens up shocked",
-    "must_show": "wooden poles instead of feet",
-    "same_as": 0,
-    "take": 2,
-    "redo": "picture",
-    "picture_post": "c8c2cb85-dbf0-47a3-ada1-9b8b78b046aa",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 2.2,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 4.2,
-       "use_to": 6.0,
-       "zoom": 1.4,
-       "x": 0.36,
-       "y": 0.5,
-       "caption": "low"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "villain",
-      "say": "Any last words, shopkeeper?"
-     },
-     {
-      "who": "barry",
-      "say": "Yes. I love Mondays!"
-     },
-     {
-      "who": "villain",
-      "say": "You lose!"
-     }
-    ],
-    "picture": "Town square with a fountain and a crowd; Barry in front of the giant villain",
-    "clip": "Barry shrinks to the size of a mouse, the villain rocks back laughing",
-    "must_show": "Barry shrinking to a mouse",
-    "same_as": 0,
-    "take": 3,
-    "redo": "picture",
-    "picture_post": "1fa38668-9a4b-4c74-90f4-038f484f6d7f",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 0.9,
-       "zoom": 1.7,
-       "x": 0.6,
-       "y": 0.36,
-       "caption": "low"
-      },
-      {
-       "use_from": 0.9,
-       "use_to": 3.6,
-       "zoom": 1.6,
-       "x": 0.32,
-       "y": 0.69,
-       "caption": "top"
-      },
-      {
-       "use_from": 4.0,
-       "use_to": 6.0,
-       "zoom": 1.5,
-       "x": 0.62,
-       "y": 0.36,
-       "caption": "low"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "barry",
-      "say": "No. Now I fit."
-     }
-    ],
-    "picture": "In the street, the hem of the villain's coat hangs above two wooden stilts; Barry at their foot",
-    "clip": "Barry shoves one pole and it tips over",
-    "must_show": "Barry shoving the stilt",
-    "same_as": 0,
-    "take": 4,
-    "redo": "picture",
-    "picture_post": "47aafc46-7d69-452b-9132-66ad2306abf7",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0.8,
-       "use_to": 3.6,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top",
-       "hold": 0.6
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "villain",
-      "say": "Wait. Wait! Not the legs!"
-     }
-    ],
-    "picture": "The villain on wooden poles tilts off balance behind the fountain",
-    "clip": "He topples and crashes in a cloud of dust, his hat flies off",
-    "must_show": "the giant falling over",
-    "same_as": 0,
-    "take": 2,
-    "redo": "picture",
-    "picture_post": "bee0035a-4dbe-4e64-a85b-68515cbdb5e4",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 1.0,
-       "use_to": 5.6,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "mid",
-       "hold": 0.5
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "narrator",
-      "say": "He wasn't the tallest man in town."
-     },
-     {
-      "who": "narrator",
-      "say": "He was the biggest liar."
-     },
-     {
-      "who": "tiny",
-      "say": "I can explain!"
-     }
-    ],
-    "picture": "A tiny man in a black suit stands beside two long poles and a huge empty coat, the crowd behind him",
-    "clip": "The crowd leans in, his own top hat drops over him",
-    "must_show": "the tiny villain",
-    "same_as": 0,
-    "take": 2,
-    "redo": "picture",
-    "picture_post": "e34360b3-ad97-48cd-a93e-5887d2bfb3f1",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 1.4,
-       "zoom": 1.5,
-       "x": 0.5,
-       "y": 0.66,
-       "caption": "top"
-      },
-      {
-       "use_from": 1.4,
-       "use_to": 2.8,
-       "zoom": 2.0,
-       "x": 0.47,
-       "y": 0.72,
-       "caption": "top"
-      },
-      {
-       "use_from": 3.0,
-       "use_to": 4.8,
-       "zoom": 2.2,
-       "x": 0.47,
-       "y": 0.72,
-       "caption": "top",
-       "hold": 0.6
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "kevin",
-      "say": "You're still tiny, Barry."
-     },
-     {
-      "who": "barry",
-      "say": "Not for long. That hat is dreadful, Kevin."
-     }
-    ],
-    "picture": "Tiny Barry looks up at Kevin in the pink lampshade",
-    "clip": "Barry grows past Kevin, whose smile turns into a frown",
-    "must_show": "Barry growing back beside Kevin",
-    "same_as": 0,
-    "take": 1,
-    "redo": "picture",
-    "picture_post": "eb0245d1-8833-46e3-880f-4f69dee2875e",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 1.5,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 1.5,
-       "use_to": 5.7,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      }
-     ]
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "mia",
-      "say": "And my bread?"
-     },
-     {
-      "who": "barry",
-      "say": "Baked last March."
-     }
-    ],
-    "picture": "Barry stands as a giant behind the houses, Kevin and Mia look up at him",
-    "clip": "Barry grows into the clouds, Kevin and Mia step back",
-    "must_show": "Barry growing into the clouds",
-    "same_as": 0,
-    "take": 3,
-    "redo": "picture",
-    "picture_post": "1b1a7c69-2c91-4379-9cc9-0b8ae751c7dd",
-    "check": {
-     "cuts": [
-      {
-       "use_from": 0,
-       "use_to": 0.9,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "top"
-      },
-      {
-       "use_from": 0.9,
-       "use_to": 3.4,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "caption": "mid",
-       "hold": 1.0
-      }
-     ]
-    }
-   }
-  ],
-  "redos": 0,
-  "qa": "median 8/10 over [7, 8, 8]\nscore 7/10; 38.3s: The villain is speaking ('Not the legs!') but is not visible during the collapse. Only dust, a flying hat and a stray green chunk (a floating tree piece?) appear, so the fall reads as messy and unclear.; 40.2s: The surrounding villagers' faces sit inside the red side areas. They are not speaking, but the framing feels cramped.; 15.3s / 26.8s: Kevin's 'flat printed' face swaps expression (smile to frown to shocked). This is acceptable, but slightly inconsistent with the never-moving face style.; 3.8s vs 1.0s: Barry's outfit varies between an apron and overalls across scenes, a minor character-model inconsistency.; 49.8s-51.1s: Two near-identical held frames on the same line make the ending feel static. | to reach 9: At 38.3s, show the villain himself toppling off the stilts while he shouts, instead of only a dust cloud with an unexplained floating green chunk.; Keep Barry's costume identical in every shot: the same green apron/overalls design and the same hat band.; Reframe 40.2s so the onlooker faces sit inside the safe area, or crop tighter on the tiny villain.; Add a visible growth beat or camera push at 49.8-51.1s so the final shots are not two nearly identical holds.\nscore 8/10; 38.3s: a loose green low-poly chunk floats mid-air next to the flying hat. It reads as a stray tree fragment or render glitch rather than clear debris.; 40.2s: the caption 'THE TALLEST MAN' sits very close to the two leaning villagers' faces at the top-left and top-right. It is cramped, though it does not cover them.; 9.6s: the umbrella stands upright on its own with no support. The joke works, but the physics looks slightly off.; Some shots are near-static held images (e.g. 13.4s→15.3s, 44.0s→47.9s, 49.8s→51.1s), with little motion between frames. | to reach 9: At 38.3s, remove the floating green fragment or make the collapse debris read clearly as wood and dust.; At 40.2s, move the caption lower, into the clear middle area, so it keeps distance from the villagers' faces.; At 9.6s, give the umbrella a believable rest (lying on the ground, or a tiny weatherman holding it) so it doesn't look like a compositing error.; Add more in-shot motion (camera push-ins, characters stepping or turning) on the long held shots, so the video feels animated rather than slideshow-like.\nscore 8/10; 32.6s: Barry hugging the stilt looks stiff, and his blocky arms read as wrapped through the pole rather than gripping it. Minor clipping ambiguity.; 9.6s: the joke that the weatherman vanished is not clear. The umbrella stands upright with no transition showing him shrinking away, so viewers may not get it.; 49.8s/51.1s: the caption sits over giant Barry's torso. His face stays clear, but the text competes with the climax reveal.; 40.2s: villagers' faces at the top sit inside the red top-bar zone. They are not speaking, but the reaction shot is partly lost.; Several mid-video shots (13.4s, 15.3s, 44.0s, 46.0s, 47.9s) reuse the same street backgrou"
- },
- "posted": [
-  {
-   "id": "2612240317",
-   "title": "In THIS town, anything you drop grows ENORMOUS 🔑",
-   "youtube_id": "EEbVpQ8taPw",
-   "style": "grok",
-   "posted_at": "2026-12-24T15:01:24Z"
+    "redos": 0,
+    "qa": "median 8/10 over [7, 8, 8]\nscore 7/10; 38.3s: The villain is speaking ('Not the legs!') but is not visible during the collapse. Only dust, a flying hat and a stray green chunk (a floating tree piece?) appear, so the fall reads as messy and unclear.; 40.2s: The surrounding villagers' faces sit inside the red side areas. They are not speaking, but the framing feels cramped.; 15.3s / 26.8s: Kevin's 'flat printed' face swaps expression (smile to frown to shocked). This is acceptable, but slightly inconsistent with the never-moving face style.; 3.8s vs 1.0s: Barry's outfit varies between an apron and overalls across scenes, a minor character-model inconsistency.; 49.8s-51.1s: Two near-identical held frames on the same line make the ending feel static. | to reach 9: At 38.3s, show the villain himself toppling off the stilts while he shouts, instead of only a dust cloud with an unexplained floating green chunk.; Keep Barry's costume identical in every shot: the same green apron/overalls design and the same hat band.; Reframe 40.2s so the onlooker faces sit inside the safe area, or crop tighter on the tiny villain.; Add a visible growth beat or camera push at 49.8-51.1s so the final shots are not two nearly identical holds.\nscore 8/10; 38.3s: a loose green low-poly chunk floats mid-air next to the flying hat. It reads as a stray tree fragment or render glitch rather than clear debris.; 40.2s: the caption 'THE TALLEST MAN' sits very close to the two leaning villagers' faces at the top-left and top-right. It is cramped, though it does not cover them.; 9.6s: the umbrella stands upright on its own with no support. The joke works, but the physics looks slightly off.; Some shots are near-static held images (e.g. 13.4s→15.3s, 44.0s→47.9s, 49.8s→51.1s), with little motion between frames. | to reach 9: At 38.3s, remove the floating green fragment or make the collapse debris read clearly as wood and dust.; At 40.2s, move the caption lower, into the clear middle area, so it keeps distance from the villagers' faces.; At 9.6s, give the umbrella a believable rest (lying on the ground, or a tiny weatherman holding it) so it doesn't look like a compositing error.; Add more in-shot motion (camera push-ins, characters stepping or turning) on the long held shots, so the video feels animated rather than slideshow-like.\nscore 8/10; 32.6s: Barry hugging the stilt looks stiff, and his blocky arms read as wrapped through the pole rather than gripping it. Minor clipping ambiguity.; 9.6s: the joke that the weatherman vanished is not clear. The umbrella stands upright with no transition showing him shrinking away, so viewers may not get it.; 49.8s/51.1s: the caption sits over giant Barry's torso. His face stays clear, but the text competes with the climax reveal.; 40.2s: villagers' faces at the top sit inside the red top-bar zone. They are not speaking, but the reaction shot is partly lost.; Several mid-video shots (13.4s, 15.3s, 44.0s, 46.0s, 47.9s) reuse the same street backgrou"
   },
-  {
-   "id": "2612241700",
-   "title": "Giveaway winner Dec 4-22",
-   "youtube_id": "GaFnpzgI7no",
-   "style": "grok",
-   "posted_at": "2026-12-24T16:48:00Z"
-  }
- ],
- "rejected": []
+  "posted": [
+    {
+      "id": "2612240317",
+      "title": "In THIS town, anything you drop grows ENORMOUS 🔑",
+      "youtube_id": "EEbVpQ8taPw",
+      "style": "grok",
+      "posted_at": "2026-12-24T15:01:24Z"
+    },
+    {
+      "id": "2612241700",
+      "title": "Giveaway winner Dec 4-22",
+      "youtube_id": "GaFnpzgI7no",
+      "style": "grok",
+      "posted_at": "2026-12-24T16:48:00Z"
+    },
+    {
+      "id": "2612241800",
+      "title": "Barry, don't touch that string! NEW YEAR GIVEAWAY",
+      "youtube_id": "rWK7SJjciRE",
+      "style": "grok",
+      "posted_at": "2026-12-24T19:22:17Z"
+    }
+  ],
+  "rejected": []
 }
