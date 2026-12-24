@@ -27,8 +27,8 @@ LINES = [
     (1, "kevin", "Too late!", 3.4, 4.6, 1.12, .58, .44, 1290, .5, "launch"),
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.38, .5, .59, 0, .5, "title"),
-    (5, "barry", "Comment on three different Shorts of mine.", .0, .9, 1.0, .5, .45, 640, .1, "step0"),
-    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.25, .40, .45, 1290, .25, "prize"),
+    (5, "barry", "Comment on three different Shorts of mine.", .0, 1.6, 1.0, .5, .45, 640, .1, "step0"),
+    (6, "barry", "You could win a Roblox gift card.", .3, 1.9, 1.35, .46, .49, 1290, .25, "prize"),
     (5, "mia", "Do likes count?", .95, 1.7, 1.62, .8, .6, 480, .1, ""),
     (2, "barry", "No.", .6, 1.4, 1.95, .5, .54, 1290, .15, ""),
     (5, "barry", "My favorite comments get bonus chances.", .3, 2.0, 1.75, .24, .6, 480, .1, ""),
@@ -36,7 +36,7 @@ LINES = [
     (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
     (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.3, .5, .46, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (5, "mia", "Happy New Year!", 2.25, 3.4, 1.12, .5, .55, 480, .15, "crash"),
+    (5, "mia", "Happy New Year!", 2.1, 3.6, 1.0, .5, .45, 480, .15, "crash"),
     (5, "barry", "I said ladder.", 3.4, 5.9, 1.0, .5, .45, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
@@ -44,7 +44,7 @@ ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $
 
 
 def tan_arms(im: Image.Image, wide: bool) -> Image.Image:
-    """The bits of his arms in the snow came out yellow like Kevin's; Barry's are tan."""
+    """The bits of his arms in the snow came out yellow like Kevin's: cover them with snow."""
     a = np.asarray(im).copy()
     lo = a[int(H * .62):]
     r, gr, b = (lo[..., k].astype(np.int16) for k in range(3))
@@ -52,8 +52,20 @@ def tan_arms(im: Image.Image, wide: bool) -> Image.Image:
     xs[:, int(W * (.18 if wide else .33)):int(W * (.85 if wide else .68))] = True
     m = Image.fromarray((xs & (r > 110) & (b * 2 < r)).astype(np.uint8) * 255).filter(v.ImageFilter.GaussianBlur(2))
     k = (np.asarray(m).astype(np.float32) / 255)[..., None]
-    lo[:] = lo * (1 - k) + (r[..., None] * np.array([.93, .74, .56], np.float32)) * k
+    lo[:] = lo * (1 - k) + (r[..., None] * np.array([.93, .95, 1.0], np.float32)) * k
     return Image.fromarray(a)
+
+
+def snowfall(im: Image.Image, t: float, size: float) -> Image.Image:
+    """It already snows lightly in the shots Grok made with a clear sky, so the deep snow later belongs to the same night."""
+    d = v.ImageDraw.Draw(im, "RGBA")
+    for k in range(90):
+        a, b, c = (k * .618034) % 1, (k * .754878) % 1, (k * .569840) % 1
+        r = (2 + 5 * c) * size
+        x = (a * W + 30 * np.sin(t * 1.3 + k) + 25 * t) % W
+        y = (b * H + t * (150 + 230 * c)) % H
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(245, 248, 255, int(110 + 100 * c)))
+    return im
 
 
 def build(clips: str, out: str) -> list[dict]:
@@ -68,14 +80,16 @@ def build(clips: str, out: str) -> list[dict]:
     for k, (n, who, words, a, b, z, x, y, cy, hold, extra) in enumerate(LINES):
         t0, mp3 = count / FPS, f"{work}/{k}.mp3"
         ws, end = v.say(who, words, mp3)
+        late = .5 if extra == "crash" else 0          # let the snow settle before Mia speaks
+        ws, end = [[w[0] + late, *w[1:]] for w in ws], end + late
         dur = end + .12 + hold
-        voices.append((mp3, t0))
+        voices.append((mp3, t0 + late))
         caps = []
         for j, (p, q, text) in enumerate(g.chunks(words, ws, dur)):
             g.caption(text, f"{work}/{k}-{j}.png", g.VOICES[who]["colour"])
             caps.append((p, q, Image.open(f"{work}/{k}-{j}.png").copy()))
         for p, q, text in g.clauses(words, ws, dur):
-            script.append(dict(t0=t0 + p + .4, t1=t0 + max(p + .5, q - .45), text=text, who=who))
+            script.append(dict(t0=t0 + max(p, late) + .08, t1=t0 + q - .12, text=text, who=who))
         if n != last:
             starts.append(t0)
         last = n
@@ -99,6 +113,8 @@ def build(clips: str, out: str) -> list[dict]:
             im = v.shot(fr[n], at, z * (1 + .03 * t / dur), x, y)
             if n == 5 and at > 2.6:
                 im = tan_arms(im, False)
+            if n != 5:
+                im = snowfall(im, count / FPS, 1 if n == 1 else .8)
             if flash:
                 im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), .8 * flash)
             if extra == "title":
@@ -107,9 +123,9 @@ def build(clips: str, out: str) -> list[dict]:
             if card:
                 v.paste(im, card, W / 2, 485)
             if extra == "prize" and t > .3:
-                v.paste(im, prize, 270, 900, v.back((t - .3) / .2) * (.66 + .015 * np.sin(t * 6)))
+                v.paste(im, prize, 265, 740, v.back((t - .3) / .2) * (.62 + .015 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
-                if p <= t < q:
+                if max(p, late) <= t < q:
                     v.paste(im, pic, W / 2 - (170 if extra == "launch" else 0), cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
             enc.stdin.write(im.convert("RGB").tobytes())
             count += 1
@@ -138,7 +154,7 @@ def build(clips: str, out: str) -> list[dict]:
 CONTEXT = ("New Year giveaway announcement as a comedy sketch in the look of a real Roblox game: classic blocky avatars with flat printed faces "
            "that do not talk along; Barry's switches to a panicked one when he falls, on purpose. Green captions are Barry (green bowler, brown moustache, green apron), yellow is Kevin (pink "
            "lampshade hat), pink is Mia (purple hair). Kevin launches Barry on a giant firework, Barry explains the giveaway hanging from a "
-           "cloud while the others shout up from the street, then he falls head first into the deep snow on the street (it is snowing). The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
+           "cloud while the others shout up from the street, then he falls head first into the snow. It snows more and more all night, so the street is deep in snow by the time he explains the rules. The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
            "being spoken to. Check that the entry steps are easy to read.")
 
 
