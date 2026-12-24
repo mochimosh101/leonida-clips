@@ -24,7 +24,13 @@
     "take": 2,
     "redo": "clip",
     "picture_post": "871a4eef-d6cb-493a-9f87-c54d66af441f",
-    "check": null
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.28,
+     "face_y": 0.51,
+     "close_up": true
+    }
    },
    {
     "say": "Little Poppy dropped one pea, so the bakery now has a boulder.",
@@ -35,18 +41,25 @@
     "take": 2,
     "redo": "clip",
     "picture_post": "69ddf130-3e32-4f12-84d5-9f91d8a29eda",
-    "check": null
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.32,
+     "face_y": 0.49,
+     "close_up": true
+    }
    },
    {
     "say": "The postman dropped a letter, and it flattened his own bicycle.",
-    "picture": "Replace Barry with a middle-aged postman with a grey beard, navy blue cap and navy blue uniform, standing centred on the sunny street holding a white envelope, a red bicycle parked beside him. Clear sky above his head.",
-    "clip": "The white envelope flutters down onto the red bicycle and puffs up smoothly into a giant envelope that presses the bicycle flat beneath it. The postman stays still.",
+    "picture": "A middle-aged postman with a grey beard, navy blue cap and navy blue uniform stands on the left of a sunny street holding a small white envelope. On the right, a red bicycle stands upright on the road, fully visible and clearly separate from him.",
+    "clip": "The small white envelope drops onto the red bicycle and grows in one smooth motion into one huge white envelope. The bicycle is squashed flat underneath, and its red wheels stick out flat from under the edge. The postman stays the same size and stares.",
     "must_show": "a giant envelope squashing the bicycle",
     "same_as": 0,
-    "take": 1,
+    "take": 2,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "39a5f25a-c771-454a-ac87-9b28a29250d4",
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "Grandad Ron dropped one biscuit, so his dog now sleeps on top.",
@@ -57,7 +70,13 @@
     "take": 2,
     "redo": "clip",
     "picture_post": "f7fed92d-6173-4ee6-817a-089e2d4c255b",
-    "check": null
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.5,
+     "face_y": 0.43,
+     "close_up": true
+    }
    },
    {
     "say": "But this morning I dropped my shop key on the doorstep.",
@@ -67,8 +86,14 @@
     "same_as": 1,
     "take": 1,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "3de7ee74-15a5-48ae-b425-ea1c609d6820",
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.51,
+     "face_y": 0.48,
+     "close_up": true
+    }
    },
    {
     "say": "Now the key is longer than my shop, and the door stays locked.",
@@ -78,8 +103,14 @@
     "same_as": 1,
     "take": 1,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "93d9faec-dc61-4341-a256-6b77728f3e30",
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.51,
+     "face_y": 0.51,
+     "close_up": true
+    }
    },
    {
     "say": "Kevin offered me a spare key, then dropped that one too.",
@@ -90,29 +121,37 @@
     "take": 2,
     "redo": "clip",
     "picture_post": "20ccd759-ca5b-42dc-a300-2b673de59660",
-    "check": null
+    "check": {
+     "use_from": 0.2,
+     "use_to": 6.0,
+     "face_x": 0.34,
+     "face_y": 0.46,
+     "close_up": false
+    }
    },
    {
     "say": "So I climbed onto a crate and dropped myself.",
-    "picture": "Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands centred on top of a wooden crate in front of his small green shop. Clear sky above his head.",
-    "clip": "Barry hops off the wooden crate and lands with both feet on the pavement. The crate and the shop stay still.",
+    "picture": "Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands with both feet on top of a big brown wooden crate on the pavement in front of his small green shop. The whole crate is visible below his feet, and he is in the middle of the frame.",
+    "clip": "Barry steps off the edge of the wooden crate and drops down onto the pavement, landing on both feet. The crate stays in place beside him.",
     "must_show": "Barry jumping off the crate",
     "same_as": 1,
-    "take": 1,
+    "take": 2,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "7dae2c09-fbc6-4c75-90af-4754ddb2cf89",
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "I landed taller than the lamppost, and the key fit my hand.",
-    "picture": "Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands centred on the pavement beside a lamppost, a giant golden key lying at his feet and his small green shop behind him. Clear sky above his head.",
-    "clip": "Barry puffs up smoothly like a balloon until he is much taller than the lamppost. The lamppost, the key and the shop stay still.",
+    "picture": "Wide shot from far away. Giant Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands on the street with his whole body in frame, his head in the middle of the frame and open sky above it. A lamppost beside him reaches only to his knee. A giant golden key lies at his feet, and his small green shop sits beside his ankles.",
+    "clip": "Barry bends down slowly and picks up the giant golden key in one hand. It fits his hand like a normal key. The camera stays still.",
     "must_show": "Barry towering over the lamppost",
     "same_as": 1,
-    "take": 1,
+    "take": 2,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "138940a2-aa56-40c3-b01e-5594792cec44",
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "My shop was suddenly lunchbox sized, so I dropped that too.",
@@ -123,7 +162,13 @@
     "take": 2,
     "redo": "clip",
     "picture_post": "ef2113f3-2e61-46d8-b63a-20f10ef571b9",
-    "check": null
+    "check": {
+     "use_from": 0.2,
+     "use_to": 5.0,
+     "face_x": 0.27,
+     "face_y": 0.42,
+     "close_up": true
+    }
    },
    {
     "say": "Now I run the biggest shop in town, and the key fits perfectly.",
@@ -133,11 +178,18 @@
     "same_as": 1,
     "take": 1,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "ba81a032-f9c0-4b70-a16f-afad67f61989",
+    "check": {
+     "use_from": 2.4,
+     "use_to": 6.0,
+     "face_x": 0.26,
+     "face_y": 0.43,
+     "close_up": false
+    }
    }
   ],
-  "redos": 5
+  "redos": 8,
+  "qa": "median 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 25.8s: caption 'THAN THE LAMPPOST,' covers Barry's face.; 7.4s: action not shown. The narration says the letter flattened his bicycle, and no bicycle is visible.; 22.1s: action not shown. The narration says he climbed onto a crate, and there is no crate in the frame.; 7.4s: the narration says the letter flattened the postman's bicycle, but no bicycle is visible. There is only a red smear under the envelope.; 9.2s: the frame and caption have already switched to Grandad Ron while the postman line is still being narrated, so picture and audio are out of sync.; 22.1s: the narration says Barry climbed onto a crate, but there is no crate. Barry floats mid-air in front of the shop, and the caption sits on his hat brim.; 23.9s: the caption says 'I LANDED TALLER', but Barry is shown at normal size next to the lamppost, which contradicts the line.; 25.8s: the caption 'THAN THE LAMPPOST,' sits directly over giant Barry's face. Only the moustache shows, and his head is cropped off.; 27.6s: the lunchbox-sized shop held in Barry's hand sits mostly inside the right-side red UI zone.; 29.5s–34.4s: Barry's giant scale is inconsistent. He is shown beside a shop that is taller than he is, even though it was meant to be lunchbox-sized and then dropped to grow. | to reach 9: Show the postman's bicycle crushed flat under the giant letter at 7.4s.; Show Barry actually standing on a crate before he drops himself at 22.1s.; At 23.9–25.8s, frame giant Barry so his whole face is visible below the caption, next to a much shorter lamppost.; Re-time the shots so Grandad Ron only appears when his line starts.; Keep the tiny shop in his hand inside the safe area at 27.6s.\nscore 3/10; FATAL: 25.8s: a caption covers Barry's face (eyes hidden behind 'THAN THE LAMPPOST,').; 7.4s: the action is not shown; the narration says the letter flattened his bicycle, but there is no bicycle.; 23.9s: the action is not shown; the narration and caption say 'I landed taller', but Barry is normal-sized.; 25.8s: the caption 'THAN THE LAMPPOST,' sits directly over giant Barry's eyes and upper face, and his head is cramped against the top of the frame.; 7.4s: the narration says the letter 'flattened his own bicycle', but no bicycle (flattened or otherwise) appears anywhere in the frame. Only the postman and a giant envelope are shown.; 22.1s: the narration says 'I climbed onto a crate', but no crate is visible. Barry floats mid-air in front of the shop, and the caption sits on the brim of his hat.; 23.9s: the caption 'I LANDED TALLER' plays over a shot of Barry at normal size beside the shop. The key has also shrunk back to a small size, contradicting the earlier giant key.; 9.2s: the caption 'GRANDAD RON DROPPED' appears while the audio is still on the postman line, so caption and voice are out of sync.; 3.7s: what Poppy is holding does not read as a pea. It looks like a green sprig or fork, so the setup is unclear.; Overall: scale continuity is inconsis"
  },
  "posted": [],
  "rejected": []
