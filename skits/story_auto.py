@@ -9,6 +9,7 @@ bar Mochi chose) and posted. A rejected episode is set aside and the next one is
 import argparse
 import datetime as dt
 import json
+import re
 import os
 from typing import Literal
 
@@ -29,7 +30,7 @@ SETUPS = {
     "shop_barry_closeup": dict(scene="shop", cam=(5.6, 1.10, -1.0), push=0.6, slots=[(-1.0, -5.0, 10)], barry_first=True),
     "shop_customer_closeup": dict(scene="shop", cam=(5.4, 1.02, 2.4), push=0.5, slots=[(2.4, -0.9, -24)]),
     "street_solo": dict(scene="spawn", cam=(8.2, 0.90, -8.3), push=0.6, slots=[(-8.3, 0.0, 0)]),
-    "street_two": dict(scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5, slots=[(-7.1, 0.0, -12), (-10.0, -1.6, 20)]),
+    "street_two": dict(scene="spawn", cam=(9.4, 0.86, -8.3), push=0.5, slots=[(-6.2, 0.0, -12), (-10.5, -0.4, 20)]),  # 12-24: the deep stagger read as two bodies fused
     "street_crowd": dict(scene="spawn", cam=(10.0, 0.86, -8.3), push=0.6,
                          slots=[(-8.3, 0.2, 0), (-11.2, -2.2, 26), (-5.4, -2.2, -26)]),
     "obby_two": dict(scene="obby", cam=(9.6, 0.86, 0.0), alt=(7.0, 0.92, -1.6), slots=[(1.8, 0.0, -14), (-1.8, 0.0, 18)]),
@@ -146,7 +147,7 @@ FORMAT
   flying back), throw, sword (a combo), magic (casts a spell), push, eat, chop, pickup, zombie
   (zombie walk), sleep (lies down asleep, eyes shut), open (opens a chest or box), carry (walks carrying the held prop),
   plant (kneels to plant something), ouch (hit on the head), fix (kneels and repairs), get_up (gets up off the
-  floor), hide (crouches low), block (guards), strut (a proud walk). Use the animated moves for the hook, the conflict and the climax: someone gets knocked back, a
+  floor), hide (cowers), block (guards), strut (a proud walk). Use the animated moves for the hook, the conflict and the climax: someone gets knocked back, a
   sword fight, a spell, a dash under a closing door. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
   flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money, jar, flower, cookie, bag,
@@ -407,7 +408,8 @@ def to_beats(ep) -> list[dict]:
             if k < len(holds) and holds[k]:
                 c["hold"] = holds[k]
             cast[cid] = c
-        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast, night=b["night"],
+        beat = dict(say=b["say"].strip(), scene=su["scene"], cam=su["cam"], cast=cast,
+                    night=bool(b["night"] or re.search(r"\b(tonight|night|midnight)\b", b["say"] + " " + (b.get("sign") or ""), re.I)),
                     twist=bool(b.get("twist")), fx=b.get("fx", ""))
         for gk, gn in (("sign", 18), ("count", 12)):      # 2D graphics (watch log session 2)
             if (b.get(gk) or "").strip():
