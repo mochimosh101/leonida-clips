@@ -47,7 +47,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m skits.grok_newyear /tmp/clips /tmp/newyear.mp4; echo "=== STORY"; python -m skits.grok_story /tmp/clips --dry-run
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m skits.grok_newyear /tmp/clips /tmp/newyear.mp4
           else git fetch -q --depth 1 origin previews/grok-look && git show FETCH_HEAD:newyear.mp4 > /tmp/newyear.mp4 && python -m skits.grok_newyear /tmp/clips /tmp/newyear.mp4 --post; fi
       - name: Keep the cut on a preview branch
         if: always()

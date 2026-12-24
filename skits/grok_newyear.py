@@ -22,19 +22,20 @@ FPS, W, H = v.FPS, v.W, v.H
 TITLE = "Barry, don't touch that string! NEW YEAR GIVEAWAY 🎆 #roblox #shorts"
 # clip, who, words, from, to, zoom, x, y, caption height, extra hold, what is drawn on top
 LINES = [
-    (1, "kevin", "Barry, what does this string do?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
+    (1, "kevin", "Barry, what's this string?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
     (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 2.1, .44, .36, 420, 0, ""),
-    (1, "kevin", "Too late!", 3.7, 6.0, 1.25, .6, .55, 330, .8, "launch"),
+    (1, "kevin", "Too late!", 3.65, 5.1, 1.25, .6, .55, 330, .6, "launch"),
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.15, .5, .5, 0, .5, "title"),
-    (3, "barry", "Comment on three different videos of mine.", .0, 1.2, 1.0, .5, .45, 640, .1, "step0"),
+    (3, "barry", "Comment on three different Shorts of mine.", .0, 1.2, 1.0, .5, .45, 640, .1, "step0"),
     (2, "barry", "You could win a Roblox gift card.", 2.0, 4.2, 1.3, .66, .52, 1290, .25, "prize"),
     (3, "mia", "Do likes count?", 1.0, 1.9, 1.62, .8, .58, 480, .1, ""),
     (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.95, .5, .54, 1290, .1, ""),
-    (3, "kevin", "When does it end?", .1, 1.4, 1.0, .5, .45, 800, .5, "step2"),
-    (2, "barry", "January first. Somebody fetch a ladder!", .3, 3.2, 1.12, .5, .48, 1290, .1, ""),
+    (3, "kevin", "When does it end?", .1, .9, 1.0, .5, .45, 800, .2, "step2"),
+    (3, "barry", "January first!", .9, 1.9, 1.0, .5, .45, 800, .5, "step2"),
+    (2, "barry", "Somebody fetch a ladder!", .8, 3.2, 1.12, .5, .48, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (3, "mia", "Happy New Year!", 3.02, 4.4, 1.0, .5, .45, 480, .15, "crash"),
+    (3, "mia", "Happy New Year!", 3.4, 4.6, 1.0, .5, .45, 480, .15, "crash"),
     (3, "barry", "I said ladder.", 4.2, 5.9, 1.0, .5, .5, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
@@ -71,13 +72,13 @@ def build(clips: str, out: str) -> list[dict]:
             g.caption(text, f"{work}/{k}-{j}.png", g.VOICES[who]["colour"])
             caps.append((p, q, Image.open(f"{work}/{k}-{j}.png").copy()))
         for p, q, text in g.clauses(words, ws, dur):
-            script.append(dict(t0=t0 + p + .3, t1=t0 + q - .31, text=text, who=who))
+            script.append(dict(t0=t0 + p + .4, t1=t0 + max(p + .5, q - .45), text=text, who=who))
         if n != last:
             starts.append(t0)
         last = n
         if extra == "title":
             snd.fanfare(t0)
-        if extra.startswith("step"):
+        if extra.startswith("step") and extra != LINES[k - 1][-1]:
             snd.pop(t0 + .05, .45)
         if extra in ("launch", "crash"):                     # rocket whoosh, or the thud into the snow
             m = np.arange(int(v.SR * 1.4)) / v.SR
@@ -103,7 +104,7 @@ def build(clips: str, out: str) -> list[dict]:
             if card:
                 v.paste(im, card, W / 2, 485)
             if extra == "prize" and t > .3:
-                v.paste(im, prize, 790, 800, v.back((t - .3) / .2) * (.86 + .03 * np.sin(t * 6)))
+                v.paste(im, prize, 755, 800, v.back((t - .3) / .2) * (.86 + .03 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
                 if p <= t < q:
                     v.paste(im, pic, W / 2, cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
