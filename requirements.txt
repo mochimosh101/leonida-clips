@@ -1,0 +1,14 @@
+anthropic>=2.10
+pydantic>=2
+pyyaml>=6
+requests>=2.31
+yt-dlp>=2025.1.1
+faster-whisper>=1.0
+av>=15,<17  # faster-whisper passes metadata_errors, removed in newer PyAV
+edge-tts>=6.1
+google-api-python-client>=2.100
+google-auth>=2.23
+google-auth-oauthlib>=1.1
+nudenet>=3.4      # finds exposed body parts for the censored version
+opencv-python-headless>=4.8
+pillow>=10          # the animated Roblox host (skits/)

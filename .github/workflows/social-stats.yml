@@ -1,0 +1,66 @@
+name: Social stats for the dashboard
+
+# Every 2 hours: read each channel's YouTube numbers and save social.json + history.json on the
+# social-stats branch (kept off main so these updates don't trigger other workflows).
+# The homelab pulls social.json from there for its Social card.
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: social-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "google-api-python-client>=2.100" "google-auth>=2.23"
+      - name: Get the data branch
+        run: |
+          mkdir -p data
+          git fetch origin social-stats 2>/dev/null && git show origin/social-stats:history.json > data/history.json 2>/dev/null || true
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_ES: ${{ secrets.YOUTUBE_CLIENT_ID_ES }}
+          YOUTUBE_CLIENT_SECRET_ES: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES }}
+          YOUTUBE_REFRESH_TOKEN_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          YOUTUBE_CLIENT_ID_FACTS: ${{ secrets.YOUTUBE_CLIENT_ID_FACTS }}
+          YOUTUBE_CLIENT_SECRET_FACTS: ${{ secrets.YOUTUBE_CLIENT_SECRET_FACTS }}
+          YOUTUBE_REFRESH_TOKEN_FACTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FACTS }}
+          YOUTUBE_CLIENT_ID_SONIA: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA }}
+          YOUTUBE_CLIENT_SECRET_SONIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA }}
+          YOUTUBE_REFRESH_TOKEN_SONIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+          YOUTUBE_CLIENT_ID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
+          YOUTUBE_CLIENT_SECRET_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
+          YOUTUBE_REFRESH_TOKEN_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          YOUTUBE_CLIENT_ID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          YOUTUBE_CLIENT_SECRET_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+          YOUTUBE_REFRESH_TOKEN_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: |
+          export RUNS_JSON="$(gh api "repos/${{ github.repository }}/actions/runs?per_page=100" --jq '[.workflow_runs[] | {name, status, conclusion, updated_at}]')"
+          python scripts/social_stats.py data/social.json data/history.json
+      - name: Save to the social-stats branch
+        run: |
+          cd data
+          git init -q -b social-stats
+          git config user.name "autoclip-bot"
+          git config user.email "autoclip-bot@users.noreply.github.com"
+          git add social.json history.json
+          git commit -qm "Social stats $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" social-stats

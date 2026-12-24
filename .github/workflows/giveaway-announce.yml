@@ -1,0 +1,38 @@
+# Spawn Point giveaway: post the winner comment on the announcement Short, or check replies for the claim code.
+name: Giveaway announce / check (Spawn Point)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action: {description: "announce or check", required: true, default: "check"}
+      video: {description: "announce: video id of the winner Short", required: false}
+      thread: {description: "check: winner comment id", required: false}
+      winner: {description: "winner @handle", required: true}
+      code: {description: "claim code", required: true}
+      key: {description: "config section: giveaway or giveaway_newyear", required: false, default: "giveaway"}
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          ACT: ${{ inputs.action }}
+          VID: ${{ inputs.video }}
+          THR: ${{ inputs.thread }}
+          WIN: ${{ inputs.winner }}
+          CODE: ${{ inputs.code }}
+          KEY: ${{ inputs.key || 'giveaway' }}
+        run: python -m autoclip.giveaway --config config.roblox.yaml --key "$KEY" "$ACT" --video "$VID" --thread "$THR" --winner "$WIN" --code "$CODE"
