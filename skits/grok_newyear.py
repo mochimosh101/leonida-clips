@@ -1,4 +1,4 @@
-"""Barry's New Year giveaway announcement: three Grok clips, with the title and entry steps drawn here.
+"""Barry's New Year giveaway announcement: five Grok clips, with the title and entry steps drawn here.
 
 python -m skits.grok_newyear <clips dir> <out.mp4>            cut and review
 python -m skits.grok_newyear <clips dir> <out.mp4> --post     upload that same file
@@ -23,33 +23,35 @@ TITLE = "Barry, don't touch that string! NEW YEAR GIVEAWAY 🎆 #roblox #shorts"
 # clip, who, words, from, to, zoom, x, y, caption height, extra hold, what is drawn on top
 LINES = [
     (1, "kevin", "Barry, what's this string?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
-    (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 2.1, .44, .36, 420, 0, ""),
-    (1, "kevin", "Too late!", 3.65, 5.1, 1.25, .6, .55, 330, .6, "launch"),
+    (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 1.7, .46, .37, 420, 0, ""),
+    (1, "kevin", "Too late!", 3.4, 4.7, 1.0, .5, .45, 1290, .5, "launch"),
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
-    (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.15, .5, .5, 0, .5, "title"),
-    (3, "barry", "Comment on three different Shorts of mine.", .0, 1.2, 1.0, .5, .45, 640, .1, "step0"),
-    (2, "barry", "You could win a Roblox gift card.", 2.0, 4.2, 1.3, .66, .52, 1290, .25, "prize"),
-    (3, "mia", "Do likes count?", 1.0, 1.9, 1.62, .8, .58, 480, .1, ""),
+    (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.38, .5, .59, 0, .5, "title"),
+    (5, "barry", "Comment on three different Shorts of mine.", .0, .9, 1.0, .5, .45, 640, .1, "step0"),
+    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.25, .45, .55, 1290, .25, "prize"),
+    (5, "mia", "Do likes count?", .95, 1.7, 1.62, .8, .6, 480, .1, ""),
     (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.95, .5, .54, 1290, .1, ""),
-    (3, "kevin", "When does it end?", .1, .9, 1.0, .5, .45, 800, .2, "step2"),
-    (3, "barry", "January first!", .9, 1.9, 1.0, .5, .45, 800, .5, "step2"),
-    (2, "barry", "Somebody fetch a ladder!", .8, 3.2, 1.12, .5, .48, 1290, .1, ""),
+    (5, "kevin", "When does it end?", .1, .9, 1.0, .5, .45, 860, .2, "step2"),
+    (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
+    (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.0, .5, .45, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (3, "mia", "Happy New Year!", 3.4, 4.6, 1.0, .5, .45, 480, .15, "crash"),
-    (3, "barry", "I said ladder.", 4.2, 5.9, 1.0, .5, .5, 480, 1.0, ""),
+    (5, "mia", "Happy New Year!", 2.2, 3.4, 1.0, .5, .5, 480, .15, "crash"),
+    (5, "barry", "I said ladder.", 3.4, 5.9, 1.45, .5, .66, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
         ("FREE, AGES 13+", "full rules in the description")]
 
 
-def darker_legs(im: Image.Image) -> Image.Image:
-    """The legs in the snow came out a brighter green than the trousers he wears everywhere else."""
+def tan_arms(im: Image.Image, wide: bool) -> Image.Image:
+    """The bits of his arms in the snow came out yellow like Kevin's; Barry's are tan."""
     a = np.asarray(im).copy()
-    box = a[700:1500, 330:760]
-    r, gr, b = (box[..., k].astype(np.int16) for k in range(3))
-    m = Image.fromarray(((gr > r * 1.7) & (gr > b * 1.6) & (gr > 45)).astype(np.uint8) * 255).filter(v.ImageFilter.GaussianBlur(2))
+    lo = a[int(H * .62):]
+    r, gr, b = (lo[..., k].astype(np.int16) for k in range(3))
+    xs = np.zeros(r.shape, bool)
+    xs[:, int(W * (.18 if wide else .33)):int(W * (.85 if wide else .68))] = True
+    m = Image.fromarray((xs & (r > 110) & (b * 2 < r)).astype(np.uint8) * 255).filter(v.ImageFilter.GaussianBlur(2))
     k = (np.asarray(m).astype(np.float32) / 255)[..., None]
-    a[700:1500, 330:760] = box * (1 - k) + box * np.array([.75, .62, .8], np.float32) * k
+    lo[:] = lo * (1 - k) + (r[..., None] * np.array([.93, .74, .56], np.float32)) * k
     return Image.fromarray(a)
 
 
@@ -58,7 +60,7 @@ def build(clips: str, out: str) -> list[dict]:
     silent, snd, voices, script, starts, count = f"{work}/v.mp4", v.Sound(), [], [], [], 0
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-    fr = {n: v.frames_of(clips, n) for n in (1, 2, 3, 4)}
+    fr = {n: v.frames_of(clips, n) for n in (1, 2, 4, 5, 6)}
     big = [v.text_card("NEW YEAR", 150, (255, 255, 255), 800), v.text_card("GIVEAWAY!", 150, (255, 214, 64), 800)]
     prize = v.gift_card()
     last = 0
@@ -94,17 +96,17 @@ def build(clips: str, out: str) -> list[dict]:
             at = a + (b - a) * min(1, t / dur)
             flash = max(0.0, 1 - t / .12) if extra == "crash" else 0.0
             im = v.shot(fr[n], at, z * (1 + .03 * t / dur), x, y)
-            if n == 3 and at > 3:
-                im = darker_legs(im)
+            if n == 5 and at > 2.6:
+                im = tan_arms(im, z > 1.2)
             if flash:
                 im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), .8 * flash)
             if extra == "title":
-                v.paste(im, big[0], W / 2, 330, v.back(t / .2))
-                v.paste(im, big[1], W / 2, 500, v.back(t / .2))
+                v.paste(im, big[0], W / 2, 310, v.back(t / .2))
+                v.paste(im, big[1], W / 2, 465, v.back(t / .2))
             if card:
                 v.paste(im, card, W / 2, 485)
             if extra == "prize" and t > .3:
-                v.paste(im, prize, 755, 800, v.back((t - .3) / .2) * (.86 + .03 * np.sin(t * 6)))
+                v.paste(im, prize, 300, 960, v.back((t - .3) / .2) * (.76 + .02 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
                 if p <= t < q:
                     v.paste(im, pic, W / 2, cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
@@ -135,7 +137,7 @@ def build(clips: str, out: str) -> list[dict]:
 CONTEXT = ("New Year giveaway announcement as a comedy sketch in the look of a real Roblox game: classic blocky avatars with flat printed faces "
            "that never move, also when they speak. Green captions are Barry (green bowler, brown moustache, green apron), yellow is Kevin (pink "
            "lampshade hat), pink is Mia (purple hair). Kevin launches Barry on a giant firework, Barry explains the giveaway hanging from a "
-           "cloud while the others shout up from the street, then he falls head first into a pile of snow. The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
+           "cloud while the others shout up from the street, then he falls head first into the deep snow on the street (it is snowing). The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
            "being spoken to. Check that the entry steps are easy to read.")
 
 
