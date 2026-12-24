@@ -1,7 +1,7 @@
 {
  "current": {
   "id": "2612240317",
-  "status": "ready",
+  "status": "clips",
   "title": "In THIS town, anything you drop grows ENORMOUS 🔑",
   "description": "Barry drops his shop key and it turns into a problem the size of a street. Luckily, the rule never said what you are allowed to drop.",
   "tags": [
@@ -93,20 +93,13 @@
    {
     "say": "But this morning I dropped my shop key on the doorstep.",
     "picture": "Barry, in his green bowler hat with yellow band, brown handlebar moustache, white shirt and green apron, stands centred at the door of his small green shop holding a small golden key. Clear sky above his head.",
-    "clip": "The small golden key slips from Barry's hand onto the doorstep and puffs up smoothly like a balloon into a huge golden key. Barry and the shop stay still.",
-    "must_show": "the shop key swelling huge on the doorstep",
+    "clip": "The small golden key slips from Barry's hand, lands on the ground and grows evenly into a huge golden key, always with an open hole in its ring. Barry looks worried.",
+    "must_show": "the shop key falling and growing huge on the ground",
     "same_as": 1,
-    "take": 1,
-    "redo": "picture",
+    "take": 2,
+    "redo": "clip",
     "picture_post": "3de7ee74-15a5-48ae-b425-ea1c609d6820",
-    "check": {
-     "use_from": 0.6,
-     "use_to": 6.0,
-     "face_x": 0.51,
-     "face_y": 0.48,
-     "close_up": false,
-     "caption": "top"
-    }
+    "check": null
    },
    {
     "say": "Now the key is bigger than me, and the door stays locked.",
