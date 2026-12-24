@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "grok-stories.json")
 JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
 W, H, FPS = 1080, 1920, 30
-CAP_Y = {"top": 430, "low": 1270}      # below a face in the middle of the frame; both clear of YouTube's own buttons and title
+CAP_Y = {"top": 430, "mid": 900, "low": 1270}      # below a face in the middle of the frame; both clear of YouTube's own buttons and title
 VOICES = {      # one voice per person, so a line of dialogue needs no "he said"; Barry also narrates
     "narrator": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz", "colour": (255, 255, 255)},
     "barry": {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+8%", "edge_pitch": "+6Hz", "colour": (150, 255, 140)},
@@ -160,8 +160,8 @@ class Cut(BaseModel):
                         "but only when the thing the line is about stays in the crop")
     x: float = Field(0.5, description="centre of the crop, 0 left to 1 right; only matters when zoom is above 1")
     y: float = Field(0.45, description="centre of the crop, 0 top to 1 bottom")
-    caption: Literal["top", "low"] = Field("top", description="where a two-line caption never covers a face or hat in this "
-                                           "framing: top is 17-28% down the frame you see, low is 56-67% down")
+    caption: Literal["top", "mid", "low"] = Field("top", description="where a two-line caption never covers a face or hat in "
+                                                  "this framing: top is 17-28% down the frame you see, mid 42-53%, low 60-72%")
 
 
 class ClipCheck(BaseModel):
