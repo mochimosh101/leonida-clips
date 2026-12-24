@@ -919,6 +919,24 @@ function clashCheck(st) {
 const TWO_HANDS = new Set(["cake", "gift", "pizza", "teddy", "jar", "trophy", "ball", "rock", "fish"]);
 const LOW_CARRY = new Set(["bag", "bucket"]);
 const BLADES = new Set(["sword", "wand", "flashlight"]);
+// Gesture layer (Mochi 12-24: "it lacks animation ... they're just standing"). The mocap talking idle replaced the
+// hand-made gestures timed to each word, so a speaker only swayed. While ch.layer > 0, the arms are pulled toward the
+// jointed gesture pose (arm_r, elbow_r, ...) on top of the clip, and the head takes its nod and tilt.
+const _q = new THREE.Quaternion(), _e = new THREE.Euler();
+function gestureLayer(t, ch) {
+  const w = ch.layer || 0;
+  if (!w || !t.elbows) return;
+  const D = Math.PI / 180;
+  for (const i of [0, 1]) {
+    const a = (i ? ch.arm_r : ch.arm_l) || 0, o = (i ? ch.out_r : ch.out_l) ?? 6, e = (i ? ch.elbow_r : ch.elbow_l) ?? 10;
+    const oo = o * 1.6 + 14, aa = a * 0.8;     // open the gesture to the side: a forearm aimed at the lens reads as nothing
+    _e.set(-aa * D, 0, (i ? oo : -oo) * D); _q.setFromEuler(_e); t.arms[i].quaternion.slerp(_q, w);
+    _e.set(-e * D, (i ? -1 : 1) * Math.min(40, e * 0.4) * D, 0); _q.setFromEuler(_e); t.elbows[i].quaternion.slerp(_q, w);
+  }
+  t.head.rotateX((ch.nod || 0) * D * w * 0.8);
+  t.head.rotateZ(-(ch.head_tilt || 0) * D * w * 0.8);
+}
+
 function carryPose(t, ch) {
   if (!ch.carry || !ch.hold || !t.elbows) return;
   const D = Math.PI / 180, n = ch.hold, bob = Math.sin((ch.clip_t ?? 0) * 3.1) * 2.5;
@@ -1053,6 +1071,7 @@ window.renderFrame = function (st) {
       t.root.position.y += 1.0 * sc * k;
       t.root.position.x -= 2.7 * sc * k;   // centre the lying body where the character stood (feet were the pivot)
     } else t.root.rotation.z = 0;
+    if (ch.clip) gestureLayer(t, ch);
     carryPose(t, ch);
     t.carryTwo = !!(ch.carry && TWO_HANDS.has(ch.hold));
     holdProp(t, ch.hold);

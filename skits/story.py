@@ -409,6 +409,9 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
+            if me_talk and not action and widx is not None:
+                # word gestures on top of the talking idle: in for each word, eased off between lines
+                chars[-1]["layer"] = round(0.85 * min(1.0, wage / 0.12 + 0.3), 2)
             if hold and (action if at >= 0 else "") in CARRY_FREE:
                 chars[-1]["carry"] = 1
                 if action == "look_phone":
