@@ -34,7 +34,7 @@ JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
 W, H, FPS, CAP_Y, ZOOM = 1080, 1920, 30, 430, 1.55
 BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on grok.com: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
-MAX_REDOS_PER_STORY = 6      # Grok's weekly limit is shared by every story; past this the story is dropped
+MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
 
 STYLE = ("Same art style and lighting as this picture: a toy-like 3D video game world. Every person has a smooth "
          "rounded-cube head, a box body and thick soft arms; every hand is one solid smooth rounded block, closed like a "
@@ -217,9 +217,9 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
         f"Picture asked for: {shot['picture']}\nAction asked for: {shot['clip']}\nThe viewer must see: {shot['must_show']}\n"
         "Decide if it can go in a polished Short. It must be made again if: what the viewer must see is missing or "
         "unreadable; the wrong person is shown, or Barry (green bowler with yellow band, brown handlebar moustache, "
-        "green apron) looks different or appears where he shouldn't; someone looks like a LEGO minifigure (claw hands, "
-        "studs, cylinder head); a body or object is broken, doubled, merged or melting; there is readable or garbled "
-        "text; someone is clearly talking. Do not reject for small imperfections nobody would notice at full speed, and "
+        "green apron) looks different or appears where he shouldn't; someone has studs or a cylinder head like a brick-toy "
+        "minifigure (simple curved hands are the intended look); a body or object is broken, doubled, merged or melting; there is readable or garbled "
+        "text; someone is clearly talking (a mouth open in surprise is fine). Do not reject for small imperfections nobody would notice at full speed, and "
         "first see whether a shorter stretch avoids the problem: use_from and use_to must keep the gag and leave at "
         "least 3 seconds. If it must be redone, write a simpler and more exact prompt than the one that failed.")})
     r = anthropic.Anthropic().messages.parse(
@@ -402,7 +402,7 @@ def fixes_for(cfg: dict, cur: dict, script: list[dict], report: str) -> list:
 def drop(state: dict, why: str) -> None:
     cur = state["current"]
     print(f"::warning title=Grok story dropped::{cur['title']}: {why[:500]}")
-    state["rejected"].append({"id": cur["id"], "title": cur["title"], "why": why[:1500]})
+    state["rejected"].append({"id": cur["id"], "title": cur["title"], "why": why[:1500], "shots": cur["shots"]})
     state["current"] = None
 
 
