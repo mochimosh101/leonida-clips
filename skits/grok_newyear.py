@@ -24,17 +24,18 @@ TITLE = "Barry, don't touch that string! NEW YEAR GIVEAWAY 🎆 #roblox #shorts"
 LINES = [
     (1, "kevin", "Barry, what's this string?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
     (1, "barry", "Kevin. Do not light that!", 2.0, 3.4, 1.9, .47, .29, 420, 0, ""),
-    (1, "kevin", "Too late!", 3.4, 4.6, 1.12, .58, .44, 1290, .5, "launch"),
+    (1, "kevin", "Too late!", 3.4, 4.45, 1.05, .53, .48, 1290, .5, "launch"),
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.38, .5, .59, 0, .5, "title"),
     (5, "barry", "Comment on three different Shorts of mine.", .0, 1.6, 1.0, .5, .45, 640, .1, "step0"),
     (6, "barry", "You could win a Roblox gift card.", .3, 1.9, 1.35, .46, .49, 1290, .25, "prize"),
     (5, "mia", "Do likes count?", .95, 1.7, 1.62, .8, .6, 480, .1, ""),
     (2, "barry", "No.", .6, 1.4, 1.95, .5, .54, 1290, .15, ""),
-    (5, "barry", "My favorite comments get bonus chances.", .3, 2.0, 1.75, .24, .6, 480, .1, ""),
+    (5, "barry", "But my favorite comments?", .6, 1.7, 1.75, .24, .6, 480, 0, ""),
+    (2, "barry", "Bonus chances!", 2.2, 3.4, 1.6, .5, .55, 1290, .2, ""),
     (5, "kevin", "When's it end?", .1, .9, 1.0, .5, .45, 860, .2, "step2"),
     (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
-    (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.3, .5, .46, 1290, .1, ""),
+    (6, "barry", "Somebody fetch a ladder!", 4.6, 5.9, 1.35, .5, .51, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
     (5, "mia", "Happy New Year!", 2.25, 3.6, 1.0, .5, .45, 480, .15, "crash"),
     (5, "barry", "I said ladder.", 3.4, 5.9, 1.0, .5, .45, 480, 1.0, ""),
@@ -89,7 +90,7 @@ def build(clips: str, out: str) -> list[dict]:
             g.caption(text, f"{work}/{k}-{j}.png", g.VOICES[who]["colour"])
             caps.append((p, q, Image.open(f"{work}/{k}-{j}.png").copy()))
         for p, q, text in g.clauses(words, ws, dur):
-            script.append(dict(t0=t0 + max(p, late) + .08, t1=t0 + q - .12, text=text, who=who))
+            script.append(dict(t0=t0 + max(p, late) + .3, t1=t0 + q - .3, text=text, who=who))
         if n != last:
             starts.append(t0)
         last = n
