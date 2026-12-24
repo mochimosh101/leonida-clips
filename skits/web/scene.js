@@ -154,9 +154,11 @@ function drawFace(g, c, f) {
       g.beginPath(); g.moveTo(cx + 92, ey - 56); g.lineTo(cx + 24, ey - 36); g.stroke();
     }
   } else {
-    const er = expr === "shocked" ? 31 : 25;   // bigger eyes and mouth: reference faces fill the head (12-15)
+    const er0 = expr === "shocked" ? 31 : 25;   // bigger eyes and mouth: reference faces fill the head (12-15)
     for (const sx of [-1, 1]) {
       const x = cx + sx * ex;
+      // dazed (after a hit or a fall: baffled, not hurt): one eye small, one wide, one brow shot up
+      const er = expr === "dazed" ? (sx < 0 ? 20 : 31) : er0;
       if (blink || expr === "happy") {
         g.strokeStyle = INK; g.lineWidth = 10;
         g.beginPath();
@@ -166,7 +168,7 @@ function drawFace(g, c, f) {
       } else {
         g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 6;
         g.beginPath(); g.ellipse(x, ey, er, er * 1.22, 0, 0, 7); g.fill(); g.stroke();
-        const pr = er * (expr === "shocked" ? 0.42 : 0.62);
+        const pr = er * (expr === "shocked" || expr === "dazed" ? 0.42 : 0.62);
         const px = x + look * er * 0.38;
         g.fillStyle = "#2a2230";
         g.beginPath(); g.ellipse(px, ey + 3, pr, pr * 1.12, 0, 0, 7); g.fill();
@@ -185,7 +187,7 @@ function drawFace(g, c, f) {
       }
       // brows
       const by = ey - er * 1.55 - 6;
-      const tilt = { angry: [16, -10], sad: [-12, 10], shocked: [-14, -14], smug: sx < 0 ? [-6, -6] : [6, 6] }[expr] || [0, 0];
+      const tilt = { angry: [16, -10], sad: [-12, 10], shocked: [-14, -14], smug: sx < 0 ? [-6, -6] : [6, 6], dazed: sx < 0 ? [8, 8] : [-22, -22] }[expr] || [0, 0];
       g.strokeStyle = css(c.hair || [40, 34, 32]); g.lineWidth = 12;
       g.beginPath(); g.moveTo(x - sx * 26, by + tilt[0] * 0.7); g.lineTo(x + sx * 20, by + tilt[1] * 0.7); g.stroke();
     }
@@ -218,6 +220,10 @@ function drawFace(g, c, f) {
     g.lineWidth = 9; g.beginPath(); g.moveTo(cx - mw, my + 6); g.quadraticCurveTo(cx + 6, my + 18, cx + mw + 6, my - 6); g.stroke();
   } else if (expr === "sad" || expr === "angry") {
     g.lineWidth = 9; g.beginPath(); g.moveTo(cx - mw, my + 16); g.quadraticCurveTo(cx, my - 6, cx + mw, my + 16); g.stroke();
+  } else if (expr === "dazed") {         // wobbly, lopsided line
+    g.lineWidth = 8; g.beginPath(); g.moveTo(cx - mw * 0.75, my + 10);
+    g.bezierCurveTo(cx - mw * 0.35, my - 4, cx - mw * 0.1, my + 22, cx + mw * 0.2, my + 8);
+    g.quadraticCurveTo(cx + mw * 0.5, my - 4, cx + mw * 0.8, my + 2); g.stroke();
   } else if (expr === "shocked") {
     g.fillStyle = "#6e1a28"; g.beginPath(); g.ellipse(cx, my + 12, 15, 21, 0, 0, 7); g.fill(); g.stroke();
   } else {
