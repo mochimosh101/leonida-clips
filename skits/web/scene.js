@@ -574,6 +574,18 @@ function buildSet(name) {
       const st = decal(4.6, 1.0, signTex("TRADE", [255, 198, 0], [28, 26, 30], 600, 130), 0); st.position.set(x, 1.6, -4.49); g.add(st);
     }
     g.add(tree(-16, -18, 1.4), tree(16, -20, 1.5));
+    // 12-24: the middle of the plaza behind the traders was empty sky. A row of booths, bunting and crates fills it.
+    [[-3.6, [255, 196, 60], "PETS"], [3.6, [120, 200, 255], "ITEMS"]].forEach(([x, col, label]) => {
+      const back = block(6.4, 5.2, 2.4, col, 0.12); back.position.set(x, 2.6, -11); g.add(back);
+      const roof = block(7.2, 0.6, 3.2, [250, 250, 250], 0.08); roof.position.set(x, 5.5, -10.6); g.add(roof);
+      const sg = decal(4.4, 1.0, signTex(label, [255, 255, 255], [30, 30, 36], 600, 130), 0); sg.position.set(x, 4.3, -9.78); g.add(sg);
+      for (let k = 0; k < 3; k++) { const it = block(0.9, 0.9, 0.9, [[232, 70, 70], [120, 204, 80], [180, 100, 230]][(k + (x > 0 ? 1 : 0)) % 3], 0.15); it.position.set(x - 1.8 + k * 1.8, 1.0, -9.6); g.add(it); }
+    });
+    for (let i = 0; i < 18; i++) {                         // bunting
+      const fl = block(0.7, 0.9, 0.08, [[232, 70, 70], [255, 198, 0], [70, 140, 232], [120, 204, 80]][i % 4], 0.02);
+      const x = -10 + i * 1.18; fl.position.set(x, 8.6 - Math.sin((i / 17) * Math.PI) * 0.9, -8.5); fl.rotation.z = Math.PI / 4; g.add(fl);
+    }
+    for (const [x, z] of [[-11.5, -3.5], [11.8, -2.8], [-12.6, -1.8]]) { const cr = block(1.4, 1.4, 1.4, [176, 120, 70], 0.06); cr.position.set(x, 0.7, z); cr.rotation.y = x * 0.3; g.add(cr); }
     fog = new THREE.Fog(0xffe2c4, 40, 110);
   } else {
     bg = skyTex([40, 44, 70], [90, 100, 150]);
