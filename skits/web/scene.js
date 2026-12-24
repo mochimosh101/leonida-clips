@@ -942,6 +942,12 @@ window.renderFrame = function (st) {
     const wx = ch.x_st ?? ((ch.x_px ?? 540) - 540) / (W / fw);
     t.root.position.set(wx, -(ch.dy_px || 0) / (W / fw), ch.z || 0);
     t.pose(ch);
+    if (ch.lie) {                       // sleeping: the whole body tips onto its side about the feet, resting on the floor
+      const k = ch.lie / 90;
+      t.root.rotation.z = -ch.lie * Math.PI / 180;
+      t.root.position.y += 1.0 * sc * k;
+      t.root.position.x -= 2.7 * sc * k;   // centre the lying body where the character stood (feet were the pivot)
+    } else t.root.rotation.z = 0;
     holdProp(t, ch.hold);
     // anchors: head top and feet in screen pixels
     t.root.updateMatrixWorld(true);
