@@ -28,11 +28,11 @@ LINES = [
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.38, .5, .59, 0, .5, "title"),
     (5, "barry", "Comment on three different Shorts of mine.", .0, .9, 1.0, .5, .45, 640, .1, "step0"),
-    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.38, .46, .49, 1290, .25, "prize"),
+    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.25, .40, .45, 1290, .25, "prize"),
     (5, "mia", "Do likes count?", .95, 1.7, 1.62, .8, .6, 480, .1, ""),
     (2, "barry", "No.", .6, 1.4, 1.95, .5, .54, 1290, .15, ""),
-    (5, "barry", "But my favorite comments get bonus chances.", .0, 1.6, 1.75, .24, .6, 480, .1, ""),
-    (5, "kevin", "When does it end?", .1, .9, 1.0, .5, .45, 860, .2, "step2"),
+    (5, "barry", "My favorite comments get bonus chances.", .3, 2.0, 1.75, .24, .6, 480, .1, ""),
+    (5, "kevin", "When's it end?", .1, .9, 1.0, .5, .45, 860, .2, "step2"),
     (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
     (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.3, .5, .46, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
@@ -107,7 +107,7 @@ def build(clips: str, out: str) -> list[dict]:
             if card:
                 v.paste(im, card, W / 2, 485)
             if extra == "prize" and t > .3:
-                v.paste(im, prize, 300, 960, v.back((t - .3) / .2) * (.76 + .02 * np.sin(t * 6)))
+                v.paste(im, prize, 270, 900, v.back((t - .3) / .2) * (.66 + .015 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
                 if p <= t < q:
                     v.paste(im, pic, W / 2 - (170 if extra == "launch" else 0), cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
