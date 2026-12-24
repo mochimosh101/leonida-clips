@@ -185,6 +185,7 @@ function clothTex(c, denim) {
   clothCache.set(k, m);
   return m;
 }
+const PLASTIC = true;
 function dressUp(t, spec) {
   const skin = C(spec.skin), pants = spec.pants && C(spec.pants);
   const groups = [t.body, ...t.legs, ...t.arms];
@@ -196,7 +197,8 @@ function dressUp(t, spec) {
     // material colours are linear; convert back to the sRGB triple the spec used
     const s = col.clone().convertLinearToSRGB();
     const c = [Math.round(s.r * 255), Math.round(s.g * 255), Math.round(s.b * 255)];
-    o.material = clothTex(c, !!(pants && col.equals(pants)));
+    // Mochi 12-24: "more Roblox like". Roblox avatars are smooth plastic in flat colours, not woven fabric
+    o.material = PLASTIC ? mat(c, 0.42) : clothTex(c, !!(pants && col.equals(pants)));
   });
 }
 
@@ -348,7 +350,7 @@ export function buildAvatar(t, id, spec = AVATARS[id]) {
   }
   dressUp(t, spec);
   const f = spec.face || {};
-  t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor, bean: !!f.bean };
+  t.faceC = { ...t.c, skin: spec.skin, glasses: !!f.glasses, moustache: !!f.moustache, shades: !!f.visor, bean: f.bean ?? true };   // classic Roblox face: solid black eyes for everyone
   t.v2 = true;
   return t;
 }
