@@ -448,7 +448,7 @@ def states(beats, total):
                 lerp = lambda a, b: [round(x + (y - x) * k, 3) for x, y in zip(a, b)]
                 extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
                 extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
-        out.append(dict(scene=s["scene"], **extra, avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+        out.append(dict(scene=s["scene"], **extra, night=bool(s.get("night")), avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + whip + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
                         cam_yaw=round(shot.get("yaw", 0.0) + 2.5 * math.sin(t * 0.5), 2),
                         cam_lift=shot.get("lift", 0.0), cam_roll=shot.get("roll", 0.0),
@@ -596,7 +596,7 @@ def _grade(arr, night):
         g = a.mean(axis=2, keepdims=True)
         a = (a * 0.8 + g * 0.2)
         a = (a - 110) * 1.12 + 110
-        a = a * np.array([0.56, 0.62, 0.86]) + np.array([4, 8, 26])   # 0.4 made a whole night story muddy (fresh test)   # 12-24 sample 5: the old grade still read as day
+        a = a * np.array([0.8, 0.84, 0.98]) + np.array([2, 4, 14])   # 12-24: the 3D scene now lights night itself (moon key, navy sky); the old 0.56 grade on top went murky. 0.4 made a whole night story muddy (fresh test)   # 12-24 sample 5: the old grade still read as day
     else:
         a = (a - 128) * 1.05 + 130
     return np.clip(a, 0, 255).astype(np.uint8)

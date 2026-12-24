@@ -214,7 +214,7 @@ function room(g, wallC, floorC, stripe) {
     c.fillStyle = "#fff"; c.beginPath(); c.arc(w * 0.3, h * 0.35, 60, 0, 7); c.arc(w * 0.42, h * 0.3, 80, 0, 7); c.fill();
     c.strokeStyle = "#f4f1ea"; c.lineWidth = 40; c.strokeRect(0, 0, w, h); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
   }, 512, 400);
-  sky.position.set(-10, 13, -11.9); g.add(sky);
+  sky.name = "win_sky"; sky.position.set(-10, 13, -11.9); g.add(sky);
   const lamp = new THREE.PointLight(0xffe2b0, 60, 60, 1.6); lamp.position.set(4, 20, -2); g.add(lamp);
   g.userData.bgColor = 0x2b2b33;
   return g;
@@ -287,7 +287,7 @@ function sunWindow(g, x, y, w = 6, h = 5) {
     c.fillStyle = "#6cc04a"; c.fillRect(0, ph * 0.8, pw, ph * 0.2);
     c.strokeStyle = "#f4f1ea"; c.lineWidth = 34; c.strokeRect(0, 0, pw, ph); c.beginPath(); c.moveTo(pw / 2, 0); c.lineTo(pw / 2, ph); c.moveTo(0, ph / 2); c.lineTo(pw, ph / 2); c.stroke();
   }, 512, Math.round(512 * h / w));
-  sky.position.set(x, y, -11.88); g.add(sky);
+  sky.name = "win_sky"; sky.position.set(x, y, -11.88); g.add(sky);
   const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.3, 0.9), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.6 }));
   sill.position.set(x, y - h / 2 - 0.1, -11.5); sill.castShadow = true; g.add(sill);
   for (const sx of [-1, 1]) {                         // curtains
