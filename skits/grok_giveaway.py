@@ -27,7 +27,7 @@ OUT = ["@Imfindingu", "@ALIBattlebrick", "@Pup_plays", "@SmoresTheRabbit"]      
 FIVE = ["@Addyot1", "@Pup_plays", "@ALIBattlebrick", "@SmoresTheRabbit", "@Imfindingu"]     # order around the wheel
 COLOURS = {"@Addyot1": (255, 176, 32), "@Pup_plays": (66, 170, 255), "@ALIBattlebrick": (236, 76, 92),
            "@SmoresTheRabbit": (166, 104, 240), "@Imfindingu": (62, 196, 112)}
-CX, CY, R = 530, 660, 430
+CX, CY, R = 500, 640, 368
 EMAIL = "spawnpointbarry@outlook.com"
 
 # scene, then lines: who, words, clip from, clip to, zoom, x, y, caption height, extra hold
@@ -36,12 +36,12 @@ SCENES = [
          ("barry", "One of you wins a Roblox gift card!", 4.0, 6.0, 1.45, .22, .5, 430, .1)]),
     (2, [("barry", "I drew the names at random.", .2, 2.4, 1.0, .5, .45, 400, .0),
          ("kevin", "I'm in there four hundred times!", 2.3, 4.6, 1.7, .86, .5, 400, .0),
-         ("barry", "On one video, Kevin. That counts once.", 4.7, 6.0, 1.7, .1, .52, 400, .15)]),
+         ("barry", "On one video, Kevin. That counts once.", 4.7, 6.0, 1.0, .5, .45, 400, .15)]),
     (4, []),
-    (3, [("barry", "We have a winner! Congratulations!", 2.0, 5.5, 1.0, .5, .45, 1380, 1.1)]),
-    (5, [("barry", "Winner, reply to my pinned comment, with the code in it.", .5, 3.0, 1.0, .5, .45, 1440, .1),
-         ("barry", "Then email me, within seven days.", 3.0, 4.7, 1.0, .5, .45, 1440, .1),
-         ("barry", "Under eighteen? Use a parent's email.", 4.7, 6.0, 1.0, .5, .45, 1440, .3)]),
+    (3, [("barry", "We have a winner! Well done!", 2.0, 5.5, 1.0, .5, .45, 815, 1.6)]),
+    (5, [("barry", "Winner, reply to my pinned comment, with the code in it.", .5, 3.0, 1.0, .5, .45, 1235, .1),
+         ("barry", "Then email me, within seven days.", 3.0, 4.7, 1.0, .5, .45, 1235, .1),
+         ("barry", "Under eighteen? Use a parent's email.", 4.7, 6.0, 1.0, .5, .45, 1235, .3)]),
     (6, [("barry", "I never ask for passwords, or payment.", .0, 1.1, 1.0, .5, .45, 400, .1),
          ("barry", "Anyone who does, is a fake Barry.", 1.2, 6.0, 1.0, .5, .45, 400, 1.0)]),
 ]
@@ -61,7 +61,7 @@ def shade(c, k):
     return tuple(int(max(0, min(255, v * k))) for v in c)
 
 
-def wheel(shares: dict[str, float], gone: str = "") -> Image.Image:
+def wheel(shares: dict[str, float], gone: str = "", labels: bool = True) -> Image.Image:
     """The wheel at rotation 0: the first slice starts at 3 o'clock and names read from the hub to the rim."""
     s, r = 2, R
     im = Image.new("RGBA", (2 * r * s + 40 * s, 2 * r * s + 40 * s), (0, 0, 0, 0))
@@ -83,9 +83,9 @@ def wheel(shares: dict[str, float], gone: str = "") -> Image.Image:
         else:
             d.pieslice(box, a, a + w, fill=(*col, 255), outline=(255, 255, 255, 255), width=5 * s)
     for name, a, w in spans:
-        if w < 20:
+        if w < 20 or not labels:
             continue
-        f = fit(name, 306 * s, 56 * s)
+        f = fit(name, 250 * s, 50 * s)
         t = Image.new("RGBA", im.size, (0, 0, 0, 0))
         ImageDraw.Draw(t).text((c + (r - 34) * s, c), name, font=f, anchor="rm", fill=(255, 255, 255, 255),
                                stroke_width=5 * s, stroke_fill=(20, 22, 40, 255))
@@ -142,12 +142,12 @@ def steps_card(rows: list[tuple[str, str]], lit: int) -> Image.Image:
         if i > lit:
             break
         y, on = 10 + i * 152, i == lit
-        d.rounded_rectangle([70, y, W - 70, y + 138], 30, fill=(255, 255, 255, 250), outline=(255, 190, 30, 255) if on else (190, 195, 205, 255),
+        d.rounded_rectangle([120, y, W - 120, y + 138], 30, fill=(255, 255, 255, 250), outline=(255, 190, 30, 255) if on else (190, 195, 205, 255),
                             width=9 if on else 5)
-        d.ellipse([92, y + 29, 172, y + 109], fill=(30, 140, 70, 255))
-        d.text((132, y + 69), "123"[i] if i < 2 else "!", font=font(52), anchor="mm", fill="white")
-        d.text((196, y + 44), a, font=fit(a, 760, 40), anchor="lm", fill=(20, 24, 40))
-        d.text((196, y + 95), b, font=fit(b, 760, 40), anchor="lm", fill=(24, 120, 60))
+        d.ellipse([142, y + 29, 222, y + 109], fill=(30, 140, 70, 255))
+        d.text((182, y + 69), "123"[i] if i < 2 else "!", font=font(52), anchor="mm", fill="white")
+        d.text((244, y + 44), a, font=fit(a, 690, 40), anchor="lm", fill=(20, 24, 40))
+        d.text((244, y + 95), b, font=fit(b, 690, 40), anchor="lm", fill=(24, 120, 60))
     return im
 
 
@@ -249,13 +249,12 @@ def build(clips: str, out: str) -> list[dict]:
                 paste(im, pic, W / 2, y, 1 + .12 * max(0, 1 - (t - a) / .1))
 
     def the_wheel(fr: np.ndarray) -> None:
-        still, big_out = hub(), {n: text_card(n, 104, (255, 255, 255)) for n in OUT}
+        still, big_out = hub(), {n: text_card(n, 104, (255, 255, 255), 740) for n in OUT}
         stamp = text_card("OUT!", 150, (255, 84, 84))
-        head = text_card("LAND ON IT = OUT", 58, (255, 214, 64), 760)
         shares, angle = dict.fromkeys(FIVE, 1.0), 200.0
         base = wheel(shares)
 
-        def draw(t: float, scale: float = 1.0, caps=(), extra=None, bump: float = 0) -> None:
+        def draw(t: float, scale: float = 1.0, caps=(), extra=None, bump: float = 0, zoom: float = 1.0) -> None:
             loop = 2 * (len(fr) / FPS - .3)
             s = (count / FPS) % loop
             im = shot(fr, s if s < loop / 2 else loop - s)
@@ -263,25 +262,38 @@ def build(clips: str, out: str) -> list[dict]:
             paste(im, base.rotate(-angle, resample=Image.BICUBIC), CX, CY + bump, scale)
             if scale > .97:
                 im.paste(still, (0, int(bump)), still)
-            paste(im, head, W / 2, 178, min(1, scale))
             if extra:
                 extra(im)
-            captions(im, caps, t, 1420)
+            captions(im, caps, t, 1052)
+            if zoom > 1.004:
+                w, h = W / zoom, H / zoom
+                l, u = (W - w) * .55, (H - h) * .3
+                im = im.resize((W, H), Image.BILINEAR, box=(l, u, l + w, u + h))
             emit(im)
+
+        def react(who: str, words: str, x: float, y: float) -> None:
+            """Cut to one face for a line."""
+            t0 = count / FPS
+            caps, end = speak(who, words, t0)
+            for i in range(round((end + .2) * FPS)):
+                im = shot(fr, 1.2 + i / FPS, 2.1 + .1 * i / FPS, x, y)
+                captions(im, caps, count / FPS, 430)
+                emit(im)
         sh = Image.new("RGBA", (2 * R + 120, 2 * R + 120), (0, 0, 0, 0))
         ImageDraw.Draw(sh).ellipse([40, 40, 2 * R + 80, 2 * R + 80], fill=(0, 0, 0, 150))
         wheel_shadow = sh.filter(ImageFilter.GaussianBlur(20))
 
         t0 = count / FPS
-        caps, end = speak("barry", "Here are the final five!", t0 + .1)
+        caps, end = speak("barry", "Here are the final five. If it lands on you, you're out!", t0 + .1)
         snd.pop(t0 + .05, .5)
         for i in range(int((end + .3) * FPS)):
             angle += 1.2
             draw(count / FPS, back(i / FPS / .4), caps)
-        talk = [None, ("mia", "So close!"), ("kevin", "Two more to go!"), ("barry", "Final two. Nobody breathe!")]
+        talk = [None, ("mia", "So close!", .5, .68), ("kevin", "I can't look!", .78, .68), ("barry", "Final two. Don't blink!", .22, .66)]
         for k, gone in enumerate(OUT):
-            t0, spin = count / FPS, (2.0, 1.8, 1.8, 3.3)[k]
-            caps = speak(*talk[k], t0 + .05)[0] if talk[k] else []
+            if talk[k]:
+                react(*talk[k])
+            spin = (1.9, 1.7, 1.7, 3.3)[k]
             a, total, mid = 0.0, sum(shares.values()), 0.0
             for name in FIVE:
                 w = 360 * shares.get(name, 0) / total
@@ -300,18 +312,18 @@ def build(clips: str, out: str) -> list[dict]:
                     snd.tick(count / FPS)
                 speed = angle - prev
                 prev = angle
-                draw(count / FPS, caps=caps, bump=(2 if i % 2 else -2) if speed > 12 else 0)
+                draw(count / FPS, zoom=1 + (.10 if k < 3 else .2) * (i / (spin * FPS)) ** 2, bump=(2 if i % 2 else -2) if speed > 12 else 0)
             t0 = count / FPS                                      # landed
-            base = wheel(shares, gone)
+            base = wheel(shares, gone, False)
             snd.pop(t0, .55)
             snd.note(t0 + .02, 58, .4, .16, 5, -7)
             hold = .75 if k < 3 else .95
 
             def landed(im: Image.Image, t0=t0, gone=gone) -> None:
                 p = count / FPS - t0
-                paste(im, big_out[gone], W / 2, CY - 60, back(p / .16))
+                paste(im, big_out[gone], CX, CY - 62, back(p / .16))
                 if p > .12:
-                    paste(im, stamp, W / 2, CY + 80, back((p - .12) / .16))
+                    paste(im, stamp, CX, CY + 82, back((p - .12) / .16))
             for i in range(int(hold * FPS)):
                 draw(count / FPS, extra=landed, bump=8 * math.exp(-i / 2.5) * (-1) ** i)
             left = [n for n in FIVE if n in shares and n != gone]
@@ -331,7 +343,7 @@ def build(clips: str, out: str) -> list[dict]:
         if n == 4:
             the_wheel(fr)
             continue
-        name = text_card(WINNER, 170, (255, 255, 255), 900) if n == 3 else None
+        name = text_card(WINNER, 150, (255, 255, 255), 740) if n == 3 else None
         wins = text_card("WINS!", 120, (255, 214, 64)) if n == 3 else None
         if n == 3:
             snd.fanfare(count / FPS)
@@ -405,7 +417,7 @@ def check(path: str, script: list[dict]) -> float:
     return med
 
 
-DESCRIPTION = f"""Congratulations {WINNER}! You won Barry's $15 Roblox gift card giveaway.
+DESCRIPTION = f"""Congratulations {WINNER}! You won the $15 Roblox gift card in Barry's December 4-22 giveaway.
 
 HOW TO CLAIM (within 7 days):
 1. Reply to the pinned comment on this Short with the code that is in it, from your own YouTube account.
@@ -426,7 +438,7 @@ def main() -> int:
         import yaml
         from autoclip import youtube
         cfg = yaml.safe_load(open(os.path.join(g.ROOT, "config.roblox.yaml")))
-        vid = youtube.upload(out, "Who won the Roblox gift card? Final 5 🎁 #roblox #shorts", DESCRIPTION,
+        vid = youtube.upload(out, "Final 5... who won the December 4-22 giveaway? 🎁 #roblox #shorts", DESCRIPTION,
                              ["Spawn Point", "Barry", "roblox giveaway", "roblox gift card", "roblox animation", "winner"] + cfg["youtube"]["base_tags"],
                              cfg["youtube"], synthetic_label=False)
         print(f"uploaded https://youtube.com/shorts/{vid}")
