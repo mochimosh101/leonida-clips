@@ -866,6 +866,52 @@ const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt ba
   bottle: [0, 0.3, 0.12, 0], bucket: [0, -0.3, 0.15, 0], rock: [0, 0.4, 0.25, 0], fish: [0, 0.3, 0.25, 0],
   teddy: [0, 0.35, 0.3, 0], potion: [0, 0.4, 0.2, 0],
 };
+// ---------- overlap check (12-24: every dry run turned up new clipping; this finds it before a reviewer does) ----------
+// Each frame lists what touches what: another character's body, a held prop in its holder's face, a hand inside the
+// shop counter. render3d writes the list into the anchors file (key _clash); skits/stage_check.py reads it.
+const SET_SOLIDS = { shop: [[-9.2, 0.0, -4.65, 9.2, 2.87, -2.15]] };   // the counter (x0, y0, z0, x1, y1, z1)
+const _b = () => new THREE.Box3();
+let LIVE = {};                                  // this frame's cast, by character id
+function partBox(obj, skip) {
+  const box = _b(); obj.updateMatrixWorld(true);
+  obj.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    for (let p = o; p && p !== obj; p = p.parent) if (skip && skip.includes(p)) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+  });
+  return box;
+}
+function shrink(box, k) { const c = box.getCenter(new THREE.Vector3()), h = box.getSize(new THREE.Vector3()).multiplyScalar(k / 2); return new THREE.Box3(c.clone().sub(h), c.clone().add(h)); }
+function clashCheck(st) {
+  const out = [], parts = [];
+  for (const ch of st.chars || []) {
+    const t = LIVE[ch.id]; if (!t || !t.root.parent || !t.elbows || !t.upper) continue;
+    if (ch.lie) continue;                                   // a lying body is checked by eye
+    const props = Object.values(t.props || {}).filter((p) => p.visible);
+    const torso = shrink(partBox(t.upper, [...t.arms, ...t.elbows, t.head, ...props]), 0.85);
+    const head = shrink(partBox(t.head), 0.9);
+    const hands = t.elbows.map((e) => shrink(partBox(e, props), 0.8));
+    const prop = props.length && ch.hold !== "sword" ? shrink(partBox(props[0]), 0.8) : null;   // a blade's box always reaches the head
+    parts.push({ id: ch.id, torso, head, hands, prop });
+  }
+  for (const a of parts) {
+    if (a.prop && a.prop.intersectsBox(a.head)) out.push(a.id + ":prop-in-face");
+    for (const s of SET_SOLIDS[st.scene] || []) {
+      const solid = new THREE.Box3(new THREE.Vector3(s[0], s[1], s[2]), new THREE.Vector3(s[3], s[4], s[5]));
+      a.hands.forEach((h, i) => { if (h.intersectsBox(solid) && h.getCenter(new THREE.Vector3()).y < s[4] - 0.05) out.push(a.id + ":hand" + i + "-in-set"); });
+      if (a.prop && a.prop.intersectsBox(solid) && a.prop.getCenter(new THREE.Vector3()).y < s[4]) out.push(a.id + ":prop-in-set");
+    }
+    for (const b of parts) {
+      if (a === b) continue;
+      if (a.id < b.id && (a.torso.intersectsBox(b.torso) || a.head.intersectsBox(b.head))) out.push(a.id + "+" + b.id + ":bodies");
+      a.hands.forEach((h, i) => { if (h.intersectsBox(b.torso) || h.intersectsBox(b.head)) out.push(a.id + ":hand" + i + "-in-" + b.id); });
+    }
+  }
+  if (st.clash_debug) out.push("DBG " + JSON.stringify(parts.map((p) => ({ id: p.id, torso: [p.torso.min, p.torso.max], hands: p.hands.map((h) => [h.min, h.max]), head: [p.head.min, p.head.max] }))) + " scene=" + st.scene + " n=" + (st.chars || []).length);
+  return out;
+}
+
 function holdProp(t, name) {
   t.props = t.props || {};
   for (const k in t.props) t.props[k].visible = (k === name);
@@ -959,6 +1005,7 @@ window.renderFrame = function (st) {
 
   const seen = new Set();
   const anchors = {};
+  LIVE = {};
   for (const ch of st.chars) {
     let t;
     // townsfolk (townie1..townie8): one-shot characters for montage vignettes, each a fixed random look
@@ -967,13 +1014,13 @@ window.renderFrame = function (st) {
     const tk = ch.id + (v2 ? "|v2" : studioChars && STUDIO.chars[ch.id] ? "|studio" : "");
     if (toys[tk] === undefined) toys[tk] = townie ? buildAvatar(new Toy("barry"), "extra", extraSpec(40 + Number(townie[1])))
       : v2 ? buildAvatar(new Toy(ch.id), ch.id) : (tk.endsWith("|studio") ? studioToy(ch.id) : new Toy(ch.id));
-    t = toys[tk];
+    t = toys[tk]; LIVE[ch.id] = t;
     if (!t.root.parent) scene.add(t.root);
     seen.add(tk);
     const sc = ch.size || 1;
     t.root.scale.setScalar(sc);
     const wx = ch.x_st ?? ((ch.x_px ?? 540) - 540) / (W / fw);
-    t.root.position.set(wx, -(ch.dy_px || 0) / (W / fw), ch.z || 0);
+    t.root.position.set(wx, -(ch.dy_px || 0) / (W / fw) + (ch.lift || 0), ch.z || 0);
     t.pose(ch);
     if (ch.lie) {                       // sleeping: the whole body tips onto its side about the feet, resting on the floor
       const k = ch.lie / 90;
@@ -1027,6 +1074,7 @@ window.renderFrame = function (st) {
     renderer.render(scene, camera);
   }
   const url = renderer.domElement.toDataURL(st.transparent ? "image/png" : "image/jpeg", 0.93);
+  if (window.__clash !== false) { const cl = clashCheck(st); if (cl.length) anchors._clash = cl; }
   return { img: url.slice(url.indexOf(",") + 1), anchors };
 };
 window.setSize = function (w, h) {
