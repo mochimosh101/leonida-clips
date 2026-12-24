@@ -56,7 +56,8 @@ ACTIONS = ["", "shake", "walk_in", "walk_out", "nod", "jump", "fall", "dance", "
            "sleep", "open", "carry", "plant", "ouch", "fix", "get_up", "hide", "block", "strut"]
 PROPS = ["", "phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy",
          "wand", "map", "ball", "pizza",
-         "cake", "photo", "burger", "balloon", "camera", "money"]
+         "cake", "photo", "burger", "balloon", "camera", "money",
+         "jar", "flower", "cookie", "bag", "bottle", "bucket", "rock", "fish", "teddy", "potion"]
 
 SYSTEM = """You write "In THIS town...", a narrated Roblox-style animated story series for YouTube Shorts and TikTok
 on the channel Spawn Point. Your stories must be FAST, EMOTIONAL and GRIPPING. Mochi's verdict on the last slow
@@ -145,7 +146,10 @@ FORMAT
   floor), hide (crouches low), block (guards), strut (a proud walk). Use the animated moves for the hook, the conflict and the climax: someone gets knocked back, a
   sword fight, a spell, a slide under a closing door. Use objects the story
   is about, held in hand (holds list, same order): phone, egg, clock, sword, book, cup, key, coin, letter, gift,
-  flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money. Give a prop only when it matters to that beat, and never the same
+  flashlight, trophy, wand, map, ball, pizza, cake, photo, burger, balloon, camera, money, jar, flower, cookie, bag,
+  bottle, bucket, rock, fish, teddy, potion. SHOW WHAT YOU SAY: whenever a line names a thing someone could hold,
+  someone holds it in that beat; never name an object that isn't on that list or in the place itself (the reviewer
+  fails a story whose narration names a jar or a flower nobody can see). Give a prop only when it matters to that beat, and never the same
   prop to two characters in one beat (a flashlight in every hand looks like a glitch). If the story centres on an
   object, choose one from this list so it is on screen (the egg in an egg story, a phone for a call, a clock for a deadline) and keep it in the hero's hand in
   most beats.

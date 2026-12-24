@@ -32,7 +32,7 @@ ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "wa
            "hit", "knockback", "throw", "sword", "magic", "push", "slide", "sit", "eat", "think", "nod", "look_phone",
            "show", "pickup", "open", "carry", "ouch", "fix", "hide", "block", "strut"]
 SCENES = ["shop", "obby", "spawn", "trade"]
-PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money"]
+PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money", "jar", "flower", "cookie", "bag", "bottle", "bucket", "rock", "fish", "teddy", "potion"]
 LAST_RENDER: dict = {}
 
 

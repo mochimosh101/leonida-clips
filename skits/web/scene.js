@@ -819,6 +819,33 @@ const PROP_MAKERS = {
     const fl = block(0.2, 0.1, 0.1, [230, 230, 230], 0.02); fl.position.set(-0.3, 0.33, 0); g.add(fl); return g; },
   money: () => { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const n = block(1.0, 0.04, 0.5, [110, 190, 100], 0.01); n.position.y = i * 0.05; n.rotation.y = (i % 2 ? 0.08 : -0.06); g.add(n); }
     const band = block(0.2, 0.24, 0.52, [240, 210, 80], 0.01); band.position.y = 0.08; g.add(band); g.rotation.x = Math.PI / 2; return g; },
+  // 12-24 dry runs: the narration named a jar and a flower nobody could show ("object not shown" is a fatal defect)
+  jar: () => { const g = new THREE.Group(); const gl = cylinder(0.42, 0.8, [190, 230, 255], 24, { transparent: true, opacity: 0.55, roughness: 0.1 }); g.add(gl);
+    const lid = cylinder(0.45, 0.14, [220, 60, 60]); lid.position.y = 0.46; g.add(lid);
+    for (const [x, y, c] of [[-0.12, -0.2, [255, 200, 60]], [0.14, -0.05, [255, 120, 180]], [0, 0.15, [120, 220, 120]]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), plastic(c)); b.position.set(x, y, 0.05); g.add(b); }
+    return g; },
+  flower: () => { const g = new THREE.Group(); const st = cylinder(0.05, 1.1, [70, 160, 70], 8); st.position.y = 0.3; g.add(st);
+    const mid = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), plastic([255, 210, 60])); mid.position.set(0, 0.95, 0.06); g.add(mid);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; const p = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), plastic([255, 110, 160])); p.scale.set(1, 1, 0.4); p.position.set(Math.cos(a) * 0.28, 0.95 + Math.sin(a) * 0.28, 0); g.add(p); }
+    const lf = block(0.35, 0.08, 0.18, [70, 170, 70], 0.03); lf.position.set(0.18, 0.35, 0); lf.rotation.z = 0.5; g.add(lf); return g; },
+  cookie: () => { const c = cylinder(0.5, 0.12, [200, 140, 70], 28); c.rotation.x = Math.PI / 2; const g = new THREE.Group(); g.add(c);
+    for (const [x, y] of [[-0.2, 0.15], [0.18, -0.1], [0.05, 0.25], [-0.1, -0.22]]) { const ch = block(0.1, 0.1, 0.06, [80, 45, 25], 0.02); ch.position.set(x, y, 0.07); g.add(ch); } return g; },
+  bag: () => { const g = new THREE.Group(); g.add(block(0.9, 0.8, 0.45, [150, 100, 60], 0.08)); const h = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.05, 8, 18, Math.PI), plastic([90, 60, 35])); h.position.y = 0.4; g.add(h); return g; },
+  bottle: () => { const g = new THREE.Group(); g.add(cylinder(0.25, 0.8, [80, 200, 120], 20, { transparent: true, opacity: 0.8, roughness: 0.15 })); const n = cylinder(0.1, 0.3, [80, 200, 120], 12); n.position.y = 0.55; g.add(n);
+    const c = cylinder(0.12, 0.1, [230, 230, 230], 12); c.position.y = 0.73; g.add(c); return g; },
+  bucket: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.38, 0.75, 24, 1, true), plastic([70, 140, 230], { side: THREE.DoubleSide })); g.add(b);
+    const w = cylinder(0.45, 0.05, [120, 190, 255]); w.position.y = 0.25; g.add(w); const h = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 6, 20, Math.PI), plastic([200, 200, 210])); h.position.y = 0.36; g.add(h); return g; },
+  rock: () => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.5), plastic([140, 140, 150])); m.scale.set(1, 0.8, 0.9); m.castShadow = true; return m; },
+  fish: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.4, 18, 12), plastic([255, 150, 60])); b.scale.set(1.5, 0.8, 0.5); g.add(b);
+    const tl = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.45, 4), plastic([255, 120, 40])); tl.rotation.z = Math.PI / 2; tl.position.x = -0.75; g.add(tl);
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), plastic([20, 20, 20])); e.position.set(0.4, 0.08, 0.2); g.add(e); return g; },
+  teddy: () => { const g = new THREE.Group(); const br = [170, 110, 60];
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), plastic(br)); b.scale.set(1, 1.15, 0.85); g.add(b);
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), plastic(br)); h.position.y = 0.62; g.add(h);
+    for (const x of [-0.22, 0.22]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), plastic(br)); e.position.set(x, 0.88, 0); g.add(e); }
+    const sn = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), plastic([240, 210, 170])); sn.position.set(0, 0.57, 0.27); g.add(sn); return g; },
+  potion: () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 14), new THREE.MeshStandardMaterial({ color: 0xb04cff, emissive: 0x6a10c0, emissiveIntensity: 0.6, transparent: true, opacity: 0.85 })); g.add(b);
+    const n = cylinder(0.1, 0.35, [210, 230, 255], 12); n.position.y = 0.45; g.add(n); const c = cylinder(0.12, 0.12, [150, 100, 60], 12); c.position.y = 0.66; g.add(c); return g; },
 };
 export const PROP_NAMES = Object.keys(PROP_MAKERS);
 // Grip: where the hand holds each prop (prop-local, before PROP_SCALE) and how it tilts toward the camera. The prop
@@ -832,6 +859,9 @@ const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt ba
   cup: [0, 0.3, 0.1, 0], trophy: [0, 0.45, 0.15, 0], cake: [0, 0.35, 0.35, 0], cake_slice: [0, 0.35, 0.35, 0],
   pizza: [0, 0.4, 0.3, -0.6], burger: [0, 0.35, 0.2, 0], gift: [0, 0.45, 0.3, 0], egg: [0, 0.5, 0.15, 0],
   ball: [0, 0.5, 0.25, 0], camera: [0, 0.35, 0.3, 0], money: [0, 0.3, 0.2, -0.3],
+  jar: [0, 0.45, 0.25, 0], flower: [0, 0.05, 0.15, 0.1], cookie: [0, 0.4, 0.15, -0.2], bag: [0, -0.35, 0.1, 0],
+  bottle: [0, 0.3, 0.12, 0], bucket: [0, -0.3, 0.15, 0], rock: [0, 0.4, 0.25, 0], fish: [0, 0.3, 0.25, 0],
+  teddy: [0, 0.35, 0.3, 0], potion: [0, 0.4, 0.2, 0],
 };
 function holdProp(t, name) {
   t.props = t.props || {};
