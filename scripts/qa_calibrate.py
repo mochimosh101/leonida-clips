@@ -78,7 +78,25 @@ def soe(ref):
     return mp4, meta
 
 
+def one(spec, narration=""):
+    """Review any mp4 in the repo: spec = "<branch>:<path>". Same story reviewer, 3 runs, 16 frames, fatal rules."""
+    ref, path = spec.split(":", 1)
+    subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{ref}:refs/remotes/origin/{ref}"], check=True)
+    mp4 = os.path.join(TMP, "video.mp4")
+    open(mp4, "wb").write(git("show", f"origin/{ref}:{path}", raw=True))
+    ctx = "A Roblox 'In this town' story Short starring Barry the shopkeeper NPC."
+    if narration:
+        ctx += f' Its narration: "{narration[:900]}"'
+    med, scores, fatal, rs = runs(mp4, ctx, None, "\nJudge it the way a viewer would: broken characters, pictures that "
+                                  "don't match the story, and dull repetitive shots count as much as clipping or text.")
+    print(f"\n===== REVIEW {spec} =====\nmedian {med} over {scores}, fatal in {fatal}/3 (stories need 8; SOE reels score about 7)")
+    for _, r in rs:
+        print(r[:1800])
+
+
 def main():
+    if len(sys.argv) > 1:
+        return one(sys.argv[1], os.environ.get("QA_NARRATION", ""))
     cast = ("The regular cast: Barry the shopkeeper NPC (the man in an apron, usually behind his shop counter), "
             "kevin2013 (a yellow-skinned noob in a red cap), MiaTradez (a girl) and Slayer (a tryhard in a black hoodie). "
             "Anyone else the narration talks about is a different person and must not be shown as one of these four.")

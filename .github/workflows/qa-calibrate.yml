@@ -3,6 +3,15 @@ name: Story reviewer calibration
 # Manual: score our Studio takes, a passed current-style story and SOE Stories study reels with the story reviewer.
 on:
   workflow_dispatch:
+    inputs:
+      video:
+        description: "Review one mp4 instead: <branch>:<path>, e.g. previews/grok-test:barry.mp4"
+        type: string
+        default: ""
+      narration:
+        description: "Optional narration text for that video"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -25,4 +34,6 @@ jobs:
       - name: Calibrate
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/qa_calibrate.py
+          QA_NARRATION: ${{ inputs.narration }}
+          VIDEO: ${{ inputs.video }}
+        run: python scripts/qa_calibrate.py $VIDEO
