@@ -35,29 +35,23 @@
    },
    {
     "say": "Little Poppy dropped one pea, so the bakery now has a boulder.",
-    "picture": "Poppy, a small girl with black pigtails and a yellow dress, stands on the left outside a pink bakery holding a fork with one green pea on it. The right side is empty road.",
-    "clip": "The pea rolls off the fork onto the empty road on the right and grows in one smooth motion into one huge solid round green pea taller than Poppy.",
+    "picture": "Wide shot. Poppy, a small girl with black pigtails and a yellow dress, stands on the left outside a pink bakery with her whole body in frame. She holds her arm straight out over the empty road and pinches one bright green round pea between her finger and thumb. The pea is clearly visible against the grey road. The right side is empty road. Clear sky above.",
+    "clip": "Poppy opens her fingers and the green pea falls onto the empty road on the right, then grows in one smooth motion into one huge round green pea taller than Poppy. Poppy stays the same size. The camera stays still.",
     "must_show": "the pea growing into a giant green boulder",
     "same_as": 0,
-    "take": 2,
-    "redo": "clip",
+    "take": 3,
+    "redo": "picture",
     "picture_post": "69ddf130-3e32-4f12-84d5-9f91d8a29eda",
-    "check": {
-     "use_from": 0.2,
-     "use_to": 6.0,
-     "face_x": 0.32,
-     "face_y": 0.49,
-     "close_up": true,
-     "caption": "top"
-    }
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "The postman dropped a letter, and it flattened his own bicycle.",
-    "picture": "A postman with a grey beard, navy cap and navy uniform stands on the right side, holding a white envelope out over a red bicycle that stands in full view on the left.",
-    "clip": "The white envelope drops onto the red bicycle and grows into one enormous heavy white envelope, which bends and squashes the bicycle flat. The buckled red wheels stick out from under it.",
+    "picture": "Wide shot, full scene in frame. On the left, a red bicycle lies crushed flat on the road, its frame bent and both wheels buckled and sticking out from under one enormous white envelope that is as big as a mattress and lies flat on top of it. On the right, a postman with a grey beard, navy cap and navy uniform stands with his whole body in frame, hands on his cheeks, mouth open in shock. Clear sky above.",
+    "clip": "The postman stares at the crushed bicycle under the giant envelope and slowly puts his hands on his head. The envelope and the bicycle stay completely still. The camera stays still.",
     "must_show": "a giant envelope squashing the bicycle",
     "same_as": 0,
-    "take": 2,
+    "take": 3,
     "redo": "picture",
     "picture_post": "f83acbd9-d084-448b-b04c-73921e722ead",
     "check": null,
@@ -65,21 +59,15 @@
    },
    {
     "say": "Grandad Ron dropped one biscuit, so his dog now sleeps on top.",
-    "picture": "Replace Barry with Grandad Ron, an elderly man with a bald head, white tufts of hair at the sides and a purple cardigan, standing centred holding a round brown biscuit, a small brown dog at his feet. Clear sky above his head.",
-    "clip": "The biscuit drops onto the grass under the dog and grows into one enormous flat biscuit as wide as a shed, lifting the dog, which falls asleep on top.",
+    "picture": "Wide shot from a few metres away. Grandad Ron, an elderly man with a bald head, white tufts of hair at the sides and a purple cardigan, stands in the middle of a green lawn with his whole body in frame, from his shoes to above his head. He holds one round brown biscuit out at arm's length. A small brown dog sits fully visible on the grass in front of him, with space around it. Clear sky above.",
+    "clip": "Ron lets go and the biscuit falls onto the grass under the dog, then grows in one smooth motion into one enormous flat round biscuit as wide as a shed, lifting the dog up on top. The dog lies down and closes its eyes. Ron stays the same size. The camera stays still.",
     "must_show": "the dog lying on top of a shed-sized biscuit",
     "same_as": 0,
-    "take": 2,
-    "redo": "clip",
+    "take": 3,
+    "redo": "picture",
     "picture_post": "f7fed92d-6173-4ee6-817a-089e2d4c255b",
-    "check": {
-     "use_from": 0.2,
-     "use_to": 6.0,
-     "face_x": 0.5,
-     "face_y": 0.43,
-     "close_up": true,
-     "caption": "top"
-    }
+    "check": null,
+    "why": "final review"
    },
    {
     "say": "But this morning I dropped my shop key on the doorstep.",
@@ -210,8 +198,8 @@
     }
    }
   ],
-  "redos": 6,
-  "qa": "median 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 25.8s: caption 'THAN THE LAMPPOST,' covers Barry's face.; 7.4s: action not shown. The narration says the letter flattened his bicycle, and no bicycle is visible.; 22.1s: action not shown. The narration says he climbed onto a crate, and there is no crate in the frame.; 7.4s: the narration says the letter flattened the postman's bicycle, but no bicycle is visible. There is only a red smear under the envelope.; 9.2s: the frame and caption have already switched to Grandad Ron while the postman line is still being narrated, so picture and audio are out of sync.; 22.1s: the narration says Barry climbed onto a crate, but there is no crate. Barry floats mid-air in front of the shop, and the caption sits on his hat brim.; 23.9s: the caption says 'I LANDED TALLER', but Barry is shown at normal size next to the lamppost, which contradicts the line.; 25.8s: the caption 'THAN THE LAMPPOST,' sits directly over giant Barry's face. Only the moustache shows, and his head is cropped off.; 27.6s: the lunchbox-sized shop held in Barry's hand sits mostly inside the right-side red UI zone.; 29.5s–34.4s: Barry's giant scale is inconsistent. He is shown beside a shop that is taller than he is, even though it was meant to be lunchbox-sized and then dropped to grow. | to reach 9: Show the postman's bicycle crushed flat under the giant letter at 7.4s.; Show Barry actually standing on a crate before he drops himself at 22.1s.; At 23.9–25.8s, frame giant Barry so his whole face is visible below the caption, next to a much shorter lamppost.; Re-time the shots so Grandad Ron only appears when his line starts.; Keep the tiny shop in his hand inside the safe area at 27.6s.\nscore 3/10; FATAL: 25.8s: a caption covers Barry's face (eyes hidden behind 'THAN THE LAMPPOST,').; 7.4s: the action is not shown; the narration says the letter flattened his bicycle, but there is no bicycle.; 23.9s: the action is not shown; the narration and caption say 'I landed taller', but Barry is normal-sized.; 25.8s: the caption 'THAN THE LAMPPOST,' sits directly over giant Barry's eyes and upper face, and his head is cramped against the top of the frame.; 7.4s: the narration says the letter 'flattened his own bicycle', but no bicycle (flattened or otherwise) appears anywhere in the frame. Only the postman and a giant envelope are shown.; 22.1s: the narration says 'I climbed onto a crate', but no crate is visible. Barry floats mid-air in front of the shop, and the caption sits on the brim of his hat.; 23.9s: the caption 'I LANDED TALLER' plays over a shot of Barry at normal size beside the shop. The key has also shrunk back to a small size, contradicting the earlier giant key.; 9.2s: the caption 'GRANDAD RON DROPPED' appears while the audio is still on the postman line, so caption and voice are out of sync.; 3.7s: what Poppy is holding does not read as a pea. It looks like a green sprig or fork, so the setup is unclear.; Overall: scale continuity is inconsis"
+  "redos": 9,
+  "qa": "median 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 7.4s: action not shown. The narration says the letter flattened the bicycle, but the bike stands intact under a flat letter.; 7.4s: The narration says the dropped letter 'flattened his own bicycle', but the frame shows a flat letter resting on an intact, upright bike. The bike is not flattened, and the letter is barely 'enormous'. The punchline is not shown.; 3.7s: 'Little Poppy dropped one pea': no pea is visible falling or on the ground. She holds an unclear brownish object, so the cause of the next shot's boulder is never shown.; 9.3s: The dog is cut off at the bottom frame edge, half hidden, in an extreme close-up that crops Grandad Ron awkwardly.; 18.6s: Kevin's 'spare key' lies on the ground looking bent or broken at their feet while the narration says 'offered me'. Staging is confusing.; 22.3s / 24.2s / 26.0s: Caption position jumps from the top to the middle of the screen over Barry's body. This is inconsistent caption placement.; 26.0s: Barry's hat is pushed up toward the top bar area. Framing is tight.; 27.9s→31.6s: The shop is 'lunchbox sized' and then a full building with no visible drop or growth moment. 'So I dropped that too' is not shown as an action. | to reach 9: At 7.4s, show the giant letter actually crushing a visibly flattened or squashed bicycle, with the postman reacting.; At 3.7s, show a tiny green pea clearly falling from Poppy's fork toward the ground.; At 29.7s, show Barry letting the tiny shop fall, or the shop mid-growth, so the drop is visible.; At 18.6s, show Kevin holding out a normal-size spare key rather than one already on the ground.; Keep captions in one consistent upper-safe position across all shots.; Reframe 9.3s so Grandad Ron and the dog are both fully in frame.\nscore 3/10; FATAL: 7.4s: Action not shown. Narration says the letter flattened the postman's bicycle, but the bicycle is intact and the letter is not visibly enormous or crushing it.; 7.4s: Narration says the dropped letter 'flattened his own bicycle', but the bike stands intact. The letter is a large flat sheet resting on top of it, not an enormous crushing letter.; 7.4s: The letter's edge runs into the postman's hand and the bike seat, so the contact reads as clipping rather than a weight landing.; 3.7s: Narration is 'dropped one pea', but no pea is visible. Poppy holds a blurry, malformed fork-like object and nothing is shown falling.; 9.3s: Extreme close-up of Grandad Ron with the dog's head cut off at the bottom frame edge, which looks awkward.; 24.2s/26.0s: The giant Barry is composited stiffly in front of the shop, and the scale relationship to the shop and street is unclear.; 31.6s–34.7s: The last three frames are nearly identical static shots, so the ending drags with no payoff motion.; General: Captions frequently sit over character bodies (22.3s, 24.2s, 26.0s). Faces stay clear, but the layout feels cluttered. | to reach 9: Regenerate the 7.4s shot so a giant letter visibly crushes a squash"
  },
  "posted": [],
  "rejected": []
