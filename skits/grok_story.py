@@ -77,6 +77,9 @@ THE STORY (45 to 60 seconds, 10 to 14 shots, 110 to 175 spoken words in total)
 6. TWIST. The punishment was the plan: the rule itself beats the rival, and shows what he really is.
 7. BUTTON. The last two shots pay off an early joke, escalate it as far as it goes, and stop on the funniest word.
    Never a moral, never "part two", never a summary, never a line after the joke.
+The viewer sees the danger before Barry does. Barry does one kind thing on the way, so people root for him. His luck turns at
+least twice. People end up baffled, never hurt. The last shot brings back a person, prop or line from the opening. No ending
+that is only a pun, no fake endings, no jump scares, and never ask viewers to feel guilty or to comment.
 Shots are linked by "but" and "so", never "and then". Something new to look at every line. No line only describes what the
 picture already shows. Test every line: would a fourteen-year-old quote it to a friend? If not, sharpen it.
 
@@ -86,6 +89,8 @@ THE LINES
 - `who` is one of: narrator (Barry looking back, first person, dry British shopkeeper), barry (Barry speaking in the
   scene), kevin (keen, trusting, always slightly wrong), mia (sharp customer who notices everything), villain (smooth,
   smug), tiny (the villain's voice when he is small and squeaky), woman, man (townspeople).
+- When a line is said over one person's face, that person says it. If someone's size changed in an earlier shot, a line says
+  so before it changes again.
 - Plain spoken words a text-to-speech voice reads well: no digits, symbols, quotation marks, emojis or stage directions.
 - Jokes work for people who have never played Roblox. Suitable for teens: no gore, weapons, romance, real people or
   brands. Do not resemble the earlier titles listed.
@@ -100,26 +105,30 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
   green apron, green trousers. Kevin: bright yellow head and arms, plain blue torso, green legs, simple printed smile. Mia:
   long purple hair, pink jacket, blue trousers. A rival gets one strong silhouette and colour of his own. When Barry is
   not in the shot, say "The shopkeeper is gone" and say who stands there instead.
+- Every face stays visible in every shot: hats sit above the eyes, and nobody is hidden by a prop unless that is the joke.
+- A giant's whole head, hat included, sits between a quarter and a third of the way down, with empty sky above it. The app's
+  buttons cover the top of the screen.
 - `same_as`: the earlier shot whose picture this one is edited from, when a place or a new person must look the same.
 CLIPS. `clip` is one big physical change that reads with no sound: someone shrinks, grows, topples, is swallowed by a hat, a
 crowd recoils. Say exactly what moves, how, and what stays still and the same size. For a change of size say "smoothly, all of
-him evenly in proportion, feet flat on the ground in the same spot". Never ask for talking, finger gestures, writing or a
-camera move.
+him evenly in proportion, feet flat on the ground in the same spot,
+the face visible under the hat". Someone who shrinks ends as a complete tiny person, never as a hat. Never ask for talking,
+finger gestures, writing or a camera move.
 - `must_show` is the one thing a viewer has to see for the lines to make sense.
 
 A STORY THAT WORKED, lines only:
-[Barry shrinks to a hat in front of Mia] narrator: In this town, every lie makes you shorter. / narrator: And I'm a salesman.
+[Barry shrinks to Mia's knee] narrator: In this town, every lie makes you shorter. / narrator: And I'm a salesman.
 [shop counter] mia: Is this bread fresh? / barry: Baked this morning! [he sinks behind the counter]
-[a TV weatherman shrinks to nothing, only his umbrella is left] narrator: Lie too much, and you vanish completely. / narrator: That was our weatherman.
+[a TV weatherman shrinks to nothing, only his umbrella is left] narrator: Our weatherman lied every single day. / narrator: Now we just have his umbrella.
 [Kevin in a pink lampshade] kevin: Barry, does this hat suit me? / barry: You look like a bedroom lamp, Kevin. / narrator: The truth makes you taller. Just not popular.
-[a man in a long black coat, taller than the houses] narrator: Then he moved in. The tallest man in town. / villain: I have never told a lie in my life. / villain: Friday. The shorter man gives up his shop.
-[Kevin beside the hem of the coat, wooden poles under it] kevin: Barry, why do his feet go clack? / barry: Say that again, Kevin.
+[a man in a long black coat, taller than the houses] narrator: Then came the tallest man in town. / villain: I have never told a lie in my life. / villain: Friday. The shorter man gives up his shop.
+[Kevin beside the hem of the coat, wooden poles under it] kevin: Barry, why do his feet go clack? / kevin: Poor man. Terrible shoes.
 [town square] villain: Any last words, shopkeeper? / barry: Yes. I love Mondays. [he shrinks to a mouse] / villain: You lose!
 [under the coat] barry: No. Now I fit. [he shoves a stilt]
 [the giant topples] villain: Wait. Wait! Not the legs!
 [a tiny man beside two stilts and an empty coat] narrator: He wasn't the tallest man in town. / narrator: He was the biggest liar. / tiny: I can explain!
-[tiny Barry and Kevin] kevin: So how do you get big again? / barry: Honesty. That hat is dreadful, Kevin. [he grows]
-[Barry above the houses] mia: And my bread? / barry: It was from March. [he grows into the clouds]
+[tiny Barry and Kevin] kevin: You're still tiny, Barry. / barry: Not for long. That hat is dreadful, Kevin. [he grows]
+[Barry above the houses] mia: And my bread? / barry: Baked last March. [he grows into the clouds]
 Match that density, that many reversals and that kind of ending. Never reuse its rule, rival, props or jokes."""
 
 PUNCH_UP = """Here is the first draft of a story. Be the toughest comedy editor in the business, then return the whole story again,

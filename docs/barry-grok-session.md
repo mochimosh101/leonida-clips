@@ -50,6 +50,10 @@ const a=document.createElement('a'); a.href=URL.createObjectURL(await r.blob());
 a.style='position:fixed;left:0;top:0;width:400px;height:200px;z-index:99999;background:#fc0'; document.body.appendChild(a)   // then click it
 ```
 
+Check arrivals with `gh api "repos/mochimosh101/leonida-clips/contents?ref=grok/clips"` a minute or two after the save. A plain
+`git fetch origin grok/clips` can leave the local copy of that branch old. Never save a clip twice: each save restarts the
+3-minute wait below.
+
 Look at every clip before downloading it. On the clip's page, draw six frames of it across the top, then take a screenshot:
 
 ```js
