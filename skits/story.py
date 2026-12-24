@@ -269,7 +269,13 @@ def _shot(s, u, bi=0):
     if fw < 6.5:                                   # the writer already chose a close-up: vary the angle only
         return dict(wide, fl=min(fl, 0.84), yaw=(14 if si % 2 else -10), lift=(-0.8 if s.get("twist") else 0.0))
     # close-ups keep the face above the caption line (CAP_Y, 67% down): captions crossed chins at fl 1.08 (2026-12-14)
-    cu = lambda c, yaw: dict(fw=6.0, fl=0.84, cx=cast[c]["x"], yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
+    # ... and on a third of the frame, with the open side toward whoever they talk to (12-24 fresh test: "one character
+    # standing still in the centre" in most frames)
+    def _third(c):
+        rest = [cast[o]["x"] for o in ids if o != c]
+        d = (1 if sum(rest) / len(rest) > cast[c]["x"] else -1) if rest else (1 if bi % 2 else -1)
+        return cast[c]["x"] + 0.95 * d
+    cu = lambda c, yaw: dict(fw=6.0, fl=0.84, cx=_third(c), yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
         # same width and centre as the set-up shot so nobody lands in the side crop (preview at 8.5 s and 25.6 s)
