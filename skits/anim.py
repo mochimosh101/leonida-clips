@@ -294,6 +294,9 @@ CLIP_LEN = {
     "Idle_FoldArms_Loop": 2.5, "Idle_No_Loop": 2.5, "Yes": 2.5, "Idle_TalkingPhone_Loop": 2.93, "OverhandThrow": 1.33,
     "ClimbUp_1m": 0.67, "Slide_Loop": 2.0, "Consume": 1.33, "TreeChopping_Loop": 0.97, "Melee_Hook": 0.47,
     "Zombie_Walk_Fwd_Loop": 1.33, "Zombie_Scratch": 1.8, "NinjaJump_Start": 0.97, "NinjaJump_Land": 1.27,
+    "Idle_Rail_Call": 2.5, "Chest_Open": 1.37, "Walk_Carry_Loop": 2.0, "Farm_Watering": 3.8, "Farm_PlantSeed": 2.77,
+    "Farm_Harvest": 2.5, "Hit_Head": 0.43, "Fixing_Kneeling": 5.2, "LayToIdle": 1.53, "Swim_Fwd_Loop": 1.33,
+    "Crouch_Idle_Loop": 2.93, "Sword_Block": 1.23, "Sitting_Talking_Loop": 2.93, "Walk_Formal_Loop": 1.33,
 }
 # action -> clip (speed); "jump" is a three-part sequence handled in clip_for
 ACTION_CLIPS = {
@@ -307,6 +310,11 @@ ACTION_CLIPS = {
     "slide": ("Slide_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
     "push": ("Push_Loop", 1.0), "eat": ("Consume", 1.0), "zombie": ("Zombie_Walk_Fwd_Loop", 1.0),
     "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Melee_Hook", 0.8),
+    # more emotes (Mochi 2026-12-24: "better rigging and holding of items and emotes")
+    "open": ("Chest_Open", 1.0), "carry": ("Walk_Carry_Loop", 1.0),
+    "plant": ("Farm_PlantSeed", 1.0),
+    "ouch": ("Hit_Head", 0.6), "fix": ("Fixing_Kneeling", 1.0), "get_up": ("LayToIdle", 1.0),
+    "hide": ("Crouch_Idle_Loop", 1.0), "block": ("Sword_Block", 1.0), "strut": ("Walk_Formal_Loop", 1.0),
 }
 # first-reaction clips for a new expression (the face shows the emotion; the body sells it)
 EXPR_CLIPS = {"shocked": ("Hit_Chest", 0.5), "smug": ("Idle_FoldArms_Loop", 1.0), "angry": ("Idle_No_Loop", 1.0)}
@@ -339,6 +347,8 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
             if ct < a:
                 return _clip("Jump_Start", ct + CLIP_LEN["Jump_Start"] * 0.5)
             return _then_idle("Jump_Land", ct - a, idle, tt)
+        if action == "sleep":            # lies down and stays down, eyes shut (12-24 sample: "SNORING" over a crumpled sit)
+            return _clip("Idle_Loop", 0.0)   # straight relaxed limbs; scene.js lays the whole body down (ch.lie)
         if action in ACTION_CLIPS:
             name, speed = ACTION_CLIPS[action]
             return _then_idle(name, action_t * speed, idle, tt)
@@ -357,6 +367,6 @@ def clip_turn(action: str, action_t: float, base: float) -> float:
         return -90.0
     if action == "walk_out" and action_t >= 0:
         return 90.0
-    if action in ("run", "sneak", "zombie") and action_t >= 0:
+    if action in ("run", "sneak", "zombie", "carry", "strut") and action_t >= 0:
         return 65.0 if base >= 0 else -65.0
     return base
