@@ -274,7 +274,7 @@ def _shot(s, u, bi=0):
     def _third(c):
         rest = [cast[o]["x"] for o in ids if o != c]
         d = (1 if sum(rest) / len(rest) > cast[c]["x"] else -1) if rest else (1 if bi % 2 else -1)
-        return cast[c]["x"] + 0.95 * d
+        return cast[c]["x"] + 0.7 * d     # 0.95 pushed a held prop and an arm off the edge (12-24 review)
     cu = lambda c, yaw: dict(fw=6.0, fl=0.84, cx=_third(c), yaw=yaw, lift=-0.3, roll=0.0, focus=c)   # noqa: E731
     menu = [wide]
     if act in WIDE_ACTIONS:                        # keep big moves in frame: a low wide angle instead of close-ups
