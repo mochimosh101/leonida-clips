@@ -21,6 +21,9 @@ local hit = workspace:Raycast(piv.Position + Vector3.new(0, 80, 0), Vector3.new(
 local floorY = hit and hit.Position.Y or piv.Position.Y
 local O = CFrame.new(piv.Position.X, floorY, piv.Position.Z) * (piv - piv.Position)   -- street origin on the road
 local function at(x, z, yaw) return O * CFrame.new(x, 0, z) * CFrame.Angles(0, math.rad(yaw or 0), 0) end
+-- yaw (degrees) that turns someone at (x, z) to face (tx, tz). A Roblox yaw of 0 faces -Z, which is toward every
+-- camera in this scene (take 1 had everyone at 180, so the close-ups showed the backs of heads).
+local function toward(x, z, tx, tz) return math.deg(math.atan2(-(tx - x), -(tz - z))) end
 
 local CLIPS = {idle = 180435571, walk = 180426354, cheer = 129423030, laugh = 129423131, point = 128853357,
 	jump = 125750702, wave = 128777973}
@@ -48,6 +51,10 @@ local function actor(id, skin, shirt, pants, dress)
 	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	m.HumanoidRootPart.CFrame = at(0, 0) * CFrame.new(0, 3, 0)
 	if dress then dress(m) end
+	if not m.Head:FindFirstChild("face") then   -- take 1: plain heads. Studio's own default face texture.
+		local f = Instance.new("Decal"); f.Name = "face"; f.Face = Enum.NormalId.Front
+		f.Texture = "rbxasset://textures/face.png"; f.Parent = m.Head
+	end
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false end end
 	m.HumanoidRootPart.Anchored = true
 	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
@@ -64,7 +71,7 @@ local C = Color3.fromRGB
 local function hat(color, band) return function(m)
 	deco(m, "Head", "HatBrim", Vector3.new(2.2, 0.15, 2.2), color, CFrame.new(0, 0.62, 0), Enum.PartType.Cylinder).CFrame =
 		m.Head.CFrame * CFrame.new(0, 0.62, 0) * CFrame.Angles(0, 0, math.rad(90))
-	deco(m, "HatTop", "HatTop", Vector3.new(1.3, 0.9, 1.3), color, CFrame.new(0, 1.05, 0))
+	deco(m, "Head", "HatTop", Vector3.new(1.3, 0.9, 1.3), color, CFrame.new(0, 1.05, 0))
 	if band then deco(m, "Head", "HatBand", Vector3.new(1.32, 0.18, 1.32), band, CFrame.new(0, 0.75, 0)) end
 end end
 
@@ -139,7 +146,7 @@ cam.CameraType = Enum.CameraType.Scriptable
 local function shot(fov, from, to, shake)
 	cam.FieldOfView = fov
 	local s = shake and Vector3.new(math.noise(os.clock() * 0 + shake * 7, 1) , math.noise(shake * 7, 2), 0) * 0.6 or Vector3.zero
-	cam.CFrame = CFrame.lookAt((O * from).Position + s, (O * to).Position)
+	cam.CFrame = CFrame.lookAt(O * from + s, O * to)
 end
 
 _G.SP_SHOTS = {
@@ -154,17 +161,18 @@ _G.SP_FRAME = function(t)
 	local spots = {{-9, 6, 90}, {8, 5, 270}, {-5, 10, 120}, {6, 11, 230}}
 	for i, r in ipairs(townsfolk) do
 		local sp = spots[i]
+		local dir = sp[3] < 180 and 1 or -1
+		local x1 = sp[1] + dir * 12.3
 		if t < 5.6 then
-			local x = sp[1] + (sp[3] < 180 and 1 or -1) * 2.2 * t
-			pose(r, at(x, sp[2], sp[3]), "walk", t, 2.2 / 14.5 * 10)
+			pose(r, at(sp[1] + dir * 2.2 * t, sp[2], dir > 0 and -90 or 90), "walk", t, 2.2 / 14.5 * 10)
 		elseif t < 7.4 then
-			pose(r, at(sp[1] + (sp[3] < 180 and 1 or -1) * 12.3, sp[2], 180), "jump", t - 5.6)
+			pose(r, at(x1, sp[2], toward(x1, sp[2], 2, 20)), "jump", t - 5.6)          -- startled by the duck
 		else
-			pose(r, at(sp[1] + (sp[3] < 180 and 1 or -1) * 12.3, sp[2], 180), (i % 2 == 0) and "point" or "laugh", t - 7.4)
+			pose(r, at(x1, sp[2], toward(x1, sp[2], 0, 0)), (i % 2 == 0) and "point" or "laugh", t - 7.4)   -- at Kevin
 		end
 	end
 	-- Kevin: idle, nose twitch (head back), sneeze (head snaps forward), again at 11.6
-	pose(kevin, at(0, 0, 180), "idle", t)
+	pose(kevin, at(0, 0, 0), "idle", t)
 	local back = smooth(1.8, 2.9, t) * (1 - smooth(3.2, 3.35, t)) + smooth(11.0, 11.5, t) * (1 - smooth(11.6, 11.75, t))
 	local fwd = smooth(3.2, 3.35, t) * (1 - smooth(3.6, 4.2, t)) + smooth(11.6, 11.75, t) * (1 - smooth(12.0, 12.6, t))
 	nod(kevin, -22 * back + 28 * fwd)
@@ -180,20 +188,20 @@ _G.SP_FRAME = function(t)
 	end
 	-- Barry walks in from his shop side at 8.6, points at 9.2, then the small duck lands on his hat at 12.4
 	if t < 8.6 then
-		pose(barry, at(-14, -2, 90), "idle", t)
+		pose(barry, at(-14, -2, toward(-14, -2, 0, 0)), "idle", t)
 	elseif t < 9.4 then
-		pose(barry, at(-14 + 10 * smooth(8.6, 9.4, t), -2, 90), "walk", t, 0.8)
+		pose(barry, at(-14 + 10 * smooth(8.6, 9.4, t), -2, -90), "walk", t, 0.8)
 	elseif t < 12.4 then
-		pose(barry, at(-4, -1, 120), "point", t - 9.4)
+		pose(barry, at(-4, -1, toward(-4, -1, 0, 0)), "point", t - 9.4)
 	else
-		pose(barry, at(-4, -1, 150), "jump", t - 12.4)
+		pose(barry, at(-4, -1, toward(-4, -1, -1, -11)), "jump", t - 12.4)   -- the duck hits him; he turns to us
 	end
 	-- the big duck: falls 3.9-5.6 (hits at 5.6 with a squash), the small one drops on Barry 12.0-12.5
 	local fall = smooth(3.9, 5.6, t)
 	local squash = (t > 5.6 and t < 6.1) and (1 - 0.12 * math.sin((t - 5.6) / 0.5 * math.pi)) or 1
-	placeDuck(at(2, 20, 200) * CFrame.new(0, 90 * (1 - fall), 0), squash)
+	placeDuck(at(2, 20, 20) * CFrame.new(0, 90 * (1 - fall), 0), squash)
 	if t >= 12.0 then
-		placeDuck(at(-4, -1, 120) * CFrame.new(0, 7.2 + 40 * (1 - smooth(12.0, 12.5, t)), 0), 0.12)
+		placeDuck(at(-4, -1, 0) * CFrame.new(0, 7.2 + 40 * (1 - smooth(12.0, 12.5, t)), 0), 0.12)
 	end
 	-- camera, shot by shot (SOE: FOV 60, low and three-quarter angles, a new shot every ~1.5 s)
 	if t < 1.6 then shot(60, Vector3.new(-6 + t, 14, -22), Vector3.new(0, 2, 4))
@@ -201,9 +209,11 @@ _G.SP_FRAME = function(t)
 	elseif t < 3.8 then shot(45, Vector3.new(0.8, 4.6, -4.2), Vector3.new(0, 4.4, 0))
 	elseif t < 5.6 then shot(65, Vector3.new(-2, 1.2, -9), Vector3.new(2, 30 * (1 - fall) + 10, 20))
 	elseif t < 7.4 then shot(65, Vector3.new(10, 9, -20), Vector3.new(1, 5, 10), t < 6.2 and t or nil)
-	elseif t < 9.0 then shot(55, Vector3.new(-3, 4, -10), Vector3.new(-1, 3.5, 8))
-	elseif t < 10.8 then shot(55, Vector3.new(-9, 4.5, -8), Vector3.new(-3, 3.8, 0))
+	elseif t < 9.0 then shot(55, Vector3.new(5, 6.5, -6), Vector3.new(0, 3.5, 8))    -- past Kevin's side, not his back
+	elseif t < 10.8 then shot(55, Vector3.new(2, 4.5, -8), Vector3.new(-3, 3.8, -1))  -- Barry's front three-quarter
 	else shot(55, Vector3.new(-1, 5, -11), Vector3.new(-2, 4, 0)) end
 end
 _G.SP_FRAME(0)
-print("SP_SCENE ready: 13.0 s, 390 frames at 30 fps")
+-- one still per shot, for checking before a full capture: _G.SP_FRAME(t) for each t in _G.SP_STILLS
+_G.SP_STILLS = {0.8, 2.6, 3.5, 4.9, 5.8, 8.2, 9.9, 12.6}
+print("SP_SCENE ready: 13.0 s, 390 frames at 30 fps; stills at 0.8 2.6 3.5 4.9 5.8 8.2 9.9 12.6")
