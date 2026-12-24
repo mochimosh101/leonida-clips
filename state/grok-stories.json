@@ -1,7 +1,7 @@
 {
  "current": {
   "id": "2612240317",
-  "status": "clips",
+  "status": "ready",
   "title": "In THIS town, anything you drop grows ENORMOUS 🔑",
   "description": "Barry drops his shop key and it turns into a problem the size of a street. Luckily, the rule never said what you are allowed to drop.",
   "tags": [
@@ -154,7 +154,7 @@
     "redo": "picture",
     "picture_post": "7dae2c09-fbc6-4c75-90af-4754ddb2cf89",
     "check": {
-     "use_from": 0.2,
+     "use_from": 0.3,
      "use_to": 5.9,
      "face_x": 0.5,
      "face_y": 0.45,
@@ -210,12 +210,19 @@
     "take": 4,
     "redo": "clip",
     "picture_post": "7a38c886-e875-4de1-80d7-11ce59a2b4fd",
-    "check": null,
+    "check": {
+     "use_from": 0.0,
+     "use_to": 6.0,
+     "face_x": 0.51,
+     "face_y": 0.43,
+     "close_up": false,
+     "caption": "top"
+    },
     "why": "From about 2.6s Barry lets go of the key and steps back instead of turning it. When the door swings open (3.4s onward), the golden key stays hanging in mid-air in front of the doorway, and the keyhole plate vanishes. A floating, detached key is obvious at full speed, and no stretch of 3s or more sho"
    }
   ],
   "redos": 10,
-  "qa": "median 7/10 over [8, 7, 7]\nscore 8/10; 22.0s: the 'ONTO A CRATE' caption sits right across Barry's bowler hat, hiding the yellow band and crowding the top of his head. It does not cover his face, but it looks sloppy.; 32.4s and 33.7s: Barry's head is framed far left. His hair and the left edge of his face push into the left red crop zone on tall phones.; 13.0s: a static close-up of Barry while the line says he dropped his key. The key only appears in the next shot, so the drop itself is never shown.; 6.5s: the letter just rests on the bike's handlebars rather than reading as 'dropped'. The action is a little unclear.; Many shots reuse the same composition: a character standing mid-frame in front of the same green shop at 6.5s, 14.3s, 15.6s, 22.0s and 23.3s. Camera variety is modest. | to reach 9: At 22.0s, move the caption higher or reframe the shot so the text sits in clear sky above Barry's hat.; At 31.1–33.7s, reframe the door scene so Barry's whole face sits inside the safe centre area, not touching the left crop zone.; At 13.0s, show the key actually slipping from Barry's hand onto the doorstep instead of a static sad close-up.; At 6.5s, show the letter falling from the postman's hand so 'dropped' reads clearly before it lands on the bike.; Vary the camera angles and add more motion in the repeated shop-front shots, for example a low angle as the key grows or a dynamic angle on the crate jump.\nscore 7/10; 22.0s: caption 'ONTO A CRATE' sits directly over Barry's hat and the top of his head; the text collides with the character, and his head is cropped by the caption zone.; 32.4s: Barry's head hugs the left edge, so the side of his hat and hair falls into the left red crop zone.; 33.7s: Barry's head is again pushed toward the left red edge, which is a tight, awkward framing.; Captions are split into fragments that read oddly on their own ('NOW HAS A' at 5.2s, 'WAS FINALLY THE' at 25.9s, 'NOW SLEEPS ON' at 11.7s, 'KEVIN OFFERED ME' at 18.1s). This feels machine-chunked rather than polished.; 6.5s: the letter lies flat on the bicycle seat like a tray instead of being shown falling or dropping, so the 'dropped a letter' beat reads weakly.; 28.5s: the shop floats tilted in mid-air with no clear sense of being lunchbox-sized next to Barry; the scale gag is unclear. | to reach 9: Re-frame 22.0s so Barry's head and hat sit well below the caption band, for example by pulling the camera back or lowering the crate.; Re-frame 31.1–33.7s so Barry's whole head sits inside the safe center area, at least 60px clear of the left edge.; Chunk captions on natural phrase boundaries so no line ends on 'A', 'THE' or 'ON' (e.g. 'NOW HAS A BOULDER', 'WAS FINALLY THE RIGHT SIZE').; Show the letter actually falling from the postman's hand at 6.5s, and show the lunchbox-sized shop held in Barry's hand at 28.5s so the scale joke lands.\nscore 7/10; 22.0s: the 'ONTO A CRATE' caption sits right on top of Barry's hat crown. It doesn't reach his face, but caption and characte"
+  "qa": "median 8/10 over [7, 8, 8]\nscore 7/10; 6.5s: The postman's bicycle is a tiny toy-scale bike next to him, and the letter is simply resting on its seat rather than visibly being dropped, so the 'dropped a letter' beat reads weakly.; 22.0s: The 'ONTO A CRATE' caption sits across Barry's chest and arms, partly covering the character.; 23.3s: The 'AND DROPPED MYSELF.' caption sits right under Barry's moustache and chin, very close to covering his face. His squashed pose behind it also looks awkward.; Throughout: The captions show fragmentary 1–3 word chunks ('NOW HAS', 'WAS FINALLY', 'IN TOWN,'), which read choppy without the full phrase.; 15.6s–16.9s: The giant key's placement relative to Barry's legs is ambiguous and reads slightly like it clips behind or through him.; Shop design and scale shift between shots (the 13.0s storefront vs the 24.6s–29.8s miniature vs the 31.1s door), so continuity feels loose.; 31.1s–34.4s: Much of the shop door sits inside the right UI area. | to reach 9: Move the captions at 22.0s and 23.3s up into the clear sky area so they never overlap Barry's body or come near his face.; At 6.5s, show the letter actually falling from the postman's hand, and use a bicycle at a believable scale.; Use fuller caption phrases (e.g. 'SO THE BAKERY NOW HAS A BOULDER') instead of fragmentary word chunks.; Keep the shop's look consistent across shots, and frame the door at 31.1s–34.4s fully inside the safe area.; At 15.6s, place the key clearly in front of or beside Barry so it does not seem to pass through his legs.\nscore 8/10; 23.3s: the 'AND DROPPED MYSELF.' caption sits directly under Barry's moustache and chin, crowding his face. It does not quite cover it, but it reads as cramped.; 22.0s: the 'ONTO A CRATE' caption is placed over Barry's torso and apron instead of in clear sky, so it is busier than the other captions.; 7.8s: the postman's face edges close to the right-side UI zone. He is not the speaker, but he is nearly clipped by the like/comment buttons.; 19.4s: the narration is still on 'offered me a spare key', but the key is already shown dropped and enlarged on the ground, so the visual runs ahead of the line.; 33.7s: 'PERFECTLY.' runs onto the shop awning, and the text sits against a busy striped background. | to reach 9: At 22.0s and 23.3s, move the captions up into the clear sky region (y≈180-260) like every other shot, so no text crowds Barry's face.; At 19.4s, keep the spare key in Kevin's hand during 'offered me a spare key', and show the drop and growth only on 'then dropped that one too'.; At 7.8s, frame the postman slightly further left so his face sits well inside the safe zone.; At 33.7s, shift the caption left or reframe the shot so 'PERFECTLY.' does not run onto the awning.\nscore 8/10; 6.5s: the narration says the postman 'dropped a letter', but the letter is just resting on the bike seat. No drop or fall is shown.; 23.3s: 'dropped myself' shows Barry standing on the ground in front of the crate with no sense of a"
  },
  "posted": [],
  "rejected": []
