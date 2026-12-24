@@ -28,13 +28,13 @@ LINES = [
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.15, .5, .5, 0, .5, "title"),
     (3, "barry", "Comment on three different videos of mine.", .0, 1.2, 1.0, .5, .45, 640, .1, "step0"),
-    (2, "barry", "You could win a Roblox gift card.", 3.6, 5.9, 1.55, .5, .52, 1290, .25, "prize"),
-    (3, "mia", "Do likes count?", 1.0, 1.9, 1.15, .6, .55, 480, .1, ""),
-    (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.0, .5, .45, 1290, .1, ""),
+    (2, "barry", "You could win a Roblox gift card.", 2.0, 4.2, 1.3, .66, .52, 1290, .25, "prize"),
+    (3, "mia", "Do likes count?", 1.0, 1.9, 1.62, .8, .58, 480, .1, ""),
+    (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.95, .5, .54, 1290, .1, ""),
     (3, "kevin", "When does it end?", .1, 1.4, 1.0, .5, .45, 800, .5, "step2"),
-    (2, "barry", "January first. Somebody fetch a ladder!", 3.4, 5.9, 1.2, .5, .5, 1290, .1, ""),
+    (2, "barry", "January first. Somebody fetch a ladder!", .3, 3.2, 1.12, .5, .48, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (3, "mia", "Happy New Year!", 3.02, 4.4, 1.0, .5, .45, 480, .3, "crash"),
+    (3, "mia", "Happy New Year!", 3.02, 4.4, 1.0, .5, .45, 480, .15, "crash"),
     (3, "barry", "I said ladder.", 4.2, 5.9, 1.0, .5, .5, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
@@ -103,10 +103,10 @@ def build(clips: str, out: str) -> list[dict]:
             if card:
                 v.paste(im, card, W / 2, 485)
             if extra == "prize" and t > .3:
-                v.paste(im, prize, W / 2, 430, v.back((t - .3) / .2))
+                v.paste(im, prize, 790, 800, v.back((t - .3) / .2) * (.86 + .03 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
                 if p <= t < q:
-                    v.paste(im, pic, W / 2, cy, 1 + .12 * max(0, 1 - (t - p) / .1))
+                    v.paste(im, pic, W / 2, cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
             enc.stdin.write(im.convert("RGB").tobytes())
             count += 1
     enc.stdin.close()
