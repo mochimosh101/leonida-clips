@@ -472,7 +472,9 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         if ck.ok:
             s["check"] = ck.model_dump(include={"use_from", "use_to", "face_x", "face_y", "close_up", "caption"})
         elif not ask_redo(cur, n, "clip" if ck.redo == "none" else ck.redo, ck.better_picture, ck.better_clip, ck.problem):
-            return drop(state, f"shot {n} kept failing: {ck.problem}")
+            cur["status"], s["why"] = "stuck", ck.problem[:300]      # out of redos: a Grok session decides, eleven clips aren't thrown away
+            print(f"::warning title=Grok story stuck::shot {n} kept failing: {ck.problem[:400]}")
+            return
         save_state(state)
     left = [n for n, s in enumerate(cur["shots"], 1) if not s["check"]]
     if left:
@@ -498,7 +500,7 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         if any(remade):
             return
         if not edits:
-            return drop(state, report)
+            break
     cur["status"] = "stuck"        # free cuts didn't settle it: the next Grok session looks at it
 
 

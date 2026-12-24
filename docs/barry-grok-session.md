@@ -42,12 +42,25 @@ if(!r.ok) throw new Error('not ready '+r.status);
 const a=document.createElement('a'); a.href=URL.createObjectURL(await r.blob()); a.download=NAME; document.body.appendChild(a); a.click()
 ```
 
+Look at every clip before downloading it. On the clip's page, draw six frames of it across the top, then take a screenshot:
+
+```js
+const v=document.createElement('video'); v.muted=true; v.src=URL.createObjectURL(BLOB); await new Promise(k=>v.onloadeddata=k);
+const c=document.createElement('canvas'); c.width=1200; c.height=356; c.style.cssText='position:fixed;left:0;top:0;z-index:99999';
+for(let i=0;i<6;i++){v.currentTime=.2+i*1.05; await new Promise(k=>v.onseeked=k); c.getContext('2d').drawImage(v,i*200,0,200,356)}
+document.body.appendChild(c)
+```
+
+What the reviewer cares about most: Barry's head away from the edges, the drop itself on screen while the line says it, and
+the same shop design and street from shot to shot. Things that grow need "its bottom edge stays flat on the road the whole
+time", or they float up. Never press Escape on a post page: it leaves the page.
+
 The VM pushes the files to the branch `grok/clips` and starts `barry-grok.yml` about 3 minutes after the last one.
 
 ## After the clips
 1. Look at the frames of every clip yourself (`grok/clips`, a few frames each). Read the workflow log.
 2. Make the redos it lists. A shot gets 2 redos and a story 10. If a redo prompt is vague, write a better one.
-3. A held cut is re-edited for free up to 3 times. If the story's status is "stuck", look at `held-<id>.mp4` and the log: the
+3. A held cut is re-edited for free up to 3 times. If the story's status is "stuck" (free edits or redos ran out), look at `held-<id>.mp4` and the log: the
    `check` values of a shot in `state/grok-stories.json` set its stretch, close-up and caption place. Then set the
    status back to "clips" and run the workflow.
 4. Watch the finished `ready-<id>.mp4` before it can post. It posts by itself on the next story turn.
