@@ -238,6 +238,64 @@ function wallClock(g, x, y) {
   p.material.transparent = true; p.position.set(x, y, -11.85); g.add(p);
 }
 
+
+// Roblox rooms are packed right behind the players (12-24: wide shots showed a bare wall behind every head).
+// The band the camera sees behind a two-shot is about x -9..9, y 0..11 on the back wall.
+function shelf(g, x, y, w, items) {
+  const board = new THREE.Mesh(new THREE.BoxGeometry(w, 0.35, 1.4), new THREE.MeshStandardMaterial({ color: 0x8a5a34, roughness: 0.7 }));
+  board.position.set(x, y, -11.25); board.castShadow = board.receiveShadow = true; g.add(board);
+  items.forEach((it, i) => {
+    const ix = x - w / 2 + (i + 0.5) * (w / items.length);
+    let m;
+    if (it === "trophy") {
+      m = new THREE.Group();
+      const gold = new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.3, metalness: 0.4 });
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.2, 0.8, 12), gold); cup.position.y = 0.9;
+      const stem = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), gold); stem.position.y = 0.25;
+      m.add(cup, stem);
+    } else if (it === "books") {
+      m = new THREE.Group();
+      [0xe04848, 0x3a7be0, 0x48b860, 0xf0b030].forEach((c, k) => {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.1 + (k % 2) * 0.25, 0.9), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }));
+        b.position.set(-0.55 + k * 0.36, 0.6, 0); m.add(b);
+      });
+    } else {
+      const col = { red: 0xe84a4a, blue: 0x3a8ee8, green: 0x52c060, purple: 0xa060e0, yellow: 0xf6d040 }[it] || 0xffffff;
+      m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 }));
+      m.position.y = 0.4;
+    }
+    m.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+    m.position.x = ix; m.position.y += y + 0.18; m.position.z = -11.2; g.add(m);
+  });
+}
+function framed(g, x, y, w, h, draw) {
+  const p = canvasPlane(w, h, (c, pw, ph) => { draw(c, pw, ph); c.strokeStyle = "#5a3a22"; c.lineWidth = 22; c.strokeRect(0, 0, pw, ph); }, 384, Math.round(384 * h / w));
+  p.position.set(x, y, -11.85); g.add(p);
+}
+function lights(g, x0, x1, y, cols) {                 // string of fairy lights along the wall
+  for (let i = 0, x = x0; x <= x1; x += 1.1, i++) {
+    const c = new THREE.Color(cols[i % cols.length]);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.4 }));
+    b.position.set(x, y - Math.sin((x - x0) / (x1 - x0) * Math.PI * 4) ** 2 * 0.5, -11.7); g.add(b);
+  }
+}
+function sunWindow(g, x, y, w = 6, h = 5) {
+  const sky = canvasPlane(w, h, (c, pw, ph) => {
+    const gr = c.createLinearGradient(0, 0, 0, ph); gr.addColorStop(0, "#5aa6ff"); gr.addColorStop(1, "#cfe8ff");
+    c.fillStyle = gr; c.fillRect(0, 0, pw, ph);
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(pw * 0.3, ph * 0.38, 46, 0, 7); c.arc(pw * 0.44, ph * 0.32, 62, 0, 7); c.fill();
+    c.fillStyle = "#6cc04a"; c.fillRect(0, ph * 0.8, pw, ph * 0.2);
+    c.strokeStyle = "#f4f1ea"; c.lineWidth = 34; c.strokeRect(0, 0, pw, ph); c.beginPath(); c.moveTo(pw / 2, 0); c.lineTo(pw / 2, ph); c.moveTo(0, ph / 2); c.lineTo(pw, ph / 2); c.stroke();
+  }, 512, Math.round(512 * h / w));
+  sky.position.set(x, y, -11.88); g.add(sky);
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.3, 0.9), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.6 }));
+  sill.position.set(x, y - h / 2 - 0.1, -11.5); sill.castShadow = true; g.add(sill);
+  for (const sx of [-1, 1]) {                         // curtains
+    const cur = new THREE.Mesh(new THREE.BoxGeometry(1.1, h + 1.6, 0.25), new THREE.MeshStandardMaterial({ color: 0xe0606a, roughness: 0.8 }));
+    cur.position.set(x + sx * (w / 2 + 0.5), y + 0.2, -11.6); cur.castShadow = true; g.add(cur);
+  }
+}
+
 export const ROOM_PARTS = ["bedSingle", "bookcaseOpen", "books", "desk", "chairDesk", "computerScreen", "computerKeyboard",
   "lampRoundFloor", "rugRectangle", "rugRound", "pottedPlant", "plantSmall1", "cardboardBoxClosed", "cardboardBoxOpen",
   "loungeSofa", "tableCoffee", "televisionModern", "cabinetTelevision", "kitchenCabinet", "kitchenFridge", "kitchenStove",
@@ -254,6 +312,11 @@ export function buildBedroom() {
   put(g, FK("lampRoundFloor"), -6, 0, -10.8, 0, F); put(g, FK("pottedPlant"), 26, 0, -6, 0, F);
   put(g, FK("cardboardBoxOpen"), -27, 0, -3, 0.4, F); put(g, FK("cardboardBoxClosed"), -25, 0, 0, 0.2, F);
   poster(g, 2, 15, "OBBY\nKING", "#ff5a5a", "#fff"); poster(g, 7, 14, "LVL\n999", "#3a3a8c", "#ffd84a");
+  sunWindow(g, -3.5, 8.2); lights(g, -9, 9, 11.6, [0xff5a5a, 0xffd84a, 0x5ad0ff, 0x7cff6a]);
+  shelf(g, 4.5, 7.2, 5, ["trophy", "books", "blue", "trophy"]); shelf(g, 4.5, 4.4, 5, ["red", "books", "green"]);
+  poster(g, 9.5, 8, "GG", "#1f1f2e", "#7cff6a");
+  put(g, FK("sideTable"), -9, 0, -10.6, 0, F); put(g, FK("lampRoundTable"), -9, 2.2, -10.6, 0, F);
+  put(g, FK("speaker"), 9, 0, -10.8, 0, F); put(g, FK("plantSmall1"), -1, 0, -11, 0, F);
   g.userData.establish = { pos: [14, 18, 30], look: [0, 4, -8] };
   return g;
 }
@@ -270,8 +333,17 @@ export function buildClassroom() {
       c.beginPath(); c.moveTo(x0, y0); for (let k = 1; k < 8; k++) c.lineTo(x0 + k * 16, y0 + (k % 2 ? -14 : 14)); c.stroke();
     }
   }, 1024, 360);
-  board.position.set(2, 12, -11.85); g.add(board);
-  wallClock(g, 20, 17);
+  board.position.set(2, 10.5, -11.85); g.add(board);   // lowered so it sits behind the heads, not above the frame
+  wallClock(g, 20, 17); wallClock(g, 18, 9);
+  const abc = canvasPlane(22, 1.4, (c, w, h) => {
+    const L = "ABCDEFGHIJK"; for (let i = 0; i < L.length; i++) {
+      c.fillStyle = ["#e84a4a", "#3a8ee8", "#52c060", "#f6c030", "#a060e0"][i % 5]; c.fillRect(i * w / L.length + 4, 4, w / L.length - 8, h - 8);
+      c.fillStyle = "#fff"; c.font = "bold 70px sans-serif"; c.textAlign = "center"; c.fillText(L[i], (i + 0.5) * w / L.length, h * 0.78);
+    }
+  }, 1100, 100);
+  abc.position.set(2, 16.2, -11.84); g.add(abc);
+  shelf(g, -7, 4.2, 4, ["books", "red", "blue"]); shelf(g, 10, 4.2, 4, ["green", "books", "yellow"]);
+  put(g, FK("pottedPlant"), -10.5, 0, -10.8, 0, F);
   for (let r = 0; r < 2; r++) for (let k = -2; k <= 2; k++) {
     const x = k * 9 + (r ? 4 : 0), z = -6 - r * 0 + (r ? 14 : 0);
     if (r === 1 && Math.abs(x) < 7) continue;                         // keep the front of the stage clear
@@ -294,6 +366,12 @@ export function buildHome() {
   put(g, FK("rugRectangle"), 14, 0.02, -6, 0, F); put(g, FK("pottedPlant"), 27, 0, -10, 0, F);
   put(g, FK("coatRackStanding"), -4, 0, -11, 0, F); put(g, FK("lampRoundFloor"), 25, 0, -8, 0, F);
   poster(g, 1, 14, "HOME\nSWEET\nHOME", "#fff4dc", "#c0563a");
+  sunWindow(g, -2.5, 8.2);
+  framed(g, 4, 8.6, 3.2, 2.4, (c, w, h) => { c.fillStyle = "#8fd0ff"; c.fillRect(0, 0, w, h); c.fillStyle = "#4aa040"; c.fillRect(0, h * 0.6, w, h * 0.4); c.fillStyle = "#ffe066"; c.beginPath(); c.arc(w * 0.7, h * 0.3, 34, 0, 7); c.fill(); });
+  framed(g, 7.6, 7.6, 2.2, 2.8, (c, w, h) => { c.fillStyle = "#ffd7a8"; c.fillRect(0, 0, w, h); c.fillStyle = "#f2c94c"; c.fillRect(w * 0.3, h * 0.3, w * 0.4, h * 0.4); });
+  shelf(g, 5.6, 5.4, 5.5, ["green", "books", "yellow"]);
+  put(g, FK("sideTable"), -8.5, 0, -10.6, 0, F); put(g, FK("lampRoundTable"), -8.5, 2.2, -10.6, 0, F);
+  put(g, FK("plantSmall1"), 9.5, 0, -10.8, 0, F); put(g, FK("radio"), 1.5, 0, -11, 0, F);
   g.userData.establish = { pos: [10, 20, 34], look: [0, 4, -8] };
   return g;
 }
