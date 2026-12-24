@@ -365,7 +365,9 @@ def _no_lonely_runs(src: list[dict]) -> list[dict]:
         solo = len(chars) == 1 and b["setup"].endswith(("_solo", "_closeup"))
         run = run + 1 if (solo and chars[0] == who) else (1 if solo else 0)   # shot / reverse shot is not lonely
         who = chars[0] if solo else None
-        limit = 2 if i >= half else 3
+        # 12-24 fresh test (3/10): "most frames are one character standing still in the centre". Any second solo
+        # beat in a row now gets company, and in the back half every solo beat except a close-up does
+        limit = 1 if (i >= half and not b["setup"].endswith("_closeup")) else 2
         if run >= limit and chars and chars[0] != "barry":
             two = place + "_two"
             mate = next((c for j, c in reversed(recent) if c != chars[0] and i - j <= 4), None)
@@ -379,6 +381,8 @@ def _no_lonely_runs(src: list[dict]) -> list[dict]:
             else:
                 b["_wide"] = True
             run = 0
+        if len(b.get("chars") or []) == 1 and not b.get("_wide"):
+            b["_third"] = True          # a lone character stands on a third of the frame, not dead centre
         recent += [(i, c) for c in chars if c != "barry" and not c.startswith("townie")]
         out.append(b)
     return out
@@ -416,6 +420,9 @@ def to_beats(ep) -> list[dict]:
         if b.get("_wide"):     # a wider, off-centre frame so a solo run doesn't repeat the same centred shot
             side = 1 if i % 2 else -1
             cam = (max(cam[0], 9.4), min(cam[1], 0.84), cam[2] + 1.4 * side)
+        elif b.get("_third") and len(cast) == 1:
+            side = 1 if i % 2 else -1
+            cam = (cam[0], cam[1], cam[2] + cam[0] * 0.16 * side)
         beat = dict(say=b["say"].strip(), scene=su["scene"], cam=cam, cast=cast,
                     night=bool(b["night"] or re.search(r"\b(tonight|night|midnight)\b", b["say"] + " " + (b.get("sign") or ""), re.I)),
                     twist=bool(b.get("twist")), fx=b.get("fx", ""))
