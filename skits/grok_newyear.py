@@ -23,20 +23,21 @@ TITLE = "Barry, don't touch that string! NEW YEAR GIVEAWAY 🎆 #roblox #shorts"
 # clip, who, words, from, to, zoom, x, y, caption height, extra hold, what is drawn on top
 LINES = [
     (1, "kevin", "Barry, what's this string?", .1, 2.2, 1.0, .5, .45, 320, 0, ""),
-    (1, "barry", "Kevin. Do not light that!", 2.0, 3.6, 1.7, .46, .37, 420, 0, ""),
-    (1, "kevin", "Too late!", 3.4, 4.7, 1.0, .5, .45, 1290, .5, "launch"),
+    (1, "barry", "Kevin. Do not light that!", 2.0, 3.4, 1.9, .47, .29, 420, 0, ""),
+    (1, "kevin", "Too late!", 3.4, 4.6, 1.12, .58, .44, 1290, .5, "launch"),
     (2, "barry", "Well, while I'm up here.", .2, 1.6, 1.0, .5, .45, 1290, .0, ""),
     (2, "barry", "New Year giveaway!", 1.6, 3.4, 1.38, .5, .59, 0, .5, "title"),
     (5, "barry", "Comment on three different Shorts of mine.", .0, .9, 1.0, .5, .45, 640, .1, "step0"),
-    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.25, .45, .55, 1290, .25, "prize"),
+    (6, "barry", "You could win a Roblox gift card.", .3, 2.9, 1.38, .46, .49, 1290, .25, "prize"),
     (5, "mia", "Do likes count?", .95, 1.7, 1.62, .8, .6, 480, .1, ""),
-    (2, "barry", "No. But my favorite comments get bonus chances.", .6, 3.4, 1.95, .5, .54, 1290, .1, ""),
+    (2, "barry", "No.", .6, 1.4, 1.95, .5, .54, 1290, .15, ""),
+    (5, "barry", "But my favorite comments get bonus chances.", .0, 1.6, 1.75, .24, .6, 480, .1, ""),
     (5, "kevin", "When does it end?", .1, .9, 1.0, .5, .45, 860, .2, "step2"),
     (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
-    (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.0, .5, .45, 1290, .1, ""),
+    (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.3, .5, .46, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (5, "mia", "Happy New Year!", 2.2, 3.4, 1.0, .5, .5, 480, .15, "crash"),
-    (5, "barry", "I said ladder.", 3.4, 5.9, 1.45, .5, .66, 480, 1.0, ""),
+    (5, "mia", "Happy New Year!", 2.25, 3.4, 1.12, .5, .55, 480, .15, "crash"),
+    (5, "barry", "I said ladder.", 3.4, 5.9, 1.0, .5, .45, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
         ("FREE, AGES 13+", "full rules in the description")]
@@ -97,7 +98,7 @@ def build(clips: str, out: str) -> list[dict]:
             flash = max(0.0, 1 - t / .12) if extra == "crash" else 0.0
             im = v.shot(fr[n], at, z * (1 + .03 * t / dur), x, y)
             if n == 5 and at > 2.6:
-                im = tan_arms(im, z > 1.2)
+                im = tan_arms(im, False)
             if flash:
                 im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), .8 * flash)
             if extra == "title":
@@ -109,7 +110,7 @@ def build(clips: str, out: str) -> list[dict]:
                 v.paste(im, prize, 300, 960, v.back((t - .3) / .2) * (.76 + .02 * np.sin(t * 6)))
             for p, q, pic in caps if cy else ():
                 if p <= t < q:
-                    v.paste(im, pic, W / 2, cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
+                    v.paste(im, pic, W / 2 - (170 if extra == "launch" else 0), cy, (.86 if cy > 1200 else 1) + .12 * max(0, 1 - (t - p) / .1))
             enc.stdin.write(im.convert("RGB").tobytes())
             count += 1
     enc.stdin.close()
@@ -135,7 +136,7 @@ def build(clips: str, out: str) -> list[dict]:
 
 
 CONTEXT = ("New Year giveaway announcement as a comedy sketch in the look of a real Roblox game: classic blocky avatars with flat printed faces "
-           "that never move, also when they speak. Green captions are Barry (green bowler, brown moustache, green apron), yellow is Kevin (pink "
+           "that do not talk along; Barry's switches to a panicked one when he falls, on purpose. Green captions are Barry (green bowler, brown moustache, green apron), yellow is Kevin (pink "
            "lampshade hat), pink is Mia (purple hair). Kevin launches Barry on a giant firework, Barry explains the giveaway hanging from a "
            "cloud while the others shout up from the street, then he falls head first into the deep snow on the street (it is snowing). The big title says the line itself, so that line has no caption on purpose. A line may play over the person "
            "being spoken to. Check that the entry steps are easy to read.")
