@@ -49,14 +49,14 @@ VOICES = {      # one voice per person, so a line of dialogue needs no "he said"
 MIN_SPEED, MAX_SPEED = 0.55, 2.1
 LEAD_IN = set("a an the my his her our their this that on in of to at with and so but or for from is was into than one".split())
 MAX_CUTS = 3                  # free re-edits in one run before a person or a Grok session looks
-BASE_PICTURE = "f119a5a3-a2b9-4e17-91f3-fdd6aef9119a"   # Barry as a classic Roblox avatar in his street: every new picture is an edit of it
+BASE_PICTURE = "593fa6ab-9db7-4d06-901e-e7917cd93e4f"   # Barry with the talking face Mochi picked, in his street: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
 
 STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avatars, smooth head with a flat printed 2D "
          "face, box torso, every arm and leg one single straight solid block with a flat end. Same town and same shop, crisp "
          "sun shadows, realistic clouds. Vertical 9:16. No text, letters, signs or logos.")
-QUIET = ("Avatar limbs stay straight solid blocks. Nobody talks and faces stay flat printed. No music, no text. The camera "
+QUIET = ("Avatar limbs stay straight solid blocks. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The camera "
          "holds still. The whole action is finished by second four.")
 
 SYSTEM = """You write "In this town..." comedy story Shorts for Spawn Point. They look like a real Roblox game: classic
@@ -101,10 +101,14 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
   colours every time.
 - Vary place, size and angle from shot to shot: street, inside the shop behind the counter, town square with a fountain and
   a crowd, a low camera looking up at a giant, road level beside someone's feet, inside something dark.
-- The cast always looks the same. Barry: green bowler hat with a yellow band, big brown handlebar moustache, white shirt,
-  green apron, green trousers. Kevin: bright yellow head and arms, plain blue torso, green legs, simple printed smile. Mia:
+- The cast always looks the same. Barry: green bowler hat with a yellow band, big brown handlebar moustache, tall
+  oval eyes, a big open mouth under the moustache, white shirt with full white sleeves, green apron with a small plain
+  yellow badge, navy blue trousers. Kevin: bright yellow head and arms, plain blue torso, green legs, simple printed smile. Mia:
   long purple hair, pink jacket, blue trousers. A rival gets one strong silhouette and colour of his own. When Barry is
   not in the shot, say "The shopkeeper is gone" and say who stands there instead.
+- Barry's printed face shows what he feels, and it is different from shot to shot. Name it in every `picture` he is in: big open
+  grin, shouting with a wide mouth, gritted teeth in panic, jaw dropped, smug half smile. A clip may switch it once, at the
+  moment something goes wrong. His mouth never moves with the words.
 - Every face stays visible in every shot: hats sit above the eyes, and nobody is hidden by a prop unless that is the joke.
 - A giant's whole head, hat included, sits between a quarter and a third of the way down, with empty sky above it. The app's
   buttons cover the top of the screen.
@@ -311,9 +315,9 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
         f"Picture asked for: {shot['picture']}\nAction asked for: {shot['clip']}\nThe viewer must see: {shot['must_show']}\n"
         "Decide if it can go in a polished Short. It must be made again if: what the viewer must see is missing or "
         "unreadable; the wrong person is shown, or Barry (green bowler with yellow band, brown handlebar moustache, "
-        "green apron) looks different or appears where he shouldn't; it doesn't look like a classic blocky Roblox avatar (box "
+        "tall oval eyes, white sleeves, green apron, navy trousers) looks different or appears where he shouldn't; it doesn't look like a classic blocky Roblox avatar (box "
         "torso, solid block limbs, flat printed face); a body or object is broken, doubled, merged or melting; there is readable "
-        "or garbled text. Faces are printed and never move when someone speaks: that is right. Legs that bend a little are fine. Do "
+        "or garbled text. Faces are printed and never move when someone speaks: that is right, and Barry's expression may differ from shot to shot. Legs that bend a little are fine. Do "
         "not reject for small imperfections nobody would notice at full speed, and first see whether shorter stretches avoid the "
         f"problem. Then plan the edit: exactly {len(shot['lines'])} cuts, one per line, in order. If it must be redone, write a "
         "simpler and more exact prompt than the one that failed.")})
@@ -543,7 +547,8 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
     from autoclip.visual_qa import review
     ctx = ("'In this town...' comedy story in the look of a real Roblox game: classic blocky avatars with solid block limbs and flat "
            "printed faces that never move, also when they speak. The caption colour shows who speaks: white is the narrator, "
-           "who is Barry himself (green bowler with a yellow band, brown handlebar moustache, green apron), green is Barry "
+           "who is Barry himself (green bowler with a yellow band, brown handlebar moustache, green apron; his printed expression changes "
+           "from shot to shot on purpose), green is Barry "
            "speaking, yellow is Kevin (yellow head, blue torso), pink is Mia (purple hair, pink jacket), red is the rival, light "
            "blue is someone else in town. A line may play over the person being spoken to or about. Size changes are the story.")
     runs = []

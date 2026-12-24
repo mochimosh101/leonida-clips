@@ -4,7 +4,9 @@ Goal: 4-6 finished stories a week from Grok's weekly limit (Mochi, 2026-12-23). 
 week, one with 6 redos about 15%. (12 shots in the Roblox look took about 12% on 2026-12-24, no redos needed.) Never buy credits, top-ups or a bigger plan.
 
 The look is a real Roblox game (Mochi, 2026-12-24): classic blocky avatars, one solid block per limb, flat printed faces.
-Reject any picture where people look like smooth toys. Every shot carries one to three spoken lines, each with its own voice.
+Barry has the "talking face" Mochi picked on 2026-12-24 (base picture `593fa6ab-9db7-4d06-901e-e7917cd93e4f`): tall oval eyes, a
+big open mouth, white sleeves, green apron with a small yellow badge, navy trousers. His expression changes from shot to shot.
+Reject any picture with bare tan arms or green trousers on him, or where people look like smooth toys. Every shot carries one to three spoken lines, each with its own voice.
 
 `barry-grok.yml` writes the story, checks each clip, cuts, reviews and posts. A session only makes what
 `state/grok-jobs.json` on `main` lists. The rest happens by itself.
@@ -62,6 +64,9 @@ const c=document.createElement('canvas'); c.width=1200; c.height=356; c.style.cs
 for(let i=0;i<6;i++){v.currentTime=.2+i*1.05; await new Promise(k=>v.onseeked=k); c.getContext('2d').drawImage(v,i*200,0,200,356)}
 document.body.appendChild(c)
 ```
+
+When someone grows, Grok likes to add shoes, pockets or gloves. Say "simply gets bigger, like a picture being enlarged, nothing is
+added", and name what stays bare or plain. A small white heap on a dry road doesn't read as snow: cover the whole street.
 
 What the reviewer cares about most: Barry's head away from the edges, the drop itself on screen while the line says it, and
 the same shop design and street from shot to shot. Things that grow need "its bottom edge stays flat on the road the whole
