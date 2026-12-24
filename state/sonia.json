@@ -1,47 +1,6 @@
 {
   "queue": [
     {
-      "series": "Cotidiano",
-      "premise": "¿Y si todos habláramos el mismo idioma?",
-      "on_screen_hook": "Un solo idioma para todos",
-      "hook": "¿Y si todo el mundo hablara igual?",
-      "hook_style": "H1",
-      "beats": [
-        {
-          "line": "Viajarías a cualquier país sin traductor",
-          "image_prompt": "Photo-real vertical image of a busy colorful street market in a foreign city seen from a distance, travelers walking, faces not visible",
-          "mood": "smirk"
-        },
-        {
-          "line": "Adiós a las clases de inglés para siempre",
-          "image_prompt": "Photo-real vertical image of an empty classroom with wooden desks and afternoon sunlight through windows, no people",
-          "mood": "mindblown"
-        },
-        {
-          "line": "Pero miles de palabras únicas desaparecerían",
-          "image_prompt": "Photo-real vertical image of old weathered paper pages blowing away in the wind over a misty landscape, melancholic mood",
-          "mood": "think"
-        }
-      ],
-      "fact": "Dato real: en el mundo se hablan más de 7.000 idiomas distintos.",
-      "fact_mood": "mindblown",
-      "ending": "¿Cuál elegirías tú? Comenta.",
-      "ending_style": "E1",
-      "title": "¿Y si existiera un solo idioma?",
-      "description": "Un solo idioma para todo el planeta suena genial, pero tiene un precio. Sonia te lo cuenta.",
-      "tags": [
-        "idiomas",
-        "lenguas",
-        "idioma universal",
-        "cotidiano",
-        "y si",
-        "comunicación",
-        "culturas",
-        "curiosidades"
-      ],
-      "outfit": "denim"
-    },
-    {
       "series": "Espacio",
       "premise": "¿Y si saltaras con todas tus fuerzas en Marte?",
       "on_screen_hook": "Salto en Marte",
@@ -118,7 +77,8 @@
     "¿Y si la Tierra no estuviera inclinada?",
     "¿Y si los romanos hubieran tenido electricidad?",
     "¿Y si nunca se hubieran inventado los aviones?",
-    "¿Y si tuviéramos el olfato de un perro?"
+    "¿Y si tuviéramos el olfato de un perro?",
+    "¿Y si todos habláramos el mismo idioma?"
   ],
   "posted": [
     {
@@ -863,6 +823,29 @@
       "format": "sonia-say",
       "photos": [],
       "posted_at": "2026-12-23T21:13:54Z"
+    },
+    {
+      "video_id": "263CAgGa6J4",
+      "episode": 34,
+      "title": "¿Y si existiera un solo idioma?",
+      "premise": "¿Y si todos habláramos el mismo idioma?",
+      "series": "Cotidiano",
+      "hook_style": "H1",
+      "ending_style": "E1",
+      "outfit": "denim",
+      "layout": "split",
+      "duration": 19.4,
+      "moods": [
+        "hook",
+        "scene",
+        "scene",
+        "scene",
+        "fact",
+        "end"
+      ],
+      "format": "sonia-say",
+      "photos": [],
+      "posted_at": "2026-12-24T07:30:45Z"
     }
   ],
   "skipped": [
