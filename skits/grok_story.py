@@ -34,6 +34,7 @@ JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
 W, H, FPS, ZOOM = 1080, 1920, 30, 1.55
 CAP_Y = {"top": 430, "low": 1180}      # both clear of YouTube's own buttons and title
 MAX_SPEED = 2.1
+LEAD_IN = set("a an the my his her our their this that on in of to at with and so but or for from is was into than one".split())
 MAX_CUTS = 3                  # free re-edits in one run before a person or a Grok session looks
 BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on grok.com: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
@@ -290,6 +291,9 @@ def chunks(say: str, words: list, dur: float) -> list[tuple[float, float, str]]:
             cur = []
     if cur:
         groups.append(cur)
+    for g, nxt in zip(groups, groups[1:]):     # "NOW HAS A" reads badly alone: small words lead the next caption
+        while len(g) > 1 and toks[g[-1]].lower() in LEAD_IN:
+            nxt.insert(0, g.pop())
     out = []
     for g, nxt in zip(groups, groups[1:] + [None]):
         out.append((starts[g[0]] if out else 0.0, starts[nxt[0]] if nxt else dur, " ".join(toks[j] for j in g).upper()))
