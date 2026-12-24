@@ -39,7 +39,7 @@ jobs:
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           mkdir -p ~/.fonts
           curl -sfL -o ~/.fonts/Montserrat-ExtraBold.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-ExtraBold.ttf"
-          pip install -q "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" pillow "google-api-python-client>=2.100" "google-auth>=2.23"
+          pip install -q "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" pillow numpy "google-api-python-client>=2.100" "google-auth>=2.23"
       - name: Move the story on
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
