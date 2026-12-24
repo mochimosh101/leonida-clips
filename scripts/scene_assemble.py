@@ -45,10 +45,13 @@ def frames(branch, folder, out):
 
 
 def crop(im):
+    """9:16 from the top 93.5% of the capture: VM 141's Windows is unactivated and its "Activate Windows" mark sits in the
+    bottom-right corner (take 2 stills), so the bottom strip is always cut."""
     w, h = im.size
-    cw = min(w, round(h * 9 / 16))
+    ch = round(h * 0.935)
+    cw = min(w, round(ch * 9 / 16))
     x0 = (w - cw) // 2
-    return im.crop((x0, 0, x0 + cw, h)).resize((W, H), Image.LANCZOS)
+    return im.crop((x0, 0, x0 + cw, ch)).resize((W, H), Image.LANCZOS)
 
 
 def voices(tmp, total):
