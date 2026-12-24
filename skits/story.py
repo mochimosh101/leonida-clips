@@ -920,7 +920,7 @@ def overlay(frame, t, beats, draw):
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)
         f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))
-        d.text((draw.SAFE_CX, SOE_CAP_Y if CAP_STYLE == "soe" else CAP_Y), STORY.get("next", "PART 2?"), font=f, anchor="mm",   # soe: above the heads, not over a torso
+        d.text((draw.SAFE_CX, SOE_CAP_Y if CAP_STYLE == "soe" else _cap_y(t, s, beats)), STORY.get("next", "PART 2?"), font=f, anchor="mm",   # soe: above the heads, not over a torso
                fill=(255, 214, 60, int(255 * a)), stroke_width=12, stroke_fill=(16, 14, 22, int(255 * a)))
     for b in beats[1:]:                                        # quick dip on every cut into night
         if CAP_STYLE != "soe" and b.get("night") and not _beat_at(beats, b["t"][0] - 0.01).get("night") and 0 <= t - b["t"][0] < 0.5:

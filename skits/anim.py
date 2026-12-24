@@ -236,7 +236,10 @@ def joints(t: float, seed: int, *, word_idx: int | None = None, word_age: float 
         elif a == "cry":
             p.update(arm_l=92, arm_r=92, elbow_l=130, elbow_r=130, out_l=-24, out_r=-24, nod=20, lean=9,
                      head_tilt=math.sin(t * 9) * 3, bob=math.sin(t * 18) * 0.02)
-        elif a == "scared":
+        elif a == "throw":                 # wind up over the shoulder, then the arm snaps forward and stays out
+            k = _ease(min(1.0, max(0.0, (u - 0.25) / 0.15)))
+            p.update(arm_r=150 - 70 * k, elbow_r=60 - 56 * k, out_r=14, lean=-5 + 11 * k, head_yaw=-8 * k)
+        elif a in ("scared", "hide"):      # hide: the crouch squashed hands into knees (sample 4); cower instead
             p.update(arm_l=70, arm_r=70, elbow_l=104, elbow_r=104, out_l=24, out_r=24, knee_l=16, knee_r=16, lean=-6,
                      sway=math.sin(t * 40) * 1.5)
         elif a == "look_phone":
@@ -301,14 +304,16 @@ CLIP_LEN = {
 # action -> clip (speed); "jump" is a three-part sequence handled in clip_for
 ACTION_CLIPS = {
     "walk_in": ("Sprint_Loop", 1.0), "walk_out": ("Sprint_Loop", 1.0), "run": ("Jog_Fwd_Loop", 1.0),
-    "sneak": ("Crouch_Fwd_Loop", 1.0), "dance": ("Dance_Loop", 1.0), "fall": ("Death01", 1.3),
+    "sneak": ("Walk_Loop", 0.6),   # 12-24 sample 4: the crouch walk folded the body; a slow careful walk
+    "dance": ("Dance_Loop", 1.0), "fall": ("Death01", 1.3),
     "spin": ("Idle_Loop", 1.0),   # 12-24 stills: the mocap roll was a pile of limbs; a spin is now the idle turning on the spot "think": ("Idle_FoldArms_Loop", 1.0), "nod": ("Yes", 1.0), "shake": ("Idle_No_Loop", 1.0),
-    "look_phone": ("Idle_TalkingPhone_Loop", 1.0), "show": ("Interact", 1.0),
+    "look_phone": ("Idle_TalkingPhone_Loop", 1.0),   # show: jointed (the mocap reach put the prop through Barry's head, sample 4)
+   
     # new actions the writers can use now that they look right
     "punch": ("Punch_Cross", 1.0), "hit": ("Hit_Chest", 0.6), "knockback": ("Hit_Knockback", 0.8),
     # 12-24 stills: sitting on nothing read as a squat in mid-air, the slide and climb as a dive into the floor; old
     # episodes that still use them get a crouch, a run and a jump instead (writers no longer offer them)
-    "sit": ("Crouch_Idle_Loop", 1.0), "throw": ("OverhandThrow", 1.0),
+    "sit": ("Idle_Loop", 1.0),   # throw is jointed now: the mocap throw folded into a headstand (sample 4)
     "slide": ("Jog_Fwd_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
     "push": ("Push_Loop", 1.0), "eat": ("Consume", 1.0), "zombie": ("Zombie_Walk_Fwd_Loop", 1.0),
     "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Melee_Hook", 0.8),
@@ -316,7 +321,7 @@ ACTION_CLIPS = {
     "open": ("Chest_Open", 1.0), "carry": ("Walk_Carry_Loop", 1.0),
     "plant": ("Farm_PlantSeed", 1.0),
     "ouch": ("Hit_Head", 0.6), "fix": ("Fixing_Kneeling", 1.0), "get_up": ("LayToIdle", 1.0),
-    "hide": ("Crouch_Idle_Loop", 1.0), "block": ("Sword_Block", 1.0), "strut": ("Walk_Formal_Loop", 1.0),
+    "block": ("Sword_Block", 1.0), "strut": ("Walk_Formal_Loop", 1.0),
 }
 # first-reaction clips for a new expression (the face shows the emotion; the body sells it)
 EXPR_CLIPS = {"shocked": ("Hit_Chest", 0.5), "smug": ("Idle_FoldArms_Loop", 1.0), "angry": ("Idle_No_Loop", 1.0)}
