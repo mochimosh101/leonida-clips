@@ -184,8 +184,9 @@ giveaway_newyear:
     file: assets/giveaway/newyear-card.mp4   # finished card; Shorts post without a card until this file exists
   card:                            # how that file is made (autoclip/giveaway_card.py, giveaway-card.yml): Grok clips + wording
     clips: [assets/giveaway/newyear-gift.mp4, assets/giveaway/newyear-stage.mp4]
-    line: "New Year giveaway! Comment on three Shorts to win a fifteen dollar Roblox gift card! My favorites get bonus chances!"
-    rate: "+22%"
+    line: "New Year giveaway! Comment on three Shorts to win a Roblox gift card! My favorites get bonus chances!"
+    rate: "+28%"
+    hold: 0.6
     cut_at: "Comment"              # second clip starts on this word
     title: [["NEW YEAR", 120], ["GIVEAWAY!", 112]]
     lines:                         # text, size, colour, height on screen, spoken word that brings it in
