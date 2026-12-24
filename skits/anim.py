@@ -341,6 +341,25 @@ def _then_idle(name, ct, idle, t):
     return dict(clip=name, clip_t=round(n - 1e-3, 3), clip2=idle, clip2_t=round(t, 3), mix=round(k, 3))
 
 
+# Moves that go somewhere (Mochi 12-24: "they're just running standing or skating standing"): the run, sneak, strut,
+# zombie walk and carry used to loop on the spot. Now each travels for a set time at a speed that matches its steps
+# (story.py moves the body), then stops, turns back to the front and settles into idle.
+#   action: (units per second, seconds of travel, clip, clip speed)
+TRAVEL = {"run": (3.4, 0.9, "Jog_Fwd_Loop", 0.85), "sneak": (1.2, 1.6, "Walk_Loop", 0.6),
+          "strut": (1.7, 1.4, "Walk_Formal_Loop", 1.0), "zombie": (1.2, 1.6, "Zombie_Walk_Fwd_Loop", 0.9),
+          "carry": (1.6, 1.4, "Walk_Carry_Loop", 1.0)}
+
+
+def travel_dx(action: str, action_t: float) -> float:
+    """How far (stage units, before direction) a travelling move has carried the body by action_t."""
+    if action not in TRAVEL or action_t < 0:
+        return 0.0
+    v, dur = TRAVEL[action][:2]
+    u = min(action_t, dur)
+    ease = max(0.0, u - (dur - 0.2))           # the last 0.2 s slows to a stop instead of freezing mid-stride
+    return v * (u - ease * ease / 0.4)
+
+
 def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, talking: bool = False,
              expr: str = "neutral", expr_t: float = 9.0, hold: str = "") -> dict | None:
     """Clip state for one character this frame, or None to keep the jointed poses (holding a prop, or an action
@@ -362,6 +381,12 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
             return _clip("Idle_Loop", 0.0)   # death fell toward the lens and read as a pile of limbs, 12-24 dry run)
         if action == "sleep":            # lies down and stays down, eyes shut (12-24 sample: "SNORING" over a crumpled sit)
             return _clip("Idle_Loop", 0.0)   # straight relaxed limbs; scene.js lays the whole body down (ch.lie)
+        if action in TRAVEL:
+            _, dur, name, speed = TRAVEL[action]
+            if action_t < dur:
+                return _clip(name, action_t * speed)
+            k = min(1.0, (action_t - dur) / FADE)
+            return dict(clip=name, clip_t=round(dur * speed, 3), clip2=idle, clip2_t=round(tt, 3), mix=round(k, 3))
         if action in ACTION_CLIPS:
             name, speed = ACTION_CLIPS[action]
             return _then_idle(name, action_t * speed, idle, tt)
@@ -374,7 +399,7 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
     return _clip(idle, tt)
 
 
-def clip_turn(action: str, action_t: float, base: float) -> float:
+def clip_turn(action: str, action_t: float, base: float, direction: float = 0.0) -> float:
     """Face the way a clip moves: entrances run in from the right (toward -x), exits run off to the right."""
     if action == "spin" and 0 <= action_t < 0.6:   # two quick turns on the spot, then face front again
         return base + 720.0 * (action_t / 0.6) ** 0.8
@@ -382,6 +407,11 @@ def clip_turn(action: str, action_t: float, base: float) -> float:
         return -90.0
     if action == "walk_out" and action_t >= 0:
         return 90.0
-    if action in ("run", "sneak", "zombie", "carry", "strut") and action_t >= 0:
-        return 65.0 if base >= 0 else -65.0
+    if action in TRAVEL and action_t >= 0:
+        dur = TRAVEL[action][1]
+        side = 80.0 if (direction or base or 1.0) > 0 else -80.0
+        if action_t < dur:
+            return side
+        k = min(1.0, (action_t - dur) / 0.35)     # turn back to face the camera once there
+        return side + (base - side) * k * k * (3 - 2 * k)
     return base

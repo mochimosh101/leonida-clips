@@ -388,12 +388,19 @@ def states(beats, total):
                     jp[k] = prev[k] + (jp[k] - prev[k]) * 0.32
             sm[key] = jp
             p["head_tilt"] = jp["head_tilt"]
+            tx, tdir = 0.0, 0.0
+            if action in anim.TRAVEL:     # travelling moves really go somewhere: the way the character faces, else
+                b0 = _turn(c, u)           # toward the middle of the frame
+                tdir = (1.0 if b0 > 0 else -1.0) if abs(b0) > 5 else (1.0 if c["x"] <= cx else -1.0)
+                tx = anim.travel_dx(action, at) * tdir
+                lim = fw * 0.36                    # but stop inside the frame
+                tx = max(cx - lim - c["x"], min(cx + lim - c["x"], tx)) if abs(c["x"] - cx) < lim else 0.0
             cl = anim.clip_for(t, sum(map(ord, cid)) % 7, action=action, action_t=at, talking=s.get("voice") == cid,
                                expr=expr, expr_t=et, hold=hold) if AVATARS == "v2" else None
             if cl:
                 if action in ("fall", "spin", "dance", "jump"):
                     p["dy"], p["rot"], p["squash"] = (p["dy"] if action == "jump" else 0.0), 0.0, 1.0
-                cl["turn"] = anim.clip_turn(action, at, _turn(c, u))
+                cl["turn"] = anim.clip_turn(action, at, _turn(c, u), tdir if action in anim.TRAVEL else 0.0)
             size = c.get("size", 1.0)
             lie = 0.0
             if action == "sleep":   # tips over onto its side over 0.4 s and stays down
@@ -403,7 +410,7 @@ def states(beats, total):
             na = c.get("nod_at", 99)
             nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + jp["nod"]
             mouth = (1 if int(t * 9) % 2 else 2) if (talking and cid == s.get("voice")) else 0
-            chars.append(dict(id=cid, x_st=round(c["x"] + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
+            chars.append(dict(id=cid, x_st=round(c["x"] + tx + p["dx"] / 90.0, 3), z=c.get("z", 0.0), size=size,
                               dy_px=round(p["dy"] * pxu / 90.0 * size, 1), rot=round(p["rot"], 1),
                               squash=round(p["squash"], 3), head_dy=round(p["head_dy"], 1), expr=expr, mouth=mouth,
                               blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
