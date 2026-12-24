@@ -361,6 +361,8 @@ def states(beats, total):
             if action and at < 0:
                 action = ""
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
+            if action in ("fall", "knockback", "hit", "ouch") and at >= 0.5:
+                expr = "dazed"      # after the hit: a baffled face, not a hurt one (12-24 viewer research)
             p = anim.pose(t, hash(cid) % 7, False, 0.0, 0, action, at, expr)
             # jointed acting (Mochi 2026-12-09: "needs better rigging and animation"): gestures on each spoken word,
             # listeners turn to the speaker, emotion poses, props held at the chest, real walks and jumps
