@@ -444,13 +444,6 @@ def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
     return [f for f in (r.parsed_output.fixes if r.parsed_output else []) if 1 <= f.shot <= len(cur["shots"])][:4]
 
 
-def drop(state: dict, why: str) -> None:
-    cur = state["current"]
-    print(f"::warning title=Grok story dropped::{cur['title']}: {why[:500]}")
-    state["rejected"].append({"id": cur["id"], "title": cur["title"], "why": why[:1500], "shots": cur["shots"]})
-    state["current"] = None
-
-
 def advance(cfg: dict, state: dict, clips: str) -> None:
     """Move the current story on until it needs Grok, or is ready to post."""
     if not state["current"]:
