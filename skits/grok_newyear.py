@@ -36,7 +36,7 @@ LINES = [
     (5, "barry", "January first!", .9, 1.7, 1.0, .5, .45, 860, .5, "step2"),
     (6, "barry", "Somebody fetch a ladder!", 3.4, 5.4, 1.3, .5, .46, 1290, .1, ""),
     (4, "barry", "Too late, Kevin!", .4, 4.2, 1.0, .5, .45, 330, .3, "fall"),
-    (5, "mia", "Happy New Year!", 2.1, 3.6, 1.0, .5, .45, 480, .15, "crash"),
+    (5, "mia", "Happy New Year!", 2.25, 3.6, 1.0, .5, .45, 480, .15, "crash"),
     (5, "barry", "I said ladder.", 3.4, 5.9, 1.0, .5, .45, 480, 1.0, ""),
 ]
 ROWS = [("COMMENT on 3 different Shorts", "from now until January 1"), ("WIN a $15 Roblox gift card", "random draw on January 2"),
