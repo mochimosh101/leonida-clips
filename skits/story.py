@@ -381,7 +381,7 @@ def states(beats, total):
             lie = 0.0
             if action == "sleep":   # tips over onto its side over 0.4 s and stays down
                 lie = 88.0 * min(1.0, max(0.0, at) / 0.4)
-            elif action == "fall":  # topples after the knock-back and stays down
+            elif action in ("fall", "knockback"):  # topples and stays down
                 lie = 88.0 * min(1.0, max(0.0, at) / 0.3) ** 2
             na = c.get("nod_at", 99)
             nod = (c.get("nod", 0) * math.sin((u - na) * 5.0) if 0 <= u - na < 0.63 else 0) + jp["nod"]
@@ -591,6 +591,47 @@ def _chunks(words, n=2):
 # frame over the sky, never over faces. "bold" keeps the one-big-word-mid-frame look of the three.js stories.
 CAP_STYLE = os.environ.get("STORY_CAP_STYLE", "bold")
 SOE_CAP_Y, SOE_CAP_PX = 470, 78
+ANCHORS: list = []   # per frame: {char id: {x, top, feet}} in output pixels, from the 3D render
+_CAPY: dict = {}
+
+
+def _cap_y(t, s, beats):
+    """Where this shot's caption goes: the usual line (CAP_Y) unless a body is behind it there, then just under the
+    highest head, else just under the lowest feet (12-24 dry runs: "captions frequently cover character bodies").
+    One choice per shot, so the words don't jump around inside a shot."""
+    bi = beats.index(s)
+    sh = _shot(s, t - s["t"][0], bi)
+    key = (bi, round(sh["cx"], 2), round(sh["fw"], 2), sh.get("focus"), sh.get("yaw"), sh.get("lift"))
+    if key in _CAPY:
+        return _CAPY[key]
+    i = int(round(t * FPS))
+    y = CAP_Y
+    if 0 <= i < len(ANCHORS) and ANCHORS[i]:
+        from skits.draw import SAFE_CX
+        boxes = []
+        for a in ANCHORS[i].values():   # head top to feet; works for someone lying down too (fx = feet x)
+            fx = a.get("fx", a["x"])
+            L = math.hypot(a["feet"] - a["top"], fx - a["x"])
+            if L > 40:
+                pad = 0.3 * L
+                lying = abs(fx - a["x"]) > pad      # a standing body leans a few px; only a real tilt gets the extra room
+                boxes.append((min(a["x"], fx) - pad, min(a["top"], a["feet"]) - (pad if lying else 0),
+                              max(a["x"], fx) + pad, max(a["top"], a["feet"]) + (pad * 0.3 if lying else 0)))
+        def hits(yy):
+            return [b for b in boxes if b[0] < SAFE_CX + 240 and b[2] > SAFE_CX - 240 and b[1] < yy + 60 and b[3] > yy - 60]
+        if hits(CAP_Y):
+            below = max(b[3] for b in boxes) + 85
+            above = min(b[1] for b in boxes) - 85
+            # stay inside the safe area (draw.SAFE_Y0..SAFE_Y1): YouTube's buttons and title cover the rest, and the
+            # speaker label sits 104 px over the words
+            if above >= 380 and not hits(above):
+                y = above
+            elif below <= 1370 and not hits(below):
+                y = below
+    _CAPY[key] = y
+    return y
+
+
 CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the middle of the picture, not up top
 
 
@@ -785,12 +826,13 @@ def overlay(frame, t, beats, draw):
     if not (CAP_STYLE == "soe" and t < 2.8 and STORY.get("title")):   # the sign would sit on the hook title
         _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
     d = ImageDraw.Draw(frame)
+    cy = _cap_y(t, s, beats) if CAP_STYLE != "soe" else CAP_Y
     # hook title for the first seconds
     if t < 2.8 and STORY.get("title"):
         f = draw.font(84)
         a = min(1.0, t / 0.25) * min(1.0, (2.8 - t) / 0.3)
         # take 22: the title floated far above the first caption; sit it right on top of the caption block
-        y = CAP_Y - (200 if s.get("voice") in SPEAKER_COLORS else 112)
+        y = cy - (200 if s.get("voice") in SPEAKER_COLORS else 112)
         if CAP_STYLE == "soe":                               # fit the title to the safe width, up to 2 lines
             y = SOE_CAP_Y - 200
             f = draw.font(70)
@@ -857,17 +899,22 @@ def overlay(frame, t, beats, draw):
                 ff = f if pop <= 1.0 else draw.font(int(f.size * pop))
                 # take 16: a hoodie drawstring "crossed the caption": a soft drop shadow lifts the word off busy clothes
                 sh = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-                ImageDraw.Draw(sh).text((x + w / 2 + 5, CAP_Y + 8), word, font=ff, anchor="mm",
+                ImageDraw.Draw(sh).text((x + w / 2 + 5, cy + 8), word, font=ff, anchor="mm",
                                         fill=(0, 0, 0, 150), stroke_width=14, stroke_fill=(0, 0, 0, 150))
                 frame.alpha_composite(sh)
-                d.text((x + w / 2, CAP_Y), word, font=ff, anchor="mm",
+                d.text((x + w / 2, cy), word, font=ff, anchor="mm",
                        fill=col_talk if on else (255, 255, 255), stroke_width=12, stroke_fill=(10, 10, 16))
                 x += w + gap
             break
     focus = _shot(s, u, beats.index(s)).get("focus")      # a reaction shot shows someone else: no name label over
     if s.get("voice") in SPEAKER_COLORS and u < end_cut and focus in (None, s.get("voice")):   # them (reviewer 12-15)
         f = draw.font(60 if CAP_STYLE != "soe" else 46)       # take 20: 44 px names were hard to read on a phone
-        d.text((draw.SAFE_CX, (CAP_Y - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
+        lx = draw.SAFE_CX       # sample 3 (12-24): a centred name in a two-shot read as the other character's;
+        fi = int(round(t * FPS))  # with someone else on screen it sits over the speaker instead
+        an = ANCHORS[fi] if 0 <= fi < len(ANCHORS) and ANCHORS[fi] else {}
+        if len(an) > 1 and s["voice"] in an:
+            lx = max(draw.SAFE_X0 + 150, min(draw.SAFE_X1 - 150, an[s["voice"]]["x"]))
+        d.text((lx, (cy - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                fill=SPEAKER_COLORS[s["voice"]],
                stroke_width=8, stroke_fill=(10, 10, 16))
     if hook:                                                  # Part 2 hook gets its own moment
@@ -917,6 +964,16 @@ def render(out):
             os.environ.pop("SKIT_WORKDIR", None)
         else:
             subprocess.run(["node", os.path.join(ROOT, "skits", "render3d.mjs"), jl], check=True, timeout=max(3600, int(total * FPS * 3.2)))   # long stories (Mochi 2026-12-06) render longer
+        ANCHORS.clear(); _CAPY.clear()
+        try:
+            ap = os.path.join(work, "anchors.json")
+            if stage == "finish" or not os.path.exists(ap):
+                for f in sorted(glob.glob(scene + ".slice*.mp4.anchors.json")):
+                    ANCHORS.extend(json.load(open(f)))
+            else:
+                ANCHORS.extend(json.load(open(ap)))
+        except (OSError, ValueError) as e:
+            print("caption placement: no anchors", e)
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", scene, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
         silent = os.path.join(work, "v.mp4")

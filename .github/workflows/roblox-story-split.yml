@@ -80,7 +80,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: slice-${{ matrix.slice }}
-          path: /home/runner/storywork/scene.mp4.slice*.mp4
+          path: /home/runner/storywork/scene.mp4.slice*
           retention-days: 2
 
   finish:

@@ -302,12 +302,14 @@ CLIP_LEN = {
 ACTION_CLIPS = {
     "walk_in": ("Sprint_Loop", 1.0), "walk_out": ("Sprint_Loop", 1.0), "run": ("Jog_Fwd_Loop", 1.0),
     "sneak": ("Crouch_Fwd_Loop", 1.0), "dance": ("Dance_Loop", 1.0), "fall": ("Death01", 1.3),
-    "spin": ("Roll", 1.0), "think": ("Idle_FoldArms_Loop", 1.0), "nod": ("Yes", 1.0), "shake": ("Idle_No_Loop", 1.0),
+    "spin": ("Idle_Loop", 1.0),   # 12-24 stills: the mocap roll was a pile of limbs; a spin is now the idle turning on the spot "think": ("Idle_FoldArms_Loop", 1.0), "nod": ("Yes", 1.0), "shake": ("Idle_No_Loop", 1.0),
     "look_phone": ("Idle_TalkingPhone_Loop", 1.0), "show": ("Interact", 1.0),
     # new actions the writers can use now that they look right
     "punch": ("Punch_Cross", 1.0), "hit": ("Hit_Chest", 0.6), "knockback": ("Hit_Knockback", 0.8),
-    "sit": ("Sitting_Idle_Loop", 1.0), "climb": ("ClimbUp_1m", 0.7), "throw": ("OverhandThrow", 1.0),
-    "slide": ("Slide_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
+    # 12-24 stills: sitting on nothing read as a squat in mid-air, the slide and climb as a dive into the floor; old
+    # episodes that still use them get a crouch, a run and a jump instead (writers no longer offer them)
+    "sit": ("Crouch_Idle_Loop", 1.0), "throw": ("OverhandThrow", 1.0),
+    "slide": ("Jog_Fwd_Loop", 1.0), "sword": ("Sword_Regular_Combo", 1.0), "chop": ("TreeChopping_Loop", 1.0),
     "push": ("Push_Loop", 1.0), "eat": ("Consume", 1.0), "zombie": ("Zombie_Walk_Fwd_Loop", 1.0),
     "magic": ("Spell_Simple_Shoot", 0.7), "pickup": ("PickUp_Table", 1.0), "fight": ("Melee_Hook", 0.8),
     # more emotes (Mochi 2026-12-24: "better rigging and holding of items and emotes")
@@ -341,6 +343,10 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
     tt = t + seed * 0.37                    # each character's idle runs out of step with the others
     idle = "Idle_Talking_Loop" if talking else "Idle_Loop"
     if action and action_t >= 0:
+        if action == "climb":
+            action = "jump"
+        if action == "knockback":         # the mocap knock-back ended in a pile of limbs: topple like a fall
+            return _clip("Idle_Loop", 0.0)
         if action == "jump":
             a, b = CLIP_LEN["Jump_Start"] * 0.5, CLIP_LEN["Jump_Land"]
             ct = action_t * 1.6
@@ -365,6 +371,8 @@ def clip_for(t: float, seed: int, *, action: str = "", action_t: float = 0.0, ta
 
 def clip_turn(action: str, action_t: float, base: float) -> float:
     """Face the way a clip moves: entrances run in from the right (toward -x), exits run off to the right."""
+    if action == "spin" and 0 <= action_t < 0.6:   # two quick turns on the spot, then face front again
+        return base + 720.0 * (action_t / 0.6) ** 0.8
     if action == "walk_in" and 0 <= action_t < 0.75:
         return -90.0
     if action == "walk_out" and action_t >= 0:

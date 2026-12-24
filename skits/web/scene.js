@@ -984,7 +984,7 @@ window.renderFrame = function (st) {
     const top = new THREE.Vector3(0, t.headTopY, 0); t.head.localToWorld(top); top.project(camera);
     const feet = new THREE.Vector3(0, 0, 0); t.root.localToWorld(feet); feet.project(camera);
     const CW = window.__W || W, CH = window.__H || H;
-    anchors[ch.id] = { x: Math.round((top.x + 1) / 2 * CW), top: Math.round((1 - top.y) / 2 * CH), feet: Math.round((1 - feet.y) / 2 * CH) };
+    anchors[ch.id] = { x: Math.round((top.x + 1) / 2 * CW), top: Math.round((1 - top.y) / 2 * CH), feet: Math.round((1 - feet.y) / 2 * CH), fx: Math.round((feet.x + 1) / 2 * CW) };
   }
   // background extras strolling across the back of the set (st.extras = count, st.t = seconds)
   const nx = st.cam_pos ? 0 : (st.extras || 0), tt = st.t || 0;

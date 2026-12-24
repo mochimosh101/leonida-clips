@@ -29,7 +29,7 @@ FPS = anim.FPS
 CAST_IDS = list(draw.CAST)
 EXPRS = ["neutral", "happy", "angry", "sad", "shocked", "smug"]
 ACTIONS = ["", "jump", "fall", "shake", "dance", "wave", "facepalm", "spin", "walk_in", "walk_out", "punch", "fight",
-           "hit", "knockback", "throw", "sword", "magic", "push", "slide", "sit", "eat", "think", "nod", "look_phone",
+           "hit", "knockback", "throw", "sword", "magic", "push", "eat", "think", "nod", "look_phone",
            "show", "pickup", "open", "carry", "ouch", "fix", "hide", "block", "strut"]
 SCENES = ["shop", "obby", "spawn", "trade"]
 PROPS = ["phone", "egg", "clock", "sword", "book", "cup", "key", "coin", "letter", "gift", "flashlight", "trophy", "wand", "map", "ball", "pizza", "cake", "cake_slice", "photo", "burger", "balloon", "camera", "money", "jar", "flower", "cookie", "bag", "bottle", "bucket", "rock", "fish", "teddy", "potion"]
@@ -100,7 +100,7 @@ Comedy rules:
 - Keep facts consistent inside an episode (the same year, number or name every time it comes up).
 - Use actions to make it visual: jump, fall (falls into lava/off the map), shake, dance, wave, facepalm, spin,
   walk_in (a character enters on this line), walk_out (leaves after it), and real animated moves: punch, fight
-  (a hook), hit (gets hit), knockback (sent flying), throw, sword, magic (a spell), push, slide, sit, eat, think
+  (a hook), hit (gets hit), knockback (sent flying), throw, sword, magic (a spell), push, eat, think
   (folds arms), nod, look_phone, show, pickup. Max 3 characters on stage. Mochi
   (2026-12-14): skits felt like "not much going on", so give at least every other line a physical action, and make
   each heighten something the viewer SEES happen (a fall, a spin, a prop shoved at the camera), not only hears.
