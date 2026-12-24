@@ -165,6 +165,13 @@ function drawFace(g, c, f) {
         if (expr === "happy") g.arc(x, ey + 10, er * 0.9, Math.PI * 1.15, Math.PI * 1.85);
         else { g.moveTo(x - er, ey + 2); g.quadraticCurveTo(x, ey + 10, x + er, ey + 2); }
         g.stroke();
+      } else if (c.bean) {               // Barry (design 2): tall glossy black eyes, no whites
+        const h = er * (expr === "shocked" ? 1.45 : 1.25), w = er * 0.62;
+        g.fillStyle = INK; g.beginPath(); g.ellipse(x + look * 6, ey + 2, w, h, 0, 0, 7); g.fill();
+        g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x + look * 6 - w * 0.3, ey - h * 0.45, w * 0.32, h * 0.22, 0, 0, 7); g.fill();
+        if (expr === "smug") {
+          g.fillStyle = css(c.skin); g.fillRect(x - er - 3, ey - h - 4, er * 2 + 6, h * 0.95);
+        }
       } else {
         g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 6;
         g.beginPath(); g.ellipse(x, ey, er, er * 1.22, 0, 0, 7); g.fill(); g.stroke();
@@ -199,8 +206,8 @@ function drawFace(g, c, f) {
       for (const sx of [-1, 1]) { g.beginPath(); g.roundRect(cx + sx * ex - 28, ey - 24, 22, 46, 6); g.fill(); }
     }
   }
-  const my = cy + 52;
-  const mw = 60;
+  const my = cy + 52 + (c.bean ? 16 : 0);   // Barry: the mouth sits under the big moustache, where it shows
+  const mw = c.bean ? 46 : 60;
   g.strokeStyle = INK; g.lineWidth = 6;
   if (mouth > 0) {
     const h = 10 + 13 * mouth, w2 = mw * (0.72 + 0.12 * mouth);
@@ -229,7 +236,18 @@ function drawFace(g, c, f) {
   } else {
     g.lineWidth = 9; g.beginPath(); g.moveTo(cx - mw * 0.7, my + 6); g.quadraticCurveTo(cx, my + 12, cx + mw * 0.7, my + 6); g.stroke();
   }
-  if (c.moustache) {
+  if (c.moustache && c.bean) {           // Barry (design 2): a big curled handlebar moustache over the mouth
+    g.save(); g.translate(cx, my - 22); g.fillStyle = css(c.hair); g.strokeStyle = INK; g.lineWidth = 4;
+    for (const sx of [-1, 1]) {
+      g.beginPath(); g.moveTo(0, -12);
+      g.bezierCurveTo(sx * 30, -30, sx * 70, -22, sx * 88, 2);
+      g.bezierCurveTo(sx * 96, 14, sx * 104, -6, sx * 98, -16);        // curled tip
+      g.bezierCurveTo(sx * 112, 0, sx * 100, 30, sx * 78, 22);
+      g.bezierCurveTo(sx * 52, 12, sx * 24, 14, 0, 6);
+      g.closePath(); g.fill(); g.stroke();
+    }
+    g.restore();
+  } else if (c.moustache) {
     g.fillStyle = css(c.hair); g.strokeStyle = INK; g.lineWidth = 4;
     g.beginPath();
     g.moveTo(cx - 54, my - 12); g.quadraticCurveTo(cx - 28, my - 34, cx, my - 26);
