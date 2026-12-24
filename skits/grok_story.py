@@ -34,6 +34,7 @@ JOBS = os.path.join(ROOT, "state", "grok-jobs.json")
 W, H, FPS, ZOOM = 1080, 1920, 30, 1.55
 CAP_Y = {"top": 430, "low": 1180}      # both clear of YouTube's own buttons and title
 MAX_SPEED = 2.1
+MAX_CUTS = 3                  # free re-edits in one run before a person or a Grok session looks
 BASE_PICTURE = "37c45987-2862-4d78-aeca-2d7edb6d9242"   # Barry in his street on grok.com: every new picture is an edit of it
 MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
@@ -101,7 +102,8 @@ class ClipCheck(BaseModel):
                                                      "movement went wrong; picture: the first frame itself is wrong")
     better_picture: str = Field("", description="full replacement picture description, only when redo is picture")
     better_clip: str = Field("", description="full replacement clip description, when redo is clip or picture")
-    use_from: float = Field(0.2, description="second where the usable stretch starts")
+    use_from: float = Field(0.2, description="second where the usable stretch starts: as late as possible while the "
+                          "cause (the drop, the jump) is still seen, so the result lands while the line is being said")
     use_to: float = Field(6.0, description="second where the usable stretch ends, after the gag has landed")
     face_x: float = Field(0.5, description="centre of the main face in the first frame, 0 left to 1 right")
     face_y: float = Field(0.35, description="centre of the main face in the first frame, 0 top to 1 bottom")
@@ -111,13 +113,21 @@ class ClipCheck(BaseModel):
                                            "the usable stretch: top is 17-28% down the frame, low is 56-67% down")
 
 
+class Fix(BaseModel):
+    shot: int
+    how: Literal["edit", "clip", "picture"] = Field(description="edit: the clip holds what is needed but the cut shows the "
+                                                    "wrong part or crops it, free to change; clip or picture: it must be "
+                                                    "made again, which costs money")
+    use_from: float = Field(0.2, description="edit only: new start of the stretch, in seconds of the clip")
+    use_to: float = Field(6.0, description="edit only: new end of the stretch")
+    close_up: bool = Field(False, description="edit only: open on a tight crop of the face")
+    caption: Literal["top", "low"] = Field("top", description="edit only: where the captions sit")
+    better_picture: str = ""
+    better_clip: str = ""
+
+
 class Fixes(BaseModel):
-    class Fix(BaseModel):
-        shot: int
-        redo: Literal["clip", "picture"]
-        better_picture: str = ""
-        better_clip: str
-    fixes: list[Fix] = Field(description="only the shots that must be made again, worst first, three at most")
+    fixes: list[Fix] = Field(description="only the shots that caused the hold, worst first, four at most")
 
 
 def load_state() -> dict:
@@ -202,8 +212,8 @@ def duration(path: str) -> float:
     return float(r.stdout.strip() or 0)
 
 
-def _still(path: str, t: float) -> dict:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf", "scale=432:-2",
+def _still(path: str, t: float, width: int = 432) -> dict:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2",
                           "-f", "image2", "-c:v", "mjpeg", "-q:v", "3", "-"], capture_output=True, check=True).stdout
     return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(raw).decode()}}
 
@@ -286,6 +296,26 @@ def chunks(say: str, words: list, dur: float) -> list[tuple[float, float, str]]:
     return out
 
 
+def clauses(say: str, words: list, dur: float) -> list[tuple[float, float, str]]:
+    """The line cut at its commas and full stops, timed to the voice, so the reviewer compares a frame with the words
+    being said at that moment and not with something the line only says a second later. It widens each by 0.3 s."""
+    out, first = [], 0.0
+    parts = [p for p in re.split(r"(?<=[.,!?;:])\s+", say) if p]
+    timed = chunks(say, words, dur)
+    done = 0
+    for p in parts:
+        n = len(p.split())
+        seen = 0
+        for x, y, text in timed:
+            seen += len(text.split())
+            if seen == done + n:
+                out.append((first, y, p))
+                first = y
+                break
+        done += n
+    return out
+
+
 def caption(text: str, path: str) -> None:
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     font = ImageFont.truetype(os.path.expanduser("~/.fonts/Montserrat-ExtraBold.ttf"), 84)
@@ -310,7 +340,7 @@ def shot_timing(voice_end: float, check: dict, clip_len: float, last: bool) -> t
     """(start in the clip, stretch used, speed, seconds on screen). The gag always finishes before the cut."""
     a = max(0.0, min(check["use_from"], clip_len - 3.0))
     b = min(clip_len - 0.05, max(check["use_to"], a + 2.5))
-    dur = voice_end + (1.1 if last else 0.22)
+    dur = voice_end + (0.8 if last else 0.22)
     speed = min(MAX_SPEED, max(0.8, (b - a) / dur))
     if (b - a) / speed > dur + 0.05 and not last:       # still too long at top speed: keep the end, where the gag lands
         a = b - dur * speed
@@ -351,7 +381,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
             p = f"{work}/c{i}-{j}.png"
             caption(text, p)
             caps.append((p, t + x, t + y, CAP_Y[ck.get("caption", "top")]))
-        script.append(dict(t0=t + 0.3, t1=t + dur - 0.31, text=s["say"], who="Barry"))   # the reviewer widens each line by 0.3 s
+        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who="Barry") for x, y, text in clauses(s["say"], words, dur)]
         t += dur
     fc.append("".join(f"[v{i}]" for i in range(total)) + f"concat=n={total}[v]")
     fc.append("".join(f"[fx{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1[fx]")
@@ -381,7 +411,7 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
     runs = []
     for _ in range(3):
         _, r = review(path, kind="narrated toy-style 3D story Short with captions", context=ctx, script=script,
-                      frames=20, fatal=True)
+                      frames=28, fatal=True)
         m = re.search(r"score (\d+)/10", r)
         runs.append((int(m.group(1)) if m else 0, r))
     med = statistics.median(s for s, _ in runs)
@@ -390,17 +420,24 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
     return med, f"median {med}/10 over {[s for s, _ in runs]}\n" + "\n".join(r for _, r in runs)
 
 
-def fixes_for(cfg: dict, cur: dict, script: list[dict], report: str) -> list:
-    """Turn a failed review into the few shots worth making again."""
+def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
+    """Turn a failed review into fixes, looking at the clips: a better cut first, a new clip only if it must be."""
     import anthropic
-    lines = "\n".join(f"Shot {i} ({b['t0']:.1f}-{b['t1']:.1f} s): {s['say']}\n  picture: {s['picture']}\n  clip: {s['clip']}"
-                      for i, (s, b) in enumerate(zip(cur["shots"], script), 1))
+    content = []
+    for n, s in enumerate(cur["shots"], 1):
+        path = find_clip(clips, cur, n)
+        content.append({"type": "text", "text": f"SHOT {n}: \"{s['say']}\"\ncurrent cut: {json.dumps(s['check'])}\npicture: "
+                        f"{s['picture']}\nclip: {s['clip']}\nframes at 0.1, 1.5, 2.9, 4.3 and 5.7 s:"})
+        content += [_still(path, t, 240) for t in (0.1, 1.5, 2.9, 4.3, 5.7)]
+    content.append({"type": "text", "text": "Reviewers held this Short. Find the shots that caused it and fix each in the "
+                    "cheapest way that really solves it. If its clip already shows the action, change the cut (start later "
+                    "so the action lands while the line is said, no close-up, captions elsewhere). Ask for a new clip or "
+                    "picture only when the frames show the action is missing or wrong, with a full, simple, exact prompt. "
+                    "Leave out shots whose only complaints are matters of taste.\n\nREVIEWS\n" + report})
     r = anthropic.Anthropic().messages.parse(
         model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=6000, output_config={"effort": "medium"},
-        messages=[{"role": "user", "content": "Reviewers held this Short. Choose the shots whose picture or movement caused "
-                   "it and write simpler, more exact prompts for them. Ignore complaints about captions or editing.\n\n"
-                   f"{lines}\n\nREVIEWS\n{report}"}], output_format=Fixes)
-    return [f for f in (r.parsed_output.fixes if r.parsed_output else []) if 1 <= f.shot <= len(cur["shots"])][:3]
+        messages=[{"role": "user", "content": content}], output_format=Fixes)
+    return [f for f in (r.parsed_output.fixes if r.parsed_output else []) if 1 <= f.shot <= len(cur["shots"])][:4]
 
 
 def drop(state: dict, why: str) -> None:
@@ -438,16 +475,27 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         print(f"waiting for Grok: shots {left}")
         return
     out = os.path.join(clips, f"ready-{cur['id']}.mp4")
-    script = cut(cfg, cur, clips, out)
-    med, report = review_cut(out, script)
-    cur["qa"] = report[:3000]
-    print(f"QA reviewer: {report}")
-    if med >= float(cfg.get("skit_pass_median", 8)):
-        cur["status"] = "ready"
-        return
-    os.rename(out, os.path.join(clips, f"held-{cur['id']}.mp4"))
-    if not sum(ask_redo(cur, f.shot, f.redo, f.better_picture, f.better_clip, "final review") for f in fixes_for(cfg, cur, script, report)):
-        drop(state, report)
+    for _ in range(MAX_CUTS):
+        script = cut(cfg, cur, clips, out)
+        med, report = review_cut(out, script)
+        cur["qa"] = report[:3000]
+        print(f"QA reviewer: {report}")
+        if med >= float(cfg.get("skit_pass_median", 8)):
+            cur["status"] = "ready"
+            return
+        os.replace(out, os.path.join(clips, f"held-{cur['id']}.mp4"))
+        fixes = fixes_for(cfg, cur, clips, report)
+        for f in fixes:
+            print(f"fix shot {f.shot}: {f.how} {f.use_from}-{f.use_to} {f.caption} {f.better_clip}")
+        edits = [f for f in fixes if f.how == "edit"]
+        for f in edits:
+            cur["shots"][f.shot - 1]["check"].update(f.model_dump(include={"use_from", "use_to", "close_up", "caption"}))
+        remade = [ask_redo(cur, f.shot, f.how, f.better_picture, f.better_clip, "final review") for f in fixes if f.how != "edit"]
+        if any(remade):
+            return
+        if not edits:
+            return drop(state, report)
+    cur["status"] = "stuck"        # free cuts didn't settle it: the next Grok session looks at it
 
 
 def post(cfg: dict, state: dict, clips: str) -> None:
