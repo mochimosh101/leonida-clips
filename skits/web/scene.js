@@ -912,6 +912,27 @@ function clashCheck(st) {
   return out;
 }
 
+// Carry poses (Mochi 12-24: "the way they hold shit is horrible"). A mocap idle or walk swings the arm as if the
+// hand were empty, so the prop dangled at the hip. While a character just stands, talks or walks with a prop, the
+// holding arm (or both, for big things) is set to a real carry: forearm level in front of the chest, a blade raised,
+// a bag hanging. Python sets ch.carry only when the move leaves the arms free.
+const TWO_HANDS = new Set(["cake", "gift", "pizza", "teddy", "jar", "trophy", "ball", "rock", "fish"]);
+const LOW_CARRY = new Set(["bag", "bucket"]);
+const BLADES = new Set(["sword", "wand", "flashlight"]);
+function carryPose(t, ch) {
+  if (!ch.carry || !ch.hold || !t.elbows) return;
+  const D = Math.PI / 180, n = ch.hold, bob = Math.sin((ch.clip_t ?? 0) * 3.1) * 2.5;
+  const set = (i, fwd, out, elb) => {
+    t.arms[i].quaternion.identity(); t.arms[i].rotation.set(-fwd * D, 0, (i ? out : -out) * D);
+    t.elbows[i].quaternion.identity(); t.elbows[i].rotation.x = -elb * D;
+  };
+  if (LOW_CARRY.has(n)) set(1, 4 + bob * 0.4, 6, 6);
+  else if (BLADES.has(n)) set(1, 28 + bob, 8, 62);
+  else if (TWO_HANDS.has(n)) { set(1, 30 + bob, -16, 84); set(0, 30 + bob, -16, 84); }
+  else if (n === "phone" && ch.look_phone) set(1, 42 + bob * 0.5, -10, 112);
+  else set(1, 26 + bob, -4, 92);
+}
+
 function holdProp(t, name) {
   t.props = t.props || {};
   for (const k in t.props) t.props[k].visible = (k === name);
@@ -931,6 +952,10 @@ function holdProp(t, name) {
   t.root.updateMatrixWorld(true);
   const hand = arm.localToWorld(new THREE.Vector3(0, t.handY, 0));
   t.root.worldToLocal(hand);
+  if (t.carryTwo && t.elbows) {          // big things sit between both hands
+    const h2 = t.elbows[0].localToWorld(new THREE.Vector3(0, t.handY, 0)); t.root.worldToLocal(h2);
+    hand.add(h2).multiplyScalar(0.5);
+  }
   const g = GRIP[name] || [0, 0.35, 0.2, 0];
   p.rotation.set(g[3], 0, 0);
   p.position.set(hand.x + g[0] * PROP_SCALE, hand.y + g[1] * PROP_SCALE, hand.z + g[2] * PROP_SCALE);
@@ -1028,6 +1053,8 @@ window.renderFrame = function (st) {
       t.root.position.y += 1.0 * sc * k;
       t.root.position.x -= 2.7 * sc * k;   // centre the lying body where the character stood (feet were the pivot)
     } else t.root.rotation.z = 0;
+    carryPose(t, ch);
+    t.carryTwo = !!(ch.carry && TWO_HANDS.has(ch.hold));
     holdProp(t, ch.hold);
     // anchors: head top and feet in screen pixels
     t.root.updateMatrixWorld(true);
