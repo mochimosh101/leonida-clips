@@ -861,6 +861,7 @@ export const PROP_NAMES = Object.keys(PROP_MAKERS);
 // used to hang off the forearm along its axis, so a phone held at the chest pointed out like a stick and a gift floated
 // past the fist (12-24 stills). Now it sits in the hand, upright, facing where the character faces, every frame.
 const PROP_SCALE = 1.2;
+const PROP_SIZE = { clock: 0.55 };   // a hand-held alarm clock the size of a torso hid Slayer's face (12-24 review)
 const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt back (rad)
   phone: [0, 0.45, 0.15, -0.35], book: [0, 0.4, 0.2, -0.3], letter: [0, 0.35, 0.15, -0.3], map: [0, 0.35, 0.15, -0.3],
   photo: [0, 0.4, 0.15, -0.25], clock: [0, 0.55, 0.2, -0.1], sword: [0, 0.15, 0.15, 0.25], wand: [0, 0.1, 0.12, 0.2],
@@ -922,7 +923,7 @@ function clashCheck(st) {
 // hand were empty, so the prop dangled at the hip. While a character just stands, talks or walks with a prop, the
 // holding arm (or both, for big things) is set to a real carry: forearm level in front of the chest, a blade raised,
 // a bag hanging. Python sets ch.carry only when the move leaves the arms free.
-const TWO_HANDS = new Set(["cake", "gift", "pizza", "teddy", "jar", "trophy", "ball", "rock", "fish"]);
+const TWO_HANDS = new Set(["cake", "gift", "pizza", "jar", "trophy", "ball", "rock", "fish"]);   // the small teddy read as stuck to the chest (12-24)
 const LOW_CARRY = new Set(["bag", "bucket"]);
 const BLADES = new Set(["sword", "wand", "flashlight"]);
 // Gesture layer (Mochi 12-24: "it lacks animation ... they're just standing"). The mocap talking idle replaced the
@@ -957,7 +958,7 @@ function carryPose(t, ch) {
   else if (BLADES.has(n)) set(1, 20 + bob, 16, -15, 60);
   else if (TWO_HANDS.has(n)) { set(1, 8 + bob, 4, 40, 78); set(0, 8 + bob, 4, 40, 78); }   // at the belly: at the chest a teddy sat in the face (12-24 dry run, 280 frames)
   else if (n === "phone" && ch.look_phone) set(1, 30 + bob * 0.5, 4, 40, 125);
-  else set(1, 18 + bob, 6, 50, 100);
+  else set(1, 10 + bob, 8, 42, 82);    // waist high: at 100 a clock covered Slayer's face (12-24 review)
 }
 
 function holdProp(t, name) {
@@ -970,7 +971,7 @@ function holdProp(t, name) {
     for (const o of arm.children) if (o.isMesh) { o.geometry.computeBoundingBox(); low = Math.min(low, o.position.y + o.geometry.boundingBox.min.y * o.scale.y); }
     t.handY = (low < -0.5 ? low : -2.4) + 0.25;
     const p = PROP_MAKERS[name]();
-    p.scale.setScalar(PROP_SCALE);
+    p.scale.setScalar(PROP_SCALE * (PROP_SIZE[name] || 1));
     p.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     t.root.add(p);
     t.props[name] = p;
@@ -986,7 +987,8 @@ function holdProp(t, name) {
   }
   const g = GRIP[name] || [0, 0.35, 0.2, 0];
   p.rotation.set(g[3], 0, 0);
-  p.position.set(hand.x + g[0] * PROP_SCALE, hand.y + g[1] * PROP_SCALE, hand.z + g[2] * PROP_SCALE);
+  const k = PROP_SCALE * (PROP_SIZE[name] || 1);
+  p.position.set(hand.x + g[0] * k, hand.y + g[1] * k, hand.z + g[2] * k);
 }
 
 // state: {scene, zoom, focus_px, transparent, chars: [{id, x_px, dy_px, ...pose}]}
