@@ -260,6 +260,11 @@ def _shot(s, u, bi=0):
     if fw >= 6.5:                    # lift the cast so heads sit above the caption line (CAP_Y), not behind the words
         fl = min(fl, 0.79)
     wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
+    lying = [c for c in ids if cast[c].get("action") in ("fall", "knockback", "sleep")]
+    if lying:   # a body on the floor is about 5 studs long: close-ups cut its head off at the frame edge (12-24 review)
+        xs = [cast[c]["x"] for c in ids]
+        lo, hi = min(xs) - 1.2, max(xs) + 1.2
+        return dict(wide, fw=max(fw, 8.6, (hi - lo) * 1.35), fl=min(fl, 0.84), cx=(lo + hi) / 2, yaw=0)
     if s.get("alt"):
         if si % 2 == 1:     # the alternate camera is a single on whoever stands nearest it: the other one's arm at
             fw, fl, cx = s["alt"]   # the frame edge read as a floating limb (stage check 12-24)
@@ -342,7 +347,8 @@ def states(beats, total):
         # reads, instead of a pile of limbs along the bottom edge under an empty wall (12-24 dry run, "ACHOO!")
         if any(c.get("action") in LOW_ACTIONS and u - c.get("act_at", 0.0) >= 0.3 for c in s["cast"].values()):
             fl = min(fl, 0.72)
-            fw = min(fw, 7.5)
+            xs = [c["x"] for c in s["cast"].values()]
+            fw = min(fw, max(7.5, (max(xs) - min(xs) + 2.4) * 1.35))   # 7.5 alone cut a crowd's side faces (plan check 12-24)
         # whip into a new place: the camera lands with a fast slide from the side for the first 0.2 s
         whip = 0.0       # (a whip slide into each new place left a cast member at the frame edge: dropped)
         # zoom punch + a little shake on the emphasised word
@@ -971,6 +977,20 @@ def overlay(frame, t, beats, draw):
             d.text((lx, (cy - 104) if CAP_STYLE != "soe" else SOE_CAP_Y - 78), {"slayer": "SLAYER"}.get(s["voice"], s["voice"].upper()), font=f, anchor="mm",
                    fill=SPEAKER_COLORS[s["voice"]],
                    stroke_width=8, stroke_fill=(10, 10, 16))
+    ti = int(round(t * FPS))
+    if 0 <= ti < len(ANCHORS) and ANCHORS[ti]:                # Roblox-style name tags over named townsfolk ("Grandma")
+        ft = draw.font(40)
+        capy = SOE_CAP_Y if CAP_STYLE == "soe" else _cap_y(t, s, beats)
+        for cid, v in ANCHORS[ti].items():
+            if cid.startswith("_"):
+                continue
+            tag = (s.get("cast", {}).get(cid) or {}).get("tag")
+            if tag and 150 < v["x"] < 930 and v["top"] > 200:
+                ty = v["top"] - 30
+                if abs(ty - capy) < 105:            # the caption sits over the heads too: the tag goes just under it
+                    ty = capy + 80
+                if ty < v["top"] + 40:
+                    d.text((v["x"], ty), tag, font=ft, anchor="mm", fill=(255, 255, 255), stroke_width=6, stroke_fill=(20, 20, 28))
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)
         f = draw.font(int(120 + 20 * max(0.0, 1 - (t - (total - 1.5)) / 0.25)))

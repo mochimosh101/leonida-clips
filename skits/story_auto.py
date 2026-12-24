@@ -163,6 +163,12 @@ FORMAT
   Christmas lights on it), and a quotable last line that flips the rule ("It still hasn't lost a game. It's just
   been winning this one for three years."). Short lines, about 6-9 words each, every line its own picture: a face, a
   prop, a reaction, the crowd. Show the key prop big and early.
+- ONLY WHAT WE CAN DRAW (12-24 reviews: "the caption says GRANDMA but the frame shows Kevin", "nothing shows the
+  monster"). The video has blocky people, the held props listed below and the fx list, nothing else: no monsters,
+  shadows, ghosts, giants, dragons, pets or toys that move by themselves, and no growing or shrinking. Pick premises
+  that play out as PEOPLE DOING THINGS (a rule about money, names, jobs, talking, food, school, time). A threat is a
+  person (Slayer, a townie as the bully or the boss). Whenever a line names a townsperson (the mayor, Grandma, a
+  mailman), that townie is in that beat's chars; the narrator never names someone the shot doesn't show.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
@@ -388,14 +394,44 @@ def _no_lonely_runs(src: list[dict]) -> list[dict]:
     return out
 
 
+# Townsfolk the writer names ("Grandma", "the mayor"). 12-24 review: "an unidentified character in a purple cap appears
+# with no context" and "the caption says GRANDMA but the frame shows Kevin". The first townie in a beat that names a
+# role takes it for the whole episode, wears it as a Roblox-style name tag, and is put in any later shot that names it.
+ROLES = {"grandma": "Grandma", "granny": "Grandma", "grandpa": "Grandpa", "mayor": "Mayor", "mailman": "Mailman",
+         "gym bro": "Gym Bro", "teacher": "Teacher", "chef": "Chef", "doctor": "Doctor", "cop": "Cop", "police": "Cop",
+         "mom": "Mom", "dad": "Dad", "baker": "Baker", "farmer": "Farmer", "coach": "Coach", "principal": "Principal",
+         "nurse": "Nurse", "pizza guy": "Pizza Guy", "firefighter": "Firefighter", "neighbor": "Neighbor", "neighbour": "Neighbor"}
+NAMED = {"barry": "barry", "kevin": "kevin", "mia": "mia", "slayer": "slayer"}
+
+
+def _named(say: str) -> tuple[list[str], list[str]]:
+    low = say.lower()
+    roles = list(dict.fromkeys(v for k, v in ROLES.items() if re.search(rf"\b{k}('s)?\b", low)))
+    names = [c for w, c in NAMED.items() if re.search(rf"\b{w}('s)?\b", low)]
+    return roles, names
+
+
 def to_beats(ep) -> list[dict]:
     """Turn the writer's beats into skits.story beats with tested camera/cast positions."""
     beats, prev = [], None
+    role_of: dict[str, str] = {}                  # townie -> role label
     for i, b in enumerate(_no_lonely_runs(ep["beats"])):
         su = SETUPS[b["setup"]]
         chars = [c for c in dict.fromkeys(b["chars"]) if c in CAST]
         if b.get("voice") in CAST and b["voice"] not in chars:       # whoever speaks must be on screen
             chars.insert(0, b["voice"])
+        roles, names = _named(b["say"])
+        for r in roles:
+            who = next((t for t, lab in role_of.items() if lab == r), None)
+            if who is None:
+                who = next((c for c in chars if c.startswith("townie") and c not in role_of), None)
+                if who:
+                    role_of[who] = r
+            if who and who not in chars and len(chars) < len(su["slots"]):
+                chars.append(who)        # the narration names them: show them
+        for c in names:                  # same for a named regular, where the place has room
+            if c not in chars and len(chars) < len(su["slots"]) and not (c == "barry" and su["scene"] != "shop"):
+                chars.append(c)
         if su.get("barry_first"):
             chars = ["barry"] + [c for c in chars if c != "barry"]
         chars = chars[: len(su["slots"])] or ["kevin"]
@@ -417,6 +453,8 @@ def to_beats(ep) -> list[dict]:
             holds = list(b.get("holds") or [])
             if k < len(holds) and holds[k]:
                 c["hold"] = holds[k]
+            if cid in role_of:
+                c["tag"] = role_of[cid]
             cast[cid] = c
         cam = su["cam"]
         if b.get("_wide"):     # a wider, off-centre frame so a solo run doesn't repeat the same centred shot
