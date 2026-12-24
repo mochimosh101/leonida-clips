@@ -158,6 +158,8 @@ def main() -> int:
     listing = "\n".join(f'[{c["id"]}] on "{titles.get(c["video"], "?")}" from {c["author"]}: {c["text"]}'
                         + (f'  (this is a follow-up to your earlier reply: "{c["context"]}")' if c.get("context") else "")
                         for c in fresh)
+    from autoclip.outro import active
+    gw = active(cfg) or cfg.get("giveaway") or {}
     prompt = (
         f"You answer YouTube comments for the channel {cc.get('channel_title') or cfg.get('channel_title', '')} as its host. The host's "
         f"character and voice:\n{cc.get('persona') or cfg.get('writer_system', '')}\n\n"
@@ -166,9 +168,9 @@ def main() -> int:
         "(reply=false) ONLY spam, links, self-promo, requests for robux/money/collabs, hateful, sexual or creepy "
         "comments, mean-spirited bait, politics, and anyone sharing personal info (age, school, address, socials). "
         "A young-sounding viewer still gets a friendly short reply unless they share personal info.\n"
-        + (f"There is a giveaway running ({(cfg.get('giveaway') or {}).get('prize', '')}). If someone asks about it, "
+        + (f"There is a giveaway running ({gw.get('prize', '')}). If someone asks about it, "
            "or just enters, reply briefly and warmly (e.g. good luck, the rules are in the video description); never pick, promise or hint at winners, "
-           "and never ask anyone to message you anywhere.\n" if (cfg.get("giveaway") or {}).get("start") else "")
+           "and never ask anyone to message you anywhere.\n" if gw.get("start") else "")
         + "For a follow-up to your earlier reply, answer naturally as a short back-and-forth; skip it if the "
         "conversation has clearly ended (a bare 'ok' after your goodbye).\n"
         "Reply rules: in character, 1-2 short sentences (max 200 characters), answer what they actually said, "

@@ -27,8 +27,16 @@ def _ts(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+KEYS = ("giveaway_newyear", "giveaway")     # config sections, first running one wins
+
+
 def active(cfg: dict) -> dict | None:
-    g = cfg.get("giveaway") or {}
+    return next((g for g in (_active(cfg.get(k) or {}) for k in KEYS) if g), None)
+
+
+def _active(g: dict) -> dict | None:
+    if g.get("enabled") is False:
+        return None
     o = g.get("outro") or {}
     if not o.get("line") or not g.get("start") or not g.get("end"):
         return None
@@ -232,7 +240,7 @@ def _overlay(frame, t, g, words, draw):
     k = _pop(t, 0.0)
     if k > 0.15:
         k = k * (1 + 0.025 * math.sin(t * 3.2)) if t > 0.4 else k
-        f = draw.font(int(92 * k))
+        f = draw.font(int(o.get("title_size", 92) * k))
         title = o.get("title", "GIVEAWAY!")
         # letters ride a little wave that runs across the word, so the title is always visibly alive
         sw = int(12 * k)
@@ -295,10 +303,10 @@ def _overlay(frame, t, g, words, draw):
         y += int(sz * 1.45) - int(sz * 1.45) // 2
 
 
-def build(cfg: dict, out: str) -> str:
+def build(cfg: dict, out: str, g: dict | None = None) -> str:
     from skits import anim, draw
     from skits.main import speak
-    g = cfg["giveaway"]
+    g = g or active(cfg) or cfg["giveaway"]
     o = dict(g["outro"])
     v = dict((cfg.get("skit_voices") or {}).get("barry") or {}, **({"edge_rate": o["rate"]} if o.get("rate") else {})) or {"edge_voice": "en-GB-RyanNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"}
     with tempfile.TemporaryDirectory() as work:
@@ -413,8 +421,8 @@ def compose(scene, mp3, words, lead, g, out):
     return out
 
 
-def card_path(cfg: dict) -> str:
-    o = cfg["giveaway"]["outro"]
+def card_path(cfg: dict, g: dict | None = None) -> str:
+    o = (g or active(cfg) or cfg["giveaway"])["outro"]
     key = hashlib.sha1(json.dumps(o, sort_keys=True).encode()).hexdigest()[:10]
     return os.path.join(ROOT, "assets", f"giveaway-outro-{key}.mp4")
 
@@ -426,9 +434,9 @@ def maybe_append(video: str, cfg: dict) -> str:
     if not g:
         return video
     try:
-        card = card_path(cfg)
+        card = card_path(cfg, g)
         if not os.path.exists(card):
-            build(cfg, card)
+            build(cfg, card, g)
         out = video[:-4] + "-gw.mp4"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", card, "-filter_complex",
                         "[0:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[v0];[1:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[v1];"
@@ -451,6 +459,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.roblox.yaml")
     ap.add_argument("--out", default="")
+    ap.add_argument("--key", default="", help="preview this giveaway section even if it isn't running")
     a = ap.parse_args()
     c = yaml.safe_load(open(os.path.join(ROOT, a.config)))
-    print(build(c, a.out or card_path(c)))
+    gw = c[a.key] if a.key else None
+    print(build(c, a.out or card_path(c, gw), gw))
