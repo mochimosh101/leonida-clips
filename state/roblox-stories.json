@@ -1,1545 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241843-0",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, every teddy becomes a giant knight 🧸",
-   "description": "In Town 63, every teddy turns into a giant knight at night to guard its kid from the Snatcher. Kevin's tiny patched bear Buttons has never grown once, and moon night is tonight.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "teddy",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every teddy becomes a giant knight at night.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "TOWN 63",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The mayor's teddy guards town hall with a giant sword.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "sword"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandma's teddy carries her shopping home.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "carry"
-     ],
-     "holds": [
-      "",
-      "bag"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The mailman's teddy throws letters through second floor windows.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "throw"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "They say the very first teddy came from inside the castle.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie7",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "neutral",
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But no knight by moon night, and the Snatcher takes your teddy.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie3",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "hide",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "MOON NIGHT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Except mine. Buttons is tiny, patched, and never grows.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Big, Buttons!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nothing. One of his button eyes fell off.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My sister sewed him the night before she moved away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Is that a teddy or a used sock?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's a knight. He's just warming up.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mine's called Destroyer. Moon night is tonight, noob.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "townie7",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "block",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "sword",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "TONIGHT",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran to the man who sells everything.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, I need my teddy giant by midnight!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grow potion. Two coins. May cause burping.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "potion"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "2",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I poured the whole potion over Buttons.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "potion"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Big, Buttons!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Buttons burped. Loudly. That was all.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I did mention the burping.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At midnight, the whole town lined up with their knights.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "MIDNIGHT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Watch and learn, noob. Destroyer, pose!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie7"
-     ],
-     "exprs": [
-      "smug",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "sword"
-     ],
-     "holds": [
-      "",
-      "sword"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then the moon went out.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie7"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "block"
-     ],
-     "holds": [],
-     "fx": "blackout",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "A tiny shadow crawled out of a crack in the wall.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "townie8",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak",
-      "scared"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It opened a jar, and Destroyer shrank inside.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "townie8",
-      "townie7"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "open",
-      "fall"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "DESTROYER! Give him back!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "sneak"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then it turned, looked right at Buttons, and smiled.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612241843-0",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, every teddy becomes a giant knight 🧸 (Part 2)",
-   "description": "The Snatcher shrinks every knight in town into its jars and hides under the castle. Only the smallest kid in school can follow, and Buttons still won't grow.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "teddy",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "I had one tiny teddy, and the Snatcher wanted it.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "sneak"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Big, Buttons!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buttons squeaked. The Snatcher laughed and ran.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "run"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It shrank the mayor's knight, then grandma's, then everyone's.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie8",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "scared",
-      "cry"
-     ],
-     "holds": [
-      "jar",
-      "",
-      ""
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "99",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Whole streets went dark, house by house.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "townie8",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak",
-      "hide"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "blackout",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then it dived back into the crack in the castle wall.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "townie8",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "point"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "That crack's tiny! Nobody can fit in there!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "think"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I can. I'm the smallest kid in school.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "You can't even reach the drinking fountain.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Exactly. Small is all I've got.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak",
-      "point"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "So I squeezed through, into a dark wood under the castle.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak"
-     ],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "UNDER THE CASTLE",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The Snatcher sat on a mountain of jars.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "open"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Move, noob. I'm saving Destroyer myself.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But the Snatcher grabbed Slayer and opened a fresh jar.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "townie8",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "knockback"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! Help! I'm shrinking!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "magic"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Take Buttons instead! Just let him go!",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "pickup"
-     ],
-     "holds": [
-      "teddy",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "My sister's teddy landed at its feet.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "She said you'd guard me. Guard him instead.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Big, Buttons!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buttons stood up. And up. And UP.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "townie1",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "get_up",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "jar"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "He only grows when he's guarding someone else.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "townie1",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "block",
-      "hit"
-     ],
-     "holds": [
-      "sword",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "One swing, and every jar exploded open.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "forest_two",
-     "chars": [
-      "townie1",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "knockback"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "99",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Ninety nine knights burst out of the castle wall.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      "sword"
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your sock saved my Destroyer.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "bow",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's not a sock. He's Buttons.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "hearts",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Now the Snatcher stacks jars at Barry's shop.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "townie8"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "carry"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "1 WEEK LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Breaks fewer than Kevin, honestly.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your sister didn't sew that bear. She found it in the castle.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612241843-1",
    "part": 1,
    "parts": 2,
@@ -111359,6 +109820,1547 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 57.8s: two characters pass through each other (Kevin's body and arm clip into Slayer's torso).; 4.8s: floating '+$1' coin popups overlap the 'Mayor' name tag, which makes it messy and hard to read.; 28.9s: the 'KEVIN' speaker label floats in empty space beside the caption, not near Kevin, so it reads as disconnected.; 38.5s: Slayer lies on the ground with his face pushed to the right edge, inside the red UI area and partly cut off. The 'ROCKET' line has no visible rocket.; 43.3s: the 'KEVIN' label overlaps the 'TRY 1' badge. A cut-off 'G' sign sits at the top-right edge.; 48.2s: the 'KEVIN' label collides with the 'TRY 2' badge.; 57.8s: Kevin and Slayer are merged together, with Kevin's arm and body clipping through Slayer's torso.; 62.6s: the 'MIA' label is stacked directly on top of a red badge ('TEAM'?), leaving garbled, unreadable text. Another character's blue hair pokes out behind Mia's head.; Several shots (14.4s, 19.3s, 62.6s) are characters standing still facing the camera with little action. | to reach 9: Re-stage the 57.8s shot so Kevin and Slayer stand apart, or animate the shove with proper contact and no body intersection.; Never stack speaker labels on badges: place 'KEVIN'/'MIA' beside or below the TRY/TEAM badges with clear spacing (43.3s, 48.2s, 62.6s).; Keep coin popups away from name tags (4.8s).; Frame the fallen Slayer at 38.5s fully inside the safe area, and show the rocket the narration mentions.; Mov"
+  },
+  {
+   "story": "202612241843-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every teddy becomes a giant knight 🧸",
+   "description": "In Town 63, every teddy turns into a giant knight at night to guard its kid from the Snatcher. Kevin's tiny patched bear Buttons has never grown once, and moon night is tonight.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "teddy",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every teddy becomes a giant knight at night.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "TOWN 63",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mayor's teddy guards town hall with a giant sword.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "sword"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandma's teddy carries her shopping home.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "carry"
+     ],
+     "holds": [
+      "",
+      "bag"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mailman's teddy throws letters through second floor windows.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "throw"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "They say the very first teddy came from inside the castle.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie7",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But no knight by moon night, and the Snatcher takes your teddy.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie3",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "MOON NIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Except mine. Buttons is tiny, patched, and never grows.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Big, Buttons!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing. One of his button eyes fell off.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My sister sewed him the night before she moved away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Is that a teddy or a used sock?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's a knight. He's just warming up.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mine's called Destroyer. Moon night is tonight, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie7",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "block",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "sword",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "TONIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran to the man who sells everything.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, I need my teddy giant by midnight!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grow potion. Two coins. May cause burping.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "potion"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I poured the whole potion over Buttons.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "potion"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Big, Buttons!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Buttons burped. Loudly. That was all.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I did mention the burping.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At midnight, the whole town lined up with their knights.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Watch and learn, noob. Destroyer, pose!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie7"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "sword"
+     ],
+     "holds": [
+      "",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the moon went out.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie7"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "block"
+     ],
+     "holds": [],
+     "fx": "blackout",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "A tiny shadow crawled out of a crack in the wall.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "townie8",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It opened a jar, and Destroyer shrank inside.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "townie8",
+      "townie7"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "open",
+      "fall"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "DESTROYER! Give him back!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "sneak"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then it turned, looked right at Buttons, and smiled.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 30.7s: wrong character labeled, the 'KEVIN' tag sits on a background NPC instead of kevin2013; 10.2s: two characters pass through each other (blue-cap figure clipping into the Mailman); 30.7s: the 'KEVIN' name tag floats over the blue-haired background NPC at the fountain, not over kevin2013 (red cap, right), so it labels the wrong person; 10.2s: a yellow-headed figure in a blue cap stands directly behind the Mailman and appears to clip into his head and shoulders; two bodies look merged; 5.1s: a red-capped head pokes out right behind the Mayor's hat with no visible body, reading as a floating head; a huge disembodied arm enters from the right edge; 1.0s: the blue-haired character on the right stands in the right-side red UI zone, and the left-edge character is cut off by the frame; 25.6s: kevin's left arm stretches unnaturally far to the left edge, with the hand nearly detached-looking; Most story shots (5.1s, 10.2s, 35.9s, 56.3s, 61.5s) are characters standing still facing the camera with little action, so it feels repetitive; 72-76s: the giveaway end card is a different, non-matching render style, and the hook to the next part is not shown visually | to reach 9: Anchor every name tag directly above the correct character (KEVIN over kevin2013 at 30.7s); Fix character placement so no figures clip into each other (10.2s) and no heads appear to float behind others (5.1s); Keep all side characters' faces out of the red UI area"
+  },
+  {
+   "story": "202612241843-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every teddy becomes a giant knight 🧸 (Part 2)",
+   "description": "The Snatcher shrinks every knight in town into its jars and hides under the castle. Only the smallest kid in school can follow, and Buttons still won't grow.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "teddy",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "I had one tiny teddy, and the Snatcher wanted it.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "sneak"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Big, Buttons!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buttons squeaked. The Snatcher laughed and ran.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "run"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It shrank the mayor's knight, then grandma's, then everyone's.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie8",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "scared",
+      "cry"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "99",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Whole streets went dark, house by house.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "townie8",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak",
+      "hide"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "blackout",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then it dived back into the crack in the castle wall.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "townie8",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "That crack's tiny! Nobody can fit in there!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I can. I'm the smallest kid in school.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "You can't even reach the drinking fountain.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Exactly. Small is all I've got.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak",
+      "point"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So I squeezed through, into a dark wood under the castle.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak"
+     ],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "UNDER THE CASTLE",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The Snatcher sat on a mountain of jars.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "open"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Move, noob. I'm saving Destroyer myself.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But the Snatcher grabbed Slayer and opened a fresh jar.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "townie8",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "knockback"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! Help! I'm shrinking!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "magic"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Take Buttons instead! Just let him go!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "pickup"
+     ],
+     "holds": [
+      "teddy",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "My sister's teddy landed at its feet.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "She said you'd guard me. Guard him instead.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Big, Buttons!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buttons stood up. And up. And UP.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "townie1",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "jar"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "He only grows when he's guarding someone else.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "townie1",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "hit"
+     ],
+     "holds": [
+      "sword",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "One swing, and every jar exploded open.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "forest_two",
+     "chars": [
+      "townie1",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "knockback"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "99",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Ninety nine knights burst out of the castle wall.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      "sword"
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your sock saved my Destroyer.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's not a sock. He's Buttons.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Now the Snatcher stacks jars at Barry's shop.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "townie8"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "carry"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "1 WEEK LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Breaks fewer than Kevin, honestly.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your sister didn't sew that bear. She found it in the castle.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 30.7s: wrong character labeled, the 'KEVIN' tag sits on a background NPC instead of kevin2013; 10.2s: two characters pass through each other (blue-cap figure clipping into the Mailman); 30.7s: the 'KEVIN' name tag floats over the blue-haired background NPC at the fountain, not over kevin2013 (red cap, right), so it labels the wrong person; 10.2s: a yellow-headed figure in a blue cap stands directly behind the Mailman and appears to clip into his head and shoulders; two bodies look merged; 5.1s: a red-capped head pokes out right behind the Mayor's hat with no visible body, reading as a floating head; a huge disembodied arm enters from the right edge; 1.0s: the blue-haired character on the right stands in the right-side red UI zone, and the left-edge character is cut off by the frame; 25.6s: kevin's left arm stretches unnaturally far to the left edge, with the hand nearly detached-looking; Most story shots (5.1s, 10.2s, 35.9s, 56.3s, 61.5s) are characters standing still facing the camera with little action, so it feels repetitive; 72-76s: the giveaway end card is a different, non-matching render style, and the hook to the next part is not shown visually | to reach 9: Anchor every name tag directly above the correct character (KEVIN over kevin2013 at 30.7s); Fix character placement so no figures clip into each other (10.2s) and no heads appear to float behind others (5.1s); Keep all side characters' faces out of the red UI area"
   }
  ],
  "posted": [
