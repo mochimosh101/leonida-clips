@@ -1,1405 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612242132-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, everyone breathes fire. Except Kevin 🔥",
-   "description": "In Town 41 everyone breathes fire. Kevin only breathes ice. He can't even warm his cocoa. At sunset, every kid must light the Great Torch or lose their name forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "fire breath",
-    "ice powers",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, everyone breathes fire. Except Kevin.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "kevin",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "shake",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "TOWN 41",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor lights every street lamp with one sneeze.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [],
-     "action": "magic",
-     "actions": [],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman dries soggy letters with a warm sigh.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "wave"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma bakes pizza by burping on it.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie4",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "cheer"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro grills his burger mid flex.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "eat",
-      "cheer"
-     ],
-     "holds": [
-      "burger",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Only the old well behind the castle never melts. Nobody knows why.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "sneak",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then there's Kevin, and his mug of cold cocoa.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "walk_in",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "",
-     "sign": "KEVIN",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "FWOOSH!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "magic",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "1",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His cocoa freezes solid. Again.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every birthday, his mom lights his candles for him.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie4"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "magic"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But tomorrow at sunset, every kid must light the Great Torch.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "strut",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "TORCH TRIAL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fail, and your name is wiped off the Fire Wall forever.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "nod",
-      "think"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Bring a mitten, Frosty. You'll need it.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer, your eyebrows are on fire.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "ouch"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That's called style.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin runs to the shop that sells everything.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, do you sell fire?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fire, lad? Here? That's like selling sand at the beach.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "think",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But ice can start a fire, if you shape it right.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "FWOOSH!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "magic",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "2",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry's fish freezes mid flop.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "shake",
-      "facepalm"
-     ],
-     "holds": [
-      "fish",
-      "cup"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sunset. Kevin steps up to the Great Torch.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "point",
-      "think"
-     ],
-     "holds": [
-      "cup",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "SUNSET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "FWOOSH!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "think",
-      "think"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "3",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The Great Torch turns into a giant popsicle.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nice ice cream, Frosty! My turn.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Slayer shows off with the biggest blast in town history.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It misses the torch and hits the castle tower.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "run"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Help! The tower is falling on me!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612242132-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, everyone breathes fire. Except Kevin 🔥 (Part 2)",
-   "description": "The castle is burning, the whole town makes it worse, and Kevin has one choice: save his name or save the kid who mocked him.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "fire breath",
-    "ice powers",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "Kevin can't light a candle. Now the castle is burning.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "mia",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "hide"
-     ],
-     "holds": [
-      "cup",
-      "",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The whole town sprints in to help.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "run",
-      "run"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They all breathe fire on the fire.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie5",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "magic",
-      "magic",
-      "magic"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It doubles. The mayor's hat catches.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie3",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "ouch",
-      "scared",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Stop! You're feeding it!",
-     "voice": "mia",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "townie5"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin! I can't get out!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "run"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, wait! The sun is almost gone!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "60",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "If he helps Slayer, he loses his name forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "think",
-     "actions": [],
-     "holds": [
-      "cup"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin sets down his cocoa.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "plant",
-      "think"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's never once been nice to me.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "get_up",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then Kevin runs straight into the flames.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie5"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "FWOOSH!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "4",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every single flame freezes in midair.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A whole tower of fire, turned to clear blue ice.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "get_up",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You saved me? Why?",
-     "voice": "slayer",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "get_up"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You'd do the same. Probably.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Probably not, honestly.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "shake"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But the sun is setting. His torch is still frozen.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod",
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then the last sunbeam hits the frozen flames.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "point"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The ice bends it into one blazing dot. Right on the torch.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "mia",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "jump",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "FWOOM! The Great Torch roars to life.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Told you, lad. Ice can start a fire.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin's name goes up on the Fire Wall. In ice.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "cheer",
-      "nod",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin still can't light his own birthday candles.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "walk_in"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "sign": "1 YEAR LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Move over, Frosty. I got this.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "cake"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He can't make fire. He just lights the Great Torch every year.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "dance"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Last ice kid we had? He's the one who froze that well.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "think",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "That night, the frozen well cracked. Something inside blinked.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612242006-0",
    "part": 1,
    "parts": 3,
@@ -111352,6 +109953,1407 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 22.1s: wrong character. The narration is about Grandma but kevin2013 is shown.; 27.6s: broken body. Kevin's arm appears detached, lying loose on top of his torso.; 22.1s: caption 'GRANDMA' plays over a shot of kevin2013 alone in a kid's bedroom. Grandma is never shown, so kevin stands in for the person being talked about.; 27.6s: kevin lies on his side and his arm rests on top of his torso like a separate loose block. It reads as a detached limb.; 5.5s: odd diagonal pose; the character's tilted head and hair sit partly in the left red UI zone and look awkwardly cropped.; 16.6s: the 'Gym Bro' is built from the same yellow-skin, red-cap template as kevin, so viewers can confuse him with a regular cast member. Barry's hand reaches straight into the Gym Bro's head and the floating key prop next to his name tag.; 71.8s: Slayer lies on the ground with his face cut off by the right frame edge, inside the red UI zone. His face is unreadable.; 1.0s: a background character on the right edge is half inside the red area.; Many shots are a single character standing centered and facing the camera (11.0s, 22.1s, 33.1s, 38.6s, 44.2s), which gets repetitive.; 77.3s–82.2s: the ending is a static giveaway card rather than a next-part story hook. Its static image differs in style from the rest of the video. | to reach 9: Show an actual grandma character during the 'GRANDMA' lines instead of kevin.; Fix the lying pose at 27.6s so the arm is atta"
+  },
+  {
+   "story": "202612242132-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, everyone breathes fire. Except Kevin 🔥",
+   "description": "In Town 41 everyone breathes fire. Kevin only breathes ice. He can't even warm his cocoa. At sunset, every kid must light the Great Torch or lose their name forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "fire breath",
+    "ice powers",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, everyone breathes fire. Except Kevin.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "shake",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "TOWN 41",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor lights every street lamp with one sneeze.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "magic",
+     "actions": [],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman dries soggy letters with a warm sigh.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "wave"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma bakes pizza by burping on it.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie4",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "cheer"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro grills his burger mid flex.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "eat",
+      "cheer"
+     ],
+     "holds": [
+      "burger",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Only the old well behind the castle never melts. Nobody knows why.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "sneak",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then there's Kevin, and his mug of cold cocoa.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "walk_in",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "sign": "KEVIN",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FWOOSH!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "magic",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His cocoa freezes solid. Again.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every birthday, his mom lights his candles for him.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie4"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "magic"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tomorrow at sunset, every kid must light the Great Torch.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "strut",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "TORCH TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fail, and your name is wiped off the Fire Wall forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "nod",
+      "think"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Bring a mitten, Frosty. You'll need it.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer, your eyebrows are on fire.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "ouch"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That's called style.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin runs to the shop that sells everything.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, do you sell fire?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fire, lad? Here? That's like selling sand at the beach.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "think",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But ice can start a fire, if you shape it right.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FWOOSH!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "magic",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry's fish freezes mid flop.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake",
+      "facepalm"
+     ],
+     "holds": [
+      "fish",
+      "cup"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sunset. Kevin steps up to the Great Torch.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "think"
+     ],
+     "holds": [
+      "cup",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FWOOSH!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "think",
+      "think"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The Great Torch turns into a giant popsicle.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nice ice cream, Frosty! My turn.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Slayer shows off with the biggest blast in town history.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It misses the torch and hits the castle tower.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "run"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Help! The tower is falling on me!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [6, 3, 6]\nscore 6/10; 5.1s: the 'Mayor' name tag sits on top of the character's hat and nearly touches the 'ONE' caption, so it looks cramped and pasted on.; 5.1s: a second character at the left edge is cropped mid-head. Only the hat and body show, with no face, which looks like a framing mistake.; 10.3s: the 'IT' caption collides with the pom-pom on the character's beanie, so the caption and the character overlap.; 20.6s: a yellow round prop behind 'FREEZES' pokes out above the caption and looks like a stray glyph or glitch. A pink-legged figure is also cut off at the left edge with no head visible.; 36.0s: the 'FIRE' caption almost touches the top of Mia's hair, leaving no breathing room.; 66.8s: Kevin's outstretched hand meets Slayer's raised arm so closely that they appear to merge. Kevin's other arm is also chopped off at the left frame edge.; 5.1s, 10.3s, 30.8s, 36.0s and 56.5s: many shots are a single character standing centered and facing the camera with little action, so the middle stretch feels repetitive.; 72.0s–76.5s: the giveaway end card uses a completely different, more realistic Roblox render style and different characters from the story. It is jarring, and it replaces the promised next-part hook with a promo. | to reach 9: Give the captions and name tags fixed safe margins so they never touch hats or hair. Move 'IT' (10.3s) and 'FIRE' (36.0s) higher or into a clear band, and put the 'Mayor' tag (5.1s) beside the character instead of on "
+  },
+  {
+   "story": "202612242132-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, everyone breathes fire. Except Kevin 🔥 (Part 2)",
+   "description": "The castle is burning, the whole town makes it worse, and Kevin has one choice: save his name or save the kid who mocked him.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "fire breath",
+    "ice powers",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "Kevin can't light a candle. Now the castle is burning.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "hide"
+     ],
+     "holds": [
+      "cup",
+      "",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The whole town sprints in to help.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "run",
+      "run"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They all breathe fire on the fire.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie5",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "magic",
+      "magic",
+      "magic"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It doubles. The mayor's hat catches.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie3",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "ouch",
+      "scared",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Stop! You're feeding it!",
+     "voice": "mia",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "townie5"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! I can't get out!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "run"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, wait! The sun is almost gone!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "60",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "If he helps Slayer, he loses his name forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "think",
+     "actions": [],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin sets down his cocoa.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "plant",
+      "think"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's never once been nice to me.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Kevin runs straight into the flames.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FWOOSH!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "4",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every single flame freezes in midair.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A whole tower of fire, turned to clear blue ice.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "get_up",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You saved me? Why?",
+     "voice": "slayer",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "get_up"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You'd do the same. Probably.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Probably not, honestly.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the sun is setting. His torch is still frozen.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then the last sunbeam hits the frozen flames.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "point"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The ice bends it into one blazing dot. Right on the torch.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "jump",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FWOOM! The Great Torch roars to life.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Told you, lad. Ice can start a fire.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's name goes up on the Fire Wall. In ice.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cheer",
+      "nod",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin still can't light his own birthday candles.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "walk_in"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "sign": "1 YEAR LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Move over, Frosty. I got this.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "cake"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He can't make fire. He just lights the Great Torch every year.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Last ice kid we had? He's the one who froze that well.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "think",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "That night, the frozen well cracked. Something inside blinked.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 3, 6]\nscore 6/10; 5.1s: the 'Mayor' name tag sits on top of the character's hat and nearly touches the 'ONE' caption, so it looks cramped and pasted on.; 5.1s: a second character at the left edge is cropped mid-head. Only the hat and body show, with no face, which looks like a framing mistake.; 10.3s: the 'IT' caption collides with the pom-pom on the character's beanie, so the caption and the character overlap.; 20.6s: a yellow round prop behind 'FREEZES' pokes out above the caption and looks like a stray glyph or glitch. A pink-legged figure is also cut off at the left edge with no head visible.; 36.0s: the 'FIRE' caption almost touches the top of Mia's hair, leaving no breathing room.; 66.8s: Kevin's outstretched hand meets Slayer's raised arm so closely that they appear to merge. Kevin's other arm is also chopped off at the left frame edge.; 5.1s, 10.3s, 30.8s, 36.0s and 56.5s: many shots are a single character standing centered and facing the camera with little action, so the middle stretch feels repetitive.; 72.0s–76.5s: the giveaway end card uses a completely different, more realistic Roblox render style and different characters from the story. It is jarring, and it replaces the promised next-part hook with a promo. | to reach 9: Give the captions and name tags fixed safe margins so they never touch hats or hair. Move 'IT' (10.3s) and 'FIRE' (36.0s) higher or into a clear band, and put the 'Mayor' tag (5.1s) beside the character instead of on "
   }
  ],
  "posted": [
