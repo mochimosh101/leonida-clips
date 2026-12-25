@@ -181,8 +181,11 @@ def pick_text(reason: str, g: dict) -> str:
 
 def run_pick(yt, cfg: dict, g: dict, dry: bool) -> None:
     now = dt.datetime.now(dt.timezone.utc)
+    if dry:          # rehearsal: choose among the last month's comments, whatever the giveaway dates and time of day
+        g = {**g, "start": (now - dt.timedelta(days=30)).isoformat(), "end": now.isoformat(),
+             "picks": {**g["picks"], "lookback_hours": 24 * 30}}
     people = tally(yt, {**g, "min_videos": 1})[0]        # new accounts are left out here too
-    if not pick_due(people, g, now):
+    if not dry and not pick_due(people, g, now):
         print("no pick due (outside the giveaway, too early today, or already picked today)")
         return
     cands = pick_candidates(people, g, now)
