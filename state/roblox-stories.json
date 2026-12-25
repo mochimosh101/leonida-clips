@@ -1,1535 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241509-1",
-   "part": 1,
-   "parts": 3,
-   "title": "In THIS town, your fish grants a wish a day 🐟",
-   "description": "Every pet fish in Town 52 grants one wish a day. Kevin's fish Gary, the last gift from his best friend, only ever says no. Three days before the Full Moon Fair, Slayer makes a greedy wish at the forbidden lake.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "wishing fish",
-    "underdog",
-    "kevin",
-    "barry",
-    "spawn point",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every pet fish grants one wish a day.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No wish by the full moon? Your fish swims away forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "hide"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor wished for a giant statue of himself.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie4"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "strut"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "sparkle",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman wished for rocket shoes. Mail arrives by crash landing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "knockback"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma wished for endless cookies. Her kitchen exploded.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But nobody ever fishes in the lake.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie2"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "They say something huge sleeps at the bottom.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie2"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Everyone's fish grants wishes. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Wish time! Gary, I wish for a bike!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary blew one tiny bubble. No.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary came from Tom, Kevin's best friend. Tom moved away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "photo"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three days to the fair. Kevin brought Gary to school.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "strut",
-      "look_phone"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "3",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My fish gave me a golden sword. Yours?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "fish"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612241509-1",
-   "part": 2,
-   "parts": 3,
-   "title": "In THIS town, your fish grants a wish a day 🐟 (Part 2)",
-   "description": "Every pet fish in Town 52 grants one wish a day. Kevin's fish Gary, the last gift from his best friend, only ever says no. Three days before the Full Moon Fair, Slayer makes a greedy wish at the forbidden lake.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "wishing fish",
-    "underdog",
-    "kevin",
-    "barry",
-    "spawn point",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "Watch this. Wish time! I wish I could fly!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary said no and splashed him right in the face.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "ouch",
-      "dance"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your fish is broken, noob. It's going back to the lake.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'll trade you a cookie for him. Final offer.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "cookie",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No way. Gary is all Tom left me.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "think"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin ran to Barry's shop.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "",
-     "sign": "BARRY'S SHOP",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary? Lovely fish. Never granted a wish, has he?",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Not one! Is he broken?",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's not broken, lad. You're just asking it wrong.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night, Slayer sneaked to the forbidden lake.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "sneak"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "",
-     "sign": "MIDNIGHT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I wish for the biggest wish ever!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The lake started to shake.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Two giant eyes opened under the water.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612241509-1",
-   "part": 3,
-   "parts": 3,
-   "title": "In THIS town, your fish grants a wish a day 🐟 (Part 3)",
-   "description": "At the Full Moon Fair Gary must grant a wish or go back to the lake forever, but Slayer's wish has woken the giant King Fish. Kevin stands between the wave and his rival and finally asks Gary the right question.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "wishing fish",
-    "underdog",
-    "kevin",
-    "barry",
-    "spawn point",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "Kevin's fish only says no. And something just woke up.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Full Moon Fair. Last chance to save Gary.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "neutral",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "FULL MOON FAIR",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Look, everyone! Kevin brought the broken fish!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "point",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Wish time! Gary, please, anything at all!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "facepalm"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Gary blew his biggest no bubble yet. Everyone laughed.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Rules are rules, lad. Gary goes back at midnight.",
-     "voice": "barry",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "bucket",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin held Gary close. He couldn't answer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "barry"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "nod"
-     ],
-     "holds": [
-      "fish",
-      "bucket"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But the castle moat exploded.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "run"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "A fish bigger than the castle rose out.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I only wished for the biggest wish! Not this!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point"
-     ],
-     "holds": [
-      "fish",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The whole town ran to the square.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run",
-      "run"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Everyone wished it away. Nothing worked.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "townie6",
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "magic",
-      "cry"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A giant wave rose over the rooftops.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "hide",
-      "run"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer tripped. His golden fish flew away.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "point"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Help! My leg is stuck!",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "run"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin ran toward the wave, not away.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "block",
-      "hide"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sorry, Gary. Tom would know what to wish.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "hide"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You're asking him wrong, lad. Ask him!",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "street_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary, will that wave hit my friend?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary blew one tiny bubble. No.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The wave froze solid, an inch from Slayer's nose.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "show"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Gary never refused wishes. His no always came true.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "mia",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "get_up"
-     ],
-     "holds": [
-      "fish",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Okay. Now I'll trade three cookies for him.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "cookie",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Still no.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "facepalm"
-     ],
-     "holds": [
-      "fish",
-      "cookie"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Now the whole town lines up to ask Gary questions.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "point"
-     ],
-     "holds": [
-      "fish",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "1 WEEK LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary, will Town One ever come back?",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "show"
-     ],
-     "holds": [
-      "",
-      "fish"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gary blew his first ever bubble. Yes.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Right. I'd better restock, then.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612241420-0",
    "part": 1,
    "parts": 2,
@@ -111377,6 +109848,1538 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 9.9s: Gym Bro's hands clip through the bodies of the characters beside him (body intersection).; 9.9s: Wrong character visual: the narration's gym bro is shown as a pink-haired girl-like figure.; 9.9s: The 'Gym Bro' character's outstretched arms push into the bystanders on both sides. The left hand sinks into the brown-haired girl's arm and torso, and the right hand disappears into the figure holding the teddy bear at the right edge.; 9.9s: The 'Gym Bro' is shown as a small pink-haired figure in a yellow top with a shocked face. Nothing about the character reads as a gym bro, so the picture contradicts the label and narration.; 9.9s: Heavy white speed-line overlay covers most of the frame and makes the scene look cluttered.; 14.8s: The 'IT'S' caption sits directly across the Mailman's hat and forehead, overlapping his head just above his eyes.; 14.8s: The scene is crushed nearly to black, so the character is barely readable.; 14.8s: The Mailman's design changes from the beanie version at 4.9s to a blue cap, which reads as a different character.; 4.9s: The Mailman is holding Kevin's signature teddy bear, which confuses who is who. His bear hand also sits inside the right-side UI zone.; 1.0s: Kevin's arm reaches into the blue-haired character, and the bear sits ambiguously between them, which looks like overlap. A partial figure with a cut-off head sits at the right edge in the UI zone.; 39.5s: The caption says 'CRYING' but Ba"
+  },
+  {
+   "story": "202612241509-1",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, your fish grants a wish a day 🐟",
+   "description": "Every pet fish in Town 52 grants one wish a day. Kevin's fish Gary, the last gift from his best friend, only ever says no. Three days before the Full Moon Fair, Slayer makes a greedy wish at the forbidden lake.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "wishing fish",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every pet fish grants one wish a day.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No wish by the full moon? Your fish swims away forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "hide"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor wished for a giant statue of himself.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "strut"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "sparkle",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman wished for rocket shoes. Mail arrives by crash landing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "knockback"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma wished for endless cookies. Her kitchen exploded.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But nobody ever fishes in the lake.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie2"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "They say something huge sleeps at the bottom.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie2"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Everyone's fish grants wishes. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wish time! Gary, I wish for a bike!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary blew one tiny bubble. No.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary came from Tom, Kevin's best friend. Tom moved away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days to the fair. Kevin brought Gary to school.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "strut",
+      "look_phone"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My fish gave me a golden sword. Yours?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "fish"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 15.5s: action not shown. The narration says 'EXPLODED', but Grandma just stands smiling with no explosion visible.; 9.3s: broken body. The mailman's legs and body appear to pass through the character lying on the ground.; 15.5s: caption says 'EXPLODED' with the Grandma label, but Grandma just stands smiling. No explosion, smoke or debris is visible.; 15.5s: the 'Grandma' name tag sits right on top of her spiky hair and nearly touches her head.; 9.3s: the mailman's legs and body appear to sink into the character lying on the ground instead of tripping over them. The bodies look like they intersect.; 9.3s: the character at the right edge has their face cut off and inside the right-side UI area.; 34.2s: the big yellow '3' overlay sits directly on the '1' of the chalkboard '1 + 1 = ?', making both hard to read and messy.; 34.2s: the pink-haired girl acting as the teacher looks like MiaTradez, so a regular cast member may be playing the teacher role.; 34.2s: Kevin is pressed tightly against Slayer and may be clipping into him.; 6.2s, 15.5s, 18.7s, 21.8s, 24.9s, 28.0s, 31.1s, 37.3s: most shots are one character standing in the middle facing the camera with little happening, which feels repetitive.; 40.4s–46.0s: the giveaway outro switches to a glossy AI-render art style that clashes with the rest of the video.; 40.4s–46.0s: there is no visible next-part hook at the end; the video closes on a static giveaway card that runs for abou"
+  },
+  {
+   "story": "202612241509-1",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, your fish grants a wish a day 🐟 (Part 2)",
+   "description": "Every pet fish in Town 52 grants one wish a day. Kevin's fish Gary, the last gift from his best friend, only ever says no. Three days before the Full Moon Fair, Slayer makes a greedy wish at the forbidden lake.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "wishing fish",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "Watch this. Wish time! I wish I could fly!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary said no and splashed him right in the face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "ouch",
+      "dance"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your fish is broken, noob. It's going back to the lake.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'll trade you a cookie for him. Final offer.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "cookie",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No way. Gary is all Tom left me.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "think"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran to Barry's shop.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "BARRY'S SHOP",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary? Lovely fish. Never granted a wish, has he?",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not one! Is he broken?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's not broken, lad. You're just asking it wrong.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Slayer sneaked to the forbidden lake.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "sneak"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I wish for the biggest wish ever!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The lake started to shake.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Two giant eyes opened under the water.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 15.5s: action not shown. The narration says 'EXPLODED', but Grandma just stands smiling with no explosion visible.; 9.3s: broken body. The mailman's legs and body appear to pass through the character lying on the ground.; 15.5s: caption says 'EXPLODED' with the Grandma label, but Grandma just stands smiling. No explosion, smoke or debris is visible.; 15.5s: the 'Grandma' name tag sits right on top of her spiky hair and nearly touches her head.; 9.3s: the mailman's legs and body appear to sink into the character lying on the ground instead of tripping over them. The bodies look like they intersect.; 9.3s: the character at the right edge has their face cut off and inside the right-side UI area.; 34.2s: the big yellow '3' overlay sits directly on the '1' of the chalkboard '1 + 1 = ?', making both hard to read and messy.; 34.2s: the pink-haired girl acting as the teacher looks like MiaTradez, so a regular cast member may be playing the teacher role.; 34.2s: Kevin is pressed tightly against Slayer and may be clipping into him.; 6.2s, 15.5s, 18.7s, 21.8s, 24.9s, 28.0s, 31.1s, 37.3s: most shots are one character standing in the middle facing the camera with little happening, which feels repetitive.; 40.4s–46.0s: the giveaway outro switches to a glossy AI-render art style that clashes with the rest of the video.; 40.4s–46.0s: there is no visible next-part hook at the end; the video closes on a static giveaway card that runs for abou"
+  },
+  {
+   "story": "202612241509-1",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, your fish grants a wish a day 🐟 (Part 3)",
+   "description": "At the Full Moon Fair Gary must grant a wish or go back to the lake forever, but Slayer's wish has woken the giant King Fish. Kevin stands between the wave and his rival and finally asks Gary the right question.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "wishing fish",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "Kevin's fish only says no. And something just woke up.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Full Moon Fair. Last chance to save Gary.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "neutral",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "FULL MOON FAIR",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Look, everyone! Kevin brought the broken fish!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "point",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Wish time! Gary, please, anything at all!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "facepalm"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Gary blew his biggest no bubble yet. Everyone laughed.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Rules are rules, lad. Gary goes back at midnight.",
+     "voice": "barry",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "bucket",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin held Gary close. He couldn't answer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "barry"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "nod"
+     ],
+     "holds": [
+      "fish",
+      "bucket"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But the castle moat exploded.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "run"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "A fish bigger than the castle rose out.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I only wished for the biggest wish! Not this!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "fish",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The whole town ran to the square.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run",
+      "run"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone wished it away. Nothing worked.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "townie6",
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "magic",
+      "cry"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A giant wave rose over the rooftops.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide",
+      "run"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer tripped. His golden fish flew away.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "point"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Help! My leg is stuck!",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "run"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin ran toward the wave, not away.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "hide"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry, Gary. Tom would know what to wish.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "hide"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You're asking him wrong, lad. Ask him!",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "street_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary, will that wave hit my friend?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary blew one tiny bubble. No.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The wave froze solid, an inch from Slayer's nose.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "show"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Gary never refused wishes. His no always came true.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "get_up"
+     ],
+     "holds": [
+      "fish",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay. Now I'll trade three cookies for him.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "cookie",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Still no.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [
+      "fish",
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Now the whole town lines up to ask Gary questions.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "1 WEEK LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary, will Town One ever come back?",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "show"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gary blew his first ever bubble. Yes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Right. I'd better restock, then.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 15.5s: action not shown. The narration says 'EXPLODED', but Grandma just stands smiling with no explosion visible.; 9.3s: broken body. The mailman's legs and body appear to pass through the character lying on the ground.; 15.5s: caption says 'EXPLODED' with the Grandma label, but Grandma just stands smiling. No explosion, smoke or debris is visible.; 15.5s: the 'Grandma' name tag sits right on top of her spiky hair and nearly touches her head.; 9.3s: the mailman's legs and body appear to sink into the character lying on the ground instead of tripping over them. The bodies look like they intersect.; 9.3s: the character at the right edge has their face cut off and inside the right-side UI area.; 34.2s: the big yellow '3' overlay sits directly on the '1' of the chalkboard '1 + 1 = ?', making both hard to read and messy.; 34.2s: the pink-haired girl acting as the teacher looks like MiaTradez, so a regular cast member may be playing the teacher role.; 34.2s: Kevin is pressed tightly against Slayer and may be clipping into him.; 6.2s, 15.5s, 18.7s, 21.8s, 24.9s, 28.0s, 31.1s, 37.3s: most shots are one character standing in the middle facing the camera with little happening, which feels repetitive.; 40.4s–46.0s: the giveaway outro switches to a glossy AI-render art style that clashes with the rest of the video.; 40.4s–46.0s: there is no visible next-part hook at the end; the video closes on a static giveaway card that runs for abou"
   }
  ],
  "posted": [
