@@ -1,278 +1,6 @@
 {
   "queue": [
     {
-      "title": "Noob calls customer service from the counter \ud83d\udc80 Roblox",
-      "hook": "Calling support. He's right there.",
-      "scene": "shop",
-      "start_cast": [
-        "kevin",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Calling customer service. Could take hours, bro.",
-          "expr": "neutral",
-          "action": "look_phone",
-          "hold": "phone"
-        },
-        {
-          "who": "barry",
-          "text": "Barry's Shop. Kevin, I can see you.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": "phone"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, my cup has a hole in it.",
-          "expr": "sad",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Please hold. Hmm hmm hmmm, hmm hmm.",
-          "expr": "smug",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, this hold music actually slaps.",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Transferring you to Returns.",
-          "expr": "neutral",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Returns department. Barry speaking. Again.",
-          "expr": "neutral",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Sorry. Phones feel less scary than faces.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Understood. I'll ring you back.",
-          "expr": "smug",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "He's calling! Bro, I don't answer calls!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        }
-      ],
-      "description": "Kevin phones Barry's customer service line... while standing at Barry's counter. Barry's Shop by Spawn Point.",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "customer service",
-        "barrys shop",
-        "roblox funny"
-      ]
-    },
-    {
-      "title": "Alien pretends to be human at Barry's Shop \ud83d\udc80 Roblox",
-      "hook": "Totally normal human customer.",
-      "scene": "shop",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Greetings, fellow Earth human. I am extremely normal.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Lovely. Your antenna is showing.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That is my hat. A normal human hat.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "One burger. Three coins, please.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "burger"
-        },
-        {
-          "who": "slayer",
-          "text": "Delicious metal snack. Payment complete.",
-          "expr": "happy",
-          "action": "eat",
-          "hold": "coin"
-        },
-        {
-          "who": "barry",
-          "text": "You ate the payment.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "My planet has no burgers. Only tax forms.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I know. Zorp. Undercover since 2006.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Commander Zorp?! You run a shop?!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Indeed. Burger's still three coins, soldier.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": ""
-        }
-      ],
-      "description": "An alien tries very hard to blend in at Barry's Shop. Barry has a secret of his own.",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "alien",
-        "barrys shop",
-        "roblox funny"
-      ]
-    },
-    {
-      "title": "Fortune teller can only predict the present \ud83d\udc80 Roblox",
-      "hook": "Psychic. Four seconds late.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "The cup reveals... someone is standing at my stall.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "cup"
-        },
-        {
-          "who": "slayer",
-          "text": "That's me. I'm literally right here.",
-          "expr": "angry",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "The cup says... you are wearing a shirt.",
-          "expr": "smug",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "How did you... wait, everyone wears shirts.",
-          "expr": "shocked",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Soon, you will say 'this is a scam.'",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "This is a sc... okay, that's spooky.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "My nan was psychic too. Always four seconds late.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "My turn. I see you refunding me.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "cup"
-        },
-        {
-          "who": "mia",
-          "text": "Ooh. I see someone leaving my stall.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I'm not leaving, I paid for...",
-          "expr": "angry",
-          "action": "walk_out",
-          "hold": ""
-        }
-      ],
-      "description": "MiaTradez's fortune telling has one small problem: it only predicts what's already happening.",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "fortune teller",
-        "psychic",
-        "roblox funny"
-      ]
-    },
-    {
       "title": "Barry lags one answer behind \ud83d\udc80 Roblox",
       "hook": "Barry is lagging. Badly.",
       "scene": "shop",
@@ -19909,6 +19637,292 @@
         "median 6/10 over [6, 6, 6]; score 6/10; 5.4s: Mia says 'THIS COIN. RAREST COIN ALIVE.' but the object in her hand looks like a thin gold stick. No recognizable coin is visible, so the punchline object doesn't read.; 16.3s: Mia's balloon sits right behind her 'MiaTradez' name tag and crowds her head; the tag and balloon visually collide.; 16.3s: Slayer's balloon floats right next to his face and squeezes against his name tag, making the frame cluttered.; 1.0s/32.7s: name tags overlap background shop signs ('ITEMS', 'PETS'), so the half-hidden sign text looks messy behind the tags.; 5.4s\u201332.7s: the whole top third of the frame is empty orange wall, leaving an awkwardly bottom-heavy layout with the characters small in the lower half.; Continuity: the sword appears at 1.0s, 5.4s and 32.7s but is gone at 10.9s\u201321.8s without explanation.; Story/visual: the hook 'Losing everything' is never shown visually; the streak loss at 32.7s is just two characters standing still, with no reaction or loss beat on screen.; 27.2s: a static close-up of Mia standing still with no bubble or action is a dead moment. | to reach 9: At 5.4s, model a clear, large gold coin (round, shiny, maybe sparkle FX) in Mia's hand so the 'rarest coin' gag reads instantly.; Reposition the balloons at 16.3s/21.8s so they float above and to the side of the name tags, not behind them or next to faces.; Frame the camera tighter or lower so the characters fill more of the vertical frame instead of leaving the top third as empty wall.; Keep props consistent: either Slayer has the sword throughout or show him trading it away.; Show the 'losing everything' payoff visually at 32.7s: Slayer's items vanishing, a streak counter shattering, or an exaggerated reaction animation.; Give the 27.2s close-up motion or a reaction beat (a sigh, a head turn, a small speech bubble) so it isn't a static hold.; Move name tags or blur the background signs so tag text never sits over half-visible sign lettering. || score 6/10; 16.3s: Mia's red balloon sits directly over her 'MiaTradez' name tag, partly hiding the label.; 16.3s: Slayer's balloon overlaps his own raised arm and floats awkwardly beside his head, so the prop staging looks cluttered.; 5.4s: The line is 'THIS COIN. RAREST COIN ALIVE.' but no readable coin is shown. Mia holds a thin yellow stick next to a red cube, so the key prop is unclear.; 21.8s: Slayer's balloon from the 16.3s trade has vanished, even though he says he won streak 43. This is a prop continuity break.; 1.0s/32.7s: Name tags overlap the shop sign text behind them ('ITEMS', 'PETS'), creating messy text-on-text clutter.; Top third of every story frame (about y=110-340) is empty orange wall, so the layout feels bottom-heavy after the title disappears. | to reach 9: Keep balloons and other held props clear of name tags and faces. Hold the balloon on the outer side, below the tag line.; Show an actual, recognizable coin prop, gold and round, in Mia's hand at 5.4s, and show it changing hands.; Keep Slayer holding the balloon after the trade, or show him trading it away, so the props stay consistent.; Move name tags, or blur or remove the background sign text behind them, so text never stacks on text.; Frame the characters slightly larger or higher, or keep a small persistent streak counter in the empty upper area, to fill the dead space. || score 6/10; 5.4s: Mia says 'This coin. Rarest coin alive,' but she is holding a red cube on a yellow stick. It does not read as a coin, so the key prop of the joke is unclear.; 16.3s: Mia still holds a red balloon after trading it to Slayer, so both characters have one. This continuity error makes the trade confusing.; 16.3s: Mia's balloon sits right over her head and name tag, crowding her face area.; 5.4s\u201332.7s: the top third of the frame is empty orange sky with no persistent title or streak counter, which leaves an awkward empty layout.; 27.2s: the close-up of Mia has no bubble or caption, so the beat (presumably 'free') is unclear without audio. | to reach 9: At 5.4s, give Mia a clearly readable gold coin prop (a flat, round, shiny disc) instead of the red cube on a stick.; Remove Mia's balloon after the trade at 16.3s, or show her pulling a second balloon out, so the trade logic is consistent.; Keep a persistent 'STREAK: 40/42/43' counter or the episode title in the empty upper area to fill the dead space and track the escalation.; Add a caption or bubble to the 27.2s close-up so the punchline beat reads without sound."
       ],
       "at": "2026-12-25T18:47:19Z"
+    },
+    {
+      "title": "Noob calls customer service from the counter \ud83d\udc80 Roblox",
+      "hook": "Calling support. He's right there.",
+      "scene": "shop",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Calling customer service. Could take hours, bro.",
+          "expr": "neutral",
+          "action": "look_phone",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "Barry's Shop. Kevin, I can see you.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": "phone"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, my cup has a hole in it.",
+          "expr": "sad",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Please hold. Hmm hmm hmmm, hmm hmm.",
+          "expr": "smug",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, this hold music actually slaps.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Transferring you to Returns.",
+          "expr": "neutral",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Returns department. Barry speaking. Again.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Sorry. Phones feel less scary than faces.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Understood. I'll ring you back.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "He's calling! Bro, I don't answer calls!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin phones Barry's customer service line... while standing at Barry's counter. Barry's Shop by Spawn Point.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "customer service",
+        "barrys shop",
+        "roblox funny"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 1.0s: Kevin's hand/arm pokes into Barry's shoulder and arm, so the two characters pass through each other.; 13.1s: Kevin's arm intersects Barry's raised arm and shoulder, so the two characters pass through each other.; 1.0s: Kevin's left arm reaches across the gap, and his yellow hand overlaps and sinks into Barry's right shoulder/upper arm. The two bodies intersect.; 13.1s: Kevin's extended arm again passes into Barry's raised arm and shoulder. His hand sits inside Barry's silhouette instead of resting against it.; 8.8s: Barry's right hand pushes into Kevin's left arm/torso edge. His legs are crossed at an awkward, rubbery angle.; 21.9s: Barry's outstretched hand butts directly against Kevin's body, so the two characters read as touching or merging.; 1.0s: The episode title cards sit on top of the shelf props, which makes the opening frame cluttered.; 30.7s\u201334.4s: The giveaway end card switches to a completely different 3D art style and character set, which feels pasted on. | to reach 9: Space Barry and Kevin farther apart, or shorten Kevin's reaching pose, so no hand or arm ever overlaps the other character's body (1.0s, 13.1s).; Keep Barry's gesturing arm clear of Kevin at 8.8s and 21.9s, and fix the crossed-leg pose at 8.8s.; Give the title cards a clean backing panel, or move them off the busy shelves, for the opening frame.; Make the end card match the episode's art style, or shorten it. || score 3/10; FATAL: 13.1s: Two characters passing through each other. Kevin's arm and hand clip through Barry's arm and shoulder.; 1.0s: Kevin's hand pokes into Barry's shoulder/arm (body intersection).; 13.1s: Kevin's reaching arm and yellow hand pass straight through Barry's raised arm and shoulder. The two characters visibly intersect instead of one being in front of the other.; 1.0s: Kevin's outstretched hand sinks into Barry's right shoulder or arm area, giving the same clipping impression.; 8.8s and 21.9s: Barry's extended hand pushes into the edge of Kevin's torso and hand. The characters are crammed together with no gap.; 1.0s: The PART 29 badge and title cards sit directly on top of the shelf props, which looks cluttered.; 26.3s: Barry disappears entirely while Kevin talks about him calling. No phone or call action is shown, so the beat reads as an empty single-character shot.; 30.7s / 34.4s: The end promo switches to a photoreal 3D render style that doesn't match the flat cartoon skit. The right-hand promo character's face drifts into the right-side UI zone. | to reach 9: Space the two characters further apart, or limit their arm reach, so no hand or arm ever overlaps the other character's body (fix 1.0s, 8.8s, 13.1s, 21.9s).; If arms must cross, layer them properly with clear depth order instead of interpenetrating.; Show the phone call visually: a phone prop in Barry's hand, a ringing phone icon near Kevin at 26.3s, or a split-screen.; Give the PART/title cards their own clean background band rather than overlaying the shelves.; Keep the promo characters fully inside the safe zone and use art that matches the skit's style. || score 3/10; FATAL: 1.0s: Kevin's arm and hand clip into Barry's body (two characters passing through each other).; 13.1s: Kevin's and Barry's arms pass through each other.; 21.9s: Barry's hand pushes through Kevin's arm and torso.; 1.0s: Kevin's outstretched yellow hand and blue arm overlap and clip into Barry's shoulder and arm area; the two bodies intersect instead of touching.; 13.1s: Kevin's reaching arm and Barry's raised arm pass through each other in the gap between the characters, making the limbs read as tangled or clipped.; 21.9s: Barry's extended hand pushes into Kevin's arm and torso edge, another body overlap.; 8.8s: Barry's hand reaches right up to Kevin's torso, so the bodies nearly intersect.; 26.3s: Kevin stands alone, centred, facing camera, a static shot during the punchline beat.; 30.7s-34.4s: The giveaway end card switches to glossy 3D stock-style figures that don't match the episode's flat art style, which feels tacked on; the lower bodies also sit in the bottom UI zone.; Overall: Most frames are the same two-shot with characters standing in place and only arm poses changing. The phone and calling gag is never shown (no phone props or call visuals). | to reach 9: Space Barry and Kevin further apart, or limit arm swing, so no hand or arm ever overlaps or enters the other character's body (1.0s, 13.1s, 21.9s).; Add phone props and call visuals (phone at the ear, a ringing icon, a 'hold music' note effect) so the 'calling support' action is actually shown.; Vary the staging with camera cuts, close-ups on reactions and movement, instead of the same static two-shot.; Make the end card match the episode's 2D art style, or keep it shorter and cleaner."
+      ],
+      "at": "2026-12-25T20:27:39Z"
+    },
+    {
+      "title": "Alien pretends to be human at Barry's Shop \ud83d\udc80 Roblox",
+      "hook": "Totally normal human customer.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Greetings, fellow Earth human. I am extremely normal.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. Your antenna is showing.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That is my hat. A normal human hat.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "One burger. Three coins, please.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "burger"
+        },
+        {
+          "who": "slayer",
+          "text": "Delicious metal snack. Payment complete.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "You ate the payment.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My planet has no burgers. Only tax forms.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I know. Zorp. Undercover since 2006.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Commander Zorp?! You run a shop?!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Indeed. Burger's still three coins, soldier.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        }
+      ],
+      "description": "An alien tries very hard to blend in at Barry's Shop. Barry has a secret of his own.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "alien",
+        "barrys shop",
+        "roblox funny"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 5.0s-24.8s: The action is not shown. The dialogue centers on the customer's visible antenna, but no antenna appears on him in any frame.; 9.9s / 14.9s: Barry's arm and hand push into the customer's torso and shoulder, so one body passes into another.; 5.0s: Barry's line 'Your antenna is showing' references an antenna, but no antenna is visible on xX_SLAYER_Xx in any frame (only a hood/hair), so the punchline has nothing to land on.; 9.9s and 14.9s: Barry's outstretched arm runs straight into the customer's torso and shoulder area, and the hand appears to sink into his body instead of resting on it.; 14.9s: 'Delicious metal snack' implies the customer is eating a coin, but no coin or eating action is shown.; 1.0s: The customer is half off-screen on the right, with his face partly inside the right-side UI zone during the hook.; 1.0s: The PART 29 title card sits over the shelf props, which makes the hook layout feel cluttered.; 5.0s-24.8s: Staging barely changes. Both characters stand in the same spots behind the counter for about 25 seconds, with only small arm movements.; 34.7s-39.0s: The giveaway end card uses a different, more realistic 3D style from the cartoon skit, so it feels tacked on. | to reach 9: Add a clearly visible antenna poking out of the customer's hood, so the 'antenna' and 'normal human hat' lines match what is on screen.; Stop Barry's reaching arm at the customer's surface, with the hand resting on the shoulder or holding out a coin, so no part sinks into the other body.; Show the customer actually biting the coin when he says 'Delicious metal snack'.; Bring the customer fully into the safe zone during the hook at 1.0s.; Add staging variety, such as close-ups, an antenna reveal zoom, or a reaction shot when 'Commander Zorp' is revealed. || score 3/10; FATAL: 9.9s: Barry's hand and arm clip into xX_SLAYER_Xx's shoulder/torso (one body passing through another).; 14.9s: Barry's hand again clips into Slayer's shoulder/chest.; 9.9s: Barry's outstretched arm runs straight into xX_SLAYER_Xx's shoulder and torso. The hand sinks into the other character's body instead of stopping in front of it.; 14.9s: Same clipping. Barry's hand passes into Slayer's shoulder/chest area.; 14.9s: Slayer's raised arm shoots horizontally off the right edge of the frame and gets cut off by the frame border.; 5.0s: Barry says 'Your antenna is showing', but Slayer has no antenna or anything visibly sticking out. The gag isn't shown on screen.; 14.9s: 'Delicious metal snack. Payment complete.' Slayer is never shown eating a coin or any metal object, so the action isn't visible.; 1.0s: Slayer's face is half off-screen inside the right-side UI zone during the hook frame.; All shop frames: the 'BARRY'S SHOP' sign sits in the top UI bar zone and would be partly covered on phones.; 19.8s: Inconsistent emphasis coloring in the bubble. 'TAX' is red but 'FORMS' is black, which looks like a mistake.; 5.0s\u201324.8s: Staging is very static. The same two-shot repeats with only small arm poses changing, and there are no cuts or props. | to reach 9: Fix the arm-reach pose at 9.9s and 14.9s so Barry's hand stops in front of Slayer's body. Better, have him hold out an actual coin or burger prop with no intersection.; Actually show the gags: give Slayer a visible antenna poking out of the hat at 5.0s, and show him chomping a coin at 14.9s.; Keep Slayer's arms inside the frame, and have him already fully in frame, face clear of the side zone, at 1.0s.; Move the 'BARRY'S SHOP' sign down into the safe area, or drop it.; Make the bubble emphasis coloring consistent.; Add camera variety such as close-ups on the reveal at 24.8s, reaction zooms and prop inserts so it isn't the same static two-shot throughout. || score 3/10; FATAL: 9.9s: Barry's arm clips through xX_SLAYER_Xx's torso (two characters passing through each other).; 14.9s: Barry's arm again passes into xX_SLAYER_Xx's body.; 1.0s: xX_SLAYER_Xx's name tag floats over empty wall at x~370, while the character is half off-screen at the right edge, with his face inside the right-side red UI zone.; 1.0s: The title text 'TOTALLY NORMAL HUMAN CUSTOMER.' sits on top of the busy shelf props, which makes the opening feel cluttered.; 5.0s: Barry says 'Your antenna is showing', but no antenna is visible on xX_SLAYER_Xx, so the joke's visual is missing.; 9.9s: Barry's extended arm pushes into xX_SLAYER_Xx's torso; the hand clips through his chest and arm.; 14.9s: Barry's arm again intersects xX_SLAYER_Xx's body and shoulder, so the two characters pass through each other.; 9.9s, 14.9s, 24.8s: xX_SLAYER_Xx's raised arm and torso sit deep in the right red zone, and his head and hood shape looks malformed at the back.; Overall, most dialogue frames are the same static two-shot with little staging variation. | to reach 9: Shorten Barry's reach (or move the characters apart) so his hand stops at the customer's chest without penetrating it at 9.9s and 14.9s.; Add a visible antenna poking out of the customer's 'hat' when Barry calls it out at 5.0s.; At 1.0s, either keep the name tag hidden until the customer is in frame, or attach it to the character and bring him in before the tag appears.; Position the customer slightly left so his face and torso stay clear of the right UI zone.; Add camera variety (close-ups on the reveal and the 'Commander Zorp' moment) to break up the static two-shot."
+      ],
+      "at": "2026-12-25T21:29:53Z"
+    },
+    {
+      "title": "Fortune teller can only predict the present \ud83d\udc80 Roblox",
+      "hook": "Psychic. Four seconds late.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "The cup reveals... someone is standing at my stall.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        },
+        {
+          "who": "slayer",
+          "text": "That's me. I'm literally right here.",
+          "expr": "angry",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "The cup says... you are wearing a shirt.",
+          "expr": "smug",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "How did you... wait, everyone wears shirts.",
+          "expr": "shocked",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Soon, you will say 'this is a scam.'",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "This is a sc... okay, that's spooky.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "My nan was psychic too. Always four seconds late.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My turn. I see you refunding me.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        },
+        {
+          "who": "mia",
+          "text": "Ooh. I see someone leaving my stall.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I'm not leaving, I paid for...",
+          "expr": "angry",
+          "action": "walk_out",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez's fortune telling has one small problem: it only predicts what's already happening.",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "fortune teller",
+        "psychic",
+        "roblox funny"
+      ],
+      "qa": [
+        "median 5/10 over [5, 5, 5]; score 5/10; 25.3s: xX_SLAYER_Xx has vanished from the frame, but his bubble 'I'M NOT LEAVING, I PAID FOR...' still points at empty floor on the left. The bubble points at nobody.; 21.1s: xX_SLAYER_Xx is holding a white cup identical to Mia's, which looks like a duplicated or stray prop. Mia is raising her own cup at the same moment.; 21.1s\u219225.3s: Slayer's exit is never shown. He stands still at 21.1s and is simply gone at 25.3s, so the 'leaving' payoff reads as a jump cut or glitch, not an action.; 1.0s\u201321.1s: Nearly every frame is the same static wide two-shot from one camera angle with the characters barely moving, which feels repetitive.; 25.3s: The layout is lopsided, with Mia alone on the right and a large empty left half under an orphaned bubble. | to reach 9: Keep Slayer on screen at 25.3s, mid-walk toward the frame edge, with the bubble tail pointing at him. Alternatively, show him walking off between 21.1s and 25.3s so the 'leaving' joke is visible.; Remove the duplicate white cup from Slayer's hand at 21.1s.; Add camera variety, such as close-ups on the speaker, a reaction shot of Slayer's face for 'that's spooky', and a push-in on Mia's cup for the psychic lines.; Give the characters more motion and staging, such as Slayer stepping forward, Mia peering into the cup, or a beat where he turns to leave. || score 5/10; 25.3s: xX_SLAYER_Xx's line 'I'M NOT LEAVING, I PAID FOR...' is in a bubble whose tail points at empty space on the left. The speaker is completely out of frame, so the bubble points at nobody.; 25.3s: the camera framing drops the speaking character and shows only Mia in a lopsided, half-empty composition at the climax.; 21.1s: xX_SLAYER_Xx is suddenly holding a white cup that he didn't have in earlier shots. This prop continuity glitch is confusing.; 29.5s/33.1s: the right-hand outro character's face sits partly at the edge of the right-side UI area.; 1.0s-21.1s: nearly identical static two-shot framing across every dialogue beat. The camera never changes, so it feels low-effort. | to reach 9: Reframe 25.3s so xX_SLAYER_Xx is on screen walking away (the punchline action), with the bubble tail pointing at his head.; Remove the stray cup from Slayer's hand at 21.1s, or set it up earlier.; Add shot variety: close-ups on Mia's 'psychic' reveals and a reaction push-in on Slayer.; Shift the outro characters inward so no face touches the right UI zone. || score 5/10; 25.3s: The speech bubble 'I'M NOT LEAVING, I PAID FOR...' points at an empty spot on the left by the PETS stall. xX_SLAYER_Xx, the speaker, has vanished from the frame, so the bubble points at nobody.; 25.3s: xX_SLAYER_Xx disappears with no exit shown. The scene cuts to Mia alone, and the payoff line ('leaving my stall') is never acted out on screen.; 21.1s: xX_SLAYER_Xx suddenly holds a white cup-like object in his hand, while Mia also holds her cup. It reads as a duplicated or glitched prop.; 4.2s / 12.6s: Mia's cup switches between a white empty cylinder and a coffee-filled cup between shots, a continuity inconsistency.; Overall staging is static: the two characters stand in the same spots with the same framing for about 25 seconds, with only small gesture changes.; 33.1s: The right outro character's head edges toward the right-side UI zone (minor). | to reach 9: At 25.3s, keep xX_SLAYER_Xx visible, walking away from the stall, with the bubble tail pointing at him. Alternatively, animate his exit before the line so the bubble has a speaker.; Remove the stray white prop from xX_SLAYER_Xx's hand at 21.1s.; Keep Mia's cup consistent across all shots.; Add camera variety, such as close-ups on Mia's 'psychic' reveal and a reaction shot of xX_SLAYER_Xx, to break up the static two-shot."
+      ],
+      "at": "2026-12-25T22:16:43Z"
     }
   ]
 }
