@@ -1,1416 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241607-0",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, your teddy wakes up to fight monsters 🧸",
-   "description": "Every teddy in town wakes at midnight to fight monsters. Kevin's bear, Mr Snooze, has never woken once, and Monster Night is coming.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "teddy bear",
-    "monster",
-    "underdog",
-    "kevin",
-    "barry",
-    "funny",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every teddy wakes up to fight. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "At midnight, the mayor's bear karate chops shadows.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "chop",
-      "cheer"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandma's bear punches closet monsters into confetti.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Sleep through Monster Night, and your bear goes in the Bin.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "townie5"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "fire",
-     "sign": "FRIDAY",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The mailman delivers at night, his bear kicking bats away.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The gym bro's bear bench presses the bogeyman.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "push",
-      "knockback"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "They say the Grumble has never lost a single fight.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "street_solo",
-     "chars": [
-      "townie2"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But Kevin's bear, Mr Snooze, has never woken up. Not once.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze, WAKE UP!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "shake",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze snored. A tiny bubble popped from his nose.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His best friend gave it to him, then moved away.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "think",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "She said he'd wake up when I needed him most.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "nod",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At school, Slayer's bear Titan has forty knockouts.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "classroom_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "walk_in",
-      "nod"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "40",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Forty knockouts. Your bear has forty naps.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "cry"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's just saving his energy!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Saving it for what, Kevin? Retirement?",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Friday night, that pillow goes in the Bin.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "classroom_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "run",
-      "think"
-     ],
-     "holds": [
-      "",
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin ran to the only shop open after dark.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Evening. Bear trouble again, is it?",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Loudest alarm clock in town. Wakes the dead. Mostly.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "clock"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze, WAKE UP!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "jump",
-     "actions": [],
-     "holds": [
-      "clock"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The clock rang so hard it exploded.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "clock"
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze rolled over. Still snoring.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "get_up",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Odd. That clock woke my grandad. Twice.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "think",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But then every light in town went out.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "blackout",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Something laughed outside. Monster Night came early.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "thunder",
-     "sign": "WEDNESDAY",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612241607-0",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, your teddy wakes up to fight monsters 🧸 (Part 2)",
-   "description": "The Grumble attacks two days early. Every bear fails, Titan gets swallowed, and Kevin's sleepy bear is the only one left.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "teddy bear",
-    "monster",
-    "underdog",
-    "kevin",
-    "barry",
-    "funny",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "My bear sleeps through everything. Tonight, the monsters came early.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The Grumble rose over the town square.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Every bear in town charged at once.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "angry",
-      "angry",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "punch",
-      "fight"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The Grumble sneezed. Fifty bears flew into the fountain.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "knockback",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "50",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It chased Slayer and Kevin up to the castle gate.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "shake",
-     "sign": "CASTLE",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Titan, show him who's boss!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Titan leapt. The Grumble swallowed him in one gulp.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Titan! Give him back!",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "think"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze, WAKE UP!",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Every window in town lit up. Mr Snooze just drooled.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "sad",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "jump",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin, run! That bear can't save anyone!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked down at the little bear. He didn't run.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "get_up",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It's okay, buddy. You don't have to fight.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "He stepped in front of Slayer and held the bear up.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "block",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Mr Snooze opened one sleepy eye. And yawned.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "The Grumble blinked. Then it yawned too.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Yawns are catching, lad. Even for monsters.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The Grumble curled up by the gate and started snoring.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "dance"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Titan slid out of its mouth, dripping with drool.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "pickup",
-      "cheer"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Your bear beat the Grumble. By napping?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "nod"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Told you. He was saving his energy.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "facepalm"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "He woke up. Right when I needed him.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "carry",
-      "nod"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "hearts",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Three years later, the Grumble still sleeps by the castle.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "dance",
-      "jump"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "3 YEARS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It never lost a fight. It just never woke up for one.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "sleep",
-      "dance"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Funny. That bear came from Town 1.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "So did the Grumble.",
-     "voice": "barry",
-     "mood": "shocked",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "think",
-     "actions": [],
-     "holds": [],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612241607-1",
    "part": 1,
    "parts": 2,
@@ -111371,6 +109961,1418 @@
     }
    ],
    "qa": "median score 5/10 over [5, 4, 5]\nscore 5/10; 15.5s: Slayer is jammed against the left edge and cut off by the frame. Part of his face sits inside the left red UI strip, and the right side of the frame is empty background, so the composition looks unbalanced and accidental.; 15.5s: Slayer's head faces the camera while his body is in side profile, so the head looks twisted on the torso. The caption says 'BOW', but he holds a wand-like stick, not a bow.; 5.2s: 'Grandma' looks like a young girl (same proportions and smile as the kids). The look doesn't sell the role, so the shot reads as generic.; 10.4s: Gym Bro's body and right arm extend into the right red area. A background sign behind him reads a garbled fragment ('…45'), which looks like stray text. Nothing in the frame shows floats, despite the 'FLOATS' caption.; 25.9s: The 'MIA' speaker tag floats above the caption over the chalkboard, far from Mia herself, and the shot is crowded against the red side zones.; 20.7s, 31.1s, 41.4s, 51.8s, 56.9s, 62.1s: Repetitive shots of one character standing roughly centre-frame facing the camera, with little visible action. The middle of the video feels static.; 51.8s: The caption is about 'MUM', but no mum is shown, only a sad Kevin.; 72.5s–77.0s: The giveaway end card uses a different, glossier art style with off-model characters (Barry looks different, and the Mia/Kevin stand-ins are not the established designs). It breaks consistency, and it replaces the promised next-part story hook"
+  },
+  {
+   "story": "202612241607-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, your teddy wakes up to fight monsters 🧸",
+   "description": "Every teddy in town wakes at midnight to fight monsters. Kevin's bear, Mr Snooze, has never woken once, and Monster Night is coming.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "teddy bear",
+    "monster",
+    "underdog",
+    "kevin",
+    "barry",
+    "funny",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every teddy wakes up to fight. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "At midnight, the mayor's bear karate chops shadows.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "chop",
+      "cheer"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandma's bear punches closet monsters into confetti.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Sleep through Monster Night, and your bear goes in the Bin.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "townie5"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "fire",
+     "sign": "FRIDAY",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers at night, his bear kicking bats away.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The gym bro's bear bench presses the bogeyman.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "push",
+      "knockback"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "They say the Grumble has never lost a single fight.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "street_solo",
+     "chars": [
+      "townie2"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But Kevin's bear, Mr Snooze, has never woken up. Not once.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze, WAKE UP!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "shake",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze snored. A tiny bubble popped from his nose.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His best friend gave it to him, then moved away.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "think",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "She said he'd wake up when I needed him most.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "nod",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At school, Slayer's bear Titan has forty knockouts.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "classroom_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "walk_in",
+      "nod"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Forty knockouts. Your bear has forty naps.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's just saving his energy!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Saving it for what, Kevin? Retirement?",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Friday night, that pillow goes in the Bin.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "classroom_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "run",
+      "think"
+     ],
+     "holds": [
+      "",
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran to the only shop open after dark.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Evening. Bear trouble again, is it?",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Loudest alarm clock in town. Wakes the dead. Mostly.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze, WAKE UP!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "jump",
+     "actions": [],
+     "holds": [
+      "clock"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The clock rang so hard it exploded.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze rolled over. Still snoring.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "get_up",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Odd. That clock woke my grandad. Twice.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "think",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But then every light in town went out.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "blackout",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Something laughed outside. Monster Night came early.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "thunder",
+     "sign": "WEDNESDAY",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 37.0s: the teddy bear floats in mid-air beside Slayer, detached from anyone, and the knockout the caption describes is not shown.; 58.1s: the caption says 'EXPLODED' but no explosion is shown; the action is not depicted.; 5.3s: the 'Mayor' name tag points at a character whose face is almost completely hidden behind the karate character in front, so the labeled speaker cannot be seen.; 5.3s: the two characters are stacked so tightly that the front figure looks like it is merging into the mayor's body.; 15.8s: the 'PETS' and 'ITEMS' shop signs behind Gym Bro are dark and smeared, so their text looks garbled and unreadable.; 15.8s: the 'Gym Bro' tag sits right on top of his spiky hair.; 26.4s: Kevin's raised hand and forearm push into his cap and the side of his head; it reads as clipping rather than a clean salute.; 37.0s: Kevin's teddy bear hovers beside Slayer's shoulder, attached to nobody, inside the right-side UI zone.; 37.0s: the caption says 'KNOCKOUTS' but the two characters just stand there with no fight or impact.; 58.1s: the caption says 'EXPLODED' but there is no explosion, smoke or debris, only two bodies lying still.; 58.1s: Kevin's face is at the far right edge, inside the like/comment button area.; 1.0s, 21.1s, 31.7s, 47.5s, 68.6s: the same shot keeps repeating, Kevin standing still in the middle facing the camera with nothing happening.; 73.9s-78.6s: the video ends on a generic giveaway card with off-model sta"
+  },
+  {
+   "story": "202612241607-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, your teddy wakes up to fight monsters 🧸 (Part 2)",
+   "description": "The Grumble attacks two days early. Every bear fails, Titan gets swallowed, and Kevin's sleepy bear is the only one left.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "teddy bear",
+    "monster",
+    "underdog",
+    "kevin",
+    "barry",
+    "funny",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My bear sleeps through everything. Tonight, the monsters came early.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The Grumble rose over the town square.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every bear in town charged at once.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "angry",
+      "angry",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "punch",
+      "fight"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The Grumble sneezed. Fifty bears flew into the fountain.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "knockback",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "50",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It chased Slayer and Kevin up to the castle gate.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "shake",
+     "sign": "CASTLE",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Titan, show him who's boss!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Titan leapt. The Grumble swallowed him in one gulp.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Titan! Give him back!",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze, WAKE UP!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every window in town lit up. Mr Snooze just drooled.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "sad",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "jump",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, run! That bear can't save anyone!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked down at the little bear. He didn't run.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It's okay, buddy. You don't have to fight.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He stepped in front of Slayer and held the bear up.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Mr Snooze opened one sleepy eye. And yawned.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "The Grumble blinked. Then it yawned too.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Yawns are catching, lad. Even for monsters.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The Grumble curled up by the gate and started snoring.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Titan slid out of its mouth, dripping with drool.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "cheer"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Your bear beat the Grumble. By napping?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Told you. He was saving his energy.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He woke up. Right when I needed him.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "nod"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Three years later, the Grumble still sleeps by the castle.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "dance",
+      "jump"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "3 YEARS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It never lost a fight. It just never woke up for one.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "sleep",
+      "dance"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Funny. That bear came from Town 1.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So did the Grumble.",
+     "voice": "barry",
+     "mood": "shocked",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "think",
+     "actions": [],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 37.0s: the teddy bear floats in mid-air beside Slayer, detached from anyone, and the knockout the caption describes is not shown.; 58.1s: the caption says 'EXPLODED' but no explosion is shown; the action is not depicted.; 5.3s: the 'Mayor' name tag points at a character whose face is almost completely hidden behind the karate character in front, so the labeled speaker cannot be seen.; 5.3s: the two characters are stacked so tightly that the front figure looks like it is merging into the mayor's body.; 15.8s: the 'PETS' and 'ITEMS' shop signs behind Gym Bro are dark and smeared, so their text looks garbled and unreadable.; 15.8s: the 'Gym Bro' tag sits right on top of his spiky hair.; 26.4s: Kevin's raised hand and forearm push into his cap and the side of his head; it reads as clipping rather than a clean salute.; 37.0s: Kevin's teddy bear hovers beside Slayer's shoulder, attached to nobody, inside the right-side UI zone.; 37.0s: the caption says 'KNOCKOUTS' but the two characters just stand there with no fight or impact.; 58.1s: the caption says 'EXPLODED' but there is no explosion, smoke or debris, only two bodies lying still.; 58.1s: Kevin's face is at the far right edge, inside the like/comment button area.; 1.0s, 21.1s, 31.7s, 47.5s, 68.6s: the same shot keeps repeating, Kevin standing still in the middle facing the camera with nothing happening.; 73.9s-78.6s: the video ends on a generic giveaway card with off-model sta"
   }
  ],
  "posted": [
