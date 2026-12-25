@@ -1,94 +1,284 @@
 {
   "queue": [
     {
-      "title": "The 2009 pet egg FINALLY hatched \ud83d\udc80 Roblox",
-      "hook": "17 years. It's hatching!",
-      "scene": "trade",
+      "title": "First day waiter eats every order before serving it \ud83d\udc80",
+      "hook": "New waiter. Missing burger.",
+      "scene": "shop",
       "start_cast": [
-        "kevin",
-        "mia"
+        "barry"
       ],
       "lines": [
         {
           "who": "kevin",
-          "text": "Mia! The egg from 2009 is cracking!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": "egg"
+          "text": "Your burger, sir! I only took one tiny bite.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "burger"
         },
         {
-          "who": "mia",
-          "text": "Told you. Tomorrow. Seventeen years of tomorrows.",
-          "expr": "smug",
-          "action": "nod",
+          "who": "barry",
+          "text": "That's half the burger, Kevin.",
+          "expr": "neutral",
+          "action": "think",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "It's a legendary dragon, right? Right, bro?",
-          "expr": "happy",
-          "action": "jump",
+          "text": "Safety check, bro. Checking the other half now.",
+          "expr": "smug",
+          "action": "eat",
           "hold": ""
         },
         {
-          "who": "mia",
-          "text": "It's... a smaller egg.",
-          "expr": "shocked",
+          "who": "barry",
+          "text": "There's no burger. Just you, chewing.",
+          "expr": "neutral",
           "action": "facepalm",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Even better! Two hatches for one!",
+          "text": "Here's a photo of it instead. It looked lovely.",
           "expr": "happy",
-          "action": "dance",
+          "action": "show",
+          "hold": "photo"
+        },
+        {
+          "who": "barry",
+          "text": "I ordered at noon. It's now Thursday.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "My mum said always taste food before strangers do.",
+          "expr": "sad",
+          "action": "think",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Fine. I'll have the photo.",
+          "expr": "neutral",
+          "action": "eat",
+          "hold": "photo"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, you can't eat a photo!",
+          "expr": "shocked",
+          "action": "shake",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Ah. The wizard came through on Tuesday. Everything's eggs.",
-          "expr": "neutral",
-          "action": "walk_in",
+          "text": "Safety check. Your mum would be proud.",
+          "expr": "smug",
+          "action": "",
           "hold": ""
+        }
+      ],
+      "description": "Kevin's first day as a waiter. Every order gets a 'safety check'. Every order disappears. Barry is still hungry. \ud83d\udc80 #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "waiter",
+        "first day at work",
+        "restaurant comedy",
+        "noob"
+      ]
+    },
+    {
+      "title": "Customer tries to haggle with a vending machine \ud83d\udc80",
+      "hook": "She's haggling. With a machine.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "One cake slice, please. I'll give you half a coin.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "coin"
         },
         {
-          "who": "kevin",
-          "text": "Kept it warm since I was eight. It's family, bro.",
-          "expr": "sad",
-          "action": "show",
+          "who": "barry",
+          "text": "Please insert one coin.",
+          "expr": "neutral",
+          "action": "",
           "hold": ""
         },
         {
           "who": "mia",
-          "text": "Kevin... I'll buy it back. Double.",
-          "expr": "sad",
-          "action": "show",
-          "hold": "money"
+          "text": "Half a coin and a compliment. Gorgeous buttons.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
         },
         {
-          "who": "kevin",
-          "text": "Sorry, Mia. It's limited.",
+          "who": "barry",
+          "text": "Compliments not accepted. Exact change only.",
+          "expr": "neutral",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "A full coin, but next month. Limited deal.",
           "expr": "smug",
           "action": "spin",
           "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "This machine does not do next month.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Then I'm shaking you until you respect me!",
+          "expr": "angry",
+          "action": "push",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I've never paid full price. My dad haggled at my birth.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "New price. Two coins. Limited time only.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "mia",
+          "text": "Two?! Deal! Wait... did a fridge just out-trade me?",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": "cake_slice"
         }
       ],
-      "description": "Mia's 'hatches tomorrow' egg from 2009 finally cracks open. Inside: more egg. Kevin couldn't be happier. \ud83d\udc80 #shorts #roblox #pettrading",
+      "description": "MiaTradez has never paid full price for anything. Then she meets a vending machine. A very dry, very British vending machine. \ud83d\udc80 #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox pets",
-        "pet trading",
-        "roblox egg",
-        "roblox noob",
-        "roblox trading",
-        "roblox funny"
+        "funny skit",
+        "comedy animation",
+        "vending machine",
+        "haggling",
+        "trader",
+        "barry's shop"
       ]
     },
     {
-      "title": "Server shuts down in 10 seconds and the noob panics \ud83d\udc80 Roblox",
-      "hook": "10 seconds left. Bucket list!",
-      "scene": "shop",
+      "title": "Trader sells the tryhard LAVA insurance \ud83d\udc80 Roblox Obby",
+      "hook": "Lava insurance. Totally legit.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Lava insurance! Fall in, get paid. Only ten Robux.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "slayer",
+          "text": "Easy money. I never fall anyway.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": "letter"
+        },
+        {
+          "who": "slayer",
+          "text": "NOOO! Okay, I fell. Pay up!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Sorry. Policy covers lava, not hot lava.",
+          "expr": "smug",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Attempt two. Watch this.",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "You fell left. We only cover right.",
+          "expr": "smug",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I fell RIGHT on purpose! Pay me!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Feet first? That's a pre-existing condition.",
+          "expr": "smug",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That was my last ten Robux. Saved for months.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Whoa! Claim approved. I'm paying myself.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": "money"
+        }
+      ],
+      "description": "MiaTradez sells xX_SLAYER_Xx lava insurance. He falls in. Again. And again. Somehow it's never covered... until she falls. \ud83d\udc80 #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "lava",
+        "roblox scam",
+        "tryhard",
+        "trader",
+        "barry's shop"
+      ]
+    },
+    {
+      "title": "Noob gets REAL admin commands for once \ud83d\udc80 Roblox",
+      "hook": "The noob has admin now.",
+      "scene": "spawn",
       "start_cast": [
         "kevin",
         "barry"
@@ -96,85 +286,177 @@
       "lines": [
         {
           "who": "kevin",
-          "text": "Server shutting down in ten seconds! Bro!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Seventh one today. I'll put the kettle on.",
-          "expr": "neutral",
-          "action": "sit",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bucket list! Eat a whole cake!",
+          "text": ":fly me. Bro, it actually WORKS!",
           "expr": "happy",
-          "action": "eat",
-          "hold": "cake"
+          "action": "jump",
+          "hold": "phone"
         },
         {
           "who": "barry",
-          "text": "Six seconds. Impressive jaw.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Win a trophy! I'm a champion!",
-          "expr": "happy",
-          "action": "spin",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "That's the participation trophy someone returned.",
+          "text": "Real admin. For the noob. Heaven help us.",
           "expr": "neutral",
           "action": "facepalm",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Wait. I never said bye to you, Barry.",
-          "expr": "sad",
-          "action": "wave",
-          "hold": "none"
+          "text": ":dance barry.",
+          "expr": "smug",
+          "action": "look_phone",
+          "hold": ""
         },
         {
           "who": "barry",
-          "text": "Goodbye, kevin2013. You were... adequate.",
-          "expr": "sad",
-          "action": "wave",
+          "text": "Stood still since 2006. Now I'm dancing.",
+          "expr": "neutral",
+          "action": "dance",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Bro. Shutdown cancelled.",
-          "expr": "shocked",
+          "text": ":give kevin burger. Bro, I'm basically a god.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "burger"
+        },
+        {
+          "who": "barry",
+          "text": "Unlimited power. He made lunch.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I've been kicked 400 times. Now nobody can.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I've had admin since 2006 too.",
+          "expr": "smug",
           "action": "look_phone",
           "hold": "phone"
         },
         {
+          "who": "kevin",
+          "text": "Bro! What's your big command?!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
           "who": "barry",
-          "text": "Right. I'm taking adequate back.",
-          "expr": "neutral",
-          "action": "walk_out",
+          "text": ":give barry chair. Twenty years of standing.",
+          "expr": "happy",
+          "action": "",
           "hold": ""
         }
       ],
-      "description": "Ten seconds until the server shuts down. Kevin speedruns his bucket list. Barry gets emotional for once. Big mistake. \ud83d\udc80 #shorts #roblox #servershutdown",
+      "description": "kevin2013 finally gets real admin commands. He flies, makes Barry dance, and spawns lunch. Then Barry reveals his own secret since 2006. \ud83d\udc80 #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "server shutdown",
-        "roblox noob",
-        "barry the npc",
-        "roblox funny",
-        "roblox update",
-        "roblox comedy"
+        "roblox admin",
+        "admin commands",
+        "noob",
+        "roblox npc",
+        "barry's shop",
+        "roblox funny"
+      ]
+    },
+    {
+      "title": "Tryhard thinks he won every trade \ud83d\udc80 Roblox Trading",
+      "hook": "Trade streak: 40. Losing everything.",
+      "scene": "trade",
+      "start_cast": [
+        "slayer",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Trade win streak: 40. Give me your best item.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "sword"
+        },
+        {
+          "who": "mia",
+          "text": "This coin. Rarest coin alive. Totally fair.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "slayer",
+          "text": "W! Streak 41!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Your coin for this balloon? It floats.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "balloon"
+        },
+        {
+          "who": "slayer",
+          "text": "W! Streak 42! It floats, bro!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "balloon"
+        },
+        {
+          "who": "mia",
+          "text": "Balloon for a handshake. Extremely limited.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": "balloon"
+        },
+        {
+          "who": "slayer",
+          "text": "W! 43! The streak's all I've got.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Not this.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Okay, I feel bad. Have your sword back. Free.",
+          "expr": "sad",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "slayer",
+          "text": "Free?! That's not a trade! STREAK OVER!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": "sword"
+        }
+      ],
+      "description": "xX_SLAYER_Xx has a 40 trade win streak. He trades his sword for a coin, a balloon, and a handshake. The only trade he loses? Getting it back for free. \ud83d\udc80 #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "trade",
+        "tryhard",
+        "win streak",
+        "trader",
+        "barry's shop"
       ]
     }
   ],
@@ -18780,6 +19062,295 @@
         "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 24.3s\u201327.2s: action not shown. The line 'Observe. One simple jump.' sets up a jump, but no jump or fall is ever animated; 10.4s\u201327.2s: video is mostly the same thing, nearly every frame is one character standing still and facing the camera in the centre; 20.9s: arm bent up behind the head at an unnatural angle with the hand clipping into the head; 3.5s: xX_SLAYER_Xx name tag disappears while he is still speaking the same line, an inconsistent label; 10.4s\u201327.2s: six of the nine sampled frames are a single character (Barry or kevin2013) standing centred and facing the camera, a static talking-head layout with no staging or action; 17.4s: no speech bubble, just kevin smiling and waving; a dead beat; 20.9s: Barry's raised arm folds up behind his head at an awkward angle, and the hand appears to clip into the head/hair; 24.3s\u219227.2s: 'OBSERVE. ONE SIMPLE JUMP.' sets up a jump that is never shown; he just stands, then cries; Bystanders have no reaction poses; characters barely move between frames | to reach 9: Actually animate Barry attempting the jump and failing (mid-air pose, fall, landing off the platform) between 24.3s and 27.2s; Replace the run of solo centred standing shots with varied staging: two-shots, kevin running across the gap, over-the-shoulder angles, reaction cutaways; Fix Barry's arm pose at 20.9s so the hand rests naturally on the head with no clipping; Keep SLAYER's name tag visible consistently, as at 1.0s and 7.0s; Fill the empty kevin beat at 17.4s with a line or a visible action (crossing the gap with eyes shut) || score 3/10; FATAL: 10.4s\u201327.2s: the video is mostly the same thing. Nearly every frame in the back two-thirds is one character standing still in the middle of the frame, facing the camera, with nothing happening.; 24.3s\u201327.2s: the action is not shown. Barry announces 'ONE SIMPLE JUMP' and the next shot implies he failed it, but no jump or fall is ever shown.; 3.5s: xX_SLAYER_Xx's name tag disappears while his speech bubble is still on screen, though it is present at 1.0s and 7.0s. The tag flickers in and out inconsistently.; 10.4s\u201327.2s: six consecutive sampled frames each show a single character standing dead-center, facing the camera, with no second character, no scene action and little variety in camera framing.; 24.3s: Barry says 'OBSERVE. ONE SIMPLE JUMP.' but no jump, gap or obstacle is ever shown. The payoff at 27.2s (crying, 'MY KEYBOARD SNEEZED.') depends on a failed jump the viewer never sees.; 13.9s/17.4s: Kevin's claim to have crossed 'it' with his eyes shut is never shown, so the gap or obstacle being argued about is never visible at all.; 17.4s: there is a long beat of Kevin just standing and waving with no bubble or action, which is dead air.; 20.9s: Barry's raised hand is pressed into the side of his head and hat, which reads as slight clipping rather than a clean pose. | to reach 9: Show the obstacle the whole argument is about: a wide shot of the gap or obby jump with both characters near it.; Animate Barry's 'one simple jump' at 24.3s, with him actually jumping and visibly falling or failing, before the 27.2s crying line.; Show Kevin crossing the obstacle with his eyes shut instead of only telling it.; Replace the run of solo centered close-ups from 10.4s\u201327.2s with varied two-shots, reaction cuts and side angles that keep both characters in frame.; Keep name tags consistent: show SLAYER's tag at 3.5s, as it appears at 1.0s and 7.0s.; Cut or fill the dead beat at 17.4s.; Fix Barry's hand clipping into his head at 20.9s. || score 3/10; FATAL: 10.4s\u201327.2s: the video is mostly the same thing, one character standing still and facing the camera in the middle of the frame (Barry or kevin alone in 6 of 9 frames).; 24.3s\u201327.2s: the action is not shown. Barry announces 'one simple jump' but no jump or fall is ever visible; he just appears crying in place.; 20.9s: possible broken body. Barry's arm and hand appear to clip into his head and shoulder.; 3.5s: xX_SLAYER_Xx loses his name tag while the bubble still points at him. The tag is present at 1.0s and 7.0s, so it is inconsistent.; 10.4s\u201327.2s: almost every frame is one character standing in the centre, facing the camera, with a bubble overhead. There is no staging, interaction or camera variety.; 17.4s: kevin2013 holds a static pose with no bubble. This is dead air.; 20.9s: Barry's raised arm and hand are jammed against the side of his head and shoulder. It reads as clipping or an awkward broken pose.; 24.3s\u219227.2s: Barry says 'OBSERVE. ONE SIMPLE JUMP.' but the next frame shows him standing in the same spot crying. The jump and the fail are never shown, so the punchline lands on nothing.; 1.0s: the title cards sit high and are close to the top UI zone, though readable. | to reach 9: Actually animate Barry's jump attempt and fail, e.g. a mistimed hop and a fall off the platform, between 24.3s and 27.2s.; Keep two or more characters on screen in the second half and cut between wide shots, over-the-shoulder shots and reaction close-ups, instead of a lone centred figure in every shot.; Fix Barry's arm pose at 20.9s so the hand doesn't clip into his head or shoulder.; Keep the xX_SLAYER_Xx name tag visible in every shot where he speaks (3.5s).; Fill kevin's silent beat at 17.4s with a reaction or action, or cut it shorter."
       ],
       "at": "2026-12-24T09:07:31Z"
+    },
+    {
+      "title": "The 2009 pet egg FINALLY hatched \ud83d\udc80 Roblox",
+      "hook": "17 years. It's hatching!",
+      "scene": "trade",
+      "start_cast": [
+        "kevin",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Mia! The egg from 2009 is cracking!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": "egg"
+        },
+        {
+          "who": "mia",
+          "text": "Told you. Tomorrow. Seventeen years of tomorrows.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "It's a legendary dragon, right? Right, bro?",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "It's... a smaller egg.",
+          "expr": "shocked",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Even better! Two hatches for one!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Ah. The wizard came through on Tuesday. Everything's eggs.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Kept it warm since I was eight. It's family, bro.",
+          "expr": "sad",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Kevin... I'll buy it back. Double.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "Sorry, Mia. It's limited.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        }
+      ],
+      "description": "Mia's 'hatches tomorrow' egg from 2009 finally cracks open. Inside: more egg. Kevin couldn't be happier. \ud83d\udc80 #shorts #roblox #pettrading",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox pets",
+        "pet trading",
+        "roblox egg",
+        "roblox noob",
+        "roblox trading",
+        "roblox funny"
+      ],
+      "qa": [
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 1.0s: the action is not shown. The line says the egg is cracking/hatching, but the egg is completely intact and never hatches on screen.; 1.0s: Kevin says 'the egg from 2009 is cracking!', but the egg in his hand is smooth and whole. It shows no cracks or wobble, and it never visibly hatches anywhere in the video, even though the title promises 'IT'S HATCHING!'.; 1.0s\u201324.9s: The kevin2013 and MiaTradez name tags sit on top of the stall signs (PETS/ITEMS). The partly hidden sign lettering pokes out beside the tags ('ETS', 'TEMS', 'TS', 'S') as a garbled black smear that reads as a rendering glitch.; 16.6s: Barry's name tag overlaps the blue stall sign the same way, and Mia's tag covers the yellow stall sign, leaving stray text fragments.; 12.5s: Kevin's legs look squashed and crouched under his torso in an awkward, half-collapsed pose.; 29.1s\u201332.6s: The end card uses different character models from the episode (Mia has purple hair instead of pink; Kevin wears a pink bucket hat instead of the red cap, with a different face). The cast looks inconsistent.; Overall: the story beat ('two hatches for one', the wizard making everything eggs) is never visualised. Every scene is the same two figures standing at the same stalls, with very little action. | to reach 9: Animate the egg actually cracking: add visible crack lines at 1.0s and a wobble, then a hatching moment so the payoff matches the hook.; Move the name tags so they don't sit on the stall signs, or blank out the sign text behind them so no garbled lettering shows.; Fix Kevin's squashed leg pose at 12.5s.; Use the same character models on the end card as in the episode.; Add a visual beat for the Barry/wizard reveal (e.g. eggs everywhere) and more camera or pose variety. || score 3/10; FATAL: 1.0s: the action is not shown. The narration says the egg is cracking right now, but the egg is visibly intact.; 1.0s: Kevin's line says 'THE EGG FROM 2009 IS CRACKING!', but the egg in his hand is smooth and intact, with no cracks, wobble or shell pieces.; 1.0s, 8.3s, 12.5s, 24.9s: the 'kevin2013' name tag sits on top of the 'PETS' shop sign. Leftover sign letters ('ETS', 'TS') stick out beside the tag as garbled black fragments.; 1.0s, 4.2s, 8.3s, 12.5s, 20.8s, 24.9s: the 'MiaTradez' name tag collides with the 'ITEMS' sign in the same way, leaving black scraps of sign text next to the tag.; 16.6s: the name tags again overlap the shop signs, leaving garbled sign text behind both tags.; 12.5s: the line 'TWO HATCHES FOR ONE!' implies a hatch payoff, but no hatching or creature is ever shown. The hook '17 YEARS. IT'S HATCHING!' is never paid off visually.; 16.6s: the line says 'EVERYTHING'S EGGS', yet no eggs appear anywhere in the market.; 29.1s, 32.6s: the end-card characters are drawn in a different, generic style. Mia has purple hair instead of pink, Kevin wears a pink bucket hat instead of a red cap, and Barry's outfit differs. They look like off-model stand-ins for the cast.; Large empty upper half of the frame in every story shot (4.2s-24.9s). The layout feels bottom-heavy and sparse. | to reach 9: Animate visible cracks spreading on the egg (with shell bits and a wobble) when Kevin says it's cracking, and show an actual hatch payoff.; Hide or move the shop signs, or the name tags, so no garbled sign letters poke out beside the tags.; Show eggs piled on the stalls for the 'EVERYTHING'S EGGS' line.; Use the on-model cast (pink-haired Mia, red-capped Kevin) on the end card.; Frame the camera tighter so the characters and action fill more of the vertical frame. || score 3/10; FATAL: 1.0s: the action is not shown. The line says the egg 'IS CRACKING!' and the hook says 'IT'S HATCHING!', but the egg is shown intact with no cracks, and no hatching appears anywhere in the video.; 1.0s: the line says 'THE EGG FROM 2009 IS CRACKING!', but the egg in Kevin's hand is smooth and whole, with no cracks.; 1.0s\u201324.9s: the title promises 'IT'S HATCHING!', but the egg never visibly cracks or hatches in any frame. The payoff is never shown.; 1.0s, 8.3s, 12.5s, 24.9s: the kevin2013 name tag sits on top of the 'PETS' shop sign text. The leftover letters ('ETS', 'TS', 'S') poke out beside the tag and read as garbled text.; 1.0s, 4.2s, 8.3s, 12.5s, 20.8s, 24.9s: the MiaTradez name tag overlaps the 'ITEMS' shop sign. Fragments like 'TEMS' and 'MS' show next to the tag and look glitchy.; 16.6s: the MiaTradez and Barry_the_NPC tags also clash with sign text behind them ('TRAD' fragments), which looks messy.; 4.2s\u201324.9s: the top third of every dialogue frame is plain orange wall with nothing in it, so the composition feels empty.; 29.1s\u201332.6s: the giveaway end card is a static image with a different art style (realistic render, different character designs). This breaks the episode's look. | to reach 9: Animate the egg actually cracking at 1.0s (visible crack lines, wobble, shell pieces), then show a hatch or reveal moment so the 'IT'S HATCHING!' hook pays off.; Move the name tags so they don't sit on the shop sign lettering (put them above the heads, below the signs), or remove or blur the 'PETS' and 'ITEMS' sign text behind them.; Frame the camera a bit tighter or lower so the empty orange wall doesn't fill the top third.; Make the end card match the episode's character models and style, or add some motion to it."
+      ],
+      "at": "2026-12-25T02:00:46Z"
+    },
+    {
+      "title": "Server shuts down in 10 seconds and the noob panics \ud83d\udc80 Roblox",
+      "hook": "10 seconds left. Bucket list!",
+      "scene": "shop",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Server shutting down in ten seconds! Bro!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Seventh one today. I'll put the kettle on.",
+          "expr": "neutral",
+          "action": "sit",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bucket list! Eat a whole cake!",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "cake"
+        },
+        {
+          "who": "barry",
+          "text": "Six seconds. Impressive jaw.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Win a trophy! I'm a champion!",
+          "expr": "happy",
+          "action": "spin",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "That's the participation trophy someone returned.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Wait. I never said bye to you, Barry.",
+          "expr": "sad",
+          "action": "wave",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Goodbye, kevin2013. You were... adequate.",
+          "expr": "sad",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. Shutdown cancelled.",
+          "expr": "shocked",
+          "action": "look_phone",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "Right. I'm taking adequate back.",
+          "expr": "neutral",
+          "action": "walk_out",
+          "hold": ""
+        }
+      ],
+      "description": "Ten seconds until the server shuts down. Kevin speedruns his bucket list. Barry gets emotional for once. Big mistake. \ud83d\udc80 #shorts #roblox #servershutdown",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "server shutdown",
+        "roblox noob",
+        "barry the npc",
+        "roblox funny",
+        "roblox update",
+        "roblox comedy"
+      ],
+      "qa": [
+        "median 4/10 over [4, 4, 3]; score 4/10; 25.8s: Barry has vanished from the shot, yet a speech bubble with its tail pointing left points at empty shelf space; it is attributed to no visible character.; 25.8s: The line 'RIGHT. I'M TAKING ADEQUATE BACK.' reads as garbled nonsense, so the punchline lands as a script error.; 25.8s: Abrupt continuity break. Barry was in frame at 21.5s and is gone with no exit shown, leaving an awkward empty left half with Kevin alone.; 12.9s: The trophy is tiny and partly hidden behind Kevin's arm, so 'WIN A TROPHY' barely reads visually.; 30.1s-33.8s: The end card switches to a different render style and cast (a new girl character, a differently dressed Kevin), which feels disconnected from the episode. | to reach 9: At 25.8s, keep Barry on screen, or show him walking off, and point the bubble's tail at whoever is actually speaking.; Fix the garbled 25.8s line into a coherent punchline (e.g. 'RIGHT. I'M TAKING THE CAKE BACK.').; Make the bucket-list props (the trophy at 12.9s) larger and clearly visible in the hand.; Keep the end-card characters consistent with the episode's in-world models, or add a smooth transition into it. || score 4/10; 25.8s: Barry has vanished from the scene. His speech bubble ('RIGHT. I'M TAKING ADEQUATE BACK.') points at an empty spot on the left, so it points at nobody.; 25.8s: The line 'I'M TAKING ADEQUATE BACK' reads like a garbled or nonsensical script line, which confuses the payoff.; 25.8s: Kevin's 'kevin2013' name tag stays on screen while the speaker is off-screen, so it's unclear who is talking.; 17.2s: Kevin's raised arm and tilted head pose looks awkward and stiff.; 12.9s: The trophy is tiny and partly blends into Kevin's hand, so the 'win a trophy' gag barely reads.; 30.1s-33.8s: The outro switches to a different, more realistic render style, which is a jarring tonal break. The right character's face edges into the right-side UI zone.; 1.0s-21.5s: Most shots are the same static two-shot with little camera variation. | to reach 9: Keep Barry on screen at 25.8s, or reframe on him, so his bubble's tail points at his visible head.; Fix the 25.8s line to a clear punchline (e.g. 'RIGHT. I'M TAKING THE CAKE BACK.').; Make the trophy at 12.9s larger and clearly held up near the face.; Add camera cuts or close-ups on each speaker to break up the static two-shot.; Match the outro characters' style to the episode, and keep all faces inside the safe area. || score 3/10; FATAL: 25.8s: The speaking character (Barry) is missing from the frame. The bubble points at empty space, so the dialogue is attributed to nobody and the action is not shown.; 25.8s: Barry has vanished from the shop. The speech bubble 'RIGHT. I'M TAKING ADEQUATE BACK.' has its tail pointing at empty space on the left, so it points at nobody and the speaker is not on screen.; 25.8s: The line 'I'M TAKING ADEQUATE BACK' reads as garbled and confusing without the speaker present.; 17.2s: Kevin's head sits sunk down into his shoulders/torso at an awkward tilt, which looks like the head is clipping into the body.; 12.9s: The trophy Kevin holds is tiny and partly hidden behind his hand, so the 'WIN A TROPHY' gag barely reads.; 1.0s-21.5s: The staging is nearly identical in every shot, with both characters standing in the same spots on the rug and the same static camera, so there is little visual variety.; 30.1s/33.8s: The giveaway outro is a different art style (rendered characters on a stage) from the episode, which feels pasted on. | to reach 9: Keep Barry on screen at 25.8s, standing where the bubble tail points, and give him a clear reaction pose, or re-point the bubble to whoever actually says the line.; Rewrite the 25.8s line so it reads clearly, for example 'RIGHT. I'M TAKING MY 7/10 BACK.'; Fix Kevin's head position at 17.2s so the head sits on top of the torso rather than sinking into it.; Make the props bigger and clearly visible (trophy at 12.9s) and add camera cuts or close-ups for the bucket-list beats to break up the static two-shot.; Match the outro art style to the episode or transition into it smoothly."
+      ],
+      "at": "2026-12-25T03:00:54Z"
+    },
+    {
+      "title": "Substitute teacher vs the most competitive student \ud83d\udc80",
+      "hook": "Roll call. He's playing ranked.",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Right. Roll call. xX_SLAYER_Xx?",
+          "expr": "neutral",
+          "action": "",
+          "hold": "book"
+        },
+        {
+          "who": "slayer",
+          "text": "HERE! First! Nobody else even close!",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You're the only student.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Page one in 0.4 seconds. World record!",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's nap time, actually.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Ranked nap. I will out-sleep everyone.",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Even his snoring sounds smug.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My last teacher said I'd never be first at anything.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. You've earned first place.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "trophy"
+        },
+        {
+          "who": "slayer",
+          "text": "YES! First place in what?",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "Detention. You're the only student.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Substitute teacher Barry has one student. Unfortunately, it's xX_SLAYER_Xx, and he treats roll call like a world championship. \ud83d\udc80 #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "substitute teacher",
+        "school comedy",
+        "tryhard",
+        "barry's shop"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 19.1s: Action not shown. The line describes Slayer snoring right now, but he is absent from the frame and no sleeping or snoring is visible.; 19.1s: Barry says 'Even his snoring sounds smug' but xX_SLAYER_Xx, the one supposedly asleep and snoring, is not in the frame; no sleeping or snoring is shown.; 23.9s: Barry says 'Fine. You've earned first place' to an empty space; the person he is addressing has vanished, so the line plays to nobody.; 28.7s: 'Detention. You're the only student.' Barry again points at empty space. The second half of the skit has Barry alone, centered and facing camera, with nothing happening.; 14.4s: Barry's outstretched hand meets Slayer's arm and torso area and looks like it pushes into his body instead of making clean contact.; 19.1s: Barry's mouth is closed while he delivers the line, so the lip sync reads as dead.; 1.0s: The hook caption block sits right on top of the shelf props and the PART 29 tag crowds the jars, which looks cluttered.; 1.0s/14.4s: Slayer's face sits close to the right-side UI boundary.; 33.5s-37.7s: The outro switches abruptly to a glossy 3D stock-render style with different characters, which clashes with the flat cartoon skit and feels like a pasted ad.; Overall: The roll-call and teacher premise doesn't fit the shop setting, and the jokes read as disconnected lines. | to reach 9: Keep xX_SLAYER_Xx on screen in the 19-29s shots. Show him asleep (eyes closed, Zzz, snoring) during the nap and snoring lines, and reacting to 'first place' and 'detention'.; Animate Barry's mouth on every line he speaks.; Vary staging in the second half (two-shot, reaction cut, a prop such as a roll-call clipboard) instead of a lone centered Barry.; Fix the 14.4s hand contact so Barry's hand rests on Slayer's shoulder or arm without intersecting.; Give the hook caption a cleaner position or background so it doesn't fight the shelf props, and nudge Slayer slightly left away from the UI edge.; Restyle the outro to match the skit's flat art and use the regular cast. || score 3/10; FATAL: 19.1s: the action is not shown. The line refers to Slayer snoring, but the frame shows only Barry and no sleeping Slayer.; 19.1s: Barry says 'Even his snoring sounds smug', but xX_SLAYER_Xx has vanished from the frame. The snoring/napping is never shown.; 14.4s: Barry's outstretched arm meets xX_SLAYER_Xx's hand and torso area, so the two figures visually overlap or intersect.; 19.1s-28.7s: three consecutive beats show Barry alone in the center facing the camera. The other half of the conversation disappears, making the second half static and repetitive.; 23.9s/28.7s: lines addressed to xX_SLAYER_Xx ('You've earned first place', 'Detention. You're the only student.') are delivered to an empty space.; 1.0s: the PART 29 badge and the two-line hook caption sit on top of the shelf props, making the top cluttered.; Whole video: the roll call/detention/classroom premise plays in 'Barry's Shop' with no classroom cues, which is confusing.; 33.5s-37.7s: the giveaway end card switches to a completely different art style and characters, which feels tacked on. | to reach 9: Keep xX_SLAYER_Xx on screen from 14.4s onward, visibly asleep (closed eyes, Zzz, head down on the counter) while Barry delivers the snoring line.; Fix the 14.4s pose so Barry's arm stops short of Slayer's body.; Use two-shots or reaction cuts for 23.9s and 28.7s so Barry's lines are directed at a visible Slayer, with Slayer reacting.; Add a classroom cue (chalkboard, clipboard, desk), or reword the lines to fit the shop.; Move the PART 29 badge so it doesn't stack on the hook caption over the shelves. || score 3/10; FATAL: 19.1s: action not shown \u2013 the line describes SLAYER snoring, but he is absent and no sleeping or snoring is visible.; 19.1s\u201328.7s: Lines addressed to SLAYER ('You've earned first place', 'You're the only student') are delivered to an empty stage, so the subject of the narration is not shown.; 19.1s: 'Even his snoring sounds smug' \u2013 xX_SLAYER_Xx has vanished from the shop, so the snoring the line refers to is never shown.; 23.9s: Barry addresses 'You've earned first place' to an empty stage. His extended arm points at nothing.; 28.7s: 'Detention. You're the only student' \u2013 Barry again points at empty space. The other character is still missing, which breaks scene continuity.; 14.4s: Barry's outstretched hand runs into xX_SLAYER_Xx's arm and side, a borderline clip between the two figures.; 1.0s: The two characters' hands touch or overlap where Barry's arm meets SLAYER's.; 19.1s\u201328.7s: Three consecutive beats show Barry alone, centered and facing the camera with only small arm changes. It feels static and repetitive.; 33.5s\u201337.7s: The giveaway end card uses a different art style (glossy 3D) from the rest of the skit. It looks tacked on, and the characters are positioned with their sides in the red zones. | to reach 9: Keep xX_SLAYER_Xx on screen from 14s to 29s and show him visibly asleep: head down on the counter, closed eyes, 'Zzz' bubbles. Then the snoring and 'nap time' lines match what we see.; Make Barry's pointing gestures at 23.9s and 28.7s aim at the sleeping SLAYER instead of empty space.; Fix the hand overlap at 1.0s and 14.4s by spacing the characters or shortening the reach so no limbs intersect.; Vary the staging in the back half (camera push-in, reaction cut to SLAYER, prop or expression changes) so it isn't one centered static figure.; Make the end card match the skit's flat art style, or transition into it smoothly."
+      ],
+      "at": "2026-12-25T04:05:14Z"
     }
   ]
 }
