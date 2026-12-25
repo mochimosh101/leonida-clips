@@ -1,38 +1,38 @@
 {
   "channels": {
     "en": {
-      "updated": "2026-12-24T17:56:30Z",
-      "videos_scored": 95,
+      "updated": "2026-12-25T17:56:55Z",
+      "videos_scored": 97,
       "weights": {
         "caption_style": {
-          "A": 0.245,
-          "B": 0.163,
-          "C": 0.592
+          "A": 0.239,
+          "B": 0.161,
+          "C": 0.601
         },
         "hook_style": {
-          "H1": 0.051,
-          "H2": 0.1,
+          "H1": 0.05,
+          "H2": 0.097,
           "H3": 0.045,
-          "H4": 0.108,
-          "H5": 0.303,
+          "H4": 0.109,
+          "H5": 0.304,
           "H6": 0.09,
-          "H7": 0.303
+          "H7": 0.304
         },
         "verdict_style": {
           "V1": 0.047,
-          "V2": 0.135,
-          "V3": 0.246,
-          "V4": 0.087,
-          "V5": 0.423,
+          "V2": 0.132,
+          "V3": 0.244,
+          "V4": 0.086,
+          "V5": 0.429,
           "V6": 0.062
         },
         "title_style": {
-          "count": 0.699,
-          "utility": 0.301
+          "count": 0.648,
+          "utility": 0.352
         },
         "look": {
-          "clean": 0.627,
-          "sticker": 0.373
+          "clean": 0.583,
+          "sticker": 0.417
         }
       },
       "tested": {
@@ -59,47 +59,47 @@
           "V6": 7
         },
         "title_style": {
-          "count": 41,
-          "utility": 17
+          "count": 42,
+          "utility": 18
         },
         "look": {
-          "clean": 33,
-          "sticker": 25
+          "clean": 34,
+          "sticker": 26
         }
       },
       "lessons": [
-        "Series hooks should promise a concrete, surprising action (split Jason and Lucia, auto-drive, Focus through walls), not describe a passive state like carrying cash.",
-        "Prefer title frames like 'Make the Cops Forget You' or 'Things to do first'; drop 'Easiest Way to...' and 'Hidden Mechanics...Never Explains', which got zero views.",
-        "Clip hooks: pose a mystery or real-life stake about the streamer (stolen cargo, partner mad); avoid 'X called this clean, does Leonida agree?' framing.",
-        "Use caption style C and hook style H4 by default; retire caption B and hook H1/H3 and verdict V1, which scored lowest.",
-        "Post at 10 AM PT; avoid 7 PM and 9 AM slots. Rotate away from heavily-used low scorers like ludwig, caseoh_, ohnePixel."
+        "Series hooks should promise a concrete payoff the viewer wants (lose cops, auto-drive, find places without map), not a niche item or brand name.",
+        "Prefer the 'X Things/Ways' count titles with a clear goal (cops forget you, do first); avoid 'Hidden Mechanics' and 'Easiest Way' titles.",
+        "Clip hooks should frame a mystery or conflict about the streamer (stole something, partner mad), not ask whether a plan was clean.",
+        "Use caption style C and verdict V3 more; drop V1 verdicts and caption B, which scored lowest.",
+        "Post at 10 AM PT; avoid 7 PM and 9 AM PT slots, which underperformed."
       ]
     },
     "es": {
-      "updated": "2026-12-24T17:56:38Z",
-      "videos_scored": 112,
+      "updated": "2026-12-25T17:57:03Z",
+      "videos_scored": 114,
       "weights": {
         "caption_style": {
-          "A": 0.407,
+          "A": 0.434,
           "B": 0.182,
-          "C": 0.411
+          "C": 0.384
         },
         "hook_style": {
-          "H1": 0.24,
-          "H2": 0.216,
-          "H3": 0.186,
-          "H4": 0.068,
-          "H5": 0.068,
-          "H6": 0.154,
-          "H7": 0.068
+          "H1": 0.223,
+          "H2": 0.219,
+          "H3": 0.192,
+          "H4": 0.07,
+          "H5": 0.07,
+          "H6": 0.156,
+          "H7": 0.07
         },
         "verdict_style": {
-          "V1": 0.109,
-          "V2": 0.118,
-          "V3": 0.104,
-          "V4": 0.095,
-          "V5": 0.474,
-          "V6": 0.1
+          "V1": 0.101,
+          "V2": 0.125,
+          "V3": 0.108,
+          "V4": 0.098,
+          "V5": 0.465,
+          "V6": 0.104
         },
         "title_style": {
           "count": 0.5,
@@ -112,12 +112,12 @@
       },
       "tested": {
         "caption_style": {
-          "A": 54,
+          "A": 55,
           "B": 17,
-          "C": 41
+          "C": 42
         },
         "hook_style": {
-          "H1": 43,
+          "H1": 45,
           "H2": 13,
           "H3": 39,
           "H4": 1,
@@ -126,7 +126,7 @@
           "H7": 1
         },
         "verdict_style": {
-          "V1": 13,
+          "V1": 15,
           "V2": 3,
           "V3": 42,
           "V4": 40,
@@ -143,38 +143,38 @@
         }
       },
       "lessons": [
-        "Name the streamer plus a concrete stake in the hook: an object, an amount or a person (car, vault, 10 mil pavos, señora).",
-        "Skip hooks about Lucía not following or missing; all three 'sin Lucía' clips got zero views.",
-        "Avoid vague superlative hooks like 'el peor estacionamiento'; describe one specific action that sets up a clear payoff.",
-        "Prefer IlloJuan, Staryuuki and Rubius, with H1 question hooks and caption A or C; avoid caption B.",
-        "Verdicts should land a specific, absurd twist tied to the clip's object (seguro del coche, tasación del reloj), not generic crew advice."
+        "Put a concrete stake or target in the hook: a vault, 10 mil pavos, the boss's truck, someone's car. Avoid vague 've algo inesperado'.",
+        "Skip 'sin Lucía' and companion-missing premises (lancha, bici). All three such Shorts got zero views. Lead with an action against an object or person.",
+        "Prioritize IlloJuan, Staryuuki and Rubius, plus thegrefg/vegetta777 when available. Avoid auronplay and roier clips, which underperform.",
+        "Verdicts should land a specific absurd consequence (seguro, tasación, checkpoint reiniciado). Keep the Consejo de Rico format only when the tip ties to the hook's stake.",
+        "Use caption style A and avoid B (0.57). Prefer H1/H2 question hooks over H6. Post at 10 AM or 6 PM PT rather than 3 PM."
       ]
     },
     "roblox": {
-      "updated": "2026-12-24T17:56:44Z",
-      "videos_scored": 38,
+      "updated": "2026-12-25T17:57:10Z",
+      "videos_scored": 40,
       "weights": {
         "caption_style": {
-          "A": 0.303,
-          "B": 0.163,
-          "C": 0.534
+          "A": 0.307,
+          "B": 0.148,
+          "C": 0.545
         },
         "hook_style": {
-          "H1": 0.254,
-          "H2": 0.132,
-          "H3": 0.105,
-          "H4": 0.129,
-          "H5": 0.14,
-          "H6": 0.108,
-          "H7": 0.132
+          "H1": 0.214,
+          "H2": 0.139,
+          "H3": 0.11,
+          "H4": 0.136,
+          "H5": 0.147,
+          "H6": 0.114,
+          "H7": 0.139
         },
         "verdict_style": {
-          "V1": 0.263,
-          "V2": 0.144,
-          "V3": 0.164,
-          "V4": 0.171,
-          "V5": 0.102,
-          "V6": 0.155
+          "V1": 0.2,
+          "V2": 0.157,
+          "V3": 0.179,
+          "V4": 0.186,
+          "V5": 0.11,
+          "V6": 0.169
         },
         "title_style": {
           "count": 0.5,
@@ -188,11 +188,11 @@
       "tested": {
         "caption_style": {
           "A": 18,
-          "B": 9,
-          "C": 11
+          "B": 10,
+          "C": 12
         },
         "hook_style": {
-          "H1": 14,
+          "H1": 16,
           "H2": 0,
           "H3": 19,
           "H4": 1,
@@ -201,7 +201,7 @@
           "H7": 0
         },
         "verdict_style": {
-          "V1": 6,
+          "V1": 8,
           "V2": 6,
           "V3": 10,
           "V4": 15,
@@ -218,11 +218,11 @@
         }
       },
       "lessons": [
-        "Prioritize KreekCraft clips (2.09x over 9 videos); CaseOh averages below typical unless the clip has a clear competition or judged outcome.",
-        "Hooks should state a concrete choice or action, then a reversal: 'picked rifle over minigun. Then they came through the vent.'",
-        "Avoid vague 'How did...' or 'Check outside his window' hooks; name the specific stake, opponent or result instead of hiding it.",
-        "Titles should name the game or a clear wrong decision (Make That Sound, Skipped the Minigun, Wrong Closet); avoid repeating robe/awareness horror angles.",
-        "Favor caption style C and A, drop caption B; try V1 bricks ratings more; stop scheduling at 7 AM PT (0.61x over 13 videos)."
+        "Prioritise KreekCraft clips (2.08x across 9 videos); for CaseOh, only use clips with a clear judged or competitive outcome, like Make That Sound scores.",
+        "Hooks should name a concrete, relatable stake or wrong choice (rigged score, rifle over minigun, dumped girlfriend), not vague creepy events or game-mechanic setups.",
+        "Prefer H1 question hooks that pose a yes/no judgement about the streamer's claim or choice; H3 averages below typical (0.86).",
+        "Titles should state the injustice or regret plainly (Gets Robbed, Regrets Skipping, Opens the Wrong Closet). Avoid obscure details like robes, weather reports or bounties.",
+        "Use caption style C (1.5x) and drop B (0.62). Avoid the 7 AM PT slot (0.6x over 13 videos)."
       ]
     }
   }
