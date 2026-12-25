@@ -1,1430 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241843-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, every sneeze teleports you. Except mine 🤧",
-   "description": "In a town where every sneeze teleports you, Kevin has never sneezed once. He has until the sunset Sneeze Trial to manage one, or walk forever and never visit his best friend in Town 40.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "sneeze",
-    "teleport",
-    "underdog",
-    "kevin",
-    "barry",
-    "spawn point",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every sneeze teleports you. Except mine.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "spin",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman sneezes and lands on your roof.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "smoke",
-     "sign": "MAIL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma sneezes from the market straight home.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "wave"
-     ],
-     "holds": [
-      "bag",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "MARKET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro sneezed mid-flex and landed in a tree.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "townie6"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor keeps a pepper jar for traffic jams.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie7"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At the bell, the whole class sneezes in.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "classroom_crowd",
-     "chars": [
-      "townie8",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "jump",
-      "spin"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "SCHOOL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Me? I walk. I've never sneezed once.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Look, it's Walking Kevin! Need a map, slowpoke?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "map",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'll sneeze one day. You'll see!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Trial's at sunset. Fail it, and you walk forever.",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "SUNSET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My best friend sneezed to Town 40 last summer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "sign": "TOWN 40",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "She wrote, come visit. I just... can't.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran to the only shop in town.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Pepper, Kevin? Strongest I've got. Mind your eyebrows.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "walk_in"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I sniffed the whole jar.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [
-      "jar"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Here it comes... ACHOO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump"
-     ],
-     "holds": [
-      "jar"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nothing. Barry got pepper right in the face.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Lovely. I'll add that to your bill.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "$5",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Smell this. Works on my cousin every time.",
-     "voice": "mia",
-     "mood": "hopeful",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "flower",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Here it comes... ACHOO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "jar",
-      "flower"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I hiccupped. Mia's flower lost every petal.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "facepalm"
-     ],
-     "holds": [
-      "flower",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Wow. You're allergic to sneezing.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "shake"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At sunset, the whole town crowded the castle.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "SUNSET",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer sneezed and zapped across the moat.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "My turn! ACHOO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I fell face first into the moat.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer snatched my pepper jar and gulped it all.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "jar",
-      "",
-      ""
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The sky went yellow. Then the whole town sneezed.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "spin",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612241843-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, every sneeze teleports you. Except mine 🤧 (Part 2)",
-   "description": "A pollen storm makes the whole town sneeze nonstop, and Slayer is stranded on a crumbling sky island. Only the boy who can't sneeze can reach him.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "sneeze",
-    "teleport",
-    "underdog",
-    "kevin",
-    "barry",
-    "spawn point",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "I couldn't sneeze once. Now nobody could stop.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "spin",
-      "spin"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor sneezed onto the castle roof.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma sneezed into the classroom, mid-sandwich.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "townie4",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "SCHOOL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro sneezed back into the same tree.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "townie6"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "fall"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Happens every hundred years. Hold onto something.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "100",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin! Slayer's stuck on the sky islands!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every sneeze pushed him closer to the edge.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "obby_two",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "SKY ISLANDS",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Help! I can't stop... ACHOO!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia climbed up. She sneezed right back down.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Not everyone sneezes. I can't, remember?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So the boy who walks everywhere started climbing.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Pollen everywhere. Not one single sneeze.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "obby_two",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "block"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Walking Kevin? Why would you come for me?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Because walking is the one thing I'm good at.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer sneezed. The edge cracked under us.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "block"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I called you slowpoke. Every single day.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "obby_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "get_up"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then you owe me one slow walk home.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "obby_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "get_up"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I walked him down, step by step, through the storm.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "walk_in",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The pollen cleared. The whole town cheered.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer bowed. To me. In front of everyone.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "townie1"
-     ],
-     "exprs": [
-      "sad",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "bow",
-      "scared",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin... there's pollen on your nose.",
-     "voice": "mia",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Here it comes... ACHOO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "spin",
-      "cheer"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My first sneeze ever. I landed in a shop.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "smoke",
-     "sign": "TOWN 40",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Welcome to Town 40, Kevin. She's been waiting.",
-     "voice": "barry",
-     "mood": "hopeful",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "get_up"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But wait. Wasn't Barry back home a second ago?",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Same shop. Every town. Don't tell anyone.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
    "story": "202612241753-0",
    "part": 1,
    "parts": 2,
@@ -111361,6 +109937,1432 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 30.7s: wrong character labeled, the 'KEVIN' tag sits on a background NPC instead of kevin2013; 10.2s: two characters pass through each other (blue-cap figure clipping into the Mailman); 30.7s: the 'KEVIN' name tag floats over the blue-haired background NPC at the fountain, not over kevin2013 (red cap, right), so it labels the wrong person; 10.2s: a yellow-headed figure in a blue cap stands directly behind the Mailman and appears to clip into his head and shoulders; two bodies look merged; 5.1s: a red-capped head pokes out right behind the Mayor's hat with no visible body, reading as a floating head; a huge disembodied arm enters from the right edge; 1.0s: the blue-haired character on the right stands in the right-side red UI zone, and the left-edge character is cut off by the frame; 25.6s: kevin's left arm stretches unnaturally far to the left edge, with the hand nearly detached-looking; Most story shots (5.1s, 10.2s, 35.9s, 56.3s, 61.5s) are characters standing still facing the camera with little action, so it feels repetitive; 72-76s: the giveaway end card is a different, non-matching render style, and the hook to the next part is not shown visually | to reach 9: Anchor every name tag directly above the correct character (KEVIN over kevin2013 at 30.7s); Fix character placement so no figures clip into each other (10.2s) and no heads appear to float behind others (5.1s); Keep all side characters' faces out of the red UI area"
+  },
+  {
+   "story": "202612241843-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every sneeze teleports you. Except mine 🤧",
+   "description": "In a town where every sneeze teleports you, Kevin has never sneezed once. He has until the sunset Sneeze Trial to manage one, or walk forever and never visit his best friend in Town 40.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "sneeze",
+    "teleport",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every sneeze teleports you. Except mine.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "spin",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman sneezes and lands on your roof.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "smoke",
+     "sign": "MAIL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma sneezes from the market straight home.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "wave"
+     ],
+     "holds": [
+      "bag",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro sneezed mid-flex and landed in a tree.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "townie6"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor keeps a pepper jar for traffic jams.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie7"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the bell, the whole class sneezes in.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "classroom_crowd",
+     "chars": [
+      "townie8",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "jump",
+      "spin"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "SCHOOL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Me? I walk. I've never sneezed once.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Look, it's Walking Kevin! Need a map, slowpoke?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "map",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'll sneeze one day. You'll see!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Trial's at sunset. Fail it, and you walk forever.",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My best friend sneezed to Town 40 last summer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "sign": "TOWN 40",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "She wrote, come visit. I just... can't.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran to the only shop in town.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pepper, Kevin? Strongest I've got. Mind your eyebrows.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I sniffed the whole jar.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Here it comes... ACHOO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing. Barry got pepper right in the face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lovely. I'll add that to your bill.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "$5",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Smell this. Works on my cousin every time.",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "flower",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Here it comes... ACHOO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      "flower"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I hiccupped. Mia's flower lost every petal.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "facepalm"
+     ],
+     "holds": [
+      "flower",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wow. You're allergic to sneezing.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At sunset, the whole town crowded the castle.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer sneezed and zapped across the moat.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "My turn! ACHOO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I fell face first into the moat.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer snatched my pepper jar and gulped it all.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The sky went yellow. Then the whole town sneezed.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "spin",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 42.2s: action not shown. The narration's 'ACHOO!' sneeze is not depicted; Kevin just stands holding a jar.; 58.0s: the picture does not match the story. The narration says 'CROWDED', but only one character stands in an empty set.; 42.2s: the caption 'ACHOO!' is spoken, but Kevin only holds up a jar with a small 'o' mouth. No sneeze is animated (no recoil, burst or effect).; 42.2s: the 'ACHOO!' caption overlaps the teal gem prop on the shelf, which makes the caption look cluttered.; 15.8s: a stray yellow '0' sits above the 'ME?' caption. It reads as a broken speaker label or counter glitch.; 58.0s: the caption says 'CROWDED', but the frame shows only Slayer alone in a dim, empty, flat set. The picture contradicts the narration.; 58.0s: the shot is murky and underlit, with a large empty wall area and a weak composition.; 10.5s: the character lies flat on the grass with a stiff, rigid pose, and the upper arm looks like it floats above the torso.; 21.1s: Slayer holds a blank paper with no visible content, so the prop reads as unfinished.; 47.5s/52.7s: the background shop signs ('PETS', 'ITEMS') are half-hidden and cut off at the frame edge.; 63.3s: a lone 'I' caption floats at the top and is barely readable against the speed lines.; 73.8s-78.5s: the video ends on a giveaway card instead of a clear next-part story hook. | to reach 9: Animate a real sneeze at 42.2s: Kevin's head jerks, a spray or puff effect appears, and the jar w"
+  },
+  {
+   "story": "202612241843-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every sneeze teleports you. Except mine 🤧 (Part 2)",
+   "description": "A pollen storm makes the whole town sneeze nonstop, and Slayer is stranded on a crumbling sky island. Only the boy who can't sneeze can reach him.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "sneeze",
+    "teleport",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "I couldn't sneeze once. Now nobody could stop.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "spin",
+      "spin"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor sneezed onto the castle roof.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma sneezed into the classroom, mid-sandwich.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "townie4",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "SCHOOL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro sneezed back into the same tree.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "townie6"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Happens every hundred years. Hold onto something.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "100",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! Slayer's stuck on the sky islands!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every sneeze pushed him closer to the edge.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "obby_two",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "SKY ISLANDS",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Help! I can't stop... ACHOO!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia climbed up. She sneezed right back down.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not everyone sneezes. I can't, remember?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the boy who walks everywhere started climbing.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pollen everywhere. Not one single sneeze.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "block"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Walking Kevin? Why would you come for me?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Because walking is the one thing I'm good at.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer sneezed. The edge cracked under us.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "block"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I called you slowpoke. Every single day.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "get_up"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then you owe me one slow walk home.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "obby_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "get_up"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I walked him down, step by step, through the storm.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "walk_in",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The pollen cleared. The whole town cheered.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer bowed. To me. In front of everyone.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "sad",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "scared",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin... there's pollen on your nose.",
+     "voice": "mia",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Here it comes... ACHOO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "cheer"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My first sneeze ever. I landed in a shop.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "smoke",
+     "sign": "TOWN 40",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Welcome to Town 40, Kevin. She's been waiting.",
+     "voice": "barry",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "get_up"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But wait. Wasn't Barry back home a second ago?",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Same shop. Every town. Don't tell anyone.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 42.2s: action not shown. The narration's 'ACHOO!' sneeze is not depicted; Kevin just stands holding a jar.; 58.0s: the picture does not match the story. The narration says 'CROWDED', but only one character stands in an empty set.; 42.2s: the caption 'ACHOO!' is spoken, but Kevin only holds up a jar with a small 'o' mouth. No sneeze is animated (no recoil, burst or effect).; 42.2s: the 'ACHOO!' caption overlaps the teal gem prop on the shelf, which makes the caption look cluttered.; 15.8s: a stray yellow '0' sits above the 'ME?' caption. It reads as a broken speaker label or counter glitch.; 58.0s: the caption says 'CROWDED', but the frame shows only Slayer alone in a dim, empty, flat set. The picture contradicts the narration.; 58.0s: the shot is murky and underlit, with a large empty wall area and a weak composition.; 10.5s: the character lies flat on the grass with a stiff, rigid pose, and the upper arm looks like it floats above the torso.; 21.1s: Slayer holds a blank paper with no visible content, so the prop reads as unfinished.; 47.5s/52.7s: the background shop signs ('PETS', 'ITEMS') are half-hidden and cut off at the frame edge.; 63.3s: a lone 'I' caption floats at the top and is barely readable against the speed lines.; 73.8s-78.5s: the video ends on a giveaway card instead of a clear next-part story hook. | to reach 9: Animate a real sneeze at 42.2s: Kevin's head jerks, a spray or puff effect appears, and the jar w"
   }
  ],
  "posted": [
