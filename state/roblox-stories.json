@@ -1,1445 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241652-0",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, every teddy comes alive at ten 🧸",
-   "description": "Every teddy in town wakes up on its kid's tenth birthday, except Kevin's one-eyed bear Buttons. At the midnight Teddy Trial, a teddy that won't wake goes into the Lost Toy Pit forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "teddy bear",
-    "underdog",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "animation",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every teddy comes alive at ten. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "wave",
-      "jump"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman's teddy throws letters through every window.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie4"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "throw",
-     "actions": [],
-     "holds": [
-      "letter"
-     ],
-     "fx": "speedlines",
-     "sign": "MAIN STREET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma's teddy bakes her a birthday cake.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "dance"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro's teddy spots his lifts. Barely.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "ouch"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor's teddy fights crime. Mostly pigeons.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "punch",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They say something in the Lost Toy Pit cries at night.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "LOST TOY PIT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin's teddy is Buttons. One button eye. Never moved once.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Buttons, GO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "point",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Buttons falls face first off the bed.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Tonight at midnight is the Teddy Trial.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "check_time"
-     ],
-     "holds": [
-      "teddy",
-      "clock"
-     ],
-     "fx": "",
-     "sign": "MIDNIGHT",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "If your teddy doesn't wake, it goes in the Pit forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My sister sewed him before she moved away.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "shake"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Meet Sir Slaysalot, noob. He has a real sword.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Sir Slaysalot swings. Right into Slayer's face.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "ouch",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, my teddy just traded my phone for a cookie.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "nod"
-     ],
-     "holds": [
-      "cookie",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At least yours moves!",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "wave"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Wake-Up Tea. Two coins. Mostly works.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "walk_in"
-     ],
-     "holds": [
-      "potion",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "BARRY'S SHOP",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Buttons, GO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "point",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Buttons sleeps. Kevin is now very, very awake.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "spin"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Teddies don't wake for wishes, lad. They wake for need.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "nod",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Midnight. The whole town watches the Teddy Trial.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "strut",
-      "walk_in"
-     ],
-     "holds": [
-      "teddy",
-      "sword",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "TEDDY TRIAL",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buttons, GO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "point",
-      "think"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Nothing. Say bye to Buttons, noob!",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then the ground shakes. Something climbs out of the Pit.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "fall"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "A giant made of a thousand lost toys.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "1,000",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612241652-0",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, every teddy comes alive at ten 🧸 (Part 2)",
-   "description": "A giant made of lost toys attacks the Teddy Trial, and every punch makes it bigger. Kevin's floppy bear might be the only toy that can stop it.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "teddy bear",
-    "underdog",
-    "spawn point",
-    "barry",
-    "kevin2013",
-    "animation",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "One floppy teddy. One giant toy monster. Midnight.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "block",
-      "sword",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      "sword",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Sir Slaysalot, attack!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "hide"
-     ],
-     "holds": [
-      "sword",
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Every teddy in town charges the giant.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "angry",
-      "angry",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "fight",
-      "punch",
-      "fight"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "But every punch makes the giant bigger.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "fall",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Stop hitting it! It's made of angry!",
-     "voice": "mia",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then how do we stop it?",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "shake"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It roars. Every light in town goes out.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie4",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "blackout",
-     "sign": "WHOLE TOWN",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandma's teddy hides inside the birthday cake.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "scared"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Back at the castle, Slayer runs straight at it.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "point"
-     ],
-     "holds": [
-      "sword",
-      "teddy"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I don't need help. I'm the best!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "shake"
-     ],
-     "holds": [
-      "sword",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The giant flicks him like a bug.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Slayer slides to the edge of the Lost Toy Pit.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "shake",
-     "sign": "LOST TOY PIT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! I can't hold on!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin looks at Buttons. Then at Slayer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "cry"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Sorry, Buttons. He needs us more.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin jumps in front of Slayer. The giant fist falls.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "block",
-      "hide"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buttons, GO!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The one button eye lights up.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Buttons doesn't punch. He opens his arms and hugs the giant.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "get_up"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "hearts",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The giant starts to cry. That was the crying from the Pit.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "cry"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "It bursts into a thousand lost toys.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "mia",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "jump",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "1,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "And every lost toy runs home to its kid.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_crowd",
-     "chars": [
-      "townie4",
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "carry",
-      "cheer",
-      "dance"
-     ],
-     "holds": [
-      "teddy",
-      "",
-      ""
-     ],
-     "fx": "hearts",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your teddy beat that with a hug?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "show"
-     ],
-     "holds": [
-      "",
-      "teddy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He's soft. That's his superpower.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "nod"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three days later, the Pit is a ball pit for teddies.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "throw"
-     ],
-     "holds": [
-      "teddy",
-      "ball"
-     ],
-     "fx": "confetti",
-     "sign": "3 DAYS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mine never woke up either, lad. Fifty years now.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "walk_in"
-     ],
-     "holds": [
-      "teddy",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "50",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then Barry's teddy winks at Kevin.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "teddy"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
    "story": "202612241652-1",
    "part": 1,
    "parts": 2,
@@ -111367,6 +109928,1447 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 14.3s: '+$1' floating labels cover Barry's face.; 14.3s: floating '+$1' coin labels sit directly on Barry's face, and more '+$1' labels stack on top of each other and the customer's hand.; 14.3s: the 'FLOUR' caption overlaps a gold coin graphic behind it, making the caption look messy.; 9.5s: the 'ITEMS' sign text on the shop is rendered as garbled, smeared black glyphs, which looks like a glitch.; 9.5s: the pink-hoodie kid and Grandma are crammed together, with bodies overlapping and possibly intersecting. The 'Grandma' name tag nearly touches her hair.; 4.8s: a second character is chopped off at the left frame edge, and the Mayor is pushed hard to the left with empty space on the right.; 47.6s: the 'KEVIN' speaker label and the 'BARRY' caption word appear together, so it is confusing who is speaking.; 33.3s: the caption 'SLAYER PUCK?' reads oddly, as if it was mis-transcribed.; 66.7s-70.8s: the end card uses a different, smoother render style, and its characters don't match the established cast models. It looks pasted in.; 61.9s: Barry is jammed against the right edge with an arm cut off by the frame, leaving the left half mostly empty shelf. | to reach 9: Move the '+$1' coin pop-ups at 14.3s away from Barry's face and stagger them so they don't overlap each other or the caption.; Fix the garbled 'ITEMS' sign texture at 9.5s.; Separate the characters at 9.5s so their bodies don't intersect, and give the name tag clear spac"
+  },
+  {
+   "story": "202612241652-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every teddy comes alive at ten 🧸",
+   "description": "Every teddy in town wakes up on its kid's tenth birthday, except Kevin's one-eyed bear Buttons. At the midnight Teddy Trial, a teddy that won't wake goes into the Lost Toy Pit forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "teddy bear",
+    "underdog",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "animation",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every teddy comes alive at ten. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "wave",
+      "jump"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman's teddy throws letters through every window.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "throw",
+     "actions": [],
+     "holds": [
+      "letter"
+     ],
+     "fx": "speedlines",
+     "sign": "MAIN STREET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma's teddy bakes her a birthday cake.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "dance"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro's teddy spots his lifts. Barely.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "ouch"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor's teddy fights crime. Mostly pigeons.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They say something in the Lost Toy Pit cries at night.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "LOST TOY PIT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin's teddy is Buttons. One button eye. Never moved once.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Buttons, GO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "point",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Buttons falls face first off the bed.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tonight at midnight is the Teddy Trial.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "check_time"
+     ],
+     "holds": [
+      "teddy",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "If your teddy doesn't wake, it goes in the Pit forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My sister sewed him before she moved away.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "shake"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Meet Sir Slaysalot, noob. He has a real sword.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sir Slaysalot swings. Right into Slayer's face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "ouch",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, my teddy just traded my phone for a cookie.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "nod"
+     ],
+     "holds": [
+      "cookie",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At least yours moves!",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "wave"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wake-Up Tea. Two coins. Mostly works.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "potion",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "BARRY'S SHOP",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Buttons, GO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "point",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Buttons sleeps. Kevin is now very, very awake.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "spin"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Teddies don't wake for wishes, lad. They wake for need.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "nod",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Midnight. The whole town watches the Teddy Trial.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "strut",
+      "walk_in"
+     ],
+     "holds": [
+      "teddy",
+      "sword",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "TEDDY TRIAL",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buttons, GO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point",
+      "think"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Nothing. Say bye to Buttons, noob!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the ground shakes. Something climbs out of the Pit.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "fall"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "A giant made of a thousand lost toys.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "1,000",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [6, 3, 6]\nscore 6/10; 54.9s: A thin grey line runs from Kevin's cap up to the door, like a stray rig or string artifact. It reads as a render glitch.; 54.9s: Kevin is packed tightly against Slayer, whose dark body merges with Kevin's arm. It is hard to tell whether they are clipping, and Slayer's face is not readable in the dark.; 64.8s: The caption 'A' suddenly jumps down onto Kevin's feet, breaking the consistent caption position used elsewhere. It looks sloppy.; 10.0s, 15.0s, 19.9s, 49.9s, 59.8s, 64.8s: Many shots are one character standing centred and facing the camera with little action, so the middle of the video feels repetitive and static.; 59.8s: Slayer's outstretched arm is cut off by the right frame edge, and the framing feels cramped.; 69.8s/74.2s: The end card uses a different, glossier render style from the rest of the video, which is jarring. The pink-hat character's face sits partly in the right-side UI zone.; 69.8s-74.2s: The video ends on a giveaway card rather than a clear next-part story hook. The end card is also static for over 5 seconds. | to reach 9: Remove the stray line from Kevin's cap at 54.9s. Space Kevin and Slayer apart, and add a rim light so Slayer's silhouette and face read in the night shot.; Keep the word captions in one consistent upper-third position. Fix the low 'A' at 64.8s.; Replace several of the static centred single-character shots with two-shots, over-the-shoulder angles, or characters actually doing the acti"
+  },
+  {
+   "story": "202612241652-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every teddy comes alive at ten 🧸 (Part 2)",
+   "description": "A giant made of lost toys attacks the Teddy Trial, and every punch makes it bigger. Kevin's floppy bear might be the only toy that can stop it.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "teddy bear",
+    "underdog",
+    "spawn point",
+    "barry",
+    "kevin2013",
+    "animation",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "One floppy teddy. One giant toy monster. Midnight.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "sword",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      "sword",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Sir Slaysalot, attack!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "hide"
+     ],
+     "holds": [
+      "sword",
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every teddy in town charges the giant.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "angry",
+      "angry",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "fight",
+      "punch",
+      "fight"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But every punch makes the giant bigger.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "fall",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Stop hitting it! It's made of angry!",
+     "voice": "mia",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then how do we stop it?",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "shake"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It roars. Every light in town goes out.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie4",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "blackout",
+     "sign": "WHOLE TOWN",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandma's teddy hides inside the birthday cake.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "scared"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Back at the castle, Slayer runs straight at it.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "point"
+     ],
+     "holds": [
+      "sword",
+      "teddy"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I don't need help. I'm the best!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "shake"
+     ],
+     "holds": [
+      "sword",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The giant flicks him like a bug.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer slides to the edge of the Lost Toy Pit.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "shake",
+     "sign": "LOST TOY PIT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! I can't hold on!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin looks at Buttons. Then at Slayer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Sorry, Buttons. He needs us more.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin jumps in front of Slayer. The giant fist falls.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "hide"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buttons, GO!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The one button eye lights up.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Buttons doesn't punch. He opens his arms and hugs the giant.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "get_up"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The giant starts to cry. That was the crying from the Pit.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cry"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It bursts into a thousand lost toys.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "mia",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "jump",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And every lost toy runs home to its kid.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_crowd",
+     "chars": [
+      "townie4",
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "teddy",
+      "",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your teddy beat that with a hug?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "show"
+     ],
+     "holds": [
+      "",
+      "teddy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's soft. That's his superpower.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "nod"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, the Pit is a ball pit for teddies.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "throw"
+     ],
+     "holds": [
+      "teddy",
+      "ball"
+     ],
+     "fx": "confetti",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mine never woke up either, lad. Fifty years now.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "teddy",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "50",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then Barry's teddy winks at Kevin.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "teddy"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 6/10 over [6, 3, 6]\nscore 6/10; 54.9s: A thin grey line runs from Kevin's cap up to the door, like a stray rig or string artifact. It reads as a render glitch.; 54.9s: Kevin is packed tightly against Slayer, whose dark body merges with Kevin's arm. It is hard to tell whether they are clipping, and Slayer's face is not readable in the dark.; 64.8s: The caption 'A' suddenly jumps down onto Kevin's feet, breaking the consistent caption position used elsewhere. It looks sloppy.; 10.0s, 15.0s, 19.9s, 49.9s, 59.8s, 64.8s: Many shots are one character standing centred and facing the camera with little action, so the middle of the video feels repetitive and static.; 59.8s: Slayer's outstretched arm is cut off by the right frame edge, and the framing feels cramped.; 69.8s/74.2s: The end card uses a different, glossier render style from the rest of the video, which is jarring. The pink-hat character's face sits partly in the right-side UI zone.; 69.8s-74.2s: The video ends on a giveaway card rather than a clear next-part story hook. The end card is also static for over 5 seconds. | to reach 9: Remove the stray line from Kevin's cap at 54.9s. Space Kevin and Slayer apart, and add a rim light so Slayer's silhouette and face read in the night shot.; Keep the word captions in one consistent upper-third position. Fix the low 'A' at 64.8s.; Replace several of the static centred single-character shots with two-shots, over-the-shoulder angles, or characters actually doing the acti"
   }
  ],
  "posted": [
