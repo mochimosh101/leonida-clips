@@ -1,1397 +1,6 @@
 {
  "queue": [
   {
-   "story": "202612241607-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, whatever you plant grows overnight 🌱",
-   "description": "In a town where anything you plant grows by morning, Kevin's seed in a jar has never sprouted. His best friend Max gave it to him before moving away. Kevin has until Harvest Day to make it grow, or the town takes it forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "plant",
-    "seed",
-    "magic tree",
-    "underdog",
-    "friendship",
-    "giant vine",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, whatever you plant grows by morning.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "plant",
-     "actions": [],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma planted one coin. Now: money tree.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie2"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "pickup",
-     "actions": [],
-     "holds": [
-      "coin"
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "$1,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor planted a clock. Boom, instant clock tower.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "clock",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman planted a letter. Mail grows itself now.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "jump"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro planted a burger. Lunch bush.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie8",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "facepalm"
-     ],
-     "holds": [
-      "burger",
-      ""
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But nobody plants in the old garden. Something sleeps there.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie4"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Except Kevin. His seed has never grown. Not once.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "jar"
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Come on, buddy. Grow, buddy, grow!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "jump",
-     "actions": [],
-     "holds": [
-      "bucket"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He dumped a whole bucket. Nothing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "facepalm",
-     "actions": [],
-     "holds": [
-      "bucket"
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, you're watering a jar. On your bed.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "bedroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Max gave me this. Right before he moved away.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He said when it grows, he'll come back.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "think"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia opened her mouth for a joke. Then closed it.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But tomorrow is Harvest Day.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "jar",
-      "",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "HARVEST DAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No plant by sunset? The town takes your seed forever.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "point",
-      "point"
-     ],
-     "holds": [
-      "jar",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey Shorty! Still growing air?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I planted one sword. Now I have forty.",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "scared"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "40",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But one sword fell. Right on his head.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "ouch",
-      "point"
-     ],
-     "holds": [
-      "sword",
-      "jar"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin ran to the only shop still open.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "jar"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Plant food. Extra strong. Please do not drink it.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "potion",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Okay buddy. Grow, buddy, grow!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "throw",
-     "actions": [],
-     "holds": [
-      "potion"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The shop exploded in green smoke. The seed? Nothing.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Some seeds only grow for someone else, lad.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "think",
-     "actions": [],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night, Slayer snuck into the old garden with Barry's potion.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "sneak",
-     "actions": [],
-     "holds": [
-      "potion"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Biggest plant wins. Watch this.",
-     "voice": "slayer",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "plant",
-     "actions": [],
-     "holds": [
-      "potion"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then the ground took a breath. And opened one eye.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612241607-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, whatever you plant grows overnight 🌱 (Part 2)",
-   "description": "Slayer wakes the thing sleeping under the old garden and a giant vine eats the town. Only the smallest kid can reach Slayer, and Kevin has one seed left.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "plant",
-    "seed",
-    "magic tree",
-    "underdog",
-    "friendship",
-    "giant vine",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "Kevin's seed never grew. Then the old garden woke up.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [],
-     "holds": [
-      "jar"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "A castle-sized vine burst through the square.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "run",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "I just wanted the biggest plant! Not that!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "potion",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The vine swallowed the mayor's clock tower in one gulp.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie3",
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "hide",
-      "hide"
-     ],
-     "holds": [
-      "clock",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Shop's closed. Giant vine. Back in five minutes.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "wave",
-     "actions": [],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Everyone plant something! Fight it back!",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "townie5"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "plant"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Grandma grew a money tree. The vine ate it.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie2",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "facepalm"
-     ],
-     "holds": [
-      "money",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Forty swords! Eat this, weed!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sword",
-      "cheer"
-     ],
-     "holds": [
-      "sword",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "40",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The vine used them as toothpicks. Then grabbed Slayer.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "market_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "So everyone ran to the old garden.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "neutral",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "OLD GARDEN",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin! It's pulling me under! Help!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "run"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin, you're the smallest kid in town. Go!",
-     "voice": "mia",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "jar"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Shorty slid through the gap. The only one who could.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "sneak",
-     "actions": [],
-     "holds": [
-      "jar"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "At the root, only Slayer's hand stuck out.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "fall"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "If I plant you here, I lose you forever.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "block"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Sorry, Max. He needs you more than me.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "scared"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Kevin planted his seed for someone else.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "plant",
-      "scared"
-     ],
-     "holds": [
-      "jar",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Please. Grow, buddy, grow!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "cheer",
-     "actions": [],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "For the first time ever, it grew.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "get_up"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "A golden tree burst up and hugged the vine tight.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "get_up",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The vine yawned. Then went right back to sleep.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "facepalm",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "You gave up your seed. For me?",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry said it only grows for someone else.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "bow"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One week later, the tree dropped a single letter.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "pickup",
-      "point"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "1 WEEK LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It's from Max! He says he's coming home!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "jump",
-      "cheer"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Odd. Max bought that seed here. I don't sell seeds.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "show"
-     ],
-     "holds": [
-      "",
-      "letter"
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
    "story": "202612241509-0",
    "part": 1,
    "parts": 2,
@@ -111373,6 +109982,1399 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 37.0s: the teddy bear floats in mid-air beside Slayer, detached from anyone, and the knockout the caption describes is not shown.; 58.1s: the caption says 'EXPLODED' but no explosion is shown; the action is not depicted.; 5.3s: the 'Mayor' name tag points at a character whose face is almost completely hidden behind the karate character in front, so the labeled speaker cannot be seen.; 5.3s: the two characters are stacked so tightly that the front figure looks like it is merging into the mayor's body.; 15.8s: the 'PETS' and 'ITEMS' shop signs behind Gym Bro are dark and smeared, so their text looks garbled and unreadable.; 15.8s: the 'Gym Bro' tag sits right on top of his spiky hair.; 26.4s: Kevin's raised hand and forearm push into his cap and the side of his head; it reads as clipping rather than a clean salute.; 37.0s: Kevin's teddy bear hovers beside Slayer's shoulder, attached to nobody, inside the right-side UI zone.; 37.0s: the caption says 'KNOCKOUTS' but the two characters just stand there with no fight or impact.; 58.1s: the caption says 'EXPLODED' but there is no explosion, smoke or debris, only two bodies lying still.; 58.1s: Kevin's face is at the far right edge, inside the like/comment button area.; 1.0s, 21.1s, 31.7s, 47.5s, 68.6s: the same shot keeps repeating, Kevin standing still in the middle facing the camera with nothing happening.; 73.9s-78.6s: the video ends on a generic giveaway card with off-model sta"
+  },
+  {
+   "story": "202612241607-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, whatever you plant grows overnight 🌱",
+   "description": "In a town where anything you plant grows by morning, Kevin's seed in a jar has never sprouted. His best friend Max gave it to him before moving away. Kevin has until Harvest Day to make it grow, or the town takes it forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "plant",
+    "seed",
+    "magic tree",
+    "underdog",
+    "friendship",
+    "giant vine",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, whatever you plant grows by morning.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "plant",
+     "actions": [],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma planted one coin. Now: money tree.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie2"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "pickup",
+     "actions": [],
+     "holds": [
+      "coin"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor planted a clock. Boom, instant clock tower.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman planted a letter. Mail grows itself now.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "jump"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro planted a burger. Lunch bush.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie8",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "facepalm"
+     ],
+     "holds": [
+      "burger",
+      ""
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But nobody plants in the old garden. Something sleeps there.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Except Kevin. His seed has never grown. Not once.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "jar"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Come on, buddy. Grow, buddy, grow!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "jump",
+     "actions": [],
+     "holds": [
+      "bucket"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He dumped a whole bucket. Nothing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "facepalm",
+     "actions": [],
+     "holds": [
+      "bucket"
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, you're watering a jar. On your bed.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "bedroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Max gave me this. Right before he moved away.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He said when it grows, he'll come back.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia opened her mouth for a joke. Then closed it.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tomorrow is Harvest Day.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "HARVEST DAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No plant by sunset? The town takes your seed forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey Shorty! Still growing air?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I planted one sword. Now I have forty.",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "scared"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But one sword fell. Right on his head.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "ouch",
+      "point"
+     ],
+     "holds": [
+      "sword",
+      "jar"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran to the only shop still open.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Plant food. Extra strong. Please do not drink it.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "potion",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Okay buddy. Grow, buddy, grow!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "throw",
+     "actions": [],
+     "holds": [
+      "potion"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The shop exploded in green smoke. The seed? Nothing.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Some seeds only grow for someone else, lad.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "think",
+     "actions": [],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Slayer snuck into the old garden with Barry's potion.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "sneak",
+     "actions": [],
+     "holds": [
+      "potion"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Biggest plant wins. Watch this.",
+     "voice": "slayer",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "plant",
+     "actions": [],
+     "holds": [
+      "potion"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then the ground took a breath. And opened one eye.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 5/10 over [5, 5, 3]\nscore 5/10; 60.6s: Kevin lies on the floor with his head pushed against the right frame edge. His face sits inside the right-side red UI zone and is partly cropped.; 60.6s: A second character lies sprawled on top of the shop counter. It is unclear who it is or what happened. If it is Barry, he is shown collapsed rather than standing behind his counter, which reads as a confusing or glitchy pose.; 44.1s: Kevin's raised right fist overlaps Slayer's shoulder and chest area, so the two figures appear to intersect. The 'SLAYER' tag floats far above his head, close to the lone 'I' caption, and reads as cluttered.; 38.6s: The 'PLANT' caption sits directly on top of the chalkboard '1 + 1 = ?' text, making both hard to read. The side characters' arms tuck behind Kevin's arms, which looks like slight clipping.; 27.6s: The 'MIA' name tag floats well above Mia's head and right next to the 'JAR' caption. It reads as part of the caption rather than a label on her.; 11.0s: The 'Mailman' tag is crammed between the 'NOW' caption and the mailman's hair. The mailman's body and the stall sign text are cut off at the edges.; 1.0s: The 'PART 1 WHATEVER' title is a weak, placeholder-looking opener. The background walker on the right is cropped at the frame edge.; 49.6s / 71.6s: Characters are cut off at the left edge, so compositions feel cramped and off-centre.; 77.2s-82.1s: The giveaway end card replaces the promised next-part story hook and looks like a generic s"
+  },
+  {
+   "story": "202612241607-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, whatever you plant grows overnight 🌱 (Part 2)",
+   "description": "Slayer wakes the thing sleeping under the old garden and a giant vine eats the town. Only the smallest kid can reach Slayer, and Kevin has one seed left.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "plant",
+    "seed",
+    "magic tree",
+    "underdog",
+    "friendship",
+    "giant vine",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "Kevin's seed never grew. Then the old garden woke up.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [],
+     "holds": [
+      "jar"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "A castle-sized vine burst through the square.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I just wanted the biggest plant! Not that!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "potion",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The vine swallowed the mayor's clock tower in one gulp.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie3",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide",
+      "hide"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Shop's closed. Giant vine. Back in five minutes.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "wave",
+     "actions": [],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Everyone plant something! Fight it back!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "townie5"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "plant"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Grandma grew a money tree. The vine ate it.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "facepalm"
+     ],
+     "holds": [
+      "money",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Forty swords! Eat this, weed!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "40",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The vine used them as toothpicks. Then grabbed Slayer.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So everyone ran to the old garden.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "neutral",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "OLD GARDEN",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin! It's pulling me under! Help!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "run"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, you're the smallest kid in town. Go!",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Shorty slid through the gap. The only one who could.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "sneak",
+     "actions": [],
+     "holds": [
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "At the root, only Slayer's hand stuck out.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "fall"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "If I plant you here, I lose you forever.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "block"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Sorry, Max. He needs you more than me.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin planted his seed for someone else.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "plant",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Please. Grow, buddy, grow!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "cheer",
+     "actions": [],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "For the first time ever, it grew.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "get_up"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "A golden tree burst up and hugged the vine tight.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "get_up",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The vine yawned. Then went right back to sleep.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "You gave up your seed. For me?",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry said it only grows for someone else.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "bow"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One week later, the tree dropped a single letter.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "point"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "1 WEEK LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's from Max! He says he's coming home!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "cheer"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Odd. Max bought that seed here. I don't sell seeds.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "show"
+     ],
+     "holds": [
+      "",
+      "letter"
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 5/10 over [5, 5, 3]\nscore 5/10; 60.6s: Kevin lies on the floor with his head pushed against the right frame edge. His face sits inside the right-side red UI zone and is partly cropped.; 60.6s: A second character lies sprawled on top of the shop counter. It is unclear who it is or what happened. If it is Barry, he is shown collapsed rather than standing behind his counter, which reads as a confusing or glitchy pose.; 44.1s: Kevin's raised right fist overlaps Slayer's shoulder and chest area, so the two figures appear to intersect. The 'SLAYER' tag floats far above his head, close to the lone 'I' caption, and reads as cluttered.; 38.6s: The 'PLANT' caption sits directly on top of the chalkboard '1 + 1 = ?' text, making both hard to read. The side characters' arms tuck behind Kevin's arms, which looks like slight clipping.; 27.6s: The 'MIA' name tag floats well above Mia's head and right next to the 'JAR' caption. It reads as part of the caption rather than a label on her.; 11.0s: The 'Mailman' tag is crammed between the 'NOW' caption and the mailman's hair. The mailman's body and the stall sign text are cut off at the edges.; 1.0s: The 'PART 1 WHATEVER' title is a weak, placeholder-looking opener. The background walker on the right is cropped at the frame edge.; 49.6s / 71.6s: Characters are cut off at the left edge, so compositions feel cramped and off-centre.; 77.2s-82.1s: The giveaway end card replaces the promised next-part story hook and looks like a generic s"
   }
  ],
  "posted": [
