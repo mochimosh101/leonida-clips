@@ -1,5 +1,1540 @@
 {
- "queue": [],
+ "queue": [
+  {
+   "story": "202612260608-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every key opens a magic door 🔑",
+   "description": "In Town 47 every key unlocks something magic, except Kevin's bent one. Tonight dud keys get melted.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "underdog",
+    "magic key",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every key opens something magic. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie4"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor turns his key. Gold coins rain down.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "open"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "coins",
+     "sign": "TOWN 47",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma's key opens a cookie jar that never empties.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "open",
+      "eat"
+     ],
+     "holds": [
+      "jar",
+      "cookie"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro's key unlocks fists of fire.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "punch"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman's key opens every mailbox at once.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie8"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "jump"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A girl's key opens a door to the sky.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "obby_two",
+     "chars": [
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then there's me. My key is bent like a fishhook.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Click!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "open"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing. Then the door falls on my head.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every kid's key clicked at ten. I'm twelve.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "get_up"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "12",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Still carrying that bent paperclip, noob?",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "walk_in"
+     ],
+     "holds": [
+      "sword",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's a key! It just hasn't found its door.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "key",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tonight at the Key Festival, dud keys get melted.",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "sign": "TONIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Melted forever. No key means no door, ever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry! Can I try my key on your till?",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Go on. Nobody's ever opened it. Not even me.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Click!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "open"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The drawer shoots out and smacks my head.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "ouch"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That key isn't for a till, lad. It's for something bigger.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Trade you ten coins for that bent thing.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "coin",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No way. It's mine. It's all I've got.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "think"
+     ],
+     "holds": [
+      "key",
+      "coin"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then make it click by midnight, Kevin.",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "walk_out"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the castle, the mayor lit the melting fire.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "",
+      "key",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "KEY FESTIVAL",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Dud keys first! Kevin, you're up.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "hide"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mayor held out his hand for my key.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "But my key started shaking in my hand.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ]
+  },
+  {
+   "story": "202612260608-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every key opens a magic door 🔑 (Part 2)",
+   "description": "Slayer snaps his key in the Great Gate and locks the whole town in. Only Kevin's bent key can fit.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "underdog",
+    "magic key",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "My bent key had one night before the fire.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "point",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Click!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "open",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The castle door slams right on my nose.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "facepalm"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Three fails, noob. Hand it over.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "get_up"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Watch how a real key works.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer rams his gold key into the Great Gate.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Snap. It breaks off inside the lock.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The gate slams. Everyone is locked in.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide",
+      "run"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So the storm hits. Lightning cracks overhead.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "hide",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Well. That's not in my script.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "barry",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "key",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Somebody open it! My key snapped!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Careful. A broken lock keeps the next key forever.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I stared at my key. Twelve years of nothing.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "If I use it, I never get my door.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "hide"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then don't. Why would you help me?",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Because you're scared. I know that face.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "nod"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The snapped stub was bent. Exactly like a fishhook.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Click!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "open",
+      "jump"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "It fits. It turns. The gate swings open.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "But my key stays stuck in the lock.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "fix"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, your key. It's glowing.",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The lock spits it out, shining gold.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mayor drops it in my hand. No melting.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "cheer",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Everyone cheers and runs out into the rain.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Told you. Click by midnight.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "jump"
+     ],
+     "holds": [
+      "clock",
+      "key"
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, every stuck lock in town wants Kevin.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "point",
+      "wave"
+     ],
+     "holds": [
+      "key",
+      "jar",
+      "letter"
+     ],
+     "fx": "",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, what does my key really open?",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "show"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Town 1, lad. The town that locked everyone out.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ]
+  }
+ ],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -122997,6 +124532,1316 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 48.9s: Broken bodies, with Kevin and the mailman clipping through each other.; 48.9s: The 'Mailman' label covers Kevin's face.; 48.9s: Kevin and the mailman are in a clipping pile. Kevin's torso and arms pass through the mailman's body, his head is tilted at a broken angle, and a limb pokes out at the right.; 48.9s: The 'Mailman' name tag sits on Kevin's head and face, and it labels the wrong figure.; 4.4s: The floating '+$1' coin pops overlap the mayor's face and hat, which looks cluttered.; 22.2s / 31.1s / 44.4s: The speaker labels ('SLAYER', 'KEVIN') float off to the side of the caption word and don't line up with it, which looks sloppy.; 44.4s: Barry is turned away from the camera and half-hidden behind Kevin, and the two bodies appear to overlap.; 57.8s: Slayer's face sits on the left edge, partly inside the left red UI area, and his body is cut off at the frame edge.; 53.3s / 57.8s: The night scenes are very dark and muddy, so the characters are hard to read.; 62.2s: The right end-card character's head drifts into the right-side UI area. | to reach 9: Re-stage the 48.9s shot so the two bodies don't intersect, Kevin's head and limbs are posed naturally, and the 'Mailman' tag sits clearly above the mailman, away from any face.; Move the '+$1' pops at 4.4s away from the mayor's face.; Frame Slayer at 57.8s inside the safe center, with his face fully clear of the left edge.; Anchor the speaker labels directly above their c"
+  },
+  {
+   "story": "202612260608-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every word you say costs $1 🤐",
+   "description": "In a town where every spoken word costs a dollar, Kevin has one jar of coins and one chance to win free words for life, so he can finally call the best friend he only waved goodbye to.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "underdog",
+    "words cost money",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every word you say costs one dollar.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave"
+     ],
+     "holds": [],
+     "fx": "coins",
+     "sign": "",
+     "count": "-1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the mayor says good morning with a bow.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "bow",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "MAIN STREET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers gossip by throwing letters.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "throw",
+      "pickup"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro answers every question by flexing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma shops at Barry's by pointing at cookies.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "townie7"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "point"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "BARRY'S",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Morning, losers! Rich kids talk all day!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "scared"
+     ],
+     "holds": [
+      "money",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "-7",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every dollar vanishes. Nobody knows where it goes.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think",
+      "think",
+      "think"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then there's Kevin, and one jar of coins.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "$40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "When his best friend moved away, he could only wave.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But tonight, the mayor crowns a Speech Champion.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in",
+      "strut"
+     ],
+     "holds": [
+      "trophy",
+      "jar",
+      "money"
+     ],
+     "fx": "spotlight",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The prize? Free words for life.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "jump"
+     ],
+     "holds": [
+      "trophy",
+      "jar"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But talk at zero dollars, and your voice is gone forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Free words? I could call her every day!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "nod"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "-8",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You? You can't even afford a sentence, noob.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "sleep"
+     ],
+     "holds": [
+      "money",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Worth it!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "facepalm"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "-2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Two coins blast out of his jar. One bonks Slayer.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "ouch",
+      "scared",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "jar",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ow! Enjoy being broke, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin tries to earn more words at Barry's.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "BARRY'S",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sweep the floor, lad. One dollar a shelf.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Worth it!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "spin"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "-2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He sweeps so hard the whole shelf crashes down.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That's twenty dollars of damage, lad. Sorry.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "-20",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Down to eight coins, Kevin wanders into the market.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "$8",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sell me that photo. A hundred dollars, cash.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "money",
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not for sale.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake",
+      "shake"
+     ],
+     "holds": [
+      "photo",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "-3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then hold your jar tight. Behind you!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer snatches the jar and runs.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "shake"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "One more word, and Kevin's voice is gone forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 1.0s: A '+$1' coin label sits over the yellow-hoodie girl's face, so a label is covering a face.; 1.0s: Floating '+$1' coin labels are scattered over the frame. One sits directly on the yellow-hoodie girl's face, another overlaps the 'TOWN' title, and a third is half-hidden behind the 'PART 1' caption. The result is cluttered and messy.; 1.0s: The '-1' / 'PART 1' / 'TOWN' title stack is crowded, and the coin labels collide with it.; 16.0s: The blue-haired character's arm and the Mayor's arm appear to intersect or clip into each other's bodies.; 26.7s and 32.1s: The 'Mayor' name tag sits right on top of his hat pompom, touching the character.; 26.7s, 32.1s: Long stretches show the Mayor standing alone, centred and facing the camera, with nothing happening. These shots are static and repetitive.; 42.7s: Slayer's outstretched hand reaches into kevin's shoulder area with possible clipping. The 'OW!' moment shows no visible impact.; 69.5s: Slayer's head sits near the left cropped edge.; 74.8s-79.5s: The end card uses a different (AI-image) art style from the rest of the video. Barry looks noticeably off-model, and it replaces a next-part story hook rather than adding to one. | to reach 9: Remove the floating '+$1' coin labels at 1.0s, or move them so they never cross faces or the title captions.; Fix the arm intersections at 16.0s and 42.7s so the characters don't clip.; Offset the 'Mayor' name tag above the hat instead of touchi"
+  },
+  {
+   "story": "202612260608-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every word you say costs $1 🤐 (Part 2)",
+   "description": "Broke and silent, Kevin faces the Speech Champion contest while Slayer burns through Kevin's stolen jar, until one brave choice leaves Kevin with nothing left to say.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "underdog",
+    "words cost money",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "Kevin had zero dollars and one speech to give.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "$0",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "So he runs to the one grown-up who listens.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Best speech I ever heard had no words, lad.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin stares at his photo. Then at his waving hand.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three coins. Just in case, lad.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "coin",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin sprints to Town Hall as the sun drops.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "SUNSET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer is already on stage, spending Kevin's jar.",
+     "voice": "narrator",
+     "mood": "angry",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "shake",
+      "shake"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm the greatest, richest, coolest kid in this town!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "dance",
+      "facepalm"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "-9",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Coins spray out of the jar with every word.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "spin",
+      "ouch",
+      "hide"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Free words for life? Basically mine already.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "-7",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the jar is empty. Slayer hasn't noticed.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer takes a huge breath for one more brag.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin throws Slayer his last three coins.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "throw",
+      "pickup"
+     ],
+     "holds": [
+      "coin",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "+3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wait. You... why?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "-3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin just shrugs. Now it's his turn, with nothing.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin opens his mouth. Then closes it.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think",
+      "think"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He holds up the photo of his best friend.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie5",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "think",
+      "think"
+     ],
+     "holds": [
+      "photo",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then he gives the wave he gave her goodbye.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "cry",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma cries. The gym bro cries. Even Slayer sniffs.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie7",
+      "townie6",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cry",
+      "cry",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor hands Kevin the trophy. Free words forever.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "jump"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Worth it!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, he calls her. Three hours straight.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "look_phone"
+     ],
+     "holds": [
+      "phone"
+     ],
+     "fx": "stars",
+     "sign": "THAT NIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "And then Slayer said why, and I just shrugged!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "phone"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Barry, where do all the town's dollars go?",
+     "voice": "mia",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "think",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Barry opens his till. It's stuffed with every spoken dollar.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "open",
+      "shake"
+     ],
+     "holds": [
+      "money",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Right. Nobody say a word.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 1.0s: A '+$1' coin label sits over the yellow-hoodie girl's face, so a label is covering a face.; 1.0s: Floating '+$1' coin labels are scattered over the frame. One sits directly on the yellow-hoodie girl's face, another overlaps the 'TOWN' title, and a third is half-hidden behind the 'PART 1' caption. The result is cluttered and messy.; 1.0s: The '-1' / 'PART 1' / 'TOWN' title stack is crowded, and the coin labels collide with it.; 16.0s: The blue-haired character's arm and the Mayor's arm appear to intersect or clip into each other's bodies.; 26.7s and 32.1s: The 'Mayor' name tag sits right on top of his hat pompom, touching the character.; 26.7s, 32.1s: Long stretches show the Mayor standing alone, centred and facing the camera, with nothing happening. These shots are static and repetitive.; 42.7s: Slayer's outstretched hand reaches into kevin's shoulder area with possible clipping. The 'OW!' moment shows no visible impact.; 69.5s: Slayer's head sits near the left cropped edge.; 74.8s-79.5s: The end card uses a different (AI-image) art style from the rest of the video. Barry looks noticeably off-model, and it replaces a next-part story hook rather than adding to one. | to reach 9: Remove the floating '+$1' coin labels at 1.0s, or move them so they never cross faces or the title captions.; Fix the arm intersections at 16.0s and 42.7s so the characters don't clip.; Offset the 'Mayor' name tag above the hat instead of touchi"
   }
  ],
  "posted": [
