@@ -1,1380 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612240219-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, everything you touch turns to ICE 🧊",
-   "description": "In Town 47, everyone's touch freezes things solid. Kevin's touch only makes things warm. The Frost Trial is tomorrow, and failing it means leaving the mountain forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "ice powers",
-    "frost giant",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, everything you touch turns to ice.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "point"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "TOWN 47",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor shakes hands, and both hands freeze solid.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma buys cake wearing two oven mitts, just in case.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "pickup",
-      "nod"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "MARKET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman delivers letters with barbecue tongs.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie5"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "throw"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro hasn't put his dumbbells down in years.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie6"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "punch"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "GYM",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kids skate to school on puddles they froze themselves.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie7",
-      "townie8",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "slide",
-      "slide",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They say the mountain behind town is breathing.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Everyone freezes things. Everyone except me.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'm Kevin. Everything I touch just gets warm.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, watch this. FREEZE!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The ice cube on the counter melts into a puddle.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Lovely. I'll fetch a mop, shall I?",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The Frost Trial is tomorrow, Barry!",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Freeze the castle fountain, or leave the mountain forever.",
-     "voice": "barry",
-     "mood": "tense",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "FROST TRIAL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I've never thrown one snowball. They all melt.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Take this cocoa, lad. Trust me, you'll need it.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "pickup"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At the pond, Slayer was freezing a giant ice ramp.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "ice",
-     "sign": "THE POND",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Look, it's Puddle Boy. Melted anything today?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "forest_solo",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Just watch. FREEZE!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The whole pond melted. Slayer sank up to his neck.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Tomorrow, everyone sees what you really are. Nothing.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "forest_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "cry"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night, I couldn't sleep.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "sit"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "",
-     "sign": "MIDNIGHT",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Then my cocoa started rippling on its own.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Outside, the mountain opened one giant, frozen eye.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": true
-    },
-    {
-     "say": "It's breathing. That's not a mountain.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sneak"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612240219-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, everything you touch turns to ICE 🧊 (Part 2)",
-   "description": "At the Frost Trial, Slayer wakes the mountain, which turns out to be a frost giant. Kevin's useless warm touch becomes the only thing that can save the town.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "ice powers",
-    "frost giant",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "I had one warm cup and one shot at the Frost Trial.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "neutral",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "cup",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "FROST TRIAL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My turn first. FREEZE!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "point"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The fountain turned into a bubbling hot tub.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "dance"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Thanks, Puddle Boy. Now watch a real freezer.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer froze it into a giant statue of himself.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Too easy. Wake up, mountain!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mountain stood up.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "cup",
-      "",
-      ""
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A frost giant! Every ice blast made it bigger.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie5"
-     ],
-     "exprs": [
-      "angry",
-      "angry",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "magic",
-      "magic"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "100",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Stop freezing it! You're feeding it!",
-     "voice": "mia",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "magic"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The giant breathed out. The whole town froze solid.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie6",
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "scared",
-      "fall"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "WHOLE TOWN",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer was trapped inside his own ice statue.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hold on, Slayer! My hands are warm!",
-     "voice": "kevin",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I dropped my cocoa and grabbed the ice bare-handed.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My fingers turned blue. I didn't let go.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "push",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Crack. Slayer tumbled out, shivering.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "sit"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Why? I called you Puddle Boy.",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "sit",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Because you were cold.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "cry"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Above us, the giant was shivering too.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It's not angry. It's freezing!",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Your cocoa, young man. Still warm.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "nod"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I climbed the giant's frozen arm, cup in hand.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "climb"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "shake",
-     "sign": "THE MOUNTAIN",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Here, big guy. One last time. FREEZE!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Warm hands. Warm cocoa. The giant stopped freezing.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "forest_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "magic"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It sighed, and the whole town thawed out.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "cup",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Now kids sled down its arm to school.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_crowd",
-     "chars": [
-      "townie7",
-      "townie8",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "slide",
-      "slide",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "3 DAYS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Everyone here can freeze anything. Only I could warm a mountain.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer"
-     ],
-     "holds": [
-      "cup"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mind you, that's the second giant this year.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -111384,6 +110009,1382 @@
     }
    ],
    "qa": "median score 6/10 over [6, 6, 7]\nscore 6/10; 10.7s: the 'DOOR' caption sits right on top of Grandma's hat and almost touches her face. The 'Grandma' name tag above it is crowded against the caption.; 5.3s: the 'Mayor' name tag and the 'OF' caption are stacked very close together over the mayor's hat. The layout looks cluttered, and confetti runs over the text area.; 42.8s: Slayer is the labeled speaker ('SLAYER' / 'ME') but has his back to the camera, so the viewer never sees who is talking.; 42.8s: Kevin's face extends into the right-side UI area where the like/comment buttons sit.; 53.5s and 21.4s: partial bodies of off-screen characters are cut off at the left frame edge (a pink arm at 53.5s, a blue arm at 21.4s), which looks like sloppy framing.; 26.7s: the picture frame Kevin is holding is cut off by the right edge and sits in the UI zone.; 69.5s: Slayer stands alone in the middle of the frame, facing the camera, in a dim, empty shot with nothing happening.; 74.9s–79.6s: the end card uses a different, more realistic art style than the rest of the video, and its Barry looks noticeably unlike the in-story Barry.; 74.9s–79.6s: the video ends on a long static giveaway card instead of a next-part story hook, which is a flat ending. | to reach 9: Move captions so they never sit on a character's head or hat. At 10.7s, place 'DOOR' above the 'Grandma' tag or lower in clear space, and keep name tags and captions spaced apart (5.3s).; At 42.8s, turn Slayer toward the camera, or cu"
+  },
+  {
+   "story": "202612240219-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, everything you touch turns to ICE 🧊",
+   "description": "In Town 47, everyone's touch freezes things solid. Kevin's touch only makes things warm. The Frost Trial is tomorrow, and failing it means leaving the mountain forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "ice powers",
+    "frost giant",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, everything you touch turns to ice.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "point"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "TOWN 47",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor shakes hands, and both hands freeze solid.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma buys cake wearing two oven mitts, just in case.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "nod"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers letters with barbecue tongs.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie5"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "throw"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro hasn't put his dumbbells down in years.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie6"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "punch"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "GYM",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kids skate to school on puddles they froze themselves.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie7",
+      "townie8",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "slide",
+      "slide",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They say the mountain behind town is breathing.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Everyone freezes things. Everyone except me.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm Kevin. Everything I touch just gets warm.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, watch this. FREEZE!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The ice cube on the counter melts into a puddle.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lovely. I'll fetch a mop, shall I?",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The Frost Trial is tomorrow, Barry!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Freeze the castle fountain, or leave the mountain forever.",
+     "voice": "barry",
+     "mood": "tense",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "FROST TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I've never thrown one snowball. They all melt.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Take this cocoa, lad. Trust me, you'll need it.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "pickup"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the pond, Slayer was freezing a giant ice ramp.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "ice",
+     "sign": "THE POND",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Look, it's Puddle Boy. Melted anything today?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "forest_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Just watch. FREEZE!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The whole pond melted. Slayer sank up to his neck.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tomorrow, everyone sees what you really are. Nothing.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "forest_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "cry"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, I couldn't sleep.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "sit"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "sign": "MIDNIGHT",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then my cocoa started rippling on its own.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Outside, the mountain opened one giant, frozen eye.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "It's breathing. That's not a mountain.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sneak"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 5.0s: the 'Mayor' name tag points at a background character whose face is almost completely hidden behind the foreground character in the blue beanie, so the viewer cannot see who the Mayor is. The tag also sits tight under the 'SOLID' caption.; 20.0s: Kevin's raised arm and fist swing across his own head and cap at an awkward angle and nearly cover his face. A blue-haired figure behind him is half hidden by his cap. The pose looks clumsy.; 45.0s: Kevin's far arm reaches off the left edge of the frame, so the limb looks cut off and floating.; 1.0s: a background character is sliced in half at the left edge, which looks careless.; 70.0s-74.4s: the end card uses a different, glossier image style. Barry looks different from his in-story model, so the cast is inconsistent.; 74.4s: the video ends on a giveaway card rather than the expected next-part story hook.; Overall: many shots are Kevin standing centred facing the camera (25s, 50s, 60s), so the staging gets repetitive in the second half. | to reach 9: At 5.0s, frame the Mayor clearly with his face visible next to his name tag, or drop the tag.; At 20.0s, re-pose Kevin's arm so it does not sweep across his head and face.; At 45.0s, keep Kevin's whole body in frame with no limbs cut off at the edge.; At 1.0s, keep side characters fully in frame or fully out of it.; Render the end card with the same 3D models as the story, and add the next-part hook before the giveaway.; Break up the c"
+  },
+  {
+   "story": "202612240219-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, everything you touch turns to ICE 🧊 (Part 2)",
+   "description": "At the Frost Trial, Slayer wakes the mountain, which turns out to be a frost giant. Kevin's useless warm touch becomes the only thing that can save the town.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "ice powers",
+    "frost giant",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "I had one warm cup and one shot at the Frost Trial.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "neutral",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "cup",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "FROST TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My turn first. FREEZE!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "point"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The fountain turned into a bubbling hot tub.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "dance"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Thanks, Puddle Boy. Now watch a real freezer.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer froze it into a giant statue of himself.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Too easy. Wake up, mountain!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mountain stood up.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "cup",
+      "",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A frost giant! Every ice blast made it bigger.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "angry",
+      "angry",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "magic",
+      "magic"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "100",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Stop freezing it! You're feeding it!",
+     "voice": "mia",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "magic"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The giant breathed out. The whole town froze solid.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie6",
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "scared",
+      "fall"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "WHOLE TOWN",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer was trapped inside his own ice statue.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hold on, Slayer! My hands are warm!",
+     "voice": "kevin",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I dropped my cocoa and grabbed the ice bare-handed.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My fingers turned blue. I didn't let go.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Crack. Slayer tumbled out, shivering.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "sit"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Why? I called you Puddle Boy.",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "sit",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Because you were cold.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Above us, the giant was shivering too.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's not angry. It's freezing!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Your cocoa, young man. Still warm.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I climbed the giant's frozen arm, cup in hand.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "climb"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "shake",
+     "sign": "THE MOUNTAIN",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Here, big guy. One last time. FREEZE!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Warm hands. Warm cocoa. The giant stopped freezing.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "magic"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It sighed, and the whole town thawed out.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "cup",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Now kids sled down its arm to school.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_crowd",
+     "chars": [
+      "townie7",
+      "townie8",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "slide",
+      "slide",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone here can freeze anything. Only I could warm a mountain.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mind you, that's the second giant this year.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 6/10 over [6, 6, 6]\nscore 6/10; 5.0s: the 'Mayor' name tag points at a background character whose face is almost completely hidden behind the foreground character in the blue beanie, so the viewer cannot see who the Mayor is. The tag also sits tight under the 'SOLID' caption.; 20.0s: Kevin's raised arm and fist swing across his own head and cap at an awkward angle and nearly cover his face. A blue-haired figure behind him is half hidden by his cap. The pose looks clumsy.; 45.0s: Kevin's far arm reaches off the left edge of the frame, so the limb looks cut off and floating.; 1.0s: a background character is sliced in half at the left edge, which looks careless.; 70.0s-74.4s: the end card uses a different, glossier image style. Barry looks different from his in-story model, so the cast is inconsistent.; 74.4s: the video ends on a giveaway card rather than the expected next-part story hook.; Overall: many shots are Kevin standing centred facing the camera (25s, 50s, 60s), so the staging gets repetitive in the second half. | to reach 9: At 5.0s, frame the Mayor clearly with his face visible next to his name tag, or drop the tag.; At 20.0s, re-pose Kevin's arm so it does not sweep across his head and face.; At 45.0s, keep Kevin's whole body in frame with no limbs cut off at the edge.; At 1.0s, keep side characters fully in frame or fully out of it.; Render the end card with the same 3D models as the story, and add the next-part hook before the giveaway.; Break up the c"
   }
  ],
  "posted": [
