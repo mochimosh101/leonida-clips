@@ -1,1403 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612262313-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, your key opens your future 🔑",
-   "description": "Every kid's key unlocks their destiny, but Kevin's rusty pea-sized key opens nothing, and Key Day is tomorrow.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "key",
-    "underdog",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, every kid's key opens their future. Except Kevin's.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor's golden key opened the whole town hall.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "open",
-     "actions": [
-      "open"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "sparkle",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A gym bro's key popped open a chest of gold.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "market_two",
-     "chars": [
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "open",
-     "actions": [
-      "open",
-      "cheer"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "$1,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman's key opens every mailbox in one sprint.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "run",
-     "actions": [
-      "run",
-      "wave"
-     ],
-     "holds": [
-      "key",
-      "letter"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma's key unlocked a bakery that never closes.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "open",
-     "actions": [
-      "open",
-      "eat"
-     ],
-     "holds": [
-      "key",
-      "cake"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The teacher's key opened a cupboard full of trophies.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "classroom_two",
-     "chars": [
-      "townie8",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "open",
-     "actions": [
-      "open",
-      "cheer"
-     ],
-     "holds": [
-      "key",
-      "trophy"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fail Key Day, and Castle Academy locks you out forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie4"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "KEY DAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Key Day was tomorrow. Kevin's key was the size of a pea.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "sign": "1 DAY LEFT",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Open up!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "point",
-     "actions": [
-      "point"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The closet stayed shut, but the doorknob bonked his head.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "ouch",
-     "actions": [
-      "ouch"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Everyone's key comes from family. Mine came in the mail.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "And the tag just says, return to Barry.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "walk_out",
-     "actions": [
-      "walk_out"
-     ],
-     "holds": [
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, what does my tiny key open?",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "walk_in",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Small keys open the doors that matter, Kevin.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "think",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Cool! So which door?",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "think",
-     "actions": [
-      "shake",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Above my pay grade. Mind the step.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "fall"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "My key opens the castle armory, noob.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mine opens something. Probably.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "smug"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "dance"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That's a key for a mouse house.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Open up!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "smug"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "dance"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The locker flew open and smacked Kevin across the room.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "knockback",
-     "actions": [
-      "knockback",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The class laughed. Kevin picked up his key and said nothing.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "classroom_crowd",
-     "chars": [
-      "kevin",
-      "townie8",
-      "townie3"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "pickup",
-     "actions": [
-      "pickup",
-      "point",
-      "point"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Key Day. The whole town lined up at the castle.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "neutral",
-      "happy",
-      "happy"
-     ],
-     "action": "walk_in",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "KEY DAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch a real key, losers.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "strut",
-     "actions": [
-      "strut",
-      "think"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer turned his key, and the vault slammed shut behind him.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "scared",
-     "actions": [
-      "scared",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The only keyhole outside was the size of a pea.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "hide"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612262313-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, your key opens your future 🔑 (Part 2)",
-   "description": "Slayer is trapped in the vault, and Kevin's one-use key is the only one that fits. Saving him means failing Key Day forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "key",
-    "underdog",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "One tiny key. One trapped rival. One chance to pass.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Get me out of here!",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "punch",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "shake",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The guards jammed in their keys. None of them fit.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie4"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "sad"
-     ],
-     "action": "push",
-     "actions": [
-      "push",
-      "shake",
-      "facepalm"
-     ],
-     "holds": [
-      "key",
-      "",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "In sixty seconds, the vault locks for a hundred years.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "check_time",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "alarm",
-     "sign": "",
-     "count": "60",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, that hole is tiny. Just like your key.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "walk_in",
-     "actions": [
-      "walk_in",
-      "show"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But if I use it, I fail Key Day.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "show",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One key, one door, forever. That's the rule.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Noob, I'm sorry about the locker. I...",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry",
-      "think"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked at the castle gate. Then at Slayer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "think",
-     "actions": [
-      "think",
-      "cry"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Open up!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "run",
-     "actions": [
-      "run",
-      "scared"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nothing turned. The rusty key was stuck.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "shake",
-     "actions": [
-      "shake",
-      "hide"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "3",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Please. Just work once.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "fix",
-     "actions": [
-      "fix",
-      "hide"
-     ],
-     "holds": [
-      "key",
-      ""
-     ],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Click. The vault swung open and Slayer tumbled out.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "fall",
-     "actions": [
-      "fall",
-      "open"
-     ],
-     "holds": [
-      "",
-      "key"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But Kevin's key crumbled into dust in his hand.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "shocked"
-     ],
-     "action": "cry",
-     "actions": [
-      "cry",
-      "get_up"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You threw away your whole future. For me?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You'd have been stuck there a hundred years.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "sad"
-     ],
-     "action": "nod",
-     "actions": [
-      "nod",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then every door in the castle burst open at once.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "happy"
-     ],
-     "action": "spin",
-     "actions": [
-      "spin",
-      "jump",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "A one-time key, used for someone else. It opens everything!",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "point",
-     "actions": [
-      "point",
-      "jump"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Three weeks later, Kevin is the castle's official Keymaster.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "happy",
-      "neutral",
-      "happy"
-     ],
-     "action": "strut",
-     "actions": [
-      "strut",
-      "carry",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "bag",
-      ""
-     ],
-     "fx": "",
-     "sign": "3 WEEKS LATER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer carries his bag. Voluntarily. Mostly.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "carry",
-     "actions": [
-      "carry",
-      "wave"
-     ],
-     "holds": [
-      "bag",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'm just paying off a hundred years, noob.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "carry",
-     "actions": [
-      "carry",
-      "dance"
-     ],
-     "holds": [
-      "bag",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He still has no key. Every door opens for him anyway.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "walk_out",
-     "actions": [
-      "walk_out"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, the tag said return to you. Sorry, it's dust.",
-     "voice": "kevin",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "walk_in",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Funny. I posted that key forty years ago.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "show",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "letter"
-     ],
-     "fx": "glitch",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -135932,6 +134534,1405 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 10.3s: wrong character. The narration is about Grandma, but the frame shows a young blue-haired male figure who also appears in the opening group shot at 1.0s.; 41.2s: two characters (Kevin and Mia) appear to pass through each other in the darkened frame.; 10.3s: the 'Grandma' label is on a young blue-haired figure in a black sweater, which reads as a boy, not a grandma. The character does not match the narration.; 5.2s: the 'Mayor' name tag sits on top of the mayor's hat and crowds his head.; 15.5s: the 'Gym Bro' tag and the 'LIFT' caption sit right on the character's cap and head. The tag hugs the head instead of sitting clear of it.; 61.8s: the 'MIA' tag and the 'JUMP' caption overlap the top of Mia's hair, right above her face.; 41.2s: the whole frame is darkened and washed out, which looks like a render or exposure glitch. Kevin and Mia also appear to overlap or intersect in the middle.; 20.6s: the 'MIA' tag floats high above the caption, far from Mia, so it is unclear who it points to.; 1.0s vs 10.3s: the blue-haired figure from the opening group reappears as 'Grandma', so one model plays two roles.; 67.0s: a static, dim shot of Kevin standing centered and facing the camera, with little happening.; 72.1s–76.7s: the end card is a different, glossier render style from the rest of the video. It breaks visual consistency and reads like a pasted-in ad. | to reach 9: Use a distinct grandma model (grey hair bun, glasses, card"
+  },
+  {
+   "story": "202612262313-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, your key opens your future 🔑",
+   "description": "Every kid's key unlocks their destiny, but Kevin's rusty pea-sized key opens nothing, and Key Day is tomorrow.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "key",
+    "underdog",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every kid's key opens their future. Except Kevin's.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor's golden key opened the whole town hall.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "open",
+     "actions": [
+      "open"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "sparkle",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro's key popped open a chest of gold.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "open",
+     "actions": [
+      "open",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman's key opens every mailbox in one sprint.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "wave"
+     ],
+     "holds": [
+      "key",
+      "letter"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma's key unlocked a bakery that never closes.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "open",
+     "actions": [
+      "open",
+      "eat"
+     ],
+     "holds": [
+      "key",
+      "cake"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The teacher's key opened a cupboard full of trophies.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "classroom_two",
+     "chars": [
+      "townie8",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "open",
+     "actions": [
+      "open",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      "trophy"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fail Key Day, and Castle Academy locks you out forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "KEY DAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Key Day was tomorrow. Kevin's key was the size of a pea.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "1 DAY LEFT",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Open up!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "point",
+     "actions": [
+      "point"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The closet stayed shut, but the doorknob bonked his head.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "ouch",
+     "actions": [
+      "ouch"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone's key comes from family. Mine came in the mail.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And the tag just says, return to Barry.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "walk_out",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, what does my tiny key open?",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "walk_in",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Small keys open the doors that matter, Kevin.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "think",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cool! So which door?",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "think",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Above my pay grade. Mind the step.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "My key opens the castle armory, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mine opens something. Probably.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That's a key for a mouse house.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Open up!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "dance"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The locker flew open and smacked Kevin across the room.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "knockback",
+     "actions": [
+      "knockback",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The class laughed. Kevin picked up his key and said nothing.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "townie8",
+      "townie3"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "pickup",
+     "actions": [
+      "pickup",
+      "point",
+      "point"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Key Day. The whole town lined up at the castle.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "neutral",
+      "happy",
+      "happy"
+     ],
+     "action": "walk_in",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "KEY DAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch a real key, losers.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "strut",
+     "actions": [
+      "strut",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer turned his key, and the vault slammed shut behind him.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "scared",
+     "actions": [
+      "scared",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The only keyhole outside was the size of a pea.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "hide"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [5, 3, 3]\nscore 5/10; 49.9s: Kevin lies on the floor with his head pushed to the far right edge, partly off-frame and inside the right-side red UI area. His face is cut off and covered by the like/comment buttons.; 49.9s: The caption says 'LOCKER', but no locker appears anywhere in the classroom. The image doesn't match the story beat.; 10.0s: The 'Mailman' name tag sits almost touching the bottom of the 'EVERY' caption, which looks crowded. The mailman and the purple-hat character on the left are pressed together with their bodies overlapping.; 39.9s: Kevin's outstretched arm reaches right up to Barry's arm and torso. It reads as near-clipping or contact with no clear action.; 20.0s, 25.0s, 54.9s, 64.9s: These are repetitive shots of Kevin standing still in the centre facing the camera, with little happening. Long stretches feel static.; 59.9s: Slayer is framed hard against the left edge with his body cropped. His face sits right at the left red-area boundary, which is awkward framing.; 54.9s: The close-up crops Kevin's arm off at the left edge and leaves a lot of dead space on the right.; 1.0s, 5.0s: Background characters are cut in half at the right edge (minor). | to reach 9: Reframe the 49.9s fall so Kevin's whole body and face sit inside the safe centre area.; Actually show the locker at 49.9s, e.g. Slayer shoving Kevin into a locker.; Separate the 'Mailman' label from the caption at 10.0s and keep the two characters' bodies apart.; Replace the st"
+  },
+  {
+   "story": "202612262313-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, your key opens your future 🔑 (Part 2)",
+   "description": "Slayer is trapped in the vault, and Kevin's one-use key is the only one that fits. Saving him means failing Key Day forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "key",
+    "underdog",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "One tiny key. One trapped rival. One chance to pass.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Get me out of here!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "punch",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The guards jammed in their keys. None of them fit.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "sad"
+     ],
+     "action": "push",
+     "actions": [
+      "push",
+      "shake",
+      "facepalm"
+     ],
+     "holds": [
+      "key",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "In sixty seconds, the vault locks for a hundred years.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "check_time",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "60",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, that hole is tiny. Just like your key.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "walk_in",
+     "actions": [
+      "walk_in",
+      "show"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But if I use it, I fail Key Day.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "show",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One key, one door, forever. That's the rule.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Noob, I'm sorry about the locker. I...",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at the castle gate. Then at Slayer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "think",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Open up!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "run",
+     "actions": [
+      "run",
+      "scared"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing turned. The rusty key was stuck.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "shake",
+     "actions": [
+      "shake",
+      "hide"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Please. Just work once.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "fix",
+     "actions": [
+      "fix",
+      "hide"
+     ],
+     "holds": [
+      "key",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Click. The vault swung open and Slayer tumbled out.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "fall",
+     "actions": [
+      "fall",
+      "open"
+     ],
+     "holds": [
+      "",
+      "key"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Kevin's key crumbled into dust in his hand.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "shocked"
+     ],
+     "action": "cry",
+     "actions": [
+      "cry",
+      "get_up"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You threw away your whole future. For me?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You'd have been stuck there a hundred years.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "nod",
+     "actions": [
+      "nod",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then every door in the castle burst open at once.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "happy"
+     ],
+     "action": "spin",
+     "actions": [
+      "spin",
+      "jump",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "A one-time key, used for someone else. It opens everything!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "point",
+     "actions": [
+      "point",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three weeks later, Kevin is the castle's official Keymaster.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "neutral",
+      "happy"
+     ],
+     "action": "strut",
+     "actions": [
+      "strut",
+      "carry",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "bag",
+      ""
+     ],
+     "fx": "",
+     "sign": "3 WEEKS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer carries his bag. Voluntarily. Mostly.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "carry",
+     "actions": [
+      "carry",
+      "wave"
+     ],
+     "holds": [
+      "bag",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm just paying off a hundred years, noob.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "carry",
+     "actions": [
+      "carry",
+      "dance"
+     ],
+     "holds": [
+      "bag",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He still has no key. Every door opens for him anyway.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "walk_out",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, the tag said return to you. Sorry, it's dust.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "walk_in",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Funny. I posted that key forty years ago.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "show",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [5, 3, 3]\nscore 5/10; 49.9s: Kevin lies on the floor with his head pushed to the far right edge, partly off-frame and inside the right-side red UI area. His face is cut off and covered by the like/comment buttons.; 49.9s: The caption says 'LOCKER', but no locker appears anywhere in the classroom. The image doesn't match the story beat.; 10.0s: The 'Mailman' name tag sits almost touching the bottom of the 'EVERY' caption, which looks crowded. The mailman and the purple-hat character on the left are pressed together with their bodies overlapping.; 39.9s: Kevin's outstretched arm reaches right up to Barry's arm and torso. It reads as near-clipping or contact with no clear action.; 20.0s, 25.0s, 54.9s, 64.9s: These are repetitive shots of Kevin standing still in the centre facing the camera, with little happening. Long stretches feel static.; 59.9s: Slayer is framed hard against the left edge with his body cropped. His face sits right at the left red-area boundary, which is awkward framing.; 54.9s: The close-up crops Kevin's arm off at the left edge and leaves a lot of dead space on the right.; 1.0s, 5.0s: Background characters are cut in half at the right edge (minor). | to reach 9: Reframe the 49.9s fall so Kevin's whole body and face sit inside the safe centre area.; Actually show the locker at 49.9s, e.g. Slayer shoving Kevin into a locker.; Separate the 'Mailman' label from the caption at 10.0s and keep the two characters' bodies apart.; Replace the st"
   }
  ],
  "posted": [
