@@ -240,8 +240,10 @@ def write_story(cfg: dict, state: dict) -> dict | None:
            "would stop scrolling for and that has the cleverest ending, and write it. Earlier titles:\n" + ("\n".join(seen) or "(none)"))
 
     def draft(content: str) -> Story | None:
-        return client.messages.parse(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
-                                     output_format=Story, messages=[{"role": "user", "content": content}]).parsed_output
+        # streamed: the SDK refuses a plain request this long ("Streaming is required ...")
+        with client.messages.stream(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
+                                    output_format=Story, messages=[{"role": "user", "content": content}]) as stream:
+            return stream.get_final_message().parsed_output
     note = ""
     for _ in range(3):
         st = draft(ask + note)
