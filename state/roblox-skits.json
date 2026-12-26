@@ -1,5 +1,278 @@
 {
-  "queue": [],
+  "queue": [
+    {
+      "title": "Trader sells the tryhard a LEGENDARY balloon pet \ud83d\udc80 Roblox",
+      "hook": "Legendary pet? It's a balloon.",
+      "scene": "spawn",
+      "start_cast": [
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Legendary sky pet. Rarest in the server.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "balloon"
+        },
+        {
+          "who": "slayer",
+          "text": "Does it boost my win streak?",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Plus 500 percent. It's basically science.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Why is its face drawn on in marker?",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Natural pattern. Shiny variant. Extremely rare.",
+          "expr": "smug",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's from my party aisle. 2006. Two for a coin.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Don't care. Take my sword. Deal!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "balloon"
+        },
+        {
+          "who": "mia",
+          "text": "Pleasure doing business, champ.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": "sword"
+        },
+        {
+          "who": "slayer",
+          "text": "It floated away. My legendary is GONE.",
+          "expr": "sad",
+          "action": "shake",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "It's up there with the other three hundred.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Plus 500 percent win streak. Allegedly. #shorts #roblox #pettrading",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "pet trading",
+        "tryhard",
+        "roblox funny",
+        "shorts"
+      ]
+    },
+    {
+      "title": "The obby lava is just orange paint \ud83d\udc80 Roblox Obby",
+      "hook": "The lava is... paint?",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, the lava's just orange paint. Watch.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Get off! That's lava! You'll lose your checkpoint!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I'm literally having lunch on it.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "pizza"
+        },
+        {
+          "who": "slayer",
+          "text": "No. Lava is lava. That's rule one.",
+          "expr": "angry",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "He's right. I painted it in 2006.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My whole 500 streak was respecting lava.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Come on, bro. It's comfy. Like carpet.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Trust the noob. Lock in.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Why is THIS bit hot?!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Ran out of paint halfway. That bit's real.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "The lava was fake. Mostly. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "lava",
+        "tryhard",
+        "noob",
+        "roblox funny",
+        "shorts"
+      ]
+    },
+    {
+      "title": "Noob tries a free Robux scam on the best trader \ud83d\udc80 Roblox",
+      "hook": "The noob is scamming now?",
+      "scene": "trade",
+      "start_cast": [
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Free Robux! Only 100 Robux. Not a scam, I promise.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Oh, sweetie. You're pitching to me?",
+          "expr": "smug",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Official proof. Signed 'Admin'. I wrote it myself.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "mia",
+          "text": "You signed it in crayon, Kevin.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's the official admin crayon.",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I lost 100 Robux to this. I just want it back.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. I'll buy one free Robux. Here's 100.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "It worked! Bro, I'm a trader now!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "money"
+        },
+        {
+          "who": "mia",
+          "text": "Lovely. Now, want to buy free Robux? Only 200.",
+          "expr": "smug",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, that's double the free! Deal!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "none"
+        }
+      ],
+      "description": "Kevin's first scam lasted four seconds. #shorts #roblox #freerobux",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "free robux",
+        "roblox scam",
+        "roblox trading",
+        "noob",
+        "shorts"
+      ]
+    }
+  ],
   "posted": [
     {
       "part": 1,
@@ -21071,6 +21344,294 @@
         "median 5/10 over [5, 5, 5]; score 5/10; 25.4s: Barry has left the frame, but his speech bubble ('LOVELY. YOU'RE THE LOST AND FOUND NOW. I'M ON BREAK.') is still on screen, and its tail points at empty space on the left. The bubble points at nobody.; 25.4s: The lingering bubble's text has switched to all-blue styling, which is inconsistent with the two-tone highlight used in every other bubble and looks like a rendering leftover.; 21.2s: Kevin's head and cap are tilted sharply sideways off his torso, which reads as an awkward or glitchy neck pose rather than a deliberate reaction.; 17.0s: Both Barry and Kevin are holding a burger at the same time, so there is a duplicated prop. Same at 8.5s, where both hold a key. This makes the 'claims it' gag visually confusing.; 29.7s/33.3s: The end card switches to a differently rendered character art style, which is jarring after the skit. | to reach 9: Remove Barry's bubble when he exits at 25.4s, or keep Barry in frame until his line finishes. Then give Kevin a reaction line or a silent beat with no orphaned bubble.; Keep bubble styling consistent: two-tone highlight and normal colors throughout.; Show the prop being handed over so only one key or burger exists at a time, either in Barry's hand or Kevin's.; Fix Kevin's head tilt at 21.2s so the head stays naturally attached and upright, or use a clear, readable reaction pose instead.; Match the end card characters to the in-episode models. || score 5/10; 25.4s: Barry's 'LOVELY. YOU'RE THE LOST AND FOUND NOW. I'M ON BREAK.' bubble stays on screen after Barry has left, so its tail points at empty space on the left. The bubble points at nobody.; 21.2s: Kevin's head is tilted sharply sideways and his cap is skewed at an odd angle. His arm holding the burger crosses in front of his torso in a way that looks close to clipping. The pose reads as awkward or semi-broken.; 8.5s / 17.0s: Kevin suddenly holds a duplicate key and then a duplicate burger at the same moment Barry holds his. The props seem to appear out of nowhere and the visual gag isn't clearly set up.; 12.7s: Kevin holds a small unexplained round object (a lightbulb or ring) in his hand.; 29.7s\u201333.3s: The outro is a static promo card with standing characters and slowly appearing text. It feels like a generic ad tacked on, and it is visually disconnected from the skit's set. | to reach 9: Remove or fade the speech bubble when Barry exits at around 25s. Alternatively, keep Barry on screen until his line ends and then cut, so no bubble is left pointing at an empty spot.; Fix Kevin's pose at 21.2s: keep his head upright or only slightly tilted, seat the cap properly, and make the burger-holding arm stay outside the torso with no clipping.; Show the duplicate key and burger being produced (pulled from a pocket or inventory pop) so the gag reads clearly instead of the props just appearing.; Remove the stray object in Kevin's hand at 12.7s.; Make the outro feel part of the episode: use the shop set or add character animation, rather than a static stage card. || score 5/10; 25.4s: Barry has left the frame, but his speech bubble 'LOVELY. YOU'RE THE LOST AND FOUND NOW. I'M ON BREAK.' is still on screen. Its tail points at empty space on the left, so the bubble points at nobody and no speaker is visible.; 25.4s: The lingering bubble has changed style (all-blue text, no highlight). It looks like a leftover or glitched caption, not a deliberate beat.; 4.2s: Kevin's line 'BRO, I LOST... EVERYTHING YOU'VE GOT.' reads awkwardly, and nothing is shown to explain what he lost.; 12.7s: Kevin holds an unclear small object (a flashlight or ring) that never gets explained.; 29.7s/33.3s: The end card uses a different render style and character models (Barry has a different face, outfit colors and proportions) from the episode, so it reads as a pasted-on stock graphic.; 29.7s: The pink-hat character's raised arm sits in the right UI zone, and the characters are crowded at the bottom while the middle of the curtain is empty. | to reach 9: At 25.4s, either keep Barry visible while he delivers the line, then cut, or remove the bubble the moment he exits. Replace it with a reaction shot of Kevin with no lingering bubble.; Make the 'I'm on break' exit an actual visible action (Barry walking off) instead of him just vanishing between frames.; Clarify Kevin's opening line and the props he holds (the 12.7s object) so every visible item ties to the joke.; Restyle the giveaway end card to use the same 3D models and lighting as the episode, and keep all characters fully clear of the right UI area."
       ],
       "at": "2026-12-26T15:52:00Z"
+    },
+    {
+      "title": "Waiter serves one tea like it's the Olympics \ud83d\udc80 Roblox",
+      "hook": "One cup of tea. Championship.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Table one. Tea. Attempt one. Let's GO!",
+          "expr": "angry",
+          "action": "walk_in",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "I ordered at the counter. I'm right here, mate.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Warm-up first. Stretch. Hydrate. Lock in.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The tea is going cold.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Don't talk to me! I'm in the zone!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Last job, I lost my tea streak at cup 499.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "So this is cup 500. Go on, son. Bring it home.",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Cup 500. DELIVERED. Streak secured!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. Now I'd like a refill.",
+          "expr": "smug",
+          "action": "",
+          "hold": "cup"
+        },
+        {
+          "who": "slayer",
+          "text": "A REFILL? That's a whole new season!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "Barry ordered one tea. The waiter is treating it like the world finals. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "waiter",
+        "tryhard",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 27.6s (and the whole skit): the action is not shown. The narration says the cup is delivered and the streak secured, but no tea cup or delivery appears anywhere.; 1.0s: xX_SLAYER_Xx is half off the right edge, with his face cut off by the frame edge and inside the red UI zone, while his name tag floats over empty wall.; 1.0s: The PART 29 badge and title boxes sit on top of the shelf props, so the opening looks cluttered.; 5.5s\u201333.1s: The story is about tea, but no cup, teapot or table appears in any frame.; 27.6s: 'CUP 500. DELIVERED.' is said while nothing is being delivered; no cup exists in the scene.; 16.5s and 33.1s: Slayer's hand reaches into Barry's arm and torso area, so the two characters look like they intersect.; 22.1s: Barry's reaching arm overlaps Slayer's arm and torso edge.; 11.0s: Slayer's stretched arm runs off the right edge.; 5.5s\u201333.1s: Nearly every frame is the same two-shot of both characters standing behind the counter, with only small arm and face changes and no setting change or props.; 38.6s\u201343.5s: The giveaway end card switches to a different 3D art style and cast, which feels pasted on. | to reach 9: Show the actual tea: a cup or teapot on the counter, Barry pouring it, and Slayer carrying it to 'table one'. At 27.6s show the cup visibly arriving at a table.; Fix the 1.0s opening so Slayer is fully in frame with his face clear of the right red zone and under his name tag, or hide the tag until he enters.; Keep characters from intersecting: stop Slayer's hand short of Barry's body at 16.5s and 33.1s, and Barry's hand short of Slayer at 22.1s.; Add staging variety: a table area, a 'warm-up' stretch pose, and walking or carrying motion, so it is not one static two-shot for 35 seconds.; Give the title cards a solid backing panel, or move them off the shelf props, at 1.0s. || score 3/10; FATAL: 27.6s: action not shown. The line says 'CUP 500. DELIVERED.' but no cup or delivery appears in frame; the tea cup is never shown anywhere in the skit.; 16.5s / 22.1s / 33.1s: the two characters' arms and hands intersect, passing into each other's bodies.; 1.0s: the xX_SLAYER_Xx name tag floats over empty wall at about x=370, while the character is half off-screen at the right edge. The label points at nobody, and his face sits in the right-side red UI zone.; 1.0s: the title card ('PART 29 / ONE CUP OF TEA. CHAMPIONSHIP.') is layered directly over the shelf jars, which looks cluttered.; 16.5s: Slayer's left arm reaches across into Barry's body space and his hand merges with Barry's hand and torso edge. This reads as limbs intersecting.; 22.1s: Barry's raised right arm overlaps Slayer's left arm and shoulder, so the two characters clip into each other.; 33.1s: Slayer's arm again extends into Barry and overlaps Barry's hand.; 5.5s\u201333.1s: no tea cup, table or tea-making ever appears. The whole skit is about 'one cup of tea', yet the core object is never shown.; 27.6s: 'CUP 500. DELIVERED.' is spoken, but no cup or delivery is shown on screen.; 5.5s\u201333.1s: nearly every frame repeats the same static two-shot with the same background and camera, giving very little visual variety.; 38.6s\u201343.5s: the giveaway end card runs about 5+ seconds of the Short and the characters barely move. | to reach 9: Show the actual tea: a teacup prop on the counter, Slayer carrying and placing it, and a visible 'delivery' moment at 27.6s.; Keep characters spaced so arms never cross into each other (16.5s, 22.1s, 33.1s), or pose the arms so they stay in front without intersecting.; At 1.0s, either keep Slayer's name tag attached above his head as he enters, or hide it until he is in position. Keep his face out of the right red zone.; Add camera variety (close-ups on the cup and faces, a zoom on the 'championship' moments) to break up the identical two-shot.; Place the title card over a clean area or add a backing panel so it doesn't sit on the shelf jars. || score 3/10; FATAL: 16.5s: Slayer's hand clips into Barry's arm/body; 33.1s: Slayer's hand clips into Barry's arm/body; 27.6s: action not shown, 'Cup 500. Delivered.' with no cup or tea visible anywhere in the video; 1.0s: xX_SLAYER_Xx is half cut off by the right frame edge, and his face sits inside the right-side UI red zone during the opening hook; 1.0s: the PART 29 badge crowds and overlaps the top edge of the title box and sits on top of the shelf props, which looks cluttered; 16.5s: Slayer's extended left hand overlaps Barry's arm/torso instead of stopping short of it, so it clips into the other body; 22.1s: Barry's outstretched hand runs into the edge of Slayer's torso (contact clipping); 33.1s: Slayer's hand again pushes into Barry's arm/torso area (clipping); 5.5s-33.1s: no tea, cup, table or delivery is ever shown, even though the whole episode is about serving one cup of tea ('Cup 500. Delivered.' at 27.6s has no cup on screen); 5.5s-33.1s: nearly every frame is the same static two-shot in front of the counter with only arm poses changing, so it is visually repetitive; 38.6s-43.5s: the outro is a generic stock card with different characters, which is jarring after the skit | to reach 9: Show the actual tea: a cup in Slayer's hand, a table, and the delivery moment at 27.6s with the cup visibly handed over; Fix arm placement so hands stop at the other character's edge or rest on a shoulder, with no overlap into the torso (16.5s, 22.1s, 33.1s); Keep Slayer fully on-screen and his face out of the right UI zone in the opening frame, or have him enter after the title; Add camera variety (close-ups, a cut to the table, a walk across the shop) so it is not one locked two-shot for 33 seconds; Give the PART 29 badge clear spacing above the title box"
+      ],
+      "at": "2026-12-26T17:06:46Z"
+    },
+    {
+      "title": "Noob security guard won't let Barry into his own shop Roblox",
+      "hook": "Security guard. Day one.",
+      "scene": "shop",
+      "start_cast": [
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Halt! Nobody enters Barry's Shop without clearance, bro.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "flashlight"
+        },
+        {
+          "who": "barry",
+          "text": "Kevin. It's my shop. I'm Barry.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "That's exactly what a fake Barry would say.",
+          "expr": "smug",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Here. The shop key. Since 2006.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "key"
+        },
+        {
+          "who": "kevin",
+          "text": "Thanks. Now you definitely can't get in.",
+          "expr": "happy",
+          "action": "pickup",
+          "hold": "key"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Not this, though.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "Final test. What's Barry's favourite brick?",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Grey. Two by four. Slightly chipped.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, my mum got me this job. I can't mess up.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Shop secured. Nobody in. Wait. Bro, I'm locked in.",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin's first job that isn't his mum's idea. Sort of. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "security guard",
+        "first day at work",
+        "noob",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 10.7s: The action is not shown. Barry hands over 'the shop key', but no key is visible in the frame.; 21.4s: Broken body. Kevin's hand passes into Barry's arm and body (repeated at 26.7s).; 1.0s: The 'SECURITY GUARD. DAY ONE.' title boxes and the PART 29 badge sit on top of the shelf bottles. The opening layout looks crowded and cluttered.; 1.0s: Kevin's speech bubble almost touches the bottom of the title box, with no breathing room between the two text blocks.; 10.7s: Barry says 'HERE. THE SHOP KEY', but no key appears anywhere. His hand just reaches off the right edge, empty.; 21.4s: Kevin's yellow hand pushes into Barry's arm and torso, so the two bodies visibly intersect.; 26.7s: Kevin's hand again overlaps Barry's arm and side instead of resting against him.; 32.0s: 'I'M LOCKED IN' has no visual payoff. There is no door, lock or key, just the same two-shot.; 5.3s-32.0s: Nearly every story frame is the same static two-shot of both characters at the counter. Only the poses change, with no camera moves or new staging.; 37.4s-42.1s: The giveaway outro takes up more than 10 seconds of a roughly 40-second Short. It feels like an ad and breaks the skit. | to reach 9: Show a visible key prop in Barry's hand at 10.7s, and have him pass it to Kevin on screen.; Fix the arm placement at 21.4s and 26.7s so Kevin's hand stops at Barry's surface and never passes through him.; Add a visual payoff for the locked-in ending, for example the door shutting with Kevin stuck inside, holding the key on the wrong side.; Give the opening title its own clear space above the shelves, and leave a clear gap between the title and the first speech bubble.; Vary the staging with a few close-ups, camera pushes or prop shots so the middle section isn't one static two-shot.; Shorten the giveaway outro to about 3-4 seconds. || score 3/10; FATAL: 10.7s: Action not shown. The line hands over 'the shop key' but no key appears in the frame.; 21.4s: Broken body. Kevin's hand passes into Barry's arm and torso.; 1.0s: Kevin's speech bubble touches or butts against the bottom of the 'GUARD. DAY ONE.' title box, so the opening title and bubble feel jammed together. The 'PART 29' tag also sits on top of the shelf jars.; 10.7s: Barry says 'Here. The shop key.' but no key is visible in either character's hand; Barry's arm just stretches off the right edge.; 10.7s: Barry's outstretched arm runs off frame into the right UI area, which looks awkward.; 21.4s: Kevin's left hand pushes into Barry's arm and torso area, so the two bodies visibly intersect.; 26.7s: Kevin's hand again clips into Barry's side.; 5.3s: Kevin's arm overlaps Barry's shoulder in a way that reads as clipping.; 5.3s-32.0s: The staging is nearly identical in every frame (same two-shot, same positions, same set); only arm poses and faces change, so the skit feels static.; 37.4s-42.1s: The giveaway outro switches to a different render style and a different cast, which feels jarring next to the cartoon skit. | to reach 9: Show the shop key as an actual object in Barry's hand at 10.7s, passed toward Kevin and kept inside the frame.; Re-pose the arms at 5.3s, 21.4s and 26.7s so no hand or arm intersects the other character's body.; Add vertical spacing between the title stack and the first speech bubble at 1.0s.; Add staging variety: camera punch-ins, a door or lock shot for the 'locked in' payoff, and character movement.; Match the outro visually to the skit's art style or add a smoother transition. || score 3/10; FATAL: 10.7s: Action not shown. The line hands over 'THE SHOP KEY' but no key object is visible.; 21.4s: Broken body. Kevin's hand or arm passes into Barry's arm or torso.; 1.0s: Title stack is cramped. The 'PART 29' badge overlaps the 'SECURITY' box, and the 'GUARD. DAY ONE.' box butts directly against the top of the speech bubble with no gap.; 1.0s: Title boxes sit on top of the shelf props, which makes the opening look cluttered.; 5.3s: Kevin's outstretched hand runs into Barry's shoulder or arm, so the two characters intersect.; 10.7s: Barry says 'HERE. THE SHOP KEY.' but no key appears anywhere in the frame. His arm just stretches off-screen right.; 21.4s: Kevin's right arm reaches across and his hand pushes into Barry's arm or torso, so the bodies pass through each other.; 32.0s: 'I'M LOCKED IN' has no visual payoff. There is no door, lock or change of setting, and the punchline is delivered as static text.; 5.3s-32.0s: Every shot uses the same two-shot framing on the same set with only small pose changes. It feels repetitive and static.; 37.4s-42.1s: The giveaway end card switches to a different (3D render) art style and cast. This is jarring compared with the episode. | to reach 9: Show the shop key as a visible prop in Barry's hand being passed to Kevin at 10.7s.; Keep Kevin's hands from intersecting Barry at 5.3s and 21.4s. Stop the reach short or place the hand clearly on top of the shoulder.; Space out the 1.0s title so the badge, both title lines and the speech bubble don't touch each other.; Visualize the punchline at 32.0s: a locked door, Kevin pressed against glass, or a cut to Barry outside.; Vary the shots with close-ups or cutaways, and add a reaction to the brick question, so the middle isn't a static two-shot."
+      ],
+      "at": "2026-12-26T18:11:20Z"
+    },
+    {
+      "title": "Game show contestant tries to haggle every answer \ud83d\udc80 Roblox",
+      "hook": "She's haggling the game show.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Welcome to Brick or Treat. Three questions wins this gift.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": "gift"
+        },
+        {
+          "who": "mia",
+          "text": "Or I give you this coin, you give me the gift.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "Question one. What colour is the sky?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I'll trade you 'blue' for a hint on question two.",
+          "expr": "smug",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's the answer. You've just given me the answer.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Then I want it back. Trade reversal. Totally fair.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Honestly? I've never won anything without a deal.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. Coin for the gift. Congratulations.",
+          "expr": "neutral",
+          "action": "nod",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Wait. There's a rock in here.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": "gift"
+        },
+        {
+          "who": "barry",
+          "text": "Limited. Only one exists. Someone sold it to Kevin.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "Mia doesn't answer questions. She negotiates them. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "game show",
+        "trader",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 4/10 over [3, 4, 4]; score 3/10; FATAL: 5.0s: The action is not shown. Mia offers 'this coin' but no coin appears.; 25.1s: The action is not shown. 'Coin for the gift' is said but neither the coin nor the gift is visible.; 25.1s/30.2s: Mia's arm reaches into Barry's shoulder/head area, so the two characters appear to pass through each other.; 1.0s: The 'SHE'S HAGGLING / THE GAME SHOW.' title banner overlaps the top of Barry's speech bubble. The first line 'WELCOME TO BRICK...' is partly hidden behind the title.; 1.0s: The opening bubble and title are crammed together at the top with no breathing room, so the layout looks cluttered.; 5.0s: Mia says 'I GIVE YOU THIS COIN' but no coin is visible in her hand or anywhere in the frame.; 1.0s/25.1s/30.2s: The gift the whole skit is about is never shown. Nothing appears when it is offered, traded or explained as limited.; 25.1s and 30.2s: Mia's outstretched arm crosses into Barry's shoulder/head area, and at 30.2s their arms cross. It reads as the two characters clipping into each other.; 15.1s: Mia suddenly appears noticeably narrower and smaller than in the other frames, an inconsistent scale/pose jump.; 35.2s\u201339.6s: The end card switches to a completely different 3D render style and characters that don't match the cast, which looks pasted-on.; Most of the skit is the same static two-shot with identical framing. There is little staging variety and the pink mat prop sits unused. | to reach 9: Move the hook title higher, or drop the first bubble lower, so the title never overlaps any bubble text.; Show a coin prop in Mia's hand at 5.0s and a visible gift box on the mat or in Barry's hands throughout, including a swap animation at 25.1s.; Keep Mia's arm from crossing into Barry's body. Stop her hand short of him, or animate a clean shoulder-pat that stays in front.; Keep Mia's scale consistent across all shots.; Add camera variety (close-ups on the reaction beats, e.g. Mia crying at 20.1s and the Kevin reveal at 30.2s).; Make the end card match the episode's art style and characters. || score 4/10; 1.0s: The 'SHE'S HAGGLING / THE GAME SHOW.' title banner overlaps the top of Barry's speech bubble and partly covers 'WELCOME TO BRICK' on the hook frame, making the first line hard to read.; 1.0s: The title block plus the bubble crowd the top of the frame. The stacked banners and the bubble feel cramped against each other.; 15.1s: Mia suddenly looks noticeably smaller and narrower than in the other shots, and she is drawn at a different scale from Barry. This reads as a glitchy size or pose change.; 30.2s: Barry's outstretched arm and Mia's reaching arm overlap in the gap between them. The limbs tangle awkwardly and nearly look like they pass through each other.; 35.2s\u201339.6s: The end card switches to a 3D-rendered stage with generic Roblox figures that are not the show's cast. The style break feels like a pasted-in ad rather than part of the episode.; 35.2s\u201339.6s: The end card has a large empty middle area between the text and the figures, so the layout feels unbalanced. | to reach 9: Move the title banner up or shrink it, or push Barry's bubble down, so there is clear space between the title and the first bubble at 1.0s and 'WELCOME TO BRICK' is fully visible.; Keep Mia at a consistent scale and proportions at 15.1s, matching the other shots.; Re-pose the arms at 25\u201330s so Barry's and Mia's limbs don't overlap or intersect. For example, Mia's hand can rest on Barry's shoulder without crossing his arm.; Rebuild the giveaway end card using the show's own Barry and Mia models and set style, and tighten the layout so the text and characters fill the frame evenly. || score 4/10; 1.0s: The 'SHE'S HAGGLING THE GAME SHOW.' title banner overlaps the top of Barry's speech bubble and covers the first line ('WELCOME TO BRICK'), so the text is cut off and hard to read.; 1.0s: The bubble refers to 'THIS GIFT', but no gift or prize is visible anywhere on set.; 5.0s: Mia says 'I GIVE YOU THIS COIN', but no coin appears in her hand or anywhere in the frame.; 25.1s: 'Coin for the gift' is spoken, but neither the coin nor the gift is shown being exchanged.; 15.1s: Mia's model suddenly looks noticeably narrower and smaller (thin torso, small head, skinny legs) than in every other frame, which reads as a scaling glitch.; 25.1s\u201330.2s: Barry's and Mia's arms cross and crowd together in the middle. The contact looks stiff and close to clipping.; 1.0s\u201330.2s: The same static two-shot is used for the whole skit, with only arm and face changes and no camera or staging variety.; 35.2s\u201339.6s: The end card switches to a totally different 3D-render art style with different characters, which feels pasted on and inconsistent with the episode. | to reach 9: Move the hook title higher, or move the opening speech bubble lower, so the two never overlap and all bubble text is fully readable.; Show the props that are mentioned: a visible coin in Mia's hand at 5s, a gift box at 1s, and the coin/gift handoff at 25s.; Keep Mia's model scale consistent at 15s.; Stage the arm interactions at 25\u201330s so the limbs clearly don't intersect.; Add some shot variety (close-ups or a reaction zoom) and a payoff visual for the 'sold it to Kevin' punchline.; Make the end card match the episode's art style and characters."
+      ],
+      "at": "2026-12-26T19:14:00Z"
     }
   ]
 }
