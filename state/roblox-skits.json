@@ -1,280 +1,99 @@
 {
   "queue": [
     {
-      "title": "Time traveller is only from 5 minutes in the future \ud83d\udc80",
-      "hook": "From the future. Barely.",
+      "title": "Noob keeps clicking Barry to restart his dialogue \ud83d\udc80 Roblox",
+      "hook": "Click. Click. Click. Barry.",
       "scene": "spawn",
       "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, I'm a time traveller. From five minutes in the future.",
-          "expr": "smug",
-          "action": "walk_in",
-          "hold": "clock"
-        },
-        {
-          "who": "barry",
-          "text": "Must've been a long trip.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Prediction: I'm about to trip over.",
-          "expr": "smug",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Genuinely stunning.",
-          "expr": "neutral",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Prediction: you're gonna facepalm.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'm trying very hard not to.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Final prediction: I dance. Bro, the future is wild.",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "I just wanted to be early once. I'm always late.",
-          "expr": "sad",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "Kevin, this clock is five minutes fast.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "clock"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro... so I'm still late?",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        }
-      ],
-      "description": "He came from the future. Five whole minutes of it. \ud83d\udc80 #shorts #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "time traveller",
-        "barrys shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Noob thinks the obby lava is a hot tub \ud83d\udc80 Roblox Obby",
-      "hook": "That's not a hot tub",
-      "scene": "obby",
-      "start_cast": [
-        "kevin",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, free hot tub! Cannonball!",
-          "expr": "happy",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That's lava! Stage one! You jump OVER it!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Respawned. Ten out of ten. Very relaxing.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Brought a drink this time.",
-          "expr": "smug",
-          "action": "fall",
-          "hold": "cup"
-        },
-        {
-          "who": "slayer",
-          "text": "You've died forty times. I've died zero!",
-          "expr": "angry",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, I'm hosting a lava party. You're invited.",
-          "expr": "happy",
-          "action": "fall",
-          "hold": "balloon"
-        },
-        {
-          "who": "kevin",
-          "text": "We never had a hot tub. Just a bucket. Cold.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Fine. One dip. For my mental health.",
-          "expr": "sad",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Okay. This is actually nice. Don't tell anyone.",
-          "expr": "happy",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, that's ten Robux. VIP hot tub.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "coin"
-        }
-      ],
-      "description": "Kevin found the obby's best feature. Slayer is horrified. Then curious. \ud83d\udc80 #roblox #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "roblox lava",
-        "noob vs pro",
-        "roblox funny",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Trader tricks the noob into a trust trade \ud83d\udc80 Roblox",
-      "hook": "Trust trade. You go first.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
+        "barry",
         "kevin"
       ],
       "lines": [
         {
-          "who": "mia",
-          "text": "Trust trade, Kevin. You drop yours first. Standard.",
-          "expr": "smug",
+          "who": "barry",
+          "text": "Welcome to my shop. Today's special is\u2014",
+          "expr": "neutral",
           "action": "wave",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Bro, I'm a pro. Dropping my sword.",
+          "text": "Click! Again, bro!",
           "expr": "happy",
-          "action": "throw",
-          "hold": "sword"
+          "action": "jump",
+          "hold": ""
         },
         {
-          "who": "mia",
-          "text": "Lovely. Now the gift. For trust.",
-          "expr": "smug",
-          "action": "pickup",
-          "hold": "sword"
-        },
-        {
-          "who": "kevin",
-          "text": "Trust is my middle name, bro.",
-          "expr": "happy",
-          "action": "throw",
-          "hold": "gift"
-        },
-        {
-          "who": "mia",
-          "text": "And the pizza. Trust gets hungry.",
-          "expr": "smug",
-          "action": "pickup",
-          "hold": "gift"
-        },
-        {
-          "who": "kevin",
-          "text": "Here, bro. So what do I get?",
+          "who": "barry",
+          "text": "Welcome to my shop. Today's spec\u2014",
           "expr": "neutral",
-          "action": "throw",
-          "hold": "pizza"
-        },
-        {
-          "who": "mia",
-          "text": "My trust. Extremely limited.",
-          "expr": "happy",
-          "action": "eat",
-          "hold": "pizza"
+          "action": "wave",
+          "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Bro... nobody's ever trusted me before.",
+          "text": "Click click click click!",
           "expr": "happy",
-          "action": "",
-          "hold": "none"
+          "action": "jump",
+          "hold": ""
         },
         {
-          "who": "mia",
-          "text": "Ugh, guilt. Fine. Take it all back.",
+          "who": "barry",
+          "text": "Welcome-welcome-welcome-to-my-sh\u2014",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Nobody talks to me in-game, bro. Except you.",
           "expr": "sad",
-          "action": "throw",
-          "hold": "none"
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's... genuinely quite sad.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. Today's special is a sword. Twelve coins.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "sword"
         },
         {
           "who": "kevin",
-          "text": "Yay! Okay, trust trade again? I'll go first.",
+          "text": "Wait, there's a special? Click!",
           "expr": "happy",
-          "action": "throw",
-          "hold": "gift"
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Welcome to my shop. I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
         }
       ],
-      "description": "The oldest scam in the book. Kevin's never been happier to fall for it. \ud83d\udc80 #roblox #shorts",
+      "description": "Barry has one line of dialogue. kevin2013 has one finger and infinite time. \ud83d\udc80 #roblox #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "roblox trading",
-        "trust trade",
-        "roblox scam",
-        "noob",
-        "shorts"
+        "roblox npc",
+        "roblox noob",
+        "roblox funny",
+        "roblox meme",
+        "spawn point"
       ]
     },
     {
-      "title": "Server shuts down while Barry makes tea \ud83d\udc80 Roblox",
-      "hook": "Server shutdown in 60 seconds",
+      "title": "Customer wants a natural photo but won't stop posing \ud83d\udc80",
+      "hook": "Act natural. He can't.",
       "scene": "shop",
       "start_cast": [
         "barry",
@@ -282,85 +101,266 @@
       ],
       "lines": [
         {
+          "who": "barry",
+          "text": "Just act natural, please.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "camera"
+        },
+        {
           "who": "slayer",
-          "text": "SERVER SHUTDOWN IN 60 SECONDS?! My win streak!",
-          "expr": "shocked",
-          "action": "shake",
+          "text": "Natural. Got it.",
+          "expr": "smug",
+          "action": "spin",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Lovely. Just enough time for tea.",
+          "text": "That's a superhero pose.",
           "expr": "neutral",
           "action": "",
-          "hold": "cup"
-        },
-        {
-          "who": "mia",
-          "text": "Shutdown sale! Last photo of this server. Collectible.",
-          "expr": "smug",
-          "action": "walk_in",
-          "hold": "photo"
+          "hold": ""
         },
         {
           "who": "slayer",
-          "text": "Thirty seconds! I'm speedrunning the whole obby!",
-          "expr": "angry",
+          "text": "That's natural for me. Again.",
+          "expr": "smug",
           "action": "jump",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Nine hundredth shutdown. I never finish the tea.",
+          "text": "Sir, you're mid-air.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Casual. Holding a trophy I won.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "It says 'Participation'.",
           "expr": "neutral",
           "action": "think",
           "hold": ""
         },
         {
           "who": "slayer",
-          "text": "TEN! NINE! Goodbye, trophy! I loved you!",
-          "expr": "sad",
-          "action": "spin",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "Every reset, I hope someone remembers the old shop.",
+          "text": "It's for Gran's fridge. She only has my baby photo.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
-          "who": "slayer",
-          "text": "I'll remember you, Barry. Keep my trophy.",
-          "expr": "sad",
-          "action": "show",
-          "hold": "none"
-        },
-        {
           "who": "barry",
-          "text": "Thank you. Three. Two. One.",
+          "text": "Then just smile at her.",
           "expr": "happy",
           "action": "nod",
-          "hold": "trophy"
+          "hold": ""
         },
         {
-          "who": "barry",
-          "text": "Welcome to Barry's Shop. First time here?",
-          "expr": "neutral",
+          "who": "slayer",
+          "text": "Hi, Gran.",
+          "expr": "happy",
           "action": "wave",
           "hold": ""
         }
       ],
-      "description": "60 seconds until the server shuts down. Slayer panics. Mia sells. Barry puts the kettle on. \ud83d\udc80 #roblox #shorts",
+      "description": "Barry runs a photo studio now. One customer cannot act natural to save his life. \ud83d\udc80 #shorts #comedy",
       "tags": [
         "roblox skit",
         "roblox animation",
-        "server shutdown",
-        "roblox npc",
-        "roblox funny",
-        "barrys shop",
-        "shorts"
+        "funny skit",
+        "comedy animation",
+        "photo shoot",
+        "funny photo",
+        "customer service"
+      ]
+    },
+    {
+      "title": "Genie grants wishes but every wish has fine print \ud83d\udc80",
+      "hook": "Three wishes. Terms apply.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "You rubbed my cup. Three wishes. Terms apply.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! I wish for a million coins!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Granted. One coin a year. For a million years.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's one coin. Okay, I wish to fly!",
+          "expr": "shocked",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Granted. Once. Downwards.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, that's just falling!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "The last free-wish genie got fired in a week.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Last wish: I wish you got a wish, bro.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Granted. Wait... that makes YOU the genie.",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "Three wishes, bro. Terms apply.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        }
+      ],
+      "description": "A genie offers three wishes. The fine print is longer than the obby. \ud83d\udc80 #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "genie",
+        "three wishes",
+        "fantasy comedy"
+      ]
+    },
+    {
+      "title": "Guy claims every item in the lost and found \ud83d\udc80",
+      "hook": "He claims EVERYTHING.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Lost and found. Describe your item.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I lost... everything you've got.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "This key, then?",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "key"
+        },
+        {
+          "who": "kevin",
+          "text": "Mine. Opens my house. Probably.",
+          "expr": "happy",
+          "action": "nod",
+          "hold": "key"
+        },
+        {
+          "who": "barry",
+          "text": "And this flashlight?",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "flashlight"
+        },
+        {
+          "who": "kevin",
+          "text": "Mine too, bro. It's for the dark.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": "flashlight"
+        },
+        {
+          "who": "barry",
+          "text": "Someone lost one burger. In 2009.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "burger"
+        },
+        {
+          "who": "kevin",
+          "text": "Mine. Tastes like 2009.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "burger"
+        },
+        {
+          "who": "kevin",
+          "text": "I lose everything, bro. Feels nice getting stuff back.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. You're the lost and found now. I'm on break.",
+          "expr": "smug",
+          "action": "walk_out",
+          "hold": "none"
+        }
+      ],
+      "description": "Lost and found desk. One customer. Every item is apparently his. \ud83d\udc80 #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "lost and found",
+        "customer service",
+        "everyday comedy"
       ]
     }
   ],
@@ -20481,6 +20481,576 @@
         "median 3/10 over [3, 5, 3]; score 3/10; FATAL: 18.9s: Mia's sword blade passes through her head and the crossguard covers her face (a prop clipping through her body).; 4.7s: The phone appears twice, once in Barry's hand and a second copy on Mia's hip. Duplicated props look like a glitch.; 9.4s: The alarm clock is also duplicated: Barry holds one while an identical clock hangs at Mia's hip.; 14.2s: Both characters hold identical swords. Barry is the one asking about 'this sword', so Mia's copy makes no sense. Both blades stick straight up through the scene.; 18.9s: Mia's sword blade runs up through her head and hair, and the yellow crossguard cuts across her face. Barry's crossguard also sits across his face and hat area.; 23.6s: Mia still grips a floating yellow sword hilt with no blade, a leftover prop glitch.; 28.3s: The egg is duplicated, with both characters holding the same egg while Mia says 'My egg!'.; 1.0s\u201328.3s: The upper third of the frame is an empty flat orange wall in every shot. Static framing with no camera changes leaves the layout feeling empty and cheap.; 33.1s/37.2s: The end card uses a different render style and redesigned characters (Mia has purple hair), so it is inconsistent with the episode. The pink-hat character's face edges into the right-side UI zone. | to reach 9: Remove the duplicated props so each object (phone, clock, sword, egg) exists only in the hand of the character presenting it.; Fix the sword placement at 14.2\u201318.9s so no blade or crossguard passes through or covers any face or head.; Remove the leftover hilt from Mia's hand at 23.6s.; Frame the characters tighter or add camera cuts and close-ups so the upper third isn't an empty orange wall.; Use the episode's character models on the end card, and move the right character inward away from the UI zone. || score 5/10; 14.2s: Barry raises the sword so the yellow hilt sits right against his face and hat brim, and the blade runs up behind his name tag. It reads as clipping.; 18.9s: Mia's sword hilt cuts straight across her face and mouth, and her arm folds awkwardly across her torso. Barry's hilt also clips into his hat brim. It looks like the prop is passing through their heads.; 23.6s: Mia still holds the sword hilt across her face, and the blade sticks up behind her while Barry presents the egg. This leftover prop pose is unrelated to the line.; 9.4s: The alarm clock appears both in Barry's hand and at Mia's hip. The duplicated prop is confusing.; 28.3s: Both characters hold an identical egg at the same time. Barry should be handing over the one egg, so this duplicate is confusing.; 4.7s: A phone appears both in Barry's hand and at Mia's side, the same duplicate-prop issue.; 1.0s-28.3s: The top third of the frame is empty orange sky for the whole skit, and the camera never changes angle. The staging looks static and cheap.; 1.0s-28.3s: The MiaTradez and Barry_the_NPC name tags sit over the shop signs, producing half-hidden black sign text fragments ('PETS', 'IT...') that look like glitches.; 33.1s/37.2s: On the end card, the pink-hat character's head and body sit partly in the right-side UI zone. The end-card Mia also has a purple-hair design that doesn't match the pink-haired skit model. | to reach 9: Re-pose the sword-holding animations at 14.2s-23.6s so hilts and blades stay clear of faces and heads. Remove the sword entirely once the egg beat begins.; Show each prop (phone, clock, egg) only once: in Barry's hand, then handed to Mia. Don't spawn duplicates on both characters.; Use closer framing or vary camera shots to fill the empty upper third, and add some character movement between beats.; Move the name tags or the shop signs so no partial sign text peeks out from behind the tags.; Shift the end-card characters inward so the right-hand figure is fully clear of the UI area, and use the same Mia model as in the skit. || score 3/10; FATAL: 14.2s: A sword blade passes through Mia's head (prop clipping through the body).; 18.9s: A sword hilt covers Mia's face and the blade passes through her head while she speaks. Barry's face is also blocked by his own sword hilt.; 23.6s: A sword hilt still sits across Mia's face.; 14.2s: Mia holds a sword whose blade runs straight up through her hair and head. It is obvious clipping.; 14.2s: Barry's sword hilt and hand sit right across his own face while he is the speaker. The blade also passes behind his name tag.; 18.9s: Mia's sword hilt cuts across her face and mouth while she is speaking, and the blade still passes through her head. Barry's hilt still blocks his face.; 23.6s: Mia still holds the sword hilt across her face during the egg scene. The prop no longer fits the dialogue and still covers her face.; 4.7s / 9.4s / 14.2s / 28.3s: Every prop Barry holds (phone, clock, sword, egg) also appears in Mia's hand at the same moment. It looks like a duplicated-prop glitch rather than staging.; 1.0s\u201328.3s: The name tags sit over the shop sign lettering ('PETS' and the middle sign), leaving half-hidden, garbled text behind them.; 1.0s\u201328.3s: The upper half of the frame is empty orange sky after the title disappears, so the layout looks bottom-heavy.; 33.1s / 37.2s: The end card uses a different art style, and Mia's design changes (purple hair) from the episode. The right-hand character's face edges into the right UI zone. | to reach 9: Hand-place the sword props so the blades never pass through any head or hair and the hilts never cross a face. Hold the swords at chest or side height, angled away from the head.; Remove the duplicated props: only the character actually holding or presenting an item should have it, and Mia's sword should be put away before the egg scene.; Move the name tags or the shop signs so the sign text is either fully readable or fully hidden.; Fill the empty upper area with a tighter camera or by placing the bubbles higher.; Make the end-card characters match the episode models and keep every face inside the safe zone."
       ],
       "at": "2026-12-26T02:42:29Z"
+    },
+    {
+      "title": "Time traveller is only from 5 minutes in the future \ud83d\udc80",
+      "hook": "From the future. Barely.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, I'm a time traveller. From five minutes in the future.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "clock"
+        },
+        {
+          "who": "barry",
+          "text": "Must've been a long trip.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Prediction: I'm about to trip over.",
+          "expr": "smug",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Genuinely stunning.",
+          "expr": "neutral",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Prediction: you're gonna facepalm.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm trying very hard not to.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Final prediction: I dance. Bro, the future is wild.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I just wanted to be early once. I'm always late.",
+          "expr": "sad",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Kevin, this clock is five minutes fast.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "clock"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro... so I'm still late?",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        }
+      ],
+      "description": "He came from the future. Five whole minutes of it. \ud83d\udc80 #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "time traveller",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 4/10 over [6, 4, 4]; score 6/10; 7.8s: a dark green/black prop fragment floats in mid-air beside Kevin with no visible support. It reads as a rendering glitch. Similar debris shards sit near his hand at 1.0s and 3.9s and on the ground at 11.7s and 15.6s.; 7.8s \u2192 11.7s: Kevin predicts he'll trip, then vanishes from the shot. The trip (the likely payoff) is never shown, and the cut to a solo Barry close-up feels disjointed.; 11.7s\u201319.4s: three consecutive beats are Barry alone, centered, facing the camera, with little action. 15.6s has no bubble at all and is a dead frame.; 23.3s: hard style break to a semi-realistic illustrated street scene. Barry uses a different model (overalls and blank face instead of the apron outfit with the B badge), so the character is inconsistent. A random gift box appears with no caption or context.; 27.2s\u201330.5s: the contest end card uses yet another art style and different character models, which feels pasted on and cheap after the skit.; 11.7s: the line 'I'm trying very hard not to.' is attributed to Barry, though it reads like Kevin's reply to his own trip prediction. Speaker attribution is confusing. | to reach 9: Remove the floating green debris prop near Kevin at 1.0s\u20137.8s, or anchor it to the ground or a pot.; Actually animate Kevin tripping after his prediction, keeping both characters in frame for the reaction beat instead of cutting to a solo Barry.; Replace the dead 15.6s frame with action or a bubble, and vary the framing and poses across 11.7s\u201319.4s.; Render the 23.3s gift scene in the same 3D engine with the same Barry model, or cut it, and add a caption explaining the gift.; Make the end card match the episode's visual style and character models. || score 4/10; 7.8s: kevin2013's name tag is missing while he is the one speaking, which is inconsistent with the other frames.; 1.0s and 7.8s: an odd dark-green shard or debris object floats in mid-air beside Kevin on the right edge. It reads as a glitchy or unexplained prop.; 11.7s: the line 'I'm trying very hard not to.' logically continues Kevin's trip prediction, but the bubble points at Barry and Kevin has vanished from the shot, so the speaker attribution is confusing.; 7.8s\u201315.6s: the setup 'I'm about to trip over' never pays off. Kevin disappears, and no trip or near-trip is ever shown.; 11.7s\u201319.4s: three consecutive shots are Barry alone, standing centre and facing the camera with little action. 15.6s has no bubble at all, which makes it static and dead.; 11.7s and 15.6s: green debris shards lie on the ground at the left edge with no context.; 23.3s: hard cut to a completely different, AI-image-looking art style (realistic street, a different Barry model, a giant gift box). The style is inconsistent and jarring.; 27.2s\u201330.5s: the giveaway end card uses yet another character style, and the left character's face sits close to the left red margin. The card feels tacked on and long relative to the skit.; Overall, the punchline ('this clock is five minutes fast') lands on a static solo shot with no reaction from Kevin, so the comedy beat is weak. | to reach 9: Keep Kevin on screen through 11.7s\u201319.4s with his name tag, and point each bubble at its actual speaker.; Show the trip payoff visibly: Kevin stumbling or carefully stepping over something.; Remove or explain the floating green debris props.; Stage the punchline as a two-shot, with Barry holding the clock and Kevin reacting, instead of Barry alone facing the camera.; Replace the 23.3s gift-box image with a shot in the same 3D style, and make the end card match the episode's character models.; Trim the dead no-bubble beat at 15.6s. || score 4/10; 11.7s: Kevin disappears from the scene right after predicting he will trip, and he never returns. The trip is never shown, so the setup has no visible payoff.; 11.7s: the 'I'M TRYING VERY HARD NOT TO.' bubble points at Barry, but the line reads as Kevin's reply to his own trip prediction. The speaker looks wrong.; 11.7s and 15.6s: Barry's raised fist sits above the sleeve cuff and reads as floating or disconnected from the arm.; 15.6s: no bubble and nothing happening. Barry just stands centered, facing the camera.; 11.7s\u201319.4s: about 8 seconds of the same single character standing still in the middle of the frame. The scene feels static and empty.; 1.0s\u20137.8s: a dark green angular object floats in the air beside Kevin with no clear meaning. It looks like stray debris or a glitch.; 23.3s: hard cut to an AI-render still in a different art style (different Barry model, gift box, suburban street). It clashes with the 3D skit and looks cheap.; 27.2s\u201330.5s: the end card is a long static promo, roughly 7s of a ~31s video. Combined with the 23.3s still, the skit itself is only ~20s. | to reach 9: Keep Kevin in frame through the punchline and actually animate the trip, or the joke beat where the 'five minutes fast' reveal lands on him.; Assign 'I'm trying very hard not to' to Kevin, with the bubble pointing at Kevin.; Fix Barry's raised-arm pose so the fist clearly connects to the sleeve.; Remove the floating green debris near Kevin.; Replace the 15.6s dead beat with a reaction shot or two-shot.; Render the gift/transition scene in the same 3D style as the skit, or cut it.; Shorten the giveaway end card to 2\u20133 seconds."
+      ],
+      "at": "2026-12-26T03:25:01Z"
+    },
+    {
+      "title": "Noob thinks the obby lava is a hot tub \ud83d\udc80 Roblox Obby",
+      "hook": "That's not a hot tub",
+      "scene": "obby",
+      "start_cast": [
+        "kevin",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, free hot tub! Cannonball!",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's lava! Stage one! You jump OVER it!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Respawned. Ten out of ten. Very relaxing.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Brought a drink this time.",
+          "expr": "smug",
+          "action": "fall",
+          "hold": "cup"
+        },
+        {
+          "who": "slayer",
+          "text": "You've died forty times. I've died zero!",
+          "expr": "angry",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'm hosting a lava party. You're invited.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": "balloon"
+        },
+        {
+          "who": "kevin",
+          "text": "We never had a hot tub. Just a bucket. Cold.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. One dip. For my mental health.",
+          "expr": "sad",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Okay. This is actually nice. Don't tell anyone.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, that's ten Robux. VIP hot tub.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "coin"
+        }
+      ],
+      "description": "Kevin found the obby's best feature. Slayer is horrified. Then curious. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "roblox lava",
+        "noob vs pro",
+        "roblox funny",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 2/10 over [2, 2, 2]; score 2/10; FATAL: 9.8s: Slayer's arm passes into kevin's body/arm area, so the two characters intersect.; 9.8s: The narration says 'brought a drink this time' but no drink is shown. The action is not shown.; 1.0s / overall: The cannonball into the 'hot tub' (lava) is never depicted. The action is not shown.; 19.7s\u201329.5s: These frames are mostly one character standing still in the center facing the camera, or an empty set, with nothing happening.; 29.5s: Speech bubble 'BRO, THAT'S TEN ROBUX. VIP HOT TUB.' points at empty space. No character is on screen, only floating platforms.; 1.0s, 9.8s, 14.8s: The floating green platform sits right behind kevin2013's name tag and head, so the tag looks tangled with set props.; 19.7s, 24.6s: The green platform pokes out behind xX_SLAYER_Xx's head and name tag, cluttering the label.; 9.8s: Slayer's black arm reaches across into kevin's shoulder and arm area, so the two bodies visually intersect.; 9.8s: Kevin's raised arm is splayed off-frame to the left and looks disconnected from his shoulder.; 4.9s: Slayer's right arm is bent back behind his torso at an odd angle and juts into the side area.; 14.8s: Slayer's raised arm bends behind his head unnaturally, and his hand overlaps kevin's hand.; Whole video: The hot tub / lava gag is never shown. Nobody cannonballs, no drink appears and no party is visible. The lava strip just sits at the bottom.; 19.7s\u201329.5s: Most of the back half is a single character standing still, centered and facing the camera, or no character at all.; Layout: The characters, platforms and red/blue bars never interact, so it reads as static and cheap. | to reach 9: Never show a speech bubble without its speaker on screen. Keep a character in frame at 29.5s, with the tail pointing at their mouth.; Move or remove the green and yellow floating platforms so they don't sit behind name tags or heads.; Fix arm posing so no limb crosses into another character's body. Keep arms attached and bent at natural angles at 4.9s, 9.8s and 14.8s.; Animate the actual gag: kevin cannonballing toward the lava, a visible drink when he says he brought one, a party setup, and a bucket for the reveal.; Add movement and staging variety in the second half (walking, reactions, camera moves) instead of one centered static figure. || score 2/10; FATAL: 29.5s: Speech bubble points at nobody and the frame has no characters; the action is not shown.; 9.8s: Kevin's arm appears detached and Slayer's arm clips through Kevin's arm and shoulder.; 29.5s: No characters on screen at all. The speech bubble 'BRO, THAT'S TEN ROBUX. VIP HOT TUB.' points at empty sky, leaving only floating platforms and a broken, empty layout.; 9.8s: Kevin's raised arm on the far left appears separated from his shoulder and floats at the frame edge.; 9.8s: Slayer's raised arm crosses into Kevin's shoulder and head area and looks like it clips through Kevin's arm.; 19.7s: The bubble 'WE NEVER HAD A HOT TUB. JUST A BUCKET. COLD.' uses Kevin's yellow text styling but is attached to xX_SLAYER_Xx. The speaker looks wrong.; 4.9s: Kevin vanishes completely mid-conversation with no cut or reason, so the scene feels glitchy.; 1.0s-24.6s: The green platform floats directly behind the characters' heads and name tags. The yellow platform pokes out between the characters at torso level. Both read as clipping artifacts.; 19.7s, 24.6s: A single character stands still, centered and facing the camera, with very little happening.; No visual of the lava 'hot tub' gag (cannonball, drink, lava party) is ever shown. The lava strip stays static at the bottom and the jokes are told only through speech bubbles. | to reach 9: Keep both characters in frame at 29.5s and point the bubble at the actual speaker.; Fix Kevin's arm rig at 9.8s so the arm connects to the shoulder, and keep Slayer's arm from intersecting Kevin.; Assign each line to the correct speaker with consistent per-character text color.; Move the green and yellow platforms away from heads and torsos, or remove them, so nothing appears to clip through characters.; Show the actual gags, such as Kevin cannonballing into the lava, the drink, and the party, instead of static standing poses.; Avoid characters popping in and out between lines unless there is a deliberate camera cut. || score 2/10; FATAL: 9.8s: Slayer's arm passes into kevin2013's shoulder and body (two characters passing through each other).; 1.0s\u201329.5s: The action is not shown. The narration is about a hot tub, cannonballing, a drink and a bucket, and none of these ever appears on screen.; 29.5s: Characters disappear entirely and the speech bubble points at an empty scene.; 29.5s: Speech bubble 'BRO, THAT'S TEN ROBUX. VIP HOT TUB.' points at nobody; both characters have vanished, leaving an empty set with only floating platforms.; 9.8s: xX_SLAYER_Xx's arm reaches across into kevin2013's shoulder and arm area. It reads as a limb passing through another body.; 9.8s: The line 'Brought a drink this time' is spoken, but no drink appears anywhere in frame.; Whole video: the premise is a 'hot tub' that is really lava, yet no one ever goes near the lava or a tub. The lava is only a static strip at the bottom, so the joke is never shown.; 4.9s, 19.7s, 24.6s: kevin2013 disappears for long stretches. Slayer stands alone, centered and facing the camera with little happening, which makes the layout static and repetitive.; 1.0s, 9.8s, 14.8s, 19.7s, 24.6s: The green background platform sits right behind the name tags and heads and pokes out awkwardly. It looks like clutter stuck to the characters' heads.; 14.8s: Slayer's raised arm bends behind his head at an awkward angle.; Floating green and yellow platforms show through the scene with no purpose. The yellow one reads like an arm sticking out behind the characters at 1.0s and 14.8s. | to reach 9: Keep the speaker on screen whenever a bubble is shown; at 29.5s put kevin2013 in frame with the tail pointing at him.; Fix the 9.8s pose so Slayer's arm stays in front of or beside kevin without overlapping his body.; Actually show the gag: kevin cannonballing toward the lava 'hot tub', the drink prop, and the cold bucket.; Keep both characters on screen with varied poses and positions instead of long solo, centered, front-facing shots.; Move or remove the green and yellow platforms so they don't sit behind heads and name tags or read as stray limbs."
+      ],
+      "at": "2026-12-26T03:28:16Z"
+    },
+    {
+      "title": "Trader tricks the noob into a trust trade \ud83d\udc80 Roblox",
+      "hook": "Trust trade. You go first.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Trust trade, Kevin. You drop yours first. Standard.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'm a pro. Dropping my sword.",
+          "expr": "happy",
+          "action": "throw",
+          "hold": "sword"
+        },
+        {
+          "who": "mia",
+          "text": "Lovely. Now the gift. For trust.",
+          "expr": "smug",
+          "action": "pickup",
+          "hold": "sword"
+        },
+        {
+          "who": "kevin",
+          "text": "Trust is my middle name, bro.",
+          "expr": "happy",
+          "action": "throw",
+          "hold": "gift"
+        },
+        {
+          "who": "mia",
+          "text": "And the pizza. Trust gets hungry.",
+          "expr": "smug",
+          "action": "pickup",
+          "hold": "gift"
+        },
+        {
+          "who": "kevin",
+          "text": "Here, bro. So what do I get?",
+          "expr": "neutral",
+          "action": "throw",
+          "hold": "pizza"
+        },
+        {
+          "who": "mia",
+          "text": "My trust. Extremely limited.",
+          "expr": "happy",
+          "action": "eat",
+          "hold": "pizza"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro... nobody's ever trusted me before.",
+          "expr": "happy",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "Ugh, guilt. Fine. Take it all back.",
+          "expr": "sad",
+          "action": "throw",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "Yay! Okay, trust trade again? I'll go first.",
+          "expr": "happy",
+          "action": "throw",
+          "hold": "gift"
+        }
+      ],
+      "description": "The oldest scam in the book. Kevin's never been happier to fall for it. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "trust trade",
+        "roblox scam",
+        "noob",
+        "shorts"
+      ],
+      "qa": [
+        "median 6/10 over [6, 6, 6]; score 6/10; 1.0s\u201325.5s: the stall signs behind the characters show garbled, clipped black text ('PI\u2026', 'ITEM' fragments) that is partly hidden behind the kevin2013 and MiaTradez name tags. It looks like a rendering glitch, and the labels overlap the signs.; 12.8s: Mia asks for 'the pizza', but both characters are holding identical blue gift boxes. The duplicate gift is confusing and no pizza is shown until 17.0s.; 21.3s: 'Take it all back' is said, but no items are shown being returned; Mia stands empty-handed.; 1.0s\u201325.5s: the same locked wide shot and the same two-character staging are used for the entire skit, with no camera cuts or close-ups, so it feels static and cheap.; 29.8s/33.4s: the right end-card character's face sits very close to the right-side UI zone.; 33.4s: the end card has a large empty gap between the text block and the characters. | to reach 9: Fix the stall signs: render readable sign text, or remove the text and move the signs so the name tags don't sit on top of them.; At 12.8s, show only Kevin's single gift being handed over, then have the pizza visibly appear in Kevin's hand as Mia asks for it.; At 21.3s, show the sword, gift and pizza being handed back to Kevin.; Add camera variety: punch-ins on the speaker and a reaction close-up on Kevin's smug face.; Shift the end-card characters slightly inward so all faces sit clearly in the safe area, and tighten the vertical spacing. || score 6/10; 8.5s: Kevin's sword is still in his hand while Mia is also holding a sword. The 'dropped' item appears duplicated, which breaks continuity.; 12.8s: Kevin still holds a gift box while Mia holds an identical one. The item he supposedly handed over is duplicated.; 25.5s: Kevin is holding the same gift box again right after 'take it all back', with no visible return action.; 1.0s\u201325.5s: The kevin2013 name tag sits on top of the shop sign text behind it. Black fragments ('PI', 'PET') poke out from under the label and look like a rendering glitch.; 1.0s\u201325.5s: The 'ITEMS' sign behind MiaTradez is partly hidden by her tag and its edges are cropped, so stray black letter fragments show.; 1.0s\u201325.5s: Shop signs at the frame edges show cut-off text ('TI', 'TR').; 1.0s\u201325.5s: The camera is static and both characters stay in the same spots throughout. Only small gestures and swapped props change, which feels low-effort.; 8.5s: Mia's sword blade runs vertically across her torso and bag strap, which reads as near-clipping.; 29.8s: The end card is a static image with a small layout shift between 29.8s and 33.4s, as the characters jump in position. | to reach 9: Remove each traded item from the giver's hand once it is handed over (sword at 8.5s, gift at 12.8s), or animate the hand-off and the return.; Move the name tags so they don't sit over shop sign text, or remove or blank the sign text behind them.; Keep shop signs fully in frame or use signs without text near the edges.; Add camera cuts, zooms or character movement between beats so the skit isn't one locked wide shot.; Hold the sword in a hand offset from Mia's body so the blade doesn't cross her torso.; Keep the end-card characters in a consistent position, or animate their move smoothly. || score 6/10; 8.5s: Continuity glitch. Kevin's extended hand still holds a sword while Mia is also holding one, so the sword appears duplicated instead of being handed over.; 12.8s: Same duplication glitch. Kevin and Mia each hold an identical blue gift box at once, so the 'drop' never reads as a transfer.; 12.8s: Mia asks for the pizza, but no pizza appears in either character's hands; it only shows up at 17.0s.; 25.5s: Kevin is holding a gift box again right after Mia supposedly gave everything back; there is no visual beat of her returning the items.; 1.0s\u201325.5s: Stall signs behind the name tags show half-hidden, garbled black text (e.g. 'PI', 'm', 'TI'). The name tags overlap them messily and it looks unpolished.; 29.8s/33.4s: The pink-hat figure on the end card sits partly inside the right-side UI zone, its face close to the edge. The end card is also a static stand-and-smile shot. | to reach 9: Remove the item from the giver's hand the moment the receiver gets it (8.5s sword, 12.8s gift) so each trade reads as a single object changing hands.; Show the pizza being handed over at 12.8s when it's asked for.; Animate Mia handing the items back at around 21.3s so Kevin holding the gift at 25.5s makes sense.; Clean up or blank the stall sign text behind the name tags, or move the tags so they don't sit on garbled lettering.; Shift the end-card trio left or toward the centre so every face is clearly inside the safe zone, and add a little motion."
+      ],
+      "at": "2026-12-26T03:54:06Z"
+    },
+    {
+      "title": "Server shuts down while Barry makes tea \ud83d\udc80 Roblox",
+      "hook": "Server shutdown in 60 seconds",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "SERVER SHUTDOWN IN 60 SECONDS?! My win streak!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Lovely. Just enough time for tea.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "cup"
+        },
+        {
+          "who": "mia",
+          "text": "Shutdown sale! Last photo of this server. Collectible.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "photo"
+        },
+        {
+          "who": "slayer",
+          "text": "Thirty seconds! I'm speedrunning the whole obby!",
+          "expr": "angry",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Nine hundredth shutdown. I never finish the tea.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "TEN! NINE! Goodbye, trophy! I loved you!",
+          "expr": "sad",
+          "action": "spin",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "Every reset, I hope someone remembers the old shop.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I'll remember you, Barry. Keep my trophy.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Thank you. Three. Two. One.",
+          "expr": "happy",
+          "action": "nod",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "Welcome to Barry's Shop. First time here?",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "60 seconds until the server shuts down. Slayer panics. Mia sells. Barry puts the kettle on. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "server shutdown",
+        "roblox npc",
+        "roblox funny",
+        "barrys shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; Most of the skit (1.0s, 5.5s, 16.4s, 21.8s, 27.3s, 32.8s) uses nearly the same static wide two-shot of Barry and Slayer standing on the rug. Only 10.9s changes the angle, so it feels visually repetitive.; At 27.3s Barry's head is tilted forward at a stiff, odd angle. It reads more like a rig glitch than a deliberate sad bow.; The shutdown itself (countdown hitting zero and the server going down) is never visualized between 21.8s and 32.8s. The reset to 'Welcome to Barry's shop' happens without a clear transition beat.; The end card at 38.2s and 43.1s uses a different render style from the episode, and its characters don't match the cast. Barry wears overalls instead of the green apron, and the girl has purple hair instead of Mia's pink look, so it feels like a pasted stock graphic.; The 38.2s end card has a large empty blue area between the text and the characters, so the layout feels unfinished until more text appears at 43.1s. | to reach 9: Add camera variety in the shop scenes: close-ups on Slayer's panic, a cutaway to Barry sipping tea, and a push-in on the trophy handoff.; Show the shutdown moment on screen, such as a 'Server Shutting Down' screen, a fade to black or a glitch effect, before the 32.8s reset, so the loop gag lands visually.; Fix Barry's head pose at 27.3s so it is a natural downward glance rather than a skewed head.; Rebuild the end card with the episode's actual character models (Barry in his apron and hat, Mia in her pink outfit) in the same render style.; Fill the empty middle of the 38.2s end card from the start instead of revealing the text late. || score 7/10; No on-screen countdown timer or server-shutdown visual (red warning UI, glitching, fade-out) at any point (1.0s-32.8s), so the episode's core premise is only told through dialogue and the tension is flat.; 27.3s: Barry's head is tilted sharply sideways with the hat angled toward the camera. It reads as slightly awkward, almost like a head-rotation glitch, rather than a clear sad pose.; 32.8s: Slayer's head is rotated away with his face mostly hidden. The 'reset/disconnected' beat is ambiguous and could look like a rig error.; 38.2s-43.1s: The giveaway end card uses a noticeably different render style and a different Barry design (overalls instead of apron) from the skit, so the transition feels stitched-on.; Shop camera angle and staging are nearly identical from 1.0s to 32.8s. The two characters stand side by side in most shots, with little camera variety. | to reach 9: Add a visible in-world countdown, e.g. a Roblox-style 'Server shutting down in 60s' banner or timer that ticks to 30, 10 and 9 to match the dialogue at 10.9s and 21.8s.; Show the shutdown happening at the climax: a screen glitch, a 'Disconnected' popup or a fade to black, then cut to the reset at 32.8s so the loop gag reads clearly.; Make Slayer's face visible at 32.8s with a clear dazed or new-player expression, and give Barry a cleaner sad pose at 27.3s instead of the sideways head tilt.; Vary the camera with a close-up on Barry's tea line at 16.4s and a wider shot or push-in for the goodbye at 27.3s.; Restyle the end card so the characters match the skit's models, especially Barry's apron outfit. || score 7/10; 32.8s: xX_SLAYER_Xx's head is pitched so far forward into his chest that his face disappears and the head reads as sunk into the torso. The pose looks glitchy rather than like a deliberate slump.; 27.3s: Barry's head is tilted down, hiding his face, and his body leans awkwardly while the trophy line is delivered. The emotional beat lands poorly because neither face reads clearly.; 16.4s: Barry's cup arm is raised across the front of his apron, and the arm block reads as nearly merging with the torso. This is borderline clipping.; 21.8s: the trophy the line is about is small and half-hidden at Slayer's hip, so the 'goodbye, trophy' beat has a weak visual payoff.; 38.2s\u201343.1s: the end card runs about 10 s of static image with a different art style. Barry is a different model from the skit's Barry, so the card feels off-brand and stalls pacing.; 38.2s: the end card's lower half is empty apart from the figures, and the text builds in slowly, so it looks unfinished for several seconds. | to reach 9: Re-pose Slayer at 32.8s so his head stays on his neck with his face visible, or use a clean 'reset/frozen' T-pose that clearly reads as intentional.; Keep Barry's face visible at 27.3s by angling his head toward Slayer instead of down at the floor.; Move Barry's cup arm at 16.4s out from the torso so no limb block intersects the apron.; Hold the trophy up in frame at 21.8s so the 'goodbye, trophy' line has a clear visual.; Shorten the giveaway card to about 4 s, show all its text at once, and use the same 3D character models as the skit."
+      ],
+      "at": "2026-12-26T04:36:41Z"
+    },
+    {
+      "title": "Tryhard falls in lava and says he meant to \ud83d\udc80 Roblox Obby",
+      "hook": "He meant to fall. Three times.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage one. Flawless run incoming. Watch and learn.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I meant that. Checking the lava temperature.",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's hot. I could've told you that.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Second fall was strategic. I'm confusing the obby.",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, the obby doesn't have feelings.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My coach says never admit a mistake. Ever.",
+          "expr": "sad",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Who's your coach, bro?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Me. I've never lost an argument with me.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Oops. I meant that too, bro. Lava test.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Finally, someone gets it. Respect.",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx falls into the lava on stage one. Then again. But it was all on purpose. Obviously. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "roblox tryhard",
+        "lava",
+        "roblox funny",
+        "roblox noob"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 1.0s: the 'BOING!' caption and the speech bubble cover xX_SLAYER_Xx's face (the top of his head and his sunglasses).; 1.0s: the 'BOING!' sound-effect text sits on top of the speech bubble and cuts off its last line ('AND LEARN.'), making it unreadable.; 1.0s: the 'BOING!' text and the speech bubble cover the top of xX_SLAYER_Xx's head and sunglasses, so a caption is covering the face.; 1.0s: the title card, the speech bubble and 'BOING!' are stacked into one cluttered text pile at the top of the frame.; 4.9s, 19.5s, 29.2s: the green floating platform overlaps xX_SLAYER_Xx's name tag and the top of his head, which looks like a layering glitch.; 14.6s: 'NOOO!' collides with the green platform, and the falling character's face is deep in the bottom UI area, where it is heavily blurred and partly hidden.; 19.5s: xX_SLAYER_Xx's arm reaching onto kevin's shoulder looks like it merges into kevin's body.; 9.7s, 14.6s, 19.5s, 24.3s: kevin2013's raised or extended arm sits in the right-side UI zone (minor).; Most of the skit is two characters standing side by side facing the camera, so the staging is fairly static apart from the fall. | to reach 9: Remove 'BOING!' from 1.0s or move it well clear of the bubble and the face.; Show the hook title on its own before the first speech bubble appears, so the two never stack.; Place the opening bubble above the character's head so it never overlaps the face.; Put the green platform behind the name tags and heads, or move it so it never overlaps them.; Move 'NOOO!' so it does not overlap the platform, and keep the falling character's face out of the bottom UI zone.; Fix the shoulder-touch pose at 19.5s so the arm visibly rests on top of kevin's shoulder instead of passing into it.; Add more varied movement and camera framing across the middle of the skit. || score 3/10; FATAL: 1.0s: 'BOING!' caption covers the character's face; 19.5s: xX_SLAYER_Xx's arm passes into kevin's body; 24.3s: kevin's arm clips into xX_SLAYER_Xx's body; 1.0s: the 'BOING!' sound-effect text overlaps the bottom of the speech bubble ('AND LEARN.' is obscured) and covers the character's eyes and forehead; 1.0s: the title cards and speech bubble are stacked tightly and crowd the character's head; the bubble overlaps the raised arms and hands; 4.9s: the green platform/bar clips behind the name tag and the character's head; 14.6s: 'NOOO!' text overlaps the green platform; 14.6s: the falling character's face sits in the bottom red UI zone over the lava and is partly off-screen; 19.5s: xX_SLAYER_Xx's arm passes into kevin's torso/shoulder, so the two bodies intersect; 19.5s/24.3s: the green platform floats over xX_SLAYER_Xx's name tag and head; 24.3s: kevin's arm and the yellow block clip through/behind xX_SLAYER_Xx's body; 29.2s: the green platform overlaps the name tag and hair; Throughout: the plain blue sky background has no set dressing, and the floating green and yellow bars look like stray glitches | to reach 9: Remove the 'BOING!' overlay from the face and bubble at 1.0s, or move it clear of both, and give the title cards space above the bubble; Fix character spacing at 19.5s and 24.3s so arms don't penetrate the other character's torso; Move the green and yellow platforms so they don't intersect name tags, heads or SFX text; Keep the falling character's face above the bottom UI zone and inside the frame at 14.6s; Add a proper obby set (platforms the character actually stands on) so the falls read clearly || score 3/10; FATAL: 19.5s: xX_SLAYER_Xx's arm passes into kevin's body (bodies intersecting); 24.3s: kevin's arm passes behind and through SLAYER's torso area (bodies intersecting); 1.0s: the 'BOING!' caption and the speech bubble cover the character's head and face; 1.0s: the 'BOING!' sound-effect text overlaps the speech bubble, covering its last line 'AND LEARN.', which becomes unreadable; 1.0s: the 'BOING!' text and the speech bubble sit over the character's face and head area. The bubble covers the top of the head and 'BOING!' covers the forehead.; 1.0s: the title cards and the speech bubble are stacked tightly with no breathing room, so the top of the frame looks cluttered; 1.0s: no name tag is visible, and the bubble's tail points at nothing clear; 14.6s: the falling character's body and face sit in the bottom red UI area and run off the frame edge (this does show the fall action); 14.6s: the 'NOOO!' text overlaps the green floating platform; 19.5s: xX_SLAYER_Xx's arm reaches into and across kevin's torso and shoulder, so the two bodies look like they pass through each other; 24.3s: kevin's yellow arm extends behind and through SLAYER's body area, another body overlap; 9.7s/14.6s/19.5s: kevin's arm and face sit partly in the right-side red area (the arm is okay, but the face is near the edge); 4.9s, 29.2s: SLAYER stands static and centered facing the camera; little action is shown for the 'meant to fall three times' hook. Only one fall is visible across the sampled frames.; 34.1s-38.3s: the giveaway end card characters' bodies sit in the red areas, with the hat character's head in the right UI zone | to reach 9: Move the 'BOING!' effect away from the speech bubble and the face at 1.0s, and space the title cards and the bubble so all text stays fully readable; Fix the arm poses at 19.5s and 24.3s so neither character's arm clips into the other's body. Use a hand-on-shoulder pose with proper contact, or put space between them.; Show all three falls clearly inside the safe area instead of having the body drop into the bottom UI zone; Keep kevin's face and the end-card characters' heads out of the right-side UI zone; Add more staging and motion variety so frames aren't just a static, centered character talking"
+      ],
+      "at": "2026-12-26T04:40:19Z"
+    },
+    {
+      "title": "Trader tries the 'drop it first' trick on the noob \ud83d\udc80 Roblox",
+      "hook": "Drop it first. I promise.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Kevin! Trust trade. You drop your gift first.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, last time you sold me a rock.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "gift"
+        },
+        {
+          "who": "mia",
+          "text": "That rock's worth millions now. I promise.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Then you drop first, bro.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I can't. My hands are legally busy.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Honestly? Nobody's ever trusted me first. Not once.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Aw, bro. Here. I trust you.",
+          "expr": "happy",
+          "action": "throw",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "He actually did it. Fine. Dropping mine now.",
+          "expr": "shocked",
+          "action": "throw",
+          "hold": "gift"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! My tycoon's one coin! I missed you!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "I took that from his tycoon this morning.",
+          "expr": "smug",
+          "action": "facepalm",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez tries the oldest trick in the book on kevin2013. Trust trade, drop it first... \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "trust trade",
+        "roblox scam",
+        "roblox noob",
+        "roblox funny"
+      ],
+      "qa": [
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 26.0s: the gift box clips through Mia's head and covers her entire face while she is speaking.; 26.0s: the gift box Mia holds is clipped into her head and completely hides her face while she delivers the punchline. The speaking character's face is invisible at the key reveal moment.; 1.0s, 4.3s, 8.7s, 17.4s, 21.7s, 26.0s: the kevin2013 and MiaTradez name tags sit on top of the black 'PETS' and 'ITEMS' stall signs. Fragments of the sign lettering stick out around the tags and look messy.; 13.0s: Mia's lower body and the TRADE sign extend into the bottom red area. Her face is clear, but the shot is framed tight and low.; 30.4s: the right-hand character's head drifts toward the right-side UI zone on the end card.; 4.3s to 21.7s: most dialogue shots use the identical wide two-shot with the same framing. There is little camera variety apart from the 13.0s close-up. | to reach 9: Re-pose Mia at 26.0s so the stolen gift is held at chest height or to the side, keeping her face fully visible and the box clear of her head.; Offset the name tags or the stall signs so no sign lettering peeks out around the tags.; Add one or two more camera cuts or close-ups in the 4\u201322s section, for example a close-up on Kevin's trusting face and a reaction push-in on Mia, to break up the repeated wide shot.; Nudge the end-card characters inward so all faces stay well inside the safe area. || score 3/10; FATAL: 26.0s: The gift box floats over Mia's face (prop clipping through her head) while she is the speaking character.; 26.0s: Mia's face is completely hidden behind the blue gift box while she says 'I took that from his tycoon this morning.' The box floats at head height with no hand clearly holding it, so it reads as a prop clipping through her head and hides the punchline speaker's face.; 17.4s: Kevin says 'Here. I trust you.' and reaches out as if handing over the gift, but no gift is visible in his hand or anywhere in the frame. The handoff is not shown.; 21.7s: Mia suddenly has the gift with no visible transfer moment. The continuity jump weakens the payoff.; 1.0s, 4.3s, 8.7s, 17.4s, 21.7s, 26.0s: The 'kevin2013' and 'MiaTradez' name tags sit on top of black stall-sign lettering ('PETS', 'ITEMS'). This makes the tags look cluttered and the sign text garbled.; 4.3s\u201326.0s: The upper ~40% of most frames is empty orange wall after the title disappears, so the layout feels bottom-heavy.; 30.4s: The pink-hat character's head drifts into the right-side UI zone on the end card. | to reach 9: At 26.0s, put the gift in Mia's hand at chest or waist level so her face stays fully visible while she delivers the punchline.; At 17.4s, show Kevin actually holding and handing the gift to Mia, then show her receiving it.; Move or shorten the name tags so they don't sit over the stall-sign text, or blank out the sign lettering behind them.; Frame the two-shots tighter or raise the camera so the characters fill more of the vertical frame instead of leaving a large empty wall.; Keep all end-card character faces inside the central safe area. || score 3/10; FATAL: 26.0s: The gift box clips into Mia's head and covers her face while she is the speaking character.; 26.0s: The gift box Mia holds is clipped into her head and covers her eyes and face while she delivers the punchline, so the speaking character's face is hidden.; 17.4s: Kevin says 'HERE. I TRUST YOU.' but his hand is empty. The gift he held at 4.3s and 8.7s has vanished, and the handoff is never shown.; 21.7s: Mia suddenly holds the gift with no transfer shown, which breaks continuity.; 21.7s: The line 'MY TYCOON'S ONE COIN!' reads garbled and confusing.; 1.0s\u201326.0s: Kevin's name tag sits on top of the black stall-sign lettering ('PE\u2026'), creating messy overlapping text behind the label.; 1.0s\u201326.0s: Kevin's and Mia's name tags overlap the stall signs, so the sign text is cut off and unreadable.; 30.4s/34.1s: The end card is a static giveaway slide that takes about 4+ seconds of a short skit. | to reach 9: Re-pose Mia at 26.0s so the gift is held at chest or hip level, clear of her head and face.; Show Kevin actually handing or dropping the gift at 17.4s, and keep the gift visible in his hand until the transfer.; Fix the 21.7s line into a clear joke, e.g. 'BRO! MY TYCOON'S DOWN TO ONE COIN!'; Move or blank the stall-sign lettering behind the name tags so the labels sit on clean backgrounds.; Trim the end card or animate it so the tail doesn't drag."
+      ],
+      "at": "2026-12-26T05:07:07Z"
     }
   ]
 }
