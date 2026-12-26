@@ -1,279 +1,6 @@
 {
   "queue": [
     {
-      "title": "Noob keeps clicking Barry to restart his dialogue \ud83d\udc80 Roblox",
-      "hook": "Click. Click. Click. Barry.",
-      "scene": "spawn",
-      "start_cast": [
-        "barry",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "barry",
-          "text": "Welcome to my shop. Today's special is\u2014",
-          "expr": "neutral",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Click! Again, bro!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Welcome to my shop. Today's spec\u2014",
-          "expr": "neutral",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Click click click click!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Welcome-welcome-welcome-to-my-sh\u2014",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Nobody talks to me in-game, bro. Except you.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's... genuinely quite sad.",
-          "expr": "sad",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. Today's special is a sword. Twelve coins.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "sword"
-        },
-        {
-          "who": "kevin",
-          "text": "Wait, there's a special? Click!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Welcome to my shop. I'm an NPC. I've seen things.",
-          "expr": "neutral",
-          "action": "wave",
-          "hold": ""
-        }
-      ],
-      "description": "Barry has one line of dialogue. kevin2013 has one finger and infinite time. \ud83d\udc80 #roblox #shorts",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox npc",
-        "roblox noob",
-        "roblox funny",
-        "roblox meme",
-        "spawn point"
-      ]
-    },
-    {
-      "title": "Customer wants a natural photo but won't stop posing \ud83d\udc80",
-      "hook": "Act natural. He can't.",
-      "scene": "shop",
-      "start_cast": [
-        "barry",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "barry",
-          "text": "Just act natural, please.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "camera"
-        },
-        {
-          "who": "slayer",
-          "text": "Natural. Got it.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's a superhero pose.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That's natural for me. Again.",
-          "expr": "smug",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Sir, you're mid-air.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Fine. Casual. Holding a trophy I won.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "It says 'Participation'.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "It's for Gran's fridge. She only has my baby photo.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then just smile at her.",
-          "expr": "happy",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Hi, Gran.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        }
-      ],
-      "description": "Barry runs a photo studio now. One customer cannot act natural to save his life. \ud83d\udc80 #shorts #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "photo shoot",
-        "funny photo",
-        "customer service"
-      ]
-    },
-    {
-      "title": "Genie grants wishes but every wish has fine print \ud83d\udc80",
-      "hook": "Three wishes. Terms apply.",
-      "scene": "obby",
-      "start_cast": [
-        "mia",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "You rubbed my cup. Three wishes. Terms apply.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "cup"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro! I wish for a million coins!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Granted. One coin a year. For a million years.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, it's one coin. Okay, I wish to fly!",
-          "expr": "shocked",
-          "action": "show",
-          "hold": "coin"
-        },
-        {
-          "who": "mia",
-          "text": "Granted. Once. Downwards.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, that's just falling!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "The last free-wish genie got fired in a week.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Last wish: I wish you got a wish, bro.",
-          "expr": "happy",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Granted. Wait... that makes YOU the genie.",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": "none"
-        },
-        {
-          "who": "kevin",
-          "text": "Three wishes, bro. Terms apply.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "cup"
-        }
-      ],
-      "description": "A genie offers three wishes. The fine print is longer than the obby. \ud83d\udc80 #shorts #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "genie",
-        "three wishes",
-        "fantasy comedy"
-      ]
-    },
-    {
       "title": "Guy claims every item in the lost and found \ud83d\udc80",
       "hook": "He claims EVERYTHING.",
       "scene": "shop",
@@ -21051,6 +20778,296 @@
         "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 26.0s: the gift box clips through Mia's head and covers her entire face while she is speaking.; 26.0s: the gift box Mia holds is clipped into her head and completely hides her face while she delivers the punchline. The speaking character's face is invisible at the key reveal moment.; 1.0s, 4.3s, 8.7s, 17.4s, 21.7s, 26.0s: the kevin2013 and MiaTradez name tags sit on top of the black 'PETS' and 'ITEMS' stall signs. Fragments of the sign lettering stick out around the tags and look messy.; 13.0s: Mia's lower body and the TRADE sign extend into the bottom red area. Her face is clear, but the shot is framed tight and low.; 30.4s: the right-hand character's head drifts toward the right-side UI zone on the end card.; 4.3s to 21.7s: most dialogue shots use the identical wide two-shot with the same framing. There is little camera variety apart from the 13.0s close-up. | to reach 9: Re-pose Mia at 26.0s so the stolen gift is held at chest height or to the side, keeping her face fully visible and the box clear of her head.; Offset the name tags or the stall signs so no sign lettering peeks out around the tags.; Add one or two more camera cuts or close-ups in the 4\u201322s section, for example a close-up on Kevin's trusting face and a reaction push-in on Mia, to break up the repeated wide shot.; Nudge the end-card characters inward so all faces stay well inside the safe area. || score 3/10; FATAL: 26.0s: The gift box floats over Mia's face (prop clipping through her head) while she is the speaking character.; 26.0s: Mia's face is completely hidden behind the blue gift box while she says 'I took that from his tycoon this morning.' The box floats at head height with no hand clearly holding it, so it reads as a prop clipping through her head and hides the punchline speaker's face.; 17.4s: Kevin says 'Here. I trust you.' and reaches out as if handing over the gift, but no gift is visible in his hand or anywhere in the frame. The handoff is not shown.; 21.7s: Mia suddenly has the gift with no visible transfer moment. The continuity jump weakens the payoff.; 1.0s, 4.3s, 8.7s, 17.4s, 21.7s, 26.0s: The 'kevin2013' and 'MiaTradez' name tags sit on top of black stall-sign lettering ('PETS', 'ITEMS'). This makes the tags look cluttered and the sign text garbled.; 4.3s\u201326.0s: The upper ~40% of most frames is empty orange wall after the title disappears, so the layout feels bottom-heavy.; 30.4s: The pink-hat character's head drifts into the right-side UI zone on the end card. | to reach 9: At 26.0s, put the gift in Mia's hand at chest or waist level so her face stays fully visible while she delivers the punchline.; At 17.4s, show Kevin actually holding and handing the gift to Mia, then show her receiving it.; Move or shorten the name tags so they don't sit over the stall-sign text, or blank out the sign lettering behind them.; Frame the two-shots tighter or raise the camera so the characters fill more of the vertical frame instead of leaving a large empty wall.; Keep all end-card character faces inside the central safe area. || score 3/10; FATAL: 26.0s: The gift box clips into Mia's head and covers her face while she is the speaking character.; 26.0s: The gift box Mia holds is clipped into her head and covers her eyes and face while she delivers the punchline, so the speaking character's face is hidden.; 17.4s: Kevin says 'HERE. I TRUST YOU.' but his hand is empty. The gift he held at 4.3s and 8.7s has vanished, and the handoff is never shown.; 21.7s: Mia suddenly holds the gift with no transfer shown, which breaks continuity.; 21.7s: The line 'MY TYCOON'S ONE COIN!' reads garbled and confusing.; 1.0s\u201326.0s: Kevin's name tag sits on top of the black stall-sign lettering ('PE\u2026'), creating messy overlapping text behind the label.; 1.0s\u201326.0s: Kevin's and Mia's name tags overlap the stall signs, so the sign text is cut off and unreadable.; 30.4s/34.1s: The end card is a static giveaway slide that takes about 4+ seconds of a short skit. | to reach 9: Re-pose Mia at 26.0s so the gift is held at chest or hip level, clear of her head and face.; Show Kevin actually handing or dropping the gift at 17.4s, and keep the gift visible in his hand until the transfer.; Fix the 21.7s line into a clear joke, e.g. 'BRO! MY TYCOON'S DOWN TO ONE COIN!'; Move or blank the stall-sign lettering behind the name tags so the labels sit on clean backgrounds.; Trim the end card or animate it so the tail doesn't drag."
       ],
       "at": "2026-12-26T05:07:07Z"
+    },
+    {
+      "title": "Noob keeps clicking Barry to restart his dialogue \ud83d\udc80 Roblox",
+      "hook": "Click. Click. Click. Barry.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Welcome to my shop. Today's special is\u2014",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Click! Again, bro!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Welcome to my shop. Today's spec\u2014",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Click click click click!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Welcome-welcome-welcome-to-my-sh\u2014",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Nobody talks to me in-game, bro. Except you.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's... genuinely quite sad.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. Today's special is a sword. Twelve coins.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "sword"
+        },
+        {
+          "who": "kevin",
+          "text": "Wait, there's a special? Click!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Welcome to my shop. I'm an NPC. I've seen things.",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "Barry has one line of dialogue. kevin2013 has one finger and infinite time. \ud83d\udc80 #roblox #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox npc",
+        "roblox noob",
+        "roblox funny",
+        "roblox meme",
+        "spawn point"
+      ],
+      "qa": [
+        "bubble outside the safe area at 10.0s",
+        "bubble outside the safe area at 10.1s",
+        "bubble outside the safe area at 10.2s",
+        "bubble outside the safe area at 10.3s",
+        "bubble outside the safe area at 10.4s",
+        "median 7/10 over [7, 7, 7]; score 7/10; 30.7s and 34.5s: on the end card, the right-hand pink-hat character's head and face extend into the right-side UI zone and will be partly covered by the like/comment buttons.; 30.7s and 34.5s: the end-card characters are a different, smoother render style than the skit. Barry has olive pants and no apron logo, which looks like a stock asset pasted on and feels inconsistent.; 4.4s and 8.8s: Kevin's hop/jump pose has his legs splayed and bent so the hips and leg blocks look loosely attached, which reads slightly glitchy.; 1.0s, 4.4s, 8.8s, 17.6s, 21.9s and 26.3s: almost every shot is the same static wide framing of the fountain with both characters in the same spots. Only 13.2s has a close-up, so it feels repetitive.; 17.6s: Barry's sword-holding arm is a flat, stretched white block extending forward and looks stiff and awkward.; 1.0s: the speech bubble ends on a dash that cuts off ('TODAY'S SPECIAL IS\u2014'). This is intentional but sits close to the title stack, making the top half of the frame crowded with text. | to reach 9: Shift the end-card trio left and inward so the right character's face sits fully inside the safe area.; Use the in-show Barry and Kevin models on the end card so it matches the skit style.; Add camera variety: a close-up on Barry for the 'I've seen things' punchline at 26.3s, and a reaction cut on Kevin's frantic clicking at 4.4s and 8.8s.; Clean up Kevin's jump animation so his legs stay visibly connected at the hips, with natural knee bends.; Make Barry's sword-holding arm pose less stretched and boxy at 17.6s. || score 7/10; 30.7s and 34.5s: the end-card characters are a different, glossier render style than the skit, and this Barry doesn't match the in-episode Barry. The jump feels like a pasted-in stock card.; 30.7s and 34.5s: the pink-hat character's face sits at the edge of the right-side UI zone and is partly overlapped by the like/comment column.; 4.4s and 8.8s: Kevin's crouch and jump poses are stiff. The knees fold awkwardly and the legs look jammed together mid-air.; Throughout the skit: the camera and staging barely change (the same two-shot by the fountain at 1.0, 4.4, 8.8, 17.6, 21.9 and 26.3s). Only one close-up breaks it up, which makes it feel static.; The 'click' gag is never visualised (no click effect, cursor or UI pop), so the hook relies entirely on the text. | to reach 9: Re-render the end card with the same in-game models and lighting as the skit, using the actual Barry and Kevin, and move the right-hand character left so its face is fully clear of the right-side UI zone.; Add a visual click effect (cursor tap, ripple or 'CLICK' pop) on Barry each time Kevin clicks, so the gag is shown, not just told.; Vary the shots: add a close-up on Barry's annoyed face during the 'CLICK CLICK' beat and a reaction shot when he pulls out the sword.; Clean up Kevin's jump and crouch animation so the legs stay readable and don't bunch together. || score 7/10; 30.7s/34.5s: the end-card characters use a different render style from the episode models. Barry has olive pants and a new face, and the cap-wearing kevin2013 is replaced by a pink bucket-hat figure. It feels like a pasted-in stock card.; 30.7s: the right-hand end-card character's face sits at the edge of the right-side UI zone.; 26.3s: Barry's sword blade disappears behind the speech bubble and the guard nearly touches his name tag, making the area cluttered.; 8.8s: kevin2013's jump pose has awkwardly splayed legs and a twisted foot that reads slightly stiff.; 1.0s\u201326.3s: most shots are the same static two-shot camera angle; only 13.2s cuts to a close-up, so visual variety is low. | to reach 9: Rebuild the giveaway end card with the actual episode models of Barry and kevin2013 (cap and smiley shirt), and keep all faces inside the safe zone.; At 26.3s, keep the sword clear of the bubble and name tag by lowering it or moving the bubble up.; Add more camera variety (push-ins and reaction close-ups on Barry) during the click spam at 4.4s\u201321.9s.; Smooth kevin's jump animation at 8.8s so the legs stay in a natural pose."
+      ],
+      "at": "2026-12-26T06:04:59Z"
+    },
+    {
+      "title": "Customer wants a natural photo but won't stop posing \ud83d\udc80",
+      "hook": "Act natural. He can't.",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Just act natural, please.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "camera"
+        },
+        {
+          "who": "slayer",
+          "text": "Natural. Got it.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's a superhero pose.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's natural for me. Again.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Sir, you're mid-air.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Casual. Holding a trophy I won.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "It says 'Participation'.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "It's for Gran's fridge. She only has my baby photo.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then just smile at her.",
+          "expr": "happy",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Hi, Gran.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "Barry runs a photo studio now. One customer cannot act natural to save his life. \ud83d\udc80 #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "photo shoot",
+        "funny photo",
+        "customer service"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 22.6s: the giveaway segment switches abruptly from the toon-shaded shop set to a different, AI-render-looking street scene. The style change is jarring and makes the video feel stitched together.; 22.6s: Barry uses a different character model in the giveaway (green overalls, no apron or name tag) from the skit's Barry, which is visually inconsistent.; 22.6s: the flying gift-box lid is heavily motion-blurred and smeared, and partly sits in the right-side UI zone. The burst coming out of the box reads as a muddy brown/straw blob rather than a clean effect.; 26.4s\u201329.5s: the giveaway card is about 8 seconds of static characters standing still with text appearing. It is low-energy, and roughly a third of the runtime is not the skit.; 15.1s: xX_SLAYER_Xx's head is turned so far away that his face is not readable while Barry speaks to him, which is slightly awkward.; 18.8s: xX_SLAYER_Xx's face is darkly shaded and hard to read while he delivers the punchline. | to reach 9: Use the same Barry model (apron, B badge, name tag) and the same toon-shaded set style in the giveaway segment so it feels part of the episode.; Replace the blurry flying lid and burst at 22.6s with a clean animated lid pop and confetti, kept out of the right UI zone.; Shorten the giveaway card to about 3\u20134 seconds, or animate the characters (waves, jumps) so it isn't static.; At 15.1s and 18.8s, angle and light xX_SLAYER_Xx so his face is clearly visible on his reaction and punchline. || score 7/10; 15.1s: xX_SLAYER_Xx's head is turned so far away that his face is hidden behind the hood and headphone. It reads as a head facing backwards on a forward-facing body, which looks odd.; 11.3s: Barry's raised camera covers most of his face while the bubble sits above him. This is acceptable as an action, but it hides his expression.; 22.6s: The giveaway outro switches abruptly to a different, AI-render look. Barry wears a different outfit (overalls, no apron). The gift-box lid is a blurry smear floating at the top right and partly inside the right UI zone. The burst coming out of the box looks like a muddy glitch rather than a clean effect.; 26.4s-29.5s: The outro characters are in a noticeably different style from the skit, which feels like a stitched-on ad. | to reach 9: Re-pose SLAYER at 15.1s so his face stays visible at three-quarter profile while he looks at the trophy.; Remake the giveaway scene at 22.6s in the same 3D style as the skit. Keep Barry's apron costume, replace the smeared flying lid with a clean, sharp lid, and keep it inside the safe area.; Use the skit's own render style and cast models for the 26.4s outro, or add a short transition so the cut to the ad isn't jarring. || score 7/10; 15.1s: Slayer's head is turned down and away, so his face is mostly hidden behind the hood and red headphone. It reads as a slightly awkward pose.; 18.8s: Slayer's face is dark and hard to read while he speaks the line, which weakens the punchline delivery.; 11.3s: Barry's camera, raised to his eye, covers much of his face. This is acceptable for the action but makes his reaction hard to read.; 22.6s: The giveaway outro switches to a glossy AI-render style with a different Barry model (overalls, no apron) and a blurry flying ribbon reaching into the top-right UI zone. The jump from the skit looks jarring and cheap.; 26.4s/29.5s: The outro is a static card with three figures standing still and facing the camera, with little motion.; General: Staging is very static across the skit. Both characters stay in nearly the same spots against the same wide shot, with only small gestures. | to reach 9: Keep Slayer's face readable while he speaks at 15.1s and 18.8s, for example by turning him three-quarters toward the camera instead of looking down.; Add camera variety to the skit, such as close-ups on Slayer's 'natural' poses and a punch-in on the 'PARTICIPATION' trophy reveal.; Make the giveaway outro match the skit's 3D render style and Barry's apron model, and keep the flying ribbon fully out of the top UI zone.; Add some motion to the end card, such as a character wave or bounce, so it isn't a static image."
+      ],
+      "at": "2026-12-26T06:54:24Z"
+    },
+    {
+      "title": "Genie grants wishes but every wish has fine print \ud83d\udc80",
+      "hook": "Three wishes. Terms apply.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "You rubbed my cup. Three wishes. Terms apply.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro! I wish for a million coins!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Granted. One coin a year. For a million years.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's one coin. Okay, I wish to fly!",
+          "expr": "shocked",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "Granted. Once. Downwards.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, that's just falling!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "The last free-wish genie got fired in a week.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Last wish: I wish you got a wish, bro.",
+          "expr": "happy",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Granted. Wait... that makes YOU the genie.",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "Three wishes, bro. Terms apply.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "cup"
+        }
+      ],
+      "description": "A genie offers three wishes. The fine print is longer than the obby. \ud83d\udc80 #shorts #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "genie",
+        "three wishes",
+        "fantasy comedy"
+      ],
+      "qa": [
+        "median 6/10 over [6, 6, 6]; score 6/10; 21.1s: Mia delivers the punchline ('GRANTED. WAIT... THAT MAKES YOU THE GENIE.') with her back to the camera. Her face is not visible, so the bubble points at the back of her head and the payoff reaction is lost.; 21.1s: the line is addressed to kevin2013 (he becomes the genie), but kevin is not in frame. The punchline's subject and the role reversal are never shown.; 25.4s: dead frame. Mia stands alone, centred and facing the camera, with no bubble and no action, so the ending lands flat.; 16.9s\u201325.4s: the second half of the skit is a single static shot of Mia standing in the middle of the frame. This is repetitive compared with the two-character staging earlier.; 4.2s: kevin's outstretched arm is cropped at the left frame edge. This is minor, but it looks awkward. | to reach 9: Show the punchline at 21.1s with Mia facing the camera, or cut to kevin turning into a genie (lamp, smoke, glowing effect) so the reversal is actually visible.; Keep kevin in frame for the final exchange so 'that makes you the genie' is aimed at someone the viewer can see.; Replace the empty 25.4s hold with a reaction beat: kevin's shocked face, Mia sipping her cup smugly, or a quick zoom.; Vary the camera through 16.9s\u201325.4s (two-shot, close-up, over-the-shoulder) instead of holding one centred single. || score 6/10; 21.1s: Mia delivers the punchline line ('Granted. Wait... that makes you the genie.') with her back to the camera, so the speaking character's face is hidden at the key moment.; 16.9s\u201325.4s: kevin2013 disappears entirely. The wish/payoff exchange plays as one character alone in the center, so it's unclear who made the wish and who 'becomes the genie'.; 25.4s: dead frame of Mia standing still facing camera with no bubble, no reaction and no visual payoff. The punchline (Kevin becoming the genie / role swap) is never shown.; 29.6s/33.2s: the right-hand character's pink hat and face edge sit at the border of the right-side red UI zone.; 4.2s: Kevin's extended arm runs off the left edge into the cropped zone, making the pose look clipped. | to reach 9: Keep both characters in frame for the final exchange (16.9s\u201325.4s) so the wish and twist are clearly between Kevin and Mia.; Turn Mia toward camera or toward Kevin when she says 'that makes you the genie' at 21.1s.; Replace the empty 25.4s frame with a visual payoff, e.g. Kevin suddenly holding the cup or a genie poof effect, with a reaction bubble.; Shift the promo-card characters slightly left so the right character's face is fully clear of the right UI zone.; Frame Kevin's gesture at 4.2s so the arm stays inside the safe area. || score 6/10; 12.7s: The punchline 'Granted. Once. Downwards.' implies a fall or flight, but nothing visual happens. Kevin just points, so the gag gets no visual payoff.; 21.1s: The speaker MiaTradez is shown from behind with her back to the camera while delivering a line, so her face and expression are not visible. It reads like a camera or animation mistake.; 21.1s: Kevin, who the line is about ('that makes you the genie'), is not in frame, so the twist reveal lands on an empty back-of-head shot.; 25.4s: A dead beat with no bubble and no action. Mia stands still facing the camera in the centre, and the payoff is weak and empty.; 16.9s\u201325.4s: Three consecutive shots are a single character standing centre-frame with little motion, so the second half of the skit feels static.; 29.6s/33.2s: The outro characters' bodies and the right character's hat and face sit at or near the right-side UI zone. The outro also uses a different art style and cast than the skit, which feels pasted on. | to reach 9: At 12.7s, actually animate the 'downwards' gag (e.g. Kevin lifts off and then drops through the floor or falls) so the punchline is shown.; At 21.1s, keep Mia facing the camera, or cut to a two-shot with Kevin visibly transforming into the genie (cup, smoke puff, costume change) as she says the line.; Replace the empty 25.4s shot with a reaction beat: Kevin as the new genie holding the cup and Mia reacting, with a closing bubble.; Add more staging variety in the second half (two-shots, close-ups, movement) instead of a lone centred character.; Move the outro's right-hand character slightly left so the face clears the right UI zone."
+      ],
+      "at": "2026-12-26T07:53:39Z"
     }
   ]
 }
