@@ -1,1246 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612260237-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, you only get ten words a day 🤐",
-   "description": "Kevin always runs out of words by breakfast. Speech Day could win him the one extra word he needs to call the best friend he never said goodbye to, but Slayer has a trick.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "ten words",
-    "barry",
-    "kevin2013",
-    "underdog",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, you only get ten words a day.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "nod",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So the mayor gives speeches with photos.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "townie1"
-     ],
-     "exprs": [],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "photo"
-     ],
-     "fx": "spotlight",
-     "sign": "TOWN HALL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The gym bro orders drinks by flexing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie2",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "strut",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "cup"
-     ],
-     "fx": "stars",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma argues by throwing angry letters.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "throw",
-      "ouch"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman carries ten thousand letters a day.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie7"
-     ],
-     "exprs": [],
-     "action": "run",
-     "actions": [],
-     "holds": [
-      "letter"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "10K",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kids buy pizza just by pointing.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "townie8"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "nod",
-      "point"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "They say someone secretly counts every word.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "sneak",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Say word eleven, and your voice is gone forever.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [],
-     "action": "scared",
-     "actions": [],
-     "holds": [],
-     "fx": "glitch",
-     "sign": "",
-     "count": "11",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Morning Mum, I dreamed about pancakes!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "jump",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "6",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Oh no, oh no!",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "scared",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Except Kevin. Kevin runs out of words by breakfast.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie6"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_out",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin talks with his hands at Barry's shop.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "nod",
-      "wave"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Speech Day is tomorrow, lad. Winner gets one extra word daily.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "trophy"
-     ],
-     "fx": "sparkle",
-     "sign": "SPEECH DAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin knows exactly what he would do with it.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "think",
-     "actions": [],
-     "holds": [
-      "photo"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His best friend moved away last summer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "photo"
-     ],
-     "fx": "",
-     "sign": "LAST SUMMER",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin had no words left to say goodbye.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "cry",
-     "actions": [],
-     "holds": [
-      "photo"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One extra word is enough for a phone call.",
-     "voice": "barry",
-     "mood": "hopeful",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "look_phone"
-     ],
-     "holds": [
-      "",
-      "phone"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin practiced silence all night long.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "think",
-     "actions": [],
-     "holds": [
-      "phone"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Next morning, ten fresh words. Speech Day.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "wave"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, zip it today. Seriously.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "classroom_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Morning, noob. What's your favourite food?",
-     "voice": "slayer",
-     "mood": "calm",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "wave"
-     ],
-     "holds": [
-      "cake",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Pizza and cake, obviously!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "jump",
-      "point"
-     ],
-     "holds": [
-      "pizza",
-      "cake"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "4",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Oh no, oh no!",
-     "voice": "kevin",
-     "mood": "shocked",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "8",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Speech starts in ten minutes. Good luck, noob.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Two words left. And a whole speech to give.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "classroom_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "walk_out"
-     ],
-     "holds": [],
-     "fx": "alarm",
-     "sign": "",
-     "count": "2",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612260237-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, you only get ten words a day 🤐 (Part 2)",
-   "description": "Two words, one speech, one phone call. Then Slayer is about to say word eleven, and Kevin has to choose.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "ten words",
-    "barry",
-    "kevin2013",
-    "underdog",
-    "shorts",
-    "animation"
-   ],
-   "beats": [
-    {
-     "say": "Two words left, and Speech Day had begun.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "phone",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "SPEECH DAY",
-     "count": "2",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor held up the golden trophy.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "jump"
-     ],
-     "holds": [
-      "trophy",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch and learn, noob. Perfect speech.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer, you just used six.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "6",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer froze. Four words left for his speech.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "shake",
-      "facepalm"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "4",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But Slayer never loses. Not in front of everyone.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "strut",
-      "point",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I am the best...",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then he took a deep breath for word eleven.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "spin",
-      "scared",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "alarm",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Word eleven meant silence. Forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "glitch",
-     "sign": "",
-     "count": "11",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin looked at his phone. Two words. One call.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "look_phone",
-      "strut"
-     ],
-     "holds": [
-      "phone",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer, STOP!",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "run",
-      "knockback"
-     ],
-     "holds": [],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer's mouth snapped shut. Kevin's count hit zero.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "get_up",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, that was your whole speech.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin climbed up anyway. With zero words.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "think",
-      "think"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He held up the photo of his friend.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "show",
-      "nod",
-      "nod"
-     ],
-     "holds": [
-      "photo",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He gave it a slow, small wave goodbye.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "wave",
-      "cry",
-      "cry"
-     ],
-     "holds": [
-      "photo",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then he held up his phone, and pointed at Slayer.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "phone",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He gave up his only call to save me.",
-     "voice": "mia",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "cry"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Not one word. The whole courtyard understood.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "bow",
-      "cry",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "hearts",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor handed Kevin the golden trophy.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "bow",
-      "cheer"
-     ],
-     "holds": [
-      "",
-      "trophy"
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Next morning, Kevin woke up with eleven words.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "get_up",
-     "actions": [],
-     "holds": [
-      "phone"
-     ],
-     "fx": "phone_ring",
-     "sign": "NEXT DAY",
-     "count": "11",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hi, it's Kevin. Sorry I never said goodbye. I miss you.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "bedroom_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "look_phone",
-     "actions": [],
-     "holds": [
-      "phone"
-     ],
-     "fx": "hearts",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then he walked into Barry's shop, totally out of words.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Spent all eleven already, lad? Thought so.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [],
-     "action": "",
-     "actions": [
-      "point",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry opened a thick book. Every word in town, counted.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [],
-     "action": "open",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Forty years, by hand, lad. Somebody had to.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "show",
-     "actions": [],
-     "holds": [
-      "book"
-     ],
-     "fx": "flicker",
-     "sign": "",
-     "count": "40",
-     "night": false,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -120315,6 +119074,1248 @@
     }
    ],
    "qa": "median score 3/10 over [3, 2, 3]\nscore 3/10; FATAL: 39.9s: two characters pass through each other. The beanie/pink-haired figure's body and orange arm intersect Kevin from behind.; 34.2s: Kevin's and Slayer's arms clip through each other.; 5.7s: wrong character for the narration. 'Grandma' is shown as a young blue-haired man who also appears as a crowd member at 1.0s.; 11.4s: wrong character for the narration. 'Gym Bro' is shown as a long-haired girl.; 39.9s: the pink-haired character in a black beanie stands inside Kevin. Their orange arm and hand poke out from behind Kevin's head and shoulder, so the two bodies intersect. Kevin's hand holding the cookie also looks fused into his torso.; 34.2s: Kevin's outstretched yellow hand and Slayer's arm overlap and appear to clip through each other between the two characters.; 5.7s: the 'Grandma' label sits on a young, blue-haired male figure in a black hoodie. The figure doesn't read as a grandma at all, and the same figure appears in the opening group shot at 1.0s.; 11.4s: the 'Gym Bro' label sits on a long-haired girl in a yellow hoodie. The visual contradicts the narration.; 57.0s: a yellow-headed background character's head and black body merge with the top of Kevin's head behind him, which reads as a stacked or floating head.; 17.1s: an extra white arm and hand stick in from the left frame edge next to Barry, with no body attached.; 74.1s: the whole frame is crushed dark red and muddy. The scene is hard to read and looks like a "
+  },
+  {
+   "story": "202612260237-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, you only get ten words a day 🤐",
+   "description": "Kevin always runs out of words by breakfast. Speech Day could win him the one extra word he needs to call the best friend he never said goodbye to, but Slayer has a trick.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "ten words",
+    "barry",
+    "kevin2013",
+    "underdog",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, you only get ten words a day.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "nod",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the mayor gives speeches with photos.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "photo"
+     ],
+     "fx": "spotlight",
+     "sign": "TOWN HALL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro orders drinks by flexing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cup"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma argues by throwing angry letters.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "throw",
+      "ouch"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman carries ten thousand letters a day.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "letter"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "10K",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kids buy pizza just by pointing.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "townie8"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "point"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They say someone secretly counts every word.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "sneak",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Say word eleven, and your voice is gone forever.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [],
+     "action": "scared",
+     "actions": [],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "11",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Morning Mum, I dreamed about pancakes!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "6",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Oh no, oh no!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "scared",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Except Kevin. Kevin runs out of words by breakfast.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin talks with his hands at Barry's shop.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "nod",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Speech Day is tomorrow, lad. Winner gets one extra word daily.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "trophy"
+     ],
+     "fx": "sparkle",
+     "sign": "SPEECH DAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin knows exactly what he would do with it.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "think",
+     "actions": [],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His best friend moved away last summer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "LAST SUMMER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin had no words left to say goodbye.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "cry",
+     "actions": [],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One extra word is enough for a phone call.",
+     "voice": "barry",
+     "mood": "hopeful",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "look_phone"
+     ],
+     "holds": [
+      "",
+      "phone"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin practiced silence all night long.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "think",
+     "actions": [],
+     "holds": [
+      "phone"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Next morning, ten fresh words. Speech Day.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, zip it today. Seriously.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Morning, noob. What's your favourite food?",
+     "voice": "slayer",
+     "mood": "calm",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "wave"
+     ],
+     "holds": [
+      "cake",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pizza and cake, obviously!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "jump",
+      "point"
+     ],
+     "holds": [
+      "pizza",
+      "cake"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "4",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Oh no, oh no!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "8",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Speech starts in ten minutes. Good luck, noob.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Two words left. And a whole speech to give.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "walk_out"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "2",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 5/10 over [4, 5, 5]\nscore 4/10; 1.0s: caption 'PART 1' overlaps another word stacked behind 'ONLY'; a yellow word is partly hidden behind it and reads as garbled text.; 9.3s: 'CARRIES' is drawn on top of a yellow '10K' that is clipped and partly covered, so two caption words collide.; 46.3s: the caption is split awkwardly, with '10' and 'DAY' floating far apart vertically, so it reads as two unrelated labels.; 13.9s: the 'Mayor' tag sits right under and nearly touching the 'SECRETLY' caption. The mayor is turned away, so the shot of the 'secret' is unclear.; 18.5s: Kevin's outstretched arm reaches into the woman's raised hand and face area; it reads as limbs intersecting rather than clean contact.; 32.4s-37.0s: two near-identical shots of Kevin standing alone facing camera in the shop, which is repetitive.; 41.7s: the very dark, low-contrast shot makes the 'KEVIN' caption grey and dull, harder to read than the rest. | to reach 9: Fix the caption renderer so only one word group shows at a time. Remove the stacked or overlapping second word at 1.0s and 9.3s.; Keep multi-line captions tightly grouped, with no big gap like the one between '10' and 'DAY' at 46.3s.; Give name tags clear spacing from the main caption (13.9s), and show the mayor's face or the secret action happening.; Re-pose the 18.5s interaction so Kevin's hand doesn't intersect the woman's arm or face.; Vary the 32-37s shop shots with a different angle or Barry reacting, instead of two static Kevin-to"
+  },
+  {
+   "story": "202612260237-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, you only get ten words a day 🤐 (Part 2)",
+   "description": "Two words, one speech, one phone call. Then Slayer is about to say word eleven, and Kevin has to choose.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "ten words",
+    "barry",
+    "kevin2013",
+    "underdog",
+    "shorts",
+    "animation"
+   ],
+   "beats": [
+    {
+     "say": "Two words left, and Speech Day had begun.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "phone",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "SPEECH DAY",
+     "count": "2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor held up the golden trophy.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "jump"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch and learn, noob. Perfect speech.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer, you just used six.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "6",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer froze. Four words left for his speech.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "shake",
+      "facepalm"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "4",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Slayer never loses. Not in front of everyone.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "strut",
+      "point",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I am the best...",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then he took a deep breath for word eleven.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "spin",
+      "scared",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Word eleven meant silence. Forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "11",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at his phone. Two words. One call.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "look_phone",
+      "strut"
+     ],
+     "holds": [
+      "phone",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer, STOP!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "run",
+      "knockback"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer's mouth snapped shut. Kevin's count hit zero.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, that was your whole speech.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin climbed up anyway. With zero words.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "think",
+      "think"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He held up the photo of his friend.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "show",
+      "nod",
+      "nod"
+     ],
+     "holds": [
+      "photo",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He gave it a slow, small wave goodbye.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "wave",
+      "cry",
+      "cry"
+     ],
+     "holds": [
+      "photo",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then he held up his phone, and pointed at Slayer.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "phone",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He gave up his only call to save me.",
+     "voice": "mia",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not one word. The whole courtyard understood.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "bow",
+      "cry",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "hearts",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor handed Kevin the golden trophy.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "bow",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "trophy"
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Next morning, Kevin woke up with eleven words.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "get_up",
+     "actions": [],
+     "holds": [
+      "phone"
+     ],
+     "fx": "phone_ring",
+     "sign": "NEXT DAY",
+     "count": "11",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hi, it's Kevin. Sorry I never said goodbye. I miss you.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "look_phone",
+     "actions": [],
+     "holds": [
+      "phone"
+     ],
+     "fx": "hearts",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then he walked into Barry's shop, totally out of words.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Spent all eleven already, lad? Thought so.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry opened a thick book. Every word in town, counted.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [],
+     "action": "open",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Forty years, by hand, lad. Somebody had to.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "book"
+     ],
+     "fx": "flicker",
+     "sign": "",
+     "count": "40",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 5/10 over [4, 5, 5]\nscore 4/10; 1.0s: caption 'PART 1' overlaps another word stacked behind 'ONLY'; a yellow word is partly hidden behind it and reads as garbled text.; 9.3s: 'CARRIES' is drawn on top of a yellow '10K' that is clipped and partly covered, so two caption words collide.; 46.3s: the caption is split awkwardly, with '10' and 'DAY' floating far apart vertically, so it reads as two unrelated labels.; 13.9s: the 'Mayor' tag sits right under and nearly touching the 'SECRETLY' caption. The mayor is turned away, so the shot of the 'secret' is unclear.; 18.5s: Kevin's outstretched arm reaches into the woman's raised hand and face area; it reads as limbs intersecting rather than clean contact.; 32.4s-37.0s: two near-identical shots of Kevin standing alone facing camera in the shop, which is repetitive.; 41.7s: the very dark, low-contrast shot makes the 'KEVIN' caption grey and dull, harder to read than the rest. | to reach 9: Fix the caption renderer so only one word group shows at a time. Remove the stacked or overlapping second word at 1.0s and 9.3s.; Keep multi-line captions tightly grouped, with no big gap like the one between '10' and 'DAY' at 46.3s.; Give name tags clear spacing from the main caption (13.9s), and show the mayor's face or the secret action happening.; Re-pose the 18.5s interaction so Kevin's hand doesn't intersect the woman's arm or face.; Vary the 32-37s shop shots with a different angle or Barry reacting, instead of two static Kevin-to"
   }
  ],
  "posted": [
