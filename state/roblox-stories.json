@@ -1,1535 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612260137-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, whatever you eat becomes your power 🍕",
-   "description": "In Town 47, food gives you powers, but Kevin burns everything he cooks. The Festival is tomorrow at noon, and if he fails again, he stays powerless forever.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "food powers",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, whatever you eat becomes your power.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "eat",
-      "eat"
-     ],
-     "holds": [
-      "pizza",
-      "burger",
-      "fish"
-     ],
-     "fx": "sparkle",
-     "sign": "TOWN 47",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor eats fire pizza and lights the festival torch.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "townie1",
-      "townie4"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "cheer"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A gym bro eats a burger and punches through a wall.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "townie2",
-      "townie5"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "punch",
-      "knockback"
-     ],
-     "holds": [
-      "burger",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman eats fish, so he outruns every storm.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "townie3"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "run"
-     ],
-     "holds": [
-      "fish"
-     ],
-     "fx": "rain",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Grandma sips one cold cup and freezes the whole market.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie6",
-      "townie7"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "School lunch is birthday cake, so every class becomes a party.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_crowd",
-     "chars": [
-      "townie8",
-      "townie4",
-      "townie5"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "dance",
-      "cheer"
-     ],
-     "holds": [
-      "cake",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "LUNCH",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then there's Kevin. He burns everything he cooks.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "COOKIE TIME!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie7"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "think"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He waits. One tiny puff of smoke. That's it.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "kevin",
-      "townie7"
-     ],
-     "exprs": [
-      "sad",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "facepalm"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Bad timing, because the Festival is tomorrow at noon.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "point",
-      "nod"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "NOON",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Cook no power there, and you stay powerless forever.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "shocked",
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "nod",
-      "nod"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin has failed two Festivals. This is his last.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "sad",
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "walk_out",
-      "walk_out"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "2",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey Kevin! Cooked any charcoal today?",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "It's a cookie. It's just extra crispy.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch a real chef, charcoal boy.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One fire sneeze, and Kevin flies into a trash can.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "knockback"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So Kevin runs to the one shop still open.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "BARRY'S SHOP",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Burnt again? Lovely smell. Very campfire.",
-     "voice": "barry",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "facepalm"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry, please. I need food that gives a power.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "cry"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Burnt is just food that survived the fire.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "COOKIE TIME!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "eat"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He hiccups smoke all over Barry's counter.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "shake"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But across town, Slayer just bought ten fire pizzas.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "market_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "carry",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Slayer, ten is a lot of fire.",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "market_two",
-     "chars": [
-      "mia",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "strut"
-     ],
-     "holds": [
-      "",
-      "pizza"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That's the point. Tomorrow, the whole town feels the heat.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "market_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    }
-   ]
-  },
-  {
-   "story": "202612260137-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, whatever you eat becomes your power 🍕 (Part 2)",
-   "description": "At the Festival, Slayer's ten fire pizzas trap him in a ring of flames. Kevin has one burnt cookie and one choice: cook for himself, or save his rival.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "food powers",
-    "underdog",
-    "kevin",
-    "barry",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "Zero powers, one burnt cookie, and the Festival starts.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie1",
-      "townie4"
-     ],
-     "exprs": [
-      "neutral",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "NOON",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, please tell me you brought real food.",
-     "voice": "mia",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "wave"
-     ],
-     "holds": [
-      "cake",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Cookies! Burnt on purpose. Mostly.",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "facepalm"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Mia checks her clock. Kevin goes right after Slayer.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "scared"
-     ],
-     "holds": [
-      "clock",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer stacks ten fire pizzas on the stage.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Watch and learn, charcoal boy!",
-     "voice": "slayer",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "cheer"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Pizza one. Pizza five. Pizza ten.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared"
-     ],
-     "holds": [
-      "pizza",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "10",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But ten is too many. Slayer sneezes.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "knockback"
-     ],
-     "holds": [
-      "",
-      ""
-     ],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fire rings the whole stage. Slayer is trapped inside.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie4"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "run",
-      "run"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer screams for help. Nobody can get close.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie4"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "hide"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ice grandma blasts the flames. Her ice melts instantly.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "townie6",
-      "slayer"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "magic",
-      "scared"
-     ],
-     "holds": [
-      "cup",
-      ""
-     ],
-     "fx": "ice",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Gym bro punches the fire. Bad idea.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "townie5",
-      "slayer"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "punch",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, your slot is now. Cook or lose forever!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "check_time",
-      "think"
-     ],
-     "holds": [
-      "clock",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin looks at his cookie. Then at Slayer.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "cry"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Burnt is just food that survived the fire.",
-     "voice": "kevin",
-     "mood": "whisper",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "hide"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "COOKIE TIME!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      "clock"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then he walks straight into the fire.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie4",
-      "townie6"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "scared",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "His cookie didn't fail. It made him FIREPROOF.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie4",
-      "townie6"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "point",
-      "jump"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    },
-    {
-     "say": "Kevin? Why aren't you burning?",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "hide",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Extra crispy, remember? Hold on!",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "carry",
-      "hide"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "fire",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He carries Slayer out as the stage crashes down.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie1"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "explosion",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But the clock hits zero. His slot is gone.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cry"
-     ],
-     "holds": [
-      "clock",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mayor reads the rule book: show your power.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_crowd",
-     "chars": [
-      "townie1",
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think",
-      "think"
-     ],
-     "holds": [
-      "book",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fireproof Kevin. Town 47's first fire chief!",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "mia",
-      "kevin",
-      "townie1"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "jump",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Fine. Charcoal boy saved me. Don't tell anyone.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "dance"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "That night, Kevin brings Barry his fire chief trophy.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_in"
-     ],
-     "holds": [
-      "",
-      "trophy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "Those cookies came from Town 1. Keep the last one.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      "trophy"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    },
-    {
-     "say": "The last kid who ate one rules Town 1.",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "flicker",
-     "sign": "",
-     "count": "",
-     "night": true,
-     "twist": false
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -117795,6 +116265,1537 @@
     }
    ],
    "qa": "median score 3/10 over [6, 3, 3]\nscore 6/10; 22.1s: the 'MIA' name tag floats at the top centre, crowded against the 'SEVEN' caption and far from Mia on the right, so it reads as a label pointing at nobody.; 22.1s: a stray yellow '7' shape sits right under the 'SEVEN' caption and looks like a rendering or overlay glitch.; 16.6s: the 'Mayor' tag is jammed directly under the 'FOREVER' caption and sits on top of the blue hair of a half-hidden character behind him, so it is unclear who it labels.; 44.2s: the 'KEVIN' tag is placed above the caption in the background diamonds, not near Kevin, so the speaker attribution is weak.; 66.3s: the 'Mayor' tag nearly touches the 'SOLID' caption; the alarm-clock hand is cut off at the right edge.; 1.0s: the background character's head on the far right is half cut off at the frame edge.; 33.2s, 38.7s, 44.2s: three near-identical shots of Slayer and Kevin in the same shop, which feels repetitive.; 5.5s, 11.1s, 16.6s, 27.6s, 49.8s, 60.8s, 66.3s: many solo shots of one character standing roughly centred, with limited action.; 77.4s–82.3s: the giveaway end card uses figures that do not match the established cast designs (a different-looking shopkeeper and girl); it reads as a generic stock card rather than a next-part story hook.; 27.6s: the 'GG' text on the dark panel sits in the top-right red UI area. | to reach 9: Anchor each name tag just above the correct character's head with a pointer, clearly separated from the caption line (22.1s MIA, 44"
+  },
+  {
+   "story": "202612260137-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, whatever you eat becomes your power 🍕",
+   "description": "In Town 47, food gives you powers, but Kevin burns everything he cooks. The Festival is tomorrow at noon, and if he fails again, he stays powerless forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "food powers",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, whatever you eat becomes your power.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "eat",
+      "eat"
+     ],
+     "holds": [
+      "pizza",
+      "burger",
+      "fish"
+     ],
+     "fx": "sparkle",
+     "sign": "TOWN 47",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor eats fire pizza and lights the festival torch.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "townie4"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "cheer"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro eats a burger and punches through a wall.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback"
+     ],
+     "holds": [
+      "burger",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman eats fish, so he outruns every storm.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie3"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "fish"
+     ],
+     "fx": "rain",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma sips one cold cup and freezes the whole market.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie6",
+      "townie7"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "School lunch is birthday cake, so every class becomes a party.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_crowd",
+     "chars": [
+      "townie8",
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "dance",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "LUNCH",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then there's Kevin. He burns everything he cooks.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie7"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "think"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He waits. One tiny puff of smoke. That's it.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "kevin",
+      "townie7"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Bad timing, because the Festival is tomorrow at noon.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "NOON",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cook no power there, and you stay powerless forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "nod",
+      "nod"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin has failed two Festivals. This is his last.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "sad",
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "walk_out",
+      "walk_out"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey Kevin! Cooked any charcoal today?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's a cookie. It's just extra crispy.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch a real chef, charcoal boy.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One fire sneeze, and Kevin flies into a trash can.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "knockback"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin runs to the one shop still open.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "BARRY'S SHOP",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Burnt again? Lovely smell. Very campfire.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry, please. I need food that gives a power.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Burnt is just food that survived the fire.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "eat"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He hiccups smoke all over Barry's counter.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "shake"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But across town, Slayer just bought ten fire pizzas.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Slayer, ten is a lot of fire.",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "strut"
+     ],
+     "holds": [
+      "",
+      "pizza"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That's the point. Tomorrow, the whole town feels the heat.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 5/10 over [5, 5, 6]\nscore 5/10; 59.2s: Slayer is framed so tightly on the left edge that half his face and body sit inside the left red crop zone. The yellow triangle prop floats in front of his chest and the background sign text is garbled ('..S').; 39.5s: The caption says 'SNEEZE' but no sneeze is shown (no spray, no burst, no recoil on Slayer). Kevin just lies on the ground with his legs cut off at the left frame edge, and his arm looks like it hovers above his torso.; 34.5s: The 'KEVIN' name tag floats well above and to the left of Kevin's head, so it reads as unattached. Kevin's cookie arm stretches unnaturally far right into the red UI zone, and the teal-cap background character overlaps behind him.; 24.7s: The Mayor's arm reaches across behind Kevin's shoulder in a way that looks like it clips into him.; 29.6s: The background blue-haired and green-shirt characters overlap and appear to intersect each other.; 9.9s: A background character's face (teal cap, right side) sits in the right red zone. The 'Mailman' label sits beside the head rather than clearly on the character.; Throughout: many shots are just Kevin standing roughly centre-frame facing the camera (19.7s, 29.6s, 44.4s, 49.4s, 54.3s), so the shots get repetitive.; 69.1s/73.4s: The end card uses a different, glossier character render style than the rest of the video, which is visually inconsistent. It ends on a giveaway rather than a clear next-part hook. | to reach 9: Reframe 59.2s so Slayer's whol"
+  },
+  {
+   "story": "202612260137-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, whatever you eat becomes your power 🍕 (Part 2)",
+   "description": "At the Festival, Slayer's ten fire pizzas trap him in a ring of flames. Kevin has one burnt cookie and one choice: cook for himself, or save his rival.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "food powers",
+    "underdog",
+    "kevin",
+    "barry",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "Zero powers, one burnt cookie, and the Festival starts.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie4"
+     ],
+     "exprs": [
+      "neutral",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "NOON",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, please tell me you brought real food.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "wave"
+     ],
+     "holds": [
+      "cake",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cookies! Burnt on purpose. Mostly.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia checks her clock. Kevin goes right after Slayer.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer stacks ten fire pizzas on the stage.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch and learn, charcoal boy!",
+     "voice": "slayer",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "cheer"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Pizza one. Pizza five. Pizza ten.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But ten is too many. Slayer sneezes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "knockback"
+     ],
+     "holds": [
+      "",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fire rings the whole stage. Slayer is trapped inside.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "run",
+      "run"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer screams for help. Nobody can get close.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "hide"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ice grandma blasts the flames. Her ice melts instantly.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "townie6",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "magic",
+      "scared"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gym bro punches the fire. Bad idea.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "townie5",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, your slot is now. Cook or lose forever!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin looks at his cookie. Then at Slayer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "cry"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Burnt is just food that survived the fire.",
+     "voice": "kevin",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "hide"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      "clock"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then he walks straight into the fire.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie4",
+      "townie6"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His cookie didn't fail. It made him FIREPROOF.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie4",
+      "townie6"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "point",
+      "jump"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Kevin? Why aren't you burning?",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Extra crispy, remember? Hold on!",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "hide"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He carries Slayer out as the stage crashes down.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the clock hits zero. His slot is gone.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cry"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor reads the rule book: show your power.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think",
+      "think"
+     ],
+     "holds": [
+      "book",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fireproof Kevin. Town 47's first fire chief!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "mia",
+      "kevin",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "jump",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fine. Charcoal boy saved me. Don't tell anyone.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That night, Kevin brings Barry his fire chief trophy.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "trophy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Those cookies came from Town 1. Keep the last one.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      "trophy"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The last kid who ate one rules Town 1.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 5/10 over [5, 5, 6]\nscore 5/10; 59.2s: Slayer is framed so tightly on the left edge that half his face and body sit inside the left red crop zone. The yellow triangle prop floats in front of his chest and the background sign text is garbled ('..S').; 39.5s: The caption says 'SNEEZE' but no sneeze is shown (no spray, no burst, no recoil on Slayer). Kevin just lies on the ground with his legs cut off at the left frame edge, and his arm looks like it hovers above his torso.; 34.5s: The 'KEVIN' name tag floats well above and to the left of Kevin's head, so it reads as unattached. Kevin's cookie arm stretches unnaturally far right into the red UI zone, and the teal-cap background character overlaps behind him.; 24.7s: The Mayor's arm reaches across behind Kevin's shoulder in a way that looks like it clips into him.; 29.6s: The background blue-haired and green-shirt characters overlap and appear to intersect each other.; 9.9s: A background character's face (teal cap, right side) sits in the right red zone. The 'Mailman' label sits beside the head rather than clearly on the character.; Throughout: many shots are just Kevin standing roughly centre-frame facing the camera (19.7s, 29.6s, 44.4s, 49.4s, 54.3s), so the shots get repetitive.; 69.1s/73.4s: The end card uses a different, glossier character render style than the rest of the video, which is visually inconsistent. It ends on a giveaway rather than a clear next-part hook. | to reach 9: Reframe 59.2s so Slayer's whol"
   }
  ],
  "posted": [
