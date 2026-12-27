@@ -1,556 +1,5 @@
 {
-  "queue": [
-    {
-      "title": "Trader tries to haggle with a vending machine \ud83d\udc80 Roblox",
-      "hook": "She's haggling with a vending machine",
-      "scene": "spawn",
-      "start_cast": [
-        "barry",
-        "mia"
-      ],
-      "lines": [
-        {
-          "who": "barry",
-          "text": "Please insert one coin.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Coins are so 2006. Take this signed photo instead.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "photo"
-        },
-        {
-          "who": "barry",
-          "text": "Please insert one coin.",
-          "expr": "neutral",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "A balloon. Limited edition. Only seven exist.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "balloon"
-        },
-        {
-          "who": "barry",
-          "text": "This machine has seen balloons. Please insert one coin.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Final offer. An egg. Hatches tomorrow. Since 2009.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "egg"
-        },
-        {
-          "who": "barry",
-          "text": "Please insert one coin, Mia.",
-          "expr": "neutral",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "I've never paid full price. My reputation, Barry!",
-          "expr": "sad",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Fine. One coin. Don't tell anyone.",
-          "expr": "angry",
-          "action": "throw",
-          "hold": "coin"
-        },
-        {
-          "who": "barry",
-          "text": "Enjoy your burger. Well, a photo of one.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "photo"
-        }
-      ],
-      "description": "MiaTradez has never paid full price in her life. Barry the vending machine has never accepted anything but coins. Something has to give. \ud83d\udc80 #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "vending machine",
-        "trader",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Alien visits Earth and worships everything \ud83d\udc80 Roblox",
-      "hook": "An alien. Obsessed with a cup.",
-      "scene": "trade",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Earthling! Take me to your... is that a CUP?",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "It's a cup.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "cup"
-        },
-        {
-          "who": "kevin",
-          "text": "It holds liquid without spilling. All hail the cup!",
-          "expr": "happy",
-          "action": "spin",
-          "hold": "cup"
-        },
-        {
-          "who": "barry",
-          "text": "Then you're not ready for this.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "clock"
-        },
-        {
-          "who": "kevin",
-          "text": "It controls TIME? You're a wizard!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "It's a clock. From a car boot sale.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "My planet only has grey dust. And Gary.",
-          "expr": "sad",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Then behold. A ball. It's round.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "ball"
-        },
-        {
-          "who": "barry",
-          "text": "Bow before me, keeper of round things.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "No. You're just a guy.",
-          "expr": "neutral",
-          "action": "walk_out",
-          "hold": "ball"
-        }
-      ],
-      "description": "An alien lands at the market and loses his mind over a cup, a clock and a ball. Barry finally gets worshipped... almost. \ud83d\udc7d\ud83d\udc80 #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "alien",
-        "aliens visit earth",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Tryhard treats a job interview like a boss fight \ud83d\udc80 Roblox",
-      "hook": "Job interview. Boss fight mode.",
-      "scene": "shop",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Job interview. Let's go. Fight me.",
-          "expr": "angry",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Please sit. Tell me about yourself.",
-          "expr": "neutral",
-          "action": "",
-          "hold": "book"
-        },
-        {
-          "who": "slayer",
-          "text": "Five hundred win streak. Undefeated.",
-          "expr": "smug",
-          "action": "punch",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Against nobody, I heard.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Then explain THIS trophy.",
-          "expr": "angry",
-          "action": "show",
-          "hold": "trophy"
-        },
-        {
-          "who": "barry",
-          "text": "It says 'Participation'. Someone returned it here last week.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "My dad said every interview is a final boss.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. You're hired. The job is standing perfectly still.",
-          "expr": "happy",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Easy. I'm a pro. Watch.",
-          "expr": "smug",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Two seconds. I've managed since 2006. You're fired.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        }
-      ],
-      "description": "xX_SLAYER_Xx brings his win streak, his trophy and his fists to a job interview. The job? Standing still. Barry's specialty since 2006. \ud83d\udc80 #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "job interview",
-        "tryhard",
-        "barry's shop",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Trader sells LAVA insurance at the obby \ud83d\udc80 Roblox Obby",
-      "hook": "Lava insurance. Totally legit.",
-      "scene": "obby",
-      "start_cast": [
-        "mia",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Lava insurance! Ten Robux. Covers everything.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "letter"
-        },
-        {
-          "who": "slayer",
-          "text": "Take it. I never fall anyway. Watch\u2014",
-          "expr": "smug",
-          "action": "fall",
-          "hold": "coin"
-        },
-        {
-          "who": "slayer",
-          "text": "I fell! Pay up! I'm insured!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": "none"
-        },
-        {
-          "who": "mia",
-          "text": "That was orange lava. You're covered for red.",
-          "expr": "smug",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Fine. Red stage. Let's go\u2014",
-          "expr": "angry",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Policy says you must not fall in it.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "That's the ONLY way to touch lava!",
-          "expr": "angry",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "My first pet fell in lava. Nobody paid. So now you pay.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Anyway, where was I\u2014 AAAH!",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Claim denied. That lava's purple.",
-          "expr": "smug",
-          "action": "dance",
-          "hold": ""
-        }
-      ],
-      "description": "MiaTradez sells lava insurance to the sweatiest player at the obby. Read the fine print. Then read it again. \ud83d\udd25\ud83d\udc80 #shorts #roblox #obby",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "lava",
-        "roblox scam",
-        "tryhard",
-        "trader",
-        "shorts"
-      ]
-    },
-    {
-      "title": "Noob sends Barry 400 friend requests \ud83d\udc80 Roblox",
-      "hook": "400 friend requests. To an NPC.",
-      "scene": "shop",
-      "start_cast": [
-        "barry",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro, accept my friend request! That's request four hundred!",
-          "expr": "happy",
-          "action": "show",
-          "hold": "phone"
-        },
-        {
-          "who": "barry",
-          "text": "Hello, traveller. Welcome to Barry's Shop.",
-          "expr": "neutral",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "He said hello! Request four hundred and one!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's my default line, Kevin. I say it to pigeons.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "I brought a gift! It's also a friend request.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "gift"
-        },
-        {
-          "who": "barry",
-          "text": "You gift-wrapped a friend request.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": "gift"
-        },
-        {
-          "who": "kevin",
-          "text": "In 2013, you were the first one who said hello.",
-          "expr": "sad",
-          "action": "think",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "...Fine. Accepted.",
-          "expr": "happy",
-          "action": "look_phone",
-          "hold": "phone"
-        },
-        {
-          "who": "kevin",
-          "text": "Best friends! Bro, so can I get a discount?",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Request declined.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        }
-      ],
-      "description": "kevin2013 has been sending Barry friend requests since 2013. Barry is an NPC. Barry has seen things. Barry has never seen THIS. \ud83d\udc80 #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox noob",
-        "friend request",
-        "roblox npc",
-        "barry's shop",
-        "funny roblox",
-        "shorts"
-      ]
-    },
-    {
-      "title": "NPC gets admin commands for one minute \ud83d\udc80 Roblox",
-      "hook": "NPC gets admin. Uh oh.",
-      "scene": "spawn",
-      "start_cast": [
-        "barry",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "barry",
-          "text": "I've been given admin. For one minute.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "wand"
-        },
-        {
-          "who": "slayer",
-          "text": "Ha! Jumping on the NPC's head. Classic.",
-          "expr": "smug",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": ":freeze xX_SLAYER_Xx.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I can't move! My win streak!",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, Barry! Give me free Robux!",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": ":fling kevin2013.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, I'm flyyying! Best day ever!",
-          "expr": "happy",
-          "action": "knockback",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Since 2006, people have jumped on my head.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Admin expired. My turn.",
-          "expr": "smug",
-          "action": "sword",
-          "hold": "sword"
-        },
-        {
-          "who": "barry",
-          "text": "Worth it.",
-          "expr": "neutral",
-          "action": "hit",
-          "hold": ""
-        }
-      ],
-      "description": "Barry has stood at spawn since 2006 while players jumped on his head. Today he gets admin. For exactly one minute. \u26a1\ud83d\udc80 #shorts #roblox #admin",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox admin",
-        "admin commands",
-        "roblox npc",
-        "tryhard",
-        "roblox noob",
-        "shorts"
-      ]
-    }
-  ],
+  "queue": [],
   "posted": [
     {
       "part": 1,
@@ -22196,6 +21645,581 @@
         "median 7/10 over [7, 7, 7]; score 7/10; 1.0s, 9.2s, 27.5s: the name tags 'MiaTradez' and 'kevin2013' sit directly on the stall sign text ('PETS', 'ITEMS'). The signs read as garbled black fragments, which looks messy.; 18.4s: Kevin's head is tilted so far down/back that his face is almost hidden during Mia's line. His pose reads awkwardly.; 22.9s: the close-up crops Mia so the lower half of her body sits in the bottom UI zone. The frame is acceptable, but the composition feels cramped.; 1.0s\u201327.5s: the upper third of every frame is empty orange sky. The characters and bubbles are pushed into the lower-middle, leaving a lot of dead space.; 32.1s\u201336.1s: the giveaway outro switches to a different, glossier art style and new characters. This feels like a pasted-in ad rather than part of the episode.; 32.1s/36.1s: the right-hand outro character's head sits right at the edge of the right-side UI zone. | to reach 9: Keep name tags off the stall signs by raising the tags, moving the camera so the signs sit clear of the heads, or simplifying the sign text.; Frame the scenes tighter or lower the camera so the characters fill more of the vertical frame and the empty sky shrinks.; At 18.4s, keep Kevin's face visible toward camera, or have him react, while Mia hands over the 100.; Restyle the giveaway outro to match the episode's set and cast, and move the right character inward away from the like/comment column. || score 7/10; 18.4s: kevin2013's head is tilted so far down that only the top of his red cap shows. His face is hidden at the moment of the key exchange, which looks awkward.; 1.0s, 4.6s, 27.5s: the MiaTradez and kevin2013 name tags sit on top of the shop signs ('PETS', 'ITEMS'), leaving half-legible garbled sign text behind them.; 32.1s: the pink-hat character's head drifts into the right-side UI zone during the outro (less so at 36.1s).; The outro cuts hard from the market scene to a different stage with a different cast and art style, which feels disconnected.; Every scene except the 22.9s close-up uses the same wide two-shot from almost the same angle, so the visuals feel static. | to reach 9: Keep kevin's face visible toward the camera at 18.4s while he takes the money, for example a happy reaction face.; Move the name tags above the shop roofline, or move the shop signs, so the sign text isn't half-covered.; Add more camera variety, such as close-ups on the 'admin crayon' letter at 9.2s/13.8s and on kevin's reaction at 27.5s.; Shift the outro characters inward so all faces stay clear of the right-side UI.; Add a short transition into the giveaway outro. || score 7/10; 1.0s, 4.6s, 13.8s, 18.4s, 27.5s: the 'kevin2013' and 'MiaTradez' name tags sit on top of the shop signs ('ITEMS', 'PETS'), leaving garbled, half-hidden sign text behind them that looks messy.; 18.4s: Kevin's head is tilted fully down, so his face is barely visible during an exchange beat. It reads as an awkward pose.; 9.2s: the speech bubble ends with 'I WROTE IT MYSELF.' The two-color text split mid-sentence ('I' is yellow, the rest black) looks inconsistent.; 32.1s\u201336.1s: the end card uses differently rendered figures (smooth, AI-image style, not the cast) and a different set. This is a jarring style break from the skit.; Overall the upper third of most skit frames is empty orange sky. Layouts feel bottom-heavy, with lots of dead space above the bubbles. | to reach 9: Move the shop signs, or offset the name tags, so the tags never sit over sign lettering. Alternatively make the sign text fully readable or remove it.; Keep Kevin's face angled toward the camera or Mia at 18.4s so his reaction reads clearly.; Use consistent highlight coloring in the bubbles: either the whole speaker line in one color, or highlights only on keywords.; Build the giveaway end card with the actual cast (Mia, Kevin) in the same 3D style and set.; Frame the camera slightly tighter or lower so the characters and bubbles fill more of the safe area instead of leaving empty sky."
       ],
       "at": "2026-12-26T23:07:29Z"
+    },
+    {
+      "title": "Trader tries to haggle with a vending machine \ud83d\udc80 Roblox",
+      "hook": "She's haggling with a vending machine",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "mia"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "Please insert one coin.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Coins are so 2006. Take this signed photo instead.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "photo"
+        },
+        {
+          "who": "barry",
+          "text": "Please insert one coin.",
+          "expr": "neutral",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "A balloon. Limited edition. Only seven exist.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "balloon"
+        },
+        {
+          "who": "barry",
+          "text": "This machine has seen balloons. Please insert one coin.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Final offer. An egg. Hatches tomorrow. Since 2009.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "egg"
+        },
+        {
+          "who": "barry",
+          "text": "Please insert one coin, Mia.",
+          "expr": "neutral",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "I've never paid full price. My reputation, Barry!",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Fine. One coin. Don't tell anyone.",
+          "expr": "angry",
+          "action": "throw",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "Enjoy your burger. Well, a photo of one.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "photo"
+        }
+      ],
+      "description": "MiaTradez has never paid full price in her life. Barry the vending machine has never accepted anything but coins. Something has to give. \ud83d\udc80 #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "vending machine",
+        "trader",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 6/10 over [7, 3, 6]; score 7/10; Throughout: the hook promises a vending machine, but none is ever shown. Barry, a human shopkeeper NPC, delivers the machine's lines, so the premise reads as two people talking rather than haggling with a machine.; 29.4s: Barry says 'a photo of one' (a burger), but the photo he holds shows two figures, the same signed photo from 4.9s. Nothing about it reads as a burger.; 29.4s: a yellow flat object, probably the coin seen edge-on, appears to cut through Mia's raised forearm and hand area. This reads as minor clipping.; 24.5s: the coin Mia raises is a thin yellow disc that floats beside her hand rather than clearly sitting in it.; 34.3s\u201338.6s: the end-card characters are differently designed (Mia has purple hair and a smiley default face). This breaks visual consistency with the episode's cast.; Overall: Barry barely moves or changes pose across the whole skit, so the staging feels static. | to reach 9: Add an actual vending machine prop next to Barry, or make Barry visibly 'be' the machine (a coin slot sign or glowing panel), so the hook is shown on screen.; At 29.4s, put a clear burger image inside the photo frame Barry hands over.; Fix the coin/prop placement at 24.5s and 29.4s so it sits solidly in Mia's hand with no intersection with her arm.; Give Barry more reactive poses or gestures and vary the camera framing between lines.; Use the episode's own character models on the end card for consistency. || score 3/10; FATAL: 1.0s\u201329.4s: wrong character. The lines belong to a vending machine ('This machine has seen balloons' at 14.7s), but the frame shows Barry, a regular cast member standing as a human NPC; the vending machine is never shown.; Throughout (1.0s\u201329.4s): the episode is about haggling with a vending machine, but no vending machine ever appears. Barry, a human shopkeeper NPC from the regular cast, delivers the machine's lines ('Please insert one coin', 'This machine has seen balloons'), so the premise is never shown.; 14.7s & 19.6s: Mia holds a spotted egg that no dialogue mentions, which reads as a random prop.; 24.5s: the 'one coin' is a flat yellow disc hovering above Mia's raised fist rather than a coin clearly held in her hand. It reads as a floating frisbee.; 29.4s: the 'photo of a burger' Barry hands over is the same generic framed picture as at 4.9s, with no visible burger, so the punchline isn't visually supported.; 34.3s/38.6s: the end card uses differently rendered character models (Mia has purple hair instead of pink, and there is an unfamiliar third character), which is inconsistent with the episode cast.; Static staging: both characters stand in the same spots for almost every shot with only small pose changes, so there is little visual variety. | to reach 9: Model and show an actual vending machine (with a screen or slot that 'speaks') and attach Barry's machine lines to it, or rewrite the hook so Barry is explicitly the machine character.; Put a small, clearly visible coin in Mia's hand at 24.5s, and show it going into the slot.; Make the photo at 29.4s visibly show a burger.; Drop the unexplained egg, or give it a line (another trade offer).; Add camera moves or cuts (a close-up on the machine screen, reaction shots) so the shots aren't the same static two-shot.; Use end-card character models that match the episode cast. || score 6/10; Whole skit (1.0s\u201329.4s): the same static wide two-shot is used throughout, with near-identical camera framing and both characters planted in place. Staging is repetitive, with no cutaways or close-ups on reactions.; Hook says she's haggling with a vending machine, but no vending machine ever appears. Barry, a shopkeeper NPC, just stands by a fountain saying machine lines (1.0s, 14.7s, 19.6s), so the premise reads as confusing rather than funny.; 29.4s: Barry's line is 'Enjoy your burger. Well, a photo of one.', but he holds the same framed photo of two figures Mia offered at 4.9s. It doesn't show a burger, so the punchline visual doesn't match.; 29.4s: a thin yellow bar floats beside Mia's hand/bag strap and reads as a stray or clipping prop.; 24.5s: the coin Mia holds up is a flat yellow disc hovering beside her raised hand rather than clearly gripped.; 34.3s\u201338.6s: the end card uses different character models from the skit (purple-haired girl instead of pink-haired Mia, a new third character). This is inconsistent branding. The card also runs about 9 seconds with little motion, which is long for a Short.; 34.3s: the end card is mostly empty curtain for several seconds until the rest of the text appears. | to reach 9: Show an actual vending machine prop, either with Barry as its voice or Barry standing inside or behind it, so the hook 'haggling with a vending machine' is visible.; At 29.4s, make the photo Barry hands over clearly show a burger.; Add camera variety: punch-ins on Mia's offers (photo, balloon, egg) and on Barry's deadpan reactions, plus a coin-insert moment.; Fix the floating yellow bar at 29.4s and have Mia properly grip the coin at 24.5s.; Use the same character models on the end card as in the skit, and shorten the card to about 4\u20135s with all text appearing quickly."
+      ],
+      "at": "2026-12-27T00:25:10Z"
+    },
+    {
+      "title": "Alien visits Earth and worships everything \ud83d\udc80 Roblox",
+      "hook": "An alien. Obsessed with a cup.",
+      "scene": "trade",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Earthling! Take me to your... is that a CUP?",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's a cup.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "cup"
+        },
+        {
+          "who": "kevin",
+          "text": "It holds liquid without spilling. All hail the cup!",
+          "expr": "happy",
+          "action": "spin",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "Then you're not ready for this.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "clock"
+        },
+        {
+          "who": "kevin",
+          "text": "It controls TIME? You're a wizard!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's a clock. From a car boot sale.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "My planet only has grey dust. And Gary.",
+          "expr": "sad",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Then behold. A ball. It's round.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "ball"
+        },
+        {
+          "who": "barry",
+          "text": "Bow before me, keeper of round things.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "No. You're just a guy.",
+          "expr": "neutral",
+          "action": "walk_out",
+          "hold": "ball"
+        }
+      ],
+      "description": "An alien lands at the market and loses his mind over a cup, a clock and a ball. Barry finally gets worshipped... almost. \ud83d\udc7d\ud83d\udc80 #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "alien",
+        "aliens visit earth",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 3/10 over [6, 3, 3]; score 6/10; Whole video: the hook promises 'An alien. Obsessed with a cup.', but no alien ever appears. Kevin2013 (regular cast) stands in for the alien with no costume or visual cue, so the premise is never shown.; 8.0s: Barry's outstretched hand with the clock and Kevin's raised hand nearly meet mid-frame; the hands look like they touch or overlap awkwardly.; 12.0s: the clock prop Barry is presenting sits partly inside the right-side UI zone, so the key object of the beat is under the like/comment buttons.; 23.9s: no speech bubble and Kevin is gone; Barry poses alone, so the beat reads as dead air.; 27.9s\u201331.3s: the end card switches to a different render style (smooth stage characters, different proportions), which clashes with the skit's look. The giveaway card also fills a large share of the runtime.; 27.9s/31.3s: the pink-hat character's face sits right at the edge of the right UI zone. | to reach 9: Show Kevin as an actual alien (antennae, green skin, UFO, alien name tag) or change the hook so it matches what is on screen.; Reblock the 8.0s handoff so the two characters' hands stay clearly apart.; Move the clock at 12.0s into the center safe area.; Give the 23.9s shot a payoff line or a reaction cut to Kevin.; Use end-card characters in the same render style as the skit, keep all faces fully inside the safe zone, and shorten the end card. || score 3/10; FATAL: 1.0s-23.9s: Wrong character. The hook is about an alien obsessed with a cup, but the frames only show the regular cast (Barry and kevin2013); no alien is ever shown.; 1.0s-23.9s: The hook promises 'An alien. Obsessed with a cup.', but no alien ever appears. The only characters are Barry_the_NPC and kevin2013, a regular-looking kid in a cap and smiley shirt with no alien traits.; 1.0s, 4.0s, 15.9s, 19.9s: The name tags sit on top of the shop signs ('PETS' and the blue stall sign), leaving garbled, half-hidden sign text behind the labels.; 12.0s: The bubble text 'IT'S A CLOCK. FROM A CAR BOOT SALE.' is coloured inconsistently: blue for some words, black for others, with no clear logic.; 23.9s: Barry stands alone in the centre facing the camera with no speech bubble, which reads as dead air.; 27.9s-31.3s: The end card is a static image in a noticeably different render style from the skit, and its cast (a purple-haired girl, a pink-hat kid) doesn't match the episode's characters.; The story drifts away from the cup premise into a clock and then a ball, so the hook doesn't pay off visually. | to reach 9: Show an actual alien character (green skin, antennae, a UFO, etc.) as the one obsessed with the cup, or rewrite the hook to match kevin2013.; Keep the cup at the centre of the gags so the hook pays off.; Move the name tags so they don't sit on top of the shop signs, or blank out the sign text behind them.; Give the 23.9s shot dialogue or action instead of a static pose.; Make the end card use the same render style and the same characters as the episode.; Use consistent emphasis colouring in the speech bubbles. || score 3/10; FATAL: 1.0s\u201323.9s: wrong character. The episode is about an alien obsessed with a cup, but the frames only ever show the regular cast (Barry_the_NPC and kevin2013 in his normal outfit), with no alien shown.; Throughout (1.0s\u201323.9s): the hook promises 'An alien. Obsessed with a cup.', but no alien appears. The only characters are the regular cast, Barry_the_NPC and kevin2013, with no alien costume, antennae, green skin or other cue.; 1.0s, 4.0s, 8.0s, 15.9s, 19.9s: the Barry_the_NPC and kevin2013 name tags sit directly on the stall signs ('PETS', 'TOYS'). The partially hidden black sign lettering pokes out around the tags and reads as garbled black glitch text.; 12.0s: the clock prop and Barry's hand extend into the right-side UI zone. The close-up framing feels cramped, and the stall sign is cut in half behind him.; 23.9s: Barry stands alone, centered and facing the camera, with no speech bubble. Nothing new happens in this beat, so it is a dead moment.; 27.9s\u201331.3s: the end-card characters are rendered in a visibly different style from the skit (different Barry model, flat stage). The right character's head is close to the right UI band, and the bodies sit in the bottom UI area.; 8.0s: Barry's arm passes awkwardly in front of Kevin's raised hand where the clock is presented, so the two characters nearly overlap at the clock. | to reach 9: Show an actual alien character: give kevin2013 (or a new non-cast character) an alien design, such as green skin, antennae or a helmet, so the frames match the 'An alien' hook. Alternatively, change the hook to describe what is actually shown.; Make the alien visibly obsessed with the cup (staring, hugging or cradling it, reacting to it) instead of standing idle while Barry talks.; Move the name tags above the stall signs, or blank out the sign text behind them, so no partial black lettering peeks out.; Replace the static solo shot at 23.9s with an action beat or a reaction from the alien.; Keep the close-up at 12.0s and the end-card characters fully inside the safe center rectangle, and render the end card in the same style and with the same cast as the skit."
+      ],
+      "at": "2026-12-27T00:51:32Z"
+    },
+    {
+      "title": "Tryhard treats a job interview like a boss fight \ud83d\udc80 Roblox",
+      "hook": "Job interview. Boss fight mode.",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Job interview. Let's go. Fight me.",
+          "expr": "angry",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Please sit. Tell me about yourself.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "book"
+        },
+        {
+          "who": "slayer",
+          "text": "Five hundred win streak. Undefeated.",
+          "expr": "smug",
+          "action": "punch",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Against nobody, I heard.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Then explain THIS trophy.",
+          "expr": "angry",
+          "action": "show",
+          "hold": "trophy"
+        },
+        {
+          "who": "barry",
+          "text": "It says 'Participation'. Someone returned it here last week.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My dad said every interview is a final boss.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. You're hired. The job is standing perfectly still.",
+          "expr": "happy",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Easy. I'm a pro. Watch.",
+          "expr": "smug",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Two seconds. I've managed since 2006. You're fired.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx brings his win streak, his trophy and his fists to a job interview. The job? Standing still. Barry's specialty since 2006. \ud83d\udc80 #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "job interview",
+        "tryhard",
+        "barry's shop",
+        "shorts"
+      ],
+      "qa": [
+        "median 3/10 over [3, 3, 7]; score 3/10; FATAL: 20.4s: broken body. Slayer's arm and handheld trophy pass through his own head and face.; 20.4s: xX_SLAYER_Xx's trophy arm clips into his own head. The trophy sits inside his face, hiding it, and the arm visibly intersects the head geometry.; 15.3s: Barry's red book is raised into his hat and clips the hat brim, an awkward intersection right next to the speaking character's face.; 30.5s: a grey plate floats in mid-air beside Barry's shoulder with no visible support, which reads as a stray or glitched prop.; The hook 'Boss fight mode' is never paid off visually. There is no boss-fight staging, effect or confrontation, just a static two-shot for most of the video.; 25.4s\u219230.5s: Slayer says 'Watch' but the attempt at standing still is never shown. The video cuts straight to Barry's 'Two seconds', so the punchline's action happens off-screen.; 35.6s\u201340.1s: the end card uses different, off-model character renders (a different Barry design), which looks inconsistent with the episode.; Low motion overall: frames 5.1s\u201325.4s are nearly identical static wide shots with only small pose changes. | to reach 9: Fix the 20.4s pose so the trophy is held beside or below Slayer's face, with no arm or prop intersecting the head and the face fully visible.; Keep Barry's book clear of his hat at 15.3s.; Remove or ground the floating plate at 30.5s.; Show the gag: a beat of Slayer trying to stand still and failing (fidgeting, emoting, jumping) before Barry's 'Two seconds... You're fired.'; Add 'boss fight' staging to match the hook, such as a boss health-bar overlay, a dramatic zoom, or a VS splash at the start.; Vary the shots during the dialogue (close-ups, reaction shots) instead of one locked wide shot.; Use on-model cast renders on the end card. || score 3/10; FATAL: 20.4s: Slayer's arm and trophy clip through his head and cover his face (broken body / face obscured).; 20.4s: xX_SLAYER_Xx's arm and trophy pass through his own head/face. The face is mostly hidden and the pose reads as limb-through-head clipping.; 15.3s: Barry's raised red book overlaps his hat brim and the edge of his head, which looks like slight clipping.; 25.4s\u219230.5s: Slayer says 'WATCH' but his attempt at standing still is never shown. The skit cuts straight to Barry's 'Two seconds... you're fired.', so the punchline's action is off-screen.; 35.6s/40.1s: In the outro, Barry is a different model and render style (green overalls, different proportions), which is inconsistent with the episode's character.; 35.6s/40.1s: The outro characters' lower bodies sit in the bottom UI zone (acceptable), and the top half of the card is mostly empty curtain at 35.6s. | to reach 9: Re-animate the 20.4s pose so the trophy is held beside or in front of the chest, keeping the arm out of the head and the face fully visible.; At 15.3s, keep the book clear of Barry's head and hat.; Add a short beat after 'WATCH' showing Slayer trying to stand still and failing (fidgeting, emoting) before Barry's 'You're fired' line.; Use the same Barry model in the outro as in the episode. || score 7/10; 20.4s: xX_SLAYER_Xx's arm and trophy are raised directly across his face, hiding it almost completely. It reads like the trophy clipping into his head, and his reaction to 'you're hired' is lost.; 15.3s: Barry holds the red folder up against the side of his head and hat, crowding his face during his own line.; Most of the video (1.0s-25.4s) is the same static two-shot with identical framing and only small pose changes. There is no camera variety until the 30.5s close-up, so the 'boss fight mode' hook never pays off visually.; 25.4s to 30.5s: Slayer says 'Watch,' but none of the sampled frames show him attempting and failing to stand still. The punchline 'Two seconds' relies on an action that may not be visibly shown.; 10.2s: the line 'AGAINST NOBODY, I HEARD.' lacks context and reads as confusing to a viewer. | to reach 9: Re-pose Slayer at 20.4s so the trophy is held at chest height or to the side, keeping his face fully visible with no overlap with his head.; Keep Barry's folder below shoulder level at 15.3s so it doesn't crowd his face.; Add a visible beat between 25.4s and 30.5s showing Slayer trying to stand still and failing (fidgeting, sneezing, falling), ideally with a cut or zoom.; Vary the camera through the middle section: alternate close-ups on the speaker, push-ins on punchlines, or a 'boss fight' style framing or effect to pay off the hook."
+      ],
+      "at": "2026-12-27T01:37:45Z"
+    },
+    {
+      "title": "Trader sells LAVA insurance at the obby \ud83d\udc80 Roblox Obby",
+      "hook": "Lava insurance. Totally legit.",
+      "scene": "obby",
+      "start_cast": [
+        "mia",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Lava insurance! Ten Robux. Covers everything.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "slayer",
+          "text": "Take it. I never fall anyway. Watch\u2014",
+          "expr": "smug",
+          "action": "fall",
+          "hold": "coin"
+        },
+        {
+          "who": "slayer",
+          "text": "I fell! Pay up! I'm insured!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "That was orange lava. You're covered for red.",
+          "expr": "smug",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Red stage. Let's go\u2014",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Policy says you must not fall in it.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "That's the ONLY way to touch lava!",
+          "expr": "angry",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "My first pet fell in lava. Nobody paid. So now you pay.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Anyway, where was I\u2014 AAAH!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Claim denied. That lava's purple.",
+          "expr": "smug",
+          "action": "dance",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez sells lava insurance to the sweatiest player at the obby. Read the fine print. Then read it again. \ud83d\udd25\ud83d\udc80 #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "lava",
+        "roblox scam",
+        "tryhard",
+        "trader",
+        "shorts"
+      ],
+      "qa": [
+        "3D renderer failed (2D fallback is not posted)",
+        "median 2/10 over [2, 2, 2]; score 2/10; FATAL: 10.1s: the action is not shown. The line says he fell in the lava, but he is standing unharmed on stage.; 10.1s / 15.1s: broken body. Slayer's arm passes into Mia's torso.; 30.2s: the speech bubble points at nobody, with no character on screen.; 10.1s: Slayer says 'I FELL! PAY UP!' but he is still standing on the stage. No fall into lava is ever shown.; 10.1s and 15.1s: Slayer's outstretched arm runs into Mia's torso and shoulder, so the two bodies intersect.; 1.0s\u201315.1s: Mia's raised arm is cut off by the right frame edge, which looks cropped rather than staged.; 1.0s\u201315.1s: the green platform sits right against Slayer's name tag and behind his head, and the yellow platform pokes out between the characters' torsos, making the layering look messy.; 20.1s and 25.2s: Mia's name tag and head overlap the green platform behind her.; 30.2s: the speech bubble 'CLAIM DENIED. THAT LAVA'S PURPLE.' points at empty sky. No character is on screen, and the lava shown is orange, not purple.; 15.1s: Slayer says 'RED STAGE. LET'S GO\u2014' but nobody moves to the red stage. The red and blue stages and the lava are never used throughout.; 20.1s\u201325.2s: Mia stands alone in the centre facing the camera with little happening.; 35.2s\u201339.7s: the outro switches to a different art style (rendered stage with a different cast), which feels disconnected. | to reach 9: Animate Slayer actually jumping and falling into the lava (with a splash or burn effect) before 'I FELL! PAY UP!'.; Keep a speaking character on screen at 30.2s and aim the bubble at Mia. Also either tint the lava purple or change the line.; Fix arm posing so Slayer's arm stops at Mia's shoulder instead of passing into her body.; Pull Mia's raised arm inside the frame.; Move the floating platforms away from name tags and heads, or put them clearly in the background.; Show the 'red stage' action: have characters walk to and stand on the red and blue platforms.; Vary staging and camera (close-ups, movement) during Mia's solo lines. || score 2/10; FATAL: 10.1s: action not shown. Slayer claims he fell into lava, but no fall is depicted and he is standing safely on the stage.; 10.1s/15.1s: arms of two characters pass through each other.; 30.2s: a speech bubble points at nobody, with no characters in frame.; 10.1s: Slayer says 'I FELL! PAY UP!' but he is still standing on the stage. No fall into lava is ever shown.; 10.1s and 15.1s: Slayer's outstretched arm runs into Mia's arm and hand area, so the two bodies visibly intersect.; 1.0s\u201315.1s: Mia's arm extends off the right edge of the frame and is cropped.; 20.1s and 25.2s: the green platform sticks out from behind Mia's hat, which looks like a layering glitch.; 30.2s: the 'CLAIM DENIED. THAT LAVA'S PURPLE.' bubble points at an empty sky. Both characters have vanished and only the floating platforms remain.; 30.2s: the punchline says the lava is purple, but the lava on screen is orange, so the visual contradicts the joke.; 5.0s\u201315.1s: the characters barely change pose or position across the skit. Very little action happens.; 35.2s\u201339.7s: the outro switches abruptly to a different, photoreal-ish art style. | to reach 9: Animate Slayer actually falling into the lava (jump, fall, splash) before the 'I FELL! PAY UP!' line.; Keep Mia on screen at 30.2s with the bubble tail pointing at her, or show a clear on-screen narrator source.; Make the lava purple (or change the line) so the punchline matches the visual.; Fix the arm intersection between Slayer and Mia at 10.1s\u201315.1s.; Keep Mia's arm inside the frame and fix the green platform overlapping her hat.; Add more staging variety: movement, the stage choice, reactions. || score 2/10; FATAL: 10.1s: action not shown. The line says he fell, but he is standing on the stage.; 10.1s / 15.1s: Slayer's arm passes into Mia's body (characters intersecting).; 30.2s: speech bubble points at nobody in an empty frame. The fall and purple lava are not shown.; 10.1s: Slayer says 'I FELL! PAY UP!' but he is shown standing on the stage next to Mia. No fall into lava happens or is shown.; 10.1s and 15.1s: Slayer's outstretched right arm passes into Mia's arm and body area; the two characters intersect.; 1.0s and 5.0s: Mia's reaching arm touches or overlaps Slayer's hand and torso area.; 20.1s\u201325.2s: Slayer has vanished with no explanation. Mia jumps to centre frame and a whole character disappears without a cut or action.; 1.0s\u201325.2s: the green floating platform sits directly behind the name tags and heads, creating clutter that reads as a layering glitch.; 30.2s: the frame is completely empty of characters. The 'CLAIM DENIED. THAT LAVA'S PURPLE.' bubble points at nobody.; 30.2s: the punchline 'lava's purple' refers to something never shown. The lava is orange and no purple lava or fall appears.; 1.0s\u201330.2s: Mia's right arm runs off the right edge of the frame, which looks sloppy.; 35.2s\u201339.7s: the giveaway end card's style abruptly switches from flat 2D to a 3D render, which feels pasted on. | to reach 9: Animate Slayer actually jumping toward the red stage and falling into the lava (splash or sizzle) before the 'I FELL' line.; Show a purple lava patch so the 'claim denied' punchline lands visually.; Keep Slayer on screen, in or near the lava, during Mia's lines at 20\u201330s so no bubble points at an empty frame.; Fix arm poses so the two characters never intersect: keep a gap between them or rotate the arms away from each other.; Move the green and yellow platforms so they don't sit behind the name tags and heads.; Keep Mia's raised arm inside the frame."
+      ],
+      "at": "2026-12-27T01:39:35Z"
+    },
+    {
+      "title": "Noob sends Barry 400 friend requests \ud83d\udc80 Roblox",
+      "hook": "400 friend requests. To an NPC.",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro, accept my friend request! That's request four hundred!",
+          "expr": "happy",
+          "action": "show",
+          "hold": "phone"
+        },
+        {
+          "who": "barry",
+          "text": "Hello, traveller. Welcome to Barry's Shop.",
+          "expr": "neutral",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "He said hello! Request four hundred and one!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's my default line, Kevin. I say it to pigeons.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "I brought a gift! It's also a friend request.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "gift"
+        },
+        {
+          "who": "barry",
+          "text": "You gift-wrapped a friend request.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": "gift"
+        },
+        {
+          "who": "kevin",
+          "text": "In 2013, you were the first one who said hello.",
+          "expr": "sad",
+          "action": "think",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "...Fine. Accepted.",
+          "expr": "happy",
+          "action": "look_phone",
+          "hold": "phone"
+        },
+        {
+          "who": "kevin",
+          "text": "Best friends! Bro, so can I get a discount?",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Request declined.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "kevin2013 has been sending Barry friend requests since 2013. Barry is an NPC. Barry has seen things. Barry has never seen THIS. \ud83d\udc80 #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox noob",
+        "friend request",
+        "roblox npc",
+        "barry's shop",
+        "funny roblox",
+        "shorts"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 6]; score 7/10; 17.4s: the blue gift box Barry holds is jammed against his hat and the side of his head and nearly touches his name tag. It reads as clipping into his head, and his face is half hidden and oddly tilted.; 17.4s: Kevin's arm crosses awkwardly over his chest with his head tilted sideways. The pose looks stiff and unnatural.; 21.7s: Kevin's fists are bunched directly in front of his torso. The celebration pose reads as arms sinking into the body rather than a clear cheer.; 26.1s: 'REQUEST DECLINED.' straight after '...FINE. ACCEPTED.' at 21.7s, with Kevin absent from the shot. The punchline is confusing and has no visible setup or reaction.; 13.0s\u201317.4s: the gift box appears in Kevin's hand and then jumps to Barry's with no shown handoff.; 30.4s\u201334.2s: the end card switches to a different, more realistic render style and is a long static text slide (about 8s). It feels like a generic ad tacked on. The right character's face also edges toward the right UI zone. | to reach 9: Re-pose Barry at 17.4s so the gift box is held clearly away from his head and hat, with his face fully visible.; Fix Kevin's arm poses at 17.4s and 21.7s so the limbs sit clearly outside the torso, for example with fists raised above the shoulders in a cheer.; Show the gift handoff between 13.0s and 17.4s.; Make the 'declined' twist land at 26.1s: either add a Kevin reaction shot or a line or visual (such as the phone screen) explaining why Barry declines.; Shorten the end card to about 3s, keep it in the same visual style as the skit, and move the right character inward away from the UI zone. || score 7/10; 17.4s: The gift box Barry holds up is pressed against the side of his hat and head. It looks like it may be clipping into the hat brim, and it crowds the Barry_the_NPC name tag just above.; 17.4s: Kevin's head is sharply tilted and his cap looks deformed. The pose reads a bit stiff and unnatural.; 21.7s: Kevin's raised arms cross in front of his torso at an awkward angle, close to clipping into his body. His head is again tilted heavily.; 21.7s \u2192 26.1s: 'Accepted' jumps to a close-up 'Request declined' with no visual setup showing who declined what. The punchline is hard to follow from the visuals alone.; 30.4s\u201334.2s: The giveaway end card is a static, near-identical shot for about 4+ seconds. The figures are flat stock poses unlike the skit's rendering, and the shift from the shop scene feels abrupt.; 1.0s\u201321.7s: The camera barely changes. It's the same wide two-shot for almost the whole skit, so it feels static. | to reach 9: Re-pose Barry at 17.4s so the gift box is held clearly in front of his chest, away from his hat and the name tag.; Fix Kevin's arm pose at 21.7s so his arms clearly stay outside the torso (for example, a fist-pump to the side). Reduce the extreme head tilts at 17.4s and 21.7s.; Add a beat before 26.1s that visually shows the twist, such as Barry sending a request to Kevin or a phone close-up showing the decline, so the punchline reads.; Vary the framing during the skit with close-ups on the speaker or a phone-screen insert of the '400 requests' counter.; Shorten the end card or animate it (text pop-ins, figures moving) so it doesn't sit static for 4+ seconds. || score 6/10; 17.4s: The line 'In 2013, you were the first one who said hello' is clearly Barry's (Kevin was the one who said hello), but the bubble tail points at kevin2013. The speaker attribution is wrong.; 17.4s: The blue gift box is held up right against Barry's hat and face. It crowds his head and partly obscures it, and the hand and arm holding it read awkwardly.; 17.4s: Barry's face looks distorted (odd red mouth area), and Kevin's head and cap are tilted unnaturally.; 21.7s: Kevin's arms are crossed tightly over his torso in an awkward, near-clipping pose.; 26.1s: 'REQUEST DECLINED.' right after 'FINE. ACCEPTED.' is confusing with no visual setup showing what is being declined.; 30.4s: The end-card characters stand stiffly and the pink-hat character drifts toward the right UI zone. The end card has a static, generic feel. | to reach 9: Point the 17.4s bubble tail at Barry, or re-time it so it is attached to the correct speaker.; Move the gift box at 17.4s away from Barry's head so his face is fully clear, with the hand naturally attached in front of his body.; Fix Barry's facial expression at 17.4s and Kevin's tilted head pose.; Clean up Kevin's crossed-arm pose at 21.7s so it doesn't look like it's clipping.; Add a visual cue at 26.1s (for example, a phone screen showing what is being declined) so the twist reads clearly."
+      ],
+      "at": "2026-12-27T02:16:55Z"
+    },
+    {
+      "title": "NPC gets admin commands for one minute \ud83d\udc80 Roblox",
+      "hook": "NPC gets admin. Uh oh.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "barry",
+          "text": "I've been given admin. For one minute.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "wand"
+        },
+        {
+          "who": "slayer",
+          "text": "Ha! Jumping on the NPC's head. Classic.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": ":freeze xX_SLAYER_Xx.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I can't move! My win streak!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, Barry! Give me free Robux!",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": ":fling kevin2013.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I'm flyyying! Best day ever!",
+          "expr": "happy",
+          "action": "knockback",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Since 2006, people have jumped on my head.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Admin expired. My turn.",
+          "expr": "smug",
+          "action": "sword",
+          "hold": "sword"
+        },
+        {
+          "who": "barry",
+          "text": "Worth it.",
+          "expr": "neutral",
+          "action": "hit",
+          "hold": ""
+        }
+      ],
+      "description": "Barry has stood at spawn since 2006 while players jumped on his head. Today he gets admin. For exactly one minute. \u26a1\ud83d\udc80 #shorts #roblox #admin",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox admin",
+        "admin commands",
+        "roblox npc",
+        "tryhard",
+        "roblox noob",
+        "shorts"
+      ],
+      "qa": [
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 4.2s: action not shown. The line says Slayer is jumping on the NPC's head, but he is beside Barry, not on him.; 16.8s: action not shown. Kevin says he is flying but is standing on the ground.; 4.2s: Slayer's line says he is 'jumping on the NPC's head', but he is mid-hop off to the side of Barry and nowhere near his head. The gag is not shown.; 16.8s: Kevin says 'I'm flyyying!' while standing flat on the ground. No flight is shown.; 12.6s and 16.8s: the episode is about Barry getting admin, but Barry is missing from both frames. The admin power payoff (granting flight) is never shown on screen.; 1.0s and 21.0s: Barry's wand arm is bent awkwardly across his torso, which looks stiff and close to clipping.; 25.1s: Slayer's sword hangs vertically at his side and looks pasted on rather than held. | to reach 9: At 4.2s, animate Slayer actually landing on and standing on Barry's head.; At 16.8s, show Kevin lifted off the ground and flying, for example with trail or sparkle VFX, and include Barry casting the command.; Add a visible effect when Barry uses admin commands (freeze ice block at 8.4s, fly beam), so the commands read on screen.; Fix Barry's wand arm pose so it is held naturally in front of his body without crossing into the torso. || score 3/10; FATAL: 16.8s: action not shown. kevin says 'I'M FLYYYING!' but he is standing on the ground.; 4.2s: action not shown. The line says Slayer is jumping on the NPC's head, but he only hops beside Barry and never touches his head.; 16.8s: kevin2013 says 'I'M FLYYYING!' but he is standing flat on the ground with no lift, flight pose or effect, so the admin power payoff is never shown.; 4.2s: the line 'JUMPING ON THE NPC'S HEAD' plays while xX_SLAYER_Xx does a small hop beside Barry, nowhere near his head.; 12.6s: kevin asks 'BRO, BARRY! GIVE ME FREE ROBUX!' but Barry is not in the shot; it is framed on Slayer and kevin, so the line is aimed at nobody visible.; 8.4s: the command caption spells the name 'XX_SLAYER_XX', which does not match the name tag 'xX_SLAYER_Xx'. The freeze is also not shown (no ice or freeze effect on Slayer).; 25.1s: Barry's admin wand now sits stuck flat against his apron as if glued on, and Slayer suddenly holds a sword with no setup.; 29.3s and 32.9s: the end card uses a glossy, differently rendered cast on a different set, which is a jarring style break. The right-hand character's head pushes toward the right UI zone.; Overall, the admin gags (freeze, flying, Robux) are described in dialogue but never shown on screen, so most shots are characters standing side by side talking. | to reach 9: At 16.8s, show kevin actually airborne above the ground with a fly pose and sparkle or trail effects.; At 4.2s, animate Slayer actually landing on Barry's head, or change the line to match what is shown.; At 8.4s, add a visible freeze effect (ice block or blue tint, a frozen pose) on Slayer, and match the name's casing to the tag.; At 12.6s, keep Barry in frame when kevin addresses him.; Introduce the sword at 25.1s with an on-screen admin spawn effect, and keep the wand in Barry's hand.; Render the end card with the same in-game character models, or blend the transition.; Add more camera moves and visible reactions so the shots are not just static pairs of characters. || score 3/10; FATAL: 4.2s: Action not shown. The line describes jumping on the NPC's head, but the character is jumping beside him, not on him.; 16.8s: Action not shown. Kevin says he is flying but stands on the ground.; 4.2s: The line says 'Jumping on the NPC's head', but xX_SLAYER_Xx is mid-air beside Barry, nowhere near his head. The described action is not shown.; 16.8s: kevin2013 says 'I'M FLYYYING!' while standing flat on the ground. No flying is shown.; 25.1s: Barry's admin wand appears stuck flat against his apron/torso instead of being held in his hand, so it looks like a clipping prop.; 12.6s\u201316.8s: Barry, the episode's main character with admin, is absent while kevin talks to him, so the payoff of the admin gags is never shown.; 29.3s/32.9s: The pink-hat character on the right sits right at the edge of the right-side UI zone.; Overall the frames are mostly static two-shots of characters standing side by side, with little visible consequence of the 'admin' commands (the freeze, the flying and the Robux are never visualised). | to reach 9: At 4.2s, animate SLAYER actually landing on and bouncing off Barry's head.; At 16.8s, show kevin2013 airborne above the plaza with a fly effect.; At 8.4s, after ':FREEZE', show SLAYER visibly frozen (an ice block or tint).; At 25.1s, keep the wand in Barry's hand instead of clipped onto his apron.; Include Barry in the kevin scenes, for example casting the fly command, so the admin powers are visibly the cause.; Move the end-card characters inward so the right figure's face sits clearly inside the safe area."
+      ],
+      "at": "2026-12-27T02:51:00Z"
     }
   ]
 }
