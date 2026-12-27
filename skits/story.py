@@ -292,7 +292,7 @@ def _shot(s, u, bi=0):
         hold = cast[lead].get("hold", "")
         if hold and hold not in ("balloon",):        # an insert on the prop in the hand (watch log session 5: GibbsonTV's
             menu.insert(2, dict(cu(lead, 16 * side), fw=INSERT_FW, fl=INSERT_FL, lift=-0.4, cx=cast[lead]["x"] + INSERT_DX))   # 14M Short lives on inserts)
-        if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake"):
+        if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake", "impact"):
             menu += [dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)]
     if s.get("twist") and si == n - 1:
         return dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)
@@ -454,7 +454,7 @@ def states(beats, total):
                 lerp = lambda a, b: [round(x + (y - x) * k, 3) for x, y in zip(a, b)]
                 extra["cam_pos"] = lerp([cx + 60, 70, 125], [cx + 6, 9, 34])
                 extra["cam_look"] = lerp([0, 6, -30], [cx, 3.2, 0])
-        out.append(dict(scene=s["scene"], **extra, night=bool(s.get("night")), avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
+        out.append(dict(scene=s["scene"], **extra, night=bool(s.get("night")), sky=s.get("sky", ""), avatars=AVATARS, cine=CINE, t=round(t, 3), extras=(EXTRAS if world == "town" else 0), studio_chars=STUDIO_CHARS, hide_sign=True, hide_props=True, frame_w=round(fw, 3), floor_frac=fl,
                         cam_x_st=round(cx + whip + (540 - SAFE_CX) / pxu + 0.03 * math.sin(t * 0.6), 3),
                         cam_yaw=round(shot.get("yaw", 0.0) + 2.5 * math.sin(t * 0.5), 2),
                         cam_lift=shot.get("lift", 0.0), cam_roll=shot.get("roll", 0.0),
@@ -500,9 +500,12 @@ def fx_sound(fx, sr, rng):
         return np.minimum(1, tt / a) * np.exp(-tt * d), tt
     def lp(x, k):
         return np.convolve(x, np.ones(k) / k, mode="same")
-    if fx in ("thunder", "explosion"):
+    if fx in ("thunder", "explosion", "impact"):
         n = int(2.2 * sr); e, tt = env(n, 0.005, 1.6)
         x = lp(rng.standard_normal(n), 60) * e * 6 + np.sin(2 * np.pi * (40 - 10 * tt) * tt) * e * 0.6
+        if fx == "impact":                                   # a rising whoosh into the boom
+            w = int(0.25 * sr); ww = lp(rng.standard_normal(w), 8) * np.linspace(0, 0.5, w)
+            x = np.concatenate([ww, x[: n - w]])
         return x * (0.5 if fx == "thunder" else 0.7)
     if fx == "rain":
         n = int(3.0 * sr); x = lp(rng.standard_normal(n), 3) * 0.05
@@ -714,6 +717,29 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
                 a = rng.uniform(0, 6.283); v = rng.uniform(250, 900); r = rng.uniform(10, 34) * max(0.2, 1 - u)
                 x, y = cx + math.cos(a) * v * u, cy + math.sin(a) * v * u + 300 * u * u
                 d.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(rng.uniform(90, 200)), 40, int(255 * max(0, 1 - u / 1.4))))
+    elif fx == "impact":   # Mochi's 12-27 reference: one flick, a streak of light, a shockwave and a flash
+        k = max(0.0, 1 - u / 0.1)
+        if k > 0:
+            d.rectangle((0, 0, W, H), fill=(255, 250, 235, int(170 * k)))
+        if u < 0.55:                                         # streak across the sky above the heads
+            a = min(1.0, u / 0.12)
+            y0, y1 = rng.uniform(180, 320), rng.uniform(420, 560)
+            x1 = -60 + (W + 120) * a
+            fade = max(0.0, 1 - max(0.0, u - 0.15) / 0.4)
+            gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(gl).line([(-60, y0), (x1, y0 + (y1 - y0) * a)], fill=(255, 210, 140, int(255 * fade)), width=70)
+            L.alpha_composite(gl.filter(ImageFilter.GaussianBlur(22)))
+            for w, al in ((28, 200), (10, 255)):
+                d.line([(-60, y0), (x1, y0 + (y1 - y0) * a)], fill=(255, 250, 230, int(al * fade)), width=w)
+        if 0.08 <= u < 1.3:                                  # ground shockwave ring and dust
+            v = (u - 0.08) / 1.22
+            rx, ry = 120 + 900 * v, 30 + 210 * v
+            al = int(255 * (1 - v) ** 0.7)
+            d.ellipse((cx - rx, 1560 - ry, cx + rx, 1560 + ry), outline=(255, 236, 200, al), width=int(30 * (1 - v)) + 4)
+            for i in range(18):
+                ang = rng.uniform(3.3, 6.1); sp = rng.uniform(300, 700); r = rng.uniform(16, 40) * (1 - v * 0.6)
+                x, y = cx + math.cos(ang) * sp * v * 1.6, 1560 + math.sin(ang) * sp * v * 0.5
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(220, 190, 160, int(170 * (1 - v))))
     elif fx in ("sparkle", "confetti", "glitter", "stars"):
         n = 60 if fx in ("confetti", "glitter") else 12      # sparkles: a few twinkles around the cast, not a sky
         for i in range(n):                                    # full of them ("generic filler", montage run 12-15)
