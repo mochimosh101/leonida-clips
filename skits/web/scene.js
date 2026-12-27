@@ -611,30 +611,65 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-6, 4,
 // Real night in the 3D scene (dry run 12-24: "the caption reads NIGHT but the scene is lit like daytime"; a colour
 // grade on top of a sunny frame still read as day). Outdoors: navy sky with stars, a dim blue moon key, warm fill.
 const DAY_LIGHT = { hemi: [hemi.intensity, hemi.color.getHex(), hemi.groundColor.getHex()], key: [key.intensity, key.color.getHex()], rim: rim.intensity, fill: fill.intensity };
-let NIGHT_SKY = null;
-function applyNight(on, set, outdoors) {
+const DAY_KEY_POS = key.position.clone();
+const SKIES = {};
+// Sky moods. night (12-24 dry run: a NIGHT caption over a sunny frame), plus golden hour and aurora from Mochi's
+// 12-27 reference (TikTok @idlemerchantrng, 818K views: purple-to-orange sunset skies, warm low sun, aurora at night).
+function skyCanvas(mode) {
+  if (SKIES[mode]) return SKIES[mode];
+  SKIES[mode] = canvasTex(512, 1024, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    if (mode === "golden") { gr.addColorStop(0, "#3b2d6e"); gr.addColorStop(0.35, "#a0569a"); gr.addColorStop(0.62, "#f08a6a"); gr.addColorStop(0.8, "#ffd08a"); gr.addColorStop(1, "#ffe8b8"); }
+    else { gr.addColorStop(0, "#0b1030"); gr.addColorStop(1, "#2c3a74"); }
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    if (mode === "golden") {
+      const sun = g.createRadialGradient(w * 0.7, h * 0.74, 8, w * 0.7, h * 0.74, w * 0.45);
+      sun.addColorStop(0, "rgba(255,250,220,1)"); sun.addColorStop(0.12, "rgba(255,230,160,0.9)"); sun.addColorStop(1, "rgba(255,180,120,0)");
+      g.fillStyle = sun; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 14; i++) {                    // long soft clouds lit from below
+        const y = h * (0.12 + (i % 7) * 0.075), x = ((i * 173) % w) - 60, cw = 180 + (i % 4) * 70;
+        const cg = g.createLinearGradient(0, y - 18, 0, y + 18); cg.addColorStop(0, "rgba(120,80,150,0.55)"); cg.addColorStop(1, "rgba(255,170,140,0.7)");
+        g.fillStyle = cg; g.beginPath(); g.ellipse(x + cw / 2, y, cw / 2, 16 + (i % 3) * 5, 0, 0, 7); g.fill();
+      }
+    } else {
+      for (let i = 0; i < 160; i++) { g.fillStyle = "rgba(255,255,255," + (0.4 + (i % 5) * 0.12) + ")"; g.fillRect((i * 97) % w, (i * 53) % (h * 0.7), 2, 2); }
+      if (mode === "aurora") {
+        for (let b = 0; b < 3; b++) for (let x = 0; x < w; x += 2) {
+          const y0 = h * (0.18 + b * 0.08) + Math.sin(x / 60 + b * 2) * 40 + Math.sin(x / 23 + b) * 12;
+          const ag = g.createLinearGradient(0, y0 - 120, 0, y0 + 10);
+          ag.addColorStop(0, "rgba(80,255,170,0)"); ag.addColorStop(0.7, `rgba(90,255,170,${0.18 + 0.1 * Math.sin(x / 40 + b)})`); ag.addColorStop(1, "rgba(140,255,210,0.5)");
+          g.fillStyle = ag; g.fillRect(x, y0 - 120, 2, 130);
+        }
+      } else { g.fillStyle = "#f4f0d8"; g.beginPath(); g.arc(w * 0.75, h * 0.16, 30, 0, 7); g.fill(); }
+    }
+  });
+  return SKIES[mode];
+}
+function applySky(mode, set, outdoors) {
   if (set && set.userData.dayFog === undefined) set.userData.dayFog = scene.fog ? scene.fog.color.getHex() : null;
-  if (set && !on) {
+  const dark = mode === "night" || mode === "aurora";
+  if (set && mode === "day") {
     scene.background = set.userData.bg || new THREE.Color(set.userData.bgColor || 0x000000);
     if (scene.fog && set.userData.dayFog !== null) scene.fog.color.setHex(set.userData.dayFog);
   }
-  if (set) set.traverse((o) => { if (o.name === "win_sky") o.material.color.setHex(on ? 0x1c2650 : 0xffffff); });   // windows go dark too
-  if (!on) {
+  if (set) set.traverse((o) => { if (o.name === "win_sky") o.material.color.setHex(dark ? 0x1c2650 : mode === "golden" ? 0xffb894 : 0xffffff); });   // windows follow the sky
+  key.position.copy(DAY_KEY_POS);
+  if (mode === "day") {
     hemi.intensity = DAY_LIGHT.hemi[0]; hemi.color.setHex(DAY_LIGHT.hemi[1]); hemi.groundColor.setHex(DAY_LIGHT.hemi[2]);
-    key.intensity = DAY_LIGHT.key[0]; key.color.setHex(DAY_LIGHT.key[1]); rim.intensity = DAY_LIGHT.rim; fill.intensity = DAY_LIGHT.fill;
+    key.intensity = DAY_LIGHT.key[0]; key.color.setHex(DAY_LIGHT.key[1]); rim.intensity = DAY_LIGHT.rim; rim.color.setHex(0xbfd8ff); fill.intensity = DAY_LIGHT.fill;
     return;
   }
-  hemi.intensity = 0.6; hemi.color.setHex(0x6a82cc); hemi.groundColor.setHex(0x1a1c30);
-  key.intensity = 1.15; key.color.setHex(0xaec2ff); rim.intensity = 1.6; fill.intensity = 0.5;   // 0.8 key read muddy in dry run 51657194613   // faces stay readable
+  if (mode === "golden") {   // a low warm sun from the side, a hot orange rim behind, lilac sky fill
+    hemi.intensity = 0.95; hemi.color.setHex(0xc9a0d8); hemi.groundColor.setHex(0x5a3a3a);
+    key.intensity = 2.5; key.color.setHex(0xffb47a); key.position.set(15, 7, 7);
+    rim.intensity = 2.6; rim.color.setHex(0xff9a5a); fill.intensity = 0.45;
+  } else {
+    hemi.intensity = 0.6; hemi.color.setHex(mode === "aurora" ? 0x6a92c8 : 0x6a82cc); hemi.groundColor.setHex(0x1a1c30);
+    key.intensity = 1.15; key.color.setHex(0xaec2ff); rim.intensity = 1.6; rim.color.setHex(mode === "aurora" ? 0xa8f0d8 : 0xbfd8ff); fill.intensity = 0.5;   // 0.8 key read muddy (dry run 51657194613)
+  }
   if (!outdoors || !set) return;
-  if (!NIGHT_SKY) NIGHT_SKY = canvasTex(256, 512, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#0b1030"); gr.addColorStop(1, "#2c3a74");
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 90; i++) { g.fillStyle = "rgba(255,255,255," + (0.4 + (i % 5) * 0.12) + ")"; g.fillRect((i * 97) % w, (i * 53) % (h * 0.7), 2, 2); }
-    g.fillStyle = "#f4f0d8"; g.beginPath(); g.arc(w * 0.75, h * 0.16, 18, 0, 7); g.fill();
-  });
-  scene.background = NIGHT_SKY;
-  if (scene.fog) scene.fog.color.setHex(0x26305e);
+  scene.background = skyCanvas(mode);
+  if (scene.fog) scene.fog.color.setHex(mode === "golden" ? 0xd88a86 : 0x26305e);
 }
 
 
@@ -1077,7 +1112,7 @@ window.renderFrame = function (st) {
     if (curSet) { scene.add(curSet); scene.background = curSet.userData.bg || new THREE.Color(curSet.userData.bgColor || 0x000000); scene.fog = curSet.userData.fog; }
     else { scene.background = null; scene.fog = null; }
   }
-  applyNight(!!st.night, curSet, /^(world:|spawn|obby|trade)/.test(setKey));
+  applySky(st.sky && st.sky !== "day" ? st.sky : (st.night ? "night" : "day"), curSet, /^(world:|spawn|obby|trade)/.test(setKey));
   // camera: frame ~ 13 studs wide at 3 characters, closer for fewer (zoom = old 2D scale)
   const baseW = st.frame_w || 14.0 / (st.zoom || 0.8) * 0.8;
   const dist = baseW / frameWidthAt(1);
@@ -1187,7 +1222,7 @@ window.renderFrame = function (st) {
     cine.dof.uniforms.aperture.value = (st.dof_ap ?? 0.00012) * (14 / Math.max(6, fw));
     cine.ao.enabled = st.ao === true;      // opt-in: GTAO leaves a box artifact behind some poses (2026-12-06)
     const tm = renderer.toneMapping, ex = renderer.toneMappingExposure;
-    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = st.night ? 1.08 : 1.3;   // keeps sky blue + saturated; night darker
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = st.night ? 1.08 : st.sky === "golden" ? 1.18 : 1.3;   // keeps sky blue + saturated; night darker
     cine.comp.render();
     renderer.toneMapping = tm; renderer.toneMappingExposure = ex;
   } else {

@@ -169,6 +169,11 @@ FORMAT
   that play out as PEOPLE DOING THINGS (a rule about money, names, jobs, talking, food, school, time). A threat is a
   person (Slayer, a townie as the bully or the boss). Whenever a line names a townsperson (the mayor, Grandma, a
   mailman), that townie is in that beat's chars; the narrator never names someone the shot doesn't show.
+- ONE CALM CATCHPHRASE THAT PAYS OFF BIGGER (Mochi's 12-27 reference, 818K views: a calm hero says "Give it a
+  second..." three times and each payoff is a bigger shot). Give the hero one short, calm catchphrase (expr smug) that
+  comes back 3 times; every time, the very next beat pays it off on screen with fx "impact" (then "explosion", then
+  "thunder" for the biggest), and the people around react with expr shocked. Keep the hero calm and smug while
+  everyone else panics.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
@@ -202,7 +207,7 @@ FORMAT
 
 FX = ["", "flicker", "blackout", "thunder", "rain", "shake", "door_slam", "phone_ring", "alarm", "glitch", "smoke",
       "sparkle", "explosion", "spotlight", "coins", "confetti", "lightning", "speedlines", "hearts", "ice", "fire",
-      "stars"]
+      "stars", "impact"]
 
 
 class Beat(BaseModel):
@@ -415,6 +420,7 @@ def to_beats(ep) -> list[dict]:
     """Turn the writer's beats into skits.story beats with tested camera/cast positions."""
     beats, prev = [], None
     role_of: dict[str, str] = {}                  # townie -> role label
+    look = ep.get("look") or ("golden" if sum(map(ord, ep.get("title", ""))) % 2 else "day")
     for i, b in enumerate(_no_lonely_runs(ep["beats"])):
         su = SETUPS[b["setup"]]
         chars = [c for c in dict.fromkeys(b["chars"]) if c in CAST]
@@ -477,6 +483,10 @@ def to_beats(ep) -> list[dict]:
         if su.get("push"):
             beat["push"] = su["push"]
         prev = b["setup"]
+        # sky mood for the whole episode (Mochi's 12-27 reference: golden-hour and aurora skies): about half the
+        # episodes play at golden hour, and their night beats get an aurora
+        if look == "golden":
+            beat["sky"] = "aurora" if beat["night"] else "golden"
         beats.append(beat)
     beats[-1]["end"] = True
     beats[-1]["push"] = 1.0
