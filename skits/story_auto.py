@@ -174,6 +174,10 @@ FORMAT
   comes back 3 times; every time, the very next beat pays it off on screen with fx "impact" (then "explosion", then
   "thunder" for the biggest), and the people around react with expr shocked. Keep the hero calm and smug while
   everyone else panics.
+- ONE SHOWSTOPPER MOMENT (Mochi's 12-27 Instagram reference: a hero raises a pocket watch and time stops). Once
+  per story, at the biggest turn, the hero (hold "clock", expr smug, a calm line) uses fx "timestop": the sky goes
+  night blue, a giant glowing clock opens above, everyone else (expr shocked) freezes mid-move and bursts into gold
+  sparks. Put 2+ other people in that beat so there is a crowd to freeze. Use it at most once.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
@@ -207,7 +211,7 @@ FORMAT
 
 FX = ["", "flicker", "blackout", "thunder", "rain", "shake", "door_slam", "phone_ring", "alarm", "glitch", "smoke",
       "sparkle", "explosion", "spotlight", "coins", "confetti", "lightning", "speedlines", "hearts", "ice", "fire",
-      "stars", "impact"]
+      "stars", "impact", "timestop"]
 
 
 class Beat(BaseModel):

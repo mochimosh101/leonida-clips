@@ -261,7 +261,8 @@ def _shot(s, u, bi=0):
         fl = min(fl, 0.79)
     wide = dict(fw=fw, fl=fl, cx=cx, yaw=(-8 if bi % 2 else 8) if len(ids) == 2 else 0, lift=0.0, roll=0.0)
     lying = [c for c in ids if cast[c].get("action") in ("fall", "knockback", "sleep")]
-    if lying:   # a body on the floor is about 5 studs long: close-ups cut its head off at the frame edge (12-24 review)
+    if lying or s.get("fx") == "timestop":   # a time stop shows the whole frozen crowd
+        # a body on the floor is about 5 studs long: close-ups cut its head off at the frame edge (12-24 review)
         xs = [cast[c]["x"] for c in ids]
         lo, hi = min(xs) - 1.2, max(xs) + 1.2
         return dict(wide, fw=max(fw, 8.6, (hi - lo) * 1.35), fl=min(fl, 0.84), cx=(lo + hi) / 2, yaw=0)
@@ -292,7 +293,7 @@ def _shot(s, u, bi=0):
         hold = cast[lead].get("hold", "")
         if hold and hold not in ("balloon",):        # an insert on the prop in the hand (watch log session 5: GibbsonTV's
             menu.insert(2, dict(cu(lead, 16 * side), fw=INSERT_FW, fl=INSERT_FL, lift=-0.4, cx=cast[lead]["x"] + INSERT_DX))   # 14M Short lives on inserts)
-        if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake", "impact"):
+        if s.get("twist") or s.get("fx") in ("thunder", "explosion", "glitch", "alarm", "shake", "impact", "timestop"):
             menu += [dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)]
     if s.get("twist") and si == n - 1:
         return dict(cu(lead, 8 * side), fw=5.2, roll=6.0 * side, lift=-0.9)
@@ -372,10 +373,13 @@ def states(beats, total):
                     at += 0.3             # start the entrance part way in, never a whole empty frame
             if action and at < 0:
                 action = ""
+            tt = t
+            if s.get("fx") == "timestop" and cid != _stopper(s) and u > 0.45:   # Mochi's 12-27 reel: the crowd
+                tt, at = s["t"][0] + 0.45, at - (u - 0.45)                       # freezes mid-move, only the hero moves
             expr = c["expr"] if u >= c.get("from_t", 0.0) else c.get("expr0", c["expr"])
             if action in ("fall", "knockback", "hit", "ouch") and at >= 0.5:
                 expr = "dazed"      # after the hit: a baffled face, not a hurt one (12-24 viewer research)
-            p = anim.pose(t, hash(cid) % 7, False, 0.0, 0, action, at, expr)
+            p = anim.pose(tt, hash(cid) % 7, False, 0.0, 0, action, at, expr)
             # jointed acting (Mochi 2026-12-09: "needs better rigging and animation"): gestures on each spoken word,
             # listeners turn to the speaker, emotion poses, props held at the chest, real walks and jumps
             me_talk, widx, wage = False, None, 99.0
@@ -393,7 +397,7 @@ def states(beats, total):
             hold = c.get("hold", "")
             if at >= 0 and action and action not in HOLD_OK and not (hold == "sword" and action in SWORD_MOVES):
                 hold = ""        # a reach, punch or hands-to-face move put the prop through the face (stage check 12-24)
-            jp = anim.joints(t, hash(cid) % 7, word_idx=widx, word_age=wage, talking=me_talk, expr=expr,
+            jp = anim.joints(tt, hash(cid) % 7, word_idx=widx, word_age=wage, talking=me_talk, expr=expr,
                              action=action, action_t=at, hold=hold, listen_side=side, expr_t=et)
             key = (cid, s["t"][0])
             prev = sm.get(key)
@@ -409,7 +413,7 @@ def states(beats, total):
                 tx = anim.travel_dx(action, at) * tdir
                 lim = fw * 0.36                    # but stop inside the frame
                 tx = max(cx - lim - c["x"], min(cx + lim - c["x"], tx)) if abs(c["x"] - cx) < lim else 0.0
-            cl = anim.clip_for(t, sum(map(ord, cid)) % 7, action=action, action_t=at, talking=s.get("voice") == cid,
+            cl = anim.clip_for(tt, sum(map(ord, cid)) % 7, action=action, action_t=at, talking=s.get("voice") == cid,
                                expr=expr, expr_t=et, hold=hold) if AVATARS == "v2" else None
             if cl:
                 if action in ("fall", "spin", "dance", "jump"):
@@ -493,6 +497,14 @@ def music(total, sr=44100):
     return mix / (np.abs(mix).max() + 1e-9) * 0.16
 
 
+def _stopper(s):
+    """Who stops time in a timestop beat: the speaker if on screen, else whoever holds the clock, else the first."""
+    cast = s.get("cast", {})
+    if s.get("voice") in cast:
+        return s["voice"]
+    return next((k for k, c in cast.items() if c.get("hold") == "clock"), next(iter(cast), ""))
+
+
 def fx_sound(fx, sr, rng):
     """Short synthesized sound for a story fx (no downloaded samples)."""
     def env(n, a=0.01, d=4.0):
@@ -507,6 +519,14 @@ def fx_sound(fx, sr, rng):
             w = int(0.25 * sr); ww = lp(rng.standard_normal(w), 8) * np.linspace(0, 0.5, w)
             x = np.concatenate([ww, x[: n - w]])
         return x * (0.5 if fx == "thunder" else 0.7)
+    if fx == "timestop":                                     # a deep bell, then a clock ticking slower and slower
+        n = int(3.0 * sr); tt = np.arange(n) / sr
+        bell = sum(np.sin(2 * np.pi * f * tt) * a for f, a in ((98, 0.5), (196, 0.3), (293, 0.2), (523, 0.12))) * np.exp(-tt * 1.4)
+        tick = np.zeros(n)
+        for k, at in enumerate((0.5, 1.0, 1.6, 2.4)):
+            i = int(at * sr); m = int(0.04 * sr)
+            tick[i:i + m] += lp(rng.standard_normal(m), 2)[: len(tick[i:i + m])] * np.exp(-np.arange(m)[: len(tick[i:i + m])] / (0.006 * sr)) * 0.5
+        return (bell * 0.5 + tick) * np.minimum(1, tt / 0.01)
     if fx == "rain":
         n = int(3.0 * sr); x = lp(rng.standard_normal(n), 3) * 0.05
         return x * np.minimum(1, np.arange(n) / (0.4 * sr)) * np.minimum(1, (n - np.arange(n)) / (0.6 * sr))
@@ -695,7 +715,7 @@ CAP_Y = 1290   # Mochi's reference (@onyxhim): one bold word at a time over the 
 
 
 # ---------- on-screen effects (watch log 2026-12-15: the hits SHOW the rule: +$1 coins, glitter, lightning) ----------
-def _fx_layer(fx, u, seed, W=1080, H=1920):
+def _fx_layer(fx, u, seed, W=1080, H=1920, anchors=None, hero="", cap_y=None):
     """RGBA layer for a beat's fx at u seconds into the beat (None when nothing to draw). Drawn by code, no assets."""
     from PIL import Image, ImageDraw, ImageFilter
     rng = np.random.default_rng(seed)
@@ -740,6 +760,64 @@ def _fx_layer(fx, u, seed, W=1080, H=1920):
                 ang = rng.uniform(3.3, 6.1); sp = rng.uniform(300, 700); r = rng.uniform(16, 40) * (1 - v * 0.6)
                 x, y = cx + math.cos(ang) * sp * v * 1.6, 1560 + math.sin(ang) * sp * v * 0.5
                 d.ellipse((x - r, y - r, x + r, y + r), fill=(220, 190, 160, int(170 * (1 - v))))
+    elif fx == "timestop":   # Mochi's 12-27 Instagram reel: night-blue hit, a huge glowing clock, frozen crowd, arcs, gold sparks
+        from skits import draw as _d
+        k = min(1.0, u / 0.25)
+        if u < 0.12:
+            d.rectangle((0, 0, W, H), fill=(200, 225, 255, int(190 * (1 - u / 0.12))))
+        d.rectangle((0, 0, W, H), fill=(12, 26, 80, int(130 * k)))           # day turns night blue
+        an = {c: v for c, v in (anchors or {}).items() if not c.startswith("_")}
+        bot = min([v["top"] - 50 for v in an.values()] or [700])
+        gaps = [(40, bot)]                                                    # above every head, never over a face,
+        if cap_y and cap_y < bot + 200:                                       # and clear of the speaker's name and caption
+            gaps = [(40, cap_y - 140), (cap_y + 70, bot)]
+        lo, hi = max(gaps, key=lambda g: g[1] - g[0])
+        R0 = max(130.0, min(330.0, (hi - lo) / 2))
+        gx, gy, R = 540, max(lo + R0, hi - R0), R0 * (0.6 + 0.4 * k)
+        hx = (an.get(hero) or {}).get("x")
+        frozen = sorted([v for c, v in an.items() if c != hero], key=lambda v: v["x"]) or [dict(x=300, top=1000, feet=1500)]
+        gl = Image.new("RGBA", (W // 4, H // 4), (0, 0, 0, 0))                # glow at quarter size
+        g = ImageDraw.Draw(gl)
+        g.ellipse(((gx - R - 40) / 4, (gy - R - 40) / 4, (gx + R + 40) / 4, (gy + R + 40) / 4), outline=(90, 160, 255, int(200 * k)), width=14)
+        L.alpha_composite(gl.filter(ImageFilter.GaussianBlur(8)).resize((W, H)))
+        for rr, col, w in ((R, (70, 130, 255), 26), (R - 34, (230, 200, 120), 6), (R * 0.42, (230, 200, 120), 5)):
+            d.ellipse((gx - rr, gy - rr, gx + rr, gy + rr), outline=col + (int(235 * k),), width=w)
+        spin = u * 0.5                                                       # the ring of numerals turns
+        f = _d.font(int(R * 0.13) + 8)
+        for i, num in enumerate(["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"]):
+            a = spin + i * math.pi / 6 - math.pi / 2
+            x, y = gx + math.cos(a) * (R - R * 0.2), gy + math.sin(a) * (R - R * 0.2)
+            d.text((x, y), num, fill=(235, 245, 255, int(255 * k)), anchor="mm", font=f, stroke_width=4, stroke_fill=(40, 90, 220, int(200 * k)))
+        for j in range(3):                                                    # gears turning inside
+            r0 = R * (0.22 + 0.08 * j); ox, oy = gx + (j - 1) * R * 0.28, gy + (j % 2) * R * 0.18 - R * 0.05
+            for tth in range(12):
+                a = (-1) ** j * u * (1.2 - 0.3 * j) + tth * math.pi / 6
+                d.line([(ox + math.cos(a) * r0 * 0.8, oy + math.sin(a) * r0 * 0.8), (ox + math.cos(a) * r0 * 1.12, oy + math.sin(a) * r0 * 1.12)],
+                       fill=(225, 190, 110, int(220 * k)), width=10)
+            d.ellipse((ox - r0 * 0.8, oy - r0 * 0.8, ox + r0 * 0.8, oy + r0 * 0.8), outline=(225, 190, 110, int(220 * k)), width=6)
+        for ln, a in ((R * 0.55, -math.pi / 2 + 0.2), (R * 0.75, -math.pi / 2 + 2.1)):   # stopped hands
+            d.line([(gx, gy), (gx + math.cos(a) * ln, gy + math.sin(a) * ln)], fill=(245, 225, 160, int(255 * k)), width=12)
+        if u > 0.7:                                                           # blue arcs crackle between the frozen people
+            for i, v in enumerate(frozen):
+                w = frozen[i + 1] if i + 1 < len(frozen) else v
+                if hx is not None and min(v["x"], w["x"]) < hx < max(v["x"], w["x"]):
+                    w = v                                                     # never across the hero's face
+                if (int(u * 12) + i) % 3 == 0:
+                    continue
+                y = v["top"] + (v["feet"] - v["top"]) * 0.45
+                x2, y2 = (w["x"], w["top"] + (w["feet"] - w["top"]) * 0.45) if w is not v else (v["x"] + (-150 if hx is not None and hx > v["x"] else 150), y - 160)
+                pts = [(v["x"], y)]
+                for st in range(1, 7):
+                    pts.append((v["x"] + (x2 - v["x"]) * st / 6 + rng.uniform(-30, 30), y + (y2 - y) * st / 6 + rng.uniform(-50, 50) * math.sin(u * 37 + st)))
+                d.line(pts, fill=(120, 190, 255, 220), width=12); d.line(pts, fill=(240, 250, 255, 255), width=4)
+        if u > 1.6:                                                           # then they burst into gold sparks
+            vv = u - 1.6
+            for i in range(48):
+                b = frozen[i % len(frozen)]
+                a = rng.uniform(0, 6.283); sp = rng.uniform(200, 650); r = rng.uniform(6, 16) * max(0.2, 1 - vv / 1.4)
+                x0, y0 = b["x"] + rng.uniform(-60, 60), b["top"] + (b["feet"] - b["top"]) * rng.uniform(0.1, 0.8)
+                x, y = x0 + math.cos(a) * sp * vv, y0 + math.sin(a) * sp * vv - 200 * vv
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(rng.uniform(180, 230)), 80, int(255 * max(0, 1 - vv / 1.4))))
     elif fx in ("sparkle", "confetti", "glitter", "stars"):
         n = 60 if fx in ("confetti", "glitter") else 12      # sparkles: a few twinkles around the cast, not a sky
         for i in range(n):                                    # full of them ("generic filler", montage run 12-15)
@@ -902,7 +980,9 @@ def overlay(frame, t, beats, draw):
                     (draw.SAFE_CX + 30, 1350), (draw.SAFE_CX - 20, 1356)], fill=(255, 236, 150, int(255 * k)),
                    outline=(255, 190, 60, int(255 * k)))
     if s.get("fx"):
-        fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7)
+        fi_ = int(round(t * FPS))
+        fl = _fx_layer(s["fx"], u, beats.index(s) * 101 + 7, anchors=ANCHORS[fi_] if 0 <= fi_ < len(ANCHORS) else None,
+                       hero=_stopper(s), cap_y=CAP_Y if CAP_STYLE == "soe" else _cap_y(t, s, beats))
         if fl is not None:
             frame.alpha_composite(fl)
     if not (CAP_STYLE == "soe" and t < 2.8 and STORY.get("title")):   # the sign would sit on the hook title
