@@ -1,0 +1,47 @@
+name: Blender look test
+
+# Renders a look-test shot in Blender on GitHub's CPUs, sliced across machines. Never posts anything.
+on:
+  push:
+    branches: ["blender-look/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1
+      - name: Render slice
+        env: { K: "${{ matrix.k }}", M: "14", SPP: "18", OUT: frames }
+        run: |
+          set -o pipefail
+          python skits/blender/lab/time_stop.py | grep FRAME
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.k }}", path: frames, retention-days: 3 }
+
+  collect:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: frames, merge-multiple: true }
+      - name: Save the frames to a preview branch
+        run: |
+          mkdir out && cd out && git init -q && cp -r ../frames .
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Blender look test frames"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/blender-look-${{ github.run_number }}"
