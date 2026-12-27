@@ -138,6 +138,10 @@ MOVEMENT. This is what people watch again. Every clip is a burst, not a drift.
   face), pull_back (the reveal of something huge), follow (someone flying, falling or sliding), orbit (a hero or rival stands
   still). At least four shots move the camera, and never the same way twice in a row. Do not describe the camera inside `clip`.
 - One running gag of movement comes back three times, bigger each time.
+- The rule has a POWER LOOK of its own, the same every time it strikes: one glow colour that fits it (say ice blue, gold or acid green),
+  light that shines on the people and the ground around it, sparks or glowing cracks that race outwards. For that second the sky
+  goes dark as if the sun was switched off, then the normal light is back. Small and quick at first, sky-wide at the climax.
+- Freeze people in the middle of something: mid-run, mid-jump, an arm up. A pose with a story beats someone standing straight.
 CLIPS. `clip` is one big physical change that reads with no sound: someone shrinks, grows, topples, is swallowed by a hat, a
 crowd recoils. Say exactly what moves, how, and what stays still and the same size. For a change of size say "smoothly, all of
 him evenly in proportion, feet flat on the ground in the same spot,
