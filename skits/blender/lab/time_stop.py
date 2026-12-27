@@ -38,7 +38,7 @@ def mat(name,c,rough=.5,metal=0,emit=0,bump=None,coat=0,sheen=0,noise=0):
             nt.links.new(tc.outputs['Object'],n.inputs['Vector']); nt.links.new(n.outputs['Fac'],bp.inputs['Height'])
         nt.links.new(bp.outputs['Normal'],b.inputs['Normal'])
     return m
-skin=mat('skin',(.86,.56,.36),.42,coat=.15); lidm=mat('lid',(.62,.36,.22),.5); shirt=mat('shirt',(.85,.82,.76),.85,bump=('knit',9,.5),sheen=.3)
+skin=mat('skin',(.86,.56,.36),.42,coat=.15); lidm=mat('lid',(.7,.42,.26),.45); shirt=mat('shirt',(.85,.82,.76),.85,bump=('knit',9,.5),sheen=.3)
 green=mat('green',(.03,.27,.07),.8,bump=('noise',45,.5),sheen=.4); felt=mat('felt',(.03,.33,.08),.9,bump=('noise',60,.6),sheen=.6)
 navy=mat('navy',(.03,.05,.16),.8,bump=('noise',50,.4)); leather=mat('leather',(.07,.03,.015),.35,bump=('noise',25,.3))
 gold=mat('gold',(1,.62,.18),.22,1); silver=mat('silver',(.75,.8,.9),.2,1); brass=mat('brass',(.85,.5,.16),.3,1)
@@ -151,7 +151,7 @@ FY=-.70
 eyes=[]
 for s in(-1,1):
     e=empty('eye',(s*.34,FY-.005,.86),H); ball(.17,black,(0,0,0),e,(.72,.28,1.12)); ball(.055,white,(.045,-.05,.085),e,(1,.5,1)); ball(.028,white,(-.04,-.052,-.08),e,(1,.5,1)); 
-    lid=box((.27,.11,.13),lidm,(0,-.0,.15),e,.025,3); br=box((.38,.12,.085),hair,(s*.34,FY-.04,1.17),H,.035,3)
+    lid=box((.31,.12,.2),lidm,(0,-.0,.15),e,.04,3); br=box((.38,.12,.085),hair,(s*.34,FY-.04,1.17),H,.035,3)
     eyes.append((s,e,lid,br))
 ball(.1,skin,(0,FY-.05,.68),H,(1.05,.8,.8))
 mus=empty('mus',(0,FY-.07,.50),H)
@@ -193,7 +193,7 @@ def clockface(p,scale,roman=True,mini=False):
 wa=empty('watch',(0,-.35,-.78),B['hdR']); 
 wr,wp=clockface(wa,.42,mini=True); lathe([(1e-4,-.02),(.99,-.02)],blueE,p=wr,seg=48)
 lathe([(.05,1.14),(.1,1.17),(.1,1.27),(.05,1.3)],silver,p=wr,seg=20,rot=(D(-90),0,0))
-# faces hand orientation set later
+wp['hands'][0].rotation_euler=(0,0,D(-150)); wp['hands'][1].rotation_euler=(0,0,D(4))
 # ---- noobs
 noobs=[]
 spots=[(-4.4,-7.6),(.3,-9.2),(4.3,-7.6),(-2.4,-11),(3.0,-10.8),(-5.2,-10.6),(.4,-12.6),(5.8,-11),(-3.4,-13.4),(3.6,-14.2),(-6.8,-14),(-.9,-16),(6.6,-15)]
@@ -390,7 +390,7 @@ for f in range(1,N+1):
     pose(B,f,dict(shR=track(SH,f,fn),elR=track(EL,f,fn),shL=track(SL,f,fn),elL=(-14,0,0),torso=tuple(a+b for a,b in zip(track(TO,f,fn),(br*.8,0,0))),head=track(HD,f,fn),
       hdR=(-20,0,0),hpL=(0,-3,0),hpR=(0,3,0)))
     for (s,e,lid,b),brk in zip(eyes,(BRL,BRR)):
-        z=track(LID,f); key(lid,'location',(0,-.0,.15+z*.9),f)
+        z=track(LID,f); key(lid,'location',(0,-.0,.125+z*.9),f)
         q=track(brk,f,fn); key(b,'location',(s*.34,FY-.04,1.15+q),f); key(b,'rotation_euler',(0,D(s*(-7 if q<.05 else 9)),0),f)
     key(mo,'scale',(1,1,track(MO,f)),f)
     key(mus,'rotation_euler',(0,D(3*track(MO,f)-2),0),f)
@@ -414,13 +414,13 @@ def shake(f,a0,amp):
     k=amp*math.exp(-g/5); return Vector((k*math.sin(g*2.9),0,k*math.cos(g*3.7)))
 def lerp(a,b,u): return Vector(a).lerp(Vector(b),u)
 for f in range(1,A_END+2):
-    u=f/A_END; L_=lerp((-1.6,-9.6,4.3),(-1.0,-8.2,4.4),ease(u)); T_=lerp((.75,0,4.55),(.8,0,4.7),u); shoot(ca,f,L_,T_,52,(L_-Vector((0,-.6,4.8))).length,.7,roll=-2+3*u)
+    u=f/A_END; L_=lerp((-1.6,-9.6,4.3),(-1.0,-8.2,4.4),ease(u)); T_=lerp((.45,0,4.55),(.5,0,4.7),u); shoot(ca,f,L_,T_,52,(L_-Vector((0,-.6,4.8))).length,.7,roll=-2+3*u)
 for f in range(A_END,B_END+2):
     u=(f-A_END)/(B_END-A_END); th=track([(A_END,.62),(FZ,.42),(FZ+18,-.12),(B_END,-.52)],f); r=track([(A_END,9.6),(FZ,8.8),(FZ+14,10.6),(B_END,10.2)],f)
     L_=Vector((r*math.sin(th),r*math.cos(th)-1.0,track([(A_END,1.7),(FZ,1.6),(B_END,1.1)],f)))+shake(f,FZ,.28)
     T_=Vector((0,-8,track([(A_END,3.6),(FZ,3.9),(FZ+16,9.4),(B_END,9.8)],f))); shoot(cb_,f,L_,T_,track([(A_END,27.),(FZ,27.),(FZ+16,21.),(B_END,21.)],f),(L_-Vector((0,-7,3))).length,2.0,roll=track([(A_END,3.),(FZ,3.),(FZ+3,-4.),(B_END,0.)],f))
 for f in range(B_END,N+1):
-    u=(f-B_END)/(N-B_END); L_=lerp((-2.4,-9.4,3.2),(-1.4,-7.9,3.9),ease(u)); T_=lerp((.6,0,4.5),(.6,0,4.75),u); shoot(cc,f,L_,T_,50,(L_-Vector((0,-.6,4.7))).length,.8,roll=2-3*u)
+    u=(f-B_END)/(N-B_END); L_=lerp((-2.4,-9.4,3.2),(-1.4,-7.9,3.9),ease(u)); T_=lerp((.35,0,4.5),(.4,0,4.7),u); shoot(cc,f,L_,T_,50,(L_-Vector((0,-.6,4.7))).length,.8,roll=2-3*u)
 for f,c in((1,ca),(A_END+1,cb_),(B_END+1,cc)): mk=S.timeline_markers.new(c.name,frame=f); mk.camera=c
 S.camera=ca
 # shot C: bring one frozen noob beside him so frame has depth is already given by spots; hide nothing
