@@ -1,0 +1,229 @@
+{
+  "channels": {
+    "en": {
+      "updated": "2026-12-27T17:30:33Z",
+      "videos_scored": 100,
+      "weights": {
+        "caption_style": {
+          "A": 0.238,
+          "B": 0.189,
+          "C": 0.573
+        },
+        "hook_style": {
+          "H1": 0.051,
+          "H2": 0.093,
+          "H3": 0.054,
+          "H4": 0.108,
+          "H5": 0.302,
+          "H6": 0.09,
+          "H7": 0.302
+        },
+        "verdict_style": {
+          "V1": 0.046,
+          "V2": 0.123,
+          "V3": 0.23,
+          "V4": 0.124,
+          "V5": 0.417,
+          "V6": 0.06
+        },
+        "title_style": {
+          "count": 0.614,
+          "utility": 0.386
+        },
+        "look": {
+          "clean": 0.572,
+          "sticker": 0.428
+        }
+      },
+      "tested": {
+        "caption_style": {
+          "A": 9,
+          "B": 11,
+          "C": 7
+        },
+        "hook_style": {
+          "H1": 13,
+          "H2": 2,
+          "H3": 8,
+          "H4": 3,
+          "H5": 0,
+          "H6": 1,
+          "H7": 0
+        },
+        "verdict_style": {
+          "V1": 7,
+          "V2": 2,
+          "V3": 4,
+          "V4": 7,
+          "V5": 0,
+          "V6": 7
+        },
+        "title_style": {
+          "count": 42,
+          "utility": 21
+        },
+        "look": {
+          "clean": 34,
+          "sticker": 29
+        }
+      },
+      "lessons": [
+        "Series hooks should promise a broad payoff players want (escape cops, win fights, skip the map), not name niche brands like WAiNK, Scooter Bros or Moses.",
+        "Lead series titles with a number or a list ('5 Ways', '10 Things', '7 Secrets'); count titles beat utility titles 0.81 to 0.61.",
+        "Clip hooks should pose a question about the streamer's mystery or real-life stakes (H4 style), not ask whether a plan was 'clean'.",
+        "Prefer caption style C (0.47) over A and B. Avoid verdict V1 (0.18) and test V3 more (0.72 across 4 videos).",
+        "Post at 10 AM PT, and stop using the 7 PM PT and 9 AM PT slots, which score 0.20 and 0.32."
+      ]
+    },
+    "es": {
+      "updated": "2026-12-27T17:30:41Z",
+      "videos_scored": 117,
+      "weights": {
+        "caption_style": {
+          "A": 0.447,
+          "B": 0.209,
+          "C": 0.344
+        },
+        "hook_style": {
+          "H1": 0.24,
+          "H2": 0.201,
+          "H3": 0.184,
+          "H4": 0.067,
+          "H5": 0.067,
+          "H6": 0.175,
+          "H7": 0.067
+        },
+        "verdict_style": {
+          "V1": 0.107,
+          "V2": 0.119,
+          "V3": 0.109,
+          "V4": 0.123,
+          "V5": 0.435,
+          "V6": 0.107
+        },
+        "title_style": {
+          "count": 0.5,
+          "utility": 0.5
+        },
+        "look": {
+          "clean": 0.5,
+          "sticker": 0.5
+        }
+      },
+      "tested": {
+        "caption_style": {
+          "A": 56,
+          "B": 19,
+          "C": 42
+        },
+        "hook_style": {
+          "H1": 47,
+          "H2": 13,
+          "H3": 40,
+          "H4": 1,
+          "H5": 1,
+          "H6": 14,
+          "H7": 1
+        },
+        "verdict_style": {
+          "V1": 16,
+          "V2": 3,
+          "V3": 43,
+          "V4": 41,
+          "V5": 1,
+          "V6": 13
+        },
+        "title_style": {
+          "count": 0,
+          "utility": 0
+        },
+        "look": {
+          "clean": 0,
+          "sticker": 0
+        }
+      },
+      "lessons": [
+        "Put a concrete stake in the hook: a vault, 10 mil pavos, the boss's truck, a stolen car. Avoid vague 've algo inesperado' setups.",
+        "Skip 'sin Lucía' or 'Lucía no lo sigue' companion-glitch premises. All three such Shorts got 0 views; build around an action and its consequence instead.",
+        "Favor Rubius, IlloJuan and Staryuuki clips; cut Auronplay, Roier and Juansguarnizo unless the clip has a clear stake.",
+        "Default to caption A and hook H1 (a question about the stake); avoid caption B. Keep titles to 'Streamer y la/el [objeto concreto] en GTA 6'.",
+        "Verdicts should land a funny twist about the stake (the vault was 'tired', the lady calls her insurer). Avoid generic crew advice."
+      ]
+    },
+    "roblox": {
+      "updated": "2026-12-27T17:30:48Z",
+      "videos_scored": 42,
+      "weights": {
+        "caption_style": {
+          "A": 0.325,
+          "B": 0.18,
+          "C": 0.495
+        },
+        "hook_style": {
+          "H1": 0.211,
+          "H2": 0.14,
+          "H3": 0.111,
+          "H4": 0.137,
+          "H5": 0.148,
+          "H6": 0.114,
+          "H7": 0.14
+        },
+        "verdict_style": {
+          "V1": 0.201,
+          "V2": 0.156,
+          "V3": 0.178,
+          "V4": 0.186,
+          "V5": 0.11,
+          "V6": 0.169
+        },
+        "title_style": {
+          "count": 0.5,
+          "utility": 0.5
+        },
+        "look": {
+          "clean": 0.5,
+          "sticker": 0.5
+        }
+      },
+      "tested": {
+        "caption_style": {
+          "A": 18,
+          "B": 11,
+          "C": 13
+        },
+        "hook_style": {
+          "H1": 18,
+          "H2": 0,
+          "H3": 19,
+          "H4": 1,
+          "H5": 2,
+          "H6": 2,
+          "H7": 0
+        },
+        "verdict_style": {
+          "V1": 10,
+          "V2": 6,
+          "V3": 10,
+          "V4": 15,
+          "V5": 1,
+          "V6": 0
+        },
+        "title_style": {
+          "count": 0,
+          "utility": 0
+        },
+        "look": {
+          "clean": 0,
+          "sticker": 0
+        }
+      },
+      "lessons": [
+        "Favor KreekCraft clips (2.18x over 10 videos); for CaseOh, prefer Make That Sound judging moments over horror or weather oddities.",
+        "Hook must state a clear contest or choice with a concrete outcome: scoreboard, judges, minigun vs rifle, girlfriend vs streamer. Avoid vague creepy-atmosphere setups.",
+        "Title names the streamer plus a punchy conflict verb (Gets Robbed, Regrets, Finds Out); add the game name only when it's recognizable like Make That Sound.",
+        "Use H1 question hooks for debate-style stakes ('Was he right?', 'Was that wise?'); skip obscure jargon like bounties, computers or player names viewers won't know.",
+        "Prefer caption style C, avoid B; stop scheduling at 7 AM PT (0.6x over 13 videos) and test midday or 6 PM slots."
+      ]
+    }
+  }
+}
