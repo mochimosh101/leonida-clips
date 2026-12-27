@@ -1,0 +1,34 @@
+name: Blender look voices
+
+# Speaks the lines in skits/blender/lab/lines.json with Edge voices and saves them to a preview branch. Never posts.
+on:
+  push:
+    branches: ["blender-voice/**"]
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q edge-tts
+          mkdir out
+          python - <<'P'
+          import asyncio, json, edge_tts
+          async def go():
+              for l in json.load(open("skits/blender/lab/lines.json")):
+                  for a in range(4):
+                      try:
+                          await edge_tts.Communicate(l["text"], l["voice"], rate=l["rate"], pitch=l["pitch"]).save(f"out/{l['id']}.mp3"); break
+                      except Exception as e:
+                          print(l["id"], a, e); await asyncio.sleep(3)
+          asyncio.run(go())
+          P
+          ls -la out; cd out; git init -q
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Voice lines"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/blender-voice-${{ github.run_number }}"
