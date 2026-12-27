@@ -135933,6 +135933,745 @@
     }
    ],
    "qa": "median score 3/10 over [5, 3, 3]\nscore 5/10; 49.9s: Kevin lies on the floor with his head pushed to the far right edge, partly off-frame and inside the right-side red UI area. His face is cut off and covered by the like/comment buttons.; 49.9s: The caption says 'LOCKER', but no locker appears anywhere in the classroom. The image doesn't match the story beat.; 10.0s: The 'Mailman' name tag sits almost touching the bottom of the 'EVERY' caption, which looks crowded. The mailman and the purple-hat character on the left are pressed together with their bodies overlapping.; 39.9s: Kevin's outstretched arm reaches right up to Barry's arm and torso. It reads as near-clipping or contact with no clear action.; 20.0s, 25.0s, 54.9s, 64.9s: These are repetitive shots of Kevin standing still in the centre facing the camera, with little happening. Long stretches feel static.; 59.9s: Slayer is framed hard against the left edge with his body cropped. His face sits right at the left red-area boundary, which is awkward framing.; 54.9s: The close-up crops Kevin's arm off at the left edge and leaves a lot of dead space on the right.; 1.0s, 5.0s: Background characters are cut in half at the right edge (minor). | to reach 9: Reframe the 49.9s fall so Kevin's whole body and face sit inside the safe centre area.; Actually show the locker at 49.9s, e.g. Slayer shoving Kevin into a locker.; Separate the 'Mailman' label from the caption at 10.0s and keep the two characters' bodies apart.; Replace the st"
+  },
+  {
+   "story": "202612270015-0",
+   "part": 1,
+   "parts": 1,
+   "title": "In THIS town, every kid gets a sword. Except Kevin 🐟",
+   "description": "Every kid in Town 52 gets a sword at twelve. Kevin got a fish named Gerald, and tomorrow's Knight Trial could take him away forever.",
+   "tags": [],
+   "beats": [
+    {
+     "say": "In THIS town, every kid gets a sword. Except Kevin.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "smug",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "sword",
+      "sword"
+     ],
+     "holds": [
+      "fish",
+      "sword",
+      "sword"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Turn twelve, and the mayor knights you on the spot.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "bow"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "TOWN 52",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The pizza guy slices your order in midair.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      "pizza"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma chops a whole tree in one swing.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "forest_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "chop",
+     "actions": [],
+     "holds": [
+      "sword"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The gym bro flexes, and even his sword sparkles.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie8"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "strut",
+     "actions": [],
+     "holds": [
+      "sword"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tomorrow, every twelve year old fights in the Knight Trial.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [
+      "sword",
+      "sword",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "KNIGHT TRIAL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lose your weapon there, and it's gone forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "knockback"
+     ],
+     "holds": [
+      "sword",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's twelfth birthday present? A fish from Barry.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "show"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Happy birthday, lad. It's a weapon. Technically.",
+     "voice": "barry",
+     "mood": "funny",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "nod",
+     "actions": [],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Thanks, Barry. You were the only one who came.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm calling him Gerald.",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "show",
+     "actions": [],
+     "holds": [
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Slayer was waiting outside.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "strut"
+     ],
+     "holds": [
+      "fish",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Bro brought lunch to a sword fight.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "sword",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "FISH SLAP!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "block"
+     ],
+     "holds": [
+      "fish",
+      "sword"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gerald bounced off the sword and smacked Kevin's face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "ouch",
+      "dance"
+     ],
+     "holds": [
+      "fish",
+      "sword"
+     ],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tomorrow, Gerald goes in the trash forever.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_solo",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "point",
+     "actions": [],
+     "holds": [
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin ran to the only kid who trades anything.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "run",
+     "actions": [],
+     "holds": [
+      "fish"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A real sword? One thousand coins, Kevin.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "sword",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I have zero coins and one fish.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "fish",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then trade me Gerald, and the sword is yours.",
+     "voice": "mia",
+     "mood": "whisper",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "sword",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin looked at Gerald. Gerald looked back.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [
+      "fish",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No deal. Gerald and I win together. FISH SLAP!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "scared"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Gerald slipped from his hand. Mia caught him.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "pickup"
+     ],
+     "holds": [
+      "",
+      "fish"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slippery. Just like your chances tomorrow.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "facepalm"
+     ],
+     "holds": [
+      "fish",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the castle, the mayor read out the first match.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "walk_in",
+      "strut"
+     ],
+     "holds": [
+      "letter",
+      "fish",
+      "sword"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin versus Slayer. In the Sky Arena.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "point",
+      "show"
+     ],
+     "holds": [
+      "fish",
+      "sword",
+      "letter"
+     ],
+     "fx": "thunder",
+     "sign": "KEVIN VS SLAYER",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Say goodbye to your fish, noob.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sword",
+      "hide"
+     ],
+     "holds": [
+      "sword",
+      "fish"
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 2/10 over [2, 2, 3]\nscore 2/10; FATAL: 5.0s: Broken body. The Mayor's head and hair hang upside down below a disconnected torso, with a sword passing through the head.; 30.2s: Two characters pass through each other. Slayer's arm and body sink into kevin2013.; 1.0s: Limbs of the lying and crouched characters clip into kevin and each other, and a hand appears detached.; 1.0s: The two characters crouched and lying beside kevin2013 have tangled, overlapping limbs. The right figure's body and arm sink behind and into kevin's side, and the fish-holding hand reads as detached.; 5.0s: The 'Mayor' figure is a mangled pile of body parts. The brown-haired head is upside down at waist level, a yellow torso and head are stacked above it, and a sword pokes up through the head. The 'Mayor' label sits on the hair and face.; 5.0s: Confetti particles scatter randomly over the 'SPOT' caption and the background, which looks glitchy.; 10.1s: The 'Gym Bro' label touches the 'GYM' caption and crowds the character's head. The character shown as the gym bro is a pink-haired figure with a sword, which does not read as a gym bro.; 15.1s: The Mayor's outstretched arm runs into Slayer's raised arm, and the key Slayer holds overlaps the edge of his own face.; 15.1s: The Mayor here is a brown-haired girl, but at 60.3s the 'MAYOR' line shows a blue-cap man. The mayor's identity is inconsistent.; 30.2s: Slayer and kevin2013 pass through each other. Slayer's arm and hand sink into kevin's torso a"
   }
  ],
  "posted": [
