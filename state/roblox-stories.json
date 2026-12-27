@@ -142582,6 +142582,1510 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 42.1s: two characters pass through each other — Mia's body is clipped into Kevin; 9.3s: the Mailman's face is completely missing and covered by his cap, so the character looks broken; 1.0s: crowded group shot; a character is half cut off at the left edge, and the Mayor's arm crosses into the blue-haired character's body; 9.3s: the Mailman's head reads as broken: the purple cap covers his whole face, so no face is visible. The 'Mailman' tag crowds the 'ALL' caption, and the 'ITEMS' sign text is mirrored and garbled; 18.7s: a background character is sliced off at the left edge; 42.1s: Mia is clipped inside or behind Kevin. Her pink hair and hands poke out around his head and body as if the two models are merged; 46.7s: Slayer and the blue-haired character overlap and touch each other's bodies; 51.4s: Kevin's fall pose has awkwardly tangled legs; 56.1s: Slayer is cut off at the right edge with his face hidden in the UI area; Barry's arm pose is stiff; 60.8s: the frame is very dark and murky; Barry is cut off at the left edge and the 'SMILED' caption sits low near the bottom UI; 65.4s-69.5s: the end card uses differently styled, generic AI-looking figures that don't match the in-video cast (no red-cap Kevin, no Slayer), and it replaces the promised next-part hook with a giveaway; Many shots repeat the same town-square backdrop with characters mostly standing in place | to reach 9: Fix the Mia/Kevin interpenetration at 42.1s by g"
+  },
+  {
+   "story": "202612272223-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, every real laugh pays you $1 😂",
+   "description": "In a town where every real laugh pays a dollar and fake ones cost ten, Kevin's jar is empty. His honking goose laugh got him mocked, and the emptiest jar on Laugh Day gets kicked out forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "laugh",
+    "underdog",
+    "barry",
+    "kevin",
+    "funny",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, every real laugh pays you one dollar.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "coins",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor laughs at his own speeches. He's loaded.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "money"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$9,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The baker hides a joke inside every cookie.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma reads a joke book to pay her bills.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie4",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "book",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman delivers jokes instead of letters.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "jump"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But fake a laugh, and it costs you ten dollars.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "slayer",
+      "townie6"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "point"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "-10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And nobody has ever seen Barry laugh. Not once.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then there's me. My jar has zero dollars.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Because his laugh sounds like this.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "HONK!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Last year, the whole class called him Goose.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "classroom_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie6"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "point",
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He hasn't laughed out loud since.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "classroom_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Laugh Day is tomorrow at sunset, lad.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "walk_in"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "TOMORROW",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Emptiest jar in town gets kicked out. Forever.",
+     "voice": "barry",
+     "mood": "tense",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Forever? But I can't even laugh right!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Half a laugh pays nothing. Take this clock.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "nod"
+     ],
+     "holds": [
+      "clock",
+      "jar"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So Kevin tried faking one in the street.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ha ha ha. Ha ha?",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "-10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's PAYING to be lame! Classic Goose!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So he ran to Mia at the market.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "run"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hold still. One tickle, one real laugh.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "HONK!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "knockback"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He swallowed the rest. Zero dollars. Again.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "facepalm"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sunset. Kevin's jar still said zero.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Tomorrow the whole kingdom laughs. At YOU, Goose.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared",
+      "point"
+     ],
+     "holds": [
+      "",
+      "jar",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 4.8s: '+$1' popup labels cover the mayor's face; 9.5s: a '+$1' popup label covers the character's face; 1.0s: a floating '$' coin graphic sits directly behind and through the 'PART 1' caption, making the first words of the hook look messy and garbled; 4.8s: '+$1' coin popups sit on the mayor's face (cheek and mouth area); 4.8s: the 'Mayor' name tag is tiny and crowded under the big 'HE'S' caption; 9.5s: a '+$1' popup sits across the pink-hoodie character's eyes/face; 9.5s: a large red block floats in from the right edge with no clear meaning; 19.0s: the 'KEVIN' speaker label overlaps a yellow emoji icon behind it, making it cluttered; 42.8s: a '-10' graphic overlaps the 'HA' caption and the 'KEVIN' label, making the text illegible; 42.8s: Slayer's face sits close to the left cropped edge; 52.3s: Kevin's mug is cut off at the right frame edge; 61.9s: dull shot of Kevin standing still alone, facing the camera; 66.6s-70.8s: the end card is in a clearly different art style from the rest of the video, and Mia/Kevin look like different characters there | to reach 9: Keep all '+$1' coin popups away from faces, spawning them around the body or the cash instead (4.8s, 9.5s); Separate the '-10' popup and the 'HA'/'KEVIN' captions so no text overlaps other text (42.8s); Remove the coin and emoji icons from behind the captions and name labels (1.0s, 19.0s); Make the mayor's name tag larger and give it its own space; Keep props fully in "
+  },
+  {
+   "story": "202612272223-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, every real laugh pays you $1 😂 (Part 2)",
+   "description": "Laugh Day at the castle. Slayer's fake laughs bury him, and Kevin steps in with the one laugh nobody can fake.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "laugh",
+    "underdog",
+    "barry",
+    "kevin",
+    "funny",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "Zero dollars, one honk, one sunset to fill his jar.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "LAUGH DAY",
+     "count": "0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia dragged him all the way to the castle.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "run"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The whole kingdom packed the courtyard to laugh.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "confetti",
+     "sign": "CASTLE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch a pro, Goose.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "facepalm"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer faked a laugh. Then ten more.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "point"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "",
+     "count": "-10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His jar dropped below zero. Lowest in the kingdom.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "-110",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He stumbled back and fell flat on his face.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The whole kingdom pointed, ready to laugh at him.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "point",
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Please. Not like this. Not...",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin knew that look. He'd worn it for a year.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "cry"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey, everyone! Want to hear a goose?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "think",
+      "think"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "HONK!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Silence. Then the giggles started. At Kevin.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "point",
+      "point"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wait for it.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "get_up"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He laughed. A huge, proud, honking goose laugh.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "knockback",
+      "knockback"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "impact",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Proud laughs count, lad. Every single one.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "cheer"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "They're laughing WITH you now! Look at your jar!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "show"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$40",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But the sun was dropping. Ten seconds left.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "barry"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "scared",
+      "think"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "10",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone. Hold that laugh.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "jump",
+      "fall"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "timestop",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Wait for it.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Time snapped back. Every laugh hit at once.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "knockback",
+      "knockback"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "$1,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Goose... that's actually hilarious!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Wait for it.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The laugh rolled out across the entire kingdom.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "mia",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "jump",
+      "fall"
+     ],
+     "holds": [
+      "jar",
+      "",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "1M",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three days later, kids pay Kevin for honking lessons.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "townie6"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "cheer"
+     ],
+     "holds": [
+      "jar",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "3 DAYS LATER",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Back at the shop, Kevin honked one last time.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "jar"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And Barry laughed. For the very first time.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [],
+     "fx": "glitch",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Blimey. That wasn't in my script.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "flicker",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 4.8s: '+$1' popup labels cover the mayor's face; 9.5s: a '+$1' popup label covers the character's face; 1.0s: a floating '$' coin graphic sits directly behind and through the 'PART 1' caption, making the first words of the hook look messy and garbled; 4.8s: '+$1' coin popups sit on the mayor's face (cheek and mouth area); 4.8s: the 'Mayor' name tag is tiny and crowded under the big 'HE'S' caption; 9.5s: a '+$1' popup sits across the pink-hoodie character's eyes/face; 9.5s: a large red block floats in from the right edge with no clear meaning; 19.0s: the 'KEVIN' speaker label overlaps a yellow emoji icon behind it, making it cluttered; 42.8s: a '-10' graphic overlaps the 'HA' caption and the 'KEVIN' label, making the text illegible; 42.8s: Slayer's face sits close to the left cropped edge; 52.3s: Kevin's mug is cut off at the right frame edge; 61.9s: dull shot of Kevin standing still alone, facing the camera; 66.6s-70.8s: the end card is in a clearly different art style from the rest of the video, and Mia/Kevin look like different characters there | to reach 9: Keep all '+$1' coin popups away from faces, spawning them around the body or the cash instead (4.8s, 9.5s); Separate the '-10' popup and the 'HA'/'KEVIN' captions so no text overlaps other text (42.8s); Remove the coin and emoji icons from behind the captions and name labels (1.0s, 19.0s); Make the mayor's name tag larger and give it its own space; Keep props fully in "
   }
  ],
  "posted": [
