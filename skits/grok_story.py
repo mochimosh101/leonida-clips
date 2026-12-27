@@ -54,22 +54,31 @@ MAX_REDOS_PER_SHOT = 2
 MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; past this the story is dropped
 
 STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avatars, smooth head with a flat printed 2D "
-         "face, box torso, every arm and leg one single straight solid block with a flat end. Same town and same shop, crisp "
-         "sun shadows, realistic clouds. Vertical 9:16. No text, letters, signs or logos.")
-QUIET = ("Avatar limbs stay straight solid blocks. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The camera "
-         "holds still. The whole action is finished by second four.")
+         "face, box torso, every arm and leg one single straight solid block with a flat end. Everyone keeps exactly the same "
+         "design. Lit like an animated film: one strong light source, bright rim light on the characters, long shadows, soft haze, "
+         "rich colour, background softly out of focus. Vertical 9:16. No text, letters, signs or logos.")
+QUIET = ("Avatar limbs stay straight solid blocks. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The action "
+         "starts at once with a tiny wind-up, bursts fast, and is finished by second four; then dust and cloth settle. ")
+CAMERA = {
+    "hold": "The camera holds still.",
+    "push_in": "The camera glides slowly and smoothly in towards the face.",
+    "pull_back": "The camera pulls back and rises fast and smoothly, revealing how huge the place is.",
+    "follow": "The camera flies along with the moving character, who stays in the middle of the frame the whole time.",
+    "orbit": "The camera sits low and circles slowly and smoothly around the character.",
+}
 
 SYSTEM = """You write "In this town..." comedy story Shorts for Spawn Point. They look like a real Roblox game: classic
 blocky avatars with printed faces that never move, so any character can speak at any time. Each shot becomes one still
 picture and one silent 6-second clip made by an AI video generator. Your lines are laid over it with a different voice for
 each person. The viewer decides in two seconds, so every line has to earn the next one.
 
-THE STORY (45 to 60 seconds, 10 to 14 shots, 110 to 175 spoken words in total)
+THE STORY (45 to 60 seconds, 11 to 14 shots, 85 to 145 spoken words in total)
 1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
    live under it. The rule has to be something you SEE happen to a body or an object at once.
    Model: "In this town, every lie makes you shorter. And I'm a salesman."
 2. PROOF. Two or three fast gags, each a new person and place. One shows the worst that can happen (someone is gone, and
    it is funny). One plants, as a throwaway joke, the exact detail that wins the ending.
+   And one is BIG: the rule at a ridiculous scale, a whole hillside, a sky, an ocean.
 3. RIVAL. By a third of the way in, somebody smug arrives who seems to be immune to the rule or to profit from it. He
    wants something Barry loves and sets a deadline: what is lost, and when.
 4. CLUE. A small odd detail about the rival that a sharp viewer can solve before Barry does.
@@ -86,9 +95,12 @@ picture already shows. Test every line: would a fourteen-year-old quote it to a 
 THE LINES
 - One to three lines per shot, 2 to 11 words each. More than half of all lines are people talking to each other, short and
   in character. Conflict in every exchange: someone wants something and does not get it.
+- Three to six times in the story nobody speaks and the picture does the joke: `who` is "action", `say` is empty and `seconds` is
+  1.0 to 2.2. Use it for the biggest physical moment of a shot, right after the line that sets it up. Such a shot can hold
+  spoken lines too. Silence before a calm short line makes it funnier.
 - `who` is one of: narrator (Barry looking back, first person, dry British shopkeeper), barry (Barry speaking in the
   scene), kevin (keen, trusting, always slightly wrong), mia (sharp customer who notices everything), villain (smooth,
-  smug), tiny (the villain's voice when he is small and squeaky), woman, man (townspeople).
+  smug), tiny (the villain's voice when he is small and squeaky), woman, man (townspeople), action (nobody speaks).
 - When a line is said over one person's face, that person says it. If someone's size changed in an earlier shot, a line says
   so before it changes again.
 - Plain spoken words a text-to-speech voice reads well: no digits, symbols, quotation marks, emojis or stage directions.
@@ -99,6 +111,10 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
 - `picture` describes the frame BEFORE the action: who is there, what they wear, the place, the camera. At most three
   people matter. Full bodies, faces towards us, clear space above the heads for captions. Name each person's clothes and
   colours every time.
+- Name the light in every `picture`, and change it as the story turns: golden morning, hard noon sun behind the rival, purple and
+  orange sunset, blue night with warm windows, green northern lights. The light comes from behind or from the side.
+- Go from tiny to enormous. Next to a close, calm face, cut to a view with real depth: rows of people to the horizon, a street
+  seen from the clouds, someone the size of a tower. At least three shots are that big, each in its own place.
 - Vary place, size and angle from shot to shot: street, inside the shop behind the counter, town square with a fountain and
   a crowd, a low camera looking up at a giant, road level beside someone's feet, inside something dark.
 - The cast always looks the same. Barry: green bowler hat with a yellow band, big brown handlebar moustache, tall
@@ -113,11 +129,20 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
 - A giant's whole head, hat included, sits between a quarter and a third of the way down, with empty sky above it. The app's
   buttons cover the top of the screen.
 - `same_as`: the earlier shot whose picture this one is edited from, when a place or a new person must look the same.
+MOVEMENT. This is what people watch again. Every clip is a burst, not a drift.
+- Three beats: a tiny wind-up (he crouches, the ground trembles), a sudden burst, then a moment where everything settles.
+- The world answers the action: a ring of dust, bouncing gravel, a rattling window, hats that hop, cloth that whips, a crowd that
+  is blown back a step. Name one or two of these every time.
+- Calm against chaos: whoever is most in control barely moves while everything around him goes mad.
+- `camera`: hold (default; the only one for size changes and transformations that have to be read exactly), push_in (a calm or worried
+  face), pull_back (the reveal of something huge), follow (someone flying, falling or sliding), orbit (a hero or rival stands
+  still). At least four shots move the camera, and never the same way twice in a row. Do not describe the camera inside `clip`.
+- One running gag of movement comes back three times, bigger each time.
 CLIPS. `clip` is one big physical change that reads with no sound: someone shrinks, grows, topples, is swallowed by a hat, a
 crowd recoils. Say exactly what moves, how, and what stays still and the same size. For a change of size say "smoothly, all of
 him evenly in proportion, feet flat on the ground in the same spot,
 the face visible under the hat". Someone who shrinks ends as a complete tiny person, never as a hat. Never ask for talking,
-finger gestures, writing or a camera move.
+finger gestures or writing.
 - `must_show` is the one thing a viewer has to see for the lines to make sense.
 
 A STORY THAT WORKED, lines only:
@@ -140,20 +165,24 @@ better. Go through it line by line:
 - Would the first two lines stop someone who is scrolling past? If another rule for the same idea is stronger, change it.
 - Is every line needed, and is it the shortest, most surprising way to say it? Cut or replace the flat ones.
 - Can a viewer who only sees the pictures follow the story? Is every clip one big, simple change?
+- Would someone replay the biggest moment? If the movement is only a lean, a nod or a turn, make it a burst with consequences. Is
+  there real scale, changing light, and a moment where the picture is funny without words?
 - Is the clue planted early and fair? Does the rule itself beat the rival? Does the last word get the biggest laugh?
 - Does each shot look clearly different from the one before it?
 Keep to every limit in your instructions."""
 
 
 class Line(BaseModel):
-    who: Literal["narrator", "barry", "kevin", "mia", "villain", "tiny", "woman", "man"]
-    say: str
+    who: Literal["narrator", "barry", "kevin", "mia", "villain", "tiny", "woman", "man", "action"]
+    say: str = Field(description='the spoken words; empty when who is "action"')
+    seconds: float = Field(0, description='only for "action": how long the picture plays with nobody speaking, 1.0 to 2.2')
 
 
 class Shot(BaseModel):
     lines: list[Line] = Field(description="one to three spoken lines, in order")
     picture: str
     clip: str
+    camera: Literal["hold", "push_in", "pull_back", "follow", "orbit"] = "hold"
     must_show: str
     same_as: int = Field(0, description="number of the earlier shot this picture is edited from, 0 for the base picture")
 
@@ -173,6 +202,9 @@ class Cut(BaseModel):
                         "but only when the thing the line is about stays in the crop")
     x: float = Field(0.5, description="centre of the crop, 0 left to 1 right; only matters when zoom is above 1")
     y: float = Field(0.45, description="centre of the crop, 0 top to 1 bottom")
+    move: Literal["none", "push", "shake"] = Field("none", description="added in the edit. push: a slow zoom in, for a calm face or a "
+                                                   "clip whose camera holds still. shake: a short jolt at the start of the stretch, "
+                                                   "only when something lands or bursts right there")
     caption: Literal["top", "mid", "low"] = Field("top", description="where a two-line caption never covers a face or hat in "
                                                   "this framing: top is 17-28% down the frame you see, mid 42-53%, low 60-72%")
 
@@ -219,11 +251,16 @@ def valid(st: Story) -> str:
         return f"{len(st.shots)} shots"
     if any(not 1 <= len(s.lines) <= 3 for s in st.shots):
         return "a shot needs one to three lines"
-    long = [i for i, s in enumerate(st.shots, 1) if any(not 1 <= len(x.say.split()) <= 15 for x in s.lines)]
+    silent = [x for s in st.shots for x in s.lines if x.who == "action"]
+    if len(silent) > 7 or any(x.say.strip() or not 0.8 <= x.seconds <= 2.6 for x in silent):
+        return "action lines are silent, 1.0 to 2.2 seconds, seven at most"
+    if sum(s.camera != "hold" for s in st.shots) < 3:
+        return "the camera moves in fewer than three shots"
+    long = [i for i, s in enumerate(st.shots, 1) if any(x.who != "action" and not 1 <= len(x.say.split()) <= 15 for x in s.lines)]
     if long:
         return f"line length in shots {long}"
     words = sum(len(x.say.split()) for s in st.shots for x in s.lines)
-    if not 90 <= words <= 195:
+    if not 70 <= words <= 165:
         return f"{words} spoken words"
     if any(s.same_as < 0 or s.same_as >= i for i, s in enumerate(st.shots, 1)):
         return "same_as points forward"
@@ -261,7 +298,8 @@ def write_story(cfg: dict, state: dict) -> dict | None:
 
 
 def spoken(shot: dict) -> str:
-    return " / ".join(f"{x['who']}: {x['say']}" for x in shot["lines"])
+    return " / ".join(f"{x['who']}: {x['say']}" if x["say"] else f"(nobody speaks for {x['seconds']} s, the action plays)"
+                      for x in shot["lines"])
 
 
 def clip_key(story: dict, n: int) -> str:
@@ -276,7 +314,7 @@ def jobs(state: dict) -> dict:
             if s["check"]:
                 continue
             j = {"shot": n, "save_as": clip_key(cur, n) + "-<picture post id>.mp4",
-                 "clip_prompt": f"{s['clip'].strip()} {QUIET}"}
+                 "clip_prompt": f"{s['clip'].strip()} {QUIET}{CAMERA[s.get('camera', 'hold')]}"}
             if s["redo"] == "clip" and s["picture_post"]:
                 j["use_picture"] = s["picture_post"]
             else:
@@ -314,14 +352,16 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
         content += [{"type": "text", "text": f"{t:.1f}s"}, _still(path, t)]
     content.append({"type": "text", "text": (
         f"Frames from a {d:.1f} s silent clip for an animated story. Said over it, in order: {spoken(shot)}\n"
-        f"Picture asked for: {shot['picture']}\nAction asked for: {shot['clip']}\nThe viewer must see: {shot['must_show']}\n"
+        f"Picture asked for: {shot['picture']}\nAction asked for: {shot['clip']} "
+        f"{CAMERA[shot.get('camera', 'hold')]}\nThe viewer must see: {shot['must_show']}\n"
         "Decide if it can go in a polished Short. It must be made again if: what the viewer must see is missing or "
         "unreadable; the wrong person is shown, or Barry (green bowler with yellow band, brown handlebar moustache, "
         "tall oval eyes, white sleeves, green apron, navy trousers) looks different or appears where he shouldn't; it doesn't look like a classic blocky Roblox avatar (box "
         "torso, solid block limbs, flat printed face); a body or object is broken, doubled, merged or melting; there is readable "
-        "or garbled text. Faces are printed and never move when someone speaks: that is right, and Barry's expression may differ from shot to shot. Legs that bend a little are fine. Do "
+        "or garbled text; the big action is so weak or slow that it looks like a still picture. Faces are printed and never move when someone speaks: that is right, and Barry's expression may differ from shot to shot. Legs that bend a little are fine. Do "
         "not reject for small imperfections nobody would notice at full speed, and first see whether shorter stretches avoid the "
-        f"problem. Then plan the edit: exactly {len(shot['lines'])} cuts, one per line, in order. If it must be redone, write a "
+        f"problem. Then plan the edit: exactly {len(shot['lines'])} cuts, one per line, in order (a stretch where nobody speaks is a line too: "
+        "give it the burst itself). If it must be redone, write a "
         "simpler and more exact prompt than the one that failed.")})
     r = anthropic.Anthropic().messages.parse(
         model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=4000, output_config={"effort": "medium"},
@@ -450,6 +490,19 @@ def line_timing(voice_end: float, c: dict, clip_len: float, last: bool) -> tuple
     return a, b - a, speed, dur
 
 
+def moving(c: dict, dur: float) -> str:
+    """The edit's own camera: a slow push in, or a jolt that dies out in half a second."""
+    if c.get("move") == "push":
+        n = max(1, round(dur * FPS))
+        return (f",scale={2 * W}:{2 * H},zoompan=z='1+0.09*min(1\\,on/{n})':x='iw/2-iw/zoom/2':y='ih*0.42-ih*0.42/zoom':d=1:"
+                f"s={W}x{H}:fps={FPS},setsar=1")
+    if c.get("move") == "shake":
+        w, h = round(W * 1.05 / 2) * 2, round(H * 1.05 / 2) * 2
+        return (f",scale={w}:{h},crop={W}:{H}:x='(iw-ow)/2*(1+0.9*exp(-7*t)*sin(70*t))':y='(ih-oh)/2*(1+0.9*exp(-7*t)*cos(83*t))'"
+                ",setsar=1")
+    return ""
+
+
 def bed(total: float, starts: list[float], path: str) -> None:
     """Our own light, sneaky music plus a soft whoosh on every new shot. No samples, nothing to license."""
     import wave
@@ -500,26 +553,26 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
     wide = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.5,setsar=1"
     for i, (n, s, k) in enumerate(rows):
         line, c, mp3, src = s["lines"][k], s["check"]["cuts"][k], f"{work}/n{i}.mp3", find_clip(clips, cur, n)
-        voice = VOICES[line["who"]]
-        words = asyncio.run(_say(pronounce.respell(line["say"]), voice, mp3))
-        a, used, speed, dur = line_timing(words[-1][0] + words[-1][1], c, duration(src), i == len(rows) - 1)
+        voice, silent = VOICES.get(line["who"]), not line["say"].strip()
+        words = [] if silent else asyncio.run(_say(pronounce.respell(line["say"]), voice, mp3))
+        a, used, speed, dur = line_timing(line["seconds"] if silent else words[-1][0] + words[-1][1], c, duration(src), i == len(rows) - 1)
         dur = round(dur * FPS) / FPS
         if k == 0:
             starts.append(t)
-        args += ["-i", src, "-i", mp3]
+        args += ["-i", src, *(["-f", "lavfi", "-t", f"{dur:.4f}", "-i", "anullsrc=r=48000:cl=mono"] if silent else ["-i", mp3])]
         v, m, z = 2 * i, 2 * i + 1, max(1.0, min(2.2, c.get("zoom", 1.0)))
         crop = (f"crop=iw/{z:.3f}:ih/{z:.3f}:clip(iw*{c['x']:.3f}-ow/2\\,0\\,iw-ow):clip(ih*{c['y']:.3f}-oh/2\\,0\\,ih-oh),"
                 if z > 1.01 else "")
         fc.append(f"[{v}:v]trim={a:.3f}:{a + used:.3f},setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS},"
-                  f"tpad=stop_mode=clone:stop_duration=6,trim=0:{dur:.4f},setpts=PTS-STARTPTS,{crop}{wide}[v{i}]")
-        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume=0.5,"
+                  f"tpad=stop_mode=clone:stop_duration=6,trim=0:{dur:.4f},setpts=PTS-STARTPTS,{crop}{wide}{moving(c, dur)}[v{i}]")
+        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume={1.3 if silent else 0.5},"
                   f"afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[fx{i}]")
         fc.append(f"[{m}:a]aresample=48000,volume=1.6,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[n{i}]")
-        for j, (x, y, text) in enumerate(chunks(line["say"], words, dur)):
+        for j, (x, y, text) in enumerate([] if silent else chunks(line["say"], words, dur)):
             p = f"{work}/c{i}-{j}.png"
             caption(text, p, voice["colour"])
             caps.append((p, t + x, t + y, CAP_Y[c.get("caption", "top")]))
-        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who=line["who"]) for x, y, text in clauses(line["say"], words, dur)]
+        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who=line["who"]) for x, y, text in ([] if silent else clauses(line["say"], words, dur))]
         t += dur
     total = len(rows)
     bed(t, starts, f"{work}/bed.wav")
@@ -552,7 +605,8 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
            "who is Barry himself (green bowler with a yellow band, brown handlebar moustache, green apron; his printed expression changes "
            "from shot to shot on purpose), green is Barry "
            "speaking, yellow is Kevin (yellow head, blue torso), pink is Mia (purple hair, pink jacket), red is the rival, light "
-           "blue is someone else in town. A line may play over the person being spoken to or about. Size changes are the story.")
+           "blue is someone else in town. A line may play over the person being spoken to or about. Size changes are the story. Some moments have no words on purpose: the action plays, "
+           "and the camera may move or jolt.")
     runs = []
     for _ in range(3):
         _, r = review(path, kind="Roblox-style 3D comedy story Short with captions", context=ctx, script=script,
