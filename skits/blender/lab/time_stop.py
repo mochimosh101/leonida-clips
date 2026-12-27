@@ -5,8 +5,8 @@ Run: M=<slices> K=<slice> OUT=<dir> python time_stop.py. Not part of any posting
 import bpy, math, random, sys, os, time
 from mathutils import Vector, Matrix, Euler
 R=random.Random(7)
-FPS=24; N=192; FZ=74   # freeze frame
-A_END=50; B_END=136
+FPS=24; N=360; FZ=130   # freeze frame
+A_END=96; B_END=168; D_END=222; C_END=270; E_END=305; BL=288
 S=bpy.context.scene
 for o in list(S.objects): bpy.data.objects.remove(o)
 col=S.collection
@@ -46,7 +46,7 @@ black=mat('black',(.01,.01,.012),.15,coat=1); white=mat('white',(1,1,1),.3,emit=
 mouthm=mat('mouthm',(.12,.01,.015),.6); red=mat('redm',(.6,.02,.02),.6)
 nY=mat('nY',(.95,.62,.04),.35,coat=.3); nB=mat('nB',(.02,.13,.6),.45,coat=.2); nG=mat('nG',(.12,.42,.04),.45,coat=.2)
 blueE=mat('blueE',(.02,.09,.75),.18,.3,coat=1)
-num=mat('num',(.75,.88,1),.4,emit=3.2); arcM=mat('arc',(.25,.55,1),.4,emit=14); spark=mat('spark',(1,.28,.015),.4,emit=5); coreM=mat('core',(.08,.25,1),.4,emit=2.2)
+num=mat('num',(.75,.88,1),.4,emit=3.2); arcM=mat('arc',(.10,.36,1),.4,emit=16); spark=mat('spark',(1,.28,.015),.4,emit=5); coreM=mat('core',(.08,.25,1),.4,emit=2.2)
 wood=mat('wood',(.16,.07,.03),.7,bump=('noise',14,.6),noise=.4); plaster=mat('plaster',(.62,.5,.36),.9,bump=('noise',9,.5),noise=.2)
 roof=mat('roof',(.2,.06,.04),.8,bump=('noise',10,.7),noise=.4); win=mat('win',(1,.4,.09),.4,emit=2.4); signm=mat('signm',(.03,.2,.07),.6,noise=.3)
 # ---------- mesh helpers
@@ -167,7 +167,9 @@ lathe([(.83,.1),(.83,.3),(.80,.48),(.70,.66),(.52,.79),(.28,.86),(1e-4,.88)],fel
 T=B['torso']
 box((1.5,.12,1.35),green,(0,-.53,.72),T,.05); 
 for s in(-1,1): box((.2,1.14,.1),green,(s*.6,0,2.0),T,.03); box((.2,.1,.7),green,(s*.6,-.53,1.65),T,.03)
-box((.62,.08,.42),green,(0,-.62,.5),T,.03); box((1.62,.1,.9),green,(0,-.55,-.35),B['hip'],.04)
+box((.62,.08,.42),green,(0,-.62,.5),T,.03)
+for s in(-1,1): box((.2,.08,2.15),green,(0,.52,1.0),T,.03,rot=(0,s*.55,0)); ball(.24,green,(s*.26,.62,.12),T,(1.1,.45,.75),12); box((.14,.06,.7),green,(s*.16,.6,-.3),T,.02,rot=(0,s*-.2,0))
+box((2.06,.1,.16),green,(0,.5,.1),T,.03); ball(.1,green,(0,.66,.12),T); box((1.62,.1,.9),green,(0,-.55,-.35),B['hip'],.04)
 box((.3,.06,.2),gold,(.42,-.61,1.22),T,.03)
 for s in(-1,1): box((.3,.16,.24),red,(s*.17,-.56,1.86),T,.06)
 box((.13,.18,.14),red,(0,-.58,1.86),T,.04)
@@ -195,7 +197,7 @@ wr,wp=clockface(wa,.42,mini=True); lathe([(1e-4,-.02),(.99,-.02)],blueE,p=wr,seg
 lathe([(.05,1.14),(.1,1.17),(.1,1.27),(.05,1.3)],silver,p=wr,seg=20,rot=(D(-90),0,0))
 wp['hands'][0].rotation_euler=(0,0,D(-150)); wp['hands'][1].rotation_euler=(0,0,D(4))
 # ---- noobs
-noobs=[]
+noobs=[]; HZ=[]
 spots=[(-4.4,-7.6),(.3,-9.2),(4.3,-7.6),(-2.4,-11),(3.0,-10.8),(-5.2,-10.6),(.4,-12.6),(5.8,-11),(-3.4,-13.4),(3.6,-14.2),(-6.8,-14),(-.9,-16),(6.6,-15)]
 for i,(x,y) in enumerate(spots):
     J=body(f'noob{i}',nB,nY,nG,nY); h=J['head']; box((1.3,1.3,1.22),nY,(0,0,.64),h,.3,6)
@@ -224,7 +226,20 @@ for i,(J,x,y,ph,sp,kind,yaw) in enumerate(noobs):
         key(J['root'],'location',(x,yy,z+hz*lp),f)
     # weightless micro drift
     b0=J['root'].location.copy()
-    key(J['root'],'location',(b0.x,b0.y+.12,b0.z+.18),N+1); key(J['root'],'rotation_euler',(0,0,math.pi+yaw),FZ); key(J['root'],'rotation_euler',(D(3),D(4),math.pi+yaw+.05),N+1)
+    HZ.append(b0.z); hold=Vector((b0.x,b0.y+.12,b0.z+.18)); rot=(D(3),D(4),math.pi+yaw+.05)
+    key(J['root'],'location',tuple(hold),BL); key(J['root'],'rotation_euler',(0,0,math.pi+yaw),FZ); key(J['root'],'rotation_euler',rot,BL)
+    vx,vy,vz=x*.09+R.uniform(-.12,.12),-R.uniform(.75,1.15),R.uniform(.5,.95); sx,sy=R.uniform(.12,.3),R.uniform(-.25,.25)
+    for f in range(BL+1,E_END+1):
+        g=f-BL; key(J['root'],'location',(hold.x+vx*g,hold.y+vy*g,hold.z+vz*g-.012*g*g),f); key(J['root'],'rotation_euler',(rot[0]+sx*g,rot[1]+sy*g,rot[2]),f)
+        w=g*.9+i
+        pose(J,f,dict(shL=(-150+40*math.sin(w),0,-30),shR=(-150-40*math.sin(w),0,30),hpL=(50*math.sin(w),0,-10),hpR=(-50*math.sin(w),0,10)))
+    if i==0:   # one of them comes back down behind Barry
+        for f in range(E_END+1,N+1):
+            g=f-(E_END+1); z=22-.085*g*g*1.05; land=16
+            if g>=land: z=.6+max(0,.7*math.sin((g-land)*.55)*math.exp(-(g-land)*.25))
+            key(J['root'],'location',(-5.4,6.2,max(z,.6)),f); key(J['root'],'rotation_euler',(D(86) if g>=land else D(60+g*1.6),0,D(200)),f)
+            pose(J,f,dict(shL=(-165,0,-20),shR=(-165,0,20),hpL=(8,0,-6),hpR=(-6,0,8),head=(20,0,0),hip=(0,0,0),torso=(0,0,0)))
+    else: key(J['root'],'location',(0,-200,-50),E_END+1)
 # ---- giant clock behind the crowd, facing Barry (+Y)
 CC=Vector((0,-33,19.5)); CA=empty('CA',CC); CA.rotation_euler=(D(90),0,D(180))
 cr,cp=clockface(CA,13.5); 
@@ -234,14 +249,16 @@ gs=[gear(.40,20,gold,cr,(-.2,.16,-.02),.05),gear(.27,14,brass,cr,(.28,.32,.03),.
 glow=lathe([(1e-4,-.2),(.72,-.2)],coreM,p=cr,seg=48)
 t0=FZ
 def scat(o,home,far,rot,a,b,sc=1):
-    for f in range(t0-1,N+1):
+    kick=(R.uniform(-1,1),R.uniform(-.6,1.2),R.uniform(.6,2.2))
+    for f in range(t0-1,E_END+1):
         u=back((f-a)/(b-a),1.4) if f>a else 0
-        key(o,'location',tuple(h+(q-h)*(1-u) for h,q in zip(home,far)),f)
-        o.scale=(max(.001,min(1.2,u*1.0+ (0 if u else .001)))*sc,)*3; o.keyframe_insert('scale',frame=f)
+        g=max(0,f-BL)/14
+        key(o,'location',tuple(h+(q-h)*(1-u)+k*g*1.6 for h,q,k in zip(home,far,kick)),f)
+        o.scale=(max(.001,min(1.2,u*1.0+ (0 if u else .001))*(1+.5*min(g,1))*max(0,1-max(0,g-.35)*1.6))*sc,)*3; o.keyframe_insert('scale',frame=f)
         yield f,u
 for o,far,r in((cp['rim'],(0,0,1.4),1.6),(cp['en'],(0,0,2.2),-2.4),(cp['nums'],(0,0,3.2),3.0)):
     a=t0+{'rim':0,'en':3,'nums':6}[o.name.split('.')[0]]
-    for f,u in scat(o,(0,0,0),far,0,a,a+20): key(o,'rotation_euler',((1-u)*.8,(1-u)*.5,(1-u)*r),f)
+    for f,u in scat(o,(0,0,0),far,0,a,a+20): q=max(0,f-BL)*.06; key(o,'rotation_euler',((1-u)*.8+q*r*.5,(1-u)*.5-q*r*.4,(1-u)*r),f)
 for i,g in enumerate(gs):
     home=tuple(g.location); far=(home[0]*5+R.uniform(-1,1),home[1]*5+R.uniform(-1,1),R.uniform(1,2.5))
     sp=[1,-1.45,1.25,-2,2.6][i]
@@ -251,37 +268,45 @@ for h,sp in zip(cp['hands'],(1,4)):
         g=f-t0; key(h,'rotation_euler',(0,0,-(sp*.9)*(1-math.exp(-g/14))*1.6-.35),f)
 for f,u in scat(glow,(0,0,0),(0,0,0),0,t0,t0+12): pass
 for o in(cr,): 
-    for f,v in((t0-1,True),(t0,False)): o.hide_render=v
+    for f,v in((t0-1,True),(t0,False),(BL+15,True)): o.hide_render=v; o.keyframe_insert('hide_render',frame=f)
 # ---- lightning between frozen noobs
 def bolt(a,b,seed,m=arcM,rad=.035,j=.45):
-    r=random.Random(seed); n=11; pts=[]
+    r=random.Random(seed); n=17; pts=[]
     for i in range(n+1):
         t=i/n; q=a.lerp(b,t)
         if 0<i<n: q+=Vector((r.uniform(-j,j),r.uniform(-j,j),r.uniform(-j,j)))
         pts.append(tuple(q))
     return tube(pts,rad,m,radii=[.5+.8*r.random() for _ in pts])
-centers=[Vector((x,y,J['root'].location.z+2.8)) for J,x,y,*_ in noobs]
-pairs=[(0,3),(3,1),(1,4),(4,2),(3,5),(4,7),(6,4),(6,3),(8,6)]
+centers=[Vector((n_[1],n_[2]+.7,z+3)) for n_,z in zip(noobs,HZ)]
+pairs=[(0,3),(3,1),(1,4),(4,2),(3,5),(4,7),(6,4),(6,3),(8,6),(0,1),(1,2),(5,8),(7,9)]
+def hold(o,st,life):
+    for f,h in((1,True),(st,False),(st+life,True)): o.hide_render=h; o.keyframe_insert('hide_render',frame=f)
 for k,(a,b) in enumerate(pairs):
-    for v in range(14):
-        st=t0+10+k*2+v*8; 
-        if st>N: break
-        o=bolt(centers[a],centers[b],k*100+v); life=R.choice([3,4,5])
-        for f,h in((1,True),(st,False),(st+life,True)): o.hide_render=h; o.keyframe_insert('hide_render',frame=f)
+    st=t0+9+k
+    while st<BL-2:
+        life=R.choice([2,3,4]); hold(bolt(centers[a],centers[b],k*100+st,rad=.045),st,life); st+=life+R.choice([0,1,3,6])
+for k in range(8):       # strikes from the clock into the crowd
+    st=t0+14+k*3
+    while st<BL-2: hold(bolt(CC+Vector((R.uniform(-9,9),2,R.uniform(-9,2))),centers[(k*5+st)%len(centers)],k*999+st,rad=.07,j=1.3),st,3); st+=R.choice([14,19,25])
+for k in range(10):      # the second click: bolts burst out of the watch
+    a=2*math.pi*k/10; hold(bolt(Vector((1.6,-1.6,5.4)),Vector((1.6+9*math.cos(a),-8,5.4+7*math.sin(a))),7000+k,rad=.06,j=.9),BL-1+k%3,4)
 # ---- gold sparks: hang in stopped time
 sm=ball(.045,spark,(0,0,-50),seg=5).data
-for i in range(230):
+for i in range(300):
     o=link(bpy.data.objects.new('sp',sm)); 
     if i<150: p0=Vector((R.uniform(-7,7),R.uniform(-15,-4),R.uniform(.4,8)))
     else: p0=Vector((R.uniform(-3.2,3.2),R.uniform(-4.5,1.5),R.uniform(1,7.5)))
     c=Vector((0,-9,2)); d=(p0-c)*.75; s=R.uniform(.35,1.1)*(1 if i<150 else .5)
     key(o,'scale',(0,0,0),t0); key(o,'location',tuple(p0-d),t0); key(o,'location',tuple(p0),t0+12); key(o,'scale',(s,)*3,t0+4)
-    key(o,'location',tuple(p0+Vector((R.uniform(-.3,.3),R.uniform(-.3,.3),R.uniform(.2,.9)))),N+1)
+    key(o,'location',tuple(p0+Vector((R.uniform(-.3,.3),R.uniform(-.3,.3),R.uniform(.2,.9)))),BL); key(o,'location',tuple(p0+(p0-Vector((0,2,2))).normalized()*R.uniform(8,16)),BL+16); key(o,'scale',(s,)*3,BL+6); key(o,'scale',(0,0,0),BL+16)
 # ---- shockwave ring on ground
 sw=lathe([(.9,0),(1.0,.02),(1.02,.05),(1.0,.0)],arcM,(0,0,.06),seg=96)
 for f in range(t0-1,t0+16):
     u=(f-t0)/14; key(sw,'scale',(max(.001,30*ease(u)),)*2+(6*max(0,1-u)+.001,),f)
-key(sw,'scale',(.001,.001,.001),t0+17)
+key(sw,'scale',(.001,.001,.001),t0+17); key(sw,'scale',(.001,.001,.001),BL-1)
+for f in range(BL,BL+15):
+    u=(f-BL)/14; key(sw,'scale',(max(.001,34*ease(u)),)*2+(9*max(0,1-u)+.001,),f)
+for f,h in((1,True),(t0,False),(t0+15,True),(BL,False),(BL+15,True)): sw.hide_render=h; sw.keyframe_insert('hide_render',frame=f)
 # ---------- set
 def cobble():
     m=bpy.data.materials.new('cob'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']; N_=nt.nodes.new
@@ -355,8 +380,8 @@ st=NN('ShaderNodeTexVoronoi'); st.inputs['Scale'].default_value=95; L(tc.outputs
 ad=NN('ShaderNodeMix'); ad.data_type='RGBA'; ad.blend_type='ADD'; ad.inputs[0].default_value=1; L(nc.outputs[2],ad.inputs[6]); L(sr.outputs[0],ad.inputs[7])
 sky=mixc(dc.outputs[2],ad.outputs[2],None); bg=NN('ShaderNodeBackground'); L(sky.outputs[2],bg.inputs[0]); out=NN('ShaderNodeOutputWorld'); L(bg.outputs[0],out.inputs[0])
 def kv(sock,v,f): sock.default_value=v; sock.keyframe_insert('default_value',frame=f)
-for f,v in((1,0),(t0-1,0),(t0+5,1)): kv(sky.inputs[0],v,f)
-for f,v in((1,.85),(t0-1,.85),(t0+5,1.5)): kv(bg.inputs[1],v,f)
+for f,v in((1,0),(t0-1,0),(t0+5,1),(BL,1),(BL+10,0)): kv(sky.inputs[0],v,f)
+for f,v in((1,.85),(t0-1,.85),(t0+5,1.5),(BL,1.5),(BL+10,.85)): kv(bg.inputs[1],v,f)
 # ---------- lights
 def light(kind,loc,to,e,c,size=1):
     l=bpy.data.lights.new('l',kind); l.color=c; l.energy=e
@@ -366,24 +391,25 @@ def light(kind,loc,to,e,c,size=1):
     o=link(bpy.data.objects.new('l',l)); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return l
 def le(l,ks):
     for f,v in ks: l.energy=v; l.keyframe_insert('energy',frame=f)
-sun=light('SUN',(-14,-10,9),(0,0,2),5.5,(1,.62,.32),2.5); le(sun,((1,5.5),(t0-1,5.5),(t0+4,.06)))
-rim=light('AREA',(5,6,8),(0,0,4),500,(1,.45,.3),2.5); le(rim,((1,500),(t0-1,500),(t0+5,420)))
+sun=light('SUN',(-14,-10,9),(0,0,2),5.5,(1,.62,.32),2.5); le(sun,((1,5.5),(t0-1,5.5),(t0+4,.06),(BL,.06),(BL+10,5.5)))
+rim=light('AREA',(5,6,8),(0,0,4),500,(1,.45,.3),2.5); le(rim,((1,500),(t0-1,500),(t0+5,420),(BL,420),(BL+10,500)))
 rim.color=(1,.5,.3)
-ck=light('AREA',(0,-31,17),(0,0,3),0,(.22,.45,1),14); le(ck,((1,0),(t0-1,0),(t0+2,30000),(t0+9,5000),(t0+20,7000)))
-cb=light('POINT',(0,-36,18),(0,0,0),0,(.2,.4,1),3); le(cb,((1,0),(t0-1,0),(t0+8,9000)))
-fk=light('AREA',(-3.2,-5,5.6),(0,0,4),0,(.3,.55,1),2); le(fk,((1,0),(t0-1,0),(t0+6,90)))
-wk=light('AREA',(3.2,-4.4,4.6),(0,0,4.3),45,(1,.75,.55),2.2); le(wk,((1,45),(t0-1,45),(t0+5,20)))
+ck=light('AREA',(0,-31,17),(0,0,3),0,(.22,.45,1),14); le(ck,((1,0),(t0-1,0),(t0+2,30000),(t0+9,5000),(t0+20,7000),(BL-1,7000),(BL+1,40000),(BL+9,0)))
+cb=light('POINT',(0,-36,18),(0,0,0),0,(.2,.4,1),3); le(cb,((1,0),(t0-1,0),(t0+8,9000),(BL,9000),(BL+8,0)))
+fk=light('AREA',(-3.2,-5,5.6),(0,0,4),0,(.3,.55,1),2); le(fk,((1,0),(t0-1,0),(t0+6,90),(BL,90),(BL+8,0)))
+wk=light('AREA',(3.2,-4.4,4.6),(0,0,4.3),45,(1,.75,.55),2.2); le(wk,((1,45),(t0-1,45),(t0+5,20),(BL,20),(BL+10,45)))
 for x in(-3.2,3.2): light('AREA',(x,12,3),(x,4,1.5),120,(1,.6,.25),2.5)
 # ---------- Barry acting (extremes on purpose: anticipate, hit, settle)
-CLK=66
-SH=[(1,(8,0,6)),(14,(8,0,6)),(19,(20,0,4)),(29,(-112,0,16)),(33,(-104,0,13)),(CLK-6,(-104,0,12)),(CLK-2,(-60,0,-20)),(CLK+2,(-122,0,-10)),(CLK+7,(-114,0,-12)),(N,(-116,0,-13))]
-EL=[(1,(-10,0,0)),(19,(-20,0,0)),(29,(-40,0,0)),(33,(-32,0,0)),(CLK-2,(-92,0,0)),(CLK+2,(-14,0,0)),(CLK+7,(-24,0,0)),(B_END+4,(-24,0,0)),(B_END+16,(-46,0,0)),(N,(-46,0,0))]
-SL=[(1,(6,0,-8)),(CLK-2,(16,0,-6)),(CLK+2,(-24,0,-34)),(CLK+9,(8,0,-14)),(N,(6,0,-14))]
-TO=[(1,(0,0,0)),(18,(5,0,-5)),(29,(-3,0,6)),(CLK-2,(9,0,-18)),(CLK+2,(-9,0,14)),(CLK+8,(-3,0,8)),(B_END,(-3,0,8)),(B_END+14,(2,0,-2)),(N,(3,0,-3))]
-HD=[(1,(4,0,-14)),(12,(4,0,-14)),(20,(9,4,-4)),(28,(-5,-6,10)),(34,(-2,-5,7)),(CLK-2,(8,0,10)),(CLK+2,(-10,0,-8)),(CLK+9,(-4,4,-4)),(B_END,(-6,0,2)),(B_END+16,(-6,0,2)),(B_END+22,(3,-9,-10)),(B_END+30,(0,-7,-8)),(N,(0,-7,-8))]
-LID=[(1,.02),(21,.02),(24,-.12),(27,.02),(CLK-4,.02),(CLK,.2),(CLK+8,.02),(B_END+1,.03),(B_END+6,.03),(B_END+8,-.16),(B_END+11,.03),(N,.01)]
-BRL=[(1,0.),(18,-.02),(26,0.),(N,0.)]; BRR=[(1,0.),(20,0.),(27,.13),(33,.11),(B_END+17,.02),(B_END+23,.17),(B_END+28,.14),(N,.14)]
-MO=[(1,.2),(A_END-16,.2),(A_END-13,1.0),(A_END-9,.35),(A_END-6,.9),(A_END-2,.2),(B_END+26,.2),(B_END+29,1.1),(B_END+33,.4),(B_END+36,1.2),(B_END+42,.25),(N,.25)]
+CLK=122; CL2=284
+SH=[(1,(8,0,6)),(48,(8,0,6)),(54,(22,0,4)),(65,(-112,0,16)),(70,(-104,0,13)),(CLK-6,(-104,0,12)),(CLK-2,(-60,0,-20)),(CLK+2,(-122,0,-10)),(CLK+7,(-114,0,-12)),(CL2-7,(-116,0,-13)),(CL2-2,(-92,0,-24)),(CL2+3,(-130,0,-6)),(CL2+9,(-118,0,-10)),(E_END+3,(-114,0,-10)),(E_END+14,(14,0,8)),(N,(8,0,6))]
+EL=[(1,(-10,0,0)),(54,(-20,0,0)),(65,(-40,0,0)),(70,(-32,0,0)),(CLK-6,(-32,0,0)),(CLK-2,(-92,0,0)),(CLK+2,(-14,0,0)),(CLK+7,(-24,0,0)),(D_END,(-24,0,0)),(D_END+2,(-46,0,0)),(C_END,(-46,0,0)),(CL2-2,(-90,0,0)),(CL2+3,(-8,0,0)),(CL2+9,(-22,0,0)),(E_END+3,(-30,0,0)),(E_END+14,(-14,0,0)),(N,(-14,0,0))]
+SL=[(1,(6,0,-8)),(CLK-2,(16,0,-6)),(CLK+2,(-24,0,-34)),(CLK+9,(8,0,-14)),(CL2-2,(14,0,-6)),(CL2+3,(-30,0,-38)),(CL2+12,(6,0,-12)),(E_END+22,(6,0,-12)),(E_END+29,(-26,0,-4)),(N,(-18,0,-6))]
+TO=[(1,(0,0,0)),(20,(0,0,4)),(50,(5,0,-5)),(65,(-3,0,6)),(CLK-2,(9,0,-18)),(CLK+2,(-9,0,14)),(CLK+8,(-3,0,8)),(D_END,(-3,0,8)),(D_END+14,(2,0,-2)),(CL2-2,(10,0,-16)),(CL2+3,(-10,0,14)),(CL2+12,(-2,0,6)),(E_END+16,(0,0,4)),(E_END+18,(4,0,4)),(E_END+22,(0,0,0)),(N,(0,0,0))]
+HD=[(1,(4,0,-24)),(24,(4,0,-24)),(32,(8,0,14)),(46,(6,0,14)),(55,(9,4,-4)),(64,(-5,-6,10)),(70,(-2,-5,7)),(CLK-2,(8,0,10)),(CLK+2,(-10,0,-8)),(CLK+9,(-4,4,-4)),(D_END,(-6,0,2)),(D_END+8,(-6,0,2)),(D_END+14,(3,-9,-10)),(D_END+22,(0,-7,-8)),(CL2-2,(8,0,8)),(CL2+3,(-9,0,-6)),(E_END,(-3,0,0)),(E_END+17,(-2,0,0)),(E_END+21,(-2,-5,-30)),(E_END+25,(-2,-5,-30)),(E_END+31,(3,4,2)),(N,(2,4,2))]
+LID=[(1,.02),(28,.02),(30,-.14),(33,.02),(56,.02),(59,-.12),(62,.02),(CLK-4,.02),(CLK,.2),(CLK+8,.02),(D_END+1,.03),(D_END+6,.03),(D_END+8,-.16),(D_END+11,.03),(C_END,.01),(E_END+16,.02),(E_END+18,.12),(E_END+26,.02),(N,.01)]
+BRL=[(1,0.),(54,-.02),(62,0.),(N,0.)]; BRR=[(1,0.),(56,0.),(63,.13),(70,.11),(D_END+9,.02),(D_END+15,.17),(D_END+20,.14),(C_END,.14),(E_END+20,.02),(E_END+27,.15),(N,.13)]
+def talk(a,b,n): return [(a-1,.2)]+[(a+(b-a)*(i+.5)/n,(1.15 if i%2==0 else .45)) for i in range(n)]+[(b,.2)]
+MO=[(1,.2)]+talk(66,90,7)+talk(D_END+13,D_END+29,5)+talk(E_END+25,E_END+43,4)+[(N,.2)]
 fn=lambda t:back(t,1.3)
 for f in range(1,N+1):
     br=math.sin(f*.13)
@@ -407,21 +433,28 @@ def shoot(o,f,loc,to,lens,focus,fst,roll=0):
     o.data.lens=lens; o.data.dof.focus_distance=focus; o.data.dof.aperture_fstop=fst
     for p in('location','rotation_euler'): o.keyframe_insert(p,frame=f)
     for p in('lens','dof.focus_distance'): o.data.keyframe_insert(p,frame=f)
-ca,cb_,cc=cam('A'),cam('B'),cam('C')
+ca,cb_,cc,cdd,ce,cf=(cam(q) for q in 'ABCDEF')
 def shake(f,a0,amp):
     g=f-a0; 
     if g<0: return Vector((0,0,0))
     k=amp*math.exp(-g/5); return Vector((k*math.sin(g*2.9),0,k*math.cos(g*3.7)))
 def lerp(a,b,u): return Vector(a).lerp(Vector(b),u)
 for f in range(1,A_END+2):
-    u=f/A_END; L_=lerp((-1.6,-9.6,4.3),(-1.0,-8.2,4.4),ease(u)); T_=lerp((.45,0,4.55),(.5,0,4.7),u); shoot(ca,f,L_,T_,52,(L_-Vector((0,-.6,4.8))).length,.7,roll=-2+3*u)
+    u=f/A_END; k=ease((f-50)/14); L_=lerp((-2.6,-10.2,3.4),(-1.0,-8.0,4.4),ease(u)); T_=lerp((.1,0,3.9),(.5,0,4.7),ease(u)); shoot(ca,f,L_,T_,52,(L_-Vector((0,-.6,4.8))).length,.8,roll=-2+3*u)
 for f in range(A_END,B_END+2):
-    u=(f-A_END)/(B_END-A_END); th=track([(A_END,.62),(FZ,.42),(FZ+18,-.12),(B_END,-.52)],f); r=track([(A_END,9.6),(FZ,8.8),(FZ+14,10.6),(B_END,10.2)],f)
-    L_=Vector((r*math.sin(th),r*math.cos(th)-1.0,track([(A_END,1.7),(FZ,1.6),(B_END,1.1)],f)))+shake(f,FZ,.28)
+    th=track([(A_END,.62),(FZ,.42),(FZ+18,-.12),(B_END,-.40)],f); rr=track([(A_END,9.6),(FZ,8.8),(FZ+14,10.6),(B_END,10.2)],f)
+    L_=Vector((rr*math.sin(th),rr*math.cos(th)-1.0,track([(A_END,1.7),(FZ,1.6),(B_END,1.1)],f)))+shake(f,FZ,.28)
     T_=Vector((0,-8,track([(A_END,3.6),(FZ,3.9),(FZ+16,9.4),(B_END,9.8)],f))); shoot(cb_,f,L_,T_,track([(A_END,27.),(FZ,27.),(FZ+16,21.),(B_END,21.)],f),(L_-Vector((0,-7,3))).length,2.0,roll=track([(A_END,3.),(FZ,3.),(FZ+3,-4.),(B_END,0.)],f))
-for f in range(B_END,N+1):
-    u=(f-B_END)/(N-B_END); L_=lerp((-2.4,-9.4,3.2),(-1.4,-7.9,3.9),ease(u)); T_=lerp((.35,0,4.5),(.4,0,4.7),u); shoot(cc,f,L_,T_,50,(L_-Vector((0,-.6,4.7))).length,.8,roll=2-3*u)
-for f,c in((1,ca),(A_END+1,cb_),(B_END+1,cc)): mk=S.timeline_markers.new(c.name,frame=f); mk.camera=c
+for f in range(B_END,D_END+2):
+    u=ease((f-B_END)/(D_END-B_END)); L_=lerp((-1.6,-2.9,2.4),(-.9,-2.6,7.0),u); T_=lerp((-4.0,-7.6,5.4),(.4,-20,9.5),u); shoot(cdd,f,L_,T_,25,track([(B_END,4.8),(D_END,9.)],f),1.6,roll=-5+9*u)
+for f in range(D_END,C_END+2):
+    u=(f-D_END)/(C_END-D_END); L_=lerp((-2.4,-9.4,3.2),(-1.2,-7.4,4.0),ease(u)); T_=lerp((.35,0,4.5),(.4,0,4.7),u); shoot(cc,f,L_,T_,50,(L_-Vector((0,-.6,4.7))).length,.8,roll=2-3*u)
+for f in range(C_END,E_END+2):
+    th=track([(C_END,-.42),(E_END,-.62)],f); rr=track([(C_END,8.6),(BL,8.0),(BL+8,10.4),(E_END,10.8)],f)
+    L_=Vector((rr*math.sin(th),rr*math.cos(th)-1,1.5))+shake(f,BL,.45); T_=Vector((0,-8,track([(C_END,6.2),(BL,6.4),(E_END,8.6)],f))); shoot(ce,f,L_,T_,22,(L_-Vector((0,-3,3))).length,2.4,roll=track([(C_END,-3.),(BL,-3.),(BL+3,5.),(E_END,1.)],f))
+for f in range(E_END,N+1):
+    u=(f-E_END)/(N-E_END); L_=lerp((1.4,-10.4,3.9),(1.0,-9.0,4.2),ease(u))+shake(f,E_END+17,.10); T_=lerp((-1.5,0,3.9),(-1.4,0,4.05),u); shoot(cf,f,L_,T_,40,(L_-Vector((0,-.6,4.7))).length,2.2,roll=-1)
+for f,c in((1,ca),(A_END+1,cb_),(B_END+1,cdd),(D_END+1,cc),(C_END+1,ce),(E_END+1,cf)): mk=S.timeline_markers.new(c.name,frame=f); mk.camera=c
 S.camera=ca
 # shot C: bring one frozen noob beside him so frame has depth is already given by spots; hide nothing
 S.frame_start=1;S.frame_end=N;S.render.fps=FPS
