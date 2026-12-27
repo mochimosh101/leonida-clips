@@ -15,6 +15,10 @@ face against huge chaos, one short wind-up, a sudden burst, then dust and cloth 
 a clip whose big action comes out as a small lean or a drift. The picture must already have the light and the depth, because the
 clip only moves what is in it. Take the ideas only, never that video's characters, jokes or shots.
 
+Stories come in two or three parts (Mochi, 2026-12-27: longer, more hooking, told in parts). Each part beats its own rival and
+ends on a cliffhanger; the last one solves the mystery. `current.plan` in the state holds the answer. The next part is written
+by itself once the part before it is posted, and `edit_from` can then point to a picture from that earlier part.
+
 `barry-grok.yml` writes the story, checks each clip, cuts, reviews and posts. A session only makes what
 `state/grok-jobs.json` on `main` lists. The rest happens by itself.
 

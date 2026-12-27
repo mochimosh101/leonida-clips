@@ -72,10 +72,15 @@ blocky avatars with printed faces that never move, so any character can speak at
 picture and one silent 6-second clip made by an AI video generator. Your lines are laid over it with a different voice for
 each person. The viewer decides in two seconds, so every line has to earn the next one.
 
-THE STORY (45 to 60 seconds, 11 to 14 shots, 85 to 145 spoken words in total)
+STORIES COME IN PARTS. One town, one rule, one mystery, told in two or three Shorts. Every part has its own rival or problem that
+is really beaten, so it is worth watching alone, and it ends on a picture that makes the next part impossible to skip.
+
+ONE PART (60 to 80 seconds, 13 to 15 shots, 110 to 170 spoken words in total)
 1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
    live under it. The rule has to be something you SEE happen to a body or an object at once.
    Model: "In this town, every lie makes you shorter. And I'm a salesman."
+   Then, inside the first fifteen seconds, plant THE MYSTERY: one odd thing about this town that nobody can explain, shown and
+   said in a few words, and left hanging. Model: hundreds of stone people stand in a queue. "Nobody knows what for."
 2. PROOF. Two or three fast gags, each a new person and place. One shows the worst that can happen (someone is gone, and
    it is funny). One plants, as a throwaway joke, the exact detail that wins the ending.
    And one is BIG: the rule at a ridiculous scale, a whole hillside, a sky, an ocean.
@@ -84,8 +89,14 @@ THE STORY (45 to 60 seconds, 11 to 14 shots, 85 to 145 spoken words in total)
 4. CLUE. A small odd detail about the rival that a sharp viewer can solve before Barry does.
 5. LOWEST POINT. Barry does the very thing the rule punishes, on purpose, in front of everyone. It looks like he lost.
 6. TWIST. The punishment was the plan: the rule itself beats the rival, and shows what he really is.
-7. BUTTON. The last two shots pay off an early joke, escalate it as far as it goes, and stop on the funniest word.
-   Never a moral, never "part two", never a summary, never a line after the joke.
+7. BUTTON. Then two shots pay off an early joke, escalate it as far as it goes, and stop on the funniest word.
+   Never a moral, never the words "part two", never a summary, never a line after the joke.
+8. CLIFFHANGER, the last shot, except in the final part. The mystery from the start moves: something still turns, something dead
+   answers, someone is not who we thought. One huge or creepy picture and one short calm line that opens a bigger question.
+   It has to be a real event, and the next part starts from it. The final part answers the whole mystery with a twist that was
+   there to see in part one, and has no cliffhanger.
+Every eight seconds or so the viewer gets a new reason to stay: a question, a turn, a threat that comes closer. Let them guess
+wrong once.
 The viewer sees the danger before Barry does. Barry does one kind thing on the way, so people root for him. His luck turns at
 least twice. People end up baffled, never hurt. The last shot brings back a person, prop or line from the opening. No ending
 that is only a pun, no fake endings, no jump scares, and never ask viewers to feel guilty or to comment.
@@ -128,7 +139,8 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
 - Every face stays visible in every shot: hats sit above the eyes, and nobody is hidden by a prop unless that is the joke.
 - A giant's whole head, hat included, sits between a quarter and a third of the way down, with empty sky above it. The app's
   buttons cover the top of the screen.
-- `same_as`: the earlier shot whose picture this one is edited from, when a place or a new person must look the same.
+- `same_as`: the earlier shot whose picture this one is edited from, when a place or a new person must look the same. In a later
+  part, a minus number means a shot of the part before it: -4 is its shot 4. Use it for everyone and every place that comes back.
 MOVEMENT. This is what people watch again. Every clip is a burst, not a drift.
 - Three beats: a tiny wind-up (he crouches, the ground trembles), a sudden burst, then a moment where everything settles.
 - The world answers the action: a ring of dust, bouncing gravel, a rattling window, hats that hop, cloth that whips, a crowd that
@@ -172,6 +184,8 @@ better. Go through it line by line:
 - Would someone replay the biggest moment? If the movement is only a lean, a nod or a turn, make it a burst with consequences. Is
   there real scale, changing light, and a moment where the picture is funny without words?
 - Is the clue planted early and fair? Does the rule itself beat the rival? Does the last word get the biggest laugh?
+- Is there a mystery within fifteen seconds that a viewer needs solved? Does the last shot make waiting for the next part hurt, or,
+  in the final part, does the answer surprise and still feel fair?
 - Does each shot look clearly different from the one before it?
 Keep to every limit in your instructions."""
 
@@ -188,13 +202,17 @@ class Shot(BaseModel):
     clip: str
     camera: Literal["hold", "push_in", "pull_back", "follow", "orbit"] = "hold"
     must_show: str
-    same_as: int = Field(0, description="number of the earlier shot this picture is edited from, 0 for the base picture")
+    same_as: int = Field(0, description="number of the earlier shot this picture is edited from, 0 for the base picture, minus "
+                                        "the shot number for a shot of the previous part")
 
 
 class Story(BaseModel):
-    title: str = Field(description='starts with "In THIS town," and states the rule, under 70 characters, one emoji at most')
+    title: str = Field(description='starts with "In THIS town," and states the rule or the danger of this part, under 60 characters, one emoji at most, no part number')
     description: str
     tags: list[str]
+    parts: int = Field(2, description="how many parts the whole story has, 2 or 3; keep the number when continuing one")
+    plan: str = Field("", description="for the writers only: the answer to the mystery, where it is planted, and what happens in each "
+                      "part that is still to come")
     shots: list[Shot]
 
 
@@ -249,25 +267,27 @@ def save_state(s: dict) -> None:
     json.dump(jobs(s), open(JOBS, "w"), indent=1, ensure_ascii=False)
 
 
-def valid(st: Story) -> str:
-    """Why a draft can't be used, or an empty string."""
-    if not 9 <= len(st.shots) <= 15:
+def valid(st: Story, before: int = 0) -> str:
+    """Why a draft can't be used, or an empty string. `before` is how many shots the previous part has."""
+    if not 11 <= len(st.shots) <= 16:
         return f"{len(st.shots)} shots"
     if any(not 1 <= len(s.lines) <= 3 for s in st.shots):
         return "a shot needs one to three lines"
     silent = [x for s in st.shots for x in s.lines if x.who == "action"]
-    if len(silent) > 7 or any(x.say.strip() or not 0.8 <= x.seconds <= 2.6 for x in silent):
-        return "action lines are silent, 1.0 to 2.2 seconds, seven at most"
+    if len(silent) > 8 or any(x.say.strip() or not 0.8 <= x.seconds <= 2.6 for x in silent):
+        return "action lines are silent, 1.0 to 2.2 seconds, eight at most"
     if sum(s.camera != "hold" for s in st.shots) < 3:
         return "the camera moves in fewer than three shots"
     long = [i for i, s in enumerate(st.shots, 1) if any(x.who != "action" and not 1 <= len(x.say.split()) <= 15 for x in s.lines)]
     if long:
         return f"line length in shots {long}"
     words = sum(len(x.say.split()) for s in st.shots for x in s.lines)
-    if not 70 <= words <= 165:
+    if not 95 <= words <= 190:
         return f"{words} spoken words"
-    if any(s.same_as < 0 or s.same_as >= i for i, s in enumerate(st.shots, 1)):
-        return "same_as points forward"
+    if not 2 <= st.parts <= 3 or not st.plan.strip():
+        return "two or three parts, with a plan"
+    if any(s.same_as < -before or s.same_as >= i for i, s in enumerate(st.shots, 1)):
+        return "same_as points to a shot that does not exist"
     return ""
 
 
@@ -280,6 +300,15 @@ def write_story(cfg: dict, state: dict) -> dict | None:
     ask = ("Think of eight town rules. For each, picture the first two seconds and the final twist. Pick the one a stranger "
            "would stop scrolling for and that has the cleverest ending, and write it. Earlier titles:\n" + ("\n".join(seen) or "(none)"))
 
+    prev = state.get("series")        # the part before this one, when a story is still running
+    part, before = (prev["part"] + 1, len(prev["shots"])) if prev else (1, 0)
+    if prev:
+        told = "\n".join(f"{n}. {spoken(x)}\n   picture: {x['picture']}\n   clip: {x['clip']}" for n, x in enumerate(prev["shots"], 1))
+        ask = (f"Write part {part} of {prev['parts']} of this story{', the FINAL part' if part == prev['parts'] else ''}. It starts from the "
+               "cliffhanger, and its first line catches up someone who never saw the part before, in one breath. Keep the rule, the cast and "
+               "every fact. A new rival or a worse danger, new gags, bigger pictures than before.\n"
+               f"THE PLAN\n{prev['plan']}\n\nPART {prev['part']}: {prev['title']}\n{told}\n\nEarlier titles:\n" + "\n".join(seen))
+
     def draft(content: str) -> Story | None:
         # streamed: the SDK refuses a plain request this long ("Streaming is required ...")
         with client.messages.stream(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
@@ -288,14 +317,16 @@ def write_story(cfg: dict, state: dict) -> dict | None:
     note = ""
     for _ in range(3):
         st = draft(ask + note)
-        why = valid(st) if st else "no story returned"
+        why = valid(st, before) if st else "no story returned"
         if not why:
-            better = draft(f"{PUNCH_UP}\n\nEarlier titles:\n" + "\n".join(seen) + "\n\nDRAFT\n" + st.model_dump_json(indent=1))
-            st = better if better and not valid(better) else st
+            context = f"{ask}\n\n" if prev else "It is part 1.\n\n"
+            better = draft(f"{context}{PUNCH_UP}\n\nEarlier titles:\n" + "\n".join(seen) + "\n\nDRAFT\n" + st.model_dump_json(indent=1))
+            st = better if better and not valid(better, before) else st
             sid = dt.datetime.now(dt.timezone.utc).strftime("%y%m%d%H%M")
             shots = [{**s.model_dump(), "take": 1, "redo": "picture", "picture_post": "", "check": None} for s in st.shots]
             return {"id": sid, "status": "clips", "title": st.title, "description": st.description, "tags": st.tags,
-                    "shots": shots, "redos": 0}
+                    "story": prev["story"] if prev else sid, "part": part, "parts": prev["parts"] if prev else st.parts, "plan": st.plan,
+                    "before": [x["picture_post"] for x in prev["shots"]] if prev else [], "shots": shots, "redos": 0}
         print(f"draft not usable: {why}")
         note = f"\n\nYour last draft was not usable ({why}). Follow the limits exactly."
     return None
@@ -308,6 +339,10 @@ def spoken(shot: dict) -> str:
 
 def clip_key(story: dict, n: int) -> str:
     return f"barrygrok-{story['id']}-{n:02d}-t{story['shots'][n - 1]['take']}"
+
+
+def full_title(cur: dict) -> str:
+    return f"{cur['title']} (Part {cur['part']})" if cur.get("parts", 1) > 1 else cur["title"]
 
 
 def jobs(state: dict) -> dict:
@@ -323,10 +358,13 @@ def jobs(state: dict) -> dict:
                 j["use_picture"] = s["picture_post"]
             else:
                 src = s["same_as"]
-                j["edit_from"] = (cur["shots"][src - 1]["picture_post"] or f"the picture made for shot {src}") if src else BASE_PICTURE
+                if src < 0:
+                    j["edit_from"] = cur["before"][-src - 1] or BASE_PICTURE
+                else:
+                    j["edit_from"] = (cur["shots"][src - 1]["picture_post"] or f"the picture made for shot {src}") if src else BASE_PICTURE
                 j["picture_prompt"] = f"{s['picture'].strip()} {STYLE}"
             out.append(j)
-    return {"story": cur["id"] if cur else "", "title": cur["title"] if cur else "", "jobs": out}
+    return {"story": cur["id"] if cur else "", "title": full_title(cur) if cur else "", "jobs": out}
 
 
 def find_clip(clips: str, story: dict, n: int) -> str:
@@ -600,7 +638,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
     return script
 
 
-def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
+def review_cut(path: str, script: list[dict], cur: dict) -> tuple[float, str]:
     """Median of three reviews, with the same fatal rules as the other stories."""
     import statistics
     from autoclip.visual_qa import review
@@ -611,6 +649,9 @@ def review_cut(path: str, script: list[dict]) -> tuple[float, str]:
            "speaking, yellow is Kevin (yellow head, blue torso), pink is Mia (purple hair, pink jacket), red is the rival, light "
            "blue is someone else in town. A line may play over the person being spoken to or about. Size changes are the story. Some moments have no words on purpose: the action plays, "
            "and the camera may move or jolt.")
+    if cur.get("parts", 1) > 1:
+        ctx += (f" This is part {cur['part']} of {cur['parts']} of one story"
+                + (". It ends on a cliffhanger on purpose." if cur["part"] < cur["parts"] else ", the last one."))
     runs = []
     for _ in range(3):
         _, r = review(path, kind="Roblox-style 3D comedy story Short with captions", context=ctx, script=script,
@@ -679,7 +720,7 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
     out = os.path.join(clips, f"ready-{cur['id']}.mp4")
     for _ in range(MAX_CUTS):
         script = cut(cfg, cur, clips, out)
-        med, report = review_cut(out, script)
+        med, report = review_cut(out, script, cur)
         cur["qa"] = report[:3000]
         print(f"QA reviewer: {report}")
         if med >= float(cfg.get("skit_pass_median", 8)):
@@ -705,12 +746,20 @@ def post(cfg: dict, state: dict, clips: str) -> None:
     from autoclip.outro import description_block, maybe_append
     cur, yt = state["current"], cfg["youtube"]
     video = maybe_append(os.path.join(clips, f"ready-{cur['id']}.mp4"), cfg)
-    desc = (cur["description"].strip() + "\n\nMade by Spawn Point. Not affiliated with Roblox Corporation.\n"
+    earlier = [p for p in state["posted"] if cur.get("part", 1) > 1 and p.get("story") == cur["story"]]
+    links = "".join(f"\nPart {p['part']}: https://youtube.com/shorts/{p['youtube_id']}" for p in earlier)
+    desc = (cur["description"].strip() + ("\n" + links if links else "") + "\n\nMade by Spawn Point. Not affiliated with Roblox Corporation.\n"
             "#Roblox #RobloxStory #Shorts" + description_block(cfg))
     tags = list(dict.fromkeys(cur["tags"] + ["roblox story", "in this town", "roblox animation"] + yt["base_tags"]))
-    vid = youtube.upload(video, f"{cur['title']} #roblox #shorts"[:100], desc, tags, yt, synthetic_label=False)
-    state["posted"].append({"id": cur["id"], "title": cur["title"], "youtube_id": vid, "style": "grok",
+    vid = youtube.upload(video, f"{full_title(cur)} #roblox #shorts"[:100], desc, tags, yt, synthetic_label=False)
+    state["posted"].append({"id": cur["id"], "title": full_title(cur), "youtube_id": vid, "style": "grok",
                             "posted_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    if cur.get("parts", 1) > 1:        # a one-off story in between doesn't end a running one
+        state["series"] = None
+        state["posted"][-1].update(story=cur.get("story", cur["id"]), part=cur["part"])
+        if cur["part"] < cur["parts"]:
+            state["series"] = {k: cur[k] for k in ("title", "part", "parts", "plan")} | {"story": cur.get("story", cur["id"]), "shots": [
+                {k: x[k] for k in ("lines", "picture", "clip", "picture_post")} for x in cur["shots"]]}
     state["current"] = None
     print(f"uploaded https://youtube.com/shorts/{vid}")
 
