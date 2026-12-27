@@ -1,1568 +1,5 @@
 {
- "queue": [
-  {
-   "story": "202612272052-1",
-   "part": 1,
-   "parts": 2,
-   "title": "In THIS town, if you say NO, lightning strikes ⚡",
-   "description": "Kevin has never said no to anyone, so he gives away every cookie he baked for the Bake Off. Slayer finds a way to use the town's no-saying rule to take everything.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "lightning",
-    "say no",
-    "underdog",
-    "cookie",
-    "bake off",
-    "loophole",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "In THIS town, if you say no, lightning strikes you.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "townie1",
-      "townie2",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So the mayor got asked to dance. He danced.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "townie1",
-      "townie2"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "dance",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "stars",
-     "sign": "MAIN STREET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "A gym bro got asked to carry Grandma home.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "home_two",
-     "chars": [
-      "townie3",
-      "townie4"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "carry",
-      "wave"
-     ],
-     "holds": [
-      "bag",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The mailman got asked for his letters. All of them.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "market_two",
-     "chars": [
-      "townie5",
-      "townie6"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cheer"
-     ],
-     "holds": [
-      "letter",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "One kid said no to homework.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "classroom_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "smug",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "point"
-     ],
-     "holds": [
-      "",
-      "book"
-     ],
-     "fx": "",
-     "sign": "SCHOOL",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Zap. His hair is still smoking.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "classroom_two",
-     "chars": [
-      "townie7",
-      "townie8"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I'm Kevin. I have never said no. Ever.",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave"
-     ],
-     "holds": [
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I baked twelve cookies for the Bake Off at sunset.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "12",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin! Can I have a cookie?",
-     "voice": "mia",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "walk_in",
-      "think"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Uh, sure!",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "eat"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But then the whole street wanted one too.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "townie2",
-      "townie5"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "eat",
-      "eat"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "1",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Everyone asks me for stuff. Nobody asks me to play.",
-     "voice": "kevin",
-     "mood": "sad",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "shake",
-      "think"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then say no for once.",
-     "voice": "mia",
-     "mood": "calm",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Um... no thank you?",
-     "voice": "kevin",
-     "mood": "funny",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "ouch",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Tiny zap. Smoking hair. Cookie safe.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "street_solo",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "get_up"
-     ],
-     "holds": [
-      "cookie"
-     ],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But in the town square, Slayer found a trick.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "neutral",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "think",
-      "think"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "TOWN SQUARE",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey town! Can I have your money?",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "scared",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Nobody could say no. So everybody paid.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "happy",
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cry",
-      "cry"
-     ],
-     "holds": [
-      "money",
-      "",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "$5,000",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hey! No, stop that!",
-     "voice": "kevin",
-     "mood": "angry",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Huge zap. I was out cold.",
-     "voice": "narrator",
-     "mood": "shocked",
-     "setup": "street_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "sleep",
-      "point",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Now promise you'll never ask me anything.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "smug",
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "nod",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Every single person awake promised.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "street_crowd",
-     "chars": [
-      "slayer",
-      "kevin",
-      "townie2"
-     ],
-     "exprs": [
-      "smug",
-      "neutral",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "strut",
-      "sleep",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At sunset, I ask the King for the kingdom.",
-     "voice": "slayer",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "mia"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "scared"
-     ],
-     "holds": [
-      "money",
-      ""
-     ],
-     "fx": "",
-     "sign": "SUNSET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I woke up in Barry's shop.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "get_up"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Big zap, lad. You missed a takeover.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "But then the door slammed open.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "walk_in"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry. Can I have your shop?",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "slayer"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "point"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "And Barry just smiled.",
-     "voice": "narrator",
-     "mood": "whisper",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  },
-  {
-   "story": "202612272052-1",
-   "part": 2,
-   "parts": 2,
-   "title": "In THIS town, if you say NO, lightning strikes ⚡ (Part 2)",
-   "description": "The zap that knocked Kevin out means he never made Slayer's promise. He is the one person who can still ask Slayer a question, but winning costs him his last cookie.",
-   "tags": [
-    "roblox",
-    "roblox story",
-    "in this town",
-    "spawn point",
-    "kevin",
-    "barry",
-    "lightning",
-    "say no",
-    "underdog",
-    "cookie",
-    "bake off",
-    "loophole",
-    "shorts"
-   ],
-   "beats": [
-    {
-     "say": "I had one cookie. Slayer had the whole town.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show"
-     ],
-     "holds": [
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "1",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Barry told him to come back at sunset.",
-     "voice": "narrator",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "check_time"
-     ],
-     "holds": [
-      "clock"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer stomped out for the castle.",
-     "voice": "narrator",
-     "mood": "angry",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "walk_out"
-     ],
-     "holds": [],
-     "fx": "door_slam",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Psst. Who never made his promise, lad?",
-     "voice": "barry",
-     "mood": "whisper",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Me! I was asleep! I never promised!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "shop_customer_closeup",
-     "chars": [
-      "kevin"
-     ],
-     "exprs": [
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "jump"
-     ],
-     "holds": [
-      "cookie"
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So I ran for the castle.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "mia"
-     ],
-     "exprs": [
-      "angry",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Hurry! The King can't say no either!",
-     "voice": "mia",
-     "mood": "tense",
-     "setup": "street_two",
-     "chars": [
-      "mia",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "run"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At the castle, Slayer bowed to the King.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie8"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "bow",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "CASTLE",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Your Majesty. Can I have your kingdom?",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "townie8"
-     ],
-     "exprs": [
-      "smug",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The King opened his mouth. Thunder rolled.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "castle_two",
-     "chars": [
-      "townie8",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "scared",
-      "strut"
-     ],
-     "holds": [],
-     "fx": "thunder",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Slayer! Can I ask you something first?",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "slayer",
-      "townie8"
-     ],
-     "exprs": [
-      "angry",
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "run",
-      "point",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      "",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Ha! Nobody can ask me. They promised.",
-     "voice": "slayer",
-     "mood": "angry",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "smug",
-      "neutral"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "think"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Not me. I was asleep.",
-     "voice": "kevin",
-     "mood": "calm",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "smug",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "nod",
-      "scared"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Uh... sure.",
-     "voice": "slayer",
-     "mood": "funny",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "facepalm",
-      "nod"
-     ],
-     "holds": [
-      "",
-      "cookie"
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Will you give everyone their stuff back?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "angry"
-     ],
-     "action": "",
-     "actions": [
-      "point",
-      "shake"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No way, noob!",
-     "voice": "slayer",
-     "mood": "shocked",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "shocked",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "knockback",
-      "scared"
-     ],
-     "holds": [],
-     "fx": "lightning",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "The biggest zap ever. His hair turned to smoke.",
-     "voice": "narrator",
-     "mood": "funny",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "shocked",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "fall",
-      "cheer",
-      "cheer"
-     ],
-     "holds": [],
-     "fx": "smoke",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So he threw everyone's money back.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "sad",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "throw",
-      "cheer",
-      "jump"
-     ],
-     "holds": [
-      "money",
-      "",
-      ""
-     ],
-     "fx": "coins",
-     "sign": "",
-     "count": "$0",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Then the crowd laughed at Slayer. He had nothing.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_crowd",
-     "chars": [
-      "slayer",
-      "townie1",
-      "townie3"
-     ],
-     "exprs": [
-      "sad",
-      "smug",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "cry",
-      "point",
-      "point"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "I looked at my last cookie. The Bake Off started now.",
-     "voice": "narrator",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "sad",
-      "sad"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "cry"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Want half? And maybe play after?",
-     "voice": "kevin",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "shocked"
-     ],
-     "action": "",
-     "actions": [
-      "show",
-      "think"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "You'd give up the Bake Off for me?",
-     "voice": "slayer",
-     "mood": "sad",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "sad",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "nod"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "He took a bite. Then he actually smiled.",
-     "voice": "narrator",
-     "mood": "hopeful",
-     "setup": "castle_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "eat",
-      "cheer"
-     ],
-     "holds": [
-      "cookie",
-      ""
-     ],
-     "fx": "sparkle",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "So the King gave me the trophy anyway.",
-     "voice": "narrator",
-     "mood": "excited",
-     "setup": "castle_crowd",
-     "chars": [
-      "kevin",
-      "townie8",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "point",
-      "cheer"
-     ],
-     "holds": [
-      "trophy",
-      "",
-      ""
-     ],
-     "fx": "confetti",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Kevin, can I play too?",
-     "voice": "slayer",
-     "mood": "hopeful",
-     "setup": "street_two",
-     "chars": [
-      "slayer",
-      "kevin"
-     ],
-     "exprs": [
-      "neutral",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "wave",
-      "jump"
-     ],
-     "holds": [
-      "",
-      "trophy"
-     ],
-     "fx": "",
-     "sign": "NEXT DAY",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "Uh, sure!",
-     "voice": "kevin",
-     "mood": "excited",
-     "setup": "street_two",
-     "chars": [
-      "kevin",
-      "slayer"
-     ],
-     "exprs": [
-      "happy",
-      "happy"
-     ],
-     "action": "",
-     "actions": [
-      "cheer",
-      "dance"
-     ],
-     "holds": [
-      "trophy",
-      ""
-     ],
-     "fx": "speedlines",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "At sunset, Slayer asked Barry for his shop again.",
-     "voice": "narrator",
-     "mood": "tense",
-     "setup": "shop_counter",
-     "chars": [
-      "barry",
-      "slayer"
-     ],
-     "exprs": [
-      "neutral",
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "think",
-      "point"
-     ],
-     "holds": [],
-     "fx": "",
-     "sign": "SUNSET",
-     "count": "",
-     "night": false,
-     "twist": false
-    },
-    {
-     "say": "No. Rules are for townsfolk, lad. I'm not from here.",
-     "voice": "barry",
-     "mood": "calm",
-     "setup": "shop_barry_closeup",
-     "chars": [
-      "barry"
-     ],
-     "exprs": [
-      "smug"
-     ],
-     "action": "",
-     "actions": [
-      "nod"
-     ],
-     "holds": [],
-     "fx": "spotlight",
-     "sign": "",
-     "count": "",
-     "night": false,
-     "twist": true
-    }
-   ]
-  }
- ],
+ "queue": [],
  "rejected": [
   {
    "story": "202612071335-0",
@@ -142581,6 +141018,1570 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 1.0s: '+$1' caption overlapping the main character's face; 25.6s: '+$1' caption covering Slayer's face; 1.0s: a large '$1' caption is stacked behind 'PART 1' and 'EVERY', so three text layers overlap and look like a glitch.; 1.0s: a '+$1' coin pop sits on the main character's chin and face.; 25.6s: a '+$1' coin pop is drawn directly over Slayer's face while he is the speaker; a second pop overlaps his fist.; 10.2s: '+$1' pops crowd the blue-haired character's head, and one clips the edge of the Mailman's face.; 5.1s: the 'Gym Bro' name tag is attached to a long-haired figure in a hoodie who does not read as a gym bro, so the picture and narration do not match.; 15.3s: the caption 'LAUGHS' plays over Kevin looking sad alone in a room, with nobody laughing on screen.; 15.3s: the 'LAUGHS' caption nearly touches Kevin's cap.; 30.7s: Slayer is jammed against the left edge, and a blue-haired character is half-hidden behind him, which reads as clipping. The framing is awkward and lopsided.; 35.8s: the 'KEVIN' speaker label floats offset to the right of the caption instead of being centred with it.; 46.0s: Kevin's left arm is cropped by the frame edge.; 61.4s: Kevin and Slayer overlap heavily, and Slayer's arm or torso appears to pass behind or through Kevin.; 71.6s-76.1s: the video ends on a static giveaway card rather than the series' next-part hook. The figures on the card are a different art style from the rest of the video.; Th"
+  },
+  {
+   "story": "202612272052-1",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, if you say NO, lightning strikes ⚡",
+   "description": "Kevin has never said no to anyone, so he gives away every cookie he baked for the Bake Off. Slayer finds a way to use the town's no-saying rule to take everything.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "lightning",
+    "say no",
+    "underdog",
+    "cookie",
+    "bake off",
+    "loophole",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, if you say no, lightning strikes you.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the mayor got asked to dance. He danced.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "dance",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "MAIN STREET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro got asked to carry Grandma home.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "wave"
+     ],
+     "holds": [
+      "bag",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mailman got asked for his letters. All of them.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cheer"
+     ],
+     "holds": [
+      "letter",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One kid said no to homework.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "point"
+     ],
+     "holds": [
+      "",
+      "book"
+     ],
+     "fx": "",
+     "sign": "SCHOOL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Zap. His hair is still smoking.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "classroom_two",
+     "chars": [
+      "townie7",
+      "townie8"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I'm Kevin. I have never said no. Ever.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I baked twelve cookies for the Bake Off at sunset.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "12",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin! Can I have a cookie?",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Uh, sure!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "eat"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But then the whole street wanted one too.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie5"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "eat",
+      "eat"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone asks me for stuff. Nobody asks me to play.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then say no for once.",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Um... no thank you?",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "ouch",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tiny zap. Smoking hair. Cookie safe.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "get_up"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But in the town square, Slayer found a trick.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "neutral",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "think",
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "TOWN SQUARE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey town! Can I have your money?",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nobody could say no. So everybody paid.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cry",
+      "cry"
+     ],
+     "holds": [
+      "money",
+      "",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$5,000",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey! No, stop that!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Huge zap. I was out cold.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "sleep",
+      "point",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Now promise you'll never ask me anything.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Every single person awake promised.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "kevin",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "sleep",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At sunset, I ask the King for the kingdom.",
+     "voice": "slayer",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "money",
+      ""
+     ],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I woke up in Barry's shop.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "get_up"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Big zap, lad. You missed a takeover.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But then the door slammed open.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry. Can I have your shop?",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "slayer"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "And Barry just smiled.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 42.1s: two characters pass through each other — Mia's body is clipped into Kevin; 9.3s: the Mailman's face is completely missing and covered by his cap, so the character looks broken; 1.0s: crowded group shot; a character is half cut off at the left edge, and the Mayor's arm crosses into the blue-haired character's body; 9.3s: the Mailman's head reads as broken: the purple cap covers his whole face, so no face is visible. The 'Mailman' tag crowds the 'ALL' caption, and the 'ITEMS' sign text is mirrored and garbled; 18.7s: a background character is sliced off at the left edge; 42.1s: Mia is clipped inside or behind Kevin. Her pink hair and hands poke out around his head and body as if the two models are merged; 46.7s: Slayer and the blue-haired character overlap and touch each other's bodies; 51.4s: Kevin's fall pose has awkwardly tangled legs; 56.1s: Slayer is cut off at the right edge with his face hidden in the UI area; Barry's arm pose is stiff; 60.8s: the frame is very dark and murky; Barry is cut off at the left edge and the 'SMILED' caption sits low near the bottom UI; 65.4s-69.5s: the end card uses differently styled, generic AI-looking figures that don't match the in-video cast (no red-cap Kevin, no Slayer), and it replaces the promised next-part hook with a giveaway; Many shots repeat the same town-square backdrop with characters mostly standing in place | to reach 9: Fix the Mia/Kevin interpenetration at 42.1s by g"
+  },
+  {
+   "story": "202612272052-1",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, if you say NO, lightning strikes ⚡ (Part 2)",
+   "description": "The zap that knocked Kevin out means he never made Slayer's promise. He is the one person who can still ask Slayer a question, but winning costs him his last cookie.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "spawn point",
+    "kevin",
+    "barry",
+    "lightning",
+    "say no",
+    "underdog",
+    "cookie",
+    "bake off",
+    "loophole",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "I had one cookie. Slayer had the whole town.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry told him to come back at sunset.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer stomped out for the castle.",
+     "voice": "narrator",
+     "mood": "angry",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_out"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Psst. Who never made his promise, lad?",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Me! I was asleep! I never promised!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "jump"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So I ran for the castle.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hurry! The King can't say no either!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At the castle, Slayer bowed to the King.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "CASTLE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Your Majesty. Can I have your kingdom?",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The King opened his mouth. Thunder rolled.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "townie8",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "strut"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer! Can I ask you something first?",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie8"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "point",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ha! Nobody can ask me. They promised.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not me. I was asleep.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Uh... sure.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Will you give everyone their stuff back?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No way, noob!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "scared"
+     ],
+     "holds": [],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The biggest zap ever. His hair turned to smoke.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "cheer",
+      "cheer"
+     ],
+     "holds": [],
+     "fx": "smoke",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So he threw everyone's money back.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "sad",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "cheer",
+      "jump"
+     ],
+     "holds": [
+      "money",
+      "",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then the crowd laughed at Slayer. He had nothing.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "point",
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I looked at my last cookie. The Bake Off started now.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "cry"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Want half? And maybe play after?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You'd give up the Bake Off for me?",
+     "voice": "slayer",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "nod"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He took a bite. Then he actually smiled.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "cheer"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the King gave me the trophy anyway.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie8",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "trophy",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, can I play too?",
+     "voice": "slayer",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "trophy"
+     ],
+     "fx": "",
+     "sign": "NEXT DAY",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Uh, sure!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "trophy",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At sunset, Slayer asked Barry for his shop again.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "point"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No. Rules are for townsfolk, lad. I'm not from here.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 42.1s: two characters pass through each other — Mia's body is clipped into Kevin; 9.3s: the Mailman's face is completely missing and covered by his cap, so the character looks broken; 1.0s: crowded group shot; a character is half cut off at the left edge, and the Mayor's arm crosses into the blue-haired character's body; 9.3s: the Mailman's head reads as broken: the purple cap covers his whole face, so no face is visible. The 'Mailman' tag crowds the 'ALL' caption, and the 'ITEMS' sign text is mirrored and garbled; 18.7s: a background character is sliced off at the left edge; 42.1s: Mia is clipped inside or behind Kevin. Her pink hair and hands poke out around his head and body as if the two models are merged; 46.7s: Slayer and the blue-haired character overlap and touch each other's bodies; 51.4s: Kevin's fall pose has awkwardly tangled legs; 56.1s: Slayer is cut off at the right edge with his face hidden in the UI area; Barry's arm pose is stiff; 60.8s: the frame is very dark and murky; Barry is cut off at the left edge and the 'SMILED' caption sits low near the bottom UI; 65.4s-69.5s: the end card uses differently styled, generic AI-looking figures that don't match the in-video cast (no red-cap Kevin, no Slayer), and it replaces the promised next-part hook with a giveaway; Many shots repeat the same town-square backdrop with characters mostly standing in place | to reach 9: Fix the Mia/Kevin interpenetration at 42.1s by g"
   }
  ],
  "posted": [
