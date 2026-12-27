@@ -268,6 +268,21 @@ def main() -> int:
             tag = "CLAIMED (winner, right code)" if r["is_winner"] and r["has_code"] else (
                 "right code, NOT the winner's handle" if r["has_code"] else "")
             print(f"  {r['when']} {r['name']} {tag}")
+        if args.video:     # also any top-level comment on the winner Short from the winner or carrying the code
+            token, n = None, 0
+            while True:
+                r = yt.commentThreads().list(part="snippet", videoId=args.video, maxResults=100, textFormat="plainText",
+                                             pageToken=token).execute()
+                for it in r.get("items", []):
+                    sn = it["snippet"]["topLevelComment"]["snippet"]
+                    who, txt = sn.get("authorDisplayName", ""), sn.get("textDisplay", "")
+                    n += 1
+                    if who.lower() == (args.winner or "").lower() or (args.code and args.code.lower() in txt.lower()):
+                        print(f"  top-level {sn.get('publishedAt')} {who}" + (" (has the code)" if args.code and args.code.lower() in txt.lower() else ""))
+                token = r.get("nextPageToken")
+                if not token:
+                    break
+            print(f"{n} top-level comments on {args.video}")
         return 0
     ok, skipped = tally(yt, g)
     print(f"{len(ok)} qualified entrants (>= {g.get('min_videos', 3)} Shorts commented); {len(skipped)} skipped")
