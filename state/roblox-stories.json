@@ -145643,6 +145643,1487 @@
     }
    ],
    "qa": "median score 4/10 over [4, 3, 5]\nscore 4/10; 59.4s: Slayer is jammed against the left edge, half his face in the red side area and his body cropped; the right-hand character is also cut off at the frame edge.; 70.2s: Slayer's face is cropped at the top-left and sits inside the red UI zone. The shot is mostly empty grey floor, and the caption 'BOLTS' has nothing in frame that shows any bolts.; 27.0s: Kevin's cookie is cut off at the right edge inside the red area, and the background girl is awkwardly half-hidden behind him.; 32.4s: Kevin is cropped at the left edge, with his arm cut off.; 37.8s: Kevin's hand pokes through the cookie (clipping), and his leg pose looks awkward.; 43.2s: the facepalm hand appears to sink into Kevin's head, and his cap is skewed oddly.; 48.6s: a stiff white figure lies across the counter in the background with no clear context; it reads like a glitched or collapsed model.; 54.0s: a disembodied pink blocky arm enters from the left edge in the red area, with no visible owner.; 5.4s and 10.8s: stray white streak and line overlays cross the frame and look like artifacts.; 21.6s-64.8s: many shots are just Kevin standing in the centre facing the camera, which makes the middle of the video repetitive.; 75.6s-80.4s: the end card switches to a different, realistic render style, and the regular cast looks off-model. It is a giveaway card instead of the expected next-part story hook. | to reach 9: Reframe 59.4s and 70.2s so Slayer's whole face sits inside the"
+  },
+  {
+   "story": "202612282103-0",
+   "part": 1,
+   "parts": 3,
+   "title": "In THIS town, saying sorry costs you $1 💸",
+   "description": "In Town 41, every sorry costs a dollar and going broke by sunset gets you banished. Kevin says sorry to doors, and he has three dollars left.",
+   "tags": [
+    "roblox",
+    "in this town",
+    "roblox story",
+    "barry",
+    "kevin",
+    "sorry",
+    "town 41",
+    "sunset fair",
+    "underdog",
+    "funny",
+    "emotional",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, saying sorry costs you one dollar.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie2",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "coin",
+      "",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "TOWN 41",
+     "count": "-$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "So the mayor bumps people and just bows.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "ouch"
+     ],
+     "holds": [],
+     "fx": "stars",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma says sorry with cookies instead.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie3",
+      "townie4"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "eat"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "hearts",
+     "sign": "GRANDMA'S",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A kid beans the mailman with a ball, then sprints.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "knockback"
+     ],
+     "holds": [
+      "ball",
+      ""
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "This guy said sorry ten times. Now he's broke.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [],
+     "fx": "coins",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hit zero by sunset, and you're banished to the woods.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "forest_solo",
+     "chars": [
+      "townie7"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "BANISHED",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Every sorry dollar goes in Barry's jar. Nobody knows why.",
+     "voice": "narrator",
+     "mood": "whisper",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "townie2"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "bow"
+     ],
+     "holds": [
+      "jar",
+      "money"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Except Kevin. Kevin says sorry to doors.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "bow"
+     ],
+     "holds": [],
+     "fx": "door_slam",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry, door!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "bow"
+     ],
+     "holds": [],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "$3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Three dollars left. Sunset is in one hour.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "check_time"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "1 HOUR",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His clock runs five minutes fast. He never fixed it.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry cookies! Fifty cents. Way cheaper than words.",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "cookie",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Or I could just stop saying sorry?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "point"
+     ],
+     "holds": [
+      "clock",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You just said it. Pay up.",
+     "voice": "mia",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      "clock"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$2",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Slayer shoulders through and knocks Kevin flat.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "fall"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch it, noob. Now say sorry.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "get_up"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry in advance.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "fight"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer swings, misses, and faceplants into the dirt.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "impact",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One buck left. Enjoy the woods, loser!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "get_up",
+      "think"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "At home, Kevin holds one photo. Him and his best friend, Jay.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "HOME",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "We had one fight. I never said it. Then he...",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "bedroom_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "cry"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin runs to Barry with his last dollar.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_in"
+     ],
+     "holds": [
+      "jar",
+      "money"
+     ],
+     "fx": "",
+     "sign": "BARRY'S",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Lovely. Whatever you do, don't knock anything over.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin's elbow clips the jar. It wobbles off the counter.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared",
+      "ouch"
+     ],
+     "holds": [
+      "jar",
+      "money"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Oh no. Sor...",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "money"
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": true
+    }
+   ],
+   "qa": "median score 4/10 over [3, 5, 4]\nscore 3/10; FATAL: 1.0s: two characters (the beanie guy and the blue-haired kid) pass through each other.; 20.5s: hair and a head appear floating or clipping behind Kevin with no clearly attached body.; 1.0s: a large red '$1' graphic sits directly behind the 'PART 1' title, so the two texts overlap into a muddy, hard-to-read jumble.; 1.0s: floating '+$1' coin labels pile into the caption area. The '+$1' beside 'SAYING' collides with the title block, and the labels point at no one.; 1.0s: the beanie character and the blue-haired character overlap and intersect (their arms and torsos interpenetrate) instead of standing apart.; 10.2s: a '+$1' label butts directly against the 'SORRY' caption. Three more '+$1' labels float in mid-air, one across the sad character's chest.; 20.5s: a blue plaid hair piece and a dark head poke out from behind Kevin with no clearly attached body, so they read as floating parts or characters clipping into each other.; 35.9s and 41.0s: the 'PETS' and 'ITEMS' booth signs are mirrored or garbled ('ITEMS' reads backwards), which looks sloppy.; 51.2s: Kevin is jammed against the left edge with his arm and torso cut off, an awkward crop.; 30.7s, 41.0s, 46.1s, 56.3s, 61.5s, 66.6s: many shots are a single character standing roughly centered facing the camera, so the visuals get repetitive.; 71.7s–76.2s: the video ends on a giveaway card, not on the promised next-part story hook. | to reach 9: Remove the red '$1' graphic behind "
+  },
+  {
+   "story": "202612282103-0",
+   "part": 2,
+   "parts": 3,
+   "title": "In THIS town, saying sorry costs you $1 💸 (Part 2)",
+   "description": "Kevin is down to his last dollar at the Sunset Fair, and the whole town needs one giant sorry that nobody wants to pay for.",
+   "tags": [
+    "roblox",
+    "in this town",
+    "roblox story",
+    "barry",
+    "kevin",
+    "sorry",
+    "town 41",
+    "sunset fair",
+    "underdog",
+    "funny",
+    "emotional",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "One dollar left. One falling jar. One word.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "scared"
+     ],
+     "holds": [
+      "money"
+     ],
+     "fx": "shake",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry catches the jar with one finger.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "pickup",
+      "jump"
+     ],
+     "holds": [
+      "jar",
+      "money"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sor... I mean, thank you!",
+     "voice": "kevin",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "bow"
+     ],
+     "holds": [
+      "money"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Close one, lad. Off you go. The fair awaits.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "In the square, the Sunset Fair is roaring.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "SUNSET FAIR",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor carries the town's giant cake.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "townie5"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "carry",
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "cake",
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Hey noob! One buck left? Let's fix that.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "think"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sorry in advance.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "block",
+      "run"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer misses him and slams into the mayor. The cake explodes.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "hit",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cake",
+      "clock"
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor now wears the whole cake on his face.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_solo",
+     "chars": [
+      "townie1"
+     ],
+     "exprs": [
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "shake"
+     ],
+     "holds": [
+      "cake"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "His rule: sorry to all hundred people, or no fair ever again.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "scared",
+      "think"
+     ],
+     "holds": [
+      "",
+      "",
+      "clock"
+     ],
+     "fx": "alarm",
+     "sign": "CANCELLED?",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A hundred bucks? No way. I never say sorry.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "think"
+     ],
+     "holds": [
+      "",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But Kevin is already at zero.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "strut"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "$0",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 4/10 over [3, 5, 4]\nscore 3/10; FATAL: 1.0s: two characters (the beanie guy and the blue-haired kid) pass through each other.; 20.5s: hair and a head appear floating or clipping behind Kevin with no clearly attached body.; 1.0s: a large red '$1' graphic sits directly behind the 'PART 1' title, so the two texts overlap into a muddy, hard-to-read jumble.; 1.0s: floating '+$1' coin labels pile into the caption area. The '+$1' beside 'SAYING' collides with the title block, and the labels point at no one.; 1.0s: the beanie character and the blue-haired character overlap and intersect (their arms and torsos interpenetrate) instead of standing apart.; 10.2s: a '+$1' label butts directly against the 'SORRY' caption. Three more '+$1' labels float in mid-air, one across the sad character's chest.; 20.5s: a blue plaid hair piece and a dark head poke out from behind Kevin with no clearly attached body, so they read as floating parts or characters clipping into each other.; 35.9s and 41.0s: the 'PETS' and 'ITEMS' booth signs are mirrored or garbled ('ITEMS' reads backwards), which looks sloppy.; 51.2s: Kevin is jammed against the left edge with his arm and torso cut off, an awkward crop.; 30.7s, 41.0s, 46.1s, 56.3s, 61.5s, 66.6s: many shots are a single character standing roughly centered facing the camera, so the visuals get repetitive.; 71.7s–76.2s: the video ends on a giveaway card, not on the promised next-part story hook. | to reach 9: Remove the red '$1' graphic behind "
+  },
+  {
+   "story": "202612282103-0",
+   "part": 3,
+   "parts": 3,
+   "title": "In THIS town, saying sorry costs you $1 💸 (Part 3)",
+   "description": "Kevin is down to his last dollar at the Sunset Fair, and the whole town needs one giant sorry that nobody wants to pay for.",
+   "tags": [
+    "roblox",
+    "in this town",
+    "roblox story",
+    "barry",
+    "kevin",
+    "sorry",
+    "town 41",
+    "sunset fair",
+    "underdog",
+    "funny",
+    "emotional",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "His clock hits sunset. He pulls out Jay's photo.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "SUNSET",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "I didn't say it once. I'm saying it now.",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared",
+      "think"
+     ],
+     "holds": [
+      "photo",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Sorry in advance, everyone. This one's from both of us.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "photo",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "One hundred sorrys pour out of him like a storm.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie5"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "fall",
+      "jump"
+     ],
+     "holds": [],
+     "fx": "thunder",
+     "sign": "",
+     "count": "-$100",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "The mayor points to the woods. Banished.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "sad",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cry",
+      "think"
+     ],
+     "holds": [
+      "",
+      "",
+      ""
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Actually, my clock runs five minutes fast.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared",
+      "scared"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "timestop",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Five minutes left. Grandma steps up first and flips him a coin.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "street_two",
+     "chars": [
+      "townie3",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "pickup"
+     ],
+     "holds": [
+      "coin",
+      "clock"
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "$1",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Then the mailman. The kid. The mayor. Everyone pays him a sorry.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie6",
+      "townie5",
+      "townie1"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "throw",
+      "bow"
+     ],
+     "holds": [],
+     "fx": "coins",
+     "sign": "",
+     "count": "$99",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Fine. Sorry, noob.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "cheer"
+     ],
+     "holds": [
+      "coin",
+      "clock"
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "$100",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Back at the shop, Barry slides the jar over. Every dollar Kevin ever paid.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "walk_in"
+     ],
+     "holds": [
+      "jar",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "BARRY'S",
+     "count": "$500",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A sorry should cost something. Yours were worth keeping.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "jar"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Oh, and this came today. Postage was one dollar.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "think"
+     ],
+     "holds": [
+      "letter",
+      "clock"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's from Jay. One word. Sorry.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Strange, though. The stamp says Town Zero.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [
+      "letter"
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 4/10 over [3, 5, 4]\nscore 3/10; FATAL: 1.0s: two characters (the beanie guy and the blue-haired kid) pass through each other.; 20.5s: hair and a head appear floating or clipping behind Kevin with no clearly attached body.; 1.0s: a large red '$1' graphic sits directly behind the 'PART 1' title, so the two texts overlap into a muddy, hard-to-read jumble.; 1.0s: floating '+$1' coin labels pile into the caption area. The '+$1' beside 'SAYING' collides with the title block, and the labels point at no one.; 1.0s: the beanie character and the blue-haired character overlap and intersect (their arms and torsos interpenetrate) instead of standing apart.; 10.2s: a '+$1' label butts directly against the 'SORRY' caption. Three more '+$1' labels float in mid-air, one across the sad character's chest.; 20.5s: a blue plaid hair piece and a dark head poke out from behind Kevin with no clearly attached body, so they read as floating parts or characters clipping into each other.; 35.9s and 41.0s: the 'PETS' and 'ITEMS' booth signs are mirrored or garbled ('ITEMS' reads backwards), which looks sloppy.; 51.2s: Kevin is jammed against the left edge with his arm and torso cut off, an awkward crop.; 30.7s, 41.0s, 46.1s, 56.3s, 61.5s, 66.6s: many shots are a single character standing roughly centered facing the camera, so the visuals get repetitive.; 71.7s–76.2s: the video ends on a giveaway card, not on the promised next-part story hook. | to reach 9: Remove the red '$1' graphic behind "
   }
  ],
  "posted": [
