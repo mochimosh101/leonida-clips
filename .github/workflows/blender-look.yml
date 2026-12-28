@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/open2-world-full"]
+    branches: ["blender-look/price2-full"]
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         env: { K: "${{ matrix.k }}", STEP: "1", OF: "56", SPP: "14", PCT: "125", OUT: frames }
         run: |
           set -o pipefail
-          python skits/blender/lab/open2.py | grep FRAME
+          python skits/blender/lab/price2.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
@@ -47,4 +47,4 @@ jobs:
           mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/open2-world-full"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/price2-full"
