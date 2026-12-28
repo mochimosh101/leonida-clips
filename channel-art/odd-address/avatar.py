@@ -18,6 +18,6 @@ W,H=2560,1440; s=skia.Surface(W,H); c=s.getCanvas(); i=im('c4');
 sw=1500; sh=sw*H/W; c.drawImageRect(i,skia.Rect.MakeXYWH(60,1290+.0,sw,sh),skia.Rect(0,0,W,H),SMP); c.drawRect(skia.Rect(0,0,W,H),fill(col(18,12,22,.45)))
 k=W/sw
 def t(txt,y,size,f,cc):
-    ff=skia.Font(f,size); w=ff.measureText(txt); x=1130; c.drawString(txt,x,y,ff,line(INK,size*.2)); c.drawString(txt,x,y,ff,fill(cc))
+    ff=skia.Font(f,size); w=ff.measureText(txt); x=850; c.drawString(txt,x,y,ff,line(INK,size*.2)); c.drawString(txt,x,y,ff,fill(cc))
 t('ODD ADDRESS',720,150,FB,col(255,206,72)); t('Homes in places nobody should live',800,46,FX,WHITE)
-c.save(); c.translate(975,905); c.scale(200,200); host(c,0,0,1,dict(hip=.54,hl=(-.40,.40),hr=(.14,-.42),bend=-1,eye='open',mouth='grin'),1.0); c.restore(); s.makeImageSnapshot().save('banner.jpg',skia.kJPEG) if 0 else s.makeImageSnapshot().save('banner.png')
+c.save(); c.translate(700,905); c.scale(200,200); host(c,0,0,1,dict(hip=.54,hl=(-.40,.40),hr=(.14,-.42),bend=-1,eye='open',mouth='grin'),1.0); c.restore(); s.makeImageSnapshot().save('banner.jpg',skia.kJPEG) if 0 else s.makeImageSnapshot().save('banner.png')
