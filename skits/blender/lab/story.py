@@ -81,6 +81,7 @@ def hut():
     box((6,.14,T_),card,(0,2.5,T_/2),e,.03,1); box((6,3.2,.14),card,(0,1.0,T_+.02),e,.03,1); text('DOOR',ink,1.0,e,(-3.08,0,2.8),(D(90),0,D(-90)),.01,.002); text('THIS WAY UP',ink,.6,e,(0,2.4,3.9),(D(90),0,0),.01,.002); return e
 def tk(L,i,n=5): a,b=L[i]; return talk(a,b,max(2,int((b-a)/5)))
 NOBLUR=set()   # frames where something jumps on purpose: no motion blur, or the jump shows as a see-through double
+SHARP=set()    # fast frames that need a shorter shutter, or the people smear
 CM=dict  # small alias for camera keys
 def view(n,a,b,lens=40,fst=1.6,foc=None,roll=(0,0),start=1,end=None,sh=None):
     """One camera from a=(loc,target) to b, drawn over [start,end]"""
@@ -105,6 +106,6 @@ def run(SCRIPT):
     for i,(nm,s0,n,fn_,L) in enumerate(SHOTS):
         want=[f for f in fr if s0<f<=s0+n and not os.path.exists(f'{out}/{f:04d}.jpg')]
         if not want: continue
-        NOBLUR.clear(); reset(300+i); fn_(n,L); S.frame_start=-30; S.frame_end=n+30
+        NOBLUR.clear(); SHARP.clear(); reset(300+i); fn_(n,L); S.frame_start=-30; S.frame_end=n+30
         for f in want:
-            t=time.time(); g=f-s0; S.frame_set(g); S.camera=[c for a,c in CUTS if a<=g][-1]; p=os.path.abspath(f'{out}/{f:04d}.jpg'); S.render.filepath=p; S.render.use_motion_blur=not any(g in(c0-1,c0) for c0,_ in CUTS if c0>1) and g not in NOBLUR; S.render.use_persistent_data=f!=want[-1]; bpy.ops.render.render(write_still=True); print('FRAME',nm,f,round(time.time()-t,1),flush=True)
+            t=time.time(); g=f-s0; S.frame_set(g); S.camera=[c for a,c in CUTS if a<=g][-1]; p=os.path.abspath(f'{out}/{f:04d}.jpg'); S.render.filepath=p; S.render.use_motion_blur=not any(g in(c0-1,c0) for c0,_ in CUTS if c0>1) and g not in NOBLUR; S.render.use_persistent_data=f!=want[-1]; S.render.motion_blur_shutter=.14 if g in SHARP else float(E.get('SHUT','.45')); bpy.ops.render.render(write_still=True); print('FRAME',nm,f,round(time.time()-t,1),flush=True)
