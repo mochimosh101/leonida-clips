@@ -55,8 +55,8 @@ MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; pas
 
 STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avatars, smooth head with a flat printed 2D "
          "face, box torso, every arm and leg one single straight solid block with a flat end. Everyone keeps exactly the same "
-         "design. Lit like an animated film: one strong light source, bright rim light on the characters, long shadows, soft haze, "
-         "rich colour, background softly out of focus. Vertical 9:16. No text, letters, signs or logos.")
+         "design. Lit like an animated film: one strong light source, one cool and one warm colour, bright rim light on the characters, "
+         "long shadows, soft haze, rich colour, wet ground mirrors the lights, background softly out of focus. Vertical 9:16. No text, letters, signs or logos.")
 QUIET = ("Avatar limbs stay straight solid blocks. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The action "
          "starts at once with a tiny wind-up, bursts fast, and is finished by second four; then dust and cloth settle. ")
 CAMERA = {
@@ -133,10 +133,17 @@ THE LINES
 
 PICTURES. Each picture is an edit of one base picture: Barry in the road outside his shop on a sunny street.
 - `picture` describes the frame BEFORE the action: who is there, what they wear, the place, the camera. At most three
-  people matter. Full bodies, faces towards us, clear space above the heads for captions. Name each person's clothes and
+  people matter. Full bodies except in close-ups, faces towards us, clear space above the heads for captions. Name each person's clothes and
   colours every time.
 - Name the light in every `picture`, and change it as the story turns: golden morning, hard noon sun behind the rival, purple and
   orange sunset, blue night with warm windows, green northern lights. The light comes from behind or from the side.
+- Two colours per picture, one cool and one warm: blue rain and orange lanterns, violet dusk and a yellow doorway. At least a third
+  of the story happens at night, in rain or just after it, with wet ground that mirrors the lamps, and once a huge moon.
+- CLOSE-UPS: three to five shots, never two in a row, are one or two faces from the chest up, filling half the frame, with a strong
+  printed feeling: the threat, the lie, the moment someone understands. Say "from the chest up" and leave the legs out. Never for a
+  change of size.
+- At least three real locations, and the action moves through them: over the roofs, down a cliff, along a pier.
+- The rule acts through a prop or a body people can see in every scene, a bit further each time, and that same thing decides the end.
 - Go from tiny to enormous. Next to a close, calm face, cut to a view with real depth: rows of people to the horizon, a street
   seen from the clouds, someone the size of a tower. At least three shots are that big, each in its own place.
 - Vary place, size and angle from shot to shot: street, inside the shop behind the counter, town square with a fountain and
