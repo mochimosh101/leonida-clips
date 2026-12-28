@@ -56,7 +56,9 @@ MAX_REDOS_PER_STORY = 10     # Grok's weekly limit is shared by every story; pas
 STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avatars, smooth head with a flat printed 2D "
          "face, box torso, every arm and leg one single straight solid block with a flat end. Everyone keeps exactly the same "
          "design. Lit like an animated film: one strong light source, one cool and one warm colour, bright rim light on the characters, "
-         "long shadows, soft haze, rich colour, wet ground mirrors the lights, background softly out of focus. Vertical 9:16. No text, letters, signs or logos.")
+         "long shadows, soft haze, rich colour, wet ground mirrors the lights, background a little softer than the people. "
+         "A whole living world fills the frame to the horizon: detailed ground, buildings or nature in the middle distance, more town and hills "
+         "behind them, clouds in the sky. Never an empty plain, a blank backdrop or a floating edge. Vertical 9:16. No text, letters, signs or logos.")
 QUIET = ("Avatar limbs stay straight solid blocks. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The action "
          "starts at once with a tiny wind-up, bursts fast, and is finished by second four; then dust and cloth settle. ")
 CAMERA = {
@@ -144,6 +146,10 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
   change of size.
 - At least three real locations, and the action moves through them: over the roofs, down a cliff, along a pier.
 - The rule acts through a prop or a body people can see in every scene, a bit further each time, and that same thing decides the end.
+- THE WORLD NEVER ENDS. In every `picture`, name what is close (cobbles, puddles, flower boxes, crates), what is behind the people
+  (three or four particular buildings, trees, stalls, townspeople busy with something) and what is far away (more roofs, hills, a
+  clock tower, a bridge). Indoors: full shelves, a lamp, a window with the street behind it. Up in the sky: cloud banks, birds, the
+  town and its fields below. The space for captions is a sky with clouds and light in it. Something small moves back there too.
 - Go from tiny to enormous. Next to a close, calm face, cut to a view with real depth: rows of people to the horizon, a street
   seen from the clouds, someone the size of a tower. At least three shots are that big, each in its own place.
 - Vary place, size and angle from shot to shot: street, inside the shop behind the counter, town square with a fountain and
@@ -435,7 +441,7 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
         "unreadable; the wrong person is shown, or Barry (green bowler with yellow band, brown handlebar moustache, "
         "tall oval eyes, white sleeves, green apron, navy trousers) looks different or appears where he shouldn't; it doesn't look like a classic blocky Roblox avatar (box "
         "torso, solid block limbs, flat printed face); a body or object is broken, doubled, merged or melting; there is readable "
-        "or garbled text; the big action is so weak or slow that it looks like a still picture. Faces are printed and never move when someone speaks: that is right, and Barry's expression may differ from shot to shot. Legs that bend a little are fine. Do "
+        "or garbled text; the place is an empty void, a bare flat plain or a blank backdrop instead of a full world; the big action is so weak or slow that it looks like a still picture. Faces are printed and never move when someone speaks: that is right, and Barry's expression may differ from shot to shot. Legs that bend a little are fine. Do "
         "not reject for small imperfections nobody would notice at full speed, and first see whether shorter stretches avoid the "
         f"problem. Then plan the edit: exactly {len(shot['lines'])} cuts, one per line, in order (a stretch where nobody speaks is a line too: "
         "give it the burst itself). If it must be redone, write a "
