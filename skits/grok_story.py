@@ -86,6 +86,10 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - Barry wins with the odd habit everyone laughs at: politeness, queueing, stale bread, never closing the shop.
 - A new place or a new thing to see every few seconds, and the picture always shows the exact thing being said.
 - Every part has its own real ending. Its last line opens the next part.
+- The rule's exact wording holds the way out, and the last joke uses the same loophole on someone from the first minute.
+- A stronger enemy is beaten through one visible flaw, and the camera shows the flaw before Barry uses it.
+- When the rule works bit by bit, its mark stays on the same body part from shot to shot, so one glance tells how bad it is.
+- The answer was at home all along, the feared thing turns out kind or childish, or the whole town breaks the rule together. Use one.
 
 ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, so most shots carry two to four lines)
 1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
