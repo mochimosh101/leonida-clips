@@ -1,94 +1,185 @@
 {
   "queue": [
     {
-      "title": "Trader sells tickets to see Barry the 2006 NPC \ud83d\udc80 Roblox",
-      "hook": "One coin to see Barry?",
+      "title": "Noob thinks a server restart is the apocalypse \ud83d\udc80 Roblox",
+      "hook": "Server shutdown in 60 seconds",
       "scene": "spawn",
       "start_cast": [
+        "barry",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro! Server shutting down in sixty seconds!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's an update, Kevin. Happens every Tuesday.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Read this to my tycoon. It made one coin.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "'Dear tycoon, I believed in you.' Moving.",
+          "expr": "neutral",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "Take my cake. I can't take it with me.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "cake"
+        },
+        {
+          "who": "slayer",
+          "text": "Thirty seconds! I never beat stage one!",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "My mum said always say goodbye properly.",
+          "expr": "sad",
+          "action": "wave",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Very well. Goodbye, spawn. Since 2006, you were fine.",
+          "expr": "sad",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, we're back! Where's my cake?",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Gone. Server shutdowns are very dangerous.",
+          "expr": "smug",
+          "action": "eat",
+          "hold": "cake"
+        }
+      ],
+      "description": "Kevin sees the shutdown timer and starts saying his goodbyes. Barry accepts the cake. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox update",
+        "server shutdown",
+        "roblox noob",
+        "roblox funny",
+        "barry the npc"
+      ]
+    },
+    {
+      "title": "Trader sells the noob his own default avatar \ud83d\udc80 Roblox",
+      "hook": "Limited look. It's literally him.",
+      "scene": "trade",
+      "start_cast": [
         "mia",
-        "barry"
+        "kevin"
       ],
       "lines": [
         {
           "who": "mia",
-          "text": "Step right up! A real 2006 NPC! One coin!",
+          "text": "Exclusive. The 2013 Classic Look. Super limited.",
           "expr": "smug",
-          "action": "wave",
-          "hold": "coin"
+          "action": "show",
+          "hold": "photo"
         },
         {
           "who": "kevin",
-          "text": "Bro, I walk past him every single day.",
+          "text": "Bro, that's sick. I need it.",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Kevin. That's a photo of you.",
           "expr": "neutral",
           "action": "walk_in",
           "hold": ""
         },
         {
           "who": "mia",
-          "text": "Photo with the legend? Ten coins.",
+          "text": "Was him. Now it's vintage.",
           "expr": "smug",
-          "action": "show",
-          "hold": "camera"
-        },
-        {
-          "who": "barry",
-          "text": "I'm standing right here. For free.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "VIP package: Barry says your name. Fifty coins.",
-          "expr": "happy",
           "action": "spin",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "Fifty coins! Barry, say kevin2013!",
+          "text": "How much, bro? I've got 400 Robux.",
           "expr": "happy",
           "action": "show",
           "hold": "money"
         },
         {
+          "who": "mia",
+          "text": "Exactly 400. What a coincidence.",
+          "expr": "happy",
+          "action": "pickup",
+          "hold": "money"
+        },
+        {
+          "who": "kevin",
+          "text": "Barry! I look exactly like the limited!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": "photo"
+        },
+        {
           "who": "barry",
-          "text": "No.",
+          "text": "Remarkable. Almost as if it's you.",
           "expr": "neutral",
-          "action": "think",
+          "action": "facepalm",
           "hold": ""
         },
         {
           "who": "kevin",
-          "text": "In 2013 you were the first to say hi to me.",
+          "text": "Nobody ever said my look was rare before.",
           "expr": "sad",
           "action": "",
           "hold": ""
         },
         {
           "who": "barry",
-          "text": "Hello, Kevin.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": "money"
-        },
-        {
-          "who": "barry",
-          "text": "Mia, talking to the legend costs a hundred.",
+          "text": "Mia. How much for a photo of me?",
           "expr": "smug",
-          "action": "nod",
-          "hold": ""
+          "action": "show",
+          "hold": "money"
         }
       ],
-      "description": "MiaTradez turns Barry into a paid tourist attraction. Barry wants his cut. #shorts #roblox #trading",
+      "description": "MiaTradez found a super limited look: the default avatar Kevin is already wearing. #shorts",
       "tags": [
         "roblox skit",
         "roblox animation",
+        "default avatar",
         "roblox trading",
         "roblox scam",
-        "2006 roblox",
-        "barry's shop",
-        "noob"
+        "roblox noob",
+        "roblox funny"
       ]
     }
   ],
@@ -24475,6 +24566,470 @@
         "median 7/10 over [7, 7, 7]; score 7/10; 21.5s: Barry is turned away with his head tipped and his face hidden under the hat. The pose reads as an awkward, half-glitched rotation rather than a clear emotional beat.; 21.5s: Kevin's big grin clashes with the tearful farewell line 'BARRY! I'LL NEVER FORGET YOU!' His expression should be sad or teary.; 30.0s: On the end card, the pink-hat character's face sits partly inside the right-side UI zone.; 30.0s\u201333.7s: The end-card figures are rendered in a different, more realistic style than the skit models. Barry looks like a different character, which breaks visual consistency.; 12.9s: The close-up crops Kevin's feet against the bottom edge and leaves a large empty space above the bubble, making the framing slightly unbalanced.; Overall: Most dialogue shots reuse the same static two-shot camera angle (4.3s, 8.6s, 17.2s, 21.5s, 25.8s), so the video feels visually repetitive. | to reach 9: Re-pose Barry at 21.5s with a clean turn or fade-out effect showing the server shutdown, so his face or silhouette reads clearly instead of a tilted, hidden head.; Give Kevin a sad or teary expression on the 'I'll never forget you' line.; Add a visible shutdown effect around the 'TEN SECONDS' and farewell beats, such as a countdown, flicker or pixel dissolve, to sell the hook.; Vary the camera with more close-ups and reaction shots instead of repeating the same wide two-shot.; Use the same character models on the end card as in the skit, and shift the right figure left so its face clears the UI zone. || score 7/10; 21.5s: Barry's head is tilted and turned away so his face is barely visible, with just a sliver of moustache showing. Next to his front-facing torso it reads like an awkward or glitchy head rotation rather than a clear emotional pose.; 30.0s\u201333.7s: the giveaway outro uses a different render style and different character models from the episode. Barry's outfit differs, and a pink-hat character appears who is not the kevin2013 seen in the skit. The cut feels pasted-on and inconsistent.; 30.0s\u201333.7s: the outro is a static pose card with no motion, so the ending feels flat after the skit.; 12.9s: the close-up of kevin2013 leaves a large empty gap between the bubble and the top of the frame, and his feet are cropped at the bottom edge. The framing is slightly awkward. | to reach 9: Re-pose Barry at 21.5s so his face is clearly readable, for example a sad downward glance with the face still toward the camera, or turned toward kevin with a three-quarter view. Avoid the ambiguous head turn.; Rebuild the giveaway outro with the same in-episode character models and shop or stage render style, with small idle motion or a wave, so it matches the skit visually.; Reframe the 12.9s close-up so kevin's feet aren't clipped at the frame edge and the bubble sits closer to his name tag, giving a tighter, balanced composition.; Show a visible countdown cue, such as an on-screen timer or a flickering or fading set, so the 'server closing' tension is shown, not just spoken. || score 7/10; 21.5s: Barry's head is tipped forward and sideways with the hat skewed, so his face is hidden. It reads as an awkward or possibly broken neck pose rather than a clear 'shutting down' glitch effect.; 21.5s: Kevin's face is a big closed-eye grin while he delivers an emotional farewell line ('I'll never forget you!'). The expression clashes with the tone.; 8.6s: Barry's raised hand and hat brim partly obscure his face while he speaks.; 30.0s\u201333.7s: The outro end card uses a different, more realistic render style for the characters than the skit. It feels pasted on and inconsistent.; 30.0s: The pink-hat character's face edges into the right-side UI zone (not speaking, minor).; 30.0s\u201333.7s: The outro runs several seconds on a static card with text building in. Little motion, so viewers may drop off before the loop. | to reach 9: Re-pose Barry at 21.5s so the shutdown reads clearly, e.g. a frozen T-pose, a flicker or desaturate effect, or a visible 'server closed' glitch, rather than a hidden, crooked head.; Give Kevin a teary or sad-smile expression at 21.5s to match the farewell line.; Keep Barry's hand clear of his face at 8.6s.; Render the outro characters in the same style as the skit, or shorten the outro and add motion.; Keep all faces on the end card inside the safe center area."
       ],
       "at": "2026-12-28T05:32:20Z"
+    },
+    {
+      "title": "Trader sells tickets to see Barry the 2006 NPC \ud83d\udc80 Roblox",
+      "hook": "One coin to see Barry?",
+      "scene": "spawn",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Step right up! A real 2006 NPC! One coin!",
+          "expr": "smug",
+          "action": "wave",
+          "hold": "coin"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I walk past him every single day.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Photo with the legend? Ten coins.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "camera"
+        },
+        {
+          "who": "barry",
+          "text": "I'm standing right here. For free.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "VIP package: Barry says your name. Fifty coins.",
+          "expr": "happy",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Fifty coins! Barry, say kevin2013!",
+          "expr": "happy",
+          "action": "show",
+          "hold": "money"
+        },
+        {
+          "who": "barry",
+          "text": "No.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "In 2013 you were the first to say hi to me.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Hello, Kevin.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": "money"
+        },
+        {
+          "who": "barry",
+          "text": "Mia, talking to the legend costs a hundred.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez turns Barry into a paid tourist attraction. Barry wants his cut. #shorts #roblox #trading",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox trading",
+        "roblox scam",
+        "2006 roblox",
+        "barry's shop",
+        "noob"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 30.3s\u201334.1s: the giveaway end card uses visibly different character models from the episode. Mia has purple hair and a yellow face, Kevin wears a pink bucket hat, and Barry has different proportions. This breaks continuity with the skit's cast.; 30.3s/34.1s: Kevin's face on the end card sits at the edge of the right-side red zone (like/comment buttons), so it is partly covered on phones.; 13.0s: Mia delivers the 'VIP PACKAGE' line with her back fully to the camera, so the speaker's face is hidden and the bubble reads less clearly.; 17.3s\u201321.7s: Kevin addresses Barry ('BARRY, SAY KEVIN2013!' / 'you were the first to say hi to me') but Barry is not in the shot, so the emotional payoff is staged without its target.; 1.0s\u20134.3s: the opening two beats are nearly identical framing with the same bubble, which makes a static start for a hook.; 8.7s\u201321.7s: shots repeat the same fountain backdrop and side-by-side two-shot composition, which gives little visual variety. | to reach 9: Rebuild the end card with the exact in-episode models (Mia's pink hair and outfit, Kevin's red cap and smiley shirt, Barry's look) and shift the group left so Kevin's face clears the right UI zone.; At 13.0s turn Mia toward the camera or three-quarter view while she speaks the VIP line.; At 17.3s\u201321.7s include Barry in frame, or cut to a reaction shot of him, when Kevin addresses him so the payoff lands.; Vary the opening: add a push-in or a coin toss motion at 1\u20134s instead of two identical frames.; Add at least one different camera angle or close-up during the emotional 2013 line. || score 7/10; 13.0s: Mia is speaking the VIP line with her back fully to the camera, so the viewer cannot see the speaker's face or reaction on a key punchline beat.; 21.7s: Kevin's emotional line is delivered to Barry, but Barry is not in the shot, which weakens the payoff moment.; 1.0s/4.3s: The coin Mia holds up seems to float slightly above her hand instead of resting in her fingers.; 30.3s/34.1s: The end-card characters are off-model compared with the skit. Mia has purple hair instead of pink, Kevin wears a pink bucket hat instead of a red cap, and the rendering style is different, so the cast looks inconsistent.; 30.3s: Kevin's head on the end card sits partly in the right-side UI zone.; 1.0s\u201326.0s: The staging is repetitive. Every shot is the same two figures standing on either side of the fountain, with little movement beyond small gestures. | to reach 9: Re-stage 13.0s so Mia faces the camera, or at least shows a three-quarter profile, while she delivers the VIP line.; Include Barry in the 21.7s shot, or cut to him, so Kevin's heartfelt line visibly lands on him and Barry's reaction is shown.; Make the end-card characters match the in-skit models: pink-haired Mia and red-capped Kevin, in the same render style. Shift the group left so Kevin's head clears the right UI zone.; Fix the coin so it sits in Mia's fingers at 1.0s.; Add camera variety and action beats, such as a close-up on Barry's deadpan face, coins changing hands, or Kevin walking up, instead of static two-shots at the fountain. || score 7/10; 4.3s: Same 'STEP RIGHT UP' bubble and nearly identical framing as 1.0s, so the opening feels static for about 4 seconds.; 13.0s: Mia speaks the VIP line with her back fully to the camera. The speaker's face is hidden and the bubble tail points at the back of her head, which reads awkwardly.; 21.7s: Kevin addresses Barry ('you were the first to say hi to me'), but Barry is not in the shot, so the emotional payoff has no reaction.; 30.3s/34.1s: The end card switches to a different render style. Mia's hair is purple instead of pink, Kevin wears a pink bucket hat instead of a red cap, and the faces differ from the skit models, so the cast looks off-model and the ending feels pasted on.; 30.3s: Kevin's head on the end card sits near the right-side UI zone.; Overall: Most shots are two characters standing side by side by the fountain with little motion or staging variety. | to reach 9: Use the same character models (pink-haired Mia, red-cap Kevin, Barry) on the end card, or rebuild it in the skit's 3D style.; At 13.0s, turn Mia toward the camera or Kevin, or cut to a shot where her face is visible while she speaks.; Add a Barry reaction shot during Kevin's 2013 line (21.7s) so the emotional beat lands.; Vary the shots: a close-up on Barry, an over-the-shoulder view, and a visible coin and cash exchange instead of repeated static two-shots.; Move the end-card characters slightly inward so Kevin's head stays clear of the right UI zone."
+      ],
+      "at": "2026-12-28T15:55:38Z"
+    },
+    {
+      "title": "Time traveller begs Barry not to buy an egg \ud83d\udc80",
+      "hook": "From 2046. Don't buy the egg!",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Barry! I'm from 2046. Don't buy the egg!",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": "clock"
+        },
+        {
+          "who": "barry",
+          "text": "I've stood here since 2006. I don't buy eggs.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Barry, darling. Rare egg. Hatches tomorrow.",
+          "expr": "smug",
+          "action": "walk_in",
+          "hold": "egg"
+        },
+        {
+          "who": "slayer",
+          "text": "It does hatch. In 2046. Into a dragon!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Your eggs actually hatch? It's been since 2009.",
+          "expr": "shocked",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "It ate my nan's bungalow. She'd just repainted.",
+          "expr": "sad",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "A real dragon? Price just tripled.",
+          "expr": "happy",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'll take two.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": "money"
+        },
+        {
+          "who": "slayer",
+          "text": "Oh no. That's why there were two dragons.",
+          "expr": "sad",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "A time traveller from 2046 rushes into Barry's shop with one warning: don't buy the egg. Guess what Barry does. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "time travel",
+        "dragon egg",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 34.2s/38.4s: the end card switches to a different, glossier render style with off-model characters (a yellow-faced Barry, an unknown pink-hat figure, a purple-haired girl instead of MiaTradez). It feels pasted on and breaks continuity with the episode.; 34.2s/38.4s: the pink-hat character's face on the right edges into the right-side UI zone.; 24.4s: xX_SLAYER_Xx's facepalm pose hides his face, and his hand appears to sink into his head block. The pose reads slightly awkward.; 1.0s-29.3s: camera framing is very repetitive (the same wide two-shot in front of the shelves in nearly every frame). Only 19.5s has a close-up, so the skit feels static.; 29.3s: the payoff line 'That's why there were two dragons' gets no visual beat. There is no reaction shot or cut to an egg or dragon, so the punchline lands flat. | to reach 9: Re-render the end card with the actual episode cast models (Barry, xX_SLAYER_Xx, MiaTradez) in the same shop set and lighting style, and keep all faces out of the right-side UI zone.; Add camera variety: close-ups on whoever is speaking, a quick zoom on the egg when Mia raises the price, and a reaction close-up for the final line.; Add a visual punch for the punchline at 29.3s, such as a cut to Barry counting cash with a dragon silhouette or egg crack effect.; Clean up the facepalm pose at 24.4s so the hand rests against the face instead of clipping into the head. || score 7/10; 24.4s: xX_SLAYER_Xx's facepalm pose looks awkward. His head is rotated and squashed, and the arm and alarm clock appear to sink into the side of his head instead of resting against it.; 34.2s-38.4s: The giveaway end card uses a different art style (yellow-faced, slightly blurry renders) that doesn't match the episode's cast. 'Barry' looks like a different character, which feels cheap and inconsistent.; 34.2s-38.4s: The end card is a static image held for about 5+ seconds with text appearing line by line. There's a large empty gap between the text block and the characters.; 38.4s: The pink-hat figure's head sits right at the edge of the right-side UI zone.; 1.0s: The title banner text 'FROM 2046. DON'T BUY THE EGG!' reads as a fragment of the first line rather than a clean hook. | to reach 9: Fix the 24.4s facepalm so the hand rests on the forehead without intersecting the head mesh, and keep the head proportions normal.; Rebuild the end card using the actual episode cast models (Barry, Mia, SLAYER) in the same render style, with a small idle animation instead of a static image.; Tighten the end card layout: move the characters up or enlarge the text so there is no dead space, and keep all figures clear of the right-side UI zone.; Use a cleaner standalone hook title at 1.0s, e.g. 'TIME TRAVELER: DON'T BUY THE EGG!'. || score 7/10; 24.4s: xX_SLAYER_Xx's facepalm pose has the hand and alarm clock sinking into the side of his head, and the head is tilted so far that his face is unreadable. It looks like mild clipping rather than a clean pose.; 34.2s/38.4s: The giveaway end card uses noticeably different character models (Barry has no apron and a different face; the pink-jacket figure has purple hair and a yellow face). They don't match the episode's cast, so it feels like a pasted-on, off-brand asset.; 34.2s: Large empty curtain area between the text and the characters makes the end card layout feel sparse until more text appears at 38.4s.; Overall: Most dialogue shots reuse the same wide two-shot framing of the same shop wall, so there is little visual variety beyond the single close-up at 19.5s. | to reach 9: Re-pose Slayer at 24.4s so the hand rests against the forehead without intersecting the head, and keep his face angled toward the camera.; Rebuild the end card with the episode's actual character models (Barry with apron and bowler hat, MiaTradez with pink hair, Slayer) so it matches the show.; Add one or two more camera variations (a close-up on Mia raising the price, a reaction close-up on Barry at the 'two dragons' punchline) to break up the repeated wide shots.; Tighten the end card layout so the text block and characters fill the frame evenly from the first moment."
+      ],
+      "at": "2026-12-28T16:38:58Z"
+    },
+    {
+      "title": "Guy thinks Barry is a broken vending machine \ud83d\udc80",
+      "hook": "Coin in. No burger.",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Coin's in. One burger, machine.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "I'm not a vending machine. I'm Barry.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Classic. It's stuck again.",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Please stop shaking me. I'm from 2006.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine. Time for the kick trick.",
+          "expr": "angry",
+          "action": "punch",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Nobody has needed anything from me in twenty years.",
+          "expr": "sad",
+          "action": "hit",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Wait. Are you crying? Can machines cry?",
+          "expr": "shocked",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "One burger. Keep the change, sir.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "burger"
+        },
+        {
+          "who": "kevin",
+          "text": "Ooh, a new machine! One burger please.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "Give him a good shake. That usually works.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        }
+      ],
+      "description": "He paid one coin, he wants one burger, and he's sure Barry is the machine. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "vending machine",
+        "barry the npc"
+      ],
+      "qa": [
+        "median 3/10 over [6, 3, 3]; score 6/10; 9.5s: Barry says 'Please stop shaking me', but Slayer is not visibly shaking him. Slayer's arm only reaches toward Barry without gripping him, and neither body moves, so the spoken action is barely shown.; 9.5s-23.8s: The yellow coin/stick prop held by xX_SLAYER_Xx renders as a thin floating yellow bar. At 19.1s and 23.8s it pokes through or across the side of his head, which reads as a clipping glitch.; 19.1s: 'Are you crying?' gets no visible payoff. Barry shows no tears or crying expression; he just stands with a neutral face.; 28.6s: Barry tells someone to 'give him a good shake' while facing the camera alone in close-up. It is unclear who he is talking to, which feels disconnected from the scene.; 33.4s-37.5s: The end-card Barry has a different skin tone and model from the episode's Barry, which is an inconsistent character look. | to reach 9: Animate Slayer actually grabbing and shaking Barry during the 9.5s line, with both bodies wobbling.; Fix the coin prop so it is a proper coin held in the hand, with no yellow bar crossing his head at 19.1s and 23.8s.; Add a visible crying beat for Barry (tears or a sad face) when Slayer asks 'are you crying?'.; Frame the 28.6s line so the listener is visible, or rewrite it so it addresses the camera clearly.; Use the same Barry model in the end card as in the episode. || score 3/10; FATAL: 9.5s: The action is not shown. 'Please stop shaking me' plays while no shaking happens; the two characters are not even in contact.; 9.5s: Barry says 'PLEASE STOP SHAKING ME' but xX_SLAYER_Xx is standing apart from him, not touching or shaking him. Barry is not visibly shaking either.; 19.1s: The line 'ARE YOU CRYING?' has no visible tears or crying expression on Barry, who just stands still with a neutral face.; 28.6s: Barry says 'GIVE HIM A GOOD SHAKE' to an empty frame. It is unclear who 'him' is, and the close-up on Barry with no other character is confusing.; 33.4s/37.5s: In the outro, the pink-hat character's head edges into the right-side UI zone and Barry's arm sits in the left red area.; Overall: The characters mostly stand in the same two-shot with limited physical comedy. The jokes describe actions (shaking, kicking, crying) that are never animated. | to reach 9: At 9.5s, animate xX_SLAYER_Xx actually gripping and shaking Barry, with motion and a wobble, while the line plays.; Add a short kick-trick beat between 14.3s and 19.1s where Slayer visibly kicks Barry and the machine reaction is shown.; At 19.1s, give Barry tear drops or a crying face so 'are you crying?' lands.; At 28.6s, frame Barry together with whoever 'him' is, or rewrite the line so it makes sense in a solo shot.; In the outro, move the right-hand character inward so the face stays fully inside the safe zone. || score 3/10; FATAL: 9.5s: action not shown. The narration says Barry is being shaken right now, but the frame shows no shaking and no contact between the characters.; 19.1s: action not shown. The line asks if Barry is crying, but no crying is visible.; 9.5s: Barry says 'PLEASE STOP SHAKING ME', but nobody is shaking him. Slayer stands apart with one arm out, and the two characters never touch.; 19.1s: Slayer asks 'ARE YOU CRYING?', but Barry's face is neutral with no tears or crying pose, so the line has nothing on screen to refer to.; 28.6s: Barry, in close-up, says 'GIVE HIM A GOOD SHAKE. THAT USUALLY WORKS.' He is talking about himself in the third person with no other character on screen, which makes the line confusing.; 33.4s: the pink-hat character's face sits at the edge of the right-side red (UI) zone.; 33.4s\u201337.5s: the end card is in a noticeably different render style from the skit, which feels like a pasted-on stock image.; 1.0s\u201323.8s: the same static two-shot framing is used for nearly the whole skit, with little staging variety until the close-up at 28.6s. | to reach 9: Animate Slayer actually grabbing and shaking Barry during the 'stop shaking me' line, with hands on his shoulders, a wobble motion and motion lines.; Show Barry crying at 19.1s: tear particles or a sad face texture.; Either rewrite the 28.6s line so it makes sense coming from Barry, or give it to Slayer or an off-screen character.; Move the end-card characters inward so every face sits clear of the right UI zone.; Render the end card in the same 3D style as the skit.; Add camera variety, such as reaction close-ups or an over-the-shoulder shot, during the shake and kick-trick beats."
+      ],
+      "at": "2026-12-28T17:20:12Z"
+    },
+    {
+      "title": "Fortune teller makes her predictions come true \ud83d\udc80",
+      "hook": "The crystal ball is never wrong",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "The crystal ball says you'll drop that cup.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "ball"
+        },
+        {
+          "who": "kevin",
+          "text": "No way, bro. Grip like iron.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "cup"
+        },
+        {
+          "who": "mia",
+          "text": "Whoops. The ball is never wrong.",
+          "expr": "happy",
+          "action": "push",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, you literally pushed it!",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": "none"
+        },
+        {
+          "who": "mia",
+          "text": "I also see you giving me ten coins.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "How'd you know I had ten? Spooky.",
+          "expr": "shocked",
+          "action": "show",
+          "hold": "money"
+        },
+        {
+          "who": "barry",
+          "text": "She did that to me in 2008. Still thirsty.",
+          "expr": "neutral",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "My gran read fortunes. She just helped the future along.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "My turn. I see Kevin getting his money back.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "ball"
+        },
+        {
+          "who": "kevin",
+          "text": "The ball is never wrong, bro.",
+          "expr": "happy",
+          "action": "push",
+          "hold": "money"
+        }
+      ],
+      "description": "Her predictions always come true. Mostly because she makes them happen. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "fortune teller",
+        "crystal ball"
+      ],
+      "qa": [
+        "median 6/10 over [5, 6, 6]; score 5/10; 4.1s, 8.3s, 12.4s, 20.7s, 24.9s: the stall signs ('ITEMS', 'PETS', 'TRADE') render as glitchy black, hollow or garbled lettering, and pieces stick out from behind the name tags (the 'kevin2013' and 'MiaTradez' tags sit over broken sign text). It reads as a rendering bug.; 1.0s, 4.1s: a cut-off fragment of sign text pokes out beside the kevin2013 and MiaTradez name tags, so the tags look like they overlap garbage text.; 8.3s: Kevin says 'you literally pushed it!', but the cup has simply vanished from his hand. No push, falling cup or spill is shown on screen, so the punchline action is implied, not seen.; 20.7s: Barry suddenly holds a second identical orange 'crystal ball' while Mia still holds hers. Mia's head is bowed so far that her face is mostly hidden behind her hair.; 24.9s: the money stack floats on top of Kevin's hat instead of being held, which looks odd.; All story frames: the top 35-40% of the frame is empty flat orange sky, which leaves an awkward empty layout. The characters sit low and small.; 29.0s, 32.5s: the end-card figures are off-model compared with the episode cast (Mia has purple hair, Kevin wears a pink bucket hat and has no smiley shirt). The promo looks like a mismatched stock render.; 12.4s: the scene has no speech bubble, so the frame has nothing happening dialogue-wise. | to reach 9: Fix the stall sign texture or text rendering so 'ITEMS', 'PETS' and 'TRADE' display cleanly, and make sure no sign text peeks out around the name tags.; Show the key action at about 6-8s: Mia's hand pushing the cup, the cup falling and splashing on the floor.; Remove Barry's duplicate ball at 20.7s, or make it a clearly different prop, and keep Mia's face visible.; Have Kevin hold the cash in his hands at 24.9s.; Frame the characters larger and higher, or add set dressing, to fill the empty orange upper half.; Use on-model renders of Kevin, Mia and Barry on the giveaway end card.; Give every scene active dialogue or motion so no beat looks like a dead pause. || score 6/10; 1.0s, 4.1s, 8.3s, 20.7s: background shop signs render as garbled, smeared black text ('IS', 'TEMS'). They poke out from behind the name tags, so the name tags look like they collide with the signs and the scene reads as glitchy.; 4.1s\u21928.3s: the key payoff, Mia pushing the cup and Kevin dropping it, is never clearly shown. At 8.3s Kevin's cup has simply vanished, with no spill or dropped cup in frame, so 'you literally pushed it' has no visible support.; 12.4s: a long stretch with no speech bubble while Barry waves into the right-side red zone. The scene feels empty and the top half of the frame is dead space.; 20.7s: Barry is holding a second identical orange crystal ball without any setup, which is confusing. Mia's head is turned awkwardly with her face hidden.; 29.0s / 32.5s: the end-card characters don't match the episode cast (purple-haired girl instead of pink-haired Mia, pink-hat figure instead of Kevin's red cap). The right character's body sits partly in the right red zone, and the style switches abruptly to a different render.; Throughout: the upper ~35% of the frame is a flat orange sky with nothing in it, which makes the layout feel bottom-heavy and cheap. | to reach 9: Fix the sign textures so 'ITEMS', 'PETS' and 'TRADE' render cleanly and aren't half-hidden behind name tags, or move the name tags off the signs.; Add a clear shot of Mia nudging the cup and it falling or spilling, so the 'pushed it' line pays off visually.; Put dialogue or a reaction in the 12.4s beat, and keep Barry's wave inside the safe area.; Set up Barry's own crystal ball, or have him take Mia's, so the two-ball moment isn't confusing.; Use end-card renders of the actual cast (pink-haired Mia, red-cap Kevin) and keep every figure inside the safe zone.; Frame the camera tighter or lower so the characters fill more of the vertical frame instead of leaving empty sky. || score 6/10; 1.0s, 4.1s, 8.3s, 20.7s, 24.9s: character name tags sit on top of the shop signs, so the sign lettering shows as garbled, clipped black text right next to the tags (e.g. 'TTEMS' beside MiaTradez at 4.1s, a stray fragment after 'kevin2013' at 1.0s). Labels visibly overlap each other.; 12.4s, 16.6s: the 'ITEMS' and 'TRADE' signs render as smeared, partially hidden black text that looks glitchy.; 4.1s-8.3s: the key gag (Mia pushing the cup and Kevin dropping it) is not visible in the sampled frames. At 8.3s the cup is simply gone, so the payoff feels skipped.; 1.0s-24.9s: the top ~35% of every story frame is empty orange wall, leaving a lot of dead space above the action.; 29.0s, 32.5s: the end-card cast doesn't match the episode. Mia has purple hair instead of pink, and the right figure wears a pink bucket hat instead of Kevin's red cap. Barry's sleeves are oddly mismatched.; 20.7s: Mia's head is tipped down with her face mostly hidden by hair, and Barry suddenly holds a second identical orange ball with no setup. | to reach 9: Move the name tags above or away from the shop signs, or give the signs clean readable text, so no garbled sign lettering touches or overlaps any tag.; Add a clear beat showing Mia nudging the cup and it falling or spilling between 4.1s and 8.3s.; Reframe the camera closer and lower so the characters and bubbles fill more of the frame instead of empty wall.; Make the end-card figures match the episode cast (pink-haired Mia, red-capped Kevin, consistent Barry).; Introduce Barry's crystal ball on screen, and keep Mia's face visible when she reacts at 20.7s."
+      ],
+      "at": "2026-12-28T17:48:48Z"
+    },
+    {
+      "title": "Tryhard finds out the lava was never real \ud83d\udc80 Roblox Obby",
+      "hook": "312 deaths. It was paint.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Attempt 312. Don't touch the lava. Focus.",
+          "expr": "angry",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You know that's orange paint, right?",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Nice try. That's exactly how they get you.",
+          "expr": "smug",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "2006 invoice. One tin of orange paint.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, it's warm and squishy!",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "312 deaths. To paint?!",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Four years of rage-quits. Over decorating.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I told my mum lava was why I missed dinner.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, come in. It's like a hot tub.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine, I'm walking in! Why is it real for me?!",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "After 312 deaths, xX_SLAYER_Xx learns the obby lava is just 2006 orange paint. Mostly. #shorts",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard",
+        "roblox lava",
+        "roblox noob",
+        "roblox funny"
+      ],
+      "qa": [
+        "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 1.0s\u201329.5s: action not shown. The dialogue keeps referring to lava/paint that characters are touching and walking into, but no lava or paint is ever on screen (14.7s, 24.6s, 29.5s).; 1.0s\u201329.5s: the whole skit is about lava (later revealed as paint): 'don't touch the lava', 'it's warm and squishy', 'like a hot tub', 'I'm walking in!' But no lava or paint pool appears in any frame. Every character stands on plain green grass.; 14.7s / 24.6s: kevin2013 says he is in warm, squishy lava/hot tub, but he is standing on dry grass next to Slayer. There is no visual payoff at all.; 29.5s: Slayer says 'Fine, I'm walking in!' but he is standing still on grass. The walking-in action is not shown.; 1.0s: Slayer has no name tag while every other shot has one. The bubble tail also sits right on top of his head.; 9.8s / 19.7s: the 'it was paint' reveal (Barry's envelope) is never made visually clear. There is no paint can, sign or painted floor.; 34.4s\u201338.7s: the end card is a static promo with characters that don't match the episode cast. It is a long, flat tail on a ~35s skit. | to reach 9: Add a visible lava pool, glowing orange and clearly lava-looking, in the obby scenes so 'don't touch the lava' has a subject.; Show kevin2013 actually standing waist-deep in the 'lava' at 14.7s and 24.6s.; Animate Slayer stepping into it at 29.5s.; Show the reveal visually: orange paint, a paint can or bucket, and paint dripping off characters' legs.; Keep the Slayer name tag on in every shot, including 1.0s.; Shorten the end card or tie it into the episode. || score 3/10; FATAL: 14.7s\u201329.5s: Action not shown. The dialogue is about kevin standing in warm, squishy lava/paint like a hot tub, and Slayer walking into it, but no lava or paint pool exists in any frame. Both characters stand on plain grass.; 1.0s: xX_SLAYER_Xx's name tag is missing. The 'ATTEMPT 312' bubble sits right on top of his head, touching it and hiding where his tag should be.; 1.0s: The title block plus the speech bubble stack up and crowd the top half. Slayer is caught in an awkward mid-air leg-kick pose that reads as a glitchy animation frame.; 14.7s\u201329.5s: The whole joke depends on lava (that is really paint) that kevin is standing in, but no lava or paint pool is ever shown. Both characters stand on plain green grass while kevin says 'it's warm and squishy' and 'it's like a hot tub'.; 29.5s: Slayer says 'I'm walking in!' but stands still on grass. There is no pool to walk into.; 19.7s: Barry holds the envelope up against his hat and face, partly cluttering his face while he speaks.; 9.8s / 19.7s: The envelope prop gets no visual payoff. It is unclear what it is or why it matters to the paint reveal.; 34.4s\u201338.7s: The end card uses different character models (Barry in overalls, an unknown purple-haired girl, a pink-hat character) that don't match the episode's cast. It feels like a pasted-in stock ad. | to reach 9: Show a visible lava pool (bright orange/red) on the ground from 14.7s onward, with kevin actually standing waist-deep in it.; Add a clear reveal shot of the 'lava' turning out to be paint: a paint can, a brush, or the color smearing off.; Animate Slayer actually stepping into the pool at 29.5s.; At 1.0s, move the speech bubble up or shrink the title so the bubble clears Slayer's head and his name tag shows, and use a clean pose instead of the mid-kick frame.; Keep the envelope away from Barry's face while he talks.; Use the episode's own character models on the end card. || score 3/10; FATAL: 24.6s: action not shown. kevin2013 claims to be in a hot-tub-like pool but is standing on dry grass, with no lava or paint visible.; 29.5s: action not shown. SLAYER says he is walking in, but nothing is there to walk into and he does not move.; Throughout (4.9s\u201329.5s): the episode centers on lava that turns out to be paint, but no lava or paint pool appears in any frame. Every character stands on dry green grass.; 24.6s: kevin2013 says 'Come in. It's like a hot tub' while standing on plain grass, not in any liquid.; 29.5s: xX_SLAYER_Xx says 'Fine, I'm walking in!' but he is standing still on grass and does not walk into anything.; 1.0s: xX_SLAYER_Xx's name tag is missing (hidden behind his speech bubble), and his mid-jump pose leaves his head jammed right under the bubble tail.; 34.4s/38.7s: the giveaway end card uses different character models (Barry in overalls, a new girl character, a pink-hat noob) instead of the episode's cast, which looks off-brand and pasted on.; 34.4s: the end card is a mostly empty blue curtain with only one line of text for several seconds, leaving an awkward empty layout. | to reach 9: Add a visible lava/paint pool to the set and put kevin2013 inside it, waist-deep and splashing, when he says it's warm, squishy and like a hot tub.; Animate xX_SLAYER_Xx actually stepping into the pool on 'Fine, I'm walking in!', with a reaction shot that shows it burning or behaving differently for him.; Add a payoff shot that reveals it was paint (a paint can, a brush, or Barry with a roller) to match the hook.; At 1.0s, keep SLAYER's name tag visible and leave clear space between his head and the bubble tail.; Use the episode's actual cast models on the giveaway card, and show all of its text at once instead of leaving a mostly empty frame."
+      ],
+      "at": "2026-12-28T18:35:21Z"
     }
   ]
 }
