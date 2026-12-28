@@ -6,7 +6,7 @@ week, one with 6 redos about 15%. (12 shots in the Roblox look took about 12% on
 The look is a real Roblox game (Mochi, 2026-12-24): classic blocky avatars, one solid block per limb, flat printed faces.
 Barry has the "talking face" Mochi picked on 2026-12-24 (base picture `593fa6ab-9db7-4d06-901e-e7917cd93e4f`): tall oval eyes, a
 big open mouth, white sleeves, green apron with a small yellow badge, navy trousers. His expression changes from shot to shot.
-Reject any picture with bare tan arms or green trousers on him, or where people look like smooth toys. Every shot carries one to three lines, each with
+Reject any picture with bare tan arms or green trousers on him, or where people look like smooth toys. Every shot carries one to four lines, each with
 its own voice. A line with `who: action` is silent: the picture plays alone for that many seconds.
 
 Movement is what makes people watch again (Mochi, 2026-12-27, after the 818K-view "You missed. Give it a second" Short): a calm
