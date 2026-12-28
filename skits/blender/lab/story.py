@@ -108,4 +108,4 @@ def run(SCRIPT):
         if not want: continue
         NOBLUR.clear(); SHARP.clear(); reset(300+i); fn_(n,L); S.frame_start=-30; S.frame_end=n+30
         for f in want:
-            t=time.time(); g=f-s0; S.frame_set(g); S.camera=[c for a,c in CUTS if a<=g][-1]; p=os.path.abspath(f'{out}/{f:04d}.jpg'); S.render.filepath=p; S.render.use_motion_blur=not any(g in(c0-1,c0) for c0,_ in CUTS if c0>1) and g not in NOBLUR; S.render.use_persistent_data=f!=want[-1]; S.render.motion_blur_shutter=.14 if g in SHARP else .45; bpy.ops.render.render(write_still=True); print('FRAME',nm,f,round(time.time()-t,1),flush=True)
+            t=time.time(); g=f-s0; S.frame_set(g); S.camera=[c for a,c in CUTS if a<=g][-1]; p=os.path.abspath(f'{out}/{f:04d}.jpg'); S.render.filepath=p; S.render.use_motion_blur=not any(g in(c0-1,c0) for c0,_ in CUTS if c0>1) and g not in NOBLUR; S.render.use_persistent_data=f!=want[-1]; S.render.motion_blur_shutter=.14 if g in SHARP else float(E.get('SHUT','.45')); bpy.ops.render.render(write_still=True); print('FRAME',nm,f,round(time.time()-t,1),flush=True)
