@@ -178,6 +178,13 @@ FORMAT
   per story, at the biggest turn, the hero (hold "clock", expr smug, a calm line) uses fx "timestop": the sky goes
   night blue, a giant glowing clock opens above, everyone else (expr shocked) freezes mid-move and bursts into gold
   sparks. Put 2+ other people in that beat so there is a crowd to freeze. Use it at most once.
+- WHAT THE 25 BIGGEST "IN THIS TOWN" STORIES SHARE (12-27 study, 78K-39.9M views): (1) ONE PERSON TO LOSE: Barry
+  cares about one person (Kevin, Mia or a named townie) and the twist is about that person, not the magic. (2) PLANT
+  THE ENDING IN THE FIRST THIRD: the thing that saves the day is shown or said early as a throwaway (a habit, a
+  smudge on a tag, a measurement) and pays off at the end. (3) PROVE THE RULE ON 2-3 OTHER PEOPLE FIRST, one short
+  beat each, one of them funny. (4) THE HERO WINS WITH HIS ODD HABIT (the polite one wins by being polite). (5) ONE
+  REPEATED LINE WHOSE MEANING CHANGES: the hero's calm line from the catchphrase rule starts ordinary and means
+  something new at the end. (6) FINISH EVERY PART: each part has its own ending; the last line may open the next.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
