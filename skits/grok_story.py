@@ -81,7 +81,7 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - Barry has one person to lose, usually Kevin or Mia, and we see why he likes them before anything happens. The twist is about
   that person, not about the magic.
 - The ending is planted in the first third, in plain sight, as a joke or a small habit.
-- One short line comes back two or three times, and the last time it means something else.
+- One short line, best of all a single word, comes back two or three times, and the last time it means something else.
 - The rule is first proved on two or three other people, about three seconds each, one of them funny.
 - Barry wins with the odd habit everyone laughs at: politeness, queueing, stale bread, never closing the shop.
 - A new place or a new thing to see every few seconds, and the picture always shows the exact thing being said.
@@ -91,6 +91,9 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - When the rule works bit by bit, its mark stays on the same body part from shot to shot, so one glance tells how bad it is.
 - When a rule has levels, each level has its own light colour, the same every time, so progress shows without a word.
 - A choice everyone gets only once in their life makes every second count. Barry's small kind habit from the start wins it.
+- A threat can grow by getting smarter instead of bigger: it asks the same question each time with a sharper follow-up, until it stops
+  asking. Talk carries it, so it needs few effects. Show it in pieces first: a shoe, a hand, a shadow.
+- The safe place can turn out to be the trap.
 - The answer was at home all along, the feared thing turns out kind or childish, or the whole town breaks the rule together. Use one.
 
 ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, so most shots carry two to four lines)
