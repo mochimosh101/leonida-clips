@@ -5,7 +5,7 @@ import number_story as NS
 from number_story import giant,ticket,dispenser,board,tin,mum,sack,apron,LEAN,gl,moss,napk,tick_,led,SITB,waterm,vest,shop as nshop
 _town=NS.town
 def town2(): _town(); world(at=(0,-8),snow=False,keep=(21,-46,26),seed=5)
-NS.town=town2; town=town2
+NS.town=town2; town=town2; NS.gone=gone
 stream=mat('stream',(.05,.16,.20),.06,coat=1,bump=('noise',1.6,.35)); grs=mat('grs',(.10,.17,.05),.9,bump=('noise',9,.7),noise=.4)
 def M(fn,**m):
     """An old shot with the new lines: old id = new id, or a number of frames counted back from the end"""
@@ -23,7 +23,7 @@ PANIC=dict(shL=[(1,(-160,0,-20))],shR=[(1,(-160,0,20))],mouth=[(1,1.5)])
 # ------------------------------------------------------------ the giant comes for the shop
 def u11(n,L):
     k=int(n*.52); town(); day(n,(0,-10),.3); B=bar(n,0,-24,0,brow=[(1,.15)],tilt=[(1,12)],mouth=[(1,1.1)],loc=[(1,(0,-2,0))]); sprint(B,1,k,(0,-2,0),(0,-2-.30*k,0),50,.72,10,False); sprint(B,k+1,n,(0,-6,0),(0,-6-.27*(n-k),0),50,.72,12,False)
-    [pose(B.J,f,dict(shL=(-88,0,20),shR=(-88,0,-20),elL=(-30,0,0),elR=(-30,0,0),head=(-6,0,9*math.sin(f*.72)))) for f in range(1,n+1)]; sack(B.J['torso'],(0,-1.35,-.3),.95); puffs(30,1,n,(0,-14,1.2),4,napk); q=lambda g:-2-.30*g; r_=lambda g:-6-.27*(g-k)
+    [pose(B.J,f,dict(shL=(-88,0,20),shR=(-88,0,-20),elL=(-30,0,0),elR=(-30,0,0),head=(-6,0,9*math.sin(f*.72)))) for f in range(1,n+1)]; sack(B.J['torso'],(0,-1.35,-.3),.95); puffs(14,1,n,(0,1,1.0),2.6,napk); q=lambda g:-2-.30*g; r_=lambda g:-6-.27*(g-k)
     [folk(n,i,x,y,yw,head=[(1,(0,0,0)),(n,(0,0,(-1)**i*50))],mouth=[(1,.9)]) for i,(x,y,yw) in enumerate(((-5,-9,70),(5,-12,-70),(-5.4,-17,70),(5.2,-20,-70)))]
     vw(n,((.9,q(1)-8.4,2.0),(0,q(1),3.6)),((.4,q(k)-6.4,2.0),(0,q(k),3.7)),32,2.4,end=k,roll=(-6,5),push=0); vw(n,((3.6,r_(k)-9.0,1.8),(0,r_(k)-.4,3.5)),((3.4,r_(n)-8.0,1.8),(0,r_(n)-.4,3.6)),32,2.4,start=k+1,roll=(5,-3),push=0)
 def room(n):
@@ -163,8 +163,8 @@ def u35(n,L):                                                           # One bu
     a,b=L['ng6']; town(); day(n,(0,0),.12); k=a-6; G=giant(-1.4,10.5,-1.0,6,2.7); act(G,n,torso=[(1,(20,0,0)),(k-14,(20,0,0)),(k+4,(46,0,0))],loc=[(1,(-1.4,10.5,0)),(k-14,(-1.4,10.5,0)),(k+4,(-1.0,11.5,-6.4))],head=[(1,(20,0,0)),(k+4,(-26,0,0))],shL=[(1,(-20,0,-10))],shR=[(1,(-20,0,10))],mouth=[(1,.2)]+tk(L,'ng6'),blink=[(1,1)]); gl(-1,8,9,650); light('AREA',(2.5,-4,6),(-1,5,5),260,(1,.75,.5),2)
     folk(n,1,4.6,1.2,30,head=[(1,(-10,0,0))]); vw(n,((2.4,-13,3.2),(-1,5,7.6)),((1.8,-11.6,3.2),(-1,5,6.0)),30,3,end=k,roll=(3,0)); vw(n,((.6,-7.4,5.0),(-1,5,5.4)),((.2,-6.2,5.1),(-1,5,5.5)),38,1.7,start=k+1,roll=(-2,1))
 def u36(n,L):
-    a,b=L['nb7'];c,d=L['ng7']; m=c+int((d-c)*.42); town(); day(n,(0,0),.12); G=giant(-1.0,11.5,-6.4,6,2.7); act(G,n,torso=[(1,(46,0,0))],head=[(1,(-26,0,0)),(m,(-24,8,0)),(d,(-18,-8,6))],shL=[(1,(-20,0,-10))],shR=[(1,(-20,0,10))],mouth=[(1,.2)]+tk(L,'ng7'),blink=[(1,1),(m-6,1),(m-3,.1),(m+1,1)]); gl(-1,8,9,650); light('AREA',(2.5,-4,6),(-1,5,5),260,(1,.75,.5),2)
-    X=60; box((40,40,.2),COB[0],(X,0,-.1),None,0); stall_=stall(X,2.4); house(X,14,0,11,10,8,True); [house(X+s*12,14,0,11,10,8,False) for s in(-1,1)]; light('AREA',(X-3,-5,7),(X,4,4),300,(1,.75,.5),2); light('AREA',(X+4,7,8),(X,4,4),380,(1,.5,.3),2); B=bar(n,X,4.4,0,**A(LEAN,head=[(1,(-14,0,0)),(b,(-14,7,0))],mouth=[(1,.2)]+tk(L,'nb7'),brow=[(1,(.05,.17))],blink=[(1,.1)]))
+    a,b=L['nb7'];c,d=L['ng7']; m=c+int((d-c)*.42); town(); day(n,(0,0),.12); G=giant(-1.0,11.5,-6.4,6,2.7); act(G,n,loc=[(1,(-1.0,11.5,-6.4))],torso=[(1,(46,0,0))],head=[(1,(-26,0,0)),(m,(-24,8,0)),(d,(-18,-8,6))],shL=[(1,(-20,0,-10))],shR=[(1,(-20,0,10))],mouth=[(1,.2)]+tk(L,'ng7'),blink=[(1,1),(m-6,1),(m-3,.1),(m+1,1)]); gl(-1,8,9,650); light('AREA',(2.5,-4,6),(-1,5,5),260,(1,.75,.5),2)
+    X=0; st_=stall(0,2.4); hideon(st_,[(1,False),(c-3,True)]); gone(G,1,c-4); l_=light('AREA',(3,-5,7),(0,4,4),260,(1,.75,.5),2); B=bar(n,X,4.4,0,**A(LEAN,head=[(1,(-14,0,0)),(b,(-14,7,0))],mouth=[(1,.2)]+tk(L,'nb7'),brow=[(1,(.05,.17))],blink=[(1,.1)])); gone(B,c-3,n)
     vw(n,((X+.6,-2.0,4.0),(X,4.4,4.25)),((X+.4,-1.2,4.0),(X,4.4,4.3)),40,1.5,end=c-4); vw(n,((-.6,-6.6,5.0),(-1,5,5.4)),((-.8,-5.6,5.1),(-1,5,5.5)),38,1.7,start=c-3,end=m,roll=(2,0)); vw(n,((2.4,-5.4,5.6),(-1,5,5.4)),((1.8,-4.2,5.6),(-1,5,5.5)),40,1.6,start=m+1,roll=(-4,-1))
 def u37(n,L):                                                           # nobody had ever stayed to serve him
     town(); day(n,(0,0),.12); nshop(((1,'003'),)); G=giant(-3.4,14.0,-6.4,10,2.7); act(G,n,torso=[(1,(30,0,0))],head=[(1,(-8,0,0))],shL=[(1,(-46,0,10))],shR=[(1,(-46,0,-10))],mouth=[(1,.8)],blink=[(1,1.25)]); gl(-1,9,10,650)
