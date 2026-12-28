@@ -94,7 +94,8 @@ def tube(pts,rad,m,p=None,loc=(0,0,0),radii=None):
 def text(t,m,size,p=None,loc=(0,0,0),rot=(0,0,0),ext=.05,bev=.01):
     c=bpy.data.curves.new('tx','FONT'); c.body=t; c.size=size; c.extrude=ext; c.bevel_depth=bev; c.align_x='CENTER'; c.align_y='CENTER'
     c.font=FONT; c.materials.append(m); o=link(bpy.data.objects.new('tx',c),p); o.location=loc; o.rotation_euler=rot; return o
-FONT=bpy.data.fonts.load('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf')
+import os
+FONT=bpy.data.fonts.load(next(p for p in(os.environ.get('BL_FONT',''),'/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf',r'C:\Windows\Fonts\timesbd.ttf') if p and os.path.exists(p)))
 def gear(ro,teeth,m,p,loc,th=.18,ri=.62):
     import bmesh
     bm=bmesh.new(); outer=[];n=teeth*4
@@ -465,7 +466,11 @@ def reset(seed):
             if not x.users: d.remove(x)
     R.seed(seed)
 def setup(spp,pct):
-    r=S.render; r.engine='CYCLES'; cy=S.cycles; cy.device='CPU'; r.resolution_x,r.resolution_y=720,1280; r.resolution_percentage=pct
+    r=S.render; r.engine='CYCLES'; cy=S.cycles; gpu=os.environ.get('DEV'); cy.device='GPU' if gpu else 'CPU'
+    if gpu:   # DEV=OPTIX: use only the graphics card
+        p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type=gpu; p.refresh_devices()
+        for d in p.devices: d.use=d.type==gpu
+    r.resolution_x,r.resolution_y=720,1280; r.resolution_percentage=pct
     cy.samples=spp; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.05; cy.use_denoising=True
     cy.max_bounces=4; cy.diffuse_bounces=2; cy.glossy_bounces=2; cy.transmission_bounces=0; cy.volume_bounces=0; cy.sample_clamp_indirect=4; cy.caustics_reflective=False
     r.fps=FPS; r.use_motion_blur=True; r.motion_blur_shutter=.45; r.use_persistent_data=True
