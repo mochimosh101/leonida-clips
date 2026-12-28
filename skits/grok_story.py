@@ -75,6 +75,16 @@ each person. The viewer decides in two seconds, so every line has to earn the ne
 STORIES COME IN PARTS. One town, one rule, one mystery, told in two or three Shorts. Every part has its own rival or problem that
 is really beaten, so it is worth watching alone, and it ends on a picture that makes the next part impossible to skip.
 
+WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million views)
+- Barry has one person to lose, usually Kevin or Mia, and we see why he likes them before anything happens. The twist is about
+  that person, not about the magic.
+- The ending is planted in the first third, in plain sight, as a joke or a small habit.
+- One short line comes back two or three times, and the last time it means something else.
+- The rule is first proved on two or three other people, about three seconds each, one of them funny.
+- Barry wins with the odd habit everyone laughs at: politeness, queueing, stale bread, never closing the shop.
+- A new place or a new thing to see every few seconds, and the picture always shows the exact thing being said.
+- Every part has its own real ending. Its last line opens the next part.
+
 ONE PART (60 to 80 seconds, 13 to 15 shots, 110 to 170 spoken words in total)
 1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
    live under it. The rule has to be something you SEE happen to a body or an object at once.
@@ -216,6 +226,12 @@ class Story(BaseModel):
     shots: list[Shot]
 
 
+class Framing(BaseModel):
+    zoom: float = Field(description="1 is the whole frame, up to 2.2")
+    x: float = Field(description="centre of the crop, 0 left to 1 right")
+    y: float = Field(description="centre of the crop, 0 top to 1 bottom")
+
+
 class Cut(BaseModel):
     """How one line is shown: a stretch of the shot's clip and a framing."""
     use_from: float = Field(description="second of the clip where the picture for this line starts")
@@ -224,6 +240,10 @@ class Cut(BaseModel):
                         "but only when the thing the line is about stays in the crop")
     x: float = Field(0.5, description="centre of the crop, 0 left to 1 right; only matters when zoom is above 1")
     y: float = Field(0.45, description="centre of the crop, 0 top to 1 bottom")
+    more: list[Framing] = Field(default_factory=list, description="further framings the same line cuts to, evenly spread over it while "
+                                "the clip runs on: none for a line under about 5 words, one for 5 to 9 words, two for longer. Each differs "
+                                "clearly from the one before (the speaker's face, the exact thing being named, the whole scene) and "
+                                "keeps the action in view while it happens")
     move: Literal["none", "push", "shake"] = Field("none", description="added in the edit. push: a slow zoom in, for a calm face or a "
                                                    "clip whose camera holds still. shake: a short jolt at the start of the stretch, "
                                                    "only when something lands or bursts right there")
@@ -309,6 +329,9 @@ def write_story(cfg: dict, state: dict) -> dict | None:
                "every fact. A new rival or a worse danger, new gags, bigger pictures than before.\n"
                f"THE PLAN\n{prev['plan']}\n\nPART {prev['part']}: {prev['title']}\n{told}\n\nEarlier titles:\n" + "\n".join(seen))
 
+    elif state.get("ideas"):        # hand-picked ideas come first, one per story
+        ask = f"Write part 1 of this story idea, in your own words and with your own jokes.\n{state['ideas'][0]}\n\nEarlier titles:\n" + "\n".join(seen)
+
     def draft(content: str) -> Story | None:
         # streamed: the SDK refuses a plain request this long ("Streaming is required ...")
         with client.messages.stream(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
@@ -322,6 +345,8 @@ def write_story(cfg: dict, state: dict) -> dict | None:
             context = f"{ask}\n\n" if prev else "It is part 1.\n\n"
             better = draft(f"{context}{PUNCH_UP}\n\nEarlier titles:\n" + "\n".join(seen) + "\n\nDRAFT\n" + st.model_dump_json(indent=1))
             st = better if better and not valid(better, before) else st
+            if not prev and state.get("ideas"):
+                state["ideas"].pop(0)
             sid = dt.datetime.now(dt.timezone.utc).strftime("%y%m%d%H%M")
             shots = [{**s.model_dump(), "take": 1, "redo": "picture", "picture_post": "", "check": None} for s in st.shots]
             return {"id": sid, "status": "clips", "title": st.title, "description": st.description, "tags": st.tags,
@@ -603,10 +628,20 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
             starts.append(t)
         args += ["-i", src, *(["-f", "lavfi", "-t", f"{dur:.4f}", "-i", "anullsrc=r=48000:cl=mono"] if silent else ["-i", mp3])]
         v, m, z = 2 * i, 2 * i + 1, max(1.0, min(2.2, c.get("zoom", 1.0)))
-        crop = (f"crop=iw/{z:.3f}:ih/{z:.3f}:clip(iw*{c['x']:.3f}-ow/2\\,0\\,iw-ow):clip(ih*{c['y']:.3f}-oh/2\\,0\\,ih-oh),"
-                if z > 1.01 else "")
+        frames = [(z, c.get("x", 0.5), c.get("y", 0.45))]
+        frames += [(max(1.0, min(2.2, m2["zoom"])), m2["x"], m2["y"]) for m2 in c.get("more") or []][:max(0, int(dur / 0.9) - 1)]
+        crops = [f"crop=iw/{q:.3f}:ih/{q:.3f}:clip(iw*{x:.3f}-ow/2\\,0\\,iw-ow):clip(ih*{y:.3f}-oh/2\\,0\\,ih-oh)," if q > 1.01 else ""
+                 for q, x, y in frames]
+        marks = [round(dur * FPS * q / len(frames)) for q in range(len(frames) + 1)]
         fc.append(f"[{v}:v]trim={a:.3f}:{a + used:.3f},setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS},"
-                  f"tpad=stop_mode=clone:stop_duration=6,trim=0:{dur:.4f},setpts=PTS-STARTPTS,{crop}{wide}{moving(c, dur)}[v{i}]")
+                  f"tpad=stop_mode=clone:stop_duration=6,trim=0:{dur:.4f},setpts=PTS-STARTPTS"
+                  + (f",{crops[0]}{wide}{moving(c, dur)}[v{i}]" if len(frames) == 1 else
+                     f",split={len(frames)}" + "".join(f"[s{i}_{q}]" for q in range(len(frames)))))
+        if len(frames) > 1:
+            for q, cr in enumerate(crops):
+                fc.append(f"[s{i}_{q}]trim=start_frame={marks[q]}:end_frame={marks[q + 1]},setpts=PTS-STARTPTS,{cr}{wide}"
+                          f"{moving(c, (marks[q + 1] - marks[q]) / FPS) if q == 0 else ''}[p{i}_{q}]")
+            fc.append("".join(f"[p{i}_{q}]" for q in range(len(frames))) + f"concat=n={len(frames)}[v{i}]")
         fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume={1.3 if silent else 0.5},"
                   f"afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[fx{i}]")
         fc.append(f"[{m}:a]aresample=48000,volume=1.6,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[n{i}]")
