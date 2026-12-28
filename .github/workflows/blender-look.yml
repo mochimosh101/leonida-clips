@@ -12,12 +12,12 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 17
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,11 +27,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
       - name: Render slice
-        env: { K: "${{ matrix.k }}", SPP: "18", OUT: frames }
+        env: { K: "${{ matrix.k }}", SPP: "8", PCT: "50", M: "32", OUT: frames }
         run: |
           set -o pipefail
-          export FR=$(python -c "print(','.join(str(f) for i, f in enumerate(range(17, 1255, 17)) if i % 12 == $K))")
-          python skits/blender/lab/watch_story.py | grep FRAME
+          K=$((K * 2)) python skits/blender/lab/price_tags.py | grep FRAME
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ matrix.k }}", path: frames, retention-days: 3 }
 
@@ -41,8 +40,6 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: frames, merge-multiple: true }
-      - uses: actions/download-artifact@v4
-        with: { path: frames, merge-multiple: true, run-id: 52191014418, github-token: "${{ github.token }}" }
       - name: Save the frames to a preview branch
         run: |
           mkdir out && cd out && git init -q && cp -r ../frames .
