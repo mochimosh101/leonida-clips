@@ -27,10 +27,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
       - name: Render slice
-        env: { K: "${{ matrix.k }}", SPP: "8", PCT: "50", M: "32", OUT: frames }
+        env: { K: "${{ matrix.k }}", STORY: open_story, STEP: "2", SPP: "8", PCT: "50", OUT: frames }
         run: |
           set -o pipefail
-          K=$((K * 2)) python skits/blender/lab/price_tags.py | grep FRAME
+          python skits/blender/lab/$STORY.py | grep FRAME
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ matrix.k }}", path: frames, retention-days: 3 }
 
