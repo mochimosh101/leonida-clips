@@ -1,438 +1,6 @@
 {
   "queue": [
     {
-      "title": "Alien thinks a clock is the leader of Earth \ud83d\udc80 Roblox",
-      "hook": "Take me to your leader",
-      "scene": "spawn",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Greetings, Earthling. Take me to your leader, bro.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I sell swords. This is just a clock.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": "clock"
-        },
-        {
-          "who": "kevin",
-          "text": "Great Leader! Your face is so round and wise!",
-          "expr": "shocked",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "It's a clock. It says half past four.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Leader, my planet offers peace. And one pizza.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "pizza"
-        },
-        {
-          "who": "barry",
-          "text": "It ticked twice. That means it accepts.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "On my planet nobody listens. Your leader ticks back.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. The leader says you can stay until five.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro. It's ringing. It's five o'clock.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "The leader has spoken. Off you go.",
-          "expr": "smug",
-          "action": "push",
-          "hold": ""
-        }
-      ],
-      "description": "An alien lands at spawn and demands to meet Earth's leader. Barry only has a clock. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "alien comedy",
-        "take me to your leader",
-        "barry's shop"
-      ]
-    },
-    {
-      "title": "Fortune teller only predicts what already happened \ud83d\udc80 Roblox",
-      "hook": "She sees the PAST. Badly.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Cross my palm with a coin. I see all futures.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "ball"
-        },
-        {
-          "who": "barry",
-          "text": "Fine. One coin. Dazzle me.",
-          "expr": "neutral",
-          "action": "throw",
-          "hold": "coin"
-        },
-        {
-          "who": "mia",
-          "text": "I see... you just gave me a coin!",
-          "expr": "shocked",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That was four seconds ago.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Bigger vision! You've stood at spawn... since 2006!",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "That's not a prophecy. That's my CV.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "My gran read fortunes. Never wrong once. I want that.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Give it here. I see... you refunding my coin.",
-          "expr": "smug",
-          "action": "magic",
-          "hold": "ball"
-        },
-        {
-          "who": "mia",
-          "text": "Whoa. It's coming true. Take it!",
-          "expr": "shocked",
-          "action": "show",
-          "hold": "coin"
-        },
-        {
-          "who": "barry",
-          "text": "I'm an NPC. I've seen things. Mostly that.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": ""
-        }
-      ],
-      "description": "MiaTradez opens a fortune-telling stall. Her predictions are... recent. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "fortune teller",
-        "crystal ball",
-        "barry's shop"
-      ]
-    },
-    {
-      "title": "Roommate puts his name on literally everything \ud83d\udc80 Roblox",
-      "hook": "He labelled the AIR.",
-      "scene": "shop",
-      "start_cast": [
-        "slayer",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Rule one. If it says SLAYER, it's mine.",
-          "expr": "angry",
-          "action": "show",
-          "hold": "cake_slice"
-        },
-        {
-          "who": "barry",
-          "text": "You labelled one slice of cake.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "And the cup. And the key. And your door.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": "cup"
-        },
-        {
-          "who": "barry",
-          "text": "My door now says 'Slayer's door.'",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I labelled the air. Breathe it, you owe me a coin.",
-          "expr": "smug",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "You can't label air.",
-          "expr": "shocked",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Five brothers, one bathroom. Nothing was ever mine.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Fine. I'll label something too.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "There. 'Barry's.' You're mine now. Do the dishes.",
-          "expr": "smug",
-          "action": "push",
-          "hold": ""
-        }
-      ],
-      "description": "xX_SLAYER_Xx moves in with Barry and labels everything. Then Barry finds a label. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "roommate",
-        "roommates be like",
-        "barry's shop"
-      ]
-    },
-    {
-      "title": "Tryhard needs a map for a 3-block obby \ud83d\udc80 Roblox Obby",
-      "hook": "Three blocks. He brought a map.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Stage one. I brought a map. Pro strategy.",
-          "expr": "smug",
-          "action": "show",
-          "hold": "map"
-        },
-        {
-          "who": "barry",
-          "text": "It's three blocks in a straight line.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Block two is north. Turning north!",
-          "expr": "happy",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Attempt 48. Still stage one.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "The map's upside down! This is sabotage!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, I just walked forward.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": "trophy"
-        },
-        {
-          "who": "slayer",
-          "text": "Without a map I panic. Lava scares me, okay?",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Let me see. Slayer, this is a map of the lava.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": "map"
-        },
-        {
-          "who": "slayer",
-          "text": "So I've been winning the whole time!",
-          "expr": "happy",
-          "action": "fall",
-          "hold": ""
-        }
-      ],
-      "description": "xX_SLAYER_Xx brings full navigation to the easiest obby ever. Attempt 48. #shorts #roblox #obby",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "tryhard",
-        "noob vs tryhard",
-        "lava",
-        "barry's shop"
-      ]
-    },
-    {
-      "title": "Server shuts down and the noob panics \ud83d\udc80 Roblox",
-      "hook": "Server closing in 60 seconds",
-      "scene": "shop",
-      "start_cast": [
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro! Server shutting down in sixty seconds!",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Happens every Tuesday.",
-          "expr": "neutral",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Save the cake! Somebody save the cake!",
-          "expr": "shocked",
-          "action": "pickup",
-          "hold": "cake"
-        },
-        {
-          "who": "barry",
-          "text": "Nothing gets saved. The cake goes too.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Then I'm eating it. Thirty seconds!",
-          "expr": "angry",
-          "action": "eat",
-          "hold": "none"
-        },
-        {
-          "who": "kevin",
-          "text": "This server's where I met you, Barry. Best day ever.",
-          "expr": "sad",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I've survived 4,000 shutdowns. This one's different. Ten seconds.",
-          "expr": "sad",
-          "action": "nod",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "BARRY! I'll never forget you!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Hello, new player. Welcome to Barry's Shop.",
-          "expr": "happy",
-          "action": "wave",
-          "hold": ""
-        }
-      ],
-      "description": "The server is shutting down and kevin2013 is not handling it well. #shorts #roblox #comedy",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "server shutdown",
-        "roblox noob",
-        "roblox funny",
-        "barry's shop",
-        "spawn point"
-      ]
-    },
-    {
       "title": "Trader sells tickets to see Barry the 2006 NPC \ud83d\udc80 Roblox",
       "hook": "One coin to see Barry?",
       "scene": "spawn",
@@ -24455,6 +24023,458 @@
         "median 3/10 over [3, 3, 3]; score 3/10; FATAL: 26.5s: the action is not shown. The line says Barry is out and falling, but the frame shows him standing still in the shop.; 26.5s: Barry says 'I'm free! I'm out! I'm... falling.' but he is still standing in the shop next to kevin2013. There is no exit, no fall and no reaction, so the payoff of the episode is never shown.; 26.5s: Barry's held paper/card intersects his right hand and forearm and reads as clipping rather than holding.; 21.2s: the paper sticks out of Barry's hand at an awkward angle and overlaps his arm.; 15.9s: MiaTradez's raised arm and the yellow stick pass up through her hair/head area, which looks like clipping.; 5.3s: a static shot of Barry alone, standing still and facing the camera with nothing happening.; 37.0s\u201341.7s: the end card uses a different, realistic-render art style. The cast doesn't match the episode (Mia has purple hair instead of pink, kevin wears a pink bucket hat instead of a red cap, Barry wears olive overalls instead of a green apron), so it feels pasted in.; 1.0s vs 21.2s: Barry holds an unexplained blank yellow card throughout, which reads as a placeholder prop. | to reach 9: Show the fall at 26.5s: Barry actually pushes through the invisible wall/out of the map and visibly drops (falling animation, void below, kevin reacting), synced to the 'I'm... falling' line.; Fix the prop/hand clipping at 21.2s and 26.5s so the card sits in Barry's grip, or give the card a readable label (e.g. 'HOLIDAY PASS') so it means something.; Fix Mia's arm clipping through her head at 15.9s.; Replace the static 5.3s shot with action, e.g. Barry walking into the invisible wall and bouncing off.; Rebuild the end card with the same in-episode character models and outfits so the cast is consistent. || score 3/10; FATAL: 26.5s: the action is not shown. The line says 'I'M... FALLING.' but Barry is standing still in the shop.; 26.5s: Barry says 'I'M FREE! I'M OUT! I'M... FALLING.' but he is standing still in the shop next to kevin. No escape and no fall is shown.; 10.6s: kevin says 'I'LL PUSH YOU THROUGH!' but he is hopping in place away from Barry. No push happens.; 15.9s: kevin says 'SPIN THROUGH IT!' but nobody is spinning.; 15.9s: MiaTradez's raised arm sits right against the side of her head and hair, with a stray thin yellow line across her body. It looks like possible clipping.; 5.3s: a static shot of Barry standing centered, facing the camera, with no action.; 31.7s: kevin dances alone with no bubble and no story beat. It is a dead shot before the end card.; 37.0s-41.7s: the end-card characters use different models from the episode (Barry in olive overalls, Mia with purple hair, kevin in a pink bucket hat). The cast looks inconsistent.; 37.0s-41.7s: the end card's polished render style clashes with the episode's style. | to reach 9: At 26.5s, show Barry pushed through the invisible wall and then falling into the void as he says 'I'M... FALLING.'; At 10.6s, show kevin actually shoving Barry against the invisible barrier.; At 15.9s, show a character visibly spinning against the wall.; Fix Mia's raised-arm pose at 15.9s so the arm clearly clears her head, and remove the stray yellow line.; Replace the static 5.3s shot with Barry bumping into the invisible wall, with a visible ripple or bonk effect.; Give the 31.7s shot a line or a payoff reaction, or cut it.; Use the episode's character models on the end card so the cast matches. || score 3/10; FATAL: 26.5s: action not shown. The line 'I'M... FALLING.' describes a fall happening right now, but Barry stands upright in the shop with nothing falling.; 26.5s: Barry says 'I'M... FALLING.' but he is standing still on the shop floor; no fall, push-through or void is shown.; 26.5s: Kevin's 'push' is a hands-up jump beside Barry with no contact, so the push-through gag is never visibly staged.; 31.7s: Kevin is alone, centred and facing the camera with no bubble; the payoff to Barry's escape and fall is missing, so the climax reads as dead air.; 5.3s: Barry stands static, centred and facing the camera; low visual energy for the 'invisible wall' gag (he never bumps or presses against anything).; 15.9s: Kevin says 'SPIN THROUGH IT!' but nobody is spinning or attempting the wall; Mia's pose with the thin yellow stick across her body reads as a clipping artifact.; 37.0s/41.7s: The outro uses differently designed versions of the cast (Barry in overalls, Mia with purple hair and no pink hat, Kevin in a pink bucket hat) that don't match the episode models, which looks off-brand and cheap.; 1.0s and 21.2s: Barry's held paper prop floats loosely by his hand with no clear grip. | to reach 9: At 26.5s, show Barry actually falling: tumbling through the wall into a void or off the map, with a falling pose, motion and a camera follow.; Animate Kevin physically pushing Barry into the wall (hands contacting his back), with a squash/stretch impact as Barry pops through.; At 15.9s, show the attempt: Barry or Kevin spinning against the wall, with a visible bounce-off.; At 5.3s, show Barry bumping into the invisible wall, with a ripple or impact effect.; Replace the 31.7s static shot with a reaction beat, such as Kevin and Mia staring at the empty spot and a bubble line.; Use the same character models in the giveaway outro as in the episode.; Make Barry grip the paper properly in his hand at 1.0s and 21.2s."
       ],
       "at": "2026-12-28T02:22:33Z"
+    },
+    {
+      "title": "Alien thinks a clock is the leader of Earth \ud83d\udc80 Roblox",
+      "hook": "Take me to your leader",
+      "scene": "spawn",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Greetings, Earthling. Take me to your leader, bro.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I sell swords. This is just a clock.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": "clock"
+        },
+        {
+          "who": "kevin",
+          "text": "Great Leader! Your face is so round and wise!",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "It's a clock. It says half past four.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Leader, my planet offers peace. And one pizza.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "pizza"
+        },
+        {
+          "who": "barry",
+          "text": "It ticked twice. That means it accepts.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "On my planet nobody listens. Your leader ticks back.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. The leader says you can stay until five.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro. It's ringing. It's five o'clock.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "The leader has spoken. Off you go.",
+          "expr": "smug",
+          "action": "push",
+          "hold": ""
+        }
+      ],
+      "description": "An alien lands at spawn and demands to meet Earth's leader. Barry only has a clock. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "alien comedy",
+        "take me to your leader",
+        "barry's shop"
+      ],
+      "qa": [
+        "median 3/10 over [3, 5, 3]; score 3/10; FATAL: 24.1s: kevin2013's hand and pizza clip into his torso (limb through body).; 29.0s: Barry's body is broken: the twisted torso, crumpled crossed legs and an unnatural arm bend read as a broken rig.; 1.0s\u201329.0s: an unidentified dark-green object floats in mid-air beside kevin2013's right side at head height. It reads as a glitched or detached prop.; 14.5s: Barry raises the clock arm across his own head. His arm and the clock clip into his face and hide part of it.; 19.3s\u201329.0s: kevin2013's pizza slice is pressed flat into his torso instead of being held out in his hand. It looks like it is clipping through his body.; 24.1s: kevin2013's head is tilted sideways, and the pizza hand sinks into his chest, which reads as a broken rig pose.; 29.0s: Barry's body is contorted. His torso is twisted, his legs are crumpled and crossed at an odd angle, his apron is distorted, and the arm with the clock bends unnaturally.; 29.0s: kevin2013's left arm stretches out stiffly and appears detached from the shoulder line.; 33.8s/38.0s: the end card switches to a different, realistic render style with differently designed characters, so it looks pasted on and off-brand next to the skit.; Most of the skit is the same static two-shot with only small arm movements; there is little staging or camera variety. | to reach 9: Fix the 29.0s Barry pose so the legs, torso and arms stay in natural, connected positions.; Have kevin2013 hold the pizza clearly out in his hand, away from his torso, in every shot from 14.5s onward.; Keep Barry's clock arm below or beside his face at 14.5s so it doesn't clip into his head.; Remove or properly place the floating green object next to kevin2013.; Add camera cuts or close-ups on the punchlines, and some character movement, to break up the static wide shot.; Make the end-card characters match the skit's character models and style. || score 5/10; 1.0s\u201329.0s: an unexplained dark-green prop floats in mid-air beside kevin2013 (near his hand at 1.0s/4.8s, then hanging detached in the air at 9.7s\u201329.0s). It reads as a rendering glitch.; 14.5s: Barry's raised alarm clock overlaps the right end of his 'Barry_the_NPC' name tag.; 24.1s: kevin's pizza slice appears embedded in his torso rather than held in front of it, which looks like clipping. His head tilt also leaves the cap jammed against the torso.; 29.0s: Barry's crouch pose looks broken. His legs fold awkwardly under his torso and the apron and body appear to sink into the legs.; 29.0s: kevin's pizza triangle again intersects his chest.; 33.8s/38.0s: the end card is a static image unrelated to the skit. The pink-hat character's face sits partly in the right-side red area at 33.8s.; Overall: there is little staging variety. Both characters stand in the same two spots for the whole skit with the same camera framing. | to reach 9: Remove or properly anchor the floating green prop next to kevin so nothing hangs in the air.; Fix the pizza slice so kevin holds it at his side or in his hand without intersecting his torso (24.1s, 29.0s).; Re-pose Barry at 29.0s with a clean crouch or gesture where the legs don't fold into the torso.; Keep the clock below or beside the name tag so it never overlaps it (14.5s).; Add staging variety: camera cuts, close-ups on the clock 'leader', or movement between the two characters.; Shift the end-card characters inward so all faces sit inside the safe area. || score 3/10; FATAL: 29.0s: Barry's body looks broken. His legs and torso fold through each other in the crouch pose, and the clock floats near his head.; 14.5s: Barry's arm passes over or through his own face.; 9.7s\u201329.0s: a dark green object (apparently what Kevin was holding at 1.0s) hangs motionless in mid-air at the right edge, attached to nothing. It reads as a glitch.; 14.5s: Barry's raised arm and the clock cross over his own face, hiding half of it while Kevin is speaking.; 24.1s and 29.0s: Kevin's pizza slice is pressed into his torso and looks like it is clipping into the body.; 29.0s: Barry's crouch/kick pose is contorted. His legs fold through his apron and torso area, and the clock floats beside his head.; 33.8s\u201338.0s: the outro switches to a different render style, and the character models do not match the skit's Barry and Kevin, which feels pasted on.; Kevin's waving arm and props sit mostly in the right UI area, so key actions are partly hidden by the like/comment buttons. | to reach 9: Remove the floating green object, or keep it in Kevin's hand or on the ground.; Re-pose Barry at 29.0s so his legs sit cleanly below the torso with no interpenetration, and keep the clock in his hand.; Keep Barry's clock arm below his face at 14.5s.; Hold the pizza in front of Kevin's body instead of inside it.; Move props and gestures toward the centre so they stay clear of the right-side UI.; Use outro character renders that match the skit's models."
+      ],
+      "at": "2026-12-28T03:06:37Z"
+    },
+    {
+      "title": "Fortune teller only predicts what already happened \ud83d\udc80 Roblox",
+      "hook": "She sees the PAST. Badly.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Cross my palm with a coin. I see all futures.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "ball"
+        },
+        {
+          "who": "barry",
+          "text": "Fine. One coin. Dazzle me.",
+          "expr": "neutral",
+          "action": "throw",
+          "hold": "coin"
+        },
+        {
+          "who": "mia",
+          "text": "I see... you just gave me a coin!",
+          "expr": "shocked",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That was four seconds ago.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Bigger vision! You've stood at spawn... since 2006!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "That's not a prophecy. That's my CV.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "My gran read fortunes. Never wrong once. I want that.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Give it here. I see... you refunding my coin.",
+          "expr": "smug",
+          "action": "magic",
+          "hold": "ball"
+        },
+        {
+          "who": "mia",
+          "text": "Whoa. It's coming true. Take it!",
+          "expr": "shocked",
+          "action": "show",
+          "hold": "coin"
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I've seen things. Mostly that.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        }
+      ],
+      "description": "MiaTradez opens a fortune-telling stall. Her predictions are... recent. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "fortune teller",
+        "crystal ball",
+        "barry's shop"
+      ],
+      "qa": [
+        "median 5/10 over [5, 5, 3]; score 5/10; 9.7s: Barry's coin renders as a long thin yellow stick that pokes through his hat brim at head level, which reads as clipping.; 14.6s: In the close-up, the yellow coin/stick runs horizontally across Barry's apron and through his right arm area, so the prop appears to pass through his torso.; 29.2s: Mia's coin renders as a flat yellow bar sticking out through her hand and arm, which looks like a glitch rather than a coin.; 4.9s, 19.5s, 24.3s: The coin is consistently a flat yellow plank seen edge-on, not a recognizable coin. The key prop of the story is unreadable.; 9.7s, 19.5s: The 'Barry_the_NPC' and 'MiaTradez' name tags sit on top of the stall sign lettering ('PETS', 'ITEMS'), producing messy overlapping black text fragments.; 34.1s and 38.3s: The end card uses differently designed figures (Mia has purple hair instead of pink pigtails, plus an unknown third character), which is inconsistent with the episode's cast.; 1.0s\u201329.2s: Nearly every shot is the same static two-shot from an identical angle, with only one cutaway (14.6s). Visually repetitive.; Hook payoff: 'She sees the PAST' is never shown visually, for example no crystal ball effect or flashback. It is only spoken. | to reach 9: Replace the yellow stick with a proper round gold coin model, held in the hand, that never intersects hats, torsos or arms (fix 9.7s, 14.6s, 29.2s).; Offset the name tags so they don't sit over the stall sign text, or blank or shorten the background signs.; Add a visual for the prophecy moment, such as a glowing crystal ball or a brief flashback replay of the coin handoff, to pay off the hook.; Vary the camera: add over-shoulder shots, Mia close-ups and a reaction zoom instead of repeating the same wide two-shot.; Use the actual episode cast designs on the end card. || score 5/10; 4.9s\u201329.2s: the 'coin' renders as a long flat yellow stick sticking out of the characters' hands. It reads as a glitchy prop, not a coin.; 9.7s: the yellow coin/stick prop clips through Barry's hat brim beside his face.; 14.6s: the yellow prop runs horizontally across Barry's apron and appears to pierce his torso. This is obvious clipping in a close-up.; 9.7s, 19.5s, 24.3s: the Barry_the_NPC name tag overlaps the 'PETS' stall sign behind it, leaving garbled black sign text poking out around the label.; 1.0s\u201329.2s: the top third of most frames is empty orange wall. The layout feels bottom-heavy and empty.; 34.1s\u201338.3s: the CTA end card uses different character renders that don't match the skit's cast (purple-haired girl instead of pink-haired Mia, plus a third character never seen). It looks pasted on and inconsistent.; Most of the skit is the same static wide two-shot with little staging variety; only 14.6s cuts to a close-up. | to reach 9: Replace the yellow stick with an actual round coin prop held in the palm, and make sure it never intersects bodies or hats (fix 9.7s and 14.6s).; Move or shorten the name tags, or reframe the shot, so they don't sit on top of the stall signs.; Frame the characters tighter or raise the camera so the empty orange wall doesn't fill the upper third, and add more shot variety (close-ups on the punchlines, reaction shots).; Use the actual skit cast models, consistent with the episode, on the CTA end card. || score 3/10; FATAL: 14.6s: the yellow prop stick passes clean through Barry's torso and apron (object clipping through a body).; 14.6s: the yellow stick prop (the 'coin') runs horizontally straight through Barry's torso and apron, from his badge out past his arm. This is obvious clipping in a close-up.; 9.7s: Barry's raised yellow stick crosses through his hat brim and the side of his head.; 29.2s: Mia's yellow stick appears to pass through her arm and chest area.; 4.9s / 19.5s / 24.3s: the 'coin' is rendered as a long flat yellow plank, not a coin. It reads as a stick and doesn't match the 'cross my palm with a coin' line.; 9.7s / 19.5s: Barry's name tag sits on top of the background 'PETS' sign, which looks messy behind the label.; 4.9s-29.2s: the upper third of most frames is empty orange sky with nothing in it, so the layout feels unbalanced.; 34.1s / 38.3s: the end-card characters are a different art style (smiley-face Roblox, purple-haired girl) from the episode's cast, which is inconsistent. | to reach 9: Attach the coin prop properly to the character's hand so it never passes through a torso, arm or hat (14.6s, 9.7s, 29.2s).; Model the coin as a small round gold coin instead of a long yellow plank.; Frame the shots tighter, or move the characters up, to reduce the empty orange space above them.; Shift the name tags so they don't sit on top of the storefront signs.; Use end-card art that matches the episode's character models."
+      ],
+      "at": "2026-12-28T03:39:46Z"
+    },
+    {
+      "title": "Roommate puts his name on literally everything \ud83d\udc80 Roblox",
+      "hook": "He labelled the AIR.",
+      "scene": "shop",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Rule one. If it says SLAYER, it's mine.",
+          "expr": "angry",
+          "action": "show",
+          "hold": "cake_slice"
+        },
+        {
+          "who": "barry",
+          "text": "You labelled one slice of cake.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "And the cup. And the key. And your door.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "My door now says 'Slayer's door.'",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I labelled the air. Breathe it, you owe me a coin.",
+          "expr": "smug",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "You can't label air.",
+          "expr": "shocked",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Five brothers, one bathroom. Nothing was ever mine.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Fine. I'll label something too.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "There. 'Barry's.' You're mine now. Do the dishes.",
+          "expr": "smug",
+          "action": "push",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx moves in with Barry and labels everything. Then Barry finds a label. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "roommate",
+        "roommates be like",
+        "barry's shop"
+      ],
+      "qa": [
+        "median 3/10 over [7, 3, 3]; score 7/10; 17.8s-26.7s: xX_SLAYER_Xx's head is tilted so far down that only the top and back of the hood show while his torso faces forward. On a phone it reads like a backwards-rotated head. At 17.8s he is the one speaking, and his face is not visible.; 13.3s: Barry's raised arm covers most of his own face, so his reaction is hard to read.; 8.9s: the line lists 'the cup, the key, your door', but none of these labelled items appear on screen, which is a missed visual gag.; 1.0s-26.7s: the camera angle and set never change. It is the same wide two-shot the whole time, with no cut-ins or close-ups, so it feels static.; 31.1s-35.0s: the giveaway outro uses a different, more realistic render style from the skit, which is visually inconsistent.; 31.1s-35.0s: the right-hand outro character's head and hat edge into the right-side UI area. | to reach 9: Keep SLAYER's face readable when he speaks, especially the 'five brothers' line at 17.8s. Use a slight head dip instead of a near-vertical tilt that shows only the back of the hood.; Keep Barry's arm from covering his face at 13.3s, or angle him so his expression stays visible.; Show the labelled cup, key and door with 'SLAYER' tags when they are mentioned at 8.9s, and add a visible label on the air or on SLAYER at the 'BARRY'S' payoff.; Add one or two camera cuts or punch-ins on key lines (the air line and the final 'do the dishes') to break up the single static wide shot.; Move the outro characters inward so none sit in the right UI zone. || score 3/10; FATAL: 26.7s: Action not shown. Barry declares he labelled Slayer 'Barry's', but no label appears anywhere in the frame.; 26.7s: Barry says \"There. 'Barry's.' You're mine now,\" but no 'Barry's' label or sticker appears on Slayer. The punchline's visual payoff is missing.; 26.7s: Barry's pose is awkward and jumbled. He is crouched with crossed legs and his apron twisted, so it reads as a glitchy animation frame.; 13.3s: Barry's arm is jammed against his face and his hat is tilted, which looks like the arm clips into the head rather than a clean 'holding breath' pose.; 17.8s: Slayer delivers the emotional 'five brothers' line with his head turned away, showing the back of the head, so the speaker's face isn't visible.; 22.2s\u201326.7s: Slayer's head is bowed so far it reads as a stiff, broken-neck pose.; 13.3s: The 'labelled air' gag has no visual: no label or sign is shown.; 31.1s: The right character's pink hat sits in the right-side UI zone and the face is close to it. | to reach 9: At 26.7s, animate Barry slapping a visible 'BARRY'S' sticker or tag onto Slayer's chest, and keep it on him through the end of the scene.; At 13.3s, show a floating 'SLAYER'S' label in the air, and give Barry a clean nose-pinch pose with no arm clipping into his head.; Fix Barry's crouch pose at 26.7s so the legs and apron don't tangle.; Have Slayer face the camera or Barry at 17.8s, and use a less extreme head bow at 22\u201327s.; Shift the end-card characters slightly left so the hats stay clear of the right UI zone. || score 3/10; FATAL: 26.7s: action not shown. Barry declares he has labelled Slayer 'Barry's', but no label appears on Slayer.; 26.7s: Barry says \"There. 'Barry's.' You're mine now\", implying he just stuck a label on Slayer, but no label, sticker or tag is visible on Slayer. The punchline action is not shown.; 13.3s: Slayer says he labelled the air, but nothing in the frame shows a label or sign in the air. The episode hook is never visualised.; 13.3s: Barry's raised arm and hand cover most of his own face, so his reaction reads poorly.; 17.8s: Slayer is the speaker but his head is turned or tilted away, so his face isn't readable while he delivers the emotional line.; 22.2s\u201326.7s: Slayer's head is tilted sharply forward and down at an odd angle, so it looks slightly detached from the body.; 26.7s: Barry's crouched pose with his arm up looks awkward, and the apron and torso appear distorted.; 31.1s\u201335.0s: the end card uses a different, AI-looking render style. Barry has a different outfit (olive pants) than in the skit, which looks inconsistent and cheap. | to reach 9: At 26.7s, show Barry actually slapping a visible 'BARRY'S' label onto Slayer's chest or hood.; At 13.3s, show a visible 'SLAYER' tag or sign floating in the air to sell the hook.; Keep the speaking character's face turned toward the camera (17.8s), and keep Barry's hand from covering his face at 13.3s.; Fix Slayer's head tilt rig at 22\u201327s so the head stays seated on the neck.; Re-render the end card in the same 3D style and costumes as the skit."
+      ],
+      "at": "2026-12-28T04:17:17Z"
+    },
+    {
+      "title": "Tryhard needs a map for a 3-block obby \ud83d\udc80 Roblox Obby",
+      "hook": "Three blocks. He brought a map.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Stage one. I brought a map. Pro strategy.",
+          "expr": "smug",
+          "action": "show",
+          "hold": "map"
+        },
+        {
+          "who": "barry",
+          "text": "It's three blocks in a straight line.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Block two is north. Turning north!",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Attempt 48. Still stage one.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "The map's upside down! This is sabotage!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, I just walked forward.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "trophy"
+        },
+        {
+          "who": "slayer",
+          "text": "Without a map I panic. Lava scares me, okay?",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Let me see. Slayer, this is a map of the lava.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": "map"
+        },
+        {
+          "who": "slayer",
+          "text": "So I've been winning the whole time!",
+          "expr": "happy",
+          "action": "fall",
+          "hold": ""
+        }
+      ],
+      "description": "xX_SLAYER_Xx brings full navigation to the easiest obby ever. Attempt 48. #shorts #roblox #obby",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "tryhard",
+        "noob vs tryhard",
+        "lava",
+        "barry's shop"
+      ],
+      "qa": [
+        "median 6/10 over [7, 6, 6]; score 7/10; 8.8s: xX_SLAYER_Xx is the speaker but has no name tag, while his tag appears in every other dialogue frame. This is inconsistent.; 21.9s-26.3s: Barry says 'Let me see' and holds the map, but Slayer is still holding an identical map. Two maps appear at once, which is a prop continuity error.; 13.2s: Barry's raised arm and tilted hat partly hide his face during the beat.; 30.7s: Kevin's face on the right sits partly inside the right-side UI zone.; 30.7s-34.5s: The outro character models differ from the in-episode cast. Barry's pants change from purple to olive, and Kevin has a pink bucket hat instead of a red cap. This looks like a pasted-in generic end card.; 21.9s: Slayer's head is tilted and turned away, so his face is barely readable. | to reach 9: Show Slayer's name tag at 8.8s, the same as in the other frames.; Show only one map once Barry takes it: Slayer's hand should be empty from 21.9s onward.; Keep Barry's arm below his face at 13.2s so his reaction reads clearly.; Re-render the outro so the cast matches the episode models, and move Kevin left so his face is fully in the safe area.; Add a clear visible gag beat, such as a close-up of the upside-down map or a lava shot, so the frames are not mostly two figures standing on the same platform. || score 6/10; 8.8s: xX_SLAYER_Xx's name tag disappears while he is the one speaking. Every other speaking frame shows it, so this is inconsistent labeling.; 21.9s: Barry says 'Let me see' and holds the map, yet SLAYER is still holding his own identical map. The prop is duplicated, which breaks continuity.; 26.3s: Both characters still hold a map, so the duplicate-prop continuity error carries on.; 21.9s: SLAYER's head is turned and tilted sharply down and away from camera, hiding his face. The pose reads awkwardly, close to a broken neck angle.; 13.2s: Barry's raised arm sits right beside his face and partly crowds it. This makes the reaction hard to read.; 17.6s: kevin2013 is holding a random funnel/cone prop that has nothing to do with the dialogue. It reads as an unexplained asset.; 30.7s: The right-hand end-card character's face (pink hat) drifts into the right-side red UI zone.; Overall: Most of the skit is two characters standing in the same spot with only minor pose changes. The map gag (upside down, map of the lava) is never actually shown on screen, so the payoff feels flat. | to reach 9: Remove SLAYER's map once Barry takes it at 21.9s, so there is only one map, passed between them.; Keep SLAYER's name tag visible at 8.8s, consistent with the other frames.; Fix SLAYER's head pose at 21.9s so his face is visible and the neck angle looks natural.; Show the map itself (an upside-down close-up, then the lava drawing) as a cutaway so the joke is visual.; Add movement: SLAYER turning or walking the wrong way 'north', camera angle changes, or a lava shot.; Drop or explain kevin2013's funnel prop.; Shift the end-card characters slightly inward so every face is clear of the right UI zone. || score 6/10; 21.9s: Continuity error. Barry says 'Let me see' and holds a map, but SLAYER is still holding his own identical map, so there are suddenly two maps.; 26.3s: Duplicate map props again. Both Barry and SLAYER hold a map.; 26.3s: SLAYER, the one speaking, has no name tag, while the silent Barry keeps his.; 8.8s: SLAYER, the speaking character, has no name tag, while Barry's tag is shown.; 8.8s: The line 'Turning north!' describes an action, but SLAYER just stands facing the camera.; 13.2s: The map gag ('upside down') is never visualized. The map is a blank tan rectangle, so the payoff reads weakly.; 17.6s: kevin2013 suddenly appears holding an unexplained funnel-like prop. It reads as random and confusing.; 1.0s-26.3s: The staging is mostly static. Two characters stand side by side on the same patch of grass for the whole skit, with no blocks, lava or jumping shown despite the 'three blocks' hook.; 30.7s: The pink-hat character's face sits partly at the edge of the right-side red UI zone.; 30.7s-34.5s: The end card uses visibly different, higher-detail character renders (a different Barry model) than the skit, which feels inconsistent. | to reach 9: Remove SLAYER's map once Barry takes it at 21.9s and keep only one map prop through 26.3s.; Show a name tag on whoever is speaking in every shot, including SLAYER at 8.8s and 26.3s.; Actually show the obby: SLAYER turning, the three blocks, and the lava under them, so the hook and the 'map of the lava' punchline are visible.; Draw something on the map prop (lava, arrows) and flip it on screen for the 'upside down' beat.; Vary the camera with close-ups and a wide shot of the blocks instead of the same two-shot every time.; Give kevin's funnel prop a purpose or remove it.; Shift the end-card characters inward so all faces are clear of the right UI zone."
+      ],
+      "at": "2026-12-28T04:55:54Z"
+    },
+    {
+      "title": "Server shuts down and the noob panics \ud83d\udc80 Roblox",
+      "hook": "Server closing in 60 seconds",
+      "scene": "shop",
+      "start_cast": [
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro! Server shutting down in sixty seconds!",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Happens every Tuesday.",
+          "expr": "neutral",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Save the cake! Somebody save the cake!",
+          "expr": "shocked",
+          "action": "pickup",
+          "hold": "cake"
+        },
+        {
+          "who": "barry",
+          "text": "Nothing gets saved. The cake goes too.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Then I'm eating it. Thirty seconds!",
+          "expr": "angry",
+          "action": "eat",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "This server's where I met you, Barry. Best day ever.",
+          "expr": "sad",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I've survived 4,000 shutdowns. This one's different. Ten seconds.",
+          "expr": "sad",
+          "action": "nod",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "BARRY! I'll never forget you!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Hello, new player. Welcome to Barry's Shop.",
+          "expr": "happy",
+          "action": "wave",
+          "hold": ""
+        }
+      ],
+      "description": "The server is shutting down and kevin2013 is not handling it well. #shorts #roblox #comedy",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "server shutdown",
+        "roblox noob",
+        "roblox funny",
+        "barry's shop",
+        "spawn point"
+      ],
+      "qa": [
+        "median 7/10 over [7, 7, 7]; score 7/10; 21.5s: Barry is turned away with his head tipped and his face hidden under the hat. The pose reads as an awkward, half-glitched rotation rather than a clear emotional beat.; 21.5s: Kevin's big grin clashes with the tearful farewell line 'BARRY! I'LL NEVER FORGET YOU!' His expression should be sad or teary.; 30.0s: On the end card, the pink-hat character's face sits partly inside the right-side UI zone.; 30.0s\u201333.7s: The end-card figures are rendered in a different, more realistic style than the skit models. Barry looks like a different character, which breaks visual consistency.; 12.9s: The close-up crops Kevin's feet against the bottom edge and leaves a large empty space above the bubble, making the framing slightly unbalanced.; Overall: Most dialogue shots reuse the same static two-shot camera angle (4.3s, 8.6s, 17.2s, 21.5s, 25.8s), so the video feels visually repetitive. | to reach 9: Re-pose Barry at 21.5s with a clean turn or fade-out effect showing the server shutdown, so his face or silhouette reads clearly instead of a tilted, hidden head.; Give Kevin a sad or teary expression on the 'I'll never forget you' line.; Add a visible shutdown effect around the 'TEN SECONDS' and farewell beats, such as a countdown, flicker or pixel dissolve, to sell the hook.; Vary the camera with more close-ups and reaction shots instead of repeating the same wide two-shot.; Use the same character models on the end card as in the skit, and shift the right figure left so its face clears the UI zone. || score 7/10; 21.5s: Barry's head is tilted and turned away so his face is barely visible, with just a sliver of moustache showing. Next to his front-facing torso it reads like an awkward or glitchy head rotation rather than a clear emotional pose.; 30.0s\u201333.7s: the giveaway outro uses a different render style and different character models from the episode. Barry's outfit differs, and a pink-hat character appears who is not the kevin2013 seen in the skit. The cut feels pasted-on and inconsistent.; 30.0s\u201333.7s: the outro is a static pose card with no motion, so the ending feels flat after the skit.; 12.9s: the close-up of kevin2013 leaves a large empty gap between the bubble and the top of the frame, and his feet are cropped at the bottom edge. The framing is slightly awkward. | to reach 9: Re-pose Barry at 21.5s so his face is clearly readable, for example a sad downward glance with the face still toward the camera, or turned toward kevin with a three-quarter view. Avoid the ambiguous head turn.; Rebuild the giveaway outro with the same in-episode character models and shop or stage render style, with small idle motion or a wave, so it matches the skit visually.; Reframe the 12.9s close-up so kevin's feet aren't clipped at the frame edge and the bubble sits closer to his name tag, giving a tighter, balanced composition.; Show a visible countdown cue, such as an on-screen timer or a flickering or fading set, so the 'server closing' tension is shown, not just spoken. || score 7/10; 21.5s: Barry's head is tipped forward and sideways with the hat skewed, so his face is hidden. It reads as an awkward or possibly broken neck pose rather than a clear 'shutting down' glitch effect.; 21.5s: Kevin's face is a big closed-eye grin while he delivers an emotional farewell line ('I'll never forget you!'). The expression clashes with the tone.; 8.6s: Barry's raised hand and hat brim partly obscure his face while he speaks.; 30.0s\u201333.7s: The outro end card uses a different, more realistic render style for the characters than the skit. It feels pasted on and inconsistent.; 30.0s: The pink-hat character's face edges into the right-side UI zone (not speaking, minor).; 30.0s\u201333.7s: The outro runs several seconds on a static card with text building in. Little motion, so viewers may drop off before the loop. | to reach 9: Re-pose Barry at 21.5s so the shutdown reads clearly, e.g. a frozen T-pose, a flicker or desaturate effect, or a visible 'server closed' glitch, rather than a hidden, crooked head.; Give Kevin a teary or sad-smile expression at 21.5s to match the farewell line.; Keep Barry's hand clear of his face at 8.6s.; Render the outro characters in the same style as the skit, or shorten the outro and add motion.; Keep all faces on the end card inside the safe center area."
+      ],
+      "at": "2026-12-28T05:32:20Z"
     }
   ]
 }
