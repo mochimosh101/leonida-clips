@@ -56,6 +56,11 @@
       "who": "narrator",
       "say": "One compliment turns you back. Even a rubbish one.",
       "seconds": 0
+     },
+     {
+      "who": "barry",
+      "say": "I'll take it.",
+      "seconds": 0
      }
     ],
     "picture": "Same street, golden morning light from behind. Barry as a solid grey stone statue (grey bowler hat, grey handlebar moustache, grey shirt, apron and trousers, his face still visible), jaw dropped, stands in the road. Kevin (bright yellow head and arms, plain blue torso, green legs, simple printed smile) leans with both hands against the statue's side, pushing. Side-on eye-level camera, full bodies, clear sky above.",
@@ -112,6 +117,11 @@
       "who": "villain",
       "say": "Yours by sunset, shopkeeper.",
       "seconds": 0
+     },
+     {
+      "who": "barry",
+      "say": "Lovely to meet you. Sadly.",
+      "seconds": 0
      }
     ],
     "picture": "Low camera in the street outside the shop, looking up. The hard noon sun is right behind Sunny Jim (very tall and thin, bright orange suit, orange shoes, tall orange top hat, a huge white printed grin covering half his face), making a bright glowing outline around him. He is taller than the shop door, and his whole head, hat included, sits a third of the way down the frame with empty sky above. Beside him, half his height, stands Barry (green bowler hat with a yellow band above his tall oval eyes, big brown handlebar moustache, white shirt with full white sleeves, green apron with a small plain yellow badge, navy blue trousers, black shoes), his printed face jaw dropped. Full bodies.",
@@ -134,6 +144,11 @@
      {
       "who": "kevin",
       "say": "Poor man. Terrible sunburn.",
+      "seconds": 0
+     },
+     {
+      "who": "barry",
+      "say": "Don't stare, Kevin. It's rude.",
       "seconds": 0
      }
     ],
@@ -162,6 +177,11 @@
      {
       "who": "barry",
       "say": "You nearly said stale. Have it free.",
+      "seconds": 0
+     },
+     {
+      "who": "narrator",
+      "say": "I still had a floor that morning.",
       "seconds": 0
      }
     ],
@@ -204,6 +224,11 @@
       "who": "action",
       "say": "",
       "seconds": 2.0
+     },
+     {
+      "who": "narrator",
+      "say": "I did not complain. I want that written down.",
+      "seconds": 0
      }
     ],
     "picture": "High above the clouds in blue and pink evening light, the whole tiny town far below. Barry (green bowler hat with a yellow band above his tall oval eyes, big brown handlebar moustache, white shirt with full white sleeves, green apron with a small plain yellow badge, navy blue trousers, black shoes) flies straight up in the middle of the frame, full body from hat to shoes, arms pressed to his sides, gritted teeth in panic. A trail of white cloud under his shoes. Nobody else is there.",
@@ -239,6 +264,39 @@
     "camera": "hold",
     "must_show": "Barry landing on his feet in a ring of dust, perfectly calm",
     "same_as": 7,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "",
+    "check": null
+   },
+   {
+    "lines": [
+     {
+      "who": "villain",
+      "say": "I ordered you some weather.",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.0
+     },
+     {
+      "who": "barry",
+      "say": "Bit breezy. Rather refreshing.",
+      "seconds": 0
+     },
+     {
+      "who": "narrator",
+      "say": "It took my car. I loved that car.",
+      "seconds": 0
+     }
+    ],
+    "picture": "The street outside the shop under a black storm sky with one strip of yellow light at the horizon. Barry (green bowler hat with a yellow band above his tall oval eyes, big brown handlebar moustache, white shirt with full white sleeves, green apron with a small plain yellow badge, navy blue trousers, black shoes) stands in the middle of the road holding a small closed umbrella, big open grin. Sunny Jim (very tall and thin, bright orange suit, orange shoes, tall orange top hat, a huge white printed grin covering half his face) stands safely in the shop doorway on the right. A dark twisting storm cloud hangs at the end of the street. Wide low camera, full bodies, plenty of sky above.",
+    "clip": "The storm tears down the street towards us. A car, a garden shed, a bathtub and a very calm cow fly past on both sides of Barry, spinning, and none of them touches him. His apron and sleeves whip in the wind, dust and leaves shoot past and roof tiles rattle. Barry stays standing on the same spot, the same size, and does not move. Sunny Jim does not move either.",
+    "camera": "hold",
+    "must_show": "A car and a cow flying past Barry, who stands perfectly calm in a storm",
+    "same_as": 4,
     "take": 1,
     "redo": "picture",
     "picture_post": "",
@@ -289,7 +347,7 @@
     "clip": "Sunny Jim pushes and his feet slide. Then the sky goes dark as if the sun was switched off, glowing ice-blue cracks race up the doorway and across the road into his shoes, and a wave of solid grey rock races up him from his orange shoes to his top hat until he is a grey stone statue, staying exactly the same size, feet flat on the ground in the same spot, the face visible under the hat. His white grin pops off like a sticker and spins away on the wind, and under it is a grumpy stone frown. Ice-blue sparks and dust burst from his feet. Stone Barry does not move.",
     "camera": "hold",
     "must_show": "Sunny Jim turning to stone and his grin flying off to show a frown",
-    "same_as": 10,
+    "same_as": 11,
     "take": 1,
     "redo": "picture",
     "picture_post": "",
@@ -317,7 +375,7 @@
     "clip": "The whole crowd leans in towards stone Sunny Jim, then everyone steps back at once and turns their backs to him in one move. The white grin sticker flips over in the breeze. The two statues stay perfectly still.",
     "camera": "orbit",
     "must_show": "Stone Sunny Jim with a frown while the crowd turns away",
-    "same_as": 11,
+    "same_as": 12,
     "take": 1,
     "redo": "picture",
     "picture_post": "",
@@ -340,7 +398,7 @@
     "clip": "Golden light glows through cracks in stone Barry, then the stone shell bursts off him in chips and dust. Underneath he is in full colour again: green bowler hat with a yellow band, brown moustache, white shirt, green apron, navy blue trousers, staying exactly the same size, feet flat on the ground in the same spot, the face visible under the hat, with a big open grin. Mia's hair whips back, but she and stone Sunny Jim stay where they are.",
     "camera": "hold",
     "must_show": "The stone bursting off Barry in golden light",
-    "same_as": 12,
+    "same_as": 13,
     "take": 1,
     "redo": "picture",
     "picture_post": "",
@@ -363,7 +421,7 @@
     "clip": "For a second the sky goes dark as if the sun was switched off, glowing ice-blue cracks race over the road into Mia's shoes, and a wave of solid grey rock races up Mia from her shoes to the top of her purple hair until all of her is a grey stone statue still holding the loaf, staying exactly the same size, feet flat on the ground in the same spot, the face visible under the hat. A ring of dust bursts from her feet. Barry's hat hops on his head and his printed face switches to jaw dropped.",
     "camera": "hold",
     "must_show": "Mia turning to stone while still holding the loaf",
-    "same_as": 13,
+    "same_as": 14,
     "take": 1,
     "redo": "picture",
     "picture_post": "",

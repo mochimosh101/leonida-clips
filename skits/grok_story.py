@@ -85,7 +85,7 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - A new place or a new thing to see every few seconds, and the picture always shows the exact thing being said.
 - Every part has its own real ending. Its last line opens the next part.
 
-ONE PART (60 to 80 seconds, 13 to 15 shots, 110 to 170 spoken words in total)
+ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, so most shots carry two to four lines)
 1. HOOK, first shot. One absurd town rule in 12 words or fewer, and right after it why Barry is the worst person alive to
    live under it. The rule has to be something you SEE happen to a body or an object at once.
    Model: "In this town, every lie makes you shorter. And I'm a salesman."
@@ -96,6 +96,9 @@ ONE PART (60 to 80 seconds, 13 to 15 shots, 110 to 170 spoken words in total)
    And one is BIG: the rule at a ridiculous scale, a whole hillside, a sky, an ocean.
 3. RIVAL. By a third of the way in, somebody smug arrives who seems to be immune to the rule or to profit from it. He
    wants something Barry loves and sets a deadline: what is lost, and when.
+   Halfway comes the FIRST TWIST: what Barry and the viewer believed is wrong, and things get worse. The second twist wins the part.
+   Between them is the ACTION: two or three big set pieces in a row, a chase, a fall, a storm, a whole street in motion, each
+   bigger than the last, with Barry trying something and failing.
 4. CLUE. A small odd detail about the rival that a sharp viewer can solve before Barry does.
 5. LOWEST POINT. Barry does the very thing the rule punishes, on purpose, in front of everyone. It looks like he lost.
 6. TWIST. The punishment was the plan: the rule itself beats the rival, and shows what he really is.
@@ -114,7 +117,7 @@ Shots are linked by "but" and "so", never "and then". Something new to look at e
 picture already shows. Test every line: would a fourteen-year-old quote it to a friend? If not, sharpen it.
 
 THE LINES
-- One to three lines per shot, 2 to 11 words each. More than half of all lines are people talking to each other, short and
+- One to four lines per shot, 2 to 11 words each. More than half of all lines are people talking to each other, short and
   in character. Conflict in every exchange: someone wants something and does not get it.
 - Three to six times in the story nobody speaks and the picture does the joke: `who` is "action", `say` is empty and `seconds` is
   1.0 to 2.2. Use it for the biggest physical moment of a shot, right after the line that sets it up. Such a shot can hold
@@ -207,7 +210,7 @@ class Line(BaseModel):
 
 
 class Shot(BaseModel):
-    lines: list[Line] = Field(description="one to three spoken lines, in order")
+    lines: list[Line] = Field(description="one to four lines, in order")
     picture: str
     clip: str
     camera: Literal["hold", "push_in", "pull_back", "follow", "orbit"] = "hold"
@@ -291,18 +294,18 @@ def valid(st: Story, before: int = 0) -> str:
     """Why a draft can't be used, or an empty string. `before` is how many shots the previous part has."""
     if not 11 <= len(st.shots) <= 16:
         return f"{len(st.shots)} shots"
-    if any(not 1 <= len(s.lines) <= 3 for s in st.shots):
-        return "a shot needs one to three lines"
+    if any(not 1 <= len(s.lines) <= 4 for s in st.shots):
+        return "a shot needs one to four lines"
     silent = [x for s in st.shots for x in s.lines if x.who == "action"]
-    if len(silent) > 8 or any(x.say.strip() or not 0.8 <= x.seconds <= 2.6 for x in silent):
-        return "action lines are silent, 1.0 to 2.2 seconds, eight at most"
+    if len(silent) > 10 or any(x.say.strip() or not 0.8 <= x.seconds <= 2.6 for x in silent):
+        return "action lines are silent, 1.0 to 2.2 seconds, ten at most"
     if sum(s.camera != "hold" for s in st.shots) < 3:
         return "the camera moves in fewer than three shots"
     long = [i for i, s in enumerate(st.shots, 1) if any(x.who != "action" and not 1 <= len(x.say.split()) <= 15 for x in s.lines)]
     if long:
         return f"line length in shots {long}"
     words = sum(len(x.say.split()) for s in st.shots for x in s.lines)
-    if not 95 <= words <= 190:
+    if not 150 <= words <= 250:
         return f"{words} spoken words"
     if not 2 <= st.parts <= 3 or not st.plan.strip():
         return "two or three parts, with a plan"
