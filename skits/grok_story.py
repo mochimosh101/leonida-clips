@@ -89,6 +89,8 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - The rule's exact wording holds the way out, and the last joke uses the same loophole on someone from the first minute.
 - A stronger enemy is beaten through one visible flaw, and the camera shows the flaw before Barry uses it.
 - When the rule works bit by bit, its mark stays on the same body part from shot to shot, so one glance tells how bad it is.
+- When a rule has levels, each level has its own light colour, the same every time, so progress shows without a word.
+- A choice everyone gets only once in their life makes every second count. Barry's small kind habit from the start wins it.
 - The answer was at home all along, the feared thing turns out kind or childish, or the whole town breaks the rule together. Use one.
 
 ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, so most shots carry two to four lines)
