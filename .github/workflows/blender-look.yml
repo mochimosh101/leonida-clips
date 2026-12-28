@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/open2-world-full"]
+    branches: ["blender-look/open2-fix7"]
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 14
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,9 +27,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
       - name: Render slice
-        env: { K: "${{ matrix.k }}", STEP: "1", OF: "56", SPP: "14", PCT: "125", OUT: frames }
+        env: { K: "${{ matrix.k }}", SPP: "14", PCT: "125", OUT: frames }
         run: |
           set -o pipefail
+          FRAMES=(801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822 823,824,825,826,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102 2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2463,2464,2465,2466,2467,2468,2469,2470,2471 2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2490,2491,2492,2493,2494 2495,2496,2669,2670,2671,2672,2673,2674,2675,2676,2677,2678,2679,2680,2681,2682,2683,2684,2685,2686,2687,2688,2689 2690,2691,2692,2693,2694,2695,2696,2697,2698,2699,2700,2701,2702,2703,2704,2705,2777,2778,2779,2780,2781,2782 2783,2784,2785,2786,2787,2788,2789,2790,2791,2792,2793,2794,2795,2796,2797,2798,2799,2800,2801,2802,2803,2804,2805 2806,2807,2808,2809,2810,2811,2812,2813,2814,2815,2816,2817,2818,2819,2820,2821,2822,2823,2824,2825,2826,2827,2828 2829,2830,2831,2832,2833,2834,2835,2836,2837,2838,2839,2840,3569,3570,3571,3572,3573,3574,3575,3576,3577,3578 3579,3580,3581,3582,3583,3584,3585,3586,3587,3588,3589,3590,3591,3592,3593,3594,3595,3596,3597,3598,3599,3600,3601 3602,3603,3604,3605,3606,3607,3608,3609,3610,3611,3612,3613,3614,3615,3616,3828,3829,3830,3831,3832,3833,3834,3835 3836,3837,3838,3839,3840,3841,3842,3843,3844,3845,3846,3847,3848,3849,3850,3851,3852,3853,3854,3855,3856,3857 3858,3859,3860,3861,3862,3863,3864,3865,3866,3867,3868,3869,3870,3871,3872,3873,3874,3875,3876,3877,3878,3879,3880 3881,3882,3883,3884,3885,3886,3887,3888,3889,3890,3891,3892,3893,3894,3895,3896,3897,3898,3899,3900,3901,3902,3903)
+          export FR="${FRAMES[$K]}"
           python skits/blender/lab/open2.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
@@ -47,4 +49,4 @@ jobs:
           mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/open2-world-full"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/open2-fix7"
