@@ -68,7 +68,7 @@ def walkers(n,seed=4,k=8,y=(1,7),x=(13,27)):
     """People further down the street, going about their day"""
     r_=random.Random(seed); tops=[nB,mat('t1',(.55,.12,.05),.6),mat('t2',(.05,.35,.33),.6),mat('t3',(.5,.38,.08),.6),mat('t4',(.25,.1,.4),.6)]; sk=[nY,pskin,skin,mat('sk2',(.36,.19,.10),.45)]
     for i in range(k):
-        s_=(-1)**i; d=r_.choice([-1,1]); a=s_*r_.uniform(*x); yy=r_.uniform(*y); c=man(f'w{i}',tops[i%5],tops[i%5],navy,sk[i%4],a,yy,90*d,r_.uniform(.9,1.05)); act(c,n,**A(REST,dict(loc=[(1,(a,yy,0))],root=[(1,(0,0,90*d))])))
+        s_=(-1)**i; d=r_.choice([-1,1]); a=s_*r_.uniform(*x); yy=r_.uniform(*y); d=s_ if abs(a)-.075*n<9 else d; c=man(f'w{i}',tops[i%5],tops[i%5],navy,sk[i%4],a,yy,90*d,r_.uniform(.9,1.05)); act(c,n,**A(REST,dict(loc=[(1,(a,yy,0))],root=[(1,(0,0,90*d))])))
         ph=r_.uniform(0,6); go(c,1,n,(a,yy,0),(a+d*.075*n,yy,0),.08,.3)
         for f in range(1,n+1,2): w=math.sin(f*.3+ph); pose(c.J,f,dict(hpL=(-26*w,0,0),hpR=(26*w,0,0),shL=(24*w,0,-6),shR=(-24*w,0,6)))
 def across(v=1,snow=True):

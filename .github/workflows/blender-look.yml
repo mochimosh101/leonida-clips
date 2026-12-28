@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/open2-world-draft"]
+    branches: ["blender-look/open2-world-full"]
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 14
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,7 +27,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
       - name: Render slice
-        env: { K: "${{ matrix.k }}", STEP: "3", OF: "14", SPP: "5", PCT: "50", OUT: frames }
+        env: { K: "${{ matrix.k }}", STEP: "1", OF: "56", SPP: "14", PCT: "125", OUT: frames }
         run: |
           set -o pipefail
           python skits/blender/lab/open2.py | grep FRAME
@@ -47,4 +47,4 @@ jobs:
           mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/previews/open2-world-draft"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/open2-world-full"
