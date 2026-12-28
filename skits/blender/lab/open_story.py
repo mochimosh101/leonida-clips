@@ -34,8 +34,8 @@ def inside(v=1,lampe=170,coat_=True,glow=False,moon=1300):
             for i in range(4): x=s*5.2-1.2+i*.8; (ball(.3,bread,(x,5.3,z+.3),scale=(1.2,.8,.7)) if (i+int(z))%2 else lathe([(.26,0),(.28,.5),(.2,.6),(.22,.7),(1e-4,.7)],[red,gold,nG,blush][i],(x,5.3,z+.08),seg=16))
     if coat_: ball(.12,gold,(3.6,5.6,6.4)); COATS.append(coat(None,(3.6,5.45,6.1),1.15))
     h,s,k=door(0,6,glow); s.location.y=-.32; ring_=lathe([(1.6,.01),(2.6,.01),(2.6,.03),(1.6,.03)],red,(0,2.4,.01),seg=48)
-    lamp(-5.2,1.5,4.6,lampe); light('AREA',(-3,-6,7),(0,3,4),lampe*.35,(1,.62,.35),4)
-    if moon: light('AREA',(.5,11,7),(0,4,2.5),moon*v,(.35,.6,1),2.5); light('AREA',(0,-7,8),(0,4,3),60*v,(.4,.6,1),5)
+    lamp(-5.2,1.5,4.6,lampe); light('AREA',(-3,-6,7),(0,3,4),lampe*(.9 if v>.5 else .35),(1,.66,.4),4)
+    if moon: light('AREA',(.5,11,7),(0,4,2.5),moon*v,(.35,.6,1),2.5); light('AREA',(0,-7,8),(0,4,3),260*v,(.4,.6,1),5)
     k.scale=(.001,)*3; return h,s,k
 COATS=[]
 def flip(s,a,b=True):
