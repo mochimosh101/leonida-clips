@@ -168,8 +168,8 @@ def make_barry():
     FY=-.70
     eyes=[]
     for s in(-1,1):
-        e=empty('eye',(s*.34,FY-.005,.86),H); ball(.17,black,(0,0,0),e,(.72,.28,1.12)); ball(.055,white,(.045,-.05,.085),e,(1,.5,1)); ball(.028,white,(-.04,-.052,-.08),e,(1,.5,1)); 
-        lid=box((.31,.12,.2),lidm,(0,-.0,.15),e,.04,3); br=box((.38,.12,.085),hair,(s*.34,FY-.04,1.17),H,.035,3)
+        e=empty('eye',(s*.34,FY-.005,.84),H); e.scale=(1.2,1,1.2); ball(.17,black,(0,0,0),e,(.72,.28,1.12)); ball(.055,white,(.045,-.05,.085),e,(1,.5,1)); ball(.028,white,(-.04,-.052,-.08),e,(1,.5,1)); 
+        lp=empty('lp',p=e); lp.scale=(.80,.62,1.18); lid=lathe([(.19*math.sin(math.pi*i/24),.19*math.cos(math.pi*i/24)) for i in range(13)],lidm,p=lp,seg=32); br=box((.38,.12,.085),hair,(s*.34,FY-.04,1.17),H,.035,3)
         eyes.append((s,e,lid,br))
     ball(.1,skin,(0,FY-.05,.68),H,(1.05,.8,.8))
     mus=empty('mus',(0,FY-.07,.50),H)
@@ -178,7 +178,7 @@ def make_barry():
         for i in range(15):
             t=i/14; pts.append((s*(.02+.58*t),-.03*math.sin(t*3),.05-.10*math.sin(t*2.6)+.27*max(0,t-.62)**1.3*2.2)); rad.append(max(.06,(math.sin(min(1,t*1.5+.25)*math.pi*.5+max(0,t-.4)*2.2))))
         tube(pts,.105,hair,mus,radii=rad)
-    mo=empty('mouth',(0,FY-.01,.30),H); ball(.13,mouthm,(0,0,0),mo,(1.3,.3,.75)); ball(.06,red,(0,-.025,-.045),mo,(1.3,.4,.6))
+    mo=empty('mouth',(0,FY-.01,.28),H); ball(.13,mouthm,(0,0,0),mo,(1.55,.3,.9)); box((.24,.05,.05),white,(0,-.03,.068),mo,.02,2); ball(.06,red,(0,-.025,-.045),mo,(1.3,.4,.6))
     hat=empty('hat',(0,0,1.33),H); hat.rotation_euler=(D(-4),D(3),0)
     lathe([(.80,.0),(1.12,.02),(1.17,.07),(1.13,.12),(.86,.09),(.83,.12)],felt,p=hat); lathe([(.845,.09),(.86,.1),(.85,.27),(.83,.28)],gold,p=hat)
     lathe([(.83,.1),(.83,.3),(.80,.48),(.70,.66),(.52,.79),(.28,.86),(1e-4,.88)],felt,p=hat)
@@ -349,9 +349,9 @@ def act(C,n,loc=None,fn=over,**T):
         if C.kind=='barry':
             z=track(T['blink'],f) if 'blink' in T else .02
             for i,(s,e,lid,b) in enumerate(C.eyes):
-                key(lid,'location',(0,0,.125+z*.9),f); q=track(T['brow'],f,fn) if 'brow' in T else 0.
+                key(lid,'rotation_euler',(D(-90+180*max(0,min(1,(.05-z)/.2))),0,0),f); q=track(T['brow'],f,fn) if 'brow' in T else 0.
                 q=q[i] if isinstance(q,tuple) else q; a=track(T['tilt'],f) if 'tilt' in T else (-7 if q<.05 else 9)
-                key(b,'location',(s*.34,FY-.04,1.15+q),f); key(b,'rotation_euler',(0,D(s*a),0),f)
+                key(b,'location',(s*.34,FY-.035,1.17+min(.10,q*.7)),f); key(b,'rotation_euler',(0,D(s*a),0),f)
             key(C.mouth,'scale',(1,1,m),f); key(C.mus,'rotation_euler',(0,D(3*m-2),0),f)
             if 'musk' in T: key(C.mus,'scale',(track(T['musk'],f),)*3,f)
             if 'hatk' in T: k=track(T['hatk'],f); key(C.hat,'scale',(k,)*3,f)
