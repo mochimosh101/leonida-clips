@@ -23,7 +23,12 @@ jobs:
               for l in json.load(open("skits/blender/lab/lines.json")):
                   for a in range(4):
                       try:
-                          await edge_tts.Communicate(l["text"], l["voice"], rate=l["rate"], pitch=l["pitch"]).save(f"out/{l['id']}.mp3"); break
+                          c=edge_tts.Communicate(l["text"], l["voice"], rate=l["rate"], pitch=l["pitch"], boundary="WordBoundary"); w=[]
+                          with open(f"out/{l['id']}.mp3","wb") as f:
+                              async for k in c.stream():
+                                  if k["type"]=="audio": f.write(k["data"])
+                                  elif k["type"]=="WordBoundary": w.append([k["text"],k["offset"]/1e7,k["duration"]/1e7])
+                          json.dump(w,open(f"out/{l['id']}.json","w")); break
                       except Exception as e:
                           print(l["id"], a, e); await asyncio.sleep(3)
           asyncio.run(go())
