@@ -185,6 +185,10 @@ FORMAT
   beat each, one of them funny. (4) THE HERO WINS WITH HIS ODD HABIT (the polite one wins by being polite). (5) ONE
   REPEATED LINE WHOSE MEANING CHANGES: the hero's calm line from the catchphrase rule starts ordinary and means
   something new at the end. (6) FINISH EVERY PART: each part has its own ending; the last line may open the next.
+  (7) SHOW THE RULE'S EFFECT AS A NUMBER: when the rule builds up on someone, use count with a percent ("20%", "60%")
+  on the beats where it rises, and keep that person's expr and prop the same between shots. (8) PLANT 3-4 SMALL
+  ODDITIES AS JOKES BEFORE THE TWIST (a clock that's always 5 minutes fast, a customer who never blinks), and the
+  twist explains them. Show the hero's flaw early; it is what wins.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
