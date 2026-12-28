@@ -1,6 +1,12 @@
 """'Are you open?', the long version: three knocks, a chase, and who really wants the shop. Winter street, about two and a half minutes."""
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from stage import *
+from world import *
+import stage as _st
+def street(n,v=1,deep=False,at=(0,4),back=False,**k):
+    mid_=k.get('mid'); F=_st.street(n,v,deep,at,back,**k); world(at=(0,4),snow=True,keep=(30,-19 if not back else -30,24))
+    if v<.5 and mid_!='BAKERY': walkers(n)
+    return F
+def shop(v=1,n=1,**k): out=_st.shop(v,n,**k); across(v); return out
 HOLD=dict(shL=[(1,(-44,0,8))],elL=[(1,(-40,0,0))],shR=[(1,(-44,0,-8))],elR=[(1,(-40,0,0))])
 COLD=dict(shL=[(1,(-62,0,34))],shR=[(1,(-62,0,-34))],elL=[(1,(-72,0,0))],elR=[(1,(-72,0,0))],torso=[(1,(8,0,0))])
 shiver=lambda n,b=(0,0,0),a=2: [(f,(b[0],b[1],b[2]+a*(-1)**(f//2))) for f in range(1,n+1,2)]
@@ -80,7 +86,7 @@ def nightshop(n,**k):
 def s13(n,L):                                                           # midnight
     a,b=L['rm2'];c,d=L['rb4']; t=[a-28,a-19,a-10]; h,s=nightshop(n,coat_=True); jolts(h,[q for q in t if q>2]); C=windowmon(n,H2,loc=[(1,(-4.5,8.1,-1.07)),(max(6,a-34),(0,8.1,-1.07))],head=[(1,(4,0,0)),(n,(2,12,0))],mouth=[(1,.12)]+tk(L,'rm2'))
     B=bar(n,-3.0,2.6,12,shL=[(1,(-58,0,20))],shR=[(1,(-58,0,-20))],elL=[(1,(-46,0,0))],elR=[(1,(-46,0,0))],head=[(1,(16,0,0)),(t[0]+4,(16,0,0)),(t[0]+8,(10,0,20)),(c+4,(14,0,0))],brow=[(1,.0),(c,(.0,.12))],blink=[(1,.0)],mouth=[(1,.2)]+tk(L,'rb4')); book(B,[(1,3.55)])
-    vw(n,((2.8,-6.0,4.2),(-.9,3.4,4.4)),((2.0,-4.6,4.1),(-.9,3.4,4.4)),30,2.4,roll=(-3,1),end=a-3,sh=[(max(3,q),.09) for q in t]); vw(n,((-.5,2.0,4.8),(0,7,5.1)),((-.2,2.8,4.9),(0,7,5.2)),36,1.6,start=a-3,end=c-4,roll=(3,0)); vw(n,((-1.6,-2.8,4.6),(-3.0,2.6,4.45)),((-1.8,-2.2,4.6),(-3.0,2.6,4.5)),42,1.6,start=c-3)
+    vw(n,((2.8,-6.6,4.2),(-1.5,3.4,4.4)),((2.0,-5.2,4.1),(-1.5,3.4,4.4)),30,2.4,roll=(-3,1),end=a-3,sh=[(max(3,q),.09) for q in t]); vw(n,((-.5,2.0,4.8),(0,7,5.1)),((-.2,2.8,4.9),(0,7,5.2)),36,1.6,start=a-3,end=c-4,roll=(3,0)); vw(n,((-1.6,-2.8,4.6),(-3.0,2.6,4.45)),((-1.8,-2.2,4.6),(-3.0,2.6,4.5)),42,1.6,start=c-3)
 def s14(n,L):                                                           # your mother, dear
     a,b=L['rw1'];c,d=L['rb5']; h,s=nightshop(n,coat_=True); windowmon(n,H3,head=[(1,(4,-8,0)),(a,(2,8,0)),(a+34,(2,-8,0)),(b,(2,8,0))],loc=[(1,(3.2,8.1,-1.07)),(a-3,(0,8.1,-1.07))],shR=[(1,(-150,0,-6)),(a,(-150,0,-6))]+[(a+6*i,(-160+10*(i%2),0,14*(-1)**i)) for i in range(1,9)],elR=[(1,(-30,0,0))],mouth=[(1,.12)]+tk(L,'rw1'))
     bar(n,-3.0,2.6,16,**A(HOLD,head=[(1,(4,0,50)),(c-4,(4,0,50)),(c+3,(2,0,-4))],brow=[(1,(.02,.12))],blink=[(1,-.04)],mouth=[(1,.2)]+tk(L,'rb5')))
@@ -123,7 +129,7 @@ def s24(n,L):                                                           # out, s
     k=int(n*.40);j=int(n*.60); F=street(n,1,True); f=F[2]; [key(f.h,'rotation_euler',(0,0,D(v)),q) for q,v in((1,96),(k-9,96),(k-3,0),(k-1,4),(k+1,0))]; C=mon(0,13.6,-.6,0,1,H2+HB); mact(C,n,loc=[(1,(0,15.4,-.6)),(k-6,(0,13.6,-1.3)),(n,(0,13.3,-1.0))],torso=[(1,(20,0,0)),(k,(7,0,0))],shL=[(1,(-100,0,10)),(k-6,(-100,0,10)),(k,(4,0,10))],shR=[(1,(-100,0,-10)),(k-6,(-100,0,-10)),(k,(4,0,-10))],elL=[(1,(-16,0,0))],mouth=[(1,1.4)]); B=make_barry(); B.watch.scale=(.001,)*3; B.hat.scale=(.001,)*3
     act(B,n,**A(REST,root=[(1,(0,0,0)),(k-14,(0,0,0)),(k-8,(0,0,170)),(n,(0,0,170))],shL=[(1,(-20,0,-8)),(k-10,(-20,0,-8)),(k-3,(-88,0,4))],shR=[(1,(-20,0,8)),(k-10,(-20,0,8)),(k-3,(-88,0,-4))],brow=[(1,.14)],tilt=[(1,14)],blink=[(1,.24)],mouth=[(1,1.4)],head=[(1,(-6,0,0))])); sprint(B,1,k-14,(.2,12.2,0),(.4,6.2,0)); go(B,k-13,k-3,(.4,6.2,0),(-.3,7.9,0)); go(B,k-2,n,(-.3,7.9,0),(-.3,7.95,0)); [pose(B.J,q,dict(hpL=(0,0,0),hpR=(0,0,0),knL=(0,0,0),knR=(0,0,0),hip=(4,0,0))) for q in range(k-13,n+1)]
     gone(B,k+1,n); [key(f.key,'rotation_euler',(0,D(v),0),q) for q,v in((1,0),(k+9,0),(k+14,90))]; jolts(f.h,[k+4,j+6],1.6); puff=[ball(.12,snowm,(0,0,-50),seg=6) for _ in range(14)]
-    for q in puff: a_=k-3; x=R.uniform(-2.6,2.6); fly(q,a_,a_+15,(x,8.8,7.4),(x,8.0,.05),.1); hideon(q,[(1,True),(a_,False),(a_+16,True)])
+    for q in puff: a_=k-3; x=R.uniform(-2.6,2.6); fly(q,a_,a_+15,(x,8.8,7.4),(x,8.0,.05),.1); hideon(q,[(1,True),(a_,False),(k+1,True)])
     vw(n,((2.6,-3.4,2.2),(0,8.6,3.6)),((2.3,-2.6,2.2),(0,8.8,3.9)),28,2.8,end=k,roll=(4,-2),sh=(k-3,.25)); vw(n,((3.2,6.9,3.6),(1.25,9.8,2.95)),((2.7,7.4,3.3),(1.25,9.8,2.9)),42,1.8,start=k+1,end=j,roll=(-4,2)); vw(n,((-.8,3.0,3.4),(0,9.6,5.0)),((-.7,3.6,3.4),(0,9.6,5.1)),32,2.2,start=j+1,sh=(j+6,.12))
 def hatless(n,x,y,yaw=0,**T): B=make_barry(); B.watch.scale=(.001,)*3; B.hat.scale=(.001,)*3; act(B,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return B
 WORRY=dict(brow=[(1,.13)],tilt=[(1,13)],blink=[(1,.22)])
@@ -151,7 +157,7 @@ def chase(n,a,b,spd=.33,yaw=90,mons=4,x0=-10,y=2.5,**k):
     """Barry pulls Pip along the street with the visitors gliding after them"""
     F=street(n,1,back=True,**k); d=spd*n; s=1 if yaw>0 else -1; B=hatless(n,x0,y,yaw,**WORRY,mouth=[(1,1.3)],head=[(1,(0,0,0)),(n//2,(0,0,-34*s)),(n,(0,0,0))]); sprint(B,1,n,(x0,y,0),(x0+s*d,y,0)); P=pp(n,x0,y,yaw,mouth=[(1,1.4)],blink=[(1,1.3)],head=[(1,(-10,0,0))]); sprint(P,1,n,(x0-s*1.8,y-1.5,0),(x0+s*(d-1.8),y-1.5,0),56,.82,14,True,.3); M=[]
     for i in range(mons):
-        r_=random.Random(i+9); C=mon(0,0,0,yaw,1,[('chef',),('cop',),(),('bonnet',),H2,()][i%6]); mact(C,n,torso=[(1,(24,0,0))],head=[(1,(-14,0,0)),(n,(-14,10*(-1)**i,0))],shL=[(1,(-95+r_.uniform(-14,14),0,14))],shR=[(1,(-95+r_.uniform(-14,14),0,-14))],mouth=[(1,1.2)]); q=x0-s*(6.4+i*2.6); yy=y+[.6,3.0,-.8,4.2,1.8,5][i%6]; go(C,1,n,(q,yy,0),(q+s*d*1.12,yy,0),.12,.2); M.append(C)
+        r_=random.Random(i+9); C=mon(0,0,0,yaw,1,[('chef',),('cop',),(),('bonnet',),H2,()][i%6]); mact(C,n,torso=[(1,(24,0,0))],head=[(1,(-14,0,0)),(n,(-14,10*(-1)**i,0))],shL=[(1,(-95+r_.uniform(-14,14),0,14))],shR=[(1,(-95+r_.uniform(-14,14),0,-14))],mouth=[(1,1.2)]); q=x0-s*(8.8+i*2.6); yy=y+[.6,3.0,-.8,4.2,1.8,5][i%6]; go(C,1,n,(q,yy,0),(q+s*d*1.06,yy,0),.12,.2); M.append(C)
     return F,B,P,M
 def s28(n,L):                                                           # run!
     a,b=L['rh1']; F,B,P,M=chase(n,0,0,.36,90,5,-7); k=int(n*.46); x=lambda f:-7+.36*f
@@ -211,7 +217,7 @@ def s38(n,L):                                                           # it wan
     P=pp(n,2.3,-1.2,150,shL=[(1,(-20,0,-10)),(k+10,(-130,0,-10))],shR=[(1,(-20,0,10)),(k+10,(-130,0,10))],head=[(1,(-26,0,0))],mouth=[(1,1)])
     vw(n,((-2.0,-4.0,4.6),(0,2.8,5.0)),((-1.4,-3.2,4.7),(0,2.8,5.1)),32,2,end=k,roll=(-3,0)); vw(n,((-3.0,-5.6,3.8),(.7,1,3.8)),((-2.4,-5.0,3.8),(.7,1,3.8)),27,2.4,start=k+1,roll=(2,-1))
 def s39(n,L):                                                           # the baker never stopped running
-    g_=box((200,200,.2),snowm,(0,-20,-.1),bev=0); k=int(n*.45); [ball(1,snowm,(x,y,-2),None,(sx,sx*.8,h_),20) for x,y,sx,h_ in((-26,40,22,9),(20,52,26,12),(2,64,30,10),(-10,24,9,3.4),(22,22,10,4))]; night([(1,.0),(n,.0)],(0,0)); r_=random.Random(8)
+    g_=box((200,200,.2),snowm,(0,-20,-.1),bev=0); k=int(n*.45); [ball(1,snowm,(x,y,-2),None,(sx,sx*.8,h_),20) for x,y,sx,h_ in((-26,40,22,9),(20,52,26,12),(2,64,30,10),(-10,24,9,3.4),(22,22,10,4))]; world(at=(0,14),snow=True,keep=(200,-60,80),seed=3); night([(1,.0),(n,.0)],(0,0)); r_=random.Random(8)
     for i in range(34): x,y=r_.uniform(-34,34),r_.uniform(5,30); z=r_.uniform(1.1,2.1); [lathe([(1.6*z*(1-.26*j),1.0*z+1.15*z*j),(1e-4,1.0*z+1.15*z*j+1.7*z)],mat('fir',(.02,.10,.06),.9,bump=('noise',8,.5)) if q==0 else snowm,(x,y,.0 if q==0 else .16*z),seg=9,smooth=False).__setattr__('scale',(1,1,1) if q==0 else (.86,.86,.95)) for j in range(3) for q in(0,1)]; lathe([(.25*z,0),(.25*z,1.4*z)],wood,(x,y,0),seg=8)
     m=man('baker',nB,white2,navy,pskin,0,0,90,1.0,None,wear='baker'); act(m,n,**A(REST,mouth=[(1,1.6)],blink=[(1,1.4)],head=[(1,(-6,0,0)),(k-14,(-6,0,0)),(k-6,(-6,0,-60)),(k+6,(-6,0,0))])); sprint(m,1,n,(-10,0,0),(-10+.32*n,0,0),58,.75,14); prints((-40,.0,0),(-10,0,0),24)
     [box((.9,1.05,.3),skin,(0,-.12,-.98),m.J['kn'+q],.1,3) for q in 'LR']
@@ -219,8 +225,8 @@ def s39(n,L):                                                           # the ba
     c=eyesign(None,'NEXT TOWN',ink,(12.5,2.4,2.4),(3.4,.14,1.0)); box((.2,.2,2.4),wood,(12.5,2.5,1.1),None,.03,1); snowfall(n,(0,2),240)
     x=lambda f:-10+.32*f; vw(n,((x(1)+6.6,-3.6,2.0),(x(1),0,3.0)),((x(k)+5.6,-3.8,2.0),(x(k),0,3.1)),28,2.6,end=k,roll=(-4,2),push=0,foc=7); vw(n,((x(k)+2,-15,4.6),(x(k)+3,3,3.4)),((x(n)-4,-15,4.4),(x(n)-2,3,3.4)),26,5,start=k+1,push=0)
 def s40(n,L):                                                           # open at night
-    a,b=L['rp6']; k=int(n*.44); F=street(n,1,True); f=F[2]; f.sign.rotation_euler=(0,0,D(180)); C=mon(0,12.0,-1.07,0,1,HB,True); mact(C,n,head=[(1,(4,0,0)),(20,(4,12,0)),(40,(4,-10,0))],mouth=[(1,.8)],shR=[(1,(-130,0,-6))]+[(8*i,(-138+16*(i%2),0,-6)) for i in range(1,n//8)]); cs=[]
-    for i,x in enumerate((-3.4,-5.6,-7.8,-10)): c=man(f'q{i}',[nB,mat('t2',(.05,.35,.33),.6),mat('t3',(.5,.38,.08),.6),red][i],[nY,pskin,skin,nY][i],navy,[nY,pskin,skin,nY][i],x,7.4,90); act(c,n,**A(REST,mouth=[(1,.8)],head=[(1,(0,0,-30)),(20+i*4,(0,0,-10))])); cs.append(c)
+    a,b=L['rp6']; k=int(n*.44); F=street(n,1,True); f=F[2]; f.sign.rotation_euler=(0,0,D(180)); C=mon(0,12.0,-1.07,0,1,HB,True); mact(C,n,head=[(1,(4,0,0)),(20,(4,12,0)),(40,(4,-10,0))],mouth=[(1,.8)],shR=[(1,(-10,0,-6)),(k-1,(-10,0,-6)),(k+1,(-130,0,-6))]+[(k+8*i,(-138+16*(i%2),0,-6)) for i in range(1,(n-k)//8)]); cs=[]
+    for i,x in enumerate((-3.5,-5.1,-7.3,-9.0)): c=man(f'q{i}',[nB,mat('t2',(.05,.35,.33),.6),mat('t3',(.5,.38,.08),.6),red][i],[nY,pskin,skin,nY][i],navy,[nY,pskin,skin,nY][i],x,[5.0,4.6,5.2,4.8][i],62); act(c,n,**A(REST,mouth=[(1,.8)],head=[(1,(0,0,-34)),(20+i*4,(-6,0,-22))])); cs.append(c)
     P=pp(n,1.2,5.6,-14,True,shL=[(1,(-150,0,-30)),(10,(-130,0,-50)),(20,(-150,0,-30)),(30,(-130,0,-50)),(40,(-150,0,-30))],shR=[(1,(-150,0,30)),(10,(-130,0,50)),(20,(-150,0,30)),(a-6,(-150,0,30)),(a,(-92,0,14))],mouth=[(1,1)]+tk(L,'rp6'),head=[(1,(-8,8,0)),(20,(-8,-8,0)),(a,(-10,0,0))]); hatless(n,-1.6,6.4,14,head=[(1,(0,0,-20)),(a-8,(0,0,-20)),(a,(16,0,-34))],brow=[(1,(.02,.1))],blink=[(1,.0)],mouth=[(1,.3)]); light('AREA',(-1,0,5),(0,6,3),170,(1,.72,.45),2)
     vw(n,((-9.5,-4.5,3.4),(-2.5,8.6,4.4)),((-6.5,-4.5,3.2),(-1.5,8.6,4.5)),26,3.4,end=k,roll=(-3,0)); vw(n,((.9,-1.6,2.8),(-.1,7,3.7)),((.6,-.6,2.8),(-.1,7,3.7)),30,2.4,start=k+1,roll=(3,-1))
 def s41(n,L):                                                           # one problem

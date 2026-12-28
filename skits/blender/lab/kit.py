@@ -267,7 +267,7 @@ def le(l,ks):
 def cam(name): 
     cd=bpy.data.cameras.new(name); o=link(bpy.data.objects.new(name,cd)); cd.dof.use_dof=True; return o
 def shoot(o,f,loc,to,lens,focus,fst,roll=0):
-    o.location=loc; o.rotation_euler=((Vector(to)-Vector(loc)).to_track_quat('-Z','Y')@Euler((0,0,D(roll))).to_quaternion()).to_euler()
+    o.location=loc; o.rotation_euler=((Vector(to)-Vector(loc)).to_track_quat('-Z','Y')@Euler((0,0,D(roll))).to_quaternion()).to_euler('XYZ',o.rotation_euler.copy())     # stay on the same turn, or passing south smears the whole frame
     o.data.lens=lens; o.data.dof.focus_distance=focus; o.data.dof.aperture_fstop=fst
     for p in('location','rotation_euler'): o.keyframe_insert(p,frame=f)
     for p in('lens','dof.focus_distance'): o.data.keyframe_insert(p,frame=f)
