@@ -144086,6 +144086,1563 @@
     }
    ],
    "qa": "median score 3/10 over [3, 3, 3]\nscore 3/10; FATAL: 4.8s: '+$1' popup labels cover the mayor's face; 9.5s: a '+$1' popup label covers the character's face; 1.0s: a floating '$' coin graphic sits directly behind and through the 'PART 1' caption, making the first words of the hook look messy and garbled; 4.8s: '+$1' coin popups sit on the mayor's face (cheek and mouth area); 4.8s: the 'Mayor' name tag is tiny and crowded under the big 'HE'S' caption; 9.5s: a '+$1' popup sits across the pink-hoodie character's eyes/face; 9.5s: a large red block floats in from the right edge with no clear meaning; 19.0s: the 'KEVIN' speaker label overlaps a yellow emoji icon behind it, making it cluttered; 42.8s: a '-10' graphic overlaps the 'HA' caption and the 'KEVIN' label, making the text illegible; 42.8s: Slayer's face sits close to the left cropped edge; 52.3s: Kevin's mug is cut off at the right frame edge; 61.9s: dull shot of Kevin standing still alone, facing the camera; 66.6s-70.8s: the end card is in a clearly different art style from the rest of the video, and Mia/Kevin look like different characters there | to reach 9: Keep all '+$1' coin popups away from faces, spawning them around the body or the cash instead (4.8s, 9.5s); Separate the '-10' popup and the 'HA'/'KEVIN' captions so no text overlaps other text (42.8s); Remove the coin and emoji icons from behind the captions and name labels (1.0s, 19.0s); Make the mayor's name tag larger and give it its own space; Keep props fully in "
+  },
+  {
+   "story": "202612280536-0",
+   "part": 1,
+   "parts": 2,
+   "title": "In THIS town, the food you eat gives you POWERS 🍪",
+   "description": "Every bite gives you a power. Kevin can only eat plain cookies, and his cookie power does nothing. He has three hours before the Lunch Bell, or it's the Baby Table forever.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "food powers",
+    "cookie",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "In THIS town, the food you eat gives you powers.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_crowd",
+     "chars": [
+      "townie1",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "happy",
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "eat",
+      "cheer"
+     ],
+     "holds": [
+      "burger",
+      "pizza",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One burger, and the mailman delivers at rocket speed.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "townie4"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [
+      "burger"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Grandma sips a potion and punches her stuck door open.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "home_two",
+     "chars": [
+      "townie5",
+      "townie6"
+     ],
+     "exprs": [
+      "angry",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "punch",
+      "scared"
+     ],
+     "holds": [
+      "potion",
+      ""
+     ],
+     "fx": "impact",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "A gym bro eats spicy pizza and grills with his breath.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "pizza",
+      "burger"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The mayor drinks his coffee and gives speeches in lightning.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "townie1",
+      "townie7"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "lightning",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "No power by the Lunch Bell? Baby Table. Forever.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "classroom_two",
+     "chars": [
+      "townie8",
+      "townie6"
+     ],
+     "exprs": [
+      "sad",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "point"
+     ],
+     "holds": [],
+     "fx": "alarm",
+     "sign": "BABY TABLE",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Everyone has a power. Except Kevin.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "spotlight",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "I can only eat plain cookies. Isn't that cool?",
+     "voice": "kevin",
+     "mood": "hopeful",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "wave"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He's also the only kid never picked for a team.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "street_crowd",
+     "chars": [
+      "kevin",
+      "townie2",
+      "townie3"
+     ],
+     "exprs": [
+      "sad",
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "wave",
+      "walk_out",
+      "walk_out"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "But he shares every cookie. Half for anyone nearby.",
+     "voice": "narrator",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "walk_in"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Want half?",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "nod",
+      "think"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Mia bites. Her coin power doubles. Coins everywhere.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "jump",
+      "nod"
+     ],
+     "holds": [
+      "coin",
+      ""
+     ],
+     "fx": "impact",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin, that was your lunch. Why'd you do that?",
+     "voice": "mia",
+     "mood": "calm",
+     "setup": "street_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "wave"
+     ],
+     "holds": [
+      "coin",
+      ""
+     ],
+     "fx": "coins",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "It's what cookies are for!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "facepalm"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The Lunch Bell rings in three hours.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "check_time",
+      "walk_in"
+     ],
+     "holds": [
+      "clock",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "LUNCH BELL",
+     "count": "3",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Plain cookie again, Kevin? Bold choice.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "nod"
+     ],
+     "holds": [
+      "cup"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Nothing. Just crumbs down his shirt.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "shop_customer_closeup",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Want half, Barry?",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "neutral",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "show"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Barry bites. His pocket clock bursts with golden light.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "knockback",
+      "nod"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "explosion",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Tea gives me time powers. Keep this. For later.",
+     "voice": "barry",
+     "mood": "calm",
+     "setup": "shop_counter",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "pickup"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Funny. Nobody in this town taught you that recipe.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "think"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Outside, Slayer blocks the road with a giant pizza.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "strut",
+      "walk_in"
+     ],
+     "holds": [
+      "pizza",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Cookie boy! Still powerless? Baby Table's waiting.",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "shake"
+     ],
+     "holds": [
+      "pizza",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "eat"
+     ],
+     "holds": [
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Sparkles. A jump. Then he face plants.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "fall",
+      "dance"
+     ],
+     "holds": [],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer snatches his very last cookie and bolts.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "street_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "get_up"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": true
+    },
+    {
+     "say": "Wait! That's my only one!",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "street_solo",
+     "chars": [
+      "kevin"
+     ],
+     "exprs": [
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "run"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "0",
+     "night": false,
+     "twist": false
+    }
+   ],
+   "qa": "median score 4/10 over [4, 3, 5]\nscore 4/10; 59.4s: Slayer is jammed against the left edge, half his face in the red side area and his body cropped; the right-hand character is also cut off at the frame edge.; 70.2s: Slayer's face is cropped at the top-left and sits inside the red UI zone. The shot is mostly empty grey floor, and the caption 'BOLTS' has nothing in frame that shows any bolts.; 27.0s: Kevin's cookie is cut off at the right edge inside the red area, and the background girl is awkwardly half-hidden behind him.; 32.4s: Kevin is cropped at the left edge, with his arm cut off.; 37.8s: Kevin's hand pokes through the cookie (clipping), and his leg pose looks awkward.; 43.2s: the facepalm hand appears to sink into Kevin's head, and his cap is skewed oddly.; 48.6s: a stiff white figure lies across the counter in the background with no clear context; it reads like a glitched or collapsed model.; 54.0s: a disembodied pink blocky arm enters from the left edge in the red area, with no visible owner.; 5.4s and 10.8s: stray white streak and line overlays cross the frame and look like artifacts.; 21.6s-64.8s: many shots are just Kevin standing in the centre facing the camera, which makes the middle of the video repetitive.; 75.6s-80.4s: the end card switches to a different, realistic render style, and the regular cast looks off-model. It is a giveaway card instead of the expected next-part story hook. | to reach 9: Reframe 59.4s and 70.2s so Slayer's whole face sits inside the"
+  },
+  {
+   "story": "202612280536-0",
+   "part": 2,
+   "parts": 2,
+   "title": "In THIS town, the food you eat gives you POWERS 🍪 (Part 2)",
+   "description": "Slayer stole Kevin's last cookie. At the Lunch Bell contest, Slayer's fire power goes wild, and Kevin must choose: eat his last half, or share it.",
+   "tags": [
+    "roblox",
+    "roblox story",
+    "in this town",
+    "food powers",
+    "cookie",
+    "underdog",
+    "kevin",
+    "barry",
+    "spawn point",
+    "shorts"
+   ],
+   "beats": [
+    {
+     "say": "One cookie left, and Slayer just stole it.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer! Give it back!",
+     "voice": "kevin",
+     "mood": "angry",
+     "setup": "street_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "angry",
+      "smug"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "strut"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Kevin chases him straight into the market.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "angry"
+     ],
+     "action": "",
+     "actions": [
+      "run",
+      "run"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "MARKET",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Finders keepers, cookie boy!",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Slayer gobbles it in one bite. Nothing happens.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "cry"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "impact",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Ugh. Tastes like losing.",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "market_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "angry",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "walk_out",
+      "cry"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That was my last one.",
+     "voice": "kevin",
+     "mood": "sad",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "sad",
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "cry",
+      "walk_in"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Not quite. I saved the half you gave me.",
+     "voice": "mia",
+     "mood": "hopeful",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "jump"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "You didn't eat it?",
+     "voice": "kevin",
+     "mood": "shocked",
+     "setup": "market_two",
+     "chars": [
+      "kevin",
+      "mia"
+     ],
+     "exprs": [
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Traders never eat the merchandise. Go!",
+     "voice": "mia",
+     "mood": "excited",
+     "setup": "market_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "throw",
+      "pickup"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The Lunch Bell contest. The whole town is watching.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "neutral",
+      "smug",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "point",
+      "cheer"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "LUNCH BELL",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "COOKIE TIME!",
+     "voice": "kevin",
+     "mood": "excited",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "speedlines",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "One nibble. The world glitches. Kevin burps.",
+     "voice": "narrator",
+     "mood": "funny",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "shocked",
+      "happy",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "facepalm",
+      "point",
+      "dance"
+     ],
+     "holds": [
+      "cookie",
+      "",
+      ""
+     ],
+     "fx": "glitch",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Watch a real power, noobs!",
+     "voice": "slayer",
+     "mood": "angry",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "eat",
+      "hide"
+     ],
+     "holds": [
+      "pizza",
+      "cookie"
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "He swallows a whole giant pizza. Fire everywhere.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "slayer",
+      "townie1",
+      "townie3"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "shake",
+      "scared",
+      "run"
+     ],
+     "holds": [
+      "pizza",
+      "",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Help! I can't turn it off!",
+     "voice": "slayer",
+     "mood": "shocked",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "hide",
+      "scared"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin, eat it! The bell rings in ten seconds!",
+     "voice": "mia",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "mia",
+      "kevin"
+     ],
+     "exprs": [
+      "shocked",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "think"
+     ],
+     "holds": [
+      "",
+      "cookie"
+     ],
+     "fx": "alarm",
+     "sign": "",
+     "count": "10",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Kevin looks at the cookie. Then at Slayer.",
+     "voice": "narrator",
+     "mood": "sad",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "sad",
+      "sad"
+     ],
+     "action": "",
+     "actions": [
+      "think",
+      "hide"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "He snaps it in two and walks into the fire.",
+     "voice": "narrator",
+     "mood": "tense",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "neutral",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "walk_in",
+      "scared"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "fire",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Want half?",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "get_up"
+     ],
+     "holds": [
+      "cookie",
+      ""
+     ],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Slayer bites. Thunder cracks. Kevin starts to glow.",
+     "voice": "narrator",
+     "mood": "shocked",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "spin",
+      "eat",
+      "jump"
+     ],
+     "holds": [
+      "",
+      "cookie",
+      ""
+     ],
+     "fx": "thunder",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": true
+    },
+    {
+     "say": "Cookie power copies everyone you ever shared with.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "castle_two",
+     "chars": [
+      "barry",
+      "kevin"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "point",
+      "nod"
+     ],
+     "holds": [
+      "cup",
+      ""
+     ],
+     "fx": "sparkle",
+     "sign": "",
+     "count": "",
+     "night": true,
+     "twist": false
+    },
+    {
+     "say": "Then I'll borrow yours, Barry. Hold still, everyone.",
+     "voice": "kevin",
+     "mood": "calm",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "slayer",
+      "mia"
+     ],
+     "exprs": [
+      "smug",
+      "shocked",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "show",
+      "scared",
+      "jump"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "timestop",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Time stops. Kevin pulls Slayer out of the frozen flames.",
+     "voice": "narrator",
+     "mood": "hopeful",
+     "setup": "castle_two",
+     "chars": [
+      "kevin",
+      "slayer"
+     ],
+     "exprs": [
+      "smug",
+      "shocked"
+     ],
+     "action": "",
+     "actions": [
+      "push",
+      "get_up"
+     ],
+     "holds": [
+      "clock",
+      ""
+     ],
+     "fx": "ice",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "The bell rings. Kevin is not at the Baby Table.",
+     "voice": "narrator",
+     "mood": "excited",
+     "setup": "castle_crowd",
+     "chars": [
+      "kevin",
+      "townie1",
+      "townie2"
+     ],
+     "exprs": [
+      "happy",
+      "shocked",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "cheer",
+      "cheer",
+      "dance"
+     ],
+     "holds": [
+      "clock",
+      "",
+      ""
+     ],
+     "fx": "confetti",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "Thanks, Kevin. Got any more cookies?",
+     "voice": "slayer",
+     "mood": "funny",
+     "setup": "castle_two",
+     "chars": [
+      "slayer",
+      "kevin"
+     ],
+     "exprs": [
+      "sad",
+      "happy"
+     ],
+     "action": "",
+     "actions": [
+      "bow",
+      "wave"
+     ],
+     "holds": [],
+     "fx": "",
+     "sign": "",
+     "count": "",
+     "night": false,
+     "twist": false
+    },
+    {
+     "say": "That recipe came from Town 1. So did you, Kevin.",
+     "voice": "barry",
+     "mood": "whisper",
+     "setup": "shop_barry_closeup",
+     "chars": [
+      "barry"
+     ],
+     "exprs": [
+      "neutral"
+     ],
+     "action": "",
+     "actions": [
+      "show"
+     ],
+     "holds": [
+      "photo"
+     ],
+     "fx": "",
+     "sign": "TOWN 1",
+     "count": "",
+     "night": true,
+     "twist": false
+    }
+   ],
+   "qa": "median score 4/10 over [4, 3, 5]\nscore 4/10; 59.4s: Slayer is jammed against the left edge, half his face in the red side area and his body cropped; the right-hand character is also cut off at the frame edge.; 70.2s: Slayer's face is cropped at the top-left and sits inside the red UI zone. The shot is mostly empty grey floor, and the caption 'BOLTS' has nothing in frame that shows any bolts.; 27.0s: Kevin's cookie is cut off at the right edge inside the red area, and the background girl is awkwardly half-hidden behind him.; 32.4s: Kevin is cropped at the left edge, with his arm cut off.; 37.8s: Kevin's hand pokes through the cookie (clipping), and his leg pose looks awkward.; 43.2s: the facepalm hand appears to sink into Kevin's head, and his cap is skewed oddly.; 48.6s: a stiff white figure lies across the counter in the background with no clear context; it reads like a glitched or collapsed model.; 54.0s: a disembodied pink blocky arm enters from the left edge in the red area, with no visible owner.; 5.4s and 10.8s: stray white streak and line overlays cross the frame and look like artifacts.; 21.6s-64.8s: many shots are just Kevin standing in the centre facing the camera, which makes the middle of the video repetitive.; 75.6s-80.4s: the end card switches to a different, realistic render style, and the regular cast looks off-model. It is a giveaway card instead of the expected next-part story hook. | to reach 9: Reframe 59.4s and 70.2s so Slayer's whole face sits inside the"
   }
  ],
  "posted": [
