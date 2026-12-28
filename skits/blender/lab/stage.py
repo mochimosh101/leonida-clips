@@ -47,13 +47,17 @@ def snowfall(n,at=(0,0),k=260,size=(26,26,15),speed=.09,near=None):
         e=empty('snow',(0,0,0)); sp=speed*r_.uniform(.7,1.3); ph=r_.uniform(0,6)
         for i in range(k//6): o=link(bpy.data.objects.new('fl',me),e); o.location=(at[0]+r_.uniform(-.5,.5)*size[0],at[1]+r_.uniform(-.5,.5)*size[1],r_.uniform(0,1)*(size[2]+sp*n)); o.scale=(r_.uniform(.5,1.3),)*3
         for f in range(0,n+2): key(e,'location',(.5*math.sin(f*.03+ph)-f*.02,.3*math.cos(f*.025+ph),-sp*f),f)
+def near_fade(m,a,b):
+    """Fade a material out close to the camera, so a flake or mist sheet never smears across the lens"""
+    nt=m.node_tree; L=nt.links.new; o=[q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'][0]; src=o.inputs[0].links[0].from_socket; c=nt.nodes.new('ShaderNodeCameraData'); r=nt.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=a; r.inputs[2].default_value=b; t=nt.nodes.new('ShaderNodeBsdfTransparent'); x=nt.nodes.new('ShaderNodeMixShader'); L(c.outputs['View Distance'],r.inputs[0]); L(r.outputs[0],x.inputs[0]); L(t.outputs[0],x.inputs[1]); L(src,x.inputs[2]); L(x.outputs[0],o.inputs[0])
+near_fade(flake,3,5)
 def fog(y0=-12,y1=9,col_=(.35,.5,.9),k=5,a=.16):
     """Thin sheets of ground mist with soft holes"""
     m=bpy.data.materials.get('fog')
     if not m:
         m=bpy.data.materials.new('fog'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N_=nt.nodes.new; L=nt.links.new; tc=N_('ShaderNodeTexCoord'); no=N_('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=.16; no.inputs['Detail'].default_value=4; r=N_('ShaderNodeMapRange'); r.inputs[1].default_value=.42; r.inputs[2].default_value=.75; r.inputs[4].default_value=a
         g_=N_('ShaderNodeSeparateXYZ'); ed=N_('ShaderNodeMapRange'); ed.inputs[1].default_value=1; ed.inputs[2].default_value=.1; mu_=N_('ShaderNodeMath'); mu_.operation='MULTIPLY'; t=N_('ShaderNodeBsdfTransparent'); e=N_('ShaderNodeEmission'); e.inputs[0].default_value=(*col_,1); e.inputs[1].default_value=.55; mx=N_('ShaderNodeMixShader'); o=N_('ShaderNodeOutputMaterial')
-        L(tc.outputs['Object'],no.inputs['Vector']); L(no.outputs['Fac'],r.inputs[0]); L(tc.outputs['Generated'],g_.inputs[0]); L(g_.outputs[1],ed.inputs[0]); L(r.outputs[0],mu_.inputs[0]); L(ed.outputs[0],mu_.inputs[1]); L(mu_.outputs[0],mx.inputs[0]); L(t.outputs[0],mx.inputs[1]); L(e.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0])
+        L(tc.outputs['Object'],no.inputs['Vector']); L(no.outputs['Fac'],r.inputs[0]); L(tc.outputs['Generated'],g_.inputs[0]); L(g_.outputs[1],ed.inputs[0]); L(r.outputs[0],mu_.inputs[0]); L(ed.outputs[0],mu_.inputs[1]); L(mu_.outputs[0],mx.inputs[0]); L(t.outputs[0],mx.inputs[1]); L(e.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0]); near_fade(m,5,11)
     for i in range(k):
         me=bpy.data.meshes.new('fg'); me.from_pydata([(-40,0,0),(40,0,0),(40,5.5,0),(-40,5.5,0)],[],[(0,1,2,3)]); me.materials.append(m); o=link(bpy.data.objects.new('fg',me)); o.rotation_euler=(D(90),0,0); o.location=(i*7.3,y0+(y1-y0)*i/max(1,k-1),-.05); o.visible_shadow=False
 NAMES=['BAKERY','TAILOR',"BARRY'S",'BUTCHER','BOOKS']
