@@ -7,7 +7,7 @@ CTX = ("'In this town...' story, a 3D film in a blocky toy look: solid block lim
        "himself (green bowler, brown handlebar moustache, green apron, no hat after the monster takes it), green is Barry speaking, pink is Pip "
        "(small girl, orange bunches, pink dress), purple is the monster (tall, white block head, glowing eyes, long dark coat, wears the hats of "
        "people it took), yellow is someone else in town. The monster copying other people's voices, wearing Barry's hat and apron, and the empty "
-       "street while it is quiet are the story. When Barry opens the door in the middle of the story, the hat-wearing figure in the doorway is that monster, not a second Barry. Captions come one or two words at a time.")
+       "street while it is quiet are the story. When Barry opens the door in the middle of the story, the hat-wearing figure in the doorway is that monster, not a second Barry. When the monster copies the girl Pip, its lines keep her pink caption on purpose, so the viewer cannot tell who is outside; at 73 s it repeats the line Barry always tells her. The green apron the monster wears at the end is a spare one from the shop. Three knocks and the camera shakes with them are on purpose. Captions come one or two words at a time.")
 script = json.load(open(os.path.join(HERE, "script.json"))); mode = open(os.path.join(HERE, "MODE")).read().strip(); out = os.path.join(HERE, "report.txt")
 if mode == "check":
     runs = []
