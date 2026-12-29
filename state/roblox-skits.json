@@ -1,459 +1,6 @@
 {
   "queue": [
     {
-      "title": "Customer sends back a glass of water \ud83d\udc80 Roblox",
-      "hook": "He sent the water back",
-      "scene": "shop",
-      "start_cast": [
-        "barry",
-        "slayer"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Waiter! This water is too wet.",
-          "expr": "angry",
-          "action": "shake",
-          "hold": "cup"
-        },
-        {
-          "who": "barry",
-          "text": "It's water, sir. That's its whole job.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "And it's see-through. What are you hiding in there?",
-          "expr": "angry",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Mostly the bottom of the cup.",
-          "expr": "smug",
-          "action": "",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Also it's cold. I ordered room temperature ice!",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "I'll have the chef look at it.",
-          "expr": "neutral",
-          "action": "pickup",
-          "hold": "cup"
-        },
-        {
-          "who": "slayer",
-          "text": "My mum's water tasted like home. Like a hug.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Here. Freshly re-poured. Same cup.",
-          "expr": "neutral",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Incredible. My compliments to the chef!",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'll pass that on to the tap.",
-          "expr": "smug",
-          "action": "nod",
-          "hold": ""
-        }
-      ],
-      "description": "Waiter Barry serves the pickiest customer alive: the water is too wet, too clear and somehow too cold. #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "waiter skit",
-        "picky customer",
-        "restaurant comedy",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Pirate captain's treasure map leads to ONE coin \ud83d\udc80 Roblox",
-      "hook": "The treasure? One coin.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "Crew! The map says the treasure is HERE!",
-          "expr": "happy",
-          "action": "jump",
-          "hold": "map"
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, you said that on the last four islands.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Ten paces east, sailor! Go!",
-          "expr": "angry",
-          "action": "push",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, east is a cliff\u2014",
-          "expr": "shocked",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Man overboard! Treasure waits for no one!",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "My grandad drew this map. He never found it.",
-          "expr": "sad",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Found it, bro! One coin. And a note.",
-          "expr": "happy",
-          "action": "walk_in",
-          "hold": "coin"
-        },
-        {
-          "who": "slayer",
-          "text": "ONE coin? Read the note!",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "'Spent the rest on maps. Love, Grandad.'",
-          "expr": "neutral",
-          "action": "show",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Classic Grandad. Crew, onward! He drew another one.",
-          "expr": "happy",
-          "action": "dance",
-          "hold": ""
-        }
-      ],
-      "description": "Captain Slayer follows his grandad's treasure map across every sky island. The treasure is not what he expected. #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "pirate skit",
-        "treasure map",
-        "adventure comedy",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Trader gives Barry a gift with a monthly fee \ud83d\udc80 Roblox",
-      "hook": "A birthday gift. Monthly fee.",
-      "scene": "trade",
-      "start_cast": [
-        "mia",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "mia",
-          "text": "Happy birthday, Barry! A gift. Five pounds a month.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "gift"
-        },
-        {
-          "who": "barry",
-          "text": "That's not a gift. That's a phone contract.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "The bow is premium. Bow's extra.",
-          "expr": "smug",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I didn't ask for a bow.",
-          "expr": "neutral",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Want to shake it and guess? Two pounds a shake.",
-          "expr": "smug",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "mia",
-          "text": "Honestly? Nobody's ever given me a gift. I don't know how.",
-          "expr": "sad",
-          "action": "",
-          "hold": "none"
-        },
-        {
-          "who": "barry",
-          "text": "Allow me. Since 2006, I've learned a thing or two.",
-          "expr": "neutral",
-          "action": "pickup",
-          "hold": "gift"
-        },
-        {
-          "who": "mia",
-          "text": "For me? Wait... completely free?",
-          "expr": "shocked",
-          "action": "jump",
-          "hold": "gift"
-        },
-        {
-          "who": "barry",
-          "text": "Five pounds a month. The bow's extra.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": "none"
-        }
-      ],
-      "description": "MiaTradez finally gives Barry a birthday present. It comes with fees. Barry has been an NPC since 2006. He learns fast. #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "funny skit",
-        "comedy animation",
-        "birthday gift",
-        "subscription joke",
-        "barrys shop",
-        "everyday comedy"
-      ]
-    },
-    {
-      "title": "Noob says goodbye before the server shuts down \ud83d\udc80 Roblox",
-      "hook": "Server closing in 30 seconds",
-      "scene": "spawn",
-      "start_cast": [
-        "kevin",
-        "barry"
-      ],
-      "lines": [
-        {
-          "who": "kevin",
-          "text": "Bro! Server shutting down in thirty seconds!",
-          "expr": "shocked",
-          "action": "jump",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "Calm down. It's a routine update.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Barry, take my egg. Raise it well.",
-          "expr": "sad",
-          "action": "show",
-          "hold": "egg"
-        },
-        {
-          "who": "barry",
-          "text": "I'm a shopkeeper, Kevin. Not a nest.",
-          "expr": "neutral",
-          "action": "pickup",
-          "hold": "egg"
-        },
-        {
-          "who": "kevin",
-          "text": "And this letter. Read it when I'm gone.",
-          "expr": "sad",
-          "action": "show",
-          "hold": "letter"
-        },
-        {
-          "who": "barry",
-          "text": "'Dear Barry. You were my first friend here.'",
-          "expr": "sad",
-          "action": "",
-          "hold": "letter"
-        },
-        {
-          "who": "kevin",
-          "text": "Ten seconds! Goodbye forever, Barry!",
-          "expr": "sad",
-          "action": "walk_out",
-          "hold": "none"
-        },
-        {
-          "who": "kevin",
-          "text": "New server. Wait... Barry? You're HERE?",
-          "expr": "shocked",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "barry",
-          "text": "I'm an NPC. I'm in every server.",
-          "expr": "smug",
-          "action": "wave",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Then give me my letter back, bro.",
-          "expr": "angry",
-          "action": "facepalm",
-          "hold": ""
-        }
-      ],
-      "description": "Kevin has thirty seconds before the server shuts down. Time for an emotional goodbye. Barry has news for him. #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox noob",
-        "server shutdown",
-        "roblox update",
-        "roblox npc",
-        "funny roblox",
-        "barrys shop"
-      ]
-    },
-    {
-      "title": "Tryhard rage-quits but can't find the exit \ud83d\udc80 Roblox",
-      "hook": "Rage-quitting. Can't leave.",
-      "scene": "obby",
-      "start_cast": [
-        "slayer",
-        "kevin"
-      ],
-      "lines": [
-        {
-          "who": "slayer",
-          "text": "That's it. I'm rage-quitting. Forever.",
-          "expr": "angry",
-          "action": "shake",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, you said that ten minutes ago.",
-          "expr": "neutral",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Watch me leave this game!",
-          "expr": "angry",
-          "action": "fall",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I'm back. WHY am I back?",
-          "expr": "shocked",
-          "action": "spin",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Bro, falling isn't leaving. That's just falling.",
-          "expr": "smug",
-          "action": "facepalm",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "Fine! I'll walk off the map!",
-          "expr": "angry",
-          "action": "walk_out",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "The island's round. I walked back here.",
-          "expr": "sad",
-          "action": "walk_in",
-          "hold": ""
-        },
-        {
-          "who": "slayer",
-          "text": "I've never actually left a game. I don't know how.",
-          "expr": "sad",
-          "action": "think",
-          "hold": ""
-        },
-        {
-          "who": "kevin",
-          "text": "Menu, then Leave. Here, bro.",
-          "expr": "happy",
-          "action": "show",
-          "hold": "phone"
-        },
-        {
-          "who": "slayer",
-          "text": "'Are you sure you want to leave?' ...One more try.",
-          "expr": "smug",
-          "action": "fall",
-          "hold": "phone"
-        }
-      ],
-      "description": "xX_SLAYER_Xx rage-quits the obby. Again. There's just one problem: he has no idea how to leave. #shorts #roblox #funny",
-      "tags": [
-        "roblox skit",
-        "roblox animation",
-        "roblox obby",
-        "rage quit",
-        "roblox tryhard",
-        "funny roblox",
-        "roblox noob",
-        "barrys shop"
-      ]
-    },
-    {
       "title": "Trader sells the tryhard a trophy for a race he never ran \ud83d\udc80 Roblox",
       "hook": "First place. No race.",
       "scene": "trade",
@@ -26136,6 +25683,479 @@
         "median 3/10 over [3, 3, 6]; score 3/10; FATAL: 17.6s: wrong character. The line belongs to kevin2013 (his yellow text, 'she's paying me'), but the frame shows Slayer and Mia and the bubble points at MiaTradez.; 17.6s: The line 'YAAAY! BRO, SHE'S PAYING ME TWO COINS.' is in kevin2013's yellow text colour and is clearly spoken by someone being paid by Mia, but kevin is not on screen and the bubble's tail points at MiaTradez. The speaker attribution is wrong.; 17.6s: Both xX_SLAYER_Xx and MiaTradez are holding an identical gold trophy at the same moment. The prop is duplicated, which breaks the 'one pre-owned trophy' story.; 4.4s: xX_SLAYER_Xx's jump pose stretches a dark arm/limb off the left edge of the frame. It reads as a smeared or overextended limb rather than a clean pose.; 1.0s\u201321.9s: Name tags sit on top of the background shop signs ('PETS', 'ITEMS'), leaving the sign text half-hidden and cluttered behind the tags.; Most of the skit is the same two-shot of two characters standing in place in front of the same stalls. There is little staging variety until kevin appears at 26.3s. | to reach 9: At 17.6s, cut to kevin2013 on screen and point the yellow bubble's tail at him. Alternatively, rewrite the line so it fits the character the bubble points to.; Keep a single trophy prop: Mia should no longer hold it once she has handed it to Slayer, or the other way round.; Fix the 4.4s jump animation so the arm stays attached in a natural pose, inside the frame.; Reposition the camera or the name tags so they do not sit over the shop-sign text.; Add more camera variety (close-ups on the trophy, a reaction shot of Slayer, a reveal of the 'PARTICIPATION' label) so the skit is not one static wide shot. || score 3/10; FATAL: 17.6s: Wrong character. kevin2013's line is shown over a frame with only Slayer and Mia, and the bubble points at Mia.; 17.6s: The yellow line 'YAAAY! BRO, SHE'S PAYING ME TWO COINS.' is in kevin2013's dialogue colour, but kevin is not in the frame. The bubble tail points at MiaTradez, so the line is attributed to the wrong character.; 17.6s: Both xX_SLAYER_Xx and MiaTradez are holding identical trophies at once. This contradicts the story of one pre-owned trophy being sold.; 4.4s: xX_SLAYER_Xx's jump pose has one arm stretched far off to the left behind him. It reads awkwardly and the arm runs into the left crop area.; 21.9s / 26.3s: The money stack sits on top of Mia's raised hand rather than clearly in her grip, so it looks semi-floating.; Several frames: Most of the skit is two characters standing side by side facing camera, with little staging variety. | to reach 9: At 17.6s, show kevin2013 on screen and point the bubble tail at him, or give the line to the character actually shown.; Keep a single trophy in the scene and hand it from Mia to Slayer on camera, so the prop continuity is clear.; Fix the 4.4s jump pose so the arm stays naturally attached and within the frame.; Attach the money prop properly to Mia's hand at 21.9s and 26.3s.; Add more camera and staging variety, such as close-ups on the trophy and reaction shots, to break up the static two-shot. || score 6/10; 17.6s: The bubble 'YAAAY! BRO, SHE'S PAYING ME TWO COINS.' has its tail on MiaTradez, but the line only makes sense from someone else (likely kevin2013, who is not on screen). The speaker attribution is wrong and confusing.; 17.6s: Prop continuity breaks. xX_SLAYER_Xx and MiaTradez both hold an identical trophy at the same time, so it is unclear whether the sale happened or the trophy duplicated.; 21.9s: The trophy Mia was holding vanishes and is replaced by a cash stack with no transition. It reads as a pop rather than an exchange.; 26.3s: There is an abrupt scene change to kevin2013 with no establishing beat, so the payoff (it is a participation trophy) is hard to follow.; 1.0s\u201326.3s: Staging is mostly two figures standing side by side facing the camera. The only real motion is the jump at 4.4s, so the middle stretch feels static.; 30.7s\u201334.5s: The giveaway outro uses a different render style (stage curtain, smooth figures) and the trio does not match the cast in the skit. It feels pasted on. | to reach 9: At 17.6s, put the bubble tail on the actual speaker or show that speaker (kevin2013, e.g. on a phone or walking in), so the line is visibly attributed to the right person.; Animate the trophy handoff: Mia gives it to Slayer, and Slayer hands over the robux. Only one trophy should exist on screen at a time.; Add an establishing beat before 26.3s showing Mia approaching kevin2013, plus a close-up of the 'PARTICIPATION' text on the trophy so the punchline is visible.; Add more character acting through the middle (reactions, gestures, camera cuts or zooms) so it is not repeated side-by-side standing shots.; Make the outro use the same cast and art style as the skit."
       ],
       "at": "2026-12-29T02:34:44Z"
+    },
+    {
+      "title": "Customer sends back a glass of water \ud83d\udc80 Roblox",
+      "hook": "He sent the water back",
+      "scene": "shop",
+      "start_cast": [
+        "barry",
+        "slayer"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Waiter! This water is too wet.",
+          "expr": "angry",
+          "action": "shake",
+          "hold": "cup"
+        },
+        {
+          "who": "barry",
+          "text": "It's water, sir. That's its whole job.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "And it's see-through. What are you hiding in there?",
+          "expr": "angry",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Mostly the bottom of the cup.",
+          "expr": "smug",
+          "action": "",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Also it's cold. I ordered room temperature ice!",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "I'll have the chef look at it.",
+          "expr": "neutral",
+          "action": "pickup",
+          "hold": "cup"
+        },
+        {
+          "who": "slayer",
+          "text": "My mum's water tasted like home. Like a hug.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Here. Freshly re-poured. Same cup.",
+          "expr": "neutral",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Incredible. My compliments to the chef!",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'll pass that on to the tap.",
+          "expr": "smug",
+          "action": "nod",
+          "hold": ""
+        }
+      ],
+      "description": "Waiter Barry serves the pickiest customer alive: the water is too wet, too clear and somehow too cold. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "waiter skit",
+        "picky customer",
+        "restaurant comedy",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 0/10 over [0, 0, 0]; reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWGbgBn4RcUZTdipqoyX, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWGbrjnCX1ntrwYv3HxC, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWGc3e7PM1wMDMMQQere, path: /v1/messages, type: invalid_request_error)"
+      ],
+      "at": "2026-12-29T15:40:39Z"
+    },
+    {
+      "title": "Pirate captain's treasure map leads to ONE coin \ud83d\udc80 Roblox",
+      "hook": "The treasure? One coin.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "Crew! The map says the treasure is HERE!",
+          "expr": "happy",
+          "action": "jump",
+          "hold": "map"
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, you said that on the last four islands.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Ten paces east, sailor! Go!",
+          "expr": "angry",
+          "action": "push",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, east is a cliff\u2014",
+          "expr": "shocked",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Man overboard! Treasure waits for no one!",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "My grandad drew this map. He never found it.",
+          "expr": "sad",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Found it, bro! One coin. And a note.",
+          "expr": "happy",
+          "action": "walk_in",
+          "hold": "coin"
+        },
+        {
+          "who": "slayer",
+          "text": "ONE coin? Read the note!",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "'Spent the rest on maps. Love, Grandad.'",
+          "expr": "neutral",
+          "action": "show",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Classic Grandad. Crew, onward! He drew another one.",
+          "expr": "happy",
+          "action": "dance",
+          "hold": ""
+        }
+      ],
+      "description": "Captain Slayer follows his grandad's treasure map across every sky island. The treasure is not what he expected. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "pirate skit",
+        "treasure map",
+        "adventure comedy",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 0/10 over [0, 0, 0]; reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWKuRiEDqByDYCScoL5s, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWKubyNcJNU9ZkSCmksD, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWKun8odi1q42nLQMssH, path: /v1/messages, type: invalid_request_error)"
+      ],
+      "at": "2026-12-29T16:24:00Z"
+    },
+    {
+      "title": "Trader gives Barry a gift with a monthly fee \ud83d\udc80 Roblox",
+      "hook": "A birthday gift. Monthly fee.",
+      "scene": "trade",
+      "start_cast": [
+        "mia",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "mia",
+          "text": "Happy birthday, Barry! A gift. Five pounds a month.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "gift"
+        },
+        {
+          "who": "barry",
+          "text": "That's not a gift. That's a phone contract.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "The bow is premium. Bow's extra.",
+          "expr": "smug",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I didn't ask for a bow.",
+          "expr": "neutral",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Want to shake it and guess? Two pounds a shake.",
+          "expr": "smug",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "mia",
+          "text": "Honestly? Nobody's ever given me a gift. I don't know how.",
+          "expr": "sad",
+          "action": "",
+          "hold": "none"
+        },
+        {
+          "who": "barry",
+          "text": "Allow me. Since 2006, I've learned a thing or two.",
+          "expr": "neutral",
+          "action": "pickup",
+          "hold": "gift"
+        },
+        {
+          "who": "mia",
+          "text": "For me? Wait... completely free?",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": "gift"
+        },
+        {
+          "who": "barry",
+          "text": "Five pounds a month. The bow's extra.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": "none"
+        }
+      ],
+      "description": "MiaTradez finally gives Barry a birthday present. It comes with fees. Barry has been an NPC since 2006. He learns fast. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "funny skit",
+        "comedy animation",
+        "birthday gift",
+        "subscription joke",
+        "barrys shop",
+        "everyday comedy"
+      ],
+      "qa": [
+        "median 0/10 over [0, 0, 0]; reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWN7EYqT4qszQ7dmdpiX, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWN7Q4aPizqff6Hfrpnn, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWN7ZU7zGee82FQxBUyv, path: /v1/messages, type: invalid_request_error)"
+      ],
+      "at": "2026-12-29T16:52:54Z"
+    },
+    {
+      "title": "Noob says goodbye before the server shuts down \ud83d\udc80 Roblox",
+      "hook": "Server closing in 30 seconds",
+      "scene": "spawn",
+      "start_cast": [
+        "kevin",
+        "barry"
+      ],
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Bro! Server shutting down in thirty seconds!",
+          "expr": "shocked",
+          "action": "jump",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "Calm down. It's a routine update.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Barry, take my egg. Raise it well.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "egg"
+        },
+        {
+          "who": "barry",
+          "text": "I'm a shopkeeper, Kevin. Not a nest.",
+          "expr": "neutral",
+          "action": "pickup",
+          "hold": "egg"
+        },
+        {
+          "who": "kevin",
+          "text": "And this letter. Read it when I'm gone.",
+          "expr": "sad",
+          "action": "show",
+          "hold": "letter"
+        },
+        {
+          "who": "barry",
+          "text": "'Dear Barry. You were my first friend here.'",
+          "expr": "sad",
+          "action": "",
+          "hold": "letter"
+        },
+        {
+          "who": "kevin",
+          "text": "Ten seconds! Goodbye forever, Barry!",
+          "expr": "sad",
+          "action": "walk_out",
+          "hold": "none"
+        },
+        {
+          "who": "kevin",
+          "text": "New server. Wait... Barry? You're HERE?",
+          "expr": "shocked",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "barry",
+          "text": "I'm an NPC. I'm in every server.",
+          "expr": "smug",
+          "action": "wave",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Then give me my letter back, bro.",
+          "expr": "angry",
+          "action": "facepalm",
+          "hold": ""
+        }
+      ],
+      "description": "Kevin has thirty seconds before the server shuts down. Time for an emotional goodbye. Barry has news for him. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox noob",
+        "server shutdown",
+        "roblox update",
+        "roblox npc",
+        "funny roblox",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 0/10 over [0, 0, 0]; reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWQw4pmNG2gm8fYcnxjh, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWQwEdctcfitpQ6W9XrY, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWQwQEKhJ8CJLgrTdVz2, path: /v1/messages, type: invalid_request_error)"
+      ],
+      "at": "2026-12-29T17:29:57Z"
+    },
+    {
+      "title": "Tryhard rage-quits but can't find the exit \ud83d\udc80 Roblox",
+      "hook": "Rage-quitting. Can't leave.",
+      "scene": "obby",
+      "start_cast": [
+        "slayer",
+        "kevin"
+      ],
+      "lines": [
+        {
+          "who": "slayer",
+          "text": "That's it. I'm rage-quitting. Forever.",
+          "expr": "angry",
+          "action": "shake",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, you said that ten minutes ago.",
+          "expr": "neutral",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Watch me leave this game!",
+          "expr": "angry",
+          "action": "fall",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I'm back. WHY am I back?",
+          "expr": "shocked",
+          "action": "spin",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Bro, falling isn't leaving. That's just falling.",
+          "expr": "smug",
+          "action": "facepalm",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "Fine! I'll walk off the map!",
+          "expr": "angry",
+          "action": "walk_out",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "The island's round. I walked back here.",
+          "expr": "sad",
+          "action": "walk_in",
+          "hold": ""
+        },
+        {
+          "who": "slayer",
+          "text": "I've never actually left a game. I don't know how.",
+          "expr": "sad",
+          "action": "think",
+          "hold": ""
+        },
+        {
+          "who": "kevin",
+          "text": "Menu, then Leave. Here, bro.",
+          "expr": "happy",
+          "action": "show",
+          "hold": "phone"
+        },
+        {
+          "who": "slayer",
+          "text": "'Are you sure you want to leave?' ...One more try.",
+          "expr": "smug",
+          "action": "fall",
+          "hold": "phone"
+        }
+      ],
+      "description": "xX_SLAYER_Xx rage-quits the obby. Again. There's just one problem: he has no idea how to leave. #shorts #roblox #funny",
+      "tags": [
+        "roblox skit",
+        "roblox animation",
+        "roblox obby",
+        "rage quit",
+        "roblox tryhard",
+        "funny roblox",
+        "roblox noob",
+        "barrys shop"
+      ],
+      "qa": [
+        "median 0/10 over [0, 0, 0]; reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWUDonxRuEgQ5boNpRfP, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWUDyuAqT5svGXP9dpyh, path: /v1/messages, type: invalid_request_error) || reviewer error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiWUEA3NKuFU16H7pwsg3, path: /v1/messages, type: invalid_request_error)"
+      ],
+      "at": "2026-12-29T18:13:04Z"
     }
   ]
 }
