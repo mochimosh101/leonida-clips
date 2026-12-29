@@ -70,8 +70,9 @@ def collector(n,x,y,yaw,s=1.32,**T):
         if o.type=='MESH' and o.data.materials and o.data.materials[0]==suit and abs(o.location.z-1.06)<.01: o.location.z=1.05; o.location.y=-.72; o.rotation_euler=(0,-o.rotation_euler[1]*1.1,0); o.scale=(1.2,1,1.5)
     for q in(-1,1): tube([(q*.62,-.6,.62),(q*.5,-.67,.5),(q*.36,-.68,.44)],.03,smud,h)
     act(C,n,**A(REST,dict(still=True,loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
+blade=mat('blade',(.80,.88,1),.18,1,emit=.55)
 def cane(p,s=1):
-    e=empty('cane',(0,-.1,-.35),p); e.rotation_euler=(D(125),0,0); box((.07,.02,3.4),steel,(0,0,2.1),e,.008,1); lathe([(.26,.32),(.28,.36),(.26,.4)],gold,p=e,seg=20); tube([(0,0,.4),(0,0,-.4)],.085,velvet,e); ball(.14,gold,(0,0,-.46),e); return e
+    e=empty('cane',(0,-.1,-.35),p); e.rotation_euler=(D(125),0,0); box((.17,.05,3.5),blade,(0,0,2.1),e,.02,1); lathe([(.26,.32),(.28,.36),(.26,.4)],gold,p=e,seg=20); tube([(0,0,.4),(0,0,-.4)],.085,velvet,e); ball(.14,gold,(0,0,-.46),e); return e
 def loaf(p):
     e=empty('loaf',(0,-.15,-.35),p); e.rotation_euler=(D(118),0,0); tube([(0,0,-.5),(0,0,.4),(0,.03,1.6),(0,.0,2.5)],.27,bread,e,radii=[.55,1,1.05,.5]); [tube([(-.17,-.17,z),(.12,-.24,z+.22)],.035,cream,e) for z in(.3,.75,1.2,1.65,2.1)]; return e
 def clash(c,f0,seed=1,k=40,rad=2.4):
