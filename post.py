@@ -3,7 +3,7 @@ import datetime as dt, json, os, re, statistics, subprocess, sys
 import yaml
 from autoclip.visual_qa import review
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "number2.mp4")
-CTX = "'In this town...' story, a 3D film in a blocky toy look: solid block limbs on purpose. White captions are the narrator, who is Barry himself (green bowler, brown handlebar moustache, green apron), green is Barry speaking, pink is Pip (small girl, orange bunches, pink dress), purple is the giant (huge, green skin, dark red waistcoat, gold bow tie), yellow is Barry's mother or a customer. Counted numbers are larger and gold on purpose. Captions come one or two words at a time. THIS IS A STAGING TEST made of 40 still frames at reduced quality: judge staging, framing, captions and whether the narrated action is shown, not motion, sharpness or repeated stills."
+CTX = "'In this town...' story, a 3D film in a blocky toy look: solid block limbs on purpose. White captions are the narrator, who is Barry himself (green bowler, brown handlebar moustache, green apron), green is Barry speaking, pink is Pip (small girl, orange bunches, pink dress), purple is the giant (huge, green skin, dark red waistcoat, gold bow tie), yellow is Barry's mother or a customer. Counted numbers are larger and gold on purpose. Captions come one or two words at a time."
 script = json.load(open(os.path.join(HERE, "script.json"))); mode = open(os.path.join(HERE, "MODE")).read().strip(); out = os.path.join(HERE, "report.txt")
 if mode == "check":
     runs = []
