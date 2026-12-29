@@ -188,7 +188,9 @@ FORMAT
   (7) SHOW THE RULE'S EFFECT AS A NUMBER: when the rule builds up on someone, use count with a percent ("20%", "60%")
   on the beats where it rises, and keep that person's expr and prop the same between shots. (8) PLANT 3-4 SMALL
   ODDITIES AS JOKES BEFORE THE TWIST (a clock that's always 5 minutes fast, a customer who never blinks), and the
-  twist explains them. Show the hero's flaw early; it is what wins.
+  twist explains them. Show the hero's flaw early; it is what wins. (9) ONE NUMBER OR OBJECT THAT KEEPS COMING BACK (nine
+  counts, three bells, level ten), shown big each time; and a colour mood that turns once: warm before the loss,
+  cold night after it (mood and night on those beats), warm again only at the ending.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
