@@ -96,6 +96,7 @@ WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million
 - A threat can grow by getting smarter instead of bigger: it asks the same question each time with a sharper follow-up, until it stops
   asking. Talk carries it, so it needs few effects. Show it in pieces first: a shoe, a hand, a shadow.
 - The safe place can turn out to be the trap.
+- Two sides, two colours: when a story has two camps, clothes, lamps and light show at a glance who belongs where.
 - The answer was at home all along, the feared thing turns out kind or childish, or the whole town breaks the rule together. Use one.
 
 ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, so most shots carry two to four lines)
@@ -119,7 +120,7 @@ ONE PART (80 to 100 seconds, 14 to 16 shots, 170 to 230 spoken words in total, s
    Never a moral, never the words "part two", never a summary, never a line after the joke.
 8. CLIFFHANGER, the last shot, except in the final part. The mystery from the start moves: something still turns, something dead
    answers, someone is not who we thought. One huge or creepy picture and one short calm line that opens a bigger question.
-   It has to be a real event, and the next part starts from it. The final part answers the whole mystery with a twist that was
+   Hold that picture in silence for a moment before or after the line. It has to be a real event, and the next part starts from it. The final part answers the whole mystery with a twist that was
    there to see in part one, and has no cliffhanger.
 Every eight seconds or so the viewer gets a new reason to stay: a question, a turn, a threat that comes closer. Let them guess
 wrong once.
