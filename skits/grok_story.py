@@ -80,6 +80,8 @@ is really beaten, so it is worth watching alone, and it ends on a picture that m
 WHAT THE BIGGEST SHORTS OF THIS KIND SHARE (25 of them studied, up to 40 million views)
 - Barry has one person to lose, usually Kevin or Mia, and we see why he likes them before anything happens. The twist is about
   that person, not about the magic.
+- The first line's rule holds a number or a thing that keeps coming back: three bells, a count to nine, level ten.
+- Each part has one tender moment about that person, played straight: one quiet line, a face or an object close up, nothing exploding.
 - The ending is planted in the first third, in plain sight, as a joke or a small habit.
 - One short line, best of all a single word, comes back two or three times, and the last time it means something else.
 - The rule is first proved on two or three other people, about three seconds each, one of them funny.
@@ -148,6 +150,7 @@ PICTURES. Each picture is an edit of one base picture: Barry in the road outside
   colours every time.
 - Name the light in every `picture`, and change it as the story turns: golden morning, hard noon sun behind the rival, purple and
   orange sunset, blue night with warm windows, green northern lights. The light comes from behind or from the side.
+- The light follows the feeling: warm while things are good, cold after the loss, warm again when Barry wins.
 - Two colours per picture, one cool and one warm: blue rain and orange lanterns, violet dusk and a yellow doorway. At least a third
   of the story happens at night, in rain or just after it, with wet ground that mirrors the lamps, and once a huge moon.
 - CLOSE-UPS: three to five shots, never two in a row, are one or two faces from the chest up, filling half the frame, with a strong
@@ -268,7 +271,7 @@ class Cut(BaseModel):
     more: list[Framing] = Field(default_factory=list, description="further framings the same line cuts to, evenly spread over it while "
                                 "the clip runs on: none for a line under about 5 words, one for 5 to 9 words, two for longer. Each differs "
                                 "clearly from the one before (the speaker's face, the exact thing being named, the whole scene) and "
-                                "keeps the action in view while it happens")
+                                "keeps the action in view while it happens. None at all for a quiet, tender line: let that picture stay")
     move: Literal["none", "push", "shake"] = Field("none", description="added in the edit. push: a slow zoom in, for a calm face or a "
                                                    "clip whose camera holds still. shake: a short jolt at the start of the stretch, "
                                                    "only when something lands or bursts right there")
