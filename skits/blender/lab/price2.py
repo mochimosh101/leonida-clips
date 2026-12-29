@@ -99,10 +99,10 @@ def s9(n,L):
 def s10(n,L):
     c1,c2=int(n*.30),int(n*.55); F=nightstreet(n,(0,0)); cuts=[]
     for i,(q,f0,f1) in enumerate((('mayor',1,c1),('teacher',c1+1,c2),('baker',c2+1,n))):
-        x=(i-1)*12; h=f0+int((f1-f0)*(.72 if i<2 else .36)); C=guy(q,n,x,2,[-6,8,0][i],head=[(1,(-6,0,0)),(h,(-14,0,0)),(h+6,(10,0,0))],mouth=[(1,1.0),(h,1.6),(h+5,.12)],shL=[(1,(-30,0,-14)),(h+4,(6,0,-8))],shR=[(1,(-30,0,14)),(h+4,(6,0,8))] if q!='baker' else [(1,(-74,0,26))],elR=[(1,(-14,0,0))]); beads(C.J['head'],14,i); soldmark(C,h); blank(C,[(1,0),(h+2,0),(h+4,1)]); rim(x,2,4.4,.8,.8)
-        OX=1.0
+        x=(i-1)*12; h=f0+int((f1-f0)*(.72 if i<2 else .36)); C=guy(q,n,x,2,[-6,8,0][i],head=[(1,(-6,0,0)),(h,(-14,0,0)),(h+6,(10,0,0))],mouth=[(1,1.0),(h,1.6),(h+5,.12)],shL=[(1,(-30,0,-14)),(h+4,(6,0,-8))],shR=[(1,(-30,0,14)),(h+4,(6,0,8))] if q!='baker' else [(1,(-70,0,20))],elR=[(1,(-14,0,0))]); beads(C.J['head'],14,i); soldmark(C,h); blank(C,[(1,0),(h+2,0),(h+4,1)]); rim(x,2,4.4,.8,.8)
+        OX=.35
         if q=='baker': box((2.3,.09,1.5),card,(OX,-.52,-.7),C.J['hdR'],.03,1); [box((2.3 if q else .09,.26,.09 if q else 1.5),card,(OX if q else OX+e*1.12,-.62,-.7+(e*.72 if q else 0)),C.J['hdR'],.02,1) for q in(0,1) for e in(-1,1)]; [ball(.33,bread,(OX-.6+.6*j,-.82,-.7+.12*(-1)**j),C.J['hdR'],(1.1,.9,1.1),12) for j in range(3)]
-        x+=.75*(q=='baker'); vw(n,((x+1.0,-6.6,3.0),(x,2,4.0)),((x+.5,-3.6,3.3),(x,2,4.1)),28 if q=='baker' else 36,1.6,start=f0,end=f1,roll=((-4,4,-3)[i],0),sh=(h,.14))
+        x+=1.0*(q=='baker'); vw(n,((x+1.0,-6.6,3.0),(x,2,4.0)),((x+.5,-3.6,3.3),(x,2,4.1)),28 if q=='baker' else 36,1.6,start=f0,end=f1,roll=((-4,4,-3)[i],0),sh=(h,.14))
 def s11(n,L):
     F=nightstreet(n,(0,2),back=True); W=collector(n,0,0,90,loc=[(1,(-1,1.0,0)),(n,(5.0,1.0,0))],blink=[(1,.8)],mouth=[(1,.3)]); walk(W,1,n,20,.34,2); cane(W.J['hdR']).rotation_euler=(D(196),0,0)
     for i,q in enumerate(('mayor','teacher','baker','kev','tom','zed')):
