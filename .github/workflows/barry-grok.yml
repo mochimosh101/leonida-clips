@@ -1,70 +1,46 @@
 name: Barry's Grok stories
-
-# Moves the current Grok story on by one step: write it, check new clips, cut and review it, post it on the story turn.
-# The clips are made in grok.com on the clipping VM and land on the branch grok/clips, which also keeps the finished cut.
 on:
   workflow_dispatch:
     inputs:
-      scheduled:
-        description: "Timer start (roblox-scheduler.yml sets this)"
-        type: boolean
-        default: false
-      dry_run:
-        description: "Never upload"
-        type: boolean
-        default: false
-      watched:
-        description: "Id of the finished story whose frames were looked at: it may post"
-        type: string
-        default: ""
-
-permissions:
-  contents: write
-
-concurrency:
-  group: barry-grok
-  cancel-in-progress: false
-
+      scheduled: { type: boolean, default: false }
+      dry_run: { type: boolean, default: true }
+      watched: { type: string, default: "" }
+permissions: { contents: read }
 jobs:
   step:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
-      - name: Get the clips
-        run: |
-          git fetch -q --depth 1 origin grok/clips && git worktree add -q /tmp/clips FETCH_HEAD && exit 0
-          git worktree add -q --detach /tmp/clips && cd /tmp/clips && git checkout -q --orphan grok-clips-new && git rm -rqf .
+        with: { ref: claude/hide-repeat }
       - uses: actions/setup-python@v6
-        with: { python-version: "3.12", cache: pip }
-      - name: Install deps
-        run: |
-          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          mkdir -p ~/.fonts
-          curl -sfL -o ~/.fonts/Montserrat-ExtraBold.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-ExtraBold.ttf"
-          pip install -q "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" pillow numpy "google-api-python-client>=2.100" "google-auth>=2.23"
-      - name: Move the story on
+        with: { python-version: "3.12" }
+      - run: pip install -q "google-api-python-client>=2.100" "google-auth>=2.23" "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31"
+      - name: Look at the two copies, hide the repeat
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-          WATCHED: ${{ inputs.watched }}
-        run: python -m skits.grok_story /tmp/clips --watched "$WATCHED" ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: Save the story and its cut
-        if: always()
+          DRY: ${{ inputs.dry_run }}
         run: |
-          git config user.name "autoclip-bot"
-          git config user.email "autoclip-bot@users.noreply.github.com"
-          cd /tmp/clips
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -qm "Barry Grok story cut"
-            for i in 1 2 3; do git push -q origin HEAD:refs/heads/grok/clips && break; git pull -q --rebase origin grok/clips; done
-          fi
-          cd "$GITHUB_WORKSPACE"
-          git add state/grok-stories.json state/grok-jobs.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -qm "Record Barry Grok story"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+          python - <<'PY'
+          import os
+          from autoclip.comments import _client
+          yt, REPEAT, FIRST = _client(), "HLqFSIMrmRE", "rWK7SJjciRE"
+          def look():
+              r = {v["id"]: v for v in yt.videos().list(part="snippet,status,statistics,contentDetails", id=f"{REPEAT},{FIRST}").execute()["items"]}
+              for i, v in r.items():
+                  print("LOOK", i, v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"], v["statistics"], v["snippet"]["title"])
+              return r
+          r = look()
+          for c in yt.commentThreads().list(part="snippet", videoId=REPEAT, maxResults=50).execute()["items"]:
+              s = c["snippet"]["topLevelComment"]["snippet"]
+              print("COMMENT", s["publishedAt"], s["authorDisplayName"], s["textDisplay"][:200])
+          if os.environ["DRY"] == "false":
+              a, b = r[REPEAT], r[FIRST]
+              assert a["snippet"]["publishedAt"].startswith("2026-12-30T15:5") and b["snippet"]["publishedAt"].startswith("2026-12-24")
+              assert a["snippet"]["title"] == b["snippet"]["title"] and a["status"]["privacyStatus"] == "public"
+              keep = {k: a["status"][k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in a["status"]}
+              yt.videos().update(part="status", body={"id": REPEAT, "status": keep | {"privacyStatus": "private"}}).execute()
+              look()
+          PY
