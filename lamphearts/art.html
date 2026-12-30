@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf8><style>@font-face{font-family:"Baloo 2";src:url(fonts/Baloo2.ttf);font-weight:400 800}</style><canvas id=c width=1080 height=1920></canvas><script src=engine.js></script><script src=ep1/scenes.js></script><script>
+<!doctype html><meta charset=utf8><style>@font-face{font-family:"Baloo 2";src:url(fonts/Baloo2.ttf);font-weight:400 800}</style><canvas id=c width=1080 height=1920></canvas><script src=engine.js></script><script src=cast.js></script><script src=ep1/scenes.js></script><script>
 const lu=(x,y,s,o={})=>fig(LU({x,y,s,light:1,eyes:'happy',mouth:1,hs:1.15,wind:.5,...o}));
 window.art=k=>{T=1;C.setTransform(1,0,0,1,0,0);const[w,h]={avatar:[1000,1000],banner:[2560,1440]}[k];cv.width=w;cv.height=h;
  if(k==='avatar'){const g=C.createRadialGradient(500,640,60,500,560,760);g.addColorStop(0,'#5a4a9c');g.addColorStop(1,'#0b1036');C.fillStyle=g;C.fillRect(0,0,1000,1000);for(let i=0;i<26;i++){C.fillStyle='#fff';C.globalAlpha=.25+rnd(i)*.5;C.beginPath();C.arc(rnd(i+4)*1000,rnd(i+9)*1000,3+rnd(i)*7,0,7);C.fill()}C.globalAlpha=1;glow(500,760,640,AMB,.55);lu(490,1370,3.1,{F:[.5,.9],B:[-.5,-.9],shadow:0})}

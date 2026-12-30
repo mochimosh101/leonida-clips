@@ -40,18 +40,19 @@ function fig(o){const s=o.s||1,L=o.light||0,life=o.life==null?clamp(L*2):o.life,
   if(o.lie){const br=Math.sin(T*2)*2;path(legs[0],36,OUTL);path(legs[1],36,OUTL);path([[0,-22],[104,-30+br]],58,OUTL);path(legs[1],20,mc(col,'#000000',.25));path(legs[0],20,col);path([[0,-22],[104,-30+br]],42,col);path([[92,-30],[130,-8],[176,-6]],32,OUTL);path([[92,-30],[130,-8],[176,-6]],17,col);hx=176;hy=-46;if(o.scarf){const c=mc('#6b5a72','#e8413a',clamp(.75+life));path([[112,-50],[114,-8]],42,OUTL);path([[112,-50],[114,-8]],27,c);const p=[[112,-10],[70,10],[24,4+Math.sin(T*3)*3]];curve(p,34,OUTL);curve(p,20,c)}C.save();C.translate(hx,hy);C.rotate(1.25);headD(o,skin,life);C.restore();if(L>.02)chest(70,-34,L,o);return}
   sx+=lean*.6;hx+=lean;const arm=(q,A)=>{const a=(A||[.15,.2]),k=q,x0=sx+q*4,y0=sy+16,x1=x0+Math.sin(a[0])*62,y1=y0+Math.cos(a[0])*62,x2=x1+Math.sin(a[0]+a[1])*58,y2=y1+Math.cos(a[0]+a[1])*58;return[[x0,y0],[x1,y1],[x2,y2]]};
   const sw=o.walk!=null?Math.sin(o.walk)*.5:0,B=arm(-1,o.B||(o.sit?[.8,-.5]:[-.12-sw,.25])),F=arm(1,o.F||(o.sit?[.92,.42]:[.12+sw,.25]));
-  path(B,34,OUTL);path(B,18,mc(col,'#000000',.3));path(legs[1],38,OUTL);path(legs[1],22,mc(col,'#000000',.3));
+  if(o.arms!==0){path(B,34,OUTL);path(B,18,mc(col,'#000000',.3))}path(legs[1],38,OUTL);path(legs[1],22,mc(col,'#000000',.3));
   path([[px,py],[sx,sy+8]],72,OUTL);path(legs[0],38,OUTL);path(legs[0],22,col);path([[px,py],[sx,sy+8]],54,col);if(o.sit){C.fillStyle=col;C.beginPath();C.moveTo(6,-120);C.lineTo(62,-88);C.lineTo(58,-66);C.lineTo(8,-22);C.fill()}
   if(o.extra)o.extra(col,{sx,sy,px,py,hx,hy,life});
   at(hx,hy,1,(o.tilt||0)+(o.hd||0)*.35,()=>headD(o,skin,life));
   if(o.scarf){const wv=o.wind||0,c=mc('#6b5a72','#e8413a',clamp(.75+life));path([[sx-26,sy-22],[sx+26,sy-20]],44,OUTL);path([[sx-26,sy-22],[sx+26,sy-20]],28,c);const p=[[sx-26,sy-18],[sx-62-wv*30,sy+6-wv*26+Math.sin(T*6)*7],[sx-88-wv*62,sy+40-wv*66+Math.sin(T*6+1)*12]];curve(p,38,OUTL);curve(p,23,c)}
-  path(F,34,OUTL);path(F,18,col);if(o.hold)at(F[2][0],F[2][1],1,0,o.hold);if(L>.02&&!o.noheart)chest(sx*.55+4+(o.sit?6:0),sy+48,L,o)})}
+  if(o.arms!==0){path(F,34,OUTL);path(F,18,col)}if(o.hold)at(F[2][0],F[2][1],1,0,o.hold);if(L>.02&&!o.noheart)chest(sx*.55+4+(o.sit?6:0),sy+48,L,o);if(o.over)o.over({sx,sy})})}
 function headD(o,skin,life){C.fillStyle=OUTL;C.beginPath();C.arc(0,0,66,0,7);C.fill();C.fillStyle=skin;C.beginPath();C.arc(0,0,56,0,7);C.fill();if(o.hair)o.hair(Math.max(life,o.keep||0));
  const e=o.eyes||'open',lx=(o.lx==null?9:o.lx),ly=o.ly||0,bl=e==='open'&&((T+(o.id||0)*.77)%3.3<.11);C.fillStyle=OUTL;for(const q of[-1,1]){const x=q*19+lx,y=-2+ly;if(e==='shut'||bl)path([[x-9,y],[x+9,y]],7,OUTL);else if(e==='happy')curve([[x-11,y+5],[x,y-13],[x+11,y+5]],7,OUTL);else if(e==='sad'){C.beginPath();C.ellipse(x,y+3,7.5,10,0,0,7);C.fill();path([[x+q*11,y-17],[x-q*8,y-26]],6,OUTL)}else{C.beginPath();C.ellipse(x,y,e==='wide'?10:8,e==='wide'?14:11.5,0,0,7);C.fill();C.fillStyle='#fff';C.beginPath();C.arc(x+3,y-4,3,0,7);C.fill();C.fillStyle=OUTL}}
  const m=o.mouth||0;if(m>0)curve([[lx-13,22+ly],[lx,22+m*16+ly],[lx+13,22+ly]],6.5,OUTL);else if(m<0)curve([[lx-11,32+ly],[lx,32+m*13+ly],[lx+11,32+ly]],6.5,OUTL);else path([[lx-8,26+ly],[lx+8,26+ly]],6,OUTL);
  if(o.tear>0){C.fillStyle='#8fd0ff';C.beginPath();C.ellipse(lx+22,14+o.tear*34,6,9,0,0,7);C.fill()}}
 function chest(x,y,L,o){const c=o.lc||AMB,f=1+Math.sin(T*7+(o.id||0))*.04;glow(x,y,(150+240*L)*f,c,.55*clamp(L*1.6));C.save();C.fillStyle=mc(c,'#ffffff',.55);C.shadowColor=c;C.shadowBlur=30;heart(x,y,(13+19*L)*f*(o.hs||1));C.restore()}
 const heart=(x,y,r)=>{C.beginPath();C.moveTo(x,y+r);C.bezierCurveTo(x-r*1.9,y-r*.2,x-r*.95,y-r*1.45,x,y-r*.45);C.bezierCurveTo(x+r*.95,y-r*1.45,x+r*1.9,y-r*.2,x,y+r);C.fill()};
+const jigx=()=>(rnd(Math.floor(T*24))-.5)*26;
 const orb=(x,y,r,a=1)=>{glow(x,y,r*8,AMB,.7*a);C.save();C.globalAlpha=a;C.fillStyle='#fff3c9';C.shadowColor=AMB;C.shadowBlur=34;heart(x,y,r);C.restore()};
 const ring=(x,y,r,a,w=16)=>{if(a<=0)return;C.save();C.globalCompositeOperation='lighter';C.strokeStyle=`rgba(255,200,110,${a})`;C.lineWidth=w;C.beginPath();C.arc(x,y,r,0,7);C.stroke();C.restore()};
 const sparks=(x,y,p,n=16,R=260)=>{if(p<=0||p>=1)return;for(let i=0;i<n;i++){const a=i/n*6.283+rnd(i),d=R*out(p)*(.5+rnd(i+4)*.6);glow(x+Math.cos(a)*d,y+Math.sin(a)*d-40*p,26*(1-p)+5,'#ffd27a',1-p)}};
@@ -59,3 +60,6 @@ function dog(o){const L=o.light||0,life=o.life==null?clamp(L*2):o.life,c=mc(GREY
 
 // a flash of light that brightens instead of greying the picture
 const flash=(a,x=W/2,y=1150)=>{if(a<=0)return;C.save();C.globalCompositeOperation='lighter';C.globalAlpha=clamp(a);const g=C.createRadialGradient(x,y,0,x,y,1500);g.addColorStop(0,'rgb(255,240,200)');g.addColorStop(.5,'rgb(255,214,140)');g.addColorStop(1,'rgb(200,130,70)');C.fillStyle=g;C.fillRect(0,0,W,H);C.restore()};
+
+// two people holding hands, a on the left, b on the right ({x,y,s,col,skin}). part 0 = b's arm, goes behind the bodies; part 1 = a's arm and the hands, in front
+const holdHands=(a,b,part)=>{const m=[(a.x+b.x)/2,Math.min(a.y-92*a.s,b.y-92*b.s)+12],o=part?a:b,q=part?1:-1,w=[o.x+q*20*o.s,o.y-206*o.s],e=[mix(w[0],m[0],.72),mix(w[1],m[1],.42)];path([w,e,m],33*Math.min(1,o.s*.95),OUTL);path([w,e,m],18*Math.min(1,o.s*.95),part?o.col:mc(o.col,'#000000',.28));if(part){C.fillStyle=OUTL;C.beginPath();C.arc(m[0],m[1],20,0,7);C.fill();C.fillStyle=a.skin;C.beginPath();C.arc(m[0],m[1],12.5,0,7);C.fill()}};
