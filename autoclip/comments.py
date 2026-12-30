@@ -116,6 +116,9 @@ def main() -> int:
         print(f"couldn't read held comments ({e.status_code})")
     print(f"comments: {len(resp.get('items', []))} published, {len(held)} held for review")
     held_ids = {th["snippet"]["topLevelComment"]["id"] for th in held}
+    # Free route (2026-12-30): answers and skips written by a scheduled Claude run and posted by
+    # comments-answer.yml are logged in state/comments-answers.json (only that workflow writes it).
+    answered = load(os.path.join(ROOT, "state", "comments-answers.json"), {})
     titles = {}
     fresh = []
     for th in resp.get("items", []) + held:
@@ -123,11 +126,11 @@ def main() -> int:
         sn = top["snippet"]
         cid = top["id"]
         if cid in state["replied"]:
-            fu = _follow_up(th, my_id, state, cutoff)
+            fu = _follow_up(th, my_id, state, cutoff, answered)
             if fu:
                 fresh.append(fu)
             continue
-        if cid in state["skipped"]:
+        if cid in state["skipped"] or cid in answered:
             continue
         if sn.get("authorChannelId", {}).get("value") == my_id:
             continue
@@ -144,8 +147,10 @@ def main() -> int:
             continue
         fresh.append({"id": cid, "parent": cid, "video": sn.get("videoId"), "author": sn.get("authorDisplayName", ""),
                       "text": text[:500], "likes": sn.get("likeCount", 0)})
+    queue_path = os.path.join(ROOT, "state", f"comments-queue-{_key(state_path)}.json")
     if not fresh:
         print("no new comments to answer")
+        _write_queue(queue_path, [])
         _save(state_path, state)
         return 0
     vids = sorted({c["video"] for c in fresh if c["video"]})
@@ -153,6 +158,16 @@ def main() -> int:
         for v in yt.videos().list(part="snippet", id=",".join(vids[i:i + 50])).execute().get("items", []):
             titles[v["id"]] = v["snippet"]["title"]
     fresh.sort(key=lambda c: -c["likes"])
+    if os.environ.get("COMMENTS_AI", "queue") != "api":
+        # Mochi 2026-12-30: no paid API calls. List what's waiting; a scheduled Claude run in the project writes
+        # the replies and comments-answer.yml posts them with this channel's sign-in.
+        # The repo is public: keep viewer names out, only what's needed to write a reply.
+        _write_queue(queue_path, [{"id": c["id"], "parent": c["parent"], "title": titles.get(c["video"], ""),
+                                   "text": c["text"], "context": c.get("context", ""), "held": c["id"] in held_ids}
+                                  for c in fresh])
+        print(f"{len(fresh)} comments waiting for a written reply")
+        _save(state_path, state)
+        return 0
     fresh = fresh[: max(left * 2, 5)]
 
     import anthropic
@@ -221,7 +236,7 @@ def main() -> int:
     return 0
 
 
-def _follow_up(th, my_id, state, cutoff):
+def _follow_up(th, my_id, state, cutoff, answered=None):
     """A viewer's newest reply in a thread Barry already answered, if it came after Barry's last reply.
     Barry answers at most 2 follow-ups per thread so it never turns into an endless chat."""
     reps = sorted((th.get("replies") or {}).get("comments", []), key=lambda r: r["snippet"]["publishedAt"])
@@ -235,7 +250,7 @@ def _follow_up(th, my_id, state, cutoff):
         return None
     r = later[-1]
     sn = r["snippet"]
-    if r["id"] in state["replied"] or r["id"] in state["skipped"]:
+    if r["id"] in state["replied"] or r["id"] in state["skipped"] or r["id"] in (answered or {}):
         return None
     if dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")) < cutoff:
         return None
@@ -246,6 +261,19 @@ def _follow_up(th, my_id, state, cutoff):
     return {"id": r["id"], "parent": th["id"], "video": th["snippet"].get("videoId"),
             "author": sn.get("authorDisplayName", ""), "text": text[:500], "likes": sn.get("likeCount", 0),
             "context": (mine[-1]["snippet"].get("textOriginal") or "")[:200]}
+
+
+def _key(state_path):
+    return os.path.basename(state_path)[len("comments-"):-len(".json")] or "main"
+
+
+def _write_queue(path, items):
+    """Only rewrite when it changes, so an empty channel doesn't make a commit every check."""
+    old = load(path, None)
+    if old == items or (old is None and not items):
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(items, open(path, "w"), indent=1, ensure_ascii=False)
 
 
 def _save(path, state):

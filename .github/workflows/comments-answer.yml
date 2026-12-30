@@ -1,0 +1,65 @@
+name: Post written comment replies
+
+# Free route (Mochi 2026-12-30: no paid API calls). comments.yml lists waiting comments in
+# state/comments-queue-<channel>.json; a scheduled Claude run in the project writes the replies and starts this
+# with them. See scripts/post_answers.py.
+on:
+  workflow_dispatch:
+    inputs:
+      answers:
+        description: 'JSON list: [{"ch":"roblox","id":"...","text":"..."} or {"ch":..,"id":..,"skip":"why"}]'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comment-answers
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install "google-api-python-client>=2.100" "google-auth>=2.23"
+      - name: Post the replies
+        env:
+          ANSWERS: ${{ inputs.answers }}
+          KEYS: "roblox:ROBLOX en: es:ES facts:FACTS sonia:SONIA trade:TRADE angel:ANGEL"
+          CID_: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC_: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          TOK_: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CID_ES: ${{ secrets.YOUTUBE_CLIENT_ID_ES }}
+          CSEC_ES: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES }}
+          TOK_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          CID_FACTS: ${{ secrets.YOUTUBE_CLIENT_ID_FACTS }}
+          CSEC_FACTS: ${{ secrets.YOUTUBE_CLIENT_SECRET_FACTS }}
+          TOK_FACTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FACTS }}
+          CID_SONIA: ${{ secrets.YOUTUBE_CLIENT_ID_SONIA }}
+          CSEC_SONIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_SONIA }}
+          TOK_SONIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SONIA }}
+          CID_TRADE: ${{ secrets.YOUTUBE_CLIENT_ID_TRADE }}
+          CSEC_TRADE: ${{ secrets.YOUTUBE_CLIENT_SECRET_TRADE }}
+          TOK_TRADE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TRADE }}
+          CID_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX }}
+          CSEC_ROBLOX: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX }}
+          TOK_ROBLOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+          CID_ANGEL: ${{ secrets.YOUTUBE_CLIENT_ID_ANGEL }}
+          CSEC_ANGEL: ${{ secrets.YOUTUBE_CLIENT_SECRET_ANGEL }}
+          TOK_ANGEL: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ANGEL }}
+        run: |
+          python scripts/post_answers.py
+          git config user.name "leonida-clips-bot"
+          git config user.email "leonida-clips-bot@users.noreply.github.com"
+          git add state/comments-answers.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Comment answers log [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

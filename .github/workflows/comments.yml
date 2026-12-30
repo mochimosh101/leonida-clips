@@ -52,6 +52,8 @@ jobs:
       - name: Watch comments and reply on every channel (~5.5 hours)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # queue = list waiting comments for the free Claude route (comments-answer.yml); api = old paid writer
+          COMMENTS_AI: ${{ vars.COMMENTS_AI || 'queue' }}
           CID_: ${{ secrets.YOUTUBE_CLIENT_ID }}
           CSEC_: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           TOK_: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
