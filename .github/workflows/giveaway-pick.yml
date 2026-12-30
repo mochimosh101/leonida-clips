@@ -1,11 +1,13 @@
-# Spawn Point New Year giveaway: once a day Barry names a favourite comment in a public reply (bonus chances).
-# Nudged every 30 minutes by roblox-scheduler.yml; does nothing unless the giveaway is on and today's pick is due.
+# Spawn Point New Year giveaway: Barry's favourite comment of the day (bonus chances), without paid API calls.
+# Run it empty to list today's comments; a scheduled Claude run in the project chooses one and runs it again with
+# `comment` and `reason`, which posts the public pick reply. Does nothing when no pick is due.
 name: Giveaway favourite pick (Spawn Point)
 
 on:
   workflow_dispatch:
     inputs:
-      scheduled: {description: "set by the timer", required: false, default: "false"}
+      comment: {description: "id of the chosen comment (empty: list the choices)", required: false, default: ""}
+      reason: {description: "Barry's one-line reason", required: false, default: ""}
       dry_run: {description: "choose but don't post", required: false, default: "false"}
 
 permissions:
@@ -30,8 +32,9 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COMMENT: ${{ inputs.comment }}
+          REASON: ${{ inputs.reason }}
           DRY: ${{ inputs.dry_run }}
         run: |
           flag=""; [ "$DRY" = "true" ] && flag="--dry-run"
-          python -m autoclip.giveaway --config config.roblox.yaml --key giveaway_newyear pick $flag
+          python -m autoclip.giveaway --config config.roblox.yaml --key giveaway_newyear pick --comment "$COMMENT" --reason "$REASON" $flag
