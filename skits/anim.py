@@ -230,9 +230,9 @@ def joints(t: float, seed: int, *, word_idx: int | None = None, word_age: float 
     a, u = action, action_t
     if a and u >= 0:
         if a == "facepalm":
-            p.update(arm_r=112, elbow_r=72, out_r=-22, nod=18, head_tilt=-4)
+            p.update(arm_r=135, elbow_r=60, out_r=-6, nod=14, head_tilt=-4)   # hand on the forehead, not through the face (12-29 plan check)
         elif a == "think":
-            p.update(arm_r=56, elbow_r=140, out_r=-32, head_tilt=10 + math.sin(t * 2) * 3, head_yaw=-12, arm_l=22, elbow_l=95)
+            p.update(arm_r=40, elbow_r=125, out_r=-18, head_tilt=10 + math.sin(t * 2) * 3, head_yaw=-12, arm_l=22, elbow_l=95)
         elif a == "cry":
             p.update(arm_l=18, arm_r=24, elbow_l=44, elbow_r=56, out_l=-6, out_r=-6, nod=18, lean=10,   # slumped sob: head down, arms hang forward (hands-to-face read as flexing and clipped the head, 12-24)
                      head_tilt=math.sin(t * 9) * 3, bob=math.sin(t * 18) * 0.02)

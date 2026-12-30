@@ -191,6 +191,8 @@ FORMAT
   twist explains them. Show the hero's flaw early; it is what wins. (9) ONE NUMBER OR OBJECT THAT KEEPS COMING BACK (nine
   counts, three bells, level ten), shown big each time; and a colour mood that turns once: warm before the loss,
   cold night after it (mood and night on those beats), warm again only at the ending.
+- EVERY ACTION IN A LINE IS SHOWN. If a line says someone jumps, runs, falls, throws, eats, hides or points, that
+  person is in the beat doing that move (actions). If no move on the list shows it, rewrite the line.
 - PEOPLE, NOT A LECTURE. At least half the beats are characters talking to each other, each line answering or
   reacting to the last (a question, a dodge, a joke back, an interruption), in their own voice: Kevin is eager and
   clueless, Slayer cocky, Mia sharp and kind, Barry dry. The narrator links scenes; the characters carry the feeling.
@@ -433,6 +435,33 @@ def _named(say: str) -> tuple[list[str], list[str]]:
     return roles, names
 
 
+SAID_MOVES = [   # words in a line -> the move that shows it
+    (r"jump(s|ed|ing)?|leap(s|t|ed)?|hop(s|ped)?", "jump"), (r"run(s|ning)?|ran|sprint(s|ed)?|dash(es|ed)?|race[sd]?", "run"),
+    (r"fall(s|ing)?|fell|trip(s|ped)?|faint(s|ed)?|collapse[sd]?", "fall"), (r"punch(es|ed)?|smack(s|ed)?|slap(s|ped)?", "punch"),
+    (r"throw(s|n)?|threw|toss(es|ed)?|hurl(s|ed)?", "throw"), (r"eat(s|ing)?|ate|bite(s)?|bit|chew(s|ed)?|munch(es|ed)?", "eat"),
+    (r"cr(y|ies|ied)|sob(s|bed)?|weep(s)?|wept", "cry"), (r"wave[sd]?", "wave"), (r"points|pointed", "point"),
+    (r"danc(e|es|ed|ing)", "dance"), (r"push(es|ed)?|shove[sd]?", "push"),
+    (r"grab(s|bed)?|pick(s|ed)? up|snatch(es|ed)?", "pickup"), (r"bow(s|ed)?", "bow"), (r"cheer(s|ed)?|celebrat(e|es|ed)", "cheer"),
+    (r"hide[sd]?|hid|cower(s|ed)?", "hide"), (r"spin(s)?|spun|twirl(s|ed)?", "spin"), (r"sneak(s|ed)?|snuck|tiptoe[sd]?", "sneak"),
+    (r"shrug(s|ged)?|shake[sd]? (his|her|their) head", "shake"), (r"think(s)?|thought|wonder(s|ed)?", "think"),
+]
+
+
+def _said_action(say: str, cast: dict, scene: str) -> tuple[str, str]:
+    """The move a line describes, and who makes it (whoever it names, else the first in the shot)."""
+    low = say.lower()
+    subj = "|".join(["he", "she", "they", "i", "we", "you"] + [re.escape(c) for c in cast])
+    for pat, act in SAID_MOVES:      # only a person doing it ("Kevin falls", "she quickly hides"), not "night falls"
+        m = re.search(rf"\b({subj})\s+(?:\w+ly\s+|just\s+|then\s+)?({pat})\b", low)
+        if not m or (act == "fall" and re.search(r"\basleep\b", low[m.end():m.end() + 12])):
+            continue
+        if act == "jump" and scene == "shop":
+            act = "cheer"
+        who = m.group(1)
+        return act, (who if who in cast else next(iter(cast)))
+    return "", ""
+
+
 def to_beats(ep) -> list[dict]:
     """Turn the writer's beats into skits.story beats with tested camera/cast positions."""
     beats, prev = [], None
@@ -469,6 +498,8 @@ def to_beats(ep) -> list[dict]:
                 act = "wave"   # two walking in from the same side overlap at the frame edge: the second is already there
             if act == "jump" and su["scene"] == "shop":
                 act = "cheer"  # 12-24 dry run: a jump in front of the counter read as Kevin standing on it
+            if act in ("fall", "knockback", "sleep") and su["scene"] == "shop" and z <= -4.5:
+                act = "ouch"   # behind the counter a fall laid the body across the counter top (12-29 plan check)
             if act == "nod":
                 c.update(nod=12, nod_at=1.0)
             elif act:
@@ -479,6 +510,10 @@ def to_beats(ep) -> list[dict]:
             if cid in role_of:
                 c["tag"] = role_of[cid]
             cast[cid] = c
+        if not any(c.get("action") or c.get("nod") for c in cast.values()):
+            act, who = _said_action(b["say"], cast, su["scene"])     # the line names a move nobody makes (12-29:
+            if act:                                                  # 43% of skit reviews, "the action isn't shown")
+                cast[who].update(action=act, act_at=0.2 if act in ("jump", "fall", "spin") else 0.0)
         cam = su["cam"]
         if b.get("_wide"):     # a wider, off-centre frame so a solo run doesn't repeat the same centred shot
             side = 1 if i % 2 else -1
