@@ -9,11 +9,13 @@ usage: python scripts/rotation.py clip|skit|story|grok   -> exit 0 = post now, 1
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
 ORDER = ["story", "clip", "skit"]
 GAP = 2.5            # hours between any two Shorts (about 5-6 a day)
+STORY_GAP = 4.0      # hours between two Barry stories of any style (2026-12-29: two posted a minute apart, one got 2 views)
 SKIP_AFTER = 5.0     # hours after which a stuck format's turn passes to the next one
 DAY = (7, 22)        # local posting hours
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,18 +29,32 @@ def _load(path, key=None):
     return d.get(key, []) if key else d
 
 
+def _latest(path, key=None):
+    """This run's record plus what other runs put on main since this one started."""
+    mine = _load(path, key)
+    try:
+        d = json.loads(subprocess.run(["git", "show", "FETCH_HEAD:" + path], cwd=ROOT, capture_output=True, check=True).stdout)
+    except (subprocess.CalledProcessError, OSError, ValueError):
+        return mine
+    return mine + [p for p in (d.get(key, []) if key else d) if p not in mine]
+
+
 def posts():
+    try:
+        subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], cwd=ROOT, capture_output=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
     out = []
-    for p in _load("state/posted-roblox.json"):
+    for p in _latest("state/posted-roblox.json"):
         if p.get("posted_at") and not p.get("dry_run"):
             out.append(("clip", p["posted_at"]))
-    for p in _load("state/roblox-skits.json", "posted"):
+    for p in _latest("state/roblox-skits.json", "posted"):
         if p.get("posted_at"):
             out.append(("skit", p["posted_at"]))
-    for p in _load("state/roblox-stories.json", "posted"):
+    for p in _latest("state/roblox-stories.json", "posted"):
         if p.get("posted_at"):
             out.append(("story", p["posted_at"]))
-    for p in _load("state/grok-stories.json", "posted"):
+    for p in _latest("state/grok-stories.json", "posted"):
         out.append(("story", p["posted_at"]))
     ts = lambda s: dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
     return sorted(((f, ts(t)) for f, t in out), key=lambda x: x[1])
@@ -72,6 +88,9 @@ def decide(fmt, now=None):
     after = ORDER[(ORDER.index(due) + 1) % len(ORDER)]
     if gap < GAP:
         return False, f"last Short ({last_fmt}) {gap:.1f} h ago; next one due at {GAP} h ({due})"
+    stories = [t for f, t in ps if f == "story"]
+    if fmt == "story" and stories and (now - stories[-1]).total_seconds() / 3600 < STORY_GAP:
+        return False, f"last Barry story {(now - stories[-1]).total_seconds() / 3600:.1f} h ago; stories stay {STORY_GAP} h apart"
     if fmt == due:
         return True, f"{fmt}'s turn (last Short was a {last_fmt}, {gap:.1f} h ago)"
     if fmt == after and gap >= SKIP_AFTER:
