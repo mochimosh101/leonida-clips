@@ -161,10 +161,10 @@ def main() -> int:
     if os.environ.get("COMMENTS_AI", "queue") != "api":
         # Mochi 2026-12-30: no paid API calls. List what's waiting; a scheduled Claude run in the project writes
         # the replies and comments-answer.yml posts them with this channel's sign-in.
-        for c in fresh:
-            c["title"] = titles.get(c["video"], "")
-            c["held"] = c["id"] in held_ids
-        _write_queue(queue_path, fresh)
+        # The repo is public: keep viewer names out, only what's needed to write a reply.
+        _write_queue(queue_path, [{"id": c["id"], "parent": c["parent"], "title": titles.get(c["video"], ""),
+                                   "text": c["text"], "context": c.get("context", ""), "held": c["id"] in held_ids}
+                                  for c in fresh])
         print(f"{len(fresh)} comments waiting for a written reply")
         _save(state_path, state)
         return 0
