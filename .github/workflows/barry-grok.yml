@@ -47,6 +47,13 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
         run: |
+          python - <<'PY'
+          import os, requests
+          r = requests.post("https://api.anthropic.com/v1/messages", headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
+                            json={"model": "claude-haiku-4-5", "max_tokens": 1, "messages": [{"role": "user", "content": "hi"}]})
+          print("API CHECK", r.status_code, "org", r.headers.get("anthropic-organization-id"), r.headers.get("date"), "" if r.ok else r.json()["error"]["message"])
+          raise SystemExit(0 if r.ok else 1)
+          PY
           if [ "${{ inputs.dry_run }}" = "true" ]; then python -m skits.grok_lastchance /tmp/clips /tmp/lastchance.mp4
           else git fetch -q --depth 1 origin previews/grok-look && git show FETCH_HEAD:lastchance.mp4 > /tmp/lastchance.mp4 && python -m skits.grok_lastchance /tmp/clips /tmp/lastchance.mp4 --post; fi
       - name: Keep the cut on a preview branch
