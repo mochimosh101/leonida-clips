@@ -186,7 +186,11 @@ def run_pick(yt, cfg: dict, g: dict, dry: bool) -> None:
         print("no pick due (outside the giveaway, too early today, or already picked today)")
         return
     cands = pick_candidates(people, g, now)
-    choice = choose_pick(cands, cfg, g) if cands else None
+    try:
+        choice = choose_pick(cands, cfg, g) if cands else None
+    except Exception as e:  # noqa: BLE001 - e.g. no API credit: say so and try again on the next check, never a red run
+        print(f"::warning title=Favourite pick waiting::couldn't choose among {len(cands)} comments: {str(e)[:200]}")
+        return
     if not choice:
         print(f"no suitable comment among {len(cands)}; trying again on the next check")
         return
