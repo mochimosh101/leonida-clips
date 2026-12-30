@@ -4,6 +4,11 @@ import stage
 stage.NAMES[:]=['GYM','TOWN HALL',"BARRY'S",'BAKERY','ARMOURY']      # the shops of this story, left to right
 from price2 import *
 from number_story import mum
+from look import *
+_day,_night,_guy=daystreet,nightstreet,guy
+def daystreet(n,*a,**k): ground(); F=_day(n,*a,**k); dressstreet(F,True); daylight(); return F
+def nightstreet(n,*a,**k): ground(); F=_night(n,*a,**k); dressstreet(F,False); return F
+def guy(kind,*a,**k): return groom(_guy(kind,*a,**k),kind,belt=kind!='baker')
 X=lambda i:(i-2)*11.2                                                  # middle of shop i; its door is at y=10
 def em(name,c,e): return mat(name,c,.5,emit=e)
 glowp=em('glowp',(1,.62,.22),5.5); fireY=em('fireY',(1,.42,.05),5); fireO=em('fireO',(1,.20,.015),3.5); fireR=em('fireR',(.75,.045,.01),2.6); smoke=mat('smoke',(.16,.15,.16),1); smokeL=mat('smokeL',(.42,.38,.36),1); steel=mat('steel',(.06,.065,.085),.3,.8,bump=('noise',18,.3)); blade=mat('blade',(.75,.8,.9),.12,1); scarf=mat('scarf',(.60,.015,.02),.8,sheen=.5); spk=mat('spk',(.82,.84,.90),.55,bump=('noise',30,.4)); crust=mat('crust',(.55,.27,.08),.7,bump=('noise',14,.6),noise=.3); berry=mat('berry',(.25,.02,.10),.25,coat=1); tank=mat('tank',(.65,.03,.03),.7); carpetm=mat('carpetm',(.48,.01,.02),.95,bump=('noise',60,.5),sheen=.6); dark_=mat('dark_',(.01,.008,.01),.9); shockm=em('shockm',(1,.72,.30),7)
@@ -49,7 +54,7 @@ def flame_mat():
     t=N_('ShaderNodeBsdfTransparent'); e=N_('ShaderNodeEmission'); x=N_('ShaderNodeMixShader'); o=N_('ShaderNodeOutputMaterial'); L(r.outputs[0],e.inputs[0]); L(st.outputs[0],e.inputs[1]); L(al.outputs[0],x.inputs[0]); L(t.outputs[0],x.inputs[1]); L(e.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0]); return m
 def fresh(ev=.05):
     """Undo what an earlier night shot did to the shared window light"""
-    w=bpy.data.materials['win'].node_tree; w.animation_data_clear(); b=w.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value=2.4; b.inputs['Emission Color'].default_value=(1,.4,.09,1); S.view_settings.exposure=ev
+    w=bpy.data.materials['win'].node_tree; w.animation_data_clear(); b=w.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value=.55 if ev>-.39 and ev!=-.42 else 1.1; S.view_settings.exposure=ev
 def clearpanes(F): [bpy.data.objects.remove(o) for o in list(F.e.children) if o.type=='MESH' and abs(abs(o.location.x)-3.3)<.02 and abs(o.location.y-.12)<.01 and abs(o.location.z-4.6)<.01]
 def swing(F,ks,out=True):
     """Open and close a shop door. ks: [(frame, degrees open)]"""
@@ -102,7 +107,7 @@ def pie(p,loc,s=1):
     e=empty('pie',loc,p); e.scale=(s,)*3; lathe([(.75,0),(1.05,.38),(1.1,.40),(1.0,.44),(1e-4,.42)],silver,(0,0,0),e,seg=36); lathe([(1.0,.40),(.9,.62),(.5,.74),(1e-4,.78)],crust,(0,0,0),e,seg=36); [ball(.13,berry,(.55*math.cos(a),.55*math.sin(a),.74),e,seg=10) for a in [i*1.047 for i in range(6)]]; ball(.15,berry,(0,0,.82),e,seg=10); return e
 FLEX=dict(shL=(0,98,0),elL=(0,84,0),shR=(0,-98,0),elR=(0,-84,0))
 def gym(n,x,y,yaw=0,**T):
-    C=man('gym',tank,skin,navy,skin,x,y,yaw,1.12); [setattr(C.J[k],'scale',(1.42,1.42,1.12)) for k in('shL','shR')]; h=C.J['head']; box((1.38,1.38,.26),red,(0,0,1.02),h,.08,2); box((1.36,1.36,.34),hair,(0,.05,1.28),h,.14,3); [box((.42,.12,.12),hair,(s*.25,-.67,1.06),h,.03,2,rot=(0,s*.2,0)) for s in(-1,1)]; act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
+    C=man('gym',tank,skin,navy,skin,x,y,yaw,1.12); [setattr(C.J[k],'scale',(1.42,1.42,1.12)) for k in('shL','shR')]; h=C.J['head']; box((1.38,1.38,.26),red,(0,0,1.02),h,.08,2); box((1.36,1.36,.34),hair,(0,.05,1.28),h,.14,3); [box((.42,.12,.12),hair,(s*.25,-.67,1.06),h,.03,2,rot=(0,s*.2,0)) for s in(-1,1)]; groom(C,'gym',belt=False); act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
 def rival(n,x,y,yaw=0,**T):
     """The local hero: dark armour, silver spikes, red scarf, a sword nobody needs"""
     J=body('Rival',steel,steel,dark_,pale); h=J['head']; t=J['torso']; C=Char(); C.J=J; C.kind='noob'; C.eyes=[]; box((1.3,1.3,1.3),pale,(0,0,.68),h,.26,6)
@@ -116,7 +121,7 @@ def rival(n,x,y,yaw=0,**T):
     C.sword=sword(t,(.1,.72,1.2),(0,D(35),0)) if T.pop('sword',True) else None
     act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); [key(C.tail,'rotation_euler',(D(8*math.sin(f*.4)),D(-10+12*math.sin(f*.33)),D(10*math.sin(f*.27))),f) for f in range(1,n+1,2)]; return C
 def sword(p,loc,rot): e=empty('sw',loc,p); e.rotation_euler=rot; box((.55,.12,4.2),blade,(0,0,1.0),e,.05,1); lathe([(.36,0),(1e-4,.6)],blade,(0,0,3.05),e,seg=4).scale=(.85,.2,1); box((1.5,.28,.24),gold,(0,0,-1.15),e,.06,2); box((.24,.24,1.0),leather,(0,0,-1.7),e,.05,2); ball(.22,red,(0,0,-2.3),e,seg=12); return e
-def nan(n,x,y,yaw=0,**T): m=mum(x,y,yaw); act(m,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return m
+def nan(n,x,y,yaw=0,**T): m=groom(mum(x,y,yaw),'nan',belt=False,brow=whair); act(m,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return m
 def stroll(C,f0,f1,a,b,amp=26,cad=.32,lean=0):
     """A proud, slow walk with a little bounce"""
     go(C,f0,f1,a,b,.12,cad); [key(C.J['root'],'location',tuple(b),f) for f in range(f1+1,f1+260)]       # and he stays where he stopped
@@ -236,6 +241,7 @@ def v15(n,L):                                                          # one aft
     N_=nan(n,X(3),12.4,0,mouth=[(1,1.6)],loc=j(c[2],X(3)),**UP); P=pie(None,(0,0,-50),1.05)
     for f in range(c[2]-1,n+1): S.frame_set(f); a=N_.J['hdL'].matrix_world.translation; b=N_.J['hdR'].matrix_world.translation; m=(a+b)/2; key(P,'location',(m.x,m.y-.15,m.z+.55),f)
     [strike(X(3)+q,y,c[2]+f,i+70,5,26,8000) for i,(q,y,f) in enumerate(((-4.4,7,5),(4.4,7,9),(-5,5,15)))]
+    for x in(X(0),X(1),X(3)): light('AREA',(x-3,-3.5,7),(x,5.4,4.4),620,(1,.80,.58),2.4)
     for g,h_,x,s in((c[0],e[0],X(1),1),(c[1],e[1],X(0),-1),(c[2],e[2],X(3),1)): vw(n,((x+s*1.4,-6.6,1.5),(x,8,4.6)),((x+s*.6,-5.0,1.5),(x,6,5.0)),23,3,start=g,end=h_,roll=(s*5,-s*2),push=.3,sh=(g+3,.2))
 def parade(n,by,v=.075,y0=0):
     """The whole town walking behind Barry"""
