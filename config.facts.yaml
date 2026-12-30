@@ -11,7 +11,10 @@ broadcaster_allowlist: []
 broadcaster_blocklist: []
 channel_key: "facts"
 state_file: "state/facts.json"
-writer_model: "claude-opus-5-5"
+# TEST since 2026-12-30 (to save credit): Sonnet writes this channel's facts and captions; every other channel stays
+# on Opus. To go back, change this one line to "claude-opus-5-5". The logs print a claude-usage line per call, so the
+# token counts of both can be compared.
+writer_model: "claude-sonnet-5-5"
 facts_per_batch: 10                # researched at once, then posted one per slot
 
 # Mochi 2026-12-05 (viewer comment "nothing in here is not AI"): sound and look more human.
