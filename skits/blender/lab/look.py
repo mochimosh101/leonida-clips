@@ -135,3 +135,10 @@ def dress():
         if getattr(q,'man',None) is _man and getattr(q,'__name__','')!='look': q.man=man
     for q in(sys.modules.get('number_story'),): 
         if q: q.mum.__globals__['man']=man
+# leaves, sleeves and hands are cached meshes: forget them when a scene is cleared, or the next scene in the same process crashes
+import story as _sty
+_reset=_sty.reset
+def _fresh(seed):
+    _reset(seed); _LP[0]=None
+    import people; people._soft.clear(); people._cap.clear()
+_sty.reset=_fresh
