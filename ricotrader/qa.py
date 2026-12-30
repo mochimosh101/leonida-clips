@@ -116,14 +116,18 @@ def check(ep, mp4):
         b = os.path.basename(sc.get("clip", "")).lower()
         if "phone" in b or b == "idle-couch.mp4":   # idle-couch also ends holding a phone overhead
             errs.append(f"scene {i}: uses a phone clip ({os.path.basename(sc['clip'])}); phone screens render backwards")
-    # 5) AI reviewer
-    try:
-        score, issues, summary = ai_review(ep, mp4)
-        notes.append(f"AI review: {score}/10. {summary}")
-        if score < 9 or issues:   # Mochi 2026-12-03: 9/10 or better
-            errs.append(f"AI review {score}/10: " + "; ".join(issues or [summary]))
-    except Exception as e:  # noqa: BLE001
-        errs.append(f"AI review could not run ({str(e)[:150]}), so not posting")
+    # 5) AI reviewer. Mochi 2026-12-30: "cut some reviewing and have it just code base so it's free". The code checks
+    # above stay; the paid review only runs when the workflow sets VIDEO_REVIEW=ai (same switch as on main).
+    if os.environ.get("VIDEO_REVIEW", "code").strip().lower() == "ai":
+        try:
+            score, issues, summary = ai_review(ep, mp4)
+            notes.append(f"AI review: {score}/10. {summary}")
+            if score < 9 or issues:   # Mochi 2026-12-03: 9/10 or better
+                errs.append(f"AI review {score}/10: " + "; ".join(issues or [summary]))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"AI review could not run ({str(e)[:150]}), so not posting")
+    else:
+        notes.append("AI review: off (code checks only)")
     # 6) contact sheet
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vf", "fps=1,scale=216:-1,tile=10x5", "-frames:v", "1",
                     mp4 + ".qa.png"], check=False)

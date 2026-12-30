@@ -630,6 +630,9 @@ def render_stream(ep, out_path, work=None):
     if fill_times and ep.get("fill_sound", True):
         wav = (R.mix_sfx(wav, R.fill_sound(work, speak=False), fill_times, work, duck=0.85) if say_clips
                else R.mix_sfx(wav, R.fill_sound(work), fill_times, work))
+    if ep.get("music", True):       # 2026-12-30: our own quiet music, so the pauses between her lines aren't silent
+        wav = R.add_music(wav, [(a_, b_ - a_, not scenes[i].get("quiet")) for i, (a_, b_) in enumerate(timeline)],
+                          total, work, float(ep.get("music_below_voice_db", 14)))
     screen = None
     if ep.get("screen"):
         from ricotrader.desktop import ScreenCam
