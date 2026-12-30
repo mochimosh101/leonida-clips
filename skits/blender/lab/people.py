@@ -154,7 +154,7 @@ def act(C,n,loc=None,mood=None,gaze=None,hold_=None,**T):
             continue
         z=track(bl,f); cl=max(ld,1-min(1,z)) if z<1 else ld
         for i,(e,sc) in enumerate(C.eyes): bx,by_,bz=C.eyebase[i]; key(e,'location',(bx+.05*g[0],by_,bz+.05*g[1]),f); key(e,'scale',(sc[0]*sz,sc[1],sc[2]*sz*(1 if z>=.99 else max(.25,z))),f)
-        for l in C.lids: key(l,'scale',(1,1,max(.001,cl)) if cl>.03 else (.001,.001,.001),f)
+        for l in C.lids: key(l,'scale',(1,1,max(.001,cl)) if cl>(.5 if getattr(C,'softlid',0) else .03) else (.001,.001,.001),f)
         for s,b,by_ in C.brows: key(b,'location',(b.location.x,b.location.y,by_+up-(.06*cl if cl>.6 else 0)),f); key(b,'rotation_euler',(0,D(s*ti*-1),0),f)
 for m_ in(kit,_story,_p2,_ns): m_.act=act
 # ---- Barry and Pip
