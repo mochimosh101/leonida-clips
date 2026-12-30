@@ -804,6 +804,9 @@ def main() -> int:
                        "Animated by Spawn Point. Not affiliated with Roblox Corporation.\n#Roblox #RobloxSkit #Shorts"
                        + description_block(cfg))
         tags = list(dict.fromkeys(ep["tags"] + ["roblox skit", "roblox animation", "barry's shop"] + yt["base_tags"]))
+        from scripts import rotation
+        if not rotation.wait_for_gap("skit", max_wait_h=2.5):   # another Short went out while this one rendered
+            return 0
         try:
             vid = youtube.upload(out, title, description, tags, yt, synthetic_label=False)
         except Exception as e:  # noqa: BLE001

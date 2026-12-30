@@ -618,6 +618,9 @@ def main() -> int:
                 "#Roblox #RobloxStory #Shorts" + description_block(cfg))
         tags = list(dict.fromkeys(ep["tags"] + ["roblox story", "in this town", "roblox animation"] + yt["base_tags"]))
         title = ep["title"] if "#shorts" in ep["title"].lower() else f"{ep['title']} #roblox #shorts"
+        from scripts import rotation
+        if not rotation.wait_for_gap("story"):   # another story or Short went out while this one rendered
+            return 0
         vid = youtube.upload(out, title[:100], desc, tags, yt, synthetic_label=False)
         state["queue"].pop(0)
         state["posted"].append({"title": ep["title"], "story": ep["story"], "part": ep["part"], "youtube_id": vid,

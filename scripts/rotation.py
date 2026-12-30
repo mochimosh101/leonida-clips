@@ -100,6 +100,29 @@ def decide(fmt, now=None):
     return False, f"it's {due}'s turn (last Short was a {last_fmt}, {gap:.1f} h ago)"
 
 
+def wait_for_gap(fmt, max_wait_h=4.5, poll_s=600):
+    """Called right before an upload, because a render can take an hour after its turn was granted and another
+    format may have posted meanwhile. Waits (re-reading main) until the Short and story gaps are clear.
+    Returns False if they aren't clear within max_wait_h: the caller keeps the episode for a later slot."""
+    import time
+    fmt = "story" if fmt == "grok" else fmt
+    deadline = time.time() + max_wait_h * 3600
+    while True:
+        now = dt.datetime.now(dt.timezone.utc)
+        ps = posts()
+        last = (now - ps[-1][1]).total_seconds() / 3600 if ps else 99
+        st = [t for f, t in ps if f == "story"]
+        last_story = (now - st[-1]).total_seconds() / 3600 if st else 99
+        need = max(GAP - last, (STORY_GAP - last_story) if fmt == "story" else 0)
+        if need <= 0:
+            return True
+        if time.time() + need * 3600 > deadline:
+            print(f"rotation: another Short posted {last:.1f} h ago; not posting within {max_wait_h} h, keeping it")
+            return False
+        print(f"rotation: another Short posted {last:.1f} h ago; waiting {need * 60:.0f} min before uploading")
+        time.sleep(min(poll_s, need * 3600 + 5))
+
+
 if __name__ == "__main__":
     ok, why = decide(sys.argv[1])
     print(f"rotation: {why}")
