@@ -52,13 +52,17 @@ def shot_frames(beats, states) -> list[tuple[int, int]]:
 
 
 def face_boxes(a: dict) -> dict:
-    """Each face on screen as a pixel box, from the renderer's anchors (head top and feet)."""
+    """Each face on screen as a pixel box, from the renderer's anchors (head top and feet).
+
+    Only the eyes and mouth: the anchor's top is the top of the hat or hair, and a caption sitting on a cap or a
+    fringe read as "text over Kevin's face (85%)" in 3 of 4 checked flags (12-30 gate test)."""
     out = {}
     for cid, v in a.items():
         if cid.startswith("_") or "top" not in v:
             continue
-        h = max(40.0, abs(v["feet"] - v["top"]) * 0.3)      # a blocky head is about 30% of the standing height
-        out[cid] = (v["x"] - h * 0.55, v["top"] + h * 0.12, v["x"] + h * 0.55, v["top"] + h)
+        h = max(40.0, abs(v["feet"] - v["top"]) * 0.3)      # a blocky head (with its hat) is about 30% of the height
+        x = v["x"]                                           # (fx is the feet)
+        out[cid] = (x - h * 0.36, v["top"] + h * 0.42, x + h * 0.36, v["top"] + h * 0.98)
     return out
 
 
@@ -66,7 +70,12 @@ def text_on_faces(base, over, a: dict, limit=6) -> list[tuple[str, int]]:
     """Faces that the drawn captions, tags or pop-ups cover: percent of the face box whose pixels changed sharply."""
     import numpy as np
     b, o = np.asarray(base.convert("RGB"), dtype=np.int16), np.asarray(over.convert("RGB"), dtype=np.int16)
-    diff = np.abs(b - o).max(axis=2) > 90
+    # only pixels that turned into caption ink: white or yellow letters. The overlay also grades, darkens and glows
+    # the whole frame (night, twist, spotlight), and a plain pixel diff called that "text over Kevin's face (85%)"
+    # on shots with no text near any face (12-30 gate test, 6 of 6 checked text flags)
+    white = (o >= 225).all(axis=2)
+    yellow = (o[..., 0] >= 225) & (o[..., 1] >= 170) & (o[..., 2] <= 110)
+    diff = (np.abs(b - o).max(axis=2) > 90) & (white | yellow)
     out = []
     for cid, (x0, y0, x1, y1) in face_boxes(a).items():
         x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(1080, int(x1)), min(1920, int(y1))
@@ -118,6 +127,7 @@ def run(index=0, work="work", rejected=None, text=False):
     f = draw.font(22)
     report = []
     for n, ((bi, fr), a) in enumerate(zip(shots, an)):
+        opener = "cam_pos" in states[fr]   # the fly-in: a high, moving wide shot where tiny townsfolk sit anywhere
         img = Image.frombytes("RGB", (W, H), frames[n * W * H * 3:(n + 1) * W * H * 3])
         cover = []
         if text:                     # captions, PART label, tags and fx as they will be drawn over this frame
@@ -135,7 +145,7 @@ def run(index=0, work="work", rejected=None, text=False):
         for cid, v in (a or {}).items():
             if cid.startswith("_"):
                 continue
-            if not SAFE[0] < v.get("fx", v["x"]) < SAFE[1]:
+            if not opener and not SAFE[0] < v.get("fx", v["x"]) < SAFE[1]:
                 flags.append(f"{cid} face at x {v.get('fx', v['x'])}")
         for c in s.get("chars", []):
             if c.get("lie") and c["id"] in (a or {}) and not 200 < a[c["id"]]["x"] < 880:
@@ -144,7 +154,7 @@ def run(index=0, work="work", rejected=None, text=False):
             flags.append("solo, dead centre")
         flags += name_flags(b, on)
         flags += [f"text over {c}'s face ({p}%)" for c, p in cover]
-        flags += [c for c in (a or {}).get("_clash", [])]
+        flags += [c for c in (a or {}).get("_clash", []) if not c.endswith("-in-set")]   # a hand resting on a counter or wall
         tm = fr / story.FPS
         words = " ".join(w for (w0, w1, w) in b["words"] if b["t"][0] + w0 <= tm + 0.6 and b["t"][0] + w1 >= tm - 0.6)
         d.text((x0 + 6, y0 + th + 4), f"{n} b{bi} {b.get('setup', '')[:14]}", font=f, fill=(180, 180, 190))
