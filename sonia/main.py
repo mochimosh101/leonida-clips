@@ -890,7 +890,17 @@ CURRENT_LOOK = "a white sports crop top and an open pink hoodie"
 
 
 def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
-    """Final glitch check: Claude looks at frames from the whole Short before it is posted."""
+    """Final glitch check before posting. Free code gate by default (Mochi 2026-12-30); with VIDEO_REVIEW=ai Claude
+    looks at frames from the whole Short as before."""
+    from autoclip.code_qa import paid_review_on, checks
+    if not paid_review_on():
+        try:
+            fails, notes = checks(path)
+        except Exception as e:  # noqa: BLE001
+            fails, notes = [f"the code check could not run ({type(e).__name__})"], []
+        for n in notes:
+            print(f"code check note: {n}")
+        return Review(ok=not fails, problems=fails)
     import anthropic
     d = probe(path)
     frames = []

@@ -78,7 +78,13 @@ FATAL_RULES = (
 def review(path: str, kind: str = "Short", context: str = "", model: str = "claude-opus-5-5",
            extra_rules: str = "", min_score: int = MIN_SCORE, script: list | None = None,
            frames: int = 9, fatal: bool = False) -> tuple[bool, str]:
-    """Return (ok_to_publish, report). Fails closed: any error means don't publish."""
+    """Return (ok_to_publish, report). Fails closed: any error means don't publish.
+
+    Mochi 2026-12-30: the free code gate (autoclip/code_qa.py) is the default. The paid review below only runs when a
+    workflow sets VIDEO_REVIEW=ai."""
+    from autoclip.code_qa import paid_review_on, review as code_review
+    if not paid_review_on():
+        return code_review(path, script=script, min_score=min_score)
     try:
         dur = _duration(path)
         if dur <= 0:
@@ -139,6 +145,9 @@ def review_rounds(one, n: int = 3, gate: int = FIRST_REVIEW_GATE) -> list[tuple[
     median of 8), or when it gave no score at all (API error). Callers take the median and apply their pass rule
     exactly as before; with one score the median is that score."""
     import re
+    from autoclip.code_qa import paid_review_on
+    if not paid_review_on():
+        n = 1          # the code gate gives the same answer every time
     runs = []
     for k in range(max(1, n)):
         r = one()

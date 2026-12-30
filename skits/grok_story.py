@@ -13,6 +13,7 @@ its own voice, captions and music, runs the same reviewer and pass mark as the o
 One call moves the current story as far as it can go: write -> clips -> cut -> ready -> posted. The state is in
 state/grok-stories.json; the finished cut waits as CLIPS_DIR/ready-<id>.mp4. Grok never writes text or speaks.
 """
+from autoclip.code_qa import paid_review_on
 from autoclip.usage import log_usage
 import argparse
 import asyncio
@@ -442,7 +443,11 @@ def _still(path: str, t: float, width: int = 432) -> dict:
 
 
 def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
-    """Claude looks at one clip before it goes in the cut, so a redo only costs that clip."""
+    """Claude looks at one clip before it goes in the cut, so a redo only costs that clip.
+    Mochi 2026-12-30: free by default, see check_clip_code; this paid check only runs with VIDEO_REVIEW=ai."""
+    from autoclip.code_qa import paid_review_on
+    if not paid_review_on():
+        return check_clip_code(path, shot)
     import anthropic
     d = duration(path)
     content = []
@@ -472,6 +477,36 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
     if ck.ok and len(ck.cuts) != len(shot["lines"]):
         raise RuntimeError(f"the clip check planned {len(ck.cuts)} cuts for {len(shot['lines'])} lines")
     return ck
+
+
+def check_clip_code(path: str, shot: dict) -> ClipCheck:
+    """The free clip check: is the file a usable clip (length, not black, not a still picture), then a plain edit plan,
+    one even stretch of the clip per line at full frame. It can't see whether the clip shows what was asked for, and
+    it plans no close-ups: the session that watches the story before it posts does that by eye, and can put its own
+    cuts in the state file (shots[n].check.cuts)."""
+    n = len(shot["lines"])
+    try:
+        d = duration(path)
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an", "-vf",
+                              "blackdetect=d=0.5:pic_th=0.98:pix_th=0.08,freezedetect=n=-60dB:d=2", "-f", "null", "-"],
+                             capture_output=True, text=True, timeout=300).stderr
+    except Exception as e:  # noqa: BLE001
+        return ClipCheck(ok=False, problem=f"the clip can't be read ({type(e).__name__})", redo="clip", better_clip=shot["clip"], cuts=[])
+    black = sum(float(x) for x in re.findall(r"black_duration:\s*([\d.]+)", log))
+    still = sum(float(x) for x in re.findall(r"freeze_duration:\s*([\d.]+)", log))
+    problem = ""
+    if d < max(2.0, 0.8 * n):
+        problem = f"the clip is only {d:.1f} s long for {n} lines"
+    elif black > 0.5 * d:
+        problem = f"the clip is black for {black:.1f} of {d:.1f} s"
+    elif still > 0.8 * d:
+        problem = f"nothing moves in the clip ({still:.1f} of {d:.1f} s is a still picture)"
+    if problem:
+        return ClipCheck(ok=False, problem=problem, redo="clip", better_clip=shot["clip"], cuts=[])
+    a, b = 0.05, max(0.3, d - 0.15)
+    step = (b - a) / n
+    return ClipCheck(ok=True, cuts=[Cut(use_from=round(a + k * step, 2), use_to=round(a + (k + 1) * step, 2), caption="low")
+                                   for k in range(n)])
 
 
 def ask_redo(cur: dict, n: int, redo: str, picture: str, clip: str, why: str) -> bool:
@@ -792,6 +827,10 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
             cur["status"], cur["watched"] = "ready", False
             return
         os.replace(out, os.path.join(clips, f"held-{cur['id']}.mp4"))
+        if not paid_review_on():      # a code-check fail is technical (sound, black frames, length): a new cut plan won't fix it
+            cur["status"], cur["why"] = "stuck", report[:300]
+            print(f"::warning title=Grok story held by the code check::{report[:400]}")
+            return
         fixes = fixes_for(cfg, cur, clips, report)
         for f in fixes:
             print(f"fix shot {f.shot}: {f.how} {[c.model_dump() for c in f.cuts]} {f.better_clip}")
@@ -831,6 +870,8 @@ def post(cfg: dict, state: dict, clips: str) -> None:
 
 def reviewer_awake(cfg: dict) -> None:
     """Raises when the Claude API can't answer, for example without credit."""
+    if not paid_review_on():
+        return                     # the code gate needs no credit
     import anthropic
     anthropic.Anthropic().messages.create(model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=16,
                                           messages=[{"role": "user", "content": "Say ok."}])
