@@ -697,7 +697,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
     graph = f"{work}/graph.txt"
     open(graph, "w").write(";\n".join(fc))
     subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex_script", graph, "-map", f"[{last}]", "-map", "[a]",
-                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-c:v", "libx264", "-crf", "19", "-maxrate", "6500k", "-bufsize", "13000k", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", out], check=True)
     return script
 
