@@ -106,7 +106,8 @@ def main() -> int:
         if cstatus == "no_credit":
             _write("GITHUB_OUTPUT", "key_status=no_credit\n")
             title = "No Claude API credit: skipped this run"
-            note = ("The key works, but the account has no credit, so the video checker can't review anything. "
+            note = ("The key works, but the account has no credit, so the script writer can't write a new episode. "
+                    "The video check itself is free code now and needs no credit. "
                     "Nothing was rendered, to save GitHub minutes. The next slot checks again and starts by itself "
                     "once credit is added in the Anthropic Console (Billing).")
             print(f"::warning title={title}::{cdetail}. {note}")
