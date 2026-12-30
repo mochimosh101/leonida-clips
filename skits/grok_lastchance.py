@@ -25,7 +25,7 @@ HIT = 1.2            # second of clip 1 where the clock lands
 # clip, words, from, to, zoom, x, y, captions, extra hold
 LINES = [(1, "Stop! My New Year giveaway closes January first!", .45, 5.4, 1.0, .5, .45, True, .35),
          (2, "Comment on three different Shorts, and you could win a fifteen dollar Roblox gift card.", .1, 6.6, 1.0, .5, .45, False, .1),
-         (2, "Rules are in the description.", 6.6, 9.9, 1.0, .5, .45, True, 1.3)]
+         (2, "Rules are in the description.", 6.6, 9.9, 1.0, .5, .45, True, 1.9)]
 
 
 def plate(text: str, size: int, fill) -> Image.Image:
@@ -70,12 +70,14 @@ def build(clips: str, out: str) -> list[dict]:
             starts.append(t0)
             snd.fanfare(t0)
             at = lambda word: next(w[0] for w in ws if w[2].lower().startswith(word))  # noqa: E731
-            pops = {"how": t0 + at("comment") + .1, "prize": t0 + at("win"), "when": t0 + dur}
+            pops = {"how": t0 + at("comment") + .1, "prize": t0 + at("win"), "when": t0 + at("gift")}
             for s in pops.values():
                 snd.pop(s, .4)
-            for s in (.9, 2.6, 4.1, 5.7, 7.4):                                             # far-off fireworks
+            for s in (.9, 2.6, 4.1, 5.5, 6.7, 7.6):                                             # far-off fireworks
                 m = np.arange(int(v.SR * .9)) / v.SR
                 snd.add(t0 + s, np.convolve(snd.rng.standard_normal(m.size), np.ones(60) / 60, mode="same") * np.exp(-m * 5) * .9)
+        if k == 2:
+            snd.fanfare(t0 + end + .25)
         for i in range(round(dur * FPS)):
             t, now = i / FPS, count / FPS
             im = v.shot(fr[n], a + (b - a) * min(1, t / dur), z * (1 + .02 * t / dur), x, y)
