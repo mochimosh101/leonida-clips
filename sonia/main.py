@@ -700,6 +700,34 @@ class NotReady(Exception):
         self.missing, self.retake = missing, retake
 
 
+def add_score(joined: str, plan: list[dict], dur: float, work: str, cfg: dict) -> str:
+    """Mix Sonia's own music (sonia/score.py) under the joined Short: quiet under her voice, a little louder while the
+    text beats are on screen, a small chime where each text appears. 2026-12-30: a viewer asked why she "stopped
+    talking halfway"; the silent middle was 14 of 20 seconds. Config sonia_music: false switches it off. If anything
+    here fails the Short goes on without music, as before."""
+    if not cfg.get("sonia_music", True):
+        return joined
+    try:
+        from sonia import score
+        wav = score.make(os.path.join(work, "score.wav"), dur, [(p["start"], p["dur"], p["mood"] == "say") for p in plan])
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", joined, "-map", "0:a:0", "-af", "volumedetect",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        peaks = re.findall(r"max_volume:\s*(-?[\d.]+)", r.stderr)
+        voice_peak = float(peaks[-1]) if peaks else -3.0
+        gain = voice_peak - float(cfg.get("sonia_music_below_voice_db", 14))     # the music's loudest moments, in the middle
+        out = joined.replace(".mkv", "-music.mkv")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", joined, "-i", wav, "-filter_complex",
+                        f"[1:a]aresample=48000,volume={gain:.1f}dB,pan=stereo|c0=c0|c1=c0[m];"
+                        "[0:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", out],
+                       check=True)
+        print(f"music: mixed in at {gain:.1f} dB (her voice peaks at {voice_peak:.1f} dB)")
+        return out
+    except Exception as e:  # noqa: BLE001 - music is a bonus; never lose a Short over it
+        print(f"music could not be added ({type(e).__name__}: {str(e)[:200]}); going on without it")
+        return joined
+
+
 def _loudnorm_linear(src: str) -> str:
     """Two-pass loudnorm in linear mode: measure the whole Short, then apply one steady gain."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-map", "0:a:0", "-af",
@@ -803,10 +831,12 @@ def make_say(cfg: dict, e: dict, ep: Episode, ep_no: int, work: str, out: str, u
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", joined.replace(".mp4", ".mkv")], check=True)
     joined = joined.replace(".mp4", ".mkv")
+    joined = add_score(joined, plan, dur, work, cfg)
     ass = build_ass(os.path.join(work, "words.ass"), plan, ep_no, ep, dur)
     ass_f = ass.replace("\\", "/").replace(":", "\\:")
-    # No synthetic music bed (Dec 3): in the quiet parts loudnorm pumped it into a flat drone as loud as her voice.
-    # One steady gain for the whole Short (two-pass loudnorm, linear), so quiet parts stay quiet.
+    # Dec 3: the old music bed was dropped because loudnorm pumped it into a flat drone as loud as her voice.
+    # One steady gain for the whole Short (two-pass loudnorm, linear), so quiet parts stay quiet. Dec 30: with that
+    # steady gain a bed is safe again; add_score() above mixes our own music in, set against her voice.
     afilt = "highpass=f=70," + _loudnorm_linear(joined)
     ins, vchain = ["-i", joined], f"[0:v]ass='{ass_f}'[vout]"
     if SPLIT:

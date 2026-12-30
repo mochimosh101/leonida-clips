@@ -6,10 +6,11 @@ still in the code (autoclip/visual_qa.py and the channel modules); set VIDEO_REV
 
 What it checks, on the finished file:
   - picture size: upright 9:16, at least 720 wide
-  - length: not shorter than 4 s, not longer than YouTube's 3 minutes for a Short
+  - length: not shorter than 6 s, not longer than YouTube's 3 minutes for a Short
   - black frames (a fade at the very start or end is fine)
   - a frozen picture for 12 seconds or more (6 seconds is noted, not failed)
-  - sound: there is an audio track, it is not silent, not far too quiet, not clipped, and has no dead gap of 6 s
+  - sound: there is an audio track, it is not silent, not far too quiet, not clipped, has no dead gap of 6 s, and is
+    not nearly silent (under -38 dB) for 8 s in a row (over 60% of the video in total is noted)
   - captions in time, when the caller passes the script: every line lies inside the video, lines are in order,
     and there is sound while each line is said
 
@@ -33,10 +34,14 @@ import subprocess
 import sys
 
 MAX_SHORT_S = 180.0
-MIN_S = 4.0
+MIN_S = 6.0               # 2026-12-30: two Shorts of 4 and 5 seconds went out on another channel; that is too thin to post
 FREEZE_NOTE_S = 6.0
 FREEZE_FAIL_S = 12.0
-SILENCE_FAIL_S = 6.0
+SILENCE_FAIL_S = 6.0      # dead silence (under -45 dB) this long in a row
+QUIET_DB = -38.0          # "nearly silent": a voice at normal level sits near -17 dB
+QUIET_FAIL_S = 8.0        # nearly silent this long in a row
+QUIET_NOTE_SHARE = 0.60   # nearly silent for this share of the whole video is noted, not failed: speech alone has many pauses
+WIN_S = 0.25
 
 
 def paid_review_on() -> bool:
@@ -55,7 +60,9 @@ def _scan(path: str, has_audio: bool) -> str:
     cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", path,
            "-vf", f"blackdetect=d=0.5:pic_th=0.98:pix_th=0.08,freezedetect=n=-60dB:d={FREEZE_NOTE_S}"]
     if has_audio:
-        cmd += ["-af", "silencedetect=n=-45dB:d=1.5,volumedetect"]
+        # loudness of every quarter second (RMS, not peaks: room tone has peaks that hide a missing voice)
+        cmd += ["-af", "volumedetect,aresample=16000,asetnsamples=n=4000:p=0,astats=metadata=1:reset=1,"
+                       "ametadata=mode=print:key=lavfi.astats.Overall.RMS_level"]
     cmd += ["-f", "null", "-"]
     return subprocess.run(cmd, capture_output=True, text=True, timeout=900).stderr
 
@@ -64,6 +71,23 @@ def _spans(log: str, start: str, end: str) -> list[tuple[float, float]]:
     a = [float(x) for x in re.findall(start + r"[:=]\s*(-?[\d.]+)", log)]
     b = [float(x) for x in re.findall(end + r"[:=]\s*(-?[\d.]+)", log)]
     return list(zip(a, b + [float("inf")] * (len(a) - len(b))))
+
+
+def _levels(log: str) -> list[float]:
+    """RMS level in dB of each quarter second of sound, in order."""
+    return [-99.0 if v in ("-inf", "nan") else float(v) for v in re.findall(r"RMS_level=(-?inf|nan|-?[\d.]+)", log)]
+
+
+def _runs(levels: list[float], below: float, dur: float) -> list[tuple[float, float]]:
+    """Stretches where the sound stays under `below` dB, as (start, end) seconds."""
+    out, start = [], None
+    for i, v in enumerate(levels + [0.0]):
+        if v < below and start is None:
+            start = i
+        elif v >= below and start is not None:
+            out.append((start * WIN_S, min(i * WIN_S, dur)))
+            start = None
+    return out
 
 
 def checks(path: str, script: list[dict] | None = None, max_len: float = MAX_SHORT_S) -> tuple[list[str], list[str]]:
@@ -123,8 +147,20 @@ def checks(path: str, script: list[dict] | None = None, max_len: float = MAX_SHO
             notes.append(f"the sound is quiet (average {mean_db:.0f} dB)")
         if n and top and int(n) and int(top) / int(n) > 0.01:
             fails.append(f"the sound is clipped ({100 * int(top) / int(n):.0f}% of it at full scale)")
-        silent = [(s, min(e, dur)) for s, e in _spans(log, "silence_start", "silence_end")]
+        levels = _levels(log)
+        silent = [(s, e) for s, e in _runs(levels, -45.0, dur) if e - s >= 1.5]
         gaps = [(s, e) for s, e in silent if e - s >= SILENCE_FAIL_S and s > 0.5]
+        # 2026-12-30: a host who speaks only the first and last 3 seconds, with 14 s of room tone between ("why did you
+        # stop talking halfway through the video"). Not dead silence, so it gets its own rule.
+        quiet = _runs(levels, QUIET_DB, dur)
+        long_q = [(s, e) for s, e in quiet if e - s >= QUIET_FAIL_S]
+        share = sum(e - s for s, e in quiet) / dur if dur else 0.0
+        if mean_db > -50 and not gaps:
+            if long_q:
+                fails.append("nearly silent at " + ", ".join(f"{s:.1f}s for {e - s:.1f} s" for s, e in long_q[:3])
+                             + " (no voice and no music)")
+            elif dur >= 10 and share > QUIET_NOTE_SHARE:
+                notes.append(f"nearly silent for {100 * share:.0f}% of the video")
         if gaps and mean_db > -50:
             fails.append("dead silence at " + ", ".join(f"{s:.1f}s for {e - s:.1f} s" for s, e in gaps[:3]))
 
