@@ -272,6 +272,27 @@ def music(out: str, dur: float, seed: int = 0):
 
 # ---------- render ----------
 
+def _cast_plan(ep, timeline):
+    """Who is on stage when: enter on walk_in, leave after walk_out / fall. Returns (order, present_at, on_stage, leave)."""
+    # who is on stage when: enter on walk_in, leave after walk_out / fall
+    on_stage = {c: (0.0 if c in ep["start_cast"] else None) for c in CAST_IDS}
+    leave = {c: None for c in CAST_IDS}
+    for ln in timeline:
+        if ln["action"] == "walk_in" and on_stage[ln["who"]] is None:
+            on_stage[ln["who"]] = ln["start"] - 0.5
+        if on_stage[ln["who"]] is None:
+            on_stage[ln["who"]] = ln["start"] - 0.5
+            ln["action"] = ln["action"] or "walk_in"
+        if ln["action"] in ("walk_out", "fall"):
+            leave[ln["who"]] = ln["start"] + ln["dur"] + (0.0 if ln["action"] == "walk_out" else 0.0)
+    order = [c for c in CAST_IDS if on_stage[c] is not None]
+    order.sort(key=lambda c: (on_stage[c], CAST_IDS.index(c)))
+    def present_at(tt):
+        return [c for c in order if on_stage[c] <= tt and (leave[c] is None or tt <= leave[c] + 1.2)]
+
+    return order, present_at, on_stage, leave
+
+
 def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
     voices = cfg["skit_voices"]
     lead = 0.6
@@ -289,27 +310,12 @@ def render(ep: dict, part: int, cfg: dict, work: str, out: str) -> str:
         t = start + d + (0.55 if l["action"] in ("fall", "jump", "walk_out") else 0.12)
     total = t + 0.8
 
-    # who is on stage when: enter on walk_in, leave after walk_out / fall
-    on_stage = {c: (0.0 if c in ep["start_cast"] else None) for c in CAST_IDS}
-    leave = {c: None for c in CAST_IDS}
-    for ln in timeline:
-        if ln["action"] == "walk_in" and on_stage[ln["who"]] is None:
-            on_stage[ln["who"]] = ln["start"] - 0.5
-        if on_stage[ln["who"]] is None:
-            on_stage[ln["who"]] = ln["start"] - 0.5
-            ln["action"] = ln["action"] or "walk_in"
-        if ln["action"] in ("walk_out", "fall"):
-            leave[ln["who"]] = ln["start"] + ln["dur"] + (0.0 if ln["action"] == "walk_out" else 0.0)
-    order = [c for c in CAST_IDS if on_stage[c] is not None]
-    order.sort(key=lambda c: (on_stage[c], CAST_IDS.index(c)))
+    order, present_at, on_stage, leave = _cast_plan(ep, timeline)
     floor = draw.FLOOR_Y
     LAYOUT = {1: [540], 2: [310, 770], 3: [220, 540, 860]}
     SCALE = {1: 1.05, 2: 1.0, 3: 0.8}
     pos = {}                         # smoothed x per character
     cur_scale = [None]
-
-    def present_at(tt):
-        return [c for c in order if on_stage[c] <= tt and (leave[c] is None or tt <= leave[c] + 1.2)]
 
     seeds = {c: i * 5 + 1 for i, c in enumerate(CAST_IDS)}
     made = False
@@ -432,13 +438,17 @@ def _frame_line(timeline, tt):
     return next((ln for ln in timeline if ln["start"] <= tt < ln["start"] + ln["dur"] + 0.15), None)
 
 
-def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
-    """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
-    bubbles, name tags and the title banner drawn on top with Pillow.
+SKIT_CUTS = ["two", "close", "two_r", "close", "two", "close", "low", "close"]
+SKIT_BIG = {"jump", "fall", "spin", "dance", "shake", "punch", "fight", "sword", "throw", "magic", "knockback", "run",
+            "walk_out", "push", "chop"}
 
-    Staging works like a cartoon camera: the cast stands well apart on a wide set and each line gets a
-    two-shot of the speaker and whoever they're talking to (a single shot when one is on stage), with an
-    eased pan between shots. Characters never crowd or clip into each other and stay big on a phone."""
+
+SKIT_GESTURES = {"show", "point", "wave", "facepalm", "think", "cheer", "throw", "check_time", "shake", "punch", "magic",
+                 "pickup", "eat", "bow", "open"}
+
+
+def _skit_states(ep, timeline, total, present_at, order, seeds):
+    """Per-frame renderer states for a 3D skit (camera, poses, props) and per-frame (line, cast, rotating) meta."""
     GAP = 5.5                        # studs between neighbours (the third actor ends up just off-frame)
     SAFE_FRAC = (draw.SAFE_X1 - draw.SAFE_X0) / draw.W
     OFFSET_PX = 540 - draw.SAFE_CX    # centre shots in the safe area, not the raw frame
@@ -449,7 +459,6 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
     slot = {c: (i - (len(order) - 1) / 2) * GAP for i, c in enumerate(order)}
     cam_x, cam_w = None, None
     cam_ang = (0.0, 0.0, 0.0)
-    was_close = False
     pair, last_pair = [], []
     n = int(total * FPS)
     states, meta = [], []
@@ -465,43 +474,53 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
             prev = [ln["who"] for ln in timeline if ln["start"] < nxt["start"] and ln["who"] != who and ln["who"] in xs]
             mate = prev[-1] if prev else None
             if mate is None or abs(xs[mate] - xs[who]) > GAP * 1.5:
-                # never a wide shot: frame the speaker with the neighbour on the listener's side (or nearest)
+                # frame the speaker with the neighbour on the listener's side (or nearest)
                 side = (xs[mate] - xs[who]) if mate else 0
                 near = [c for c in xs if c != who and abs(xs[c] - xs[who]) <= GAP * 1.5]
                 near.sort(key=lambda c: (0 if side == 0 or (xs[c] - xs[who]) * side > 0 else 1, abs(xs[c] - xs[who])))
                 mate = near[0] if near else None
             pair = [who] + ([mate] if mate else [])
         pair = [c for c in pair if c in xs] or list(xs)[:2]
-        # punch in on the speaker for punchlines and big reactions so the skit isn't one flat two-shot
-        close = (nxt is not None and nxt["who"] in xs and not nxt.get("action")
-                 and (nxt.get("last") or nxt["expr"] in ("shocked", "angry") or nxt.get("idx", 0) % 3 == 2))
+        # 12-29 tally: 64% of skit reviews failed "the same static two-shot throughout" (every line carries an action,
+        # so the old punch-in never fired). Now every line cuts to the next angle in a cartoon edit cycle, and a long
+        # line cuts once more half way: two-shot, the speaker's 3/4 close-up, the two-shot from the other side, a
+        # low angle; big moves always get a low wide shot so the whole move stays in frame.
+        k = (nxt or {}).get("idx", 0)
+        half = 1 if (nxt is not None and nxt["dur"] > 2.6 and tt + 0.35 - nxt["start"] > nxt["dur"] / 2) else 0
+        seg = sum(2 if ln["dur"] > 2.6 else 1 for ln in timeline[:k]) + half
+        kind = SKIT_CUTS[seg % len(SKIT_CUTS)]
+        big_move = (nxt or {}).get("action") in SKIT_BIG
+        if big_move:
+            kind = "low"
+        elif kind == "close" and nxt is not None and nxt["who"] not in xs:
+            kind = "two"
+        close = kind == "close"
         if close:
             pair = [nxt["who"]]
         lo, hi = min(xs[c] for c in pair), max(xs[c] for c in pair)
-        want_w = 6.4 if close else min(13.0, max(8.0, (hi - lo + 4.4) / 0.84))
+        want_w = 6.4 if close else min(13.0, max(8.0, (hi - lo + 4.4) / 0.84)) * (1.12 if kind == "low" else 1.0)
         want_fl = 0.97 if close else 0.80                  # close-ups frame from the knees up, face mid-screen
         want_x = (lo + hi) / 2
-        # cut (not pan) into and out of close-ups and whenever the shot's pair changes, like a cartoon edit: a slow
-        # pan between pairs left a half-cut Barry at the frame edge (cake preview, 14.5 s)
-        if fi == 0 or close != was_close or set(pair) != set(last_pair):
+        shot_key = (kind, tuple(pair), k, half)
+        # cut (not pan) on every new shot, like a cartoon edit: a slow pan between pairs left a half-cut Barry at
+        # the frame edge (cake preview, 14.5 s)
+        if fi == 0 or shot_key != last_pair:
             cam_x, cam_w, cam_fl = want_x, want_w, want_fl
-            # a new angle on every cut (Mochi 2026-12-14: "not much going on"): 3/4 close-ups turned toward the
-            # listener, two-shots that swing side to side, and a low angle when someone does something big
-            k = (nxt or {}).get("idx", fi)
             if close:
                 others = [c for c in xs if c != pair[0]]
                 toward = (1 if xs[others[0]] > xs[pair[0]] else -1) if others else (1 if k % 2 else -1)
                 cam_ang = (20 * toward, -0.3, 0.0)
-            elif (nxt or {}).get("action") in ("jump", "fall", "spin", "dance", "shake"):
+            elif kind == "low":
                 cam_ang = (6 if k % 2 else -6, -1.3, 0.0)
+            elif kind == "two_r":
+                cam_ang = (-12 if k % 2 else 12, 0.4, 0.0)
             else:
                 cam_ang = ((8 if k % 2 else -8) if len(pair) == 2 else 0.0, 0.0, 0.0)
         else:
             cam_x = cam_x + (want_x - cam_x) * 0.14
             cam_w = cam_w + (want_w - cam_w) * 0.14
             cam_fl = cam_fl + (want_fl - cam_fl) * 0.14
-        was_close = close
-        last_pair = list(pair)
+        last_pair = shot_key
         pxu = draw.W / cam_w
         chars, rots = [], {}
         cam_st = cam_x + OFFSET_PX / pxu
@@ -537,8 +556,15 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                     at = tt - (last["start"] + last["dur"] - (0.4 if action == "fall" else 0.0))
                     if at < 0:
                         action = ""
+                if action in SKIT_GESTURES and tt > last["start"] + last["dur"] + 0.4:
+                    action = ""           # a gesture ends with its line: a shown trophy stayed at Mia's face for the
+                                          # next two lines (12-30 skit check)
                 if action == "walk_in":   # cake previews: a walk-in left the newcomer half cut at the frame edge
                     action = "wave"       # under the buttons; cut to them already in place, waving hello
+            from skits.story import CARRY_FREE, SWORD_MOVES
+            keep = CARRY_FREE | {"show", "point", "throw", "check_time"} | (SWORD_MOVES if held == "sword" else set())
+            if held and action and at >= 0 and action not in keep:
+                held = ""   # 12-29 skit reviews: a clock or cake raised into the face by a facepalm or a wave
             p = anim.pose(tt, seeds[c], speaking, env_v, beat, action, at, expr)
             big = action in ("jump", "fall", "dance", "spin") and (action == "dance" or 0 <= at < 1.2)
             s = sm.setdefault(c, {kk: p[kk] for kk in SMOOTH})
@@ -573,6 +599,10 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                               blink=bool(anim.blink(tt, seeds[c])), look=look, turn=round(turn[c], 1), hold=held,
                               **{kk: round(js[kk], 2) for kk in anim.JOINT_KEYS if kk != "nod"},
                               nod=round(js["nod"] - env_v * 4, 2)))
+            if held and (action if at >= 0 else "") in CARRY_FREE:
+                chars[-1]["carry"] = 1    # held at the chest with both arms, as in the stories (talking gestures
+                if action == "look_phone":   # waved a cake into Kevin's face, 12-30 skit check)
+                    chars[-1]["look_phone"] = 1
             if cl:
                 if action in ("fall", "spin", "dance"):
                     chars[-1].update(dy_px=0.0, rot=0.0, squash=1.0)
@@ -585,6 +615,18 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
                            cam_yaw=round(cam_ang[0] + 2.0 * np.sin(tt * 0.5), 2), cam_lift=cam_ang[1],
                            sway_y=round(0.04 * np.sin(tt * 0.9 + 1), 3), chars=chars))
         meta.append((cur, here, rots))
+    return states, meta
+
+
+def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
+    """3D look: poses per frame -> three.js renderer in headless Chromium (skits/render3d.mjs) -> speech
+    bubbles, name tags and the title banner drawn on top with Pillow.
+
+    Staging works like a cartoon camera: the cast stands well apart on a wide set and each line gets a
+    two-shot of the speaker and whoever they're talking to (a single shot when one is on stage), with an
+    eased pan between shots. Characters never crowd or clip into each other and stay big on a phone."""
+    states, meta = _skit_states(ep, timeline, total, present_at, order, seeds)
+    n = len(states)
     jl = os.path.join(work, "states.jsonl")
     scene_mp4 = os.path.join(work, "scene.mp4")
     anchors_path = os.path.join(work, "anchors.json")
@@ -609,52 +651,58 @@ def _video_3d(ep, part, timeline, total, present_at, order, seeds, work):
         if len(raw) < size:
             break
         frame = Image.frombytes("RGB", (draw.W, draw.H), raw).convert("RGBA")
-        boxes = []
-        tt = fi / FPS
-        cur, here, rots = meta[fi]
-        an = anchors[fi] if fi < len(anchors) else {}
-        ordered = sorted([c for c in here if c in an], key=lambda c: an[c]["x"])
-        for i, c in enumerate(ordered):
-            a = an[c]
-            if not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
-                lift = 34 if len(ordered) >= 3 and i % 2 == 1 else 0     # stagger neighbours so tags never touch
-                draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=30 if len(ordered) >= 3 else 34)
-
-        for ln in timeline:
-            a = an.get(ln["who"])
-            if not a:
-                continue
-            if cur is not None or any(l2["start"] + l2["dur"] <= tt < l2["start"] + l2["dur"] + 1.6 for l2 in timeline):
-                continue                     # a speech bubble is up (or lingering): comic words would collide with it
-            if ln["action"] == "jump":
-                draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
-            if ln["action"] == "fall":
-                draw.pop_text(frame, "NOOO!", a["x"], a["top"] - 60, tt - (ln["start"] + ln["dur"] - 0.3))
-        alpha = 1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4)
-        draw.banner(frame, ep["hook"], part, alpha=alpha, boxes=boxes)
-        min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
-        if cur is None:   # short pause between lines: keep the last line's bubble up (fully spoken)
-            prev = [ln for ln in timeline if ln["start"] + ln["dur"] <= tt < ln["start"] + ln["dur"] + 1.6]
-            if prev and prev[-1]["who"] in an and prev[-1]["who"] in here:
-                cur = dict(prev[-1], words=[(0.0, 0.0, w[2]) for w in prev[-1]["words"]], start=tt)
-        if cur is not None and cur["who"] in an:
-            spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
-            tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
-            hx = an[cur["who"]]["x"]
-            tag_tops = [b[1] for k, b in boxes if k == "name"]
-            key = (cur["who"], cur["text"])          # one size per line, so it never jumps when the title fades
-            bsize[key] = draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
-                                     color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes,
-                                     min_top=min_top, force_size=bsize.get(key))
-        for kind, (x0, y0, x1, y1) in boxes:
-            if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
-                layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
+        frame = _skit_overlay(frame, fi, meta, anchors, timeline, ep, part, bsize, layout_issues)
         enc.stdin.write(frame.convert("RGB").tobytes())
     enc.stdin.close()
     dec.wait()
     if enc.wait() != 0:
         raise RuntimeError("video encode failed")
     return layout_issues
+
+
+def _skit_overlay(frame, fi, meta, anchors, timeline, ep, part, bsize, layout_issues):
+    """Name tags, comic words, the title banner and the speech bubble over one rendered skit frame."""
+    boxes = []
+    tt = fi / FPS
+    cur, here, rots = meta[fi]
+    an = anchors[fi] if fi < len(anchors) else {}
+    ordered = sorted([c for c in here if c in an], key=lambda c: an[c]["x"])
+    for i, c in enumerate(ordered):
+        a = an[c]
+        if not rots.get(c) and draw.SAFE_X0 - 60 < a["x"] < draw.SAFE_X1 + 60:
+            lift = 34 if len(ordered) >= 3 and i % 2 == 1 else 0     # stagger neighbours so tags never touch
+            draw.name_tag(frame, c, a["x"], a["top"] - 46 - lift, boxes, size=30 if len(ordered) >= 3 else 34)
+
+    for ln in timeline:
+        a = an.get(ln["who"])
+        if not a:
+            continue
+        if cur is not None or any(l2["start"] + l2["dur"] <= tt < l2["start"] + l2["dur"] + 1.6 for l2 in timeline):
+            continue                     # a speech bubble is up (or lingering): comic words would collide with it
+        if ln["action"] == "jump":
+            draw.pop_text(frame, "BOING!", a["x"], a["top"] - 140, tt - ln["start"])
+        if ln["action"] == "fall":
+            draw.pop_text(frame, "NOOO!", a["x"], a["top"] - 60, tt - (ln["start"] + ln["dur"] - 0.3))
+    alpha = 1.0 if tt < 2.5 else max(0.0, 1 - (tt - 2.5) / 0.4)
+    draw.banner(frame, ep["hook"], part, alpha=alpha, boxes=boxes)
+    min_top = int(boxes[-1][1][3]) + 18 if alpha > 0 and boxes and boxes[-1][0] == "banner" else draw.SAFE_Y0
+    if cur is None:   # short pause between lines: keep the last line's bubble up (fully spoken)
+        prev = [ln for ln in timeline if ln["start"] + ln["dur"] <= tt < ln["start"] + ln["dur"] + 1.6]
+        if prev and prev[-1]["who"] in an and prev[-1]["who"] in here:
+            cur = dict(prev[-1], words=[(0.0, 0.0, w[2]) for w in prev[-1]["words"]], start=tt)
+    if cur is not None and cur["who"] in an:
+        spoken = sum(1 for w in cur["words"] if w[0] <= tt - cur["start"])
+        tops = [an[c]["top"] for c in here if c in an and 0 < an[c]["x"] < draw.W] or [an[cur["who"]]["top"]]
+        hx = an[cur["who"]]["x"]
+        tag_tops = [b[1] for k, b in boxes if k == "name"]
+        key = (cur["who"], cur["text"])          # one size per line, so it never jumps when the title fades
+        bsize[key] = draw.bubble(frame, cur["text"], hx, min([min(tops) - 74] + [y - 18 for y in tag_tops]), spoken,
+                                 color=draw.NAME_COLORS.get(cur["who"], (46, 125, 220)), boxes=boxes,
+                                 min_top=min_top, force_size=bsize.get(key))
+    for kind, (x0, y0, x1, y1) in boxes:
+        if x0 < draw.SAFE_X0 - 2 or x1 > draw.SAFE_X1 + 2 or y0 < draw.SAFE_Y0 - 2 or y1 > draw.SAFE_Y1 + 2:
+            layout_issues.append(f"{kind} outside the safe area at {tt:.1f}s")
+    return frame
 
 
 def _shift(fc: str, by: int) -> str:

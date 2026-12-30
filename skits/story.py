@@ -898,8 +898,13 @@ def _fx_layer(fx, u, seed, W=1080, H=1920, anchors=None, hero="", cap_y=None):
     elif fx == "speedlines" or fx == "shake":
         if u < 0.8:
             al = int(200 * (1 - u / 0.8))
+            faces = [(v["x"], v["top"], max(40.0, abs(v["feet"] - v["top"]) * 0.3)) for c_, v in (anchors or {}).items()
+                     if not c_.startswith("_") and "top" in v]
             for i in range(40):
                 a = rng.uniform(0, 6.283); r0 = rng.uniform(380, 520)
+                if any(abs(cx + math.cos(a) * r - fx) < h + 40 and ft - 40 < cy + math.sin(a) * r < ft + h * 1.6
+                       for r in range(int(r0), 1500, 40) for fx, ft, h in faces):
+                    continue                # a streak across a face read as text over it (12-30 opener check)
                 d.line([(cx + math.cos(a) * r0, cy + math.sin(a) * r0), (cx + math.cos(a) * 1500, cy + math.sin(a) * 1500)],
                        fill=(255, 255, 255, al), width=int(rng.uniform(4, 12)))
     elif fx == "hearts":

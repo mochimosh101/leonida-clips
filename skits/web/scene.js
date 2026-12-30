@@ -578,7 +578,7 @@ function buildSet(name) {
     [[-3.6, [255, 196, 60], "PETS"], [3.6, [120, 200, 255], "ITEMS"]].forEach(([x, col, label]) => {
       const back = block(6.4, 5.2, 2.4, col, 0.12); back.position.set(x, 2.6, -11); g.add(back);
       const roof = block(7.2, 0.6, 3.2, [250, 250, 250], 0.08); roof.position.set(x, 5.5, -10.6); g.add(roof);
-      const sg = decal(4.4, 1.0, signTex(label, [255, 255, 255], [30, 30, 36], 600, 130), 0); sg.position.set(x, 4.3, -9.78); g.add(sg);
+      const sg = decal(4.4, 1.0, signTex(label, [255, 255, 255], [30, 30, 36], 600, 130), 0); sg.position.set(x, 6.5, -10.0); g.add(sg);   // on the roof, above the name tags (12-29 skit reviews: tags over "PETS")
       for (let k = 0; k < 3; k++) { const it = block(0.9, 0.9, 0.9, [[232, 70, 70], [120, 204, 80], [180, 100, 230]][(k + (x > 0 ? 1 : 0)) % 3], 0.15); it.position.set(x - 1.8 + k * 1.8, 1.0, -9.6); g.add(it); }
     });
     for (let i = 0; i < 18; i++) {                         // bunting
@@ -969,7 +969,7 @@ const PROP_SIZE = { clock: 0.55 };   // a hand-held alarm clock the size of a to
 const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt back (rad)
   phone: [0, 0.45, 0.15, -0.35], book: [0, 0.4, 0.2, -0.3], letter: [0, 0.35, 0.15, -0.3], map: [0, 0.35, 0.15, -0.3],
   photo: [0, 0.4, 0.15, -0.25], clock: [0, 0.55, 0.2, -0.1], sword: [0, 0.15, 0.15, 0.25], wand: [0, 0.1, 0.12, 0.2],
-  flashlight: [0, 0.1, 0.2, 1.2], key: [0, 0.3, 0.12, -0.1], coin: [0, 0.4, 0.15, -0.2], balloon: [0, 0, 0, 0],
+  flashlight: [0, 0.1, 0.2, 1.2], key: [0, 0.0, 0.15, -0.1], coin: [0, 0.4, 0.15, -0.2], balloon: [0, 0, 0, 0],
   cup: [0, 0.3, 0.1, 0], trophy: [0, 0.45, 0.15, 0], cake: [0, 0.35, 0.35, 0], cake_slice: [0, 0.35, 0.35, 0],
   pizza: [0, 0.4, 0.3, -0.6], burger: [0, 0.35, 0.2, 0], gift: [0, 0.45, 0.3, 0], egg: [0, 0.5, 0.15, 0],
   ball: [0, 0.5, 0.25, 0], camera: [0, 0.35, 0.3, 0], money: [0, 0.3, 0.2, -0.3],
