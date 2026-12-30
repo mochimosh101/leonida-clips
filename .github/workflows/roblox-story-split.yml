@@ -30,20 +30,26 @@ jobs:
   prep:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      go: ${{ steps.key.outputs.key_status != 'no_credit' }}
     steps:
       - uses: actions/checkout@v5
-      - name: Check the video checker key
+      - name: Check the video checker key and API credit
+        id: key
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python3 scripts/check_ai_key.py
+        run: python3 scripts/check_ai_key.py --credit   # no credit: skip the render, end green, retry next slot
       - uses: actions/setup-python@v6
+        if: steps.key.outputs.key_status != 'no_credit'
         with: { python-version: "3.12", cache: pip }
       - name: Install deps
+        if: steps.key.outputs.key_status != 'no_credit'
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           eval pip install -q $PIP_DEPS
       - name: Voice the story and write the frame list
+        if: steps.key.outputs.key_status != 'no_credit'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SKIT_STAGE: prep
@@ -52,10 +58,12 @@ jobs:
           python -m skits.story_auto --dry-run
           cp state/roblox-stories.json "$SKIT_WORKDIR/"
       - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.key_status != 'no_credit'
         with: { name: storywork, path: /home/runner/storywork, retention-days: 2 }
 
   render:
     needs: prep
+    if: needs.prep.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
