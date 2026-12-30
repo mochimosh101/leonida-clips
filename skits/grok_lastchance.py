@@ -5,6 +5,7 @@ python -m skits.grok_lastchance <clips dir> <out.mp4> --post     upload that sam
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -21,6 +22,7 @@ from skits import grok_story as g
 FPS, W, H = v.FPS, v.W, v.H
 v.ID = "2612291830"
 TITLE = "A giant clock nearly flattened Barry! LAST CHANCE for his giveaway ⏰ #roblox #shorts"
+WATCHED = "5bf8007be5f150d0ea6303bba3ad381ff89926ceeabe4871a8f828b864c71dd3"   # the cut whose frames were looked at: nothing else may be posted
 HIT = 1.2            # second of clip 1 where the clock lands
 # clip, words, from, to, zoom, x, y, captions, extra hold
 LINES = [(1, "Stop! My New Year giveaway closes January first!", .45, 5.4, 1.0, .5, .45, True, .35),
@@ -125,6 +127,8 @@ CONTEXT = ("A 14-second last-chance reminder for a New Year giveaway in the look
 def main() -> int:
     clips, out = sys.argv[1:3]
     if "--post" in sys.argv:
+        if hashlib.sha256(open(out, "rb").read()).hexdigest() != WATCHED:
+            raise SystemExit("not the file that was watched; nothing posted")
         import yaml
         from autoclip import youtube
         cfg = yaml.safe_load(open(os.path.join(g.ROOT, "config.roblox.yaml")))
