@@ -13,6 +13,7 @@ Barry would talk"):
 
   python -m autoclip.comments --config config.roblox.yaml [--dry-run]
 """
+from autoclip.usage import log_usage
 import argparse
 import datetime as dt
 import json
@@ -184,6 +185,7 @@ def main() -> int:
     out = anthropic.Anthropic().messages.parse(
         model=cfg.get("writer_model", "claude-opus-5-5"), max_tokens=8000, output_config={"effort": "low"},
         messages=[{"role": "user", "content": prompt}], output_format=Batch).parsed_output
+    log_usage(out, "autoclip.comments.main")
     sent = 0
     by_id = {c["id"]: c for c in fresh}
     for d in (out.decisions if out else []):

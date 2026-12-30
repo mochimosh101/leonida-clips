@@ -13,6 +13,7 @@ its own voice, captions and music, runs the same reviewer and pass mark as the o
 One call moves the current story as far as it can go: write -> clips -> cut -> ready -> posted. The state is in
 state/grok-stories.json; the finished cut waits as CLIPS_DIR/ready-<id>.mp4. Grok never writes text or speaks.
 """
+from autoclip.usage import log_usage
 import argparse
 import asyncio
 import base64
@@ -365,7 +366,9 @@ def write_story(cfg: dict, state: dict) -> dict | None:
         # streamed: the SDK refuses a plain request this long ("Streaming is required ...")
         with client.messages.stream(model=model, max_tokens=24000, output_config={"effort": "high"}, system=cached_system(SYSTEM),
                                     output_format=Story, messages=[{"role": "user", "content": content}]) as stream:
-            return stream.get_final_message().parsed_output
+            final = stream.get_final_message()
+            log_usage(final, "skits.grok_story.draft")
+            return final.parsed_output
     note = ""
     for _ in range(3):
         st = draft(ask + note)
@@ -462,6 +465,7 @@ def check_clip(cfg: dict, path: str, shot: dict) -> ClipCheck:
     r = anthropic.Anthropic().messages.parse(
         model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=4000, output_config={"effort": "medium"},
         messages=[{"role": "user", "content": content}], output_format=ClipCheck)
+    log_usage(r, "skits.grok_story.check_clip")
     if r.parsed_output is None:
         raise RuntimeError("the clip check returned nothing")
     ck = r.parsed_output
@@ -705,7 +709,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
 def review_cut(path: str, script: list[dict], cur: dict) -> tuple[float, str]:
     """Median of three reviews, with the same fatal rules as the other stories."""
     import statistics
-    from autoclip.visual_qa import review
+    from autoclip.visual_qa import review, review_rounds
     ctx = ("'In this town...' comedy story in the look of a real Roblox game: classic blocky avatars with solid block limbs and flat "
            "printed faces that never move, also when they speak. The caption colour shows who speaks: white is the narrator, "
            "who is Barry himself (green bowler with a yellow band, brown handlebar moustache, green apron; his printed expression changes "
@@ -716,12 +720,8 @@ def review_cut(path: str, script: list[dict], cur: dict) -> tuple[float, str]:
     if cur.get("parts", 1) > 1:
         ctx += (f" This is part {cur['part']} of {cur['parts']} of one story"
                 + (". It ends on a cliffhanger on purpose." if cur["part"] < cur["parts"] else ", the last one."))
-    runs = []
-    for _ in range(3):
-        _, r = review(path, kind="Roblox-style 3D comedy story Short with captions", context=ctx, script=script,
-                      frames=28, fatal=True)
-        m = re.search(r"score (\d+)/10", r)
-        runs.append((int(m.group(1)) if m else 0, r))
+    runs = review_rounds(lambda: review(path, kind="Roblox-style 3D comedy story Short with captions", context=ctx,
+                                        script=script, frames=28, fatal=True)[1], 3)
     med = statistics.median(s for s, _ in runs)
     if sum("FATAL:" in r for _, r in runs) >= 2:
         med = min(med, 3)
@@ -745,6 +745,7 @@ def fixes_for(cfg: dict, cur: dict, clips: str, report: str) -> list[Fix]:
     r = anthropic.Anthropic().messages.parse(
         model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=6000, output_config={"effort": "medium"},
         messages=[{"role": "user", "content": content}], output_format=Fixes)
+    log_usage(r, "skits.grok_story.fixes_for")
     return [f for f in (r.parsed_output.fixes if r.parsed_output else []) if 1 <= f.shot <= len(cur["shots"])][:4]
 
 

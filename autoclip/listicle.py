@@ -7,6 +7,7 @@ Tips come from a web search (GTA 6 launched after the model's training data, so 
 gameplay comes from today's top Twitch clips. The series plan is kept in state/series.json so each run
 posts the next part.
 """
+from autoclip.usage import log_usage
 import json
 import os
 import random
@@ -87,12 +88,14 @@ def _research(client: anthropic.Anthropic, model: str, topic: str, done: list[st
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}]
     resp = client.messages.create(model=model, max_tokens=16000, output_config={"effort": "medium"},
                                   messages=messages, tools=tools)
+    log_usage(resp, "autoclip.listicle._research")
     for _ in range(5):  # the server pauses long searches; send it back to continue
         if resp.stop_reason != "pause_turn":
             break
         messages = messages[:1] + [{"role": "assistant", "content": resp.content}]
         resp = client.messages.create(model=model, max_tokens=16000, output_config={"effort": "medium"},
                                       messages=messages, tools=tools)
+        log_usage(resp, "autoclip.listicle._research")
     if resp.stop_reason == "refusal":
         return None
     notes = "\n".join(b.text for b in resp.content if b.type == "text").strip()
@@ -103,6 +106,7 @@ def _research(client: anthropic.Anthropic, model: str, topic: str, done: list[st
         messages=[{"role": "user", "content": FORMAT_PROMPT.format(notes=notes, title_style=TITLE_STYLES[title_style])}],
         output_format=SeriesPlan,
     ).parsed_output
+    log_usage(plan, "autoclip.listicle._research")
     if plan:
         plan.tips = [t for t in plan.tips if t.source_url.startswith("http")]
     return plan if plan and len(plan.tips) >= 3 else None
@@ -119,6 +123,7 @@ def _pick_footage(client: anthropic.Anthropic, model: str, tip: Tip, clips: list
                        f"Prefer driving, chases, action or city footage; avoid anything sexual or story cutscenes."}],
             output_format=FootagePick,
         ).parsed_output
+        log_usage(pick, "autoclip.listicle._pick_footage")
         if pick and 0 <= pick.index < len(clips):
             return pick.index
     except anthropic.APIError as e:

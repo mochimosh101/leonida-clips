@@ -8,6 +8,7 @@ so the series has running jokes and "Part N" episodes.
   python -m skits.main --dry-run           # make the next episode into out/ without uploading
   python -m skits.main --dry-run --count 2
 """
+from autoclip.usage import log_usage
 import argparse
 import datetime as dt
 import json
@@ -145,6 +146,7 @@ def write_batch(cfg, state) -> list[dict]:
                    f"Episodes so far:\n" + ("\n".join(done + queued) or "(none: this batch starts the series, "
                    "so episode 1 should introduce Barry's shop and kevin)") + (f"\n\nWhat's working:\n{notes}" if notes else "")}],
         output_format=Batch)
+    log_usage(resp, "skits.main.write_batch")
     out = []
     for e in (resp.parsed_output.episodes if resp.parsed_output else []):
         d = e.model_dump()
@@ -718,18 +720,15 @@ def main() -> int:
         if LAST_RENDER.get("style") != "3d" and cfg.get("skit_style", "3d") == "3d":
             problems.append("3D renderer failed (2D fallback is not posted)")
         problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
-        from autoclip.visual_qa import review
+        from autoclip.visual_qa import review, review_rounds
         # Mochi 2026-12-06: skits pass when 3 independent reviews agree on a median of 8+ (cfg skit_pass_median)
         # and the layout checks found nothing broken; one noisy review can't decide it either way.
         import re, statistics
-        scores, reports = [], []
-        for _ in range(int(cfg.get("skit_reviews", 3))):
-            _ok, rep = review(out, kind="animated Roblox-style comedy skit with speech bubbles",
-                              context=f"Episode hook: {ep['hook']!r}.", model=cfg.get("writer_model", "claude-opus-5-5"),
-                              extra_rules=STYLE_NOTE, fatal=True)
-            m = re.search(r"score (\d+)/10", rep)
-            scores.append(int(m.group(1)) if m else 0)
-            reports.append(rep)
+        runs = review_rounds(lambda: review(out, kind="animated Roblox-style comedy skit with speech bubbles",
+                                            context=f"Episode hook: {ep['hook']!r}.",
+                                            model=cfg.get("writer_model", "claude-opus-5-5"),
+                                            extra_rules=STYLE_NOTE, fatal=True)[1], int(cfg.get("skit_reviews", 3)))
+        scores, reports = [sc for sc, _ in runs], [r for _, r in runs]
         med = statistics.median(scores)
         ok = med >= float(cfg.get("skit_pass_median", 8))
         report = f"median {med}/10 over {scores}; " + " || ".join(reports)

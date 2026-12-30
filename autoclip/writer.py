@@ -1,4 +1,5 @@
 """Claude writes Rico Neon's lines plus the title, description and tags for each Short."""
+from autoclip.usage import log_usage
 import base64
 
 import anthropic
@@ -89,6 +90,7 @@ def write_copy(model: str, clip_title: str, streamer: str, transcript: str,
         }],
         output_format=ShortCopy,
     )
+    log_usage(response, "autoclip.writer.write_copy")
     if response.stop_reason == "refusal":
         return None  # skip this clip rather than post something off-brand
     return response.parsed_output

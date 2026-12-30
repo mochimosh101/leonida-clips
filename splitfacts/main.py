@@ -13,6 +13,7 @@ is guessed) and queued in state/facts.json; each run posts the next one.
 
   python -m splitfacts.main --dry-run         # make the Short into out/ without uploading
 """
+from autoclip.usage import log_usage
 import argparse
 import asyncio
 import datetime as dt
@@ -105,6 +106,7 @@ def rewrite(cfg: dict, fact: "Fact") -> "Fact":
                 hook=fact.hook, narration=fact.narration, source=fact.source_url)}],
             output_format=Script,
         ).parsed_output
+        log_usage(s, "splitfacts.main.rewrite")
     except anthropic.APIError as e:
         print(f"script rewrite failed ({e}); keeping the old wording")
         return fact
@@ -135,12 +137,14 @@ def research(cfg: dict, done: list[str]) -> list[Fact]:
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}]
     resp = client.messages.create(model=model, max_tokens=16000, output_config={"effort": "medium"},
                                   messages=messages, tools=tools)
+    log_usage(resp, "splitfacts.main.research")
     for _ in range(5):  # long searches pause; send them back to continue
         if resp.stop_reason != "pause_turn":
             break
         messages = messages[:1] + [{"role": "assistant", "content": resp.content}]
         resp = client.messages.create(model=model, max_tokens=16000, output_config={"effort": "medium"},
                                       messages=messages, tools=tools)
+        log_usage(resp, "splitfacts.main.research")
     notes = "\n".join(b.text for b in resp.content if b.type == "text").strip()
     if not notes:
         return []
@@ -149,6 +153,7 @@ def research(cfg: dict, done: list[str]) -> list[Fact]:
         messages=[{"role": "user", "content": FORMAT_PROMPT.format(notes=notes)}],
         output_format=FactBatch,
     ).parsed_output
+    log_usage(batch, "splitfacts.main.research")
     return [f for f in (batch.facts if batch else []) if f.source_url.startswith("http")]
 
 
@@ -463,6 +468,7 @@ def choose_bottom(cfg: dict, clips: list, top, work: str):
         pick = anthropic.Anthropic().messages.parse(
             model=cfg["writer_model"], max_tokens=3000, output_config={"effort": "low"},
             messages=[{"role": "user", "content": content}], output_format=BottomPick).parsed_output
+        log_usage(pick, "splitfacts.main.choose_bottom")
     except anthropic.APIError as e:
         print(f"bottom pick failed ({e}); using parkour")
         return None, None
