@@ -201,6 +201,29 @@ def fill_sound(work, voice="en-US-JennyNeural", speak=True):
     return out
 
 
+def add_music(wav, parts, total, work, below_voice_db=14.0):
+    """Mix Rica's own music (ricotrader/score.py) under the finished voice track: its loudest moments sit
+    `below_voice_db` under her voice peak, and about 10 dB lower again while she speaks. `parts` is
+    [(start, length, she_speaks), ...]. If anything fails the voice track is returned unchanged."""
+    try:
+        from ricotrader import score
+        bed = score.make(os.path.join(work, "score.wav"), total, parts)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        peaks = re.findall(r"max_volume:\s*(-?[\d.]+)", r.stderr)
+        gain = (float(peaks[-1]) if peaks else -3.0) - float(below_voice_db)
+        out = os.path.join(work, "voice-music.wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-i", bed, "-filter_complex",
+                        f"[1:a]aresample=48000,volume={gain:.1f}dB[m];[0:a]aresample=48000[v];"
+                        "[v][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[o]",
+                        "-map", "[o]", "-ac", "1", out], check=True)
+        print(f"music: mixed in at {gain:.1f} dB")
+        return out
+    except Exception as e:  # noqa: BLE001 - music is a bonus; never lose a Short over it
+        print(f"music could not be added ({type(e).__name__}: {str(e)[:200]}); going on without it")
+        return wav
+
+
 def mix_sfx(wav, sfx, times, work, duck=0.45):
     """Lay the alert over the voice track at each time; the voice dips while it plays."""
     if not times:
