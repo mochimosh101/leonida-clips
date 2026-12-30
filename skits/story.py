@@ -310,7 +310,34 @@ SWORD_MOVES = {"sword", "chop", "block", "fight", "punch"}
 # moves that leave the arms free, so a held prop gets a real carry pose in the renderer (scene.js carryPose)
 CARRY_FREE = {"", "nod", "carry", "walk_in", "walk_out", "run", "sneak", "strut", "shake", "look_phone", "check_time", "bow"}
 
+REACH = {"punch", "fight", "push", "hit", "knockback", "sword", "chop", "point", "show", "throw", "magic", "wave", "cheer", "block"}
 LOW_ACTIONS = {"fall", "sleep", "fix", "hide", "plant", "get_up", "slide", "knockback"}
+
+
+FACE_BAND = (190, 870)   # a face outside this band sits under YouTube's buttons or at the frame edge (12-29: 57% of
+                         # story reviews and 51% of skit reviews named a face under the buttons)
+
+
+def _fit_faces(s, shot, fw, cx):
+    """Widen or slide the camera so every face that shows in the frame sits inside FACE_BAND."""
+    ids = [shot["focus"]] if shot.get("focus") in s["cast"] else list(s["cast"])
+    for _ in range(3):
+        pxu = 1080 / fw
+        xs = []
+        for c in ids:
+            x = s["cast"][c]["x"]
+            if abs((x - cx) * pxu) < 540 + 160:                       # on screen, even in part
+                lies = s["cast"][c].get("action") in ("fall", "knockback", "sleep")
+                xs += [x - 2.4, x + 2.4] if lies else [x]           # a body on the floor is about 5 studs long
+        if not xs:
+            break
+        lo, hi = 540 + (min(xs) - cx) * pxu, 540 + (max(xs) - cx) * pxu
+        if lo >= FACE_BAND[0] and hi <= FACE_BAND[1]:
+            break
+        need = (max(xs) - min(xs)) * 1080 / (FACE_BAND[1] - FACE_BAND[0])
+        fw = max(fw, min(need, 30.0))
+        cx = (min(xs) + max(xs)) / 2 - ((FACE_BAND[0] + FACE_BAND[1]) / 2 - 540) / (1080 / fw)
+    return fw, cx
 
 
 def _spread(chars, gap=3.0):
@@ -322,7 +349,8 @@ def _spread(chars, gap=3.0):
     for a, b in zip(still, still[1:]):
         if abs(a.get("z", 0) - b.get("z", 0)) > 2.5:   # 12-24 sample: a 1.6 step in depth still overlapped
             continue
-        need = gap * (a.get("size", 1) + b.get("size", 1)) / 2 - (b["x_st"] - a["x_st"])
+        g = gap + (1.0 if a.get("_reach") or b.get("_reach") else 0.0)   # an arm thrown out reached into the neighbour
+        need = g * (a.get("size", 1) + b.get("size", 1)) / 2 - (b["x_st"] - a["x_st"])
         if need > 0:
             a["x_st"] = round(a["x_st"] - need / 2, 3)
             b["x_st"] = round(b["x_st"] + need / 2, 3)
@@ -356,11 +384,12 @@ def states(beats, total):
         k = max([math.exp(-(t - h) / 0.12) for h in hits if 0 <= t - h < 0.45] or [0.0])
         fw *= 1 - 0.07 * k
         shake = 0.06 * k * math.sin(t * 90)
+        fw, cx = _fit_faces(s, shot, fw, cx)
         pxu = 1080 / fw
         talking = s.get("voice", "narr") != "narr" and any(a + s["lead"] <= u < b + s["lead"] for a, b, _ in s["words"])
         chars = []
         for cid, c in s["cast"].items():
-            if shot.get("focus") and cid != shot["focus"] and abs(c["x"] - cx) < 5.8:   # 3.4, then 4.6 let an arm intrude at the edge (12-15, 12-24)
+            if shot.get("focus") and cid != shot["focus"]:   # 3.4, then 4.6, then 5.8 let an arm or face intrude at the edge (12-15, 12-24, 12-29)
                 continue          # a close-up holds only its character: no stray arm at the frame edge
             action = c.get("action", "")
             at = u - c.get("act_at", 0.0)
@@ -413,6 +442,10 @@ def states(beats, total):
                 tx = anim.travel_dx(action, at) * tdir
                 lim = fw * 0.36                    # but stop inside the frame
                 tx = max(cx - lim - c["x"], min(cx + lim - c["x"], tx)) if abs(c["x"] - cx) < lim else 0.0
+                ahead = [o["x"] for k_, o in s["cast"].items() if k_ != cid and (o["x"] - c["x"]) * tdir > 0]
+                if ahead:          # and stop short of whoever stands in the way: a run ended inside Mia (12-27 dry run, 42.7 s)
+                    room = max(0.0, min(abs(x - c["x"]) for x in ahead) - 3.4)
+                    tx = max(-room, min(room, tx))
             cl = anim.clip_for(tt, sum(map(ord, cid)) % 7, action=action, action_t=at, talking=s.get("voice") == cid,
                                expr=expr, expr_t=et, hold=hold) if AVATARS == "v2" else None
             if cl:
@@ -434,6 +467,8 @@ def states(beats, total):
                               blink=bool(anim.blink(t, hash(cid) % 7)) or (action == "sleep" and at >= 0.4), look=side, turn=_turn(c, u), hold=hold,
                               **{k: round(jp[k], 2) for k in anim.JOINT_KEYS if k != "nod"}, nod=round(nod, 2)))
             chars[-1].update(cl or {})
+            if at >= 0 and action in REACH:
+                chars[-1]["_reach"] = 1
             if me_talk and not action and widx is not None:
                 # word gestures on top of the talking idle: in for each word, eased off between lines
                 chars[-1]["layer"] = round(0.85 * min(1.0, wage / 0.12 + 0.3), 2)
@@ -448,6 +483,8 @@ def states(beats, total):
             if lie:
                 chars[-1]["lie"] = round(lie, 1)
         _spread(chars)
+        for c_ in chars:
+            c_.pop("_reach", None)
         extra = {}
         world = WORLDS.get(s["scene"])
         if world:
@@ -839,12 +876,21 @@ def _fx_layer(fx, u, seed, W=1080, H=1920, anchors=None, hero="", cap_y=None):
             f = _d.font(64)
         except Exception:
             pass
+        faces = [(v["x"], v["top"], max(40.0, abs(v["feet"] - v["top"]) * 0.3)) for c_, v in (anchors or {}).items()
+                 if not c_.startswith("_") and "top" in v]
+        def clear(x, y):     # 12-29: coin pop-ups covered a face in most story reviews; they rise between faces
+            return all(abs(x + 45 - fx) > h * 0.55 + 150 or not (ft - 60 < y < ft + h + 60) for fx, ft, h in faces)
         for i in range(7):
             ph = i * 0.33
             a = (u - ph) % 2.3
             if a > 1.4:
                 continue
             x = 260 + (i * 157) % 560; y = 1050 - 380 * a
+            if not clear(x, y):
+                alt = [xx for xx in range(170, 800, 30) if clear(xx, y)]
+                if not alt:
+                    continue
+                x = min(alt, key=lambda xx: abs(xx - x))
             al = int(255 * min(1, a / 0.12) * max(0, 1 - (a - 1.0) / 0.4))
             d.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(255, 200, 40, al), outline=(190, 120, 10, al), width=6)
             d.text((x, y), "$", fill=(170, 100, 0, al), anchor="mm", font=f)
@@ -905,7 +951,7 @@ def _fx_layer(fx, u, seed, W=1080, H=1920, anchors=None, hero="", cap_y=None):
         return None
     return L
 
-def _graphics(frame, s, u, draw, wide=True):
+def _graphics(frame, s, u, draw, wide=True, cap_y=None, title_y=None, anchors=None):
     """Cheap 2D graphics that carry a beat (watch log session 2: the 111M/65M "HUSS" videos and the letter/blocks hits):
     a location or time sign banner up top ("LUNCH", "DAY 7") and a big popping number or short label over the scene
     ("100", "-40", "12M VIEWS")."""
@@ -945,7 +991,20 @@ def _graphics(frame, s, u, draw, wide=True):
             f = draw.font(int((150 if len(count) <= 5 else 104) * pop))
             neg = count.startswith("-")
             col = (255, 80, 80) if neg else (255, 222, 60)
-            d.text((draw.SAFE_CX, 470), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
+            hh = f.size * 0.6
+            faces = [(v["x"], v["top"], max(40.0, abs(v["feet"] - v["top"]) * 0.3)) for c_, v in (anchors or {}).items()
+                     if not c_.startswith("_") and "top" in v]
+            half = d.textlength(count, font=f) / 2
+            def ok(y):     # 12-29: the "100" sat on the PART 1 title and coins on faces; a count keeps clear of both
+                if cap_y is not None and abs(y - cap_y) < hh + 70:
+                    return False
+                if title_y is not None and abs(y - title_y) < hh + 60:
+                    return False
+                return all(abs(draw.SAFE_CX - fx) > half + h * 0.55 or not (ft - hh < y < ft + h + hh) for fx, ft, h in faces)
+            ys = [y for y in (470, 330, 620, 250, 780) if ok(y)]
+            if not ys:
+                return
+            d.text((draw.SAFE_CX, ys[0]), count, font=f, anchor="mm", fill=col, stroke_width=14, stroke_fill=(20, 14, 10))
 
 
 def _soe_glow(frame, lines, f, y0, step, cx):
@@ -986,7 +1045,13 @@ def overlay(frame, t, beats, draw):
         if fl is not None:
             frame.alpha_composite(fl)
     if not (CAP_STYLE == "soe" and t < 2.8 and STORY.get("title")):   # the sign would sit on the hook title
-        _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5)
+        cy_ = SOE_CAP_Y if CAP_STYLE == "soe" else _cap_y(t, s, beats)
+        ty_ = None
+        if t < 2.8 and STORY.get("title"):
+            ty_ = SOE_CAP_Y - 200 if CAP_STYLE == "soe" else cy_ - (200 if s.get("voice") in SPEAKER_COLORS else 112)
+        fi2 = int(round(t * FPS))
+        _graphics(frame, s, u, draw, wide=_shot(s, u, beats.index(s))["fw"] >= 6.5, cap_y=cy_, title_y=ty_,
+                  anchors=ANCHORS[fi2] if 0 <= fi2 < len(ANCHORS) else None)
     d = ImageDraw.Draw(frame)
     cy = _cap_y(t, s, beats) if CAP_STYLE != "soe" else CAP_Y
     # hook title for the first seconds
@@ -1095,7 +1160,11 @@ def overlay(frame, t, beats, draw):
                 ty = v["top"] - 30
                 if abs(ty - capy) < 105:            # the caption sits over the heads too: the tag goes just under it
                     ty = capy + 80
-                if ty < v["top"] + 40:
+                tw_ = d.textlength(tag, font=ft) / 2 + 8
+                on_face = any(abs(v["x"] - w["x"]) < tw_ + max(40.0, abs(w["feet"] - w["top"]) * 0.3) * 0.55
+                              and w["top"] - 25 < ty < w["top"] + max(40.0, abs(w["feet"] - w["top"]) * 0.3) + 25
+                              for k_, w in ANCHORS[ti].items() if not k_.startswith("_") and "top" in w)
+                if ty < v["top"] + 40 and not on_face:     # never over a face, its own or another's (12-29)
                     d.text((v["x"], ty), tag, font=ft, anchor="mm", fill=(255, 255, 255), stroke_width=6, stroke_fill=(20, 20, 28))
     if hook:                                                  # Part 2 hook gets its own moment
         a = min(1.0, (t - (total - 1.5)) / 0.25)

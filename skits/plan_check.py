@@ -51,6 +51,33 @@ def shot_frames(beats, states) -> list[tuple[int, int]]:
     return out
 
 
+def face_boxes(a: dict) -> dict:
+    """Each face on screen as a pixel box, from the renderer's anchors (head top and feet)."""
+    out = {}
+    for cid, v in a.items():
+        if cid.startswith("_") or "top" not in v:
+            continue
+        h = max(40.0, abs(v["feet"] - v["top"]) * 0.3)      # a blocky head is about 30% of the standing height
+        out[cid] = (v["x"] - h * 0.55, v["top"] + h * 0.12, v["x"] + h * 0.55, v["top"] + h)
+    return out
+
+
+def text_on_faces(base, over, a: dict, limit=6) -> list[tuple[str, int]]:
+    """Faces that the drawn captions, tags or pop-ups cover: percent of the face box whose pixels changed sharply."""
+    import numpy as np
+    b, o = np.asarray(base.convert("RGB"), dtype=np.int16), np.asarray(over.convert("RGB"), dtype=np.int16)
+    diff = np.abs(b - o).max(axis=2) > 90
+    out = []
+    for cid, (x0, y0, x1, y1) in face_boxes(a).items():
+        x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(1080, int(x1)), min(1920, int(y1))
+        if x1 - x0 < 10 or y1 - y0 < 10:
+            continue
+        p = int(100 * diff[y0:y1, x0:x1].mean())
+        if p >= limit:
+            out.append((cid, p))
+    return out
+
+
 def name_flags(b, on_screen) -> list[str]:
     """The narration names someone the shot doesn't show."""
     flags, say = [], b["say"].lower()
@@ -64,11 +91,11 @@ def name_flags(b, on_screen) -> list[str]:
     return flags
 
 
-def run(index=0, work="work"):
+def run(index=0, work="work", rejected=None, text=False):
     work = os.path.abspath(work)
     os.makedirs(work, exist_ok=True)
     st = json.load(open(story_auto.STATE))
-    ep = st["queue"][index]
+    ep = st["rejected"][-1 - rejected] if rejected is not None else st["queue"][index]   # the queue can be empty
     beats, total = timed(ep)
     states = story.states(beats, total)
     shots = shot_frames(beats, states)
@@ -91,7 +118,14 @@ def run(index=0, work="work"):
     f = draw.font(22)
     report = []
     for n, ((bi, fr), a) in enumerate(zip(shots, an)):
-        img = Image.frombytes("RGB", (W, H), frames[n * W * H * 3:(n + 1) * W * H * 3]).resize((tw, th))
+        img = Image.frombytes("RGB", (W, H), frames[n * W * H * 3:(n + 1) * W * H * 3])
+        cover = []
+        if text:                     # captions, PART label, tags and fx as they will be drawn over this frame
+            story.ANCHORS.clear(); story.ANCHORS.extend([{}] * fr + [a or {}]); story._CAPY.clear()
+            ov = story.overlay(img.convert("RGBA"), fr / story.FPS, beats, draw).convert("RGB")
+            cover = text_on_faces(img, ov, a or {})
+            img = ov
+        img = img.resize((tw, th))
         x0, y0 = (n % cols) * tw, (n // cols) * (th + 70)
         sheet.paste(img, (x0, y0))
         b = beats[bi]
@@ -109,6 +143,7 @@ def run(index=0, work="work"):
         if len([c for c in on if c in (a or {})]) == 1 and abs((a or {}).get(on[0], {}).get("x", 540) - 540) < 60:
             flags.append("solo, dead centre")
         flags += name_flags(b, on)
+        flags += [f"text over {c}'s face ({p}%)" for c, p in cover]
         flags += [c for c in (a or {}).get("_clash", [])]
         tm = fr / story.FPS
         words = " ".join(w for (w0, w1, w) in b["words"] if b["t"][0] + w0 <= tm + 0.6 and b["t"][0] + w1 >= tm - 0.6)
@@ -129,8 +164,10 @@ def run(index=0, work="work"):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", type=int, default=0)
+    ap.add_argument("--rejected", type=int, default=None, help="check the Nth newest rejected story instead (0 = newest)")
+    ap.add_argument("--text", action="store_true", help="draw the captions, tags and fx on the stills too")
     a = ap.parse_args()
-    run(a.index)
+    run(a.index, rejected=a.rejected, text=a.text)
     return 0
 
 

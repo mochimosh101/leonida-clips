@@ -875,7 +875,17 @@ const PROP_MAKERS = {
   cup: () => { const g = new THREE.Group(); g.add(cylinder(0.32, 0.7, [255, 255, 255])); const tea = cylinder(0.29, 0.05, [120, 70, 40]); tea.position.y = 0.33; g.add(tea); return g; },
   key: () => { const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.08, 10, 24), plastic([240, 200, 60], { metalness: 0.5 })); ring.position.y = 0.55; g.add(ring);
     const sh = block(0.12, 0.9, 0.1, [240, 200, 60], 0.03); g.add(sh); const t = block(0.3, 0.12, 0.1, [240, 200, 60], 0.03); t.position.set(0.12, -0.35, 0); g.add(t); return g; },
-  coin: () => { const c = cylinder(0.55, 0.12, [250, 200, 50], 32, { metalness: 0.5 }); c.rotation.x = Math.PI / 2; return c; },
+  coin: () => {   // a thick gold coin with a raised rim and a stamped face on both sides (a plain disc read as a
+    const g = new THREE.Group();   // flat yellow bar in 69% of skit reviews, 12-29)
+    const body = cylinder(0.6, 0.16, [236, 178, 40], 40, { metalness: 0.55, roughness: 0.35 }); body.rotation.x = Math.PI / 2; g.add(body);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.06, 10, 40), plastic([255, 214, 90], { metalness: 0.6, roughness: 0.3 })); g.add(rim);
+    const tex = faceTex((c, n) => {
+      const gr = c.createRadialGradient(n * 0.4, n * 0.35, n * 0.05, n / 2, n / 2, n / 2); gr.addColorStop(0, "#fff0a8"); gr.addColorStop(1, "#e0a21e");
+      c.fillStyle = gr; c.fillRect(0, 0, n, n); c.strokeStyle = "#b07810"; c.lineWidth = n * 0.04; c.beginPath(); c.arc(n / 2, n / 2, n * 0.4, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = "#a86e0a"; c.font = "bold " + Math.round(n * 0.55) + "px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", n / 2, n * 0.53); });
+    for (const z of [0.085, -0.085]) { const f = new THREE.Mesh(new THREE.CircleGeometry(0.52, 40), new THREE.MeshStandardMaterial({ map: tex, metalness: 0.4, roughness: 0.4 }));
+      f.position.z = z; if (z < 0) f.rotation.y = Math.PI; g.add(f); }
+    return g; },
   letter: () => {   // an envelope: tan paper with a V flap (a red dot on white read as a flag, 12-24 sample 5)
     const g = new THREE.Group(); g.add(block(1.1, 0.75, 0.04, [236, 214, 170], 0.02));
     for (const s of [-1, 1]) { const e = block(0.66, 0.05, 0.02, [150, 118, 76], 0.01); e.rotation.z = s * 0.6; e.position.set(-s * 0.27, 0.17, 0.035); g.add(e); }
@@ -954,6 +964,7 @@ export const PROP_NAMES = Object.keys(PROP_MAKERS);
 // used to hang off the forearm along its axis, so a phone held at the chest pointed out like a stick and a gift floated
 // past the fist (12-24 stills). Now it sits in the hand, upright, facing where the character faces, every frame.
 const PROP_SCALE = 1.2;
+const FACE_CAMERA = new Set(["coin", "photo", "letter", "money", "map"]);
 const PROP_SIZE = { clock: 0.55 };   // a hand-held alarm clock the size of a torso hid Slayer's face (12-24 review)
 const GRIP = {   // [x, y, z] offset of the prop's centre from the hand, tilt back (rad)
   phone: [0, 0.45, 0.15, -0.35], book: [0, 0.4, 0.2, -0.3], letter: [0, 0.35, 0.15, -0.3], map: [0, 0.35, 0.15, -0.3],
@@ -1083,6 +1094,13 @@ function holdProp(t, name) {
   }
   const g = GRIP[name] || [0, 0.35, 0.2, 0];
   p.rotation.set(g[3], 0, 0);
+  if (FACE_CAMERA.has(name)) {       // flat things turn their face to the camera, whichever way the holder faces
+    const q = new THREE.Quaternion(); t.root.getWorldQuaternion(q);
+    const e = new THREE.Euler().setFromQuaternion(q, "YXZ");
+    const wp = new THREE.Vector3(); t.root.getWorldPosition(wp);
+    const cy = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+    p.rotation.set(g[3], cy - e.y, 0, "YXZ");
+  }
   const k = PROP_SCALE * (PROP_SIZE[name] || 1);
   p.position.set(hand.x + g[0] * k, hand.y + g[1] * k, hand.z + g[2] * k);
 }
