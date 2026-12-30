@@ -312,8 +312,11 @@ def _split_long(p: dict, max_words=215) -> list[dict]:
     return [dict(p, beats=p["beats"][:cut]), dict(p, beats=p["beats"][cut:])]
 
 
-def write_batch(cfg, state, n=3) -> list[dict]:
-    """Write n stories, rank them with the pairwise script judge, queue the best two (Mochi 2026-12-07)."""
+def write_batch(cfg, state, n=None) -> list[dict]:
+    """Write n stories, rank them with the pairwise script judge, queue the best two (Mochi 2026-12-07).
+    2026-12-30, to save credit: two drafts instead of three (config story_drafts brings the third back). Each draft is a
+    full Opus story, and both of two are queued anyway, so the judge only sets their order."""
+    n = int(n or cfg.get("story_drafts", 2))
     import anthropic
     client = anthropic.Anthropic()
     done = [p["title"] for p in state["posted"][-60:]]
