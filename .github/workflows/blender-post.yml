@@ -7,7 +7,7 @@ concurrency: { group: blender-post, cancel-in-progress: false }
 jobs:
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 340   # posting may wait up to 4.5 h for the gap between stories
     steps:
       - uses: actions/checkout@v5
         with: { ref: main, path: main }
@@ -25,7 +25,9 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-        run: python ../story/post.py
+        run: |
+          grep -q 'rotation.wait_for_gap("story")' ../story/post.py || { echo "::error::post.py must wait for the story gap before uploading"; exit 1; }
+          python ../story/post.py
       - if: always()
         working-directory: story
         run: |
