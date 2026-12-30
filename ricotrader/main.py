@@ -57,6 +57,10 @@ def add_context(ep, missing):
             sc["screen"] = copy.deepcopy(base["screen"])
             for f in sc["screen"].get("fills", []):
                 f["at"] = 0.0            # the trade is already on the chart
+        if base.get("pnl"):              # the result card and the big number stay up, already settled
+            sc["pnl"] = dict(copy.deepcopy(base["pnl"]), t0=0.0, t1=0.05)
+        if base.get("pop"):
+            sc["pop"] = dict(copy.deepcopy(base["pop"]), still=True)
         extra.append(sc)
     at = len(scenes) - 1 if len(scenes) > 1 else 1
     ep["scenes"] = scenes[:at] + extra + scenes[at:]
