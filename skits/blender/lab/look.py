@@ -2,6 +2,8 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from price2 import *
 import stage as _st
+import people as _pe
+from people import *
 def _nt(name):
     m=bpy.data.materials.new(name); m.use_nodes=True; return m,m.node_tree,m.node_tree.nodes['Principled BSDF']
 def _math(nt,op,a,b=None):
@@ -97,33 +99,24 @@ def dressstreet(F,day=True,props=True):
             else: box((2.6,.7,.14),crate_,(a,8.7,.95),None,.03,1); [box((.14,.6,.95),wood,(a+t*1.05,8.7,.47),None,.03,1) for t in(-1,1)]; box((2.6,.12,.5),crate_,(a,9.02,1.55),None,.03,1); pot(a+s*1.7,8.95,i*9+8,.85)
     if day: [bunting(x-5.6,x+5.6,6.2+.5*(j%2),10.6,.8,13) for j,x in enumerate((-22.4,-11.2,0,11.2,22.4))]
 # ---- people
-hy=mat('hy',(.62,.34,.08),.6,bump=('noise',26,.6)); hb=mat('hb',(.05,.028,.018),.6,bump=('noise',26,.6)); hr=mat('hr',(.34,.09,.025),.6,bump=('noise',26,.6)); denim=mat('denim',(.06,.11,.24),.85,bump=('knit',26,.35)); shoe=mat('shoe',(.055,.03,.02),.35,coat=.4); sole=mat('sole',(.45,.38,.30),.8); cuffm=mat('cuffm',(.72,.68,.60),.8,bump=('knit',20,.3))
-def mop(h,m,seed,style=0):
-    """Hair in chunky locks"""
-    r_=random.Random(seed); box((1.42,1.38,.36),m,(0,.05,1.24),h,.14,3); box((1.42,.42,1.0),m,(0,.52,.86),h,.14,3); [box((.14,.62,.62),m,(s*.68,.2,1.02),h,.06,2) for s in(-1,1)]
-    if style==0: [box((.40,.46,.62),m,((-.5+.25*i),-.44+.06*(i%2),1.36+.05*(i%3)),h,.12,3,rot=(D(38+r_.uniform(-8,8)),D(-26+13*i),D(r_.uniform(-14,14)))) for i in range(5)]
-    elif style==1: [box((.36,.52,.42),m,(-.55+.27*i,-.55,1.20-.05*(i%2)),h,.12,3,rot=(D(12),D(18),0)) for i in range(5)]; [box((.5,.6,.34),m,(-.4+.4*i,-.1+.2*(i%2),1.48),h,.14,3,rot=(0,D(10),D(20*i))) for i in range(3)]
-    else: [ball(.23,m,(r_.uniform(-.55,.55),r_.uniform(-.5,.6),1.38+r_.uniform(0,.12)),h,seg=10) for i in range(22)]
-def groom(C,kind,shoes=True,belt=True,eyes=True,brow=hb):
-    """Better eyes, brows, shoes, cuffs, belt and clothes for the townspeople"""
+hy=mat('hy',(.62,.34,.08),.6,bump=('noise',26,.6)); hb=mat('hb',(.05,.028,.018),.6,bump=('noise',26,.6)); hr=mat('hr',(.34,.09,.025),.6,bump=('noise',26,.6)); steel_=None; denim=mat('denim',(.06,.11,.24),.85,bump=('knit',26,.35)); shoe=mat('shoe',(.055,.03,.02),.35,coat=.4); sole=mat('sole',(.45,.38,.30),.8); cuffm=mat('cuffm',(.72,.68,.60),.8,bump=('knit',20,.3))
+def groom(C,kind,belt=True,brow=hb):
+    """A face, hair and clothes for each of the townspeople"""
     if getattr(C,'done',0): return C
-    C.done=1; J=C.J; h=J['head']; t=J['torso']
-    if eyes:
-        for i,(o,sc) in enumerate(C.eyes): s=-1 if i==0 else 1; o.location.x=s*.27; o.location.z=.80; ball(.036,white,(.030,-.088,.042),o,(1.2,1.6,.8),8); C.eyes[i]=(o,(1.25,.34,1.75))
-        for s in(-1,1): box((.34,.09,.09),brow,(s*.28,-.665,1.075),h,.03,2,rot=(0,s*.10,0))
-        for s in(-1,1): ball(.11,blush,(s*.47,-.645,.52),h,(1.1,.16,.6),10) if kind in('kev','mayor','nan','baker') else None
-    for k in'LR':
-        if shoes: box((1.02,1.22,.32),shoe,(0,-.10,-.84),J['kn'+k],.09,3); box((1.05,1.26,.10),sole,(0,-.10,-.97),J['kn'+k],.03,1)
-        box((1.0,1.0,.16),cuffm if kind in('mayor','teacher','baker') else shoe if kind=='zed' else cuffm,(0,0,-.50),J['el'+k],.05,2) if kind not in('gym','nan') else None
-    if belt: box((2.05,1.05,.22),leather,(0,0,.12),t,.04,2); box((.36,.08,.28),gold,(0,-.55,.12),t,.04,2)
-    B=lambda sz,m,l,r=None,bev=.03: box(sz,m,l,t,bev,2,r)
-    if kind=='kev': mop(h,hy,2,0); [B((.62,.10,1.75),denim,(s*.70,-.52,1.10)) for s in(-1,1)]; B((2.06,.12,1.75),denim,(0,.52,1.1)); [B((.46,.13,.34),denim,(s*.36,-.56,1.86),(0,D(s*28),0)) for s in(-1,1)]; [B((.34,.06,.30),denim,(s*.70,-.59,1.25)) for s in(-1,1)]; [ball(.05,gold,(s*.44,-.59,1.0-.35*q),t,seg=8) for s in(-1,1) for q in(0,1,-1)]
-    if kind=='tom': mop(h,hr,3,1); [B((.20,1.12,.08),leather,(s*.62,0,2.02)) for s in(-1,1)]; [B((.20,.08,1.8),leather,(s*.62,-.53,1.1)) for s in(-1,1)]; [B((.42,.10,.24),cuffm,(s*.24,-.55,1.88),(0,D(s*24),0)) for s in(-1,1)]; [ball(.055,cream,(0,-.53,1.5-.38*q),t,seg=8) for q in range(3)]; box((1.1,.12,.9),mat('patch',(.4,.25,.1),.9),(0,-.5,-.55),J['hpL'],.03,1).scale=(.4,1,.5)
-    if kind=='zed': mop(h,hb,4,2); B((.10,.08,1.8),silver,(0,-.53,1.05)); tube([(-.72,-.36,2.0),(-.6,-.58,1.72),(0,-.62,1.6),(.6,-.58,1.72),(.72,-.36,2.0),(.55,.55,2.05),(-.55,.55,2.05),(-.72,-.36,2.0)],.20,mat('t4',(.25,.1,.4),.6),t); [B((.62,.08,.46),mat('t4',(.25,.1,.4),.6),(s*.52,-.54,.62)) for s in(-1,1)]; [tube([(s*.16,-.66,1.62),(s*.18,-.70,1.2)],.035,cream,t) for s in(-1,1)]
-    if kind=='mayor': [B((.42,.12,1.5),suit,(s*.62,-.53,1.22),(0,D(s*-9),0)) for s in(-1,1)]; [ball(.07,gold,(0,-.54,1.45-.34*q),t,seg=10) for q in range(4)]; B((.5,.16,.3),white2,(0,-.55,1.84)); box((1.44,.34,.75),whair,(0,.56,.8),h,.12,3); [box((.12,.42,.55),whair,(s*.68,.2,.85),h,.05,2) for s in(-1,1)]
+    C.done=1; J=C.J; h=J['head']; t=J['torso']; sk=[o for o in h.children if o.type=='MESH'][0].data.materials[0]
+    for i,(o,sc) in enumerate(C.eyes): s=-1 if i==0 else 1; o.location.x=s*.28; o.location.z=.79; ball(.036,white,(.030,-.088,.042),o,(1.2,1.6,.8),8); ball(.018,white,(-.03,-.09,-.045),o,(1.2,1.6,.8),6); C.eyes[i]=(o,(1.35,.34,1.9))
+    face(C,sk,brow); [ball(.12,blush2,(s*.49,-.635,.50),h,(1.1,.12,.6),10) for s in(-1,1)] if kind in('kev','mayor','nan','baker','w0','w3') else None; softbox((.17,.12,.15),sk,(0,-.67,.62),h,.055,None,cuts=5)
+    for m in[next(o for o in q.children if o.type=='MESH').data.materials[0] for q in(t,J['hpL'],J['elL'])]+[denim]: fibre(m) if m not in(sk,steel_) else None
+    if belt: box((2.09,1.13,.22),leather,(0,0,.12),t,.04,2); box((.36,.08,.28),gold,(0,-.59,.12),t,.04,2); box((.20,.10,.13),leather,(0,-.60,.12),t,.02,1)
+    B=lambda sz,m,l,r=None,bev=.04: softbox(sz,m,(l[0],l[1]-.035,l[2]),t,min(bev,min(sz)*.48),None,r,cuts=7)
+    if kind=='kev': crop(h,hy,2,'messy'); [B((.62,.10,1.75),denim,(s*.70,-.52,1.10)) for s in(-1,1)]; B((2.06,.12,1.75),denim,(0,.52,1.1)); [B((.46,.13,.34),denim,(s*.36,-.56,1.86),(0,D(s*28),0)) for s in(-1,1)]; [B((.34,.06,.30),denim,(s*.70,-.59,1.25)) for s in(-1,1)]; [ball(.05,gold,(s*.44,-.59,1.0-.35*q),t,seg=8) for s in(-1,1) for q in(0,1,-1)]
+    if kind=='tom': crop(h,hr,3,'swept'); [B((.20,1.12,.08),leather,(s*.62,0,2.02)) for s in(-1,1)]; [B((.20,.08,1.8),leather,(s*.62,-.53,1.1)) for s in(-1,1)]; [B((.42,.10,.24),cuffm,(s*.24,-.55,1.88),(0,D(s*24),0)) for s in(-1,1)]; [ball(.055,cream,(0,-.53,1.5-.38*q),t,seg=8) for q in range(3)]; box((1.1,.12,.9),mat('patch',(.4,.25,.1),.9),(0,-.5,-.55),J['hpL'],.03,1).scale=(.4,1,.5)
+    if kind=='zed': crop(h,hb,4,'curls'); B((.10,.08,1.8),silver,(0,-.53,1.05)); tube([(-.72,-.36,2.0),(-.6,-.58,1.72),(0,-.62,1.6),(.6,-.58,1.72),(.72,-.36,2.0),(.55,.55,2.05),(-.55,.55,2.05),(-.72,-.36,2.0)],.20,mat('t4',(.25,.1,.4),.6),t); [B((.62,.08,.46),mat('t4',(.25,.1,.4),.6),(s*.52,-.54,.62)) for s in(-1,1)]; [tube([(s*.16,-.66,1.62),(s*.18,-.70,1.2)],.035,cream,t) for s in(-1,1)]
+    if kind=='mayor': [B((.42,.12,1.5),suit,(s*.62,-.53,1.22),(0,D(s*-9),0)) for s in(-1,1)]; [ball(.07,gold,(0,-.54,1.45-.34*q),t,seg=10) for q in range(4)]; B((.5,.16,.3),white2,(0,-.55,1.84)); crop(h,whair,5,'sides',False)
     if kind=='teacher': [B((.40,.12,1.5),leather,(s*.60,-.53,1.22),(0,D(s*-10),0)) for s in(-1,1)]; B((.26,.10,.95),red,(0,-.56,1.3)); B((.34,.12,.24),red,(0,-.58,1.82)); [ball(.05,gold,(.28,-.56,.95-.3*q),t,seg=8) for q in range(2)]
-    if kind=='baker': [B((.44,.12,.26),white2,(s*.25,-.55,1.88),(0,D(s*22),0)) for s in(-1,1)]; box((1.40,.34,.62),hr,(0,.56,.82),h,.12,3); [box((.12,.42,.48),hr,(s*.68,.2,.85),h,.05,2) for s in(-1,1)]; tube([(-.02,-.70,.50),(-.24,-.76,.52),(-.44,-.70,.60)],.08,hr,h,radii=[.8,1.1,.3]); tube([(.02,-.70,.50),(.24,-.76,.52),(.44,-.70,.60)],.08,hr,h,radii=[.8,1.1,.3]); B((.7,.06,.44),cream,(0,-.60,.42))
-    if kind=='gym': [B((.30,.08,1.9),white2,(s*.78,-.50,1.0)) for s in(-1,1)]; text('1',white2,.9,t,(0,-.52,1.05),(D(90),0,0),.02,.01); [box((.99,.99,.30),white2,(0,0,-.42),J['el'+k],.05,2) for k in'LR']; [box((.10,1.0,1.6),white2,(s*.49,0,-.6),J['hp'+k],.03,1) for s,k in((-1,'L'),(1,'R'))]
+    if kind=='baker': [B((.44,.12,.26),white2,(s*.25,-.55,1.88),(0,D(s*22),0)) for s in(-1,1)]; crop(h,hr,6,'sides',False); q_=empty('mu',(0,-.70,.54),h); tache(q_,hr,.46,4,.075,.12); B((.7,.06,.44),cream,(0,-.60,.42))
+    if kind[:1]=='w' and kind[1:].isdigit(): i_=int(kind[1:]); crop(h,(hb,hr,hy,whair)[i_%4],i_,('messy','swept','curls')[i_%3])
+    if kind=='gym': [B((.30,.08,1.9),white2,(s*.78,-.50,1.0)) for s in(-1,1)]; text('1',white2,.9,t,(0,-.52,1.05),(D(90),0,0),.02,.01); [box((.99,.99,.30),white2,(0,0,-.46),J['el'+k],.05,2) for k in'LR']; [box((.10,1.03,1.6),white2,(s*.49,0,-.6),J['hp'+k],.03,1) for s,k in((-1,'L'),(1,'R'))]
     if kind=='nan': tube([(-.95,-.40,1.75),(-.5,-.62,1.55),(0,-.66,1.25),(.5,-.62,1.55),(.95,-.40,1.75),(.7,.58,1.9),(-.7,.58,1.9),(-.95,-.40,1.75)],.26,cream,t); ball(.10,gold,(0,-.92,1.28),t,seg=10); box((1.25,.10,1.5),white2,(0,-.92,-.15),t,.05,2,rot=(D(-14),0,0)); [B((.24,.10,.24),FL[2],(x_,-.98,-.35),(0,D(45),0)) for x_ in(-.35,.35)]
     return C
 def daylight(ev=.0):
@@ -131,3 +124,14 @@ def daylight(ev=.0):
     for o in S.objects:
         if o.type=='LIGHT' and o.data.type=='SUN': o.data.color=(1,.78,.52); o.data.energy=6.0; o.data.angle=D(1.2); o.data.animation_data_clear()
     light('AREA',(8,-16,20),(0,8,4),2600,(.50,.68,1),14); S.view_settings.exposure=ev
+
+import story as _so
+_man=_so.man
+KIND=dict(teach='teacher',mum='nan')
+def man(name,*a,**k): kind=KIND.get(name,name); return groom(_man(name,*a,**k),kind,belt=kind not in('baker','gym','nan'),brow=whair if kind in('mayor','nan') else hr if kind in('tom','baker') else hy if kind=='kev' else hb)
+def dress():
+    install(); fibre(shirt,30,.4)
+    for q in list(sys.modules.values()):
+        if getattr(q,'man',None) is _man and getattr(q,'__name__','')!='look': q.man=man
+    for q in(sys.modules.get('number_story'),): 
+        if q: q.mum.__globals__['man']=man
