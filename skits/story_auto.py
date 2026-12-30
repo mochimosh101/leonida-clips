@@ -6,6 +6,7 @@ bar Mochi chose) and posted. A rejected episode is set aside and the next one is
 
     python -m skits.story_auto [--dry-run]
 """
+from autoclip.usage import log_usage
 import argparse
 import datetime as dt
 import json
@@ -289,6 +290,7 @@ def _rank(client, cfg, stories) -> list:
             try:
                 r = client.messages.create(model=cfg.get("judge_model", "claude-sonnet-5-5"), max_tokens=400, system=cached_system(JUDGE),
                                            messages=[{"role": "user", "content": f"A:\n{texts[i]}\n\nB:\n{texts[j]}"}])
+                log_usage(r, "skits.story_auto._rank")
                 pick = next((c.text for c in r.content if getattr(c, "type", "") == "text"), "A").strip().upper()[:1]
             except Exception as e:  # noqa: BLE001 - judging is a bonus, never block writing
                 print(f"judge failed ({type(e).__name__}); keeping writer order")
@@ -324,6 +326,7 @@ def write_batch(cfg, state, n=3) -> list[dict]:
                 system=cached_system(SYSTEM), output_format=Story,
                 messages=[{"role": "user", "content": "Write 1 new multi-part story with a premise, hero wound and set "
                            "piece unlike anything below. Episodes already posted or written:\n" + avoid}])
+            log_usage(resp, "skits.story_auto.write_batch")
         except Exception as e:  # noqa: BLE001 - one bad draft shouldn't sink the batch
             print(f"writer draft {k + 1} failed: {type(e).__name__}: {str(e)[:200]}")
             continue
@@ -370,6 +373,7 @@ def restage(cfg, ep) -> dict:
             messages=[{"role": "user", "content": "Re-stage this already-written part. Keep the words; for every beat (same "
                        f"count, same order: {len(ep['beats'])}) choose setup, chars (the speaker must be in chars), exprs, "
                        "actions, holds and fx following the PLACES, MOVEMENT AND OBJECTS and SHOW IT rules.\n" + lines}])
+        log_usage(r, "skits.story_auto.restage")
         st = r.parsed_output.beats if r.parsed_output else []
     except Exception as e:  # noqa: BLE001
         print(f"restage failed ({type(e).__name__}); keeping the old staging")

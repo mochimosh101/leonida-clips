@@ -14,6 +14,7 @@ before use, with a text card as fallback). Every finished Short is checked frame
   python -m sonia.main --dry-run          # make the next Short into out/ without uploading
   python -m sonia.main --dry-run --count 2  # make two previews
 """
+from autoclip.usage import log_usage
 import argparse
 import asyncio
 import base64
@@ -121,6 +122,7 @@ def write_batch(cfg: dict, done: list[str], n: int) -> list[Episode]:
         model=cfg["writer_model"], max_tokens=16000, output_config={"effort": "medium"},
         system=cached_system(SYSTEM), messages=[{"role": "user", "content": prompt}], output_format=Batch,
     )
+    log_usage(resp, "sonia.main.write_batch")
     eps = resp.parsed_output.episodes if resp.parsed_output else []
     return [e for e in eps if len(e.beats) == 3]
 
@@ -215,6 +217,7 @@ def _queries(cfg: dict, beat: Beat) -> list[str]:
                    f"'what if' video. Scene idea: {beat.image_prompt}. Sonia says: {beat.line}"}],
         output_format=Queries,
     )
+    log_usage(resp, "sonia.main._queries")
     return (resp.parsed_output.queries if resp.parsed_output else [])[:3]
 
 
@@ -281,6 +284,7 @@ def find_photo(cfg: dict, beat: Beat, work: str, i: int, used: set[str]) -> tupl
             resp = anthropic.Anthropic().messages.parse(
                 model=cfg.get("check_model", cfg["writer_model"]), max_tokens=300,
                 messages=[{"role": "user", "content": content}], output_format=Pick)
+            log_usage(resp, "sonia.main.find_photo")
             pick = resp.parsed_output
         except Exception as e:  # noqa: BLE001
             print(f"photo pick failed ({type(e).__name__}: {str(e)[:200]})")
@@ -392,6 +396,7 @@ def gen_image(cfg: dict, beat: Beat, work: str, i: int, use_check: bool) -> str 
                     "melted or broken objects, anything sexual, gory or disturbing, a creepy or uncanny face or "
                     "stare, a plastic-looking obviously fake AI picture, or a picture unrelated to the moment. If no, write better_prompt."}]}],
                 output_format=ImgOK)
+            log_usage(resp, "sonia.main.gen_image")
             v = resp.parsed_output
         except Exception as e:  # noqa: BLE001
             print(f"scene {i}: picture check failed ({type(e).__name__})")
@@ -909,6 +914,7 @@ def review_video(cfg: dict, path: str, ep: Episode, work: str) -> Review:
         messages=[{"role": "user", "content": frames + [{"type": "text", "text": q}]}],
         output_format=Review,
     )
+    log_usage(resp, "sonia.main.review_video")
     return resp.parsed_output or Review(ok=False, problems=["no answer from reviewer"])
 
 

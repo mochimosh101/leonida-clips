@@ -20,6 +20,7 @@ Clip files: Downloads/rica-<name>.mp4 on VM 141 -> uploader -> ricotrader/clips/
   python -m angel.main --jobs           # top up the episode queue and write state/angel-jobs.json
   python -m angel.main --dry-run        # make the next Short into out/ without uploading
 """
+from autoclip.usage import log_usage
 import argparse
 import datetime as dt
 import difflib
@@ -173,6 +174,7 @@ def write_batch(cfg: dict, topics: list[dict], recent_hooks: list[str]) -> list[
     resp = anthropic.Anthropic().messages.parse(
         model=cfg["writer_model"], max_tokens=12000, output_config={"effort": "medium"},
         system=cached_system(SYSTEM), messages=[{"role": "user", "content": prompt}], output_format=Batch)
+    log_usage(resp, "angel.main.write_batch")
     eps = resp.parsed_output.episodes if resp.parsed_output else []
     out = []
     for t, e in zip(topics, eps):

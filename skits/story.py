@@ -1260,7 +1260,7 @@ def render(out):
 
 def review_median(path, n=3):
     import statistics
-    from autoclip.visual_qa import review
+    from autoclip.visual_qa import review, review_rounds
     from skits.main import STYLE_NOTE
     intent = ("\nDELIBERATE CHOICES, not defects: night scenes are intentionally dark blue; captions are big "
               "word-by-word story captions with the spoken word highlighted; a 'BARRY' label marks his own line; "
@@ -1274,13 +1274,9 @@ def review_median(path, n=3):
             "kevin2013 (a yellow-skinned noob in a red cap), MiaTradez (a girl) and Slayer (a tryhard in a black hoodie). "
             "Anyone else the narration talks about (a grandma, a mayor, a teacher...) is a different person and must "
             "not be shown as one of these four.")
-    runs = []
-    for _ in range(n):
-        _ok, r = review(path, kind="narrated Roblox-style story Short with word-by-word captions",
-                        context="'In THIS town...' narrated story series; ends on a next-part hook. " + cast,
-                        extra_rules=STYLE_NOTE + intent, script=script, frames=16, fatal=True)
-        m = re.search(r"score (\d+)/10", r)
-        runs.append((int(m.group(1)) if m else 0, r))
+    runs = review_rounds(lambda: review(path, kind="narrated Roblox-style story Short with word-by-word captions",
+                                        context="'In THIS town...' narrated story series; ends on a next-part hook. " + cast,
+                                        extra_rules=STYLE_NOTE + intent, script=script, frames=16, fatal=True)[1], n)
     med = statistics.median(sc for sc, _ in runs)
     if sum("FATAL:" in r for _, r in runs) >= 2:   # two of three reviewers saw a fatal defect: fail outright
         med = min(med, 3)

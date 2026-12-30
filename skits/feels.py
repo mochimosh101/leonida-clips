@@ -429,7 +429,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     print(render(a.out))
     if a.review:
-        from autoclip.visual_qa import review
+        from autoclip.visual_qa import review, review_rounds
         from skits.main import STYLE_NOTE
         import re, statistics
         intent = ("\nDELIBERATE CHOICES, not defects: kevin2013 is a small child in the 2013 flashback and grown-up "
@@ -437,14 +437,11 @@ if __name__ == "__main__":
                   "the 2026 close-ups of lonely Barry intentionally echo each other; Barry stands behind his counter in "
                   "the shop; the ending is the pair side by side under the closing line, then a fade to black. "
                   "Only judge real visual problems: clipping, cropped faces or text, unreadable text, broken characters.")
-        runs = []
-        for _ in range(3):                                   # median of 3 so one noisy pass can't decide it
-            _ok, r = review(a.out, kind="wordless emotional animated Short (no dialogue, music only)",
-                            context="Then-vs-now story: Barry the shop NPC and his first customer kevin2013, "
-                                    "2026 (cool, faded) and a warm 2013 flashback; ends 'Thanks for everything, Barry'.",
-                            extra_rules=STYLE_NOTE + intent)
-            m = re.search(r"score (\d+)/10", r)
-            runs.append((int(m.group(1)) if m else 0, r))
+        # median of 3 so one noisy pass can't decide it; a first review under 7 is a clear fail and stands alone
+        runs = review_rounds(lambda: review(a.out, kind="wordless emotional animated Short (no dialogue, music only)",
+                                            context="Then-vs-now story: Barry the shop NPC and his first customer kevin2013, "
+                                                    "2026 (cool, faded) and a warm 2013 flashback; ends 'Thanks for everything, Barry'.",
+                                            extra_rules=STYLE_NOTE + intent)[1], 3)
         med = statistics.median(sc for sc, _ in runs)
         ok = med >= 9
         rep = f"median score {med}/10 over {[sc for sc, _ in runs]}\n" + "\n".join(r for _, r in runs)

@@ -11,6 +11,7 @@ Checks, on ~8 frames spread over the video:
     from autoclip.visual_qa import review
     ok, report = review("out/skit.mp4", kind="animated skit", context="hook text")
 """
+from autoclip.usage import log_usage
 import base64
 import io
 import os
@@ -113,6 +114,7 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
         resp = anthropic.Anthropic().messages.parse(
             model=model, max_tokens=4000, output_config={"effort": "medium"},
             messages=[{"role": "user", "content": cache_last(content)}], output_format=Verdict)   # the median-of-3 repeats read the frames from cache
+        log_usage(resp, "autoclip.visual_qa.review")
         v = resp.parsed_output
         if v is None:
             return False, "reviewer gave no verdict"
@@ -125,6 +127,27 @@ def review(path: str, kind: str = "Short", context: str = "", model: str = "clau
         return ok, report
     except Exception as e:  # noqa: BLE001
         return False, f"reviewer error: {e}"
+
+
+FIRST_REVIEW_GATE = 7   # a first review under this is a clear fail; the other reviews would only confirm it
+
+
+def review_rounds(one, n: int = 3, gate: int = FIRST_REVIEW_GATE) -> list[tuple[int, str]]:
+    """The median-of-n review, without paying n reviews to confirm a clear fail (2026-12-29: 301 of 309 rounds in a
+    week had a median under 8, three Opus reviews each). `one()` runs one review and returns its report. The first
+    review runs alone; the rest run only when it scores `gate` or more (scores swing, so a first 7 can still end in a
+    median of 8), or when it gave no score at all (API error). Callers take the median and apply their pass rule
+    exactly as before; with one score the median is that score."""
+    import re
+    runs = []
+    for k in range(max(1, n)):
+        r = one()
+        m = re.search(r"score (\d+)/10", r)
+        runs.append((int(m.group(1)) if m else 0, r))
+        if k == 0 and m and runs[0][0] < gate and n > 1:
+            print(f"first review scored {runs[0][0]}/10 (under {gate}): clear fail, the other {n - 1} reviews are skipped")
+            break
+    return runs
 
 
 if __name__ == "__main__":

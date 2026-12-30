@@ -14,6 +14,7 @@ What it does:
   4. Asks Claude for a few concrete lessons from the best and worst Shorts (fed to the writer).
   5. Writes a plain-English report to reports/daily/<date>-<channel>.md.
 """
+from autoclip.usage import log_usage
 import argparse
 import datetime as dt
 import json
@@ -191,6 +192,7 @@ def lessons_from_claude(cfg: dict, scored: list[dict], tables: dict) -> tuple[li
         resp = anthropic.Anthropic().messages.parse(
             model=cfg["writer_model"], max_tokens=4000, output_config={"effort": "low"},
             messages=[{"role": "user", "content": prompt}], output_format=Review)
+        log_usage(resp, "autoclip.review.fmt")
         out = resp.parsed_output
         return [l.strip() for l in out.lessons][:5], out.summary.strip()
     except Exception as e:  # the numbers still work without the lessons
