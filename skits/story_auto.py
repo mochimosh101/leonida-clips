@@ -607,6 +607,15 @@ def main() -> int:
         med, report = story.review_median(out)
         ok = med >= float(cfg.get("skit_pass_median", 8))
         print(f"QA reviewer: {'PASS' if ok else 'BLOCK'} - {report[:1500]}")
+        if ok:                 # free staging check from the scene data: text over faces, clashing bodies, wrong person shown
+            from skits import layout_gate
+
+            def _staging():
+                from skits import plan_check
+                return plan_check.run(0, work=os.path.join(ROOT, "work"), text=True)
+            held = layout_gate.problems("story", _staging, cfg)
+            if held:
+                ok, report = False, " | ".join(held)
         if not ok:
             print("::warning title=Story held by QA::" + report[:800])
             if not args.dry_run:

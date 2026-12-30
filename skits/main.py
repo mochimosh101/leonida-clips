@@ -768,6 +768,13 @@ def main() -> int:
         if LAST_RENDER.get("style") != "3d" and cfg.get("skit_style", "3d") == "3d":
             problems.append("3D renderer failed (2D fallback is not posted)")
         problems += sorted(set(LAST_RENDER.get("layout_issues", [])))[:5]
+        if not problems:       # free staging check from the scene data: text over faces, clashing bodies, faces under the UI
+            from skits import layout_gate
+
+            def _staging():
+                from skits import skit_check
+                return skit_check.run(ep, work=os.path.join(ROOT, "work"))
+            problems += layout_gate.problems("skit", _staging, cfg)
         from autoclip.visual_qa import review, review_rounds
         # Mochi 2026-12-06: skits pass when 3 independent reviews agree on a median of 8+ (cfg skit_pass_median)
         # and the layout checks found nothing broken; one noisy review can't decide it either way.
