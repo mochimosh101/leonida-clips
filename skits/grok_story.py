@@ -828,6 +828,13 @@ def post(cfg: dict, state: dict, clips: str) -> None:
     print(f"uploaded https://youtube.com/shorts/{vid}")
 
 
+def reviewer_awake(cfg: dict) -> None:
+    """Raises when the Claude API can't answer, for example without credit."""
+    import anthropic
+    anthropic.Anthropic().messages.create(model=cfg.get("review_model", "claude-opus-5-5"), max_tokens=16,
+                                          messages=[{"role": "user", "content": "Say ok."}])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("clips")
@@ -838,6 +845,9 @@ def main() -> int:
     cfg = yaml.safe_load(open(os.path.join(ROOT, a.config)))
     state = load_state()
     try:
+        cur = state["current"]
+        if cur and cur["status"] == "clips" and not a.dry_run and all(s["check"] for s in cur["shots"]):
+            reviewer_awake(cfg)      # a cut takes 7 minutes and 80 MB: don't rebuild it every half hour for a reviewer without credit
         advance(cfg, state, a.clips)
         cur = state["current"]
         if cur and cur["status"] == "ready" and a.watched == cur["id"]:
