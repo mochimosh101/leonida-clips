@@ -91,5 +91,6 @@ The VM pushes the files to the branch `grok/clips` and starts `barry-grok.yml` a
 3. A held cut is re-edited for free up to 3 times. If the story's status is "stuck" (free edits or redos ran out), look at `held-<id>.mp4` and the log: the
    `check.cuts` of a shot in `state/grok-stories.json` set the stretch, framing and caption place of each line. Then set the
    status back to "clips" and run the workflow.
-4. Watch the finished `ready-<id>.mp4` before it can post. It posts by itself on the next story turn.
+4. Watch the finished `ready-<id>.mp4`. It never posts before you have: when it is good, run the workflow with
+   `-f 'inputs[watched]=<id>'`, and it posts on the next story turn. Until then the regular story keeps the slot.
 5. Set the clip length back to 10s, close every tab opened, and stop.

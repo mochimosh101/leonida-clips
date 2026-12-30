@@ -45,13 +45,13 @@ def posts():
 
 
 def grok_ready():
-    """A Grok story is cut, reviewed and allowed to post."""
+    """A Grok story is cut, reviewed, watched and allowed to post."""
     cur = _load("state/grok-stories.json", "current") or {}
     try:
         on = "grok_story_post: true" in open(os.path.join(ROOT, "config.roblox.yaml")).read()
     except FileNotFoundError:
         on = False
-    return on and cur.get("status") == "ready"
+    return on and cur.get("status") == "ready" and bool(cur.get("watched"))
 
 
 def decide(fmt, now=None):

@@ -788,7 +788,7 @@ def advance(cfg: dict, state: dict, clips: str) -> None:
         cur["qa"] = report[:3000]
         print(f"QA reviewer: {report}")
         if med >= float(cfg.get("skit_pass_median", 8)):
-            cur["status"] = "ready"
+            cur["status"], cur["watched"] = "ready", False
             return
         os.replace(out, os.path.join(clips, f"held-{cur['id']}.mp4"))
         fixes = fixes_for(cfg, cur, clips, report)
@@ -832,6 +832,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("clips")
     ap.add_argument("--dry-run", action="store_true", help="never upload")
+    ap.add_argument("--watched", default="", help="id of the finished story whose frames a session has looked at: it may post")
     ap.add_argument("--config", default="config.roblox.yaml")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(os.path.join(ROOT, a.config)))
@@ -839,7 +840,11 @@ def main() -> int:
     try:
         advance(cfg, state, a.clips)
         cur = state["current"]
-        if cur and cur["status"] == "ready" and not a.dry_run and cfg.get("grok_story_post", False):
+        if cur and cur["status"] == "ready" and a.watched == cur["id"]:
+            cur["watched"] = True
+        if cur and cur["status"] == "ready" and not cur.get("watched"):
+            print(f"{cur['id']} is cut and reviewed; it posts once a session has watched it (input watched)")
+        elif cur and cur["status"] == "ready" and not a.dry_run and cfg.get("grok_story_post", False):
             from scripts import rotation
             ok, why = rotation.decide("grok")
             print(f"rotation: {why}")

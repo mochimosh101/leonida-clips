@@ -13,6 +13,10 @@ on:
         description: "Never upload"
         type: boolean
         default: false
+      watched:
+        description: "Id of the finished story whose frames were looked at: it may post"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -46,7 +50,8 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-        run: python -m skits.grok_story /tmp/clips ${{ inputs.dry_run && '--dry-run' || '' }}
+          WATCHED: ${{ inputs.watched }}
+        run: python -m skits.grok_story /tmp/clips --watched "$WATCHED" ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Save the story and its cut
         if: always()
         run: |
