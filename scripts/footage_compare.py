@@ -13,8 +13,10 @@ old+=[(p["bottom_clip"],"bottom",p["title"]) for p in f if p.get("bottom_clip")]
 old+=[(p["footage_clip"],"full",p["hook"]) for p in r if p.get("format")=="series" and p.get("posted_at","0")<"2026-12-29T13"][-12:]
 ids=[i for i,_,_ in old]; got={c.id:c for c in twitch.clips_by_id(list(dict.fromkeys(ids)))}
 res={"pool":[], "old":[]}
+for c in pool[:3]:
+    subprocess.run(['yt-dlp','--no-warnings','-F',c.url]); subprocess.run(['yt-dlp','--no-warnings','-f','best[ext=mp4]/best','--print','PICKED %(format_id)s %(width)sx%(height)s',c.url])
 def sheet(path,name):
-    subprocess.run(["ffmpeg","-v","error","-y","-i",path,"-vf","fps=1/5,scale=240:-2,tile=6x1","-frames:v","1",f"{OUT}/{name}.jpg"])
+    subprocess.run(["ffmpeg","-v","error","-y","-i",path,"-vf","fps=1/5,scale=240:136,tile=6x1","-frames:v","1",f"{OUT}/{name}.jpg"])
 def one(c,views,tag,kind):
     p=f"{W}/small-{c.id}.mp4"
     try:

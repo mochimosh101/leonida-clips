@@ -89,7 +89,9 @@ def picture_score(m: dict | None) -> float:
 
 
 def _small_copy(clip, out: str) -> str:
-    subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "worst[height>=360]/worst", "-o", out, clip.url],
+    # Twitch also offers upright "portrait" copies with the facecam on top; only the wide ones show the gameplay
+    subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f",
+                    "worst[format_id!*=portrait][height>=360]/worst[format_id!*=portrait]", "-o", out, clip.url],
                    check=True, timeout=180)
     return out
 
