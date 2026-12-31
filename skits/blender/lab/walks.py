@@ -12,7 +12,7 @@ def barry_(n,**T): B=make_barry(); B.watch.scale=(.001,)*3; act(B,n,**A(dict(moo
 def p1(n,L):
     sq(n); B=barry_(n); M,_=go(B,n,(-5.2,1.8),90,-20,[(14,1.8)],'Walk',rate=1.25 if OLD else 1.); M.bake(); r_=lambda f:float(M.root(f)[0][0])
     asleep('teacher',n,7.5,5.4,-20); guy('tom',n,-3.5,5.8,20,False,mood=[(1,'happy')])
-    def g(u,f): x=r_(f)+.3; return (x,-8.2,3.0),(x,2,2.95),30,None,0
+    def g(u,f): x=r_(f)+.3; return (x,-8.2,3.0),(x,2,2.95),25,None,0
     cut(n,g,2.2)
 def p2(n,L):
     sq(n); B=barry_(n,mood=[(1,'smug')]); M,_=go(B,n,(.4,7.6),0,-10,[(.2,-3.2)],'Proud'); M.bake(); guy('teacher',n,-3.6,5.0,30,False,mood=[(1,'happy')]); guy('tom',n,4.2,5.4,-30,False,mood=[(1,'joy')])
