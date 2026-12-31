@@ -7,7 +7,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; D=bpy.dat
 CT=.92 # height of the counter top
 def link(o): S.collection.objects.link(o); return o
 def bounds(obs):
-    bpy.context.view_layer.update(); P=[o.matrix_world@Vector(c) for o in obs if o.type=="MESH" for c in o.bound_box]
+    bpy.context.view_layer.update(); P=[o.matrix_world@v.co for o in obs if o.type=="MESH" for v in o.data.vertices]
     return Vector(map(min,zip(*P))),Vector(map(max,zip(*P)))
 CACHE={}
 def load(name):
@@ -17,7 +17,7 @@ def load(name):
     return obs
 def put(name,x,y,z,rot=0,h=None,s=None,pick=None,tilt=(0,0),sxyz=None):
     """stands a model on (x,y,z), turned by rot degrees, h = wanted height in metres"""
-    obs=load(name); keep=[o for o in obs if o.type=="MESH" and "LOD1" not in o.name and "LOD2" not in o.name and (not pick or any(p in o.name for p in pick))]
+    obs=load(name); keep=[o for o in obs if o.type=="MESH" and not any(q in o.name for q in("LOD1","LOD2","wdg","WDG","rotator","widget")) and (not pick or any(p in o.name for p in pick))]
     print("MODEL",name,[(o.name,[round(v,3) for v in o.dimensions],[round(v,2) for v in o.matrix_world.translation]) for o in obs if o.type=="MESH"][:14],flush=True)
     bpy.context.view_layer.update(); W={o:o.matrix_world.copy() for o in keep}
     for o in obs:
@@ -90,18 +90,18 @@ def curtain(x0,x1):
 curtain(-WX-.03,-WX+.17); curtain(WX-.17,WX+.03)
 prim("cylinder",brass,(0,-.055,W1+.005),rot=(0,90,0),radius=.007,depth=1.28)
 # far lights outside: other people's windows
-for i in range(26): prim("ico_sphere",mat("far",emit=(1,.62+.2*random.random(),.3),es=30),(random.uniform(-9,9),random.uniform(16,30),random.uniform(-.6,1.5)),radius=random.uniform(.05,.12))
+for i in range(26): prim("ico_sphere",mat("far",emit=(1,.62+.2*random.random(),.3),es=60),(random.uniform(-9,9),random.uniform(16,30),random.uniform(-.6,1.5)),radius=random.uniform(.05,.12))
 hill=mat("hill",(.02,.03,.03),1)
 for i in range(60): prim("ico_sphere",hill,(random.uniform(-26,26),random.uniform(30,40),random.uniform(-1.6,-.2)),scale=(random.uniform(1.5,3),1,random.uniform(1.4,3.4)),radius=1,subdivisions=3)
 # ---- furniture and objects
 for x in(-1.37,-.44,.5): put("painted_wooden_cabinet",x,-.3,0,0,sxyz=(.78,.93,.74))
 put("electric_stove",1.25,-.33,0,0,h=CT+.0); put("pot_enamel_01",1.36,-.2,CT-.005,25)
-put("vintage_electric_kettle",.50,-.29,CT,200)
-put("wooden_cutting_board",-.36,-.37,CT,12); put("croissant",-.40,-.38,CT+.041,35); put("croissant",-.27,-.31,CT+.041,-25); put("fish_knife",-.17,-.46,CT+.002,75)
+kt=put("vintage_electric_kettle",.47,-.29,CT,28); bpy.context.view_layer.update(); spout=min((o.matrix_world@v.co for o in kt for v in o.data.vertices),key=lambda p:p.x); print("SPOUT",spout)
+put("wooden_cutting_board",-.36,-.37,CT,12); put("croissant",-.40,-.38,CT+.041,35); put("croissant",-.27,-.31,CT+.041,-25); put("fish_knife",-.62,-.56,CT+.001,70,tilt=(90,0))
 put("lemon",.07,-.47,CT,30,tilt=(82,10)); put("lemon",.155,-.42,CT,120,tilt=(80,0)); put("lemon",.09,-.375,CT,200,tilt=(85,0)); put("food_apple_01",.20,-.50,CT,40); put("food_lime_01",.235,-.40,CT,40,tilt=(70,0))
-put("tea_set_01",-.86,-.34,CT,0)
+ts=put("tea_set_01",-1.16,-.34,CT,0); T={o.name:bounds([o]) for o in ts}; [print("TEA",k,[round(q,3) for q in(*a,*b)]) for k,(a,b) in T.items()]; cup=max((v for k,v in T.items() if "cup" in k and "sugar" not in k and "saucer" not in k),key=lambda v:v[1].x-1.5*v[0].y); cup=Vector(((cup[0].x+cup[1].x)/2,(cup[0].y+cup[1].y)/2,cup[1].z)); print("CUP",cup)
 put("jug_01",.84,-.17,CT,160)
-for i,(a,b,r) in enumerate(((8,10,20),(-9,7,140),(3,-13,250))): put("wooden_spoon",.84+.02*math.cos(i*2.1),-.17+.02*math.sin(i*2.1),CT+.03,r,tilt=(a+180*0,b),h=None)
+for i,(a,b,r) in enumerate(((8,10,20),(-9,7,140),(3,-13,250))): put("wooden_spoon",.84+.02*math.cos(i*2.1),-.17+.02*math.sin(i*2.1),CT+.03,r,tilt=(80+a,b))
 cs=put("wooden_candlestick",-.62,-.17,CT,0)
 put("potted_plant_04",-.36,-.03,W0,0,h=.17); put("potted_plant_01",.40,-.03,W0,60,h=.30)
 put("alarm_clock_01",.16,-.03,W0,15,h=.12)
@@ -111,7 +111,7 @@ for x0,x1 in((-1.75,-.78),(.80,1.75)):
     box(x0,x1,-.23,-.0,1.60,1.628,oak,.003)
     for x in(x0+.1,x1-.1): box(x-.012,x+.012,-.2,0,1.49,1.6,brass,.002)
 put("brass_pot_01",-1.5,-.12,1.628,30,h=.17); put("ceramic_vase_02",-1.24,-.12,1.628,0,h=.2); put("wooden_bowl_02",-.98,-.12,1.628,40,h=.09); put("long_life_food",1.1,-.12,1.628,0); put("brass_pan_01",1.55,-.12,1.628,0,h=.1)
-put("wine_bottles_01",-1.55,-.12,CT,0); put("yellow_onion",-1.28,-.42,CT,0); put("yellow_onion",-1.37,-.37,CT,80); put("food_pears_asian_01",1.8,-.35,CT,0)
+put("yellow_onion",1.66,-.42,CT,0); put("yellow_onion",1.74,-.52,CT,80); put("food_pears_asian_01",1.8,-.35,CT,0)
 put("wicker_basket_02",-.95,-.95,0,20,h=.34); put("painted_wooden_chair_01",.35,-1.55,0,150)
 # crumbs and spilled sugar
 cr=mat("crumb",(.55,.28,.09),.8); su=mat("sugar",(.9,.88,.84),.3,sub=.3)
@@ -119,7 +119,7 @@ def bits(m,n,cx,cy,r,s0,s1,z=CT):
     for i in range(n):
         a=random.random()*6.283; q=r*random.random()**.7; s=random.uniform(s0,s1); o=prim("ico_sphere",m,(cx+q*math.cos(a),cy+q*.7*math.sin(a),z+s*.4),scale=(1,random.uniform(.5,1),random.uniform(.4,.8)),rot=(random.random()*360,random.random()*360,0),radius=s,subdivisions=1)
         for p in o.data.polygons: p.use_smooth=False
-bits(cr,90,-.39,-.42,.10,.0006,.0024,CT+.041); bits(cr,70,-.36,-.53,.13,.0005,.002); bits(su,160,-.72,-.47,.05,.0004,.0009)
+bits(cr,90,-.39,-.42,.10,.0006,.0024,CT+.041); bits(cr,70,-.36,-.53,.13,.0005,.002); bits(su,200,cup.x-.05,cup.y-.10,.05,.0004,.0009)
 # ---- the little post office under the window
 PX=.0
 def arch(w,h,y0,y1,m,x=PX,z=CT,name="arch",bev=.0006):
@@ -127,12 +127,12 @@ def arch(w,h,y0,y1,m,x=PX,z=CT,name="arch",bev=.0006):
     f=[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]+[(i,i+k,(i+1)%k+k,(i+1)%k) for i in range(k)]; me=D.meshes.new(name); me.from_pydata(v,[],f); me.validate(); me.materials.append(m); o=link(D.objects.new(name,me)); b=o.modifiers.new("b","BEVEL"); b.width=bev; b.segments=2; b.limit_method="ANGLE"; return o
 arch(.050,.080,-.0135,-.004,oak); arch(.040,.074,-.0155,-.006,blue)
 prim("uv_sphere",brass,(PX+.0135,-.0175,CT+.034),radius=.0021); box(PX-.0095,PX+.0095,-.0168,-.0150,CT+.040,CT+.0445,brass,.0004)
-glassw=mat("warmglass",(1,.7,.3),.3,emit=(1,.55,.18),es=9); prim("cylinder",glassw,(PX,-.0150,CT+.0595),rot=(90,0,0),radius=.0065,depth=.0022)
+glassw=mat("warmglass",(1,.7,.3),.3,emit=(1,.55,.18),es=2.6); prim("cylinder",glassw,(PX,-.0150,CT+.0595),rot=(90,0,0),radius=.0065,depth=.0022)
 box(PX-.019,PX+.019,-.034,-.017,CT,CT+.0012,mat("mat",(.24,.13,.06),1),.0003)
 black=mat("iron",(.03,.03,.035),.45,.8); lx=PX+.036
 prim("cylinder",black,(lx,-.017,CT+.066),rot=(90,0,0),radius=.0007,depth=.018); prim("cylinder",glassw,(lx,-.024,CT+.0555),radius=.0032,depth=.0085); prim("cone",black,(lx,-.024,CT+.0617),radius1=.0050,radius2=.0008,depth=.0042); prim("cylinder",black,(lx,-.024,CT+.0506),radius=.0040,depth=.0014)
 for a in range(4): prim("cylinder",black,(lx+.0033*math.cos(a*1.571+.78),-.024+.0033*math.sin(a*1.571+.78),CT+.0555),radius=.00035,depth=.009)
-light("POINT",(lx,-.030,CT+.0550),.035,WARM,.004)
+light("POINT",(lx,-.030,CT+.0550),.06,WARM,.004,vis=False)
 red=mat("red",(.52,.03,.025),.32); bx=PX-.045 # letter box
 prim("cylinder",red,(bx,-.030,CT+.016),radius=.0095,depth=.032); prim("uv_sphere",red,(bx,-.030,CT+.032),scale=(1,1,.55),radius=.0098); prim("cylinder",black,(bx,-.030,CT+.0012),radius=.0108,depth=.0026); prim("cylinder",red,(bx,-.030,CT+.0305),radius=.0104,depth=.0016); box(bx-.0055,bx+.0055,-.0402,-.0385,CT+.0245,CT+.0262,black,.0002); box(bx-.0048,bx+.0048,-.0400,-.0385,CT+.0115,CT+.0185,mat("card",(.85,.82,.74),.7),.0002)
 def words(s,loc,size,m,rot=(90,0,0)):
@@ -149,14 +149,14 @@ def at(x,y,z,rx=0,ry=0,rz=0): return Matrix.Translation((x,y,z))@Euler([math.rad
 for i in range(9): letter(at(PX+.066+random.uniform(-.001,.001),-.034+random.uniform(-.001,.001),CT+.0008+i*.00125,0,0,random.uniform(-14,14)),pap[i%4],1,i==8)
 letter(at(PX+.052,-.0195,CT+.0066,72,0,8),pap[0]); letter(at(PX+.012,-.049,CT+.0008,0,0,-28),pap[3]); letter(at(PX-.022,-.058,CT+.0008,0,0,35),pap[2])
 # one letter that fell on the breadboard, and one leaning on the teacup
-letter(at(-.335,-.405,CT+.0422,0,0,-20),pap[0]); letter(at(-.70,-.44,CT+.0008,0,0,30),pap[3])
+letter(at(-.335,-.405,CT+.0422,0,0,-20),pap[0]); letter(at(cup.x+.035,cup.y-.088,CT+.0008,0,0,30),pap[3])
 # ---- flames and steam
 def flame(x,y,z,k=1):
-    fm=mat("flame",(1,.6,.2),1,emit=(1,.50,.14),es=26); o=prim("uv_sphere",fm,(x,y,z+.011*k),scale=(.42,.42,1.15),radius=.0095*k)
+    fm=mat("flame",(1,.6,.2),1,emit=(1,.50,.14),es=5.5); o=prim("uv_sphere",fm,(x,y,z+.011*k),scale=(.42,.42,1.15),radius=.0095*k)
     for v in o.data.vertices:
         t=max(0,v.co.z/(.0095*k)); v.co.x*=1-.72*t; v.co.y*=1-.72*t
-    prim("cylinder",black,(x,y,z-.001),radius=.0007,depth=.006); l=light("POINT",(x,y-.004,z+.015),.9,(1,.5,.18),.006); return o,l
-_,top=bounds(cs); FL=flame(-.62,-.17,top.z+.004)
+    l=light("POINT",(x,y-.004,z+.015),1.6,(1,.5,.18),.006,vis=False); return o,l
+_,top=bounds(cs); FL=flame(-.62,-.17,top.z-.005)
 STEAM=[]
 def steam(x,y,z,w,h,dens,seed,lean=0):
     m=D.materials.new("steam"); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); out=n.new("ShaderNodeOutputMaterial"); mx=n.new("ShaderNodeMixShader"); tr=n.new("ShaderNodeBsdfTransparent"); df=n.new("ShaderNodeBsdfTranslucent"); df.inputs[0].default_value=(1,1,1,1); d2=n.new("ShaderNodeBsdfDiffuse"); d2.inputs[0].default_value=(1,1,1,1); ad=n.new("ShaderNodeMixShader"); l.new(df.outputs[0],ad.inputs[1]); l.new(d2.outputs[0],ad.inputs[2])
@@ -172,27 +172,28 @@ def steam(x,y,z,w,h,dens,seed,lean=0):
     X,Z=sp.outputs[0],sp.outputs[2]; half=ma("ADD",.10,ma("MULTIPLY",Z,.36)); side=ma("MAXIMUM",ma("SUBTRACT",1,ma("DIVIDE",ma("ABSOLUTE",ma("SUBTRACT",X,.5)),half)),0); up=ma("MULTIPLY",ma("MINIMUM",ma("MULTIPLY",Z,9),1),ma("POWER",ma("SUBTRACT",1,Z),1.3)); al=ma("MULTIPLY",ma("MULTIPLY",ma("MULTIPLY",r.outputs[0],side),up),dens)
     l.new(al,mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(ad.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
     me=D.meshes.new("steam"); me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2+lean,0,h),(-w/2+lean,0,h)],[],[(0,1,2,3)]); me.materials.append(m); o=link(D.objects.new("steam",me)); o.location=(x,y,z); o.visible_shadow=False; STEAM.append((o,mp,no,seed)); return o
-SP=eval(os.environ.get("SPOUT","(.36,-.24,1.13)")); TC=eval(os.environ.get("CUP","(-.70,-.36,.985)"))
-steam(*SP,.16,.38,1.7,1.3,-.03); steam(SP[0]+.01,SP[1]+.015,SP[2],.13,.34,1.3,7.7,-.02); steam(*TC,.09,.17,1.0,3.1); steam(1.36,-.2,CT+.17,.16,.35,.5,5.5)
+SP=tuple(spout-Vector((.004,0,.004))); TC=tuple(cup-Vector((0,0,.012)))
+steam(*SP,.17,.40,2.6,1.3,-.03); steam(SP[0]+.01,SP[1]+.015,SP[2],.14,.36,2.2,7.7,-.02); steam(*TC,.10,.20,1.9,3.1); steam(1.40,-.2,CT+.165,.17,.36,1.3,5.5)
 # ---- light: cold evening outside, small warm lamps inside
-w=D.worlds.new("w"); S.world=w; w.use_nodes=True; n=w.node_tree.nodes; l=w.node_tree.links; e=n.new("ShaderNodeTexEnvironment"); e.image=D.images.load(f"{A}/qwantani_dusk_2_puresky.hdr"); mp=n.new("ShaderNodeMapping"); tc=n.new("ShaderNodeTexCoord"); l.new(tc.outputs["Generated"],mp.inputs[0]); l.new(mp.outputs[0],e.inputs[0]); mp.inputs["Rotation"].default_value=(0,0,math.radians(float(os.environ.get("SKY","0")))); g=n.new("ShaderNodeMix"); g.data_type="RGBA"; g.blend_type="MULTIPLY"; g.inputs[0].default_value=1; g.inputs[7].default_value=(1.0,.80,1.12,1); l.new(e.outputs[0],g.inputs[6]); l.new(g.outputs[2],n["Background"].inputs[0]); n["Background"].inputs[1].default_value=float(os.environ.get("SKYW","1.0"))
-light("AREA",(0,.35,1.55),14,COLD,1.1,(0,-1,1.1),False,.9)
-light("POINT",(-.12,-.50,1.70),9,WARM,.05,vis=False); prim("uv_sphere",mat("bulb",(1,.8,.5),.4,emit=(1,.62,.3),es=14),(-.12,-.5,1.725),scale=(1,1,.4),radius=.055)
-light("AREA",(-1.26,-.12,1.592),5,WARM,.8,(-1.26,-.2,.9),False,.05); light("AREA",(1.27,-.12,1.592),5,WARM,.8,(1.27,-.2,.9),False,.05)
-light("AREA",(.4,-2.8,2.5),7,(1,.62,.36),1.6,(0,-.6,.9),False)
+w=D.worlds.new("w"); S.world=w; w.use_nodes=True; n=w.node_tree.nodes; l=w.node_tree.links; e=n.new("ShaderNodeTexEnvironment"); e.image=D.images.load(f"{A}/qwantani_dusk_2_puresky.hdr"); mp=n.new("ShaderNodeMapping"); tc=n.new("ShaderNodeTexCoord"); l.new(tc.outputs["Generated"],mp.inputs[0]); l.new(mp.outputs[0],e.inputs[0]); mp.inputs["Rotation"].default_value=(0,0,math.radians(float(os.environ.get("SKY","0")))); g=n.new("ShaderNodeMix"); g.data_type="RGBA"; g.blend_type="MULTIPLY"; g.inputs[0].default_value=1; g.inputs[7].default_value=(1.05,.70,1.10,1); gm=n.new("ShaderNodeGamma"); gm.inputs[1].default_value=1.9; l.new(e.outputs[0],gm.inputs[0]); l.new(gm.outputs[0],g.inputs[6]); l.new(g.outputs[2],n["Background"].inputs[0]); n["Background"].inputs[1].default_value=float(os.environ.get("SKYW","0.5"))
+light("AREA",(0,.35,1.55),11,COLD,1.1,(0,-1,1.1),False,.9)
+light("POINT",(-.12,-.50,1.70),20,WARM,.05,vis=False); prim("uv_sphere",mat("bulb",(1,.8,.5),.4,emit=(1,.62,.3),es=14),(-.12,-.5,1.725),scale=(1,1,.4),radius=.055)
+light("AREA",(-1.26,-.12,1.592),9,WARM,.8,(-1.26,-.2,.9),False,.05); light("AREA",(1.27,-.12,1.592),9,WARM,.8,(1.27,-.2,.9),False,.05)
+light("AREA",(.4,-2.8,2.5),26,(1,.62,.36),1.6,(0,-.6,.9),False)
 # ---- camera: (seconds, from, to, look from, look to, lens, f-stop, focus point)
+KX,KY=spout.x,spout.y
 SHOTS=[
-(60,(-.20,-1.22,1.03),(-.14,-.98,1.02),(.02,0,1.20),(.02,0,1.19),30,5.6,(.05,-.3,1.0)),        # 1 the whole counter, low, closer
-(24,(.20,-.60,1.05),(.27,-.61,1.05),(.42,-.27,1.09),(.45,-.27,1.09),50,2.8,(.40,-.27,1.08)),       # 2 kettle boils
-(24,(.02,-.63,.945),(.09,-.63,.945),(.12,-.30,.985),(.16,-.30,.985),30,4,(.12,-.45,.96)),        # 3 fruit like boulders
-(23,(-.52,-.56,.985),(-.475,-.575,.985),(-.37,-.38,.972),(-.36,-.38,.972),50,4,(-.37,-.41,.97)),       # 4 crumbs and a letter on the board
-(24,(.02,-.60,1.10),(.02,-.50,1.10),(.02,0,1.27),(.02,0,1.27),32,4,(.1,-.03,1.12)),         # 5 window sill at dusk
-(23,(-.66,-.64,.975),(-.70,-.62,.975),(-.76,-.34,.965),(-.78,-.34,.965),45,3.2,(-.72,-.38,.96)),      # 6 tea
-(24,(-.35,-1.15,.05),(-.25,-1.15,.05),(.35,0,.62),(.42,0,.62),24,8,(.3,-.6,.4)),         # 7 from the floor, everything is a tower
-(23,(-.80,-.36,1.16),(-.77,-.39,1.165),(-.61,-.16,1.155),(-.61,-.16,1.155),65,2.4,(-.62,-.17,1.155)),     # 8 candle flame
-(24,(-.42,-.62,1.62),(-.28,-.62,1.62),(-.34,-.33,.92),(-.20,-.33,.92),32,8,(-.3,-.37,.95)),       # 9 from above
-(23,(1.05,-.72,1.02),(1.09,-.70,1.02),(1.33,-.2,1.03),(1.34,-.2,1.03),40,4,(1.36,-.22,1.0)),       # 10 pot on the stove
-(40,(-.03,-.235,.952),(-.012,-.165,.953),(.004,0,.968),(.004,0,.966),40,7,(.0,-.02,.96)),        # 11 the little post office
+(60,(.00,-1.34,1.05),(.02,-1.08,1.03),(.05,0,1.20),(.05,0,1.18),27,6.3,(.05,-.35,1.0)),        # 1 the whole counter, low, closer
+(24,(KX+.02,KY-.40,1.10),(KX+.08,KY-.40,1.10),(KX+.05,KY,1.135),(KX+.07,KY,1.135),36,4,(KX,KY,1.1)),       # 2 kettle boils
+(24,(-.13,-.60,.950),(-.10,-.63,.950),(.12,-.42,.985),(.13,-.42,.985),28,9,(.08,-.47,.96)),        # 3 fruit like boulders
+(23,(-.20,-.62,1.015),(-.235,-.625,1.015),(-.345,-.39,.972),(-.350,-.39,.972),36,9,(-.335,-.41,.965)),       # 4 crumbs and a letter on the board
+(24,(.02,-.72,1.20),(.02,-.60,1.20),(.02,0,1.31),(.02,0,1.31),26,5.6,(.1,-.03,1.15)),         # 5 window sill at dusk
+(23,(cup.x+.10,cup.y-.28,.995),(cup.x+.055,cup.y-.285,.995),(cup.x,cup.y,.985),(cup.x-.005,cup.y,.985),36,7,(cup.x,cup.y-.035,.96)),      # 6 tea
+(24,(-.45,-1.25,.05),(-.33,-1.25,.05),(.35,-.2,.62),(.45,-.2,.62),23,9,(.3,-.6,.4)),         # 7 from the floor, everything is a tower
+(23,(-.80,-.40,1.165),(-.765,-.425,1.165),(-.62,-.17,1.150),(-.62,-.17,1.150),58,4,(-.62,-.17,1.15)),     # 8 candle flame
+(24,(-.46,-.60,1.66),(-.30,-.60,1.66),(-.38,-.33,.92),(-.22,-.33,.92),30,9,(-.3,-.37,.95)),       # 9 from above
+(23,(1.05,-.72,1.02),(1.09,-.70,1.02),(1.33,-.2,1.04),(1.34,-.2,1.04),36,5,(1.36,-.22,1.0)),       # 10 pot on the stove
+(42,(-.035,-.40,.957),(-.008,-.262,.956),(.002,0,.972),(.002,0,.968),40,11,(.0,-.02,.96)),        # 11 the little post office
 ]
 cam=link(D.objects.new("cam",D.cameras.new("cam"))); S.camera=cam; cam.data.clip_start=.004; cam.data.dof.use_dof=True
 def pose(i,u):
@@ -200,9 +201,9 @@ def pose(i,u):
 def tick(sec):
     for o,mp,no,sd in STEAM:
         mp.inputs["Location"].default_value=(0,0,-sec*1.5); no.inputs["W"].default_value=sd+sec*.55; o.rotation_euler=(0,0,math.atan2(cam.location.y-o.location.y,cam.location.x-o.location.x)+math.pi/2)
-    k=1+.10*math.sin(sec*11)+.06*math.sin(sec*23+1); FL[0].scale=(.42*(2-k),.42*(2-k),1.15*k); FL[0].rotation_euler=(0,.09*math.sin(sec*7),0); FL[1].data.energy=.9*k
+    k=1+.10*math.sin(sec*11)+.06*math.sin(sec*23+1); FL[0].scale=(.42*(2-k),.42*(2-k),1.15*k); FL[0].rotation_euler=(0,.09*math.sin(sec*7),0); FL[1].data.energy=1.6*k
 R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=int(os.environ.get("SPP","96")); c.use_adaptive_sampling=True; c.adaptive_threshold=float(os.environ.get("ADA","0.03")); c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=7; c.diffuse_bounces=3; c.glossy_bounces=4; c.transmission_bounces=4; c.transparent_max_bounces=12; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False; c.seed=1
-R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=int(os.environ.get("PCT","50")); R.use_persistent_data=True; R.fps=24; R.image_settings.file_format="PNG"; S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=float(os.environ.get("EXPO","0"))
+R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=int(os.environ.get("PCT","50")); R.use_persistent_data=True; R.fps=24; R.image_settings.file_format="PNG"; S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=float(os.environ.get("EXPO","0.35"))
 os.makedirs("out",exist_ok=True); import time
 def shoot(i,u,sec,name):
     t=time.time(); pose(i,u); tick(sec); R.filepath=os.path.abspath("out/"+name); bpy.ops.render.render(write_still=True); print("FRAME",name,round(time.time()-t,1),"s",flush=True)
