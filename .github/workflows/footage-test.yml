@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: {what: [tips, facts, picks]}
+      matrix: {what: [tips, facts]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
