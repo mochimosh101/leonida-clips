@@ -43,7 +43,8 @@ GROUPS = [
 ]
 _STEM = {w: i for i, g in enumerate(GROUPS) for w in g.split()}
 _SMALL = set("the a an of in on to and or with for from at by is it his her gta six vi 6 open world gameplay footage "
-             "only never story cutscene down through while".split())
+             "only never story cutscene down through while what was i me my you your this that if so not no one do does did how "
+             "why who when just get got has have are can like out up into them they".split())
 
 
 def _words(s: str) -> set[str]:
