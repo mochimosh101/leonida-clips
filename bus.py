@@ -77,7 +77,7 @@ def card(name,i,size):
     me.materials.append(m); IM.append((t,e)); return link(D.objects.new(name,me))
 CARD={}
 for i,k in enumerate(ORDER):
-    if k=="nib": o=card(k,i,.78); o.location=(-.02,-.10,.76)
+    if k=="nib": o=card(k,i,.78); o.location=(-.02,-.10,.84)
     else: x,y,z=SEAT[k]; o=card(k,i,dict(long=1.28,moths=1.16).get(k,1.08)); o.location=(x,y-.05,z+.535)
     if k=="moths": o.location=(.56,2.78,1.34)
     CARD[k]=o
