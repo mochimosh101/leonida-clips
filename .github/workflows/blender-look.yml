@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/rig-test"]
+    branches: ["blender-look/crumbs-sweep"]
 
 permissions:
   contents: write
@@ -26,12 +26,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
-      - name: Render old and new
-        env: { J: "${{ matrix.k }}", SPP: "11", PCT: "100", BLUR: "1" }
+      - name: Quick look at every second frame
+        env: { J: "${{ matrix.k }}", SPP: "3", PCT: "40", SHUT: "0.2", OUT: frames }
         run: |
           set -o pipefail
-          export OLD=$((J%2)); export FR=$(python -c "import os;j=int(os.environ['J'])//2;print(','.join(map(str,range(1+75*j,76+75*j))))"); export OUT=$PWD/frames/$OLD
-          python skits/blender/lab/rigtest.py | grep FRAME
+          N=2764
+          export FR=$(seq -s, $((1 + J*346)) 2 $(( (J+1)*346 < N ? (J+1)*346 : N )))
+          python skits/blender/lab/crumbs.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
@@ -48,4 +49,4 @@ jobs:
           mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/rig-test"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/crumbs-sweep"

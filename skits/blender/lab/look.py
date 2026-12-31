@@ -106,7 +106,7 @@ def groom(C,kind,belt=True,brow=hb):
     C.done=1; J=C.J; h=J['head']; t=J['torso']; sk=[o for o in h.children if o.type=='MESH'][0].data.materials[0]
     for i,(o,sc) in enumerate(C.eyes): s=-1 if i==0 else 1; o.location.x=s*.28; o.location.z=.79; ball(.036,white,(.030,-.088,.042),o,(1.2,1.6,.8),8); ball(.018,white,(-.03,-.09,-.045),o,(1.2,1.6,.8),6); C.eyes[i]=(o,(1.35,.34,1.9))
     face(C,sk,brow); [ball(.12,blush2,(s*.49,-.635,.50),h,(1.1,.12,.6),10) for s in(-1,1)] if kind in('kev','mayor','nan','baker','w0','w3') else None; softbox((.17,.12,.15),sk,(0,-.67,.62),h,.055,None,cuts=5)
-    for m in[next(o for o in q.children if o.type=='MESH').data.materials[0] for q in(t,J['hpL'],J['elL'])]+[denim]: fibre(m) if m not in(sk,steel_) else None
+    for m in(J['mats'] if 'mats' in J else [next(o for o in q.children if o.type=='MESH').data.materials[0] for q in(t,J['hpL'],J['elL'])])+[denim]: fibre(m) if m not in(sk,steel_) else None
     if belt: box((2.09,1.13,.22),leather,(0,0,.12),t,.04,2); box((.36,.08,.28),gold,(0,-.59,.12),t,.04,2); box((.20,.10,.13),leather,(0,-.60,.12),t,.02,1)
     B=lambda sz,m,l,r=None,bev=.04: softbox(sz,m,(l[0],l[1]-.035,l[2]),t,min(bev,min(sz)*.48),None,r,cuts=7)
     if kind=='kev': crop(h,hy,2,'messy'); [B((.62,.10,1.75),denim,(s*.70,-.52,1.10)) for s in(-1,1)]; B((2.06,.12,1.75),denim,(0,.52,1.1)); [B((.46,.13,.34),denim,(s*.36,-.56,1.86),(0,D(s*28),0)) for s in(-1,1)]; [B((.34,.06,.30),denim,(s*.70,-.59,1.25)) for s in(-1,1)]; [ball(.05,gold,(s*.44,-.59,1.0-.35*q),t,seg=8) for s in(-1,1) for q in(0,1,-1)]
