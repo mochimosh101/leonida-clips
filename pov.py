@@ -37,7 +37,7 @@ light("POINT",(.1,DY-.5,2.2),1.1,COLD,.2,vis=False)
 # the drawing: a paper-flat figure that keeps its own colours but takes a little of the room's light
 def card(name,file,w,h):
     m=D.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); t=n.new("ShaderNodeTexImage"); t.image=D.images.load(os.path.abspath(file)); t.extension="CLIP"; e=n.new("ShaderNodeEmission"); d=n.new("ShaderNodeBsdfDiffuse"); a=n.new("ShaderNodeAddShader"); tr=n.new("ShaderNodeBsdfTransparent"); mx=n.new("ShaderNodeMixShader"); out=n.new("ShaderNodeOutputMaterial")
-    l.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.42; l.new(t.outputs[0],d.inputs[0]); l.new(e.outputs[0],a.inputs[0]); l.new(d.outputs[0],a.inputs[1]); l.new(t.outputs[1],mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(a.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
+    l.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.62; l.new(t.outputs[0],d.inputs[0]); l.new(e.outputs[0],a.inputs[0]); l.new(d.outputs[0],a.inputs[1]); l.new(t.outputs[1],mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(a.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
     me=D.meshes.new(name); me.from_pydata([(-w/2,0,-h*.121),(w/2,0,-h*.121),(w/2,0,h*.879),(-w/2,0,h*.879)],[],[(0,1,2,3)]); uv=me.uv_layers.new(); 
     for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[i].uv=c
     me.materials.append(m); return link(D.objects.new(name,me)),t,e
@@ -49,7 +49,7 @@ for v,c in zip(eye.data.vertices,((-1,-1),(1,-1),(1,1),(-1,1))): v.co=(c[0]*.006
 eye.parent=hinge; bpy.context.view_layer.update(); eye.matrix_parent_inverse=hinge.matrix_world.inverted(); eye.location=(0,-.01655,CT+.0595)
 cam=link(D.objects.new("cam",D.cameras.new("cam"))); S.camera=cam; cam.data.clip_start=.004; cam.data.lens=24; cam.data.dof.use_dof=True
 HOME=Vector((-.035,-.35,CT)); GATE=Vector((0,-.030,CT))
-KEY=[(0,(.10,-3.42,1.50),(.16,-3.0,1.38)),(1.0,(.10,-3.36,1.50),(.12,-2.4,1.36)),(2.0,(.08,-2.85,1.50),(.0,-.35,1.12)),(4.9,(.02,-1.10,1.36),(-.03,-.35,1.05)),(5.2,(.02,-1.04,1.34),(-.035,-.35,1.045)),(6.9,(.01,-.92,1.24),(-.035,-.35,1.040)),(7.10,(.01,-.92,1.24),(-.035,-.35,1.06)),(7.28,(.02,-1.07,1.27),(-.035,-.35,1.10)),(8.5,(.02,-1.03,1.26),(-.035,-.35,1.08)),(9.3,(.01,-.92,1.20),(.0,-.05,.98)),(10.1,(.0,-.80,1.14),(.0,-.02,.965)),(11.6,(.0,-.33,.985),(.0,-.01,.968)),(13.0,(.0,-.255,.978),(.0,-.01,.972))]
+KEY=[(0,(.16,-3.42,1.50),(.20,-3.0,1.42)),(.8,(.12,-3.34,1.50),(.12,-2.4,1.36)),(1.8,(.08,-2.85,1.50),(.0,-.35,1.12)),(4.9,(.02,-.98,1.33),(-.03,-.35,1.05)),(5.2,(.02,-.93,1.30),(-.035,-.35,1.045)),(6.9,(.01,-.78,1.18),(-.035,-.35,1.040)),(7.10,(.01,-.78,1.18),(-.035,-.35,1.06)),(7.28,(.02,-.96,1.23),(-.035,-.35,1.11)),(8.5,(.02,-.93,1.22),(-.035,-.35,1.09)),(9.3,(.01,-.80,1.14),(.0,-.05,.98)),(10.1,(.0,-.62,1.08),(.0,-.02,.965)),(11.6,(.0,-.185,.976),(.0,-.01,.970)),(13.0,(.0,-.118,.979),(.0,-.01,.977))]
 def track(t):
     i=0
     while i<len(KEY)-2 and t>=KEY[i+1][0]: i+=1
@@ -57,10 +57,10 @@ def track(t):
 def smooth(t):
     w=[(track(max(0,min(13,t+d))),g) for d,g in((-.16,1),(-.08,2),(0,3),(.08,2),(.16,1))] if not 6.9<t<7.5 else [(track(t),1)]; z=sum(g for _,g in w); return sum((p[0]*g for p,g in w),Vector())/z,sum((p[1]*g for p,g in w),Vector())/z
 def pose(t):
-    loc,tg=smooth(t); step=P(1.1,1.5,t)*(1-P(4.7,5.1,t))+.35*P(8.9,9.3,t)*(1-P(11.2,11.7,t)); ph=t*2*math.pi*1.75
+    loc,tg=smooth(t); step=P(.9,1.3,t)*(1-P(4.7,5.1,t))+.35*P(8.9,9.3,t)*(1-P(11.2,11.7,t)); ph=t*2*math.pi*1.75
     loc+=Vector((.016*math.sin(ph/2),0,.020*abs(math.sin(ph/2))))*step+Vector((.0035*math.sin(t*1.7),0,.003*math.sin(t*2.3)))*(1 if t<10 else .25); tg+=Vector((.018*math.sin(ph/2+.6),0,.010*math.sin(ph)))*step
     if 7.08<t<8.0: q=(8.0-t)/.92*.010; tg+=Vector((q*math.sin(t*83),0,q*math.sin(t*71)))
-    cam.location=loc; cam.rotation_euler=((tg-loc).to_track_quat("-Z","Y").to_matrix().to_4x4()@Matrix.Rotation(.012*math.sin(ph/2)*step,4,"Z")).to_euler(); d=cam.data.dof; d.aperture_fstop=mix(3.2,9,P(9.5,11.5,t)); f=HOME if t<8.9 else HOME.lerp(GATE,P(8.9,9.6,t)); d.focus_distance=max(.05,(f+Vector((0,0,.05))-loc).dot((tg-loc).normalized())) if t>1.7 else mix(.45,2.4,P(.9,1.7,t))
+    cam.location=loc; cam.rotation_euler=((tg-loc).to_track_quat("-Z","Y").to_matrix().to_4x4()@Matrix.Rotation(.012*math.sin(ph/2)*step,4,"Z")).to_euler(); d=cam.data.dof; d.aperture_fstop=mix(3.2,9,P(9.5,11.5,t)); f=HOME if t<8.9 else HOME.lerp(GATE,P(8.9,9.6,t)); d.focus_distance=max(.05,(f+Vector((0,0,.05))-loc).dot((tg-loc).normalized())) if t>1.3 else mix(.45,2.4,P(.6,1.3,t))
 def tick(t):
     f=min(311,int(t*24+.01)); im=D.images.load(os.path.abspath(f"nib/n{f:04d}.png"),check_existing=True); NT.image=im; ET.image=im
     pos,sx,sz=HOME.copy(),1.,1.
@@ -72,7 +72,7 @@ def tick(t):
     left.location=HOME+Vector((0,.006,0)); left.hide_render=t<7.83; left.rotation_euler=(0,0,0)
     op=io(P(8.66,8.84,t))*(1-P(E["pop"]+.03,E["slam"]+.02,t)); hinge.rotation_euler=(0,0,math.radians(-112*op)); glow_in.data.energy=.10*op
     dark=t>E["slam"]; lit=t>=E["lit"]; PB.inputs["Emission Strength"].default_value=1.5 if not dark else 0.; PB.inputs["Base Color"].default_value=(1,.7,.3,1) if not dark else (.03,.02,.02,1); eye.hide_render=not lit
-    big.rotation_euler=(0,0,math.radians(104*io(P(.35,1.45,t))))
+    big.rotation_euler=(0,0,math.radians(mix(16,104,io(P(.0,1.15,t)))))
     for o,mp,no,sd in STEAM: mp.inputs["Location"].default_value=(0,0,-t*1.5); no.inputs["W"].default_value=sd+t*.55; o.rotation_euler=(0,0,math.atan2(cam.location.y-o.location.y,cam.location.x-o.location.x)+math.pi/2)
     k=1+.10*math.sin(t*11)+.06*math.sin(t*23+1); FL[0].scale=(.42*(2-k),.42*(2-k),1.15*k); FL[1].data.energy=1.6*k
 R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=int(os.environ.get("SPP","48")); c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=7; c.diffuse_bounces=3; c.glossy_bounces=4; c.transmission_bounces=4; c.transparent_max_bounces=14; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False; c.seed=1
