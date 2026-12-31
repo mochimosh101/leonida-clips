@@ -721,7 +721,8 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
             p = f"{work}/c{i}-{j}.png"
             caption(text, p, voice["colour"])
             caps.append((p, t + x, t + y, CAP_Y[c.get("caption", "top")]))
-        script += [dict(t0=t + x + 0.3, t1=t + y - 0.31, text=text, who=line["who"]) for x, y, text in ([] if silent else clauses(line["say"], words, dur))]
+        for x, y, text in [] if silent else clauses(line["say"], words, dur):        # a one-word clause keeps a sliver around its middle
+            script.append(dict(t0=t + min(x + 0.3, (x + y) / 2 - 0.05), t1=t + max(y - 0.31, (x + y) / 2 + 0.05), text=text, who=line["who"]))
         t += dur
     total = len(rows)
     bed(t, starts, f"{work}/bed.wav")
