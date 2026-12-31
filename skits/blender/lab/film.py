@@ -242,11 +242,11 @@ def solve(s):
                     p,yy=t0; v=F[b][1]['hp'+k]-np.array([*p,0]); d,l=v@fd(yy),v@sd(yy); B=(*stand(d,zh(k,b)),math.atan2(l,z[b]),yy)
             else: v=F[n][1]['hp'+k]-np.array([*t0[0],0]); yy=t0[1]; d,l=v@fd(yy),v@sd(yy); B=(*stand(d,zh(k,n)),math.atan2(l,z[n]),yy)
             if A is None: A=B
-            dy=(B[3]-A[3]+180)%360-180; e=min(n,b-1); lift=[]; rows=[]
+            dy=(B[3]-A[3]+180)%360-180; far=np.linalg.norm(np.array(t0[0])-np.array(p0[0]))>.75; e=min(n,b-1); lift=[]; rows=[]
             for q in range(f,e+1):
                 u=(q-a)/(b-a); c=u*u*(3-2*u); vv=min(1,.35+.65*s.w_walk(q)) if kind else 1.; up1=math.sin(math.pi*min(1,u/.76))**1.5 if u<.76 else 0.; up2=math.sin(math.pi*u**1.35)**1.3; ga=A[0]+(B[0]-A[0])*c-D(G['kt']*vv)*up2; be=A[1]+(B[1]-A[1])*c+D(G['kb']*vv)*up1; c_=G['clr']*vv*math.sin(math.pi*u)**.8*.8; t=0.
-                while low(zh(k,q),ga-t,be)<c_ and t<1.3: t+=.015
-                lift.append(t); rows.append([ga,be,A[2]+(B[2]-A[2])*c,A[3]+dy*c,c_])
+                while low(zh(k,q),ga-t,be)<(c_ if kind or far else -.03) and t<1.3: t+=.015
+                lift.append(t); rows.append([ga,be,A[2]+(B[2]-A[2])*c,A[3]+dy*(c if kind else ease(min(1,u/.55))),c_])
             L=np.array(lift); L=np.maximum(np.convolve(np.r_[0,L,0],[.25,.5,.25],'valid'),L*.75)
             for q,(ga,be,la,yy,c_),t in zip(range(f,e+1),rows,L): st[k][q]=(ga-t,be,la,yy); s.clear=min(s.clear,low(zh(k,q),ga-t,be)) if 1 else 0
             f=e+1
@@ -330,14 +330,14 @@ def vest(T,m,w=.60):
 DARK=(134,84,52); YEL=(255,214,74); PALE=(255,219,186)
 LOOK=dict(
  tom=dict(top=(40,140,136),leg=(120,88,60),sk=SK),teacher=dict(top=(246,240,228),arm=(150,104,66),leg=(58,56,74),sk=PALE),kev=dict(top=(70,132,214),leg=(52,70,116),sk=YEL),zed=dict(top=(122,72,176),leg=(48,50,66),sk=DARK),
- mayor=dict(top=(150,40,52),leg=(44,42,58),sk=PALE),baker=dict(top=(250,246,238),leg=(96,110,140),sk=PALE),gym=dict(top=(222,60,52),arm=SK,leg=(40,44,60),sk=SK),nan=dict(top=(240,226,200),arm=(156,120,190),leg=(156,120,190),low=(246,232,214),sk=PALE))
+ nell=dict(top=(132,118,196),leg=(74,66,128),low=(236,232,246),sk=PALE),mayor=dict(top=(150,40,52),leg=(44,42,58),sk=PALE),baker=dict(top=(250,246,238),leg=(96,110,140),sk=PALE),gym=dict(top=(222,60,52),arm=SK,leg=(40,44,60),sk=SK),nan=dict(top=(240,226,200),arm=(156,120,190),leg=(156,120,190),low=(246,232,214),sk=PALE))
 W_=[dict(top=(236,120,70),leg=(60,80,120),sk=PALE),dict(top=(90,160,90),leg=(90,70,54),sk=DARK),dict(top=(90,150,214),leg=(70,64,80),sk=SK),dict(top=(214,176,70),leg=(60,74,96),sk=PALE),dict(top=(196,92,130),leg=(66,66,92),sk=DARK),dict(top=(120,110,190),leg=(80,84,60),sk=SK)]
 def rgb(m): c=m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value; return tuple(int(255*(12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055)) for v in(min(1,max(0,q)) for q in c[:3]))
-HAIR=dict(tom=(170,82,36),teacher=(84,54,40),kev=(240,190,70),zed=(38,28,30),mayor=(236,234,230),baker=(176,86,40),gym=(60,40,32),nan=(222,220,224)); WH=[(84,52,34),(40,30,30),(190,104,44),(226,186,96),(48,34,34),(120,72,44)]
+HAIR=dict(nell=(44,50,96),tom=(170,82,36),teacher=(84,54,40),kev=(240,190,70),zed=(38,28,30),mayor=(236,234,230),baker=(176,86,40),gym=(60,40,32),nan=(222,220,224)); WH=[(84,52,34),(40,30,30),(190,104,44),(226,186,96),(48,34,34),(120,72,44)]
 def fman(name,top=None,arm=None,leg=None,skin_=None,x=0,y=0,yaw=0,scale=1,price=None,sold=None,wear=None):
     kind=dict(teach='teacher',mum='nan').get(name,name); i=int(kind[1:]) if kind[1:].isdigit() else sum(map(ord,kind)); L=LOOK.get(kind)
     if not L: L=dict(W_[i%6]) if kind[:1]=='w' else dict(top=rgb(top),arm=rgb(arm),leg=rgb(leg),sk=rgb(skin_)) if top else dict(W_[i%6])
-    J=fbody(name,L['top'],L.get('arm',L['top']),L['leg'],L['sk'],short=False); T=J['torso']; C=Char(); C.J=J; C.kind='noob'; h=head(J,J['skin']); dummies(C,h); hc=HAIR.get(kind,WH[i%6]); hm=flat('hr',hc,.42,.4); F=lambda c,ro=.5:flat('cl',c,ro,.35); w=F((246,242,234)); go=flat('go',(244,194,70),.3,.6); wom=kind in('teacher','nan') or (kind not in LOOK and i%2==0)
+    J=fbody(name,L['top'],L.get('arm',L['top']),L['leg'],L['sk'],short=False); T=J['torso']; C=Char(); C.J=J; C.kind='noob'; h=head(J,J['skin']); dummies(C,h); hc=HAIR.get(kind,WH[i%6]); hm=flat('hr',hc,.42,.4); F=lambda c,ro=.5:flat('cl',c,ro,.35); w=F((246,242,234)); go=flat('go',(244,194,70),.3,.6); wom=kind in('teacher','nan','nell') or (kind not in LOOK and i%2==0)
     face(C,h,J['skin'],brow=tuple(int(v*.6) for v in hc) if kind not in('mayor','nan') else (150,146,146),mz=.27 if kind not in('mayor','baker') else .215,mw=.92,lash=wom)
     P=lambda s,m,l,b=.025,ro=(0,0,0):pbox(s,m,l,T,b,3,ro)
     if kind=='tom':
@@ -352,6 +352,10 @@ def fman(name,top=None,arm=None,leg=None,skin_=None,x=0,y=0,yaw=0,scale=1,price=
     elif kind=='baker':
         fringe(h,hm,front=(),low=.52); tash(h,flat('tash3',(140,64,28),.42),.72); e=empty('hat',(0,.04,1.06),h); lathe([(.60,0),(.62,.04),(.62,.34),(.60,.38)],w,(0,0,0),e,seg=40); [ball(.34,w,(.36*math.cos(q*1.257),.36*math.sin(q*1.257),.52),e) for q in range(5)]; ball(.42,w,(0,0,.62),e)
         P((1.50,.06,1.30),F((236,206,160)),(0,-.52,.80),.03); P((2.05,1.06,.16),F((214,160,100)),(0,0,.52)); P((.70,.06,.42),F((222,186,136)),(0,-.56,.92)); collar(T,w)
+    elif kind=='nell':
+        hair_long(h,hm,-.42); G=F((44,72,140)); Gd=F((32,54,110)); sv=flat('sv',(226,230,240),.25,.6); P((1.42,.07,1.20),G,(0,-.525,.86),.03); P((2.08,1.08,.62),G,(0,0,.33),.05); P((2.12,1.12,.13),Gd,(0,0,.66),.03); P((.72,.07,.44),Gd,(0,-.575,1.0),.03)
+        for s in(-1,1): P((.20,.06,.62),G,(s*.58,-.525,1.72)); P((.20,1.10,.06),G,(s*.58,0,2.02)); P((.20,.06,1.50),G,(s*.58,.525,1.27)); ball(.07,sv,(s*.58,-.575,1.36),T,(1,.6,1))
+        collar(T,w); st=onface('star',-.33,.93,h); decal(st,[([((.15 if q%2==0 else .062)*math.sin(q*math.pi/5),(.15 if q%2==0 else .062)*math.cos(q*math.pi/5)) for q in range(10)],sv,0)],rad=.89); st.rotation_euler=(0,0,-.40)
     elif kind=='gym': fringe(h,hm,low=.6); [P((.20,.05,2.0),w,(s*.86,-.505,1.0)) for s in(-1,1)]; kit.text('1',w,.9,T,(0,-.505,1.05),(D(90),0,0),.02,.01)
     elif kind=='nan': hair_bun(h,hm); glasses(h,go); vest(T,F((156,120,190)),.70); [ball(.05,go,(0,-.52,1.6-.35*q),T,(1,.5,1)) for q in range(4)]
     else:
