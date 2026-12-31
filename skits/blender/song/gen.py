@@ -11,7 +11,7 @@ from acestep.model_downloader import ensure_lm_model
 print(ensure_lm_model("acestep-5Hz-lm-0.6B",ace+"/checkpoints"))
 print(l.initialize(checkpoint_dir=ace+"/checkpoints",lm_model_path="acestep-5Hz-lm-0.6B",backend="pt",device="cpu"))
 os.makedirs(out,exist_ok=True); ok=0
-for seed in S.get("seeds",[11,42,77,123]):
+for seed in [int(q) for q in sys.argv[4:]]:
     t=time.time()
     p=GenerationParams(caption=st["caption"],lyrics=S["lyrics"],vocal_language="en",bpm=st["bpm"],keyscale=st["key"],timesignature="4",duration=S.get("duration",32),inference_steps=8,shift=3.0,seed=seed,thinking=True,use_cot_caption=False,use_cot_metas=False,use_cot_language=False)
     try:

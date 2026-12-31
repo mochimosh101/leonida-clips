@@ -9,10 +9,10 @@ permissions:
 jobs:
   song:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { style: [ballad, folk, night] }
+      matrix: { style: [ballad, folk, night], seeds: ['11 42 77', '123 7 2024'] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,11 +26,12 @@ jobs:
           pip install -q torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           grep -v -i 'torch==\|torchaudio\|torchvision\|extra-index\|^mlx\|^triton\|flash-attn\|gradio\|tensorboard\|lightning' $RUNNER_TEMP/ace/requirements.txt > r.txt
           pip install -q -r r.txt lightning faster-whisper
-      - run: python skits/blender/song/gen.py ${{ matrix.style }} $RUNNER_TEMP/ace out 2>&1 | tail -150; test -n "$(ls out/*.wav)"
+      - run: python skits/blender/song/gen.py ${{ matrix.style }} $RUNNER_TEMP/ace out ${{ matrix.seeds }} 2>&1 | grep -v 'INFO'; test -n "$(ls out/*.wav)"
       - run: python skits/blender/song/listen.py out
-      - run: |
+      - if: always()
+        run: |
           cd out; git init -q
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           for f in *.wav; do ffmpeg -v error -i $f -c:a flac ${f%.wav}.flac; done; rm *.wav
           git add . && git commit -qm "Song tries"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/barry-song-${{ matrix.style }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/barry-song-${{ matrix.style }}-${{ strategy.job-index }}"
