@@ -61,12 +61,12 @@ def light(kind,loc,watt,col,size=.1,look=None,vis=True,sy=None):
     o=link(D.objects.new("l",d)); o.location=loc
     if look: o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
     o.visible_camera=vis; return o
-WARM=(1,.56,.24); COLD=(.42,.45,1)
+WARM=(1,.64,.35); COLD=(.42,.45,1)
 # ---- room
 wood=tex("wood_table_worn",.9,.85,.002); tile=tex("long_white_tiles",.62,.55,.004,(1,.97,.9)); plaster=tex("plastered_wall",1.6,1,.004,(.72,.78,.74)); floor=tex("old_linoleum_flooring_01",.9,.6,.001); linen=tex("rough_linen",.35,1,.001); oak=tex("oak_veneer_01",.8,.9,.001,(.62,.45,.32)); blue=tex("blue_painted_planks",.16,.9,.0006)
 paint=mat("paint",(.74,.72,.66),.42); brass=mat("brass",(.72,.45,.16),.28,1)
 WX,W0,W1=.56,1.06,1.98
-for x0,x1,z0,z1 in((-3,-WX,0,2.7),(WX,3,0,2.7),(-WX,WX,0,W0),(-WX,WX,W1,2.7)): box(x0,x1,0,.22,z0,z1,plaster,0)
+for x0,x1,z0,z1 in((-3,-WX,0,2.7),(WX,3,0,2.7),(-WX,WX,0,W0-.026),(-WX,WX,W1,2.7)): box(x0,x1,0,.22,z0,z1,plaster,0)
 for x0,x1,z1 in((-3,-WX-.05,1.52),(WX+.05,3,1.52),(-WX-.05,WX+.05,W0-.022)): box(x0,x1,-.009,0,CT-.02,z1,tile,.001)
 box(-3,3,-4,.2,-.1,0,floor,0); box(-3,3,-4,.2,2.7,2.8,plaster,0); box(-3.1,-3,-4,.2,0,2.7,plaster,0); box(3,3.1,-4,.2,0,2.7,plaster,0); box(-3,3,-4.1,-4,0,2.7,plaster,0)
 box(-1.84,.97,-.63,0,CT-.042,CT,wood,.005); box(1.53,2.6,-.63,0,CT-.042,CT,wood,.005)
@@ -90,9 +90,10 @@ def curtain(x0,x1):
 curtain(-WX-.03,-WX+.17); curtain(WX-.17,WX+.03)
 prim("cylinder",brass,(0,-.055,W1+.005),rot=(0,90,0),radius=.007,depth=1.28)
 # far lights outside: other people's windows
-for i in range(26): prim("ico_sphere",mat("far",emit=(1,.62+.2*random.random(),.3),es=60),(random.uniform(-9,9),random.uniform(16,30),random.uniform(-.6,1.5)),radius=random.uniform(.05,.12))
-hill=mat("hill",(.02,.03,.03),1)
-for i in range(60): prim("ico_sphere",hill,(random.uniform(-26,26),random.uniform(30,40),random.uniform(-1.6,-.2)),scale=(random.uniform(1.5,3),1,random.uniform(1.4,3.4)),radius=1,subdivisions=3)
+for i in range(26): prim("ico_sphere",mat("far",emit=(1,.62+.2*random.random(),.3),es=14),(random.uniform(-9,9),random.uniform(16,30),random.uniform(-.6,1.5)),radius=random.uniform(.035,.09))
+hill=mat("hill",(.004,.005,.007),1); hill.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0; nt=D.textures.new("tree","CLOUDS"); nt.noise_scale=.55; nt.noise_depth=4
+for i in range(70):
+    o=prim("ico_sphere",hill,(random.uniform(-26,26),random.uniform(32,42),random.uniform(-3.4,-1.6)),scale=(random.uniform(1.6,3.4),1,random.uniform(1.5,3.2)),radius=1,subdivisions=5); m=o.modifiers.new("d","DISPLACE"); m.texture=nt; m.texture_coords="GLOBAL"; m.strength=1.0
 # ---- furniture and objects
 for x in(-1.37,-.44,.5): put("painted_wooden_cabinet",x,-.3,0,0,sxyz=(.78,.93,.74))
 put("electric_stove",1.25,-.33,0,0,h=CT+.0); put("pot_enamel_01",1.36,-.2,CT-.005,25)
@@ -127,7 +128,7 @@ def arch(w,h,y0,y1,m,x=PX,z=CT,name="arch",bev=.0006):
     f=[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]+[(i,i+k,(i+1)%k+k,(i+1)%k) for i in range(k)]; me=D.meshes.new(name); me.from_pydata(v,[],f); me.validate(); me.materials.append(m); o=link(D.objects.new(name,me)); b=o.modifiers.new("b","BEVEL"); b.width=bev; b.segments=2; b.limit_method="ANGLE"; return o
 arch(.050,.080,-.0135,-.004,oak); arch(.040,.074,-.0155,-.006,blue)
 prim("uv_sphere",brass,(PX+.0135,-.0175,CT+.034),radius=.0021); box(PX-.0095,PX+.0095,-.0168,-.0150,CT+.040,CT+.0445,brass,.0004)
-glassw=mat("warmglass",(1,.7,.3),.3,emit=(1,.55,.18),es=2.6); prim("cylinder",glassw,(PX,-.0150,CT+.0595),rot=(90,0,0),radius=.0065,depth=.0022)
+glassw=mat("warmglass",(1,.7,.3),.3,emit=(1,.55,.18),es=1.5); prim("cylinder",glassw,(PX,-.0150,CT+.0595),rot=(90,0,0),radius=.0065,depth=.0022); box(PX-.0005,PX+.0005,-.0168,-.0155,CT+.053,CT+.066,oak,0); box(PX-.0065,PX+.0065,-.0168,-.0155,CT+.059,CT+.060,oak,0); prim("torus",brass,(PX,-.0160,CT+.0595),rot=(90,0,0),major_radius=.0068,minor_radius=.0008)
 box(PX-.019,PX+.019,-.034,-.017,CT,CT+.0012,mat("mat",(.24,.13,.06),1),.0003)
 black=mat("iron",(.03,.03,.035),.45,.8); lx=PX+.036
 prim("cylinder",black,(lx,-.017,CT+.066),rot=(90,0,0),radius=.0007,depth=.018); prim("cylinder",glassw,(lx,-.024,CT+.0555),radius=.0032,depth=.0085); prim("cone",black,(lx,-.024,CT+.0617),radius1=.0050,radius2=.0008,depth=.0042); prim("cylinder",black,(lx,-.024,CT+.0506),radius=.0040,depth=.0014)
@@ -173,19 +174,19 @@ def steam(x,y,z,w,h,dens,seed,lean=0):
     l.new(al,mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(ad.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
     me=D.meshes.new("steam"); me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2+lean,0,h),(-w/2+lean,0,h)],[],[(0,1,2,3)]); me.materials.append(m); o=link(D.objects.new("steam",me)); o.location=(x,y,z); o.visible_shadow=False; STEAM.append((o,mp,no,seed)); return o
 SP=tuple(spout-Vector((.004,0,.004))); TC=tuple(cup-Vector((0,0,.012)))
-steam(*SP,.17,.40,2.6,1.3,-.03); steam(SP[0]+.01,SP[1]+.015,SP[2],.14,.36,2.2,7.7,-.02); steam(*TC,.10,.20,1.9,3.1); steam(1.40,-.2,CT+.165,.17,.36,1.3,5.5)
+steam(*SP,.17,.40,2.6,1.3,-.03); steam(SP[0]+.01,SP[1]+.015,SP[2],.14,.36,2.2,7.7,-.02); steam(*TC,.11,.22,4.0,3.1); steam(1.40,-.2,CT+.165,.17,.36,1.3,5.5)
 # ---- light: cold evening outside, small warm lamps inside
 w=D.worlds.new("w"); S.world=w; w.use_nodes=True; n=w.node_tree.nodes; l=w.node_tree.links; e=n.new("ShaderNodeTexEnvironment"); e.image=D.images.load(f"{A}/qwantani_dusk_2_puresky.hdr"); mp=n.new("ShaderNodeMapping"); tc=n.new("ShaderNodeTexCoord"); l.new(tc.outputs["Generated"],mp.inputs[0]); l.new(mp.outputs[0],e.inputs[0]); mp.inputs["Rotation"].default_value=(0,0,math.radians(float(os.environ.get("SKY","0")))); g=n.new("ShaderNodeMix"); g.data_type="RGBA"; g.blend_type="MULTIPLY"; g.inputs[0].default_value=1; g.inputs[7].default_value=(1.05,.70,1.10,1); gm=n.new("ShaderNodeGamma"); gm.inputs[1].default_value=1.9; l.new(e.outputs[0],gm.inputs[0]); l.new(gm.outputs[0],g.inputs[6]); l.new(g.outputs[2],n["Background"].inputs[0]); n["Background"].inputs[1].default_value=float(os.environ.get("SKYW","0.5"))
 light("AREA",(0,.35,1.55),11,COLD,1.1,(0,-1,1.1),False,.9)
 light("POINT",(-.12,-.50,1.70),20,WARM,.05,vis=False); prim("uv_sphere",mat("bulb",(1,.8,.5),.4,emit=(1,.62,.3),es=14),(-.12,-.5,1.725),scale=(1,1,.4),radius=.055)
 light("AREA",(-1.26,-.12,1.592),9,WARM,.8,(-1.26,-.2,.9),False,.05); light("AREA",(1.27,-.12,1.592),9,WARM,.8,(1.27,-.2,.9),False,.05)
-light("AREA",(.4,-2.8,2.5),26,(1,.62,.36),1.6,(0,-.6,.9),False)
+light("AREA",(.3,-2.6,.9),16,(1,.66,.42),1.2,(.2,-.6,.35),False); light("AREA",(.4,-2.8,2.5),26,(1,.62,.36),1.6,(0,-.6,.9),False)
 # ---- camera: (seconds, from, to, look from, look to, lens, f-stop, focus point)
 KX,KY=spout.x,spout.y
 SHOTS=[
 (60,(.00,-1.34,1.05),(.02,-1.08,1.03),(.05,0,1.20),(.05,0,1.18),27,6.3,(.05,-.35,1.0)),        # 1 the whole counter, low, closer
 (24,(KX+.02,KY-.40,1.10),(KX+.08,KY-.40,1.10),(KX+.05,KY,1.135),(KX+.07,KY,1.135),36,4,(KX,KY,1.1)),       # 2 kettle boils
-(24,(-.13,-.60,.950),(-.10,-.63,.950),(.12,-.42,.985),(.13,-.42,.985),28,9,(.08,-.47,.96)),        # 3 fruit like boulders
+(24,(-.13,-.60,.942),(-.10,-.63,.942),(.12,-.42,1.005),(.13,-.42,1.005),28,9,(.08,-.47,.96)),        # 3 fruit like boulders
 (23,(-.20,-.62,1.015),(-.235,-.625,1.015),(-.345,-.39,.972),(-.350,-.39,.972),36,9,(-.335,-.41,.965)),       # 4 crumbs and a letter on the board
 (24,(.02,-.72,1.20),(.02,-.60,1.20),(.02,0,1.31),(.02,0,1.31),26,5.6,(.1,-.03,1.15)),         # 5 window sill at dusk
 (23,(cup.x+.10,cup.y-.28,.995),(cup.x+.055,cup.y-.285,.995),(cup.x,cup.y,.985),(cup.x-.005,cup.y,.985),36,7,(cup.x,cup.y-.035,.96)),      # 6 tea
@@ -193,7 +194,7 @@ SHOTS=[
 (23,(-.80,-.40,1.165),(-.765,-.425,1.165),(-.62,-.17,1.150),(-.62,-.17,1.150),58,4,(-.62,-.17,1.15)),     # 8 candle flame
 (24,(-.46,-.60,1.66),(-.30,-.60,1.66),(-.38,-.33,.92),(-.22,-.33,.92),30,9,(-.3,-.37,.95)),       # 9 from above
 (23,(1.05,-.72,1.02),(1.09,-.70,1.02),(1.33,-.2,1.04),(1.34,-.2,1.04),36,5,(1.36,-.22,1.0)),       # 10 pot on the stove
-(42,(-.035,-.40,.957),(-.008,-.262,.956),(.002,0,.972),(.002,0,.968),40,11,(.0,-.02,.96)),        # 11 the little post office
+(42,(-.035,-.43,.957),(-.006,-.275,.955),(.002,0,.972),(.002,0,.968),40,11,(.0,-.02,.96)),        # 11 the little post office
 ]
 cam=link(D.objects.new("cam",D.cameras.new("cam"))); S.camera=cam; cam.data.clip_start=.004; cam.data.dof.use_dof=True
 def pose(i,u):
