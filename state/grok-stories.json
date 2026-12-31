@@ -66,7 +66,7 @@
      "cuts": [
       {
        "use_from": 0.05,
-       "use_to": 2.0,
+       "use_to": 2.5,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -75,21 +75,21 @@
        "caption": "low"
       },
       {
-       "use_from": 2.0,
-       "use_to": 3.94,
+       "use_from": 2.6,
+       "use_to": 3.9,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "more": [],
-       "move": "none",
+       "move": "shake",
        "caption": "low"
       },
       {
-       "use_from": 3.94,
-       "use_to": 5.89,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 3.9,
+       "use_to": 5.9,
+       "zoom": 1.35,
+       "x": 0.45,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
@@ -131,41 +131,47 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 1.51,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 0,
+       "use_to": 1.2,
+       "zoom": 2.1,
+       "x": 0.14,
+       "y": 0.66,
+       "more": [
+        {
+         "zoom": 1.7,
+         "x": 0.8,
+         "y": 0.5
+        }
+       ],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 0.1,
+       "use_to": 1.72,
+       "zoom": 1.5,
+       "x": 0.3,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
+       "use_from": 1.6,
+       "use_to": 2.9,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "more": [],
-       "move": "none",
+       "move": "shake",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
-       "zoom": 1.0,
+       "use_from": 4.5,
+       "use_to": 5.9,
+       "zoom": 1.2,
        "x": 0.5,
-       "y": 0.45,
-       "more": [],
-       "move": "none",
-       "caption": "low"
-      },
-      {
-       "use_from": 4.43,
-       "use_to": 5.89,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
@@ -202,8 +208,8 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 2.0,
+       "use_from": 0.6,
+       "use_to": 1.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -212,18 +218,18 @@
        "caption": "low"
       },
       {
-       "use_from": 2.0,
-       "use_to": 3.94,
-       "zoom": 1.0,
+       "use_from": 1.5,
+       "use_to": 3.2,
+       "zoom": 1.5,
        "x": 0.5,
-       "y": 0.45,
+       "y": 0.42,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 3.94,
-       "use_to": 5.89,
+       "use_from": 3.3,
+       "use_to": 4.7,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -268,8 +274,18 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 1.51,
+       "use_from": 0,
+       "use_to": 1.5,
+       "zoom": 1.25,
+       "x": 0.4,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 1.4,
+       "use_to": 2.7,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -278,28 +294,18 @@
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 2.7,
+       "use_to": 3.7,
+       "zoom": 1.5,
+       "x": 0.72,
+       "y": 0.42,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "more": [],
-       "move": "none",
-       "caption": "low"
-      },
-      {
-       "use_from": 4.43,
-       "use_to": 5.89,
+       "use_from": 4.5,
+       "use_to": 5.8,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -344,8 +350,8 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 1.51,
+       "use_from": 0.1,
+       "use_to": 1.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -354,28 +360,28 @@
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
-       "zoom": 1.0,
-       "x": 0.5,
+       "use_from": 1.6,
+       "use_to": 3.0,
+       "zoom": 1.15,
+       "x": 0.55,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 3.2,
+       "use_to": 3.9,
+       "zoom": 2.0,
+       "x": 0.75,
        "y": 0.45,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "more": [],
-       "move": "none",
-       "caption": "low"
-      },
-      {
-       "use_from": 4.43,
-       "use_to": 5.89,
+       "use_from": 3.0,
+       "use_to": 4.95,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -415,31 +421,43 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 2.0,
-       "zoom": 1.0,
+       "use_from": 0.2,
+       "use_to": 2.2,
+       "zoom": 1.35,
        "x": 0.5,
-       "y": 0.45,
-       "more": [],
+       "y": 0.55,
+       "more": [
+        {
+         "zoom": 1.9,
+         "x": 0.58,
+         "y": 0.48
+        }
+       ],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.0,
-       "use_to": 3.94,
+       "use_from": 2.2,
+       "use_to": 4.0,
        "zoom": 1.0,
        "x": 0.5,
-       "y": 0.45,
-       "more": [],
+       "y": 0.5,
+       "more": [
+        {
+         "zoom": 1.5,
+         "x": 0.45,
+         "y": 0.55
+        }
+       ],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 3.94,
-       "use_to": 5.89,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 4.3,
+       "use_to": 5.9,
+       "zoom": 1.3,
+       "x": 0.45,
+       "y": 0.6,
        "more": [],
        "move": "none",
        "caption": "low"
@@ -481,41 +499,47 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 1.51,
+       "use_from": 0.1,
+       "use_to": 2.3,
        "zoom": 1.0,
        "x": 0.5,
-       "y": 0.45,
+       "y": 0.5,
+       "more": [
+        {
+         "zoom": 1.7,
+         "x": 0.4,
+         "y": 0.72
+        }
+       ],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.6,
+       "use_to": 3.65,
+       "zoom": 1.4,
+       "x": 0.4,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
+       "use_from": 3.6,
+       "use_to": 4.4,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "more": [],
-       "move": "none",
+       "move": "shake",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "more": [],
-       "move": "none",
-       "caption": "low"
-      },
-      {
-       "use_from": 4.43,
-       "use_to": 5.89,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 4.8,
+       "use_to": 5.6,
+       "zoom": 1.8,
+       "x": 0.25,
+       "y": 0.42,
        "more": [],
        "move": "none",
        "caption": "low"
@@ -558,8 +582,8 @@
      "cuts": [
       {
        "use_from": 0.05,
-       "use_to": 1.51,
-       "zoom": 1.0,
+       "use_to": 1.4,
+       "zoom": 1.3,
        "x": 0.5,
        "y": 0.45,
        "more": [],
@@ -567,31 +591,31 @@
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
-       "zoom": 1.0,
-       "x": 0.5,
+       "use_from": 0.9,
+       "use_to": 2.7,
+       "zoom": 1.7,
+       "x": 0.62,
        "y": 0.45,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
+       "use_from": 2.75,
+       "use_to": 4.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "more": [],
-       "move": "none",
+       "move": "shake",
        "caption": "low"
       },
       {
-       "use_from": 4.43,
-       "use_to": 5.89,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 4.9,
+       "use_to": 5.6,
+       "zoom": 1.7,
+       "x": 0.55,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
@@ -629,27 +653,33 @@
      "cuts": [
       {
        "use_from": 0.05,
-       "use_to": 2.0,
-       "zoom": 1.0,
-       "x": 0.5,
+       "use_to": 1.7,
+       "zoom": 1.5,
+       "x": 0.65,
        "y": 0.45,
+       "more": [
+        {
+         "zoom": 1.9,
+         "x": 0.9,
+         "y": 0.5
+        }
+       ],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 1.9,
+       "use_to": 2.5,
+       "zoom": 1.6,
+       "x": 0.2,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.0,
-       "use_to": 3.94,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
-       "more": [],
-       "move": "none",
-       "caption": "low"
-      },
-      {
-       "use_from": 3.94,
-       "use_to": 5.89,
+       "use_from": 3.0,
+       "use_to": 4.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -684,23 +714,23 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 2.97,
-       "zoom": 1.0,
-       "x": 0.5,
-       "y": 0.45,
+       "use_from": 0.9,
+       "use_to": 2.3,
+       "zoom": 1.3,
+       "x": 0.45,
+       "y": 0.38,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 5.89,
+       "use_from": 2.4,
+       "use_to": 4.9,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
        "more": [],
-       "move": "none",
+       "move": "shake",
        "caption": "low"
       }
      ]
@@ -721,7 +751,7 @@
      {
       "who": "action",
       "say": "",
-      "seconds": 1.8
+      "seconds": 3.0
      }
     ],
     "picture": "The town square, dark storm light with one strip of orange at the horizon. Closer: the Lady (tall, a long plain white coat down to her white boots, short silver hair, pale skin, thin cold printed smile) from the knees up on the right, looking with disgust at her white glove, which is covered in red jam, the small brass bell in the same hand. Barry (pale peach beige skin, green bowler hat with a yellow band above his tall oval eyes, big brown handlebar moustache, white shirt with full white sleeves, green apron with a small plain yellow badge, navy blue trousers, black shoes) stands on the left from the knees up, smug half smile, very calm. Heads a third of the way down with sky above. Behind them the fountain, stalls, rows of stone people, roofs and the clock tower.",
@@ -735,28 +765,28 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 2.0,
-       "zoom": 1.0,
-       "x": 0.5,
+       "use_from": 0,
+       "use_to": 0.75,
+       "zoom": 1.8,
+       "x": 0.72,
        "y": 0.45,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.0,
-       "use_to": 3.94,
-       "zoom": 1.0,
-       "x": 0.5,
+       "use_from": 0.4,
+       "use_to": 1.15,
+       "zoom": 1.7,
+       "x": 0.28,
        "y": 0.45,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 3.94,
-       "use_to": 5.89,
+       "use_from": 1.2,
+       "use_to": 5.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -787,7 +817,7 @@
      {
       "who": "action",
       "say": "",
-      "seconds": 1.0
+      "seconds": 1.4
      }
     ],
     "picture": "The town square in deep blue dusk, one warm lantern. Barry (pale peach beige skin, green bowler hat with a yellow band above his tall oval eyes, big brown handlebar moustache, white shirt with full white sleeves, green apron with a small plain yellow badge, navy blue trousers, black shoes) from the chest up in the middle, gritted teeth in panic, sweat drops, holds the small brass bell in front of his chest. Behind him, softer, an endless crowd of grey stone people, crooked houses with dark windows, the clock tower and a violet sky with the first stars.",
@@ -802,7 +832,7 @@
      "cuts": [
       {
        "use_from": 0.05,
-       "use_to": 1.51,
+       "use_to": 1.6,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -811,28 +841,28 @@
        "caption": "low"
       },
       {
-       "use_from": 1.51,
-       "use_to": 2.97,
-       "zoom": 1.0,
+       "use_from": 1.6,
+       "use_to": 2.9,
+       "zoom": 1.35,
        "x": 0.5,
-       "y": 0.45,
+       "y": 0.5,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 4.43,
-       "zoom": 1.0,
+       "use_from": 2.9,
+       "use_to": 4.2,
+       "zoom": 1.15,
        "x": 0.5,
-       "y": 0.45,
+       "y": 0.55,
        "more": [],
        "move": "none",
        "caption": "low"
       },
       {
-       "use_from": 4.43,
-       "use_to": 5.89,
+       "use_from": 4.2,
+       "use_to": 5.9,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -848,7 +878,7 @@
      {
       "who": "action",
       "say": "",
-      "seconds": 2.4
+      "seconds": 3.0
      },
      {
       "who": "narrator",
@@ -867,8 +897,8 @@
     "check": {
      "cuts": [
       {
-       "use_from": 0.05,
-       "use_to": 2.97,
+       "use_from": 0.3,
+       "use_to": 3.7,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -877,8 +907,8 @@
        "caption": "low"
       },
       {
-       "use_from": 2.97,
-       "use_to": 5.89,
+       "use_from": 4.3,
+       "use_to": 5.8,
        "zoom": 1.0,
        "x": 0.5,
        "y": 0.45,
@@ -919,8 +949,51 @@
     "same_as": -1,
     "take": 1,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "c2679b79-b3e9-423f-ad91-73e7ad1938a5",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.4,
+       "use_to": 2.5,
+       "zoom": 1.2,
+       "x": 0.6,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.6,
+       "use_to": 4.1,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 3.9,
+       "use_to": 4.9,
+       "zoom": 1.7,
+       "x": 0.72,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 4.4,
+       "use_to": 5.7,
+       "zoom": 1.5,
+       "x": 0.2,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
    },
    {
     "lines": [
@@ -947,8 +1020,41 @@
     "same_as": 14,
     "take": 1,
     "redo": "picture",
-    "picture_post": "",
-    "check": null
+    "picture_post": "3d8510bf-7090-4adc-9bca-c2b616acda71",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.4,
+       "use_to": 1.5,
+       "zoom": 1.25,
+       "x": 0.35,
+       "y": 0.55,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 1.5,
+       "use_to": 3.4,
+       "zoom": 1.3,
+       "x": 0.7,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 4.2,
+       "use_to": 5.8,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
    }
   ],
   "redos": 0
