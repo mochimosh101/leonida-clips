@@ -19,7 +19,7 @@ def hang(x0,x1,z0,z1,y0,y1,pivot,name):
     for o in leaf: w=o.matrix_world.copy(); o.parent=h; o.matrix_parent_inverse=h.matrix_world.inverted(); o.matrix_world=w
     print("LEAF",name,len(leaf)); return h
 door=hang(-.0208,.0208,CT-.001,CT+.0755,-.0200,-.004,(-.0200,-.0110,CT),"hinge")
-inside=mat("inside",(.9,.5,.2),1,emit=(1,.50,.16),es=1.6); arch(.0385,.0725,-.01395,-.0136,inside,name="inside",bev=.0001); gl=light("POINT",(0,-.030,CT+.03),0,WARM,.01,vis=False)
+inside=mat("inside",(.9,.5,.2),1,emit=(1,.50,.16),es=.75); arch(.0385,.0725,-.01395,-.0136,inside,name="inside",bev=.0001); gl=light("POINT",(0,-.030,CT+.03),0,WARM,.01,vis=False)
 # the snail's front door, low in the white flowerpot
 QX=-.310; QY=-.0905; arch(.036,.043,QY-.003,QY+.02,oak,x=QX,z=W0+.001,name="potframe"); arch(.0275,.0375,QY-.0036,QY-.0032,inside,x=QX,z=W0+.001,name="potin",bev=.0001)
 green=mat("potdoor",(.10,.34,.22),.45); arch(.029,.0385,QY-.0062,QY-.0040,green,x=QX,z=W0+.001,name="potdoor"); prim("uv_sphere",brass,(QX-.009,QY-.0074,W0+.018),radius=.0015); prim("cylinder",glassw,(QX,QY-.0062,W0+.029),rot=(90,0,0),radius=.0040,depth=.0012)
@@ -50,12 +50,12 @@ def where(t):
     return V((-.232,-.125,W0))
 def pose(t):
     if t<E["B"]: u=P(0,E["B"],t); a,b,L,f=V((.004,mix(-.33,-.285,u),.962)),V((.006,0,.962)),40,8; fo=V((0,-.045,.96))
-    elif t<E["C"]: p=where(t); a,b,L,f=V((p.x+.045,-.90,.965)),V((p.x+.012,-.59,.967)),44,7; fo=p
+    elif t<E["C"]: p=where(t); a,b,L,f=V((p.x+.045,-.90,.965)),V((p.x+.012,-.59,.985)),46,7; fo=p
     elif t<E["D"]: u=P(E["C"],E["D"],t); a,b,L,f=V((mix(.135,.150,u),mix(-.845,-.825,u),.943)),V((.345,-.40,mix(1.010,1.045,u))),25,7; fo=where(t)
-    elif t<E["F"]: p=where(t); a,b,L,f=V((p.x*.35+.02,-1.0,1.17)),p+V((0,0,.048)),78,5.6; fo=p
+    elif t<E["F"]: p=where(t); a,b,L,f=V((p.x*.35+.02,-1.0,1.17)),p+V((0,0,.060)),98,5.6; fo=p
     elif t<E["knock"]: p=where(t); q=V((-.21,-.12,W0+.04)); a,b,L,f=V((-.15,-.62,1.135)),(p+V((0,0,.045))).lerp(q,.35),62,6.3; fo=p
-    elif t<E["G"]: u=P(E["knock"],E["G"],t); a,b,L,f=V((-.262,mix(-.50,-.455,u),1.108)),V((-.268,-.11,1.099)),52,8; fo=V((-.26,-.12,1.09))
-    else: u=io(P(E["G"],E["end"]+.4,t)); a,b,L,f=V((mix(-.255,-.10,u),mix(-.52,-1.32,u),mix(1.105,1.14,u))),V((mix(-.262,-.085,u),-.05,mix(1.108,1.225,u))),mix(52,36,u),mix(8,4,u); fo=V((-.26,-.12,1.09))
+    elif t<E["G"]: u=P(E["knock"],E["G"],t); a,b,L,f=V((-.262,mix(-.50,-.455,u),1.108)),V((-.279,-.11,1.112)),50,8; fo=V((-.26,-.12,1.09))
+    else: u=io(P(E["G"],E["end"]+.4,t)); a,b,L,f=V((mix(-.255,-.10,u),mix(-.52,-1.32,u),mix(1.105,1.14,u))),V((mix(-.273,-.085,u),-.05,mix(1.121,1.225,u))),mix(50,36,u),mix(8,4,u); fo=V((-.26,-.12,1.09))
     a=a+V((.0012*math.sin(t*1.9),0,.001*math.sin(t*2.7))); cam.location=a; cam.rotation_euler=(b-a).to_track_quat("-Z","Y").to_euler(); cam.data.lens=L; d=cam.data.dof; d.aperture_fstop=f; d.focus_distance=max(.03,(fo-a).dot((b-a).normalized()))
 def tick(t):
     im=D.images.load(os.path.abspath("pip/cast/c%04d.png"%min(251,int(t*12+.01))),check_existing=True)
@@ -74,4 +74,5 @@ if os.environ.get("STILLS"):
     for q in os.environ["STILLS"].split(","): shoot(float(q),f"s{float(q):05.2f}.png")
 else:
     k,n=map(int,os.environ["FRAMES"].split("/"))
-    for f in range(k,NF,n): shoot(f/24,f"f{f:04d}.png")
+    done=set(open('have.txt').read().split()) if os.path.exists('have.txt') else set(); todo=[f for f in range(NF) if 'f%04d'%f not in done]
+    for f in todo[k::n]: shoot(f/24,f"f{f:04d}.png")
