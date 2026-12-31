@@ -4,12 +4,12 @@ import json
 src=open("scene.py").read(); head=src.split("# ---- room")[0]; exec(head)
 E=json.load(open("bus/song.json")); BELL=E["bell"]; cl=lambda x:max(0.,min(1.,x)); P=lambda a,b,t:cl((t-a)/(b-a)); io=lambda x:x*x*(3-2*x); mix=lambda a,b,p:a+(b-a)*p
 seatf=tex("quatrefoil_jacquard_fabric",.22,1,.0015,(1.0,.62,.62)); rub=tex("rubber_tiles",.8,.75,.003,(1.6,1.6,1.7)); bluem=tex("blue_metal_plate",1.1,.9,.001); tread=tex("metal_plate",.5,.8,.004,(1.2,1.2,1.25)); redm=tex("box_profile_metal_sheet",.9,.8,.004); ceil=tex("painted_plaster_wall",2.2,.5,.0004,(1.15,1.12,1.0))
-cream=mat("cream",(.74,.69,.55),.35); dark=mat("dark",(.03,.03,.035),.5); steel=mat("steel",(.62,.63,.66),.22,1); yellow=mat("yellow",(.90,.52,.03),.28); rubber=mat("seal",(.015,.015,.017),.55); glass=mat("glass",(.95,.97,1),.02); g=glass.node_tree.nodes["Principled BSDF"]; g.inputs["Alpha"].default_value=.10; g.inputs["Specular IOR Level"].default_value=.9
+cream=mat("cream",(.74,.69,.55),.35); dark=mat("dark",(.03,.03,.035),.5); steel=mat("steel",(.62,.63,.66),.22,1); yellow=mat("yellow",(.90,.52,.03),.28); rubber=mat("seal",(.015,.015,.017),.55); glass=mat("glass",(.02,.025,.03),.02); g=glass.node_tree.nodes["Principled BSDF"]; g.inputs["Alpha"].default_value=.07; g.inputs["Specular IOR Level"].default_value=.9
 HW=1.22; Y0,Y1=-1.6,5.0
 # floor, raised back, ceiling
 box(-HW,HW,Y0,1.72,-.1,0,rub,0); STEP=[(1.72,.20),(2.62,.42),(3.62,.62)]
 for i,(y,z) in enumerate(STEP): box(-HW,HW,y,STEP[i+1][0]+.01 if i<2 else Y1,-.1,z,rub,.004); box(-HW,HW,y-.012,y+.03,z-.03,z+.004,yellow,.002)
-box(-HW,HW,Y0,Y1,2.36,2.45,ceil,0); box(-HW,HW,Y1,Y1+.1,0,2.4,bluem,0)
+box(-HW,HW,Y0,Y1,2.36,2.45,mat("lid",(.80,.76,.64),.45),0); box(-HW,HW,Y1,Y1+.1,0,2.4,bluem,0)
 # side walls with windows
 for s in(-1,1):
     X=lambda a,b:(min(s*a,s*b),max(s*a,s*b))
@@ -52,7 +52,7 @@ for k,(x,y,z) in SEAT.items(): seat(x,y,z,.62 if k=="moths" else .54)
 for x in(-.75,.75): seat(x,3.95,.62)
 # front: folding doors in a red bus wall, with a lit sign
 for x0,x1,z0,z1 in((-1.3,-.50,-.35,2.6),(.50,1.3,-.35,2.6),(-.50,.50,2.06,2.6)): box(x0,x1,Y0-.08,Y0,z0,z1,redm,.004)
-box(-.62,.62,Y0-.11,Y0-.08,2.14,2.42,dark,.008); led=mat("led",(1,.4,.05),.5,emit=(1,.34,.03),es=7)
+box(-.62,.62,Y0-.11,Y0-.08,2.14,2.42,dark,.008); led=mat("led",(1,.4,.05),.5,emit=(1,.30,.02),es=2.4)
 c=D.curves.new("t","FONT"); c.body="LAST BUS"; c.size=.20; c.align_x="CENTER"; c.align_y="CENTER"; c.space_character=1.12; c.materials.append(led); c.font=D.fonts.load("/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"); o=link(D.objects.new("sign",c)); o.location=(0,Y0-.113,2.28); o.rotation_euler=(math.radians(90),0,0)
 box(-.50,.50,Y0-.30,Y0,-.20,-.02,tread,.004)
 DOOR=[]
@@ -62,9 +62,10 @@ for s in(-1,1):
     DOOR.append((piv,s))
 box(-9,9,-9,Y0-.3,-.40,-.36,mat("road",(.03,.03,.035),.35),0)
 # night city outside the windows
-for i in range(150): s=random.choice((-1,1)); prim("ico_sphere",mat("far",emit=random.choice(((1,.55,.2),(1,.7,.35),(.5,.7,1),(1,.25,.15))),es=9),(s*random.uniform(7,16),random.uniform(-3,18),random.uniform(-.3,4.5)),radius=random.uniform(.03,.075),subdivisions=2)
+for i in range(230): s=random.choice((-1,1)); prim("ico_sphere",mat("far",emit=random.choice(((1,.55,.2),(1,.7,.35),(.5,.7,1),(1,.25,.15))),es=16),(s*random.uniform(4,14),random.uniform(0,22),random.uniform(-.2,3.4)),radius=random.uniform(.03,.08),subdivisions=2)
 blk=mat("house",(.010,.012,.02),1)
 for i in range(16): s=(-1,1)[i%2]; box(min(s*17,s*20),max(s*17,s*20),-6+i*1.6,-6+i*1.6+2.4,-1,random.uniform(3,7),blk,0)
+light("AREA",(-1.8,-4.6,3.4),75,(1,.72,.42),.5,(0,Y0,1.2),False); light("AREA",(2.4,-4.2,2.6),26,(.45,.55,1),.8,(0,Y0,1.4),False)
 w=D.worlds.new("w"); S.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.020,.024,.06,1); w.node_tree.nodes["Background"].inputs[1].default_value=.7
 # passengers: flat drawings that keep their own colours
 ORDER=["loaf","owl","mop","bin","torch","moths","long","nib"]; IM=[]
@@ -76,11 +77,12 @@ def card(name,i,size):
     me.materials.append(m); IM.append((t,e)); return link(D.objects.new(name,me))
 CARD={}
 for i,k in enumerate(ORDER):
-    if k=="nib": o=card(k,i,.62); o.location=(.10,-.12,.93)
+    if k=="nib": o=card(k,i,.78); o.location=(-.02,-.10,.76)
     else: x,y,z=SEAT[k]; o=card(k,i,dict(long=1.28,moths=1.16).get(k,1.08)); o.location=(x,y-.05,z+.535)
+    if k=="moths": o.location=(.56,2.78,1.34)
     CARD[k]=o
 cam=link(D.objects.new("cam",D.cameras.new("cam"))); S.camera=cam; cam.data.clip_start=.01; cam.data.lens=22; cam.data.dof.use_dof=True
-KEY=[(0,(.0,-3.15,1.42),(.0,0,1.50)),(1.0,(.0,-2.95,1.42),(.0,0,1.46)),(1.9,(.0,-1.95,1.50),(.0,1,1.42)),(3.4,(.0,-.95,1.60),(.0,2,1.28)),(5.6,(.0,-.88,1.58),(.0,2,1.26)),(8.0,(.0,-.80,1.56),(.0,2,1.24)),(12.4,(.0,-.55,1.55),(.0,2,1.26)),(12.9,(.0,-.66,1.55),(.0,2,1.24)),(13.6,(.0,-.80,1.55),(.0,2,1.17)),(16,(.0,-.76,1.54),(.0,2,1.17))]
+KEY=[(0,(.0,-3.15,1.42),(.0,0,1.50)),(1.0,(.0,-2.95,1.42),(.0,0,1.46)),(1.9,(.0,-1.95,1.50),(.0,1,1.42)),(3.4,(.0,-.95,1.60),(.0,2,1.28)),(5.6,(.0,-.88,1.58),(.0,2,1.26)),(8.0,(.0,-.80,1.56),(.0,2,1.24)),(12.4,(.0,-.72,1.55),(.0,2,1.26)),(12.9,(.0,-.80,1.55),(.0,2,1.24)),(13.6,(.0,-.80,1.55),(.0,2,1.17)),(16,(.0,-.78,1.54),(.0,2,1.17))]
 def track(t):
     i=0
     while i<len(KEY)-2 and t>=KEY[i+1][0]: i+=1
@@ -102,7 +104,7 @@ def tick(t):
     for i,p in enumerate(STR): p.rotation_euler=(0,.05*math.sin(t*1.6+i)*(1 if not song else 0)+(.34*math.sin((t-8)/.72*math.pi) if song else .30*math.exp(-max(0,t-BELL)*1.8)*math.cos((t-BELL)*7)*(t>=BELL)),0)
     a=io(P(.25,1.0,t))
     for p,s in DOOR: p.rotation_euler=(0,0,math.radians(-s*88*a))
-    CARD["nib"].hide_render=t<13.2
+    CARD["nib"].hide_render=t<13.2; CARD["moths"].location.z=1.34+.018*math.sin(t*3.1)
 R=S.render; R.engine="CYCLES"; c=S.cycles; c.device="CPU"; c.samples=int(os.environ.get("SPP","48")); c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=7; c.diffuse_bounces=3; c.glossy_bounces=4; c.transmission_bounces=2; c.transparent_max_bounces=16; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False; c.seed=1
 R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=int(os.environ.get("PCT","50")); R.use_persistent_data=True; R.fps=24; R.image_settings.file_format="PNG"; S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=float(os.environ.get("EXPO","0.4"))
 os.makedirs("out",exist_ok=True); import time
