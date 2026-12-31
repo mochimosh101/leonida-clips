@@ -7,9 +7,9 @@ p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24
 def im(nm,f): return np.asarray(Image.open(f'{d}/{nm}_{f:04d}.jpg').convert('RGB').resize((W,H),Image.LANCZOS)).astype(np.float32)
 S=C['shots']
 for F in range(END):
-    i=max(k for k,s in enumerate(S) if s[1]<=F); nm,a,b=S[i]; x=im(nm,F-a)
-    if i and F-a<LAP:
-        t=(F-a+1)/(LAP+1); o=im(S[i-1][0],F-S[i-1][1]); r=np.random.default_rng(i).random((gy,gx)); k=(1-(np.arange(gx)+.5)/gx)[None]*.62+r*.38      # from the right edge to the left
+    i=max(k for k,s in enumerate(S) if s[1]<=F); nm,a,b,how,src,off=S[i]; x=im(src,F-a+off)
+    if how=='wipe' and F-a<LAP:
+        t=(F-a+1)/(LAP+1); o=im(S[i-1][4],F-S[i-1][1]+S[i-1][5]); r=np.random.default_rng(i).random((gy,gx)); k=(1-(np.arange(gx)+.5)/gx)[None]*.62+r*.38      # from the right edge to the left
         g=np.clip((t*1.12-k)/.10,0,1); big=np.zeros((H,W),np.float32); edge=np.zeros((H,W),np.float32)
         for y in range(gy):
             for z in range(gx):

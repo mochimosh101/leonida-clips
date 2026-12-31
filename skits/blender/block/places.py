@@ -130,12 +130,13 @@ def bridge(n,W):
     for i in range(-60,92):                                            # stepped arches
         x=i*.5; d=abs(((x-c0+P/2)%P)-P/2); top=zb+(math.sqrt(max(0,1-(d/4.3)**2))*4.1 if d<4.3 else -1); top=round(top*2)/2; b.box(x,-2.6,max(zb-1,top),x+.5,2.6,-.02,m['brick']) 
         if d<4.8 : b.box(x,-2.72,max(zb-1,top),x+.5,-2.55,max(zb-1,top)+.5,m['stone'])
-    b.box(-30,-2.85,-.5,46,2.85,-.02,m['stone']); b.box(-30,-2.8,-.0,46,-2.4,.75,m['stone2']); b.box(-30,-2.9,.75,46,-2.3,.95,m['stone']); b.box(-30,2.4,0,46,2.8,.95,m['stone2'])
+    b.box(-30,-2.85,-.5,46,2.85,-.02,m['stone']); b.box(-30,-2.8,-.0,46,-2.0,.75,m['stone2']); b.box(-30,-2.9,.75,46,-1.8,.95,m['stone']); b.box(-30,2.4,0,46,2.8,.95,m['stone2'])
     for x in range(-25,46,int(P/2+.5)): b.c(x+c0-3+.2,2.6,.9,.5,.5,.3,m['dark']); lamp(b,x+c0-3+.2,2.62,m,4.9,150)
     b.done(); ground(-30,46,-2.4,2.4,[m['stone'],m['stone2']],2); T=[tree(m,[m['pink'],m['orange']],3),tree(m,[m['leaf'],m['grass']],4)]
     town_back(m,21,20,z=-6,h=(9,15)); town_back(m,22,20,-34,46,-6,.6,1,(8,12)) if 0 else 0; q=B(); q.box(-34,17,zb-1,50,20,-6,m['stone']); q.done(); [inst(T[i%2],x,18.6,-6,0,1.25) for i,x in enumerate(range(-30,46,9))]; sky(GOLD,1.05); clouds((1,.50,.38),4,8,70,(18,50),46,.45); sun((-.55,.55,-.42),3.4,(1,.58,.32),3); area((4,-12,4),(1,0,0),700,(1,.70,.55),6)
     lit('OVER THE',.15,WHITE,W[0],(W[2],-2.9,-1.35),n=n,light=60); lit('BRIDGE',.215,YEL,W[1],(W[2],-2.9,-2.95),n=n,light=80)
     bo=B(); [bo.box(-3+.4*k,-1.1+.1*k,.4*(2-k)-.6,3-.4*k+.0,1.1-.1*k,.4*(3-k)-.6,m['red'] if k else m['wood']) for k in range(3)]; bo.c(0,0,.6,2.4,1.5,1.3,m['cream_']); bo.c(0,-.76,.95,1.2,.06,.6,m['win']); bo.c(0,0,1.9,2.8,1.9,.22,m['roof2']); o=bo.done(None); [key(o,'location',(12-.05*f,9,zb+.4+.06*math.sin(f*.1)),f) for f in range(0,n+3,4)]; return m
+FY=[-9]
 def snowy(n,W,W2=None):
     m=M(); r=R(5); ground(-26,42,-10,5,[m['snow']],4,.16); g=B()
     for i in range(-30,46,2):
@@ -147,7 +148,7 @@ def snowy(n,W,W2=None):
     for i in range(-14,16):
         q=9+9*abs(math.sin(i*.9+1))+7*abs(math.sin(i*.37)); mt.box(i*6,62,-2,i*6+6,70,q,m['blue']); mt.box(i*6,61.8,q*.62,i*6+6,70,q+.6,m['snow']); mt.box(i*6+1.5,63,q,i*6+4.5,70,q+4,m['snow'])
     mt.done(); [(b.c(W[2]+g*4.4,6.2,-.2,.34,.34,10.8,m['wood']),b.c(W[2]+g*4.4,6.2,10.5,.55,.55,.25,m['snow'])) for g in(-1,1)]; string(b,(W[2]-4.4,6.0,10.6),(W[2]+4.4,6.0,10.6),m,14,.8); [lamp(b,x,3.2,m,4.8,150) for x in(W[2]-7.5,W[2]+7.5)]; b.done(); sky([(0,(.30,.26,.58)),(.2,(.08,.11,.36)),(1,(.012,.02,.11))],1.15); stars(260,9); sun((-.5,.6,-.6),.9,(.45,.60,1),4); area((3,-10,8),(2,0,2),380,(1,.74,.55),5); area((-7,3,8),(1,0,2.5),260,(.4,.6,1),3)
-    lit('OVER THE',.20,WHITE,W[0],(W[2],6.1,8.5),n=n,light=220); lit('SNOW',.36,YEL,W[1],(W[2],6.1,5.9),n=n,light=260); fl=glow('flake_',(.9,.94,1),.9); fall(420,(-14,20,-9,16,20),.05,fl,lambda r:(q:=r.uniform(.05,.11),q,q),n,3,.5); return m
+    lit('OVER THE',.20,WHITE,W[0],(W[2],6.1,8.5),n=n,light=220); lit('SNOW',.36,YEL,W[1],(W[2],6.1,5.9),n=n,light=260); fl=glow('flake_',(.9,.94,1),.9); fall(420,(-14,20,FY[0],16,20),.05,fl,lambda r:(q:=r.uniform(.05,.11),q,q),n,3,.5); return m
 def arches(n,W):
     """They come towards us; one lit gate after another passes over the camera"""
     m=M(); ground(-60,40,-5,5,[m['wet'],m['wet2'],m['stone2']],6); r=R(8); b=B()
@@ -167,6 +168,7 @@ def arches(n,W):
             o=lit(w,px,c,on,(0,-.30,z),p,n=n,light=80,dep=.6,until=f2-1 if k==0 else None)
             if k: hidden(o,f2-1)
     return m
+TX=[-7.6]
 def moonhill(n,W):
     m=M(); g=B(); r=R(4)
     for i in range(-34,46):
@@ -176,7 +178,7 @@ def moonhill(n,W):
     for i in range(-9,10):
         for j in range(-9,10):
             if i*i+j*j<84: crater=any((i-p)**2+(j-q)**2<s for p,q,s in((-3,4,5),(4,1,7),(-4,-4,4),(2,-5,3),(5,6,3))); mo.box(i*1.35,0,j*1.35,i*1.35+1.35,1.3,j*1.35+1.35,c if crater else a)
-    o=mo.done(); o.location=(W[3],70,20); sky([(0,(.85,.34,.50)),(.12,(.45,.20,.55)),(.4,(.13,.09,.38)),(1,(.02,.02,.13))],1.0); stars(300,7,88); clouds((.80,.40,.62),9,9,60,(-4,16),44,.4); area((W[3],30,22),(2,0,2),5200,(1,.74,.48),9); area((3,-11,6),(2,0,2),300,(.75,.62,1),5); T=tree(m,[m['pink'],m['pink'],m['orange']],7); inst(T,-7.6,4.4,-1.2,0,1.6); inst(T,15.5,4.6,-1.4,0,1.7); ff=glow('fire',(1,.80,.30),10)
+    o=mo.done(); o.location=(W[3],70,20); sky([(0,(.85,.34,.50)),(.12,(.45,.20,.55)),(.4,(.13,.09,.38)),(1,(.02,.02,.13))],1.0); stars(300,7,88); clouds((.80,.40,.62),9,9,60,(-4,16),44,.4); area((W[3],30,22),(2,0,2),5200,(1,.74,.48),9); area((3,-11,6),(2,0,2),300,(.75,.62,1),5); T=tree(m,[m['pink'],m['pink'],m['orange']],7); inst(T,TX[0],4.4,-1.2,0,1.6); inst(T,15.5,4.6,-1.4,0,1.7); ff=glow('fire',(1,.80,.30),10)
     for i in range(34):
         q=B(); q.c(0,0,0,.09,.09,.09,ff); z=q.done(); x0,y0,z0,p=r.uniform(-6,16),r.uniform(-4,4),r.uniform(.6,7),r.uniform(0,6); [key(z,'location',(x0+.5*math.sin(f*.05+p),y0,z0+.4*math.sin(f*.07+p*2)),f) for f in range(0,n+3,5)]
     lit('ONE MORE',.27,WHITE,W[0],(W[2],16,18.2),n=n,light=60,until=W[4]-1); lit('MOON',.40,YEL,W[1],(W[2],16,15.0),n=n,light=60,until=W[4]-1); hidden(lit('TO WALK',.30,WHITE,W[4],(W[2]+3.0,16,18.2),n=n,light=60),W[4]-1); hidden(lit('ALONG',.40,YEL,W[5],(W[2]+3.0,16,15.0),n=n,light=60),W[4]-1); return m
