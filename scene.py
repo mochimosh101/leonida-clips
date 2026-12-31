@@ -96,7 +96,7 @@ for i in range(70):
     o=prim("ico_sphere",hill,(random.uniform(-26,26),random.uniform(32,42),random.uniform(-3.4,-1.6)),scale=(random.uniform(1.6,3.4),1,random.uniform(1.5,3.2)),radius=1,subdivisions=5); m=o.modifiers.new("d","DISPLACE"); m.texture=nt; m.texture_coords="GLOBAL"; m.strength=1.0
 # ---- furniture and objects
 for x in(-1.37,-.44,.5): put("painted_wooden_cabinet",x,-.3,0,0,sxyz=(.78,.93,.74))
-[box(x-.055,x+.055,-.548,-.3,0,CT-.045,paint,.002) for x in(-.905,.03)]; put("electric_stove",1.25,-.33,0,0,h=CT+.0); put("pot_enamel_01",1.36,-.2,CT-.005,25)
+[box(x-.055,x+.055,-.520,-.3,0,CT-.045,oak,.002) for x in(-.905,.03)]; put("electric_stove",1.25,-.33,0,0,h=CT+.0); put("pot_enamel_01",1.36,-.2,CT-.005,25)
 kt=put("vintage_electric_kettle",.47,-.29,CT,28); bpy.context.view_layer.update(); spout=min((o.matrix_world@v.co for o in kt for v in o.data.vertices),key=lambda p:p.x); print("SPOUT",spout)
 put("wooden_cutting_board",-.36,-.37,CT,12); put("croissant",-.40,-.38,CT+.041,35); put("croissant",-.27,-.31,CT+.041,-25); put("fish_knife",-.62,-.56,CT+.001,70,tilt=(90,0))
 put("lemon",.07,-.47,CT,30,tilt=(82,10)); put("lemon",.155,-.42,CT,120,tilt=(80,0)); put("lemon",.09,-.375,CT,200,tilt=(85,0)); put("food_apple_01",.20,-.50,CT,40); put("food_lime_01",.235,-.40,CT,40,tilt=(70,0))
