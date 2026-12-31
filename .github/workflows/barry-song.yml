@@ -12,8 +12,8 @@ jobs:
     timeout-minutes: 100
     strategy:
       fail-fast: false
-      max-parallel: 3
-      matrix: { include: [{style: lofi, seeds: '301 302 303 304'}, {style: bossa, seeds: '305 306 307 308'}, {style: lofi, seeds: '309 310 311 312'}] }
+      max-parallel: 6
+      matrix: { include: [{style: lofi, seeds: '401 402'}, {style: bossa, seeds: '403 404'}, {style: lofi, seeds: '405 406'}, {style: lofi, seeds: '407 408'}, {style: bossa, seeds: '409 410'}, {style: lofi, seeds: '411 412'}] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -35,4 +35,4 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           for f in *.wav; do ffmpeg -v error -i $f -c:a flac ${f%.wav}.flac; done; rm *.wav
           git add . && git commit -qm "Song tries"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/song-longway-${{ strategy.job-index }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/song-longwayb-${{ strategy.job-index }}"
