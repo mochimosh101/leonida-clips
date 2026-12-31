@@ -88,7 +88,7 @@ The VM pushes the files to the branch `grok/clips` and starts `barry-grok.yml` a
 ### Joints come first (Mochi, 2026-12-30: "make sure rigging is top priority")
 Six frames are not enough to judge movement. For every clip with a person moving, look at a second strip of 12 frames taken 0.12 s apart
 across the fastest second. Make the clip again when an arm or leg bends like rubber, leaves its shoulder or hip, or passes through
-a body; when a hand grows fingers or doesn't touch what it holds; when a head floats; or when feet skate while someone walks. If a second
+a body; when somebody acts with one arm or the head while the rest of the body is frozen; when a hand grows fingers or doesn't touch what it holds; when a head floats; or when feet skate while someone walks. If a second
 take fails too, ask for a simpler move (a hop or one straight arm going up) or cut away before it goes wrong.
 
 ## After the clips
