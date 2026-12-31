@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { style: [ballad, folk, night], seeds: ['11 42 77', '123 7 2024'] }
+      matrix: { style: [ballad], seeds: ['101 102', '103 104', '105 106', '107 108', '109 110'] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -34,4 +34,4 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           for f in *.wav; do ffmpeg -v error -i $f -c:a flac ${f%.wav}.flac; done; rm *.wav
           git add . && git commit -qm "Song tries"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/barry-song-${{ matrix.style }}-${{ strategy.job-index }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/barry-song-b2-${{ strategy.job-index }}"
