@@ -1,0 +1,47 @@
+name: Block world film render
+
+# Renders "The long way home" (our own block world, own song) on GitHub's CPUs and saves the frames to a preview branch. Never posts anything.
+on:
+  push:
+    branches: ["film/long-way", "film/long-way-*"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        k: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1
+      - name: Render slice
+        env: { SPP: "20", PCT: "115", OUT: frames }
+        run: |
+          set -o pipefail
+          export FR="$(sed -n "$((${{ matrix.k }}+1))p" skits/blender/block/slices.txt)"
+          cd skits/blender/block && OUT=$GITHUB_WORKSPACE/frames python lw.py | grep FRAME
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
+  save:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: frames, pattern: "f-*", merge-multiple: true }
+      - name: Save the frames to a preview branch
+        run: |
+          mkdir out && cd out && git init -q && cp -r ../frames .
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Block world frames"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/long-way-${{ github.run_number }}"
