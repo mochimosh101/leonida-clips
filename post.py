@@ -22,8 +22,8 @@ elif mode == "post":
     desc = ("In this town, half of us only wake up when the other half falls asleep. Barry runs the shop by day, Nell runs it by night. Same counter, eleven years, and they have never once talked. They leave notes.\n\nWhat would your note say?\n\nMade by Spawn Point. Not affiliated with Roblox Corporation.\n"
             "Some sounds: in-this-town-kit by NikitaVoitik, CC BY 4.0, https://github.com/NikitaVoitik/in-this-town-kit (mixed and edited)\n#Roblox #RobloxStory #Shorts" + description_block(cfg))
     tags = list(dict.fromkeys(["in this town", "roblox story", "roblox animation", "barry", "sad story", "blender animation"] + yt["base_tags"]))
-    sys.path.insert(0, "scripts"); import rotation; from zoneinfo import ZoneInfo   # stories stay hours apart, 7 AM to 10 PM Pacific
-    day = lambda: rotation.DAY[0] <= dt.datetime.now(ZoneInfo("America/Los_Angeles")).hour < rotation.DAY[1]
+    sys.path.insert(0, "scripts"); import rotation; from zoneinfo import ZoneInfo   # stories stay hours apart, 11 AM to 5 PM Pacific
+    day = lambda: rotation.STORY_DAY[0] <= dt.datetime.now(ZoneInfo("America/Los_Angeles")).hour < rotation.STORY_DAY[1]
     if not (day() and rotation.wait_for_gap("story") and day()):
         open(out, "w").write("not posted: too close to another Short or outside posting hours, push again later"); print(open(out).read()); sys.exit(0)
     vid = youtube.upload(V, f"{title} #roblox #shorts"[:100], desc, tags, yt, synthetic_label=False)
