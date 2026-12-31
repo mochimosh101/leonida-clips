@@ -238,6 +238,7 @@ class Mo:
     def solve(s):
         F=[]; 
         for f in range(s.n+1): Q,H=s.pose(f); x,y=s.root(f); F.append(s.fk(Q,H,x,y))
+        s._soft(F)
         D_=s.feet(F); T=[]; dz=np.zeros(s.n+1); dxy=np.zeros((s.n+1,2))
         for f in range(s.n+1):
             Q,P=F[f]; t={}
@@ -270,6 +271,23 @@ class Mo:
                 b=a_[2]+qr(q,BALL)[2]; tw=(1-ss(.02,.22,b))*.7*ss(.0,.25,qr(q,HEEL)[2]-qr(q,BALL)[2]); tz[k]+=max(-.22,min(.22,tw-tz[k])); Q[I['to'+k]]=slerp(q,yawq(math.degrees(math.atan2(*(lambda v:(v[0],-v[1]))(qr(q,(0,-1,0)))))),tz[k])
             s.out.append((Q,P))
         s._look(); [s._reach(*r) for r in s.R]; return s
+    def _soft(s,F):
+        """An arm that would whip round in one or two frames gets the time a real one needs: only there, the turn is spread over its neighbours"""
+        g=np.exp(-(np.arange(-7,8)/2.1)**2/2); g/=g.sum(); ex=lambda v:np.concatenate([[v[0]]*7,v,[v[-1]]*7]); n=len(F)
+        if n<6: return
+        for k in'LR':
+            X={j:np.array([F[f][0][I[j+k]] for f in range(n)]) for j in('ua','fa','ha')}; w=np.zeros(n)
+            for j,q in X.items():
+                for f in range(1,n):
+                    if q[f]@q[f-1]<0: q[f]=-q[f]
+                d=q[1:]-q[:-1]; a=np.zeros(n); a[1:-1]=np.degrees(2*np.linalg.norm(d[1:]-d[:-1],axis=1)); a[0]=a[1]; w=np.maximum(w,np.clip((a-9)/14,0,1))
+            w=np.array([w[max(0,f-5):f+6].max() for f in range(n)]); w=np.convolve(ex(w),g,'valid')
+            if w.max()<.01: continue
+            for j,q in X.items():
+                y=np.stack([np.convolve(ex(q)[:,c],g,'valid') for c in range(4)],-1); y=q+(y-q)*w[:,None]; y/=np.linalg.norm(y,axis=1)[:,None]
+                for f in range(n): F[f][0][I[j+k]]=y[f]
+        s.out=F
+        for f in range(n): s._refk(f)
     def w_walk(s,f):
         for w in s.W:
             if w['f0']<=f<=w['f1']: return w['v'][int(f-w['f0'])]
@@ -299,7 +317,8 @@ class Mo:
                 qh=Q[I['ha'+k]]; r=(rot(f) if callable(rot) else rot) if rot is not None else None; qt=slerp(qh,r,w) if r is not None else qh; W=T-qr(qt,s.grip(k)); d=np.linalg.norm(W-P['sh'+k])-(L1+L2)*.97
                 if d<=.01 or _==2: break
                 S_=P['sh'+k]-P['p0']; to=W-P['sh'+k]; axs=np.cross(S_,to); a=math.degrees(d/np.linalg.norm(S_)*1.25)*w; s._up(f,ax(axs,min(28,a)))
-            W=P['hd'+k]+(W-P['hd'+k])*w; E_,H_=ik(P['sh'+k],W,L1,L2,P['el'+k]+np.array([0,0,-.25])*w+qr(yawq(s.root(f)[1]),(SG[k]*.25,.1,0))*w)
+            va,vb=P['hd'+k]-P['sh'+k],W-P['sh'+k]; ra,rb=np.linalg.norm(va),np.linalg.norm(vb); ua_,ub=va/ra,vb/rb; fw=qr(yawq(s.root(f)[1]),(SG[k]*.42,-.9,0)); dr=ua_*(1-w)+ub*w+fw*(1-ua_@ub)*.9*w*(1-w)*2; W=P['sh'+k]+dr/np.linalg.norm(dr)*(ra+(rb-ra)*w) if w<.999 else W   # swings around the shoulder, never straight past it
+            E_,H_=ik(P['sh'+k],W,L1,L2,P['sh'+k]+(P['el'+k]-P['sh'+k])*(1-.85*w)+qr(yawq(s.root(f)[1]),(SG[k]*.55,.12,-.72))*.85*w)
             u=between(P['el'+k]-P['sh'+k],E_-P['sh'+k]); Q[I['ua'+k]]=qm(u,Q[I['ua'+k]]); Q[I['fa'+k]]=qm(between(P['hd'+k]-P['el'+k],H_-E_),Q[I['fa'+k]]); Q[I['ha'+k]]=qt; P['el'+k],P['hd'+k]=E_,H_
     # ---- write it all down on the joints
     def bake(s):
