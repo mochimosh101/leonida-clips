@@ -13,6 +13,8 @@ HX,HZ,G1,G2,AZ=.46,2.15,1.02,.90,.23   # hip joint, thigh, shin, ankle height
 BODY_=os.environ.get('BODY','soft'); BLOCK=BODY_!='soft'      # solid Roblox blocks: small head, wide square arms, long square legs
 HS=1.; DZ=0.
 if BLOCK: SX,SZ,L1,L2=1.43,3.72,.93,.72; HX,HZ,G1,G2,AZ=.49,2.12,.99,.88,.25; HS=.80
+FILM=BODY_=='film'                                                                # the movie Roblox body, see film.py
+if FILM: SX,SZ,L1,L2=1.51,3.52,.52,.72; HX,HZ,G1,G2,AZ=.5,2.,.98,1.02,0.; HS=1.
 if BODY_=='tall': DZ=.86; HZ+=DZ; G1+=.44; G2+=.42; L1+=.08; L2+=.08; HS=.76      # the same blocks on legs as long as a grown-up's
 def ss(a,b,x): t=max(0,min(1,(x-a)/(b-a))); return t*t*(3-2*t)
 # ------------------------------------------------------------------ body
@@ -155,14 +157,15 @@ def stand_():
         for j in JO: q[j]=hp if j=='hips' else slerp(hp,ch,.35 if j=='sp1' else .7) if j in('sp1','sp2') else ch if j=='chest' else qm(ax((0,1,0),.9*a),ax((0,0,1),2*tw[i-14]))
         for k,s_ in SG.items():
             R1=ax((0,1,0),90*s_); cl=qm(ch,ax((0,1,0),-s_*(1.2*br[i]))); ua=qm(ch,qm(ax((0,1,0),-s_*(3 if BLOCK else 7)),ax((1,0,0),3+1.5*br[i-10]))); q['cl'+k]=cl; q['ua'+k]=qm(ua,R1); q['fa'+k]=qm(qm(ua,ax((1,0,0),-15-2*br[i-16])),R1); q['ha'+k]=qm(qm(ua,ax((1,0,0),-19)),R1)
-            ft=ax((0,0,1),s_*(3 if BLOCK else 9)); q['th'+k]=q['sn'+k]=ft; q['ft'+k]=q['to'+k]=ft
+            ft=ax((0,0,1),s_*(3 if BLOCK else 9)) if not FILM else ax((0,0,1),s_*2); q['th'+k]=q['sn'+k]=ft; q['ft'+k]=q['to'+k]=ft
         Q[i]=[q[j] for j in JO]; H[i]=(.08*a,.0,-.010-.004*br[i]) if BLOCK else (.17*a,.0,-.035-.012*br[i])
     return Q,H
 def clip(nm):
     if nm=='Stand' and nm not in _C: _C[nm]=stand_()
     if nm not in _C:
         import gait
-        if nm in gait.GAITS: gait.make(nm)
+        if FILM and nm in film.GF: film.make(nm)
+        elif nm in gait.GAITS: gait.make(nm)
     if nm not in _C:
         for f in('ual','cmu'):
             z=np.load(f'{HERE_}/moves/{f}.npz')
@@ -171,7 +174,7 @@ def clip(nm):
     return _C[nm]
 def samp(nm,t,loop):
     Q,H=clip(nm); n=len(Q); t=t%(n-1) if loop else max(0,min(n-1.001,t)); i=int(t); return slerp(Q[i],Q[min(i+1,n-1)],t-i),H[i]+(H[min(i+1,n-1)]-H[i])*(t-i)
-SG=dict(L=-1,R=1); BALL=np.array([0,-.42,-AZ]); HEEL=np.array([0,.36,-AZ]); DN=np.array([0,0,-1.])
+SG=dict(L=-1,R=1); BALL=np.array([0,-.42,-AZ]) if not FILM else np.zeros(3); HEEL=np.array([0,.36,-AZ]) if not FILM else np.zeros(3); DN=np.array([0,0,-1.])
 def ik(A,T,l1,l2,mid):
     """Where the elbow or knee goes so that the end lands on T"""
     d=T-A; r=np.linalg.norm(d); r_=min(max(r,abs(l1-l2)+.05),(l1+l2)*.9985); u=d/r; T=A+u*r_; a=(l1*l1-l2*l2+r_*r_)/(2*r_); h=math.sqrt(max(0,l1*l1-a*a)); p=mid-A; p=p-u*(p@u); n=np.linalg.norm(p); return A+u*a+(p/n if n>1e-5 else np.array([0,-1.,0]))*h,T
@@ -432,6 +435,7 @@ RESTA=dict(L=((6,0,-8),(-14,0,0)),R=((6,0,8),(-14,0,0)))
 def act(C,n,loc=None,mood=None,gaze=None,hold_=None,reach=(),fn=over,**T):
     """act() for everyone on the new body. The keyed poses stay, but on a body that lives: weight on one leg or the other, chest and shoulders that go
     along with the arms and head, planted feet that step when the person moves. reach=[(hand,[(frame,0..1)],target or function,hand turn or None)]"""
+    if FILM: film.face_act(C,n,mood,gaze,T)
     if 'arm' not in C.J: return _act2(C,n,loc,mood=mood,gaze=gaze,hold_=hold_,fn=fn,**T)
     if not getattr(C,'fitted',0): C.fitted=1; fit(C) if C.kind!='barry' else None
     J=C.J; _act2(C,n,loc,mood=mood,gaze=gaze,hold_=hold_,fn=fn,**T); sc=J['root'].scale[0]; seated=any(j in T for j in('hpL','hpR','knL','knR')); lo=loc or [(1,tuple(J['root'].location))]; ro=T.get('root',[(1,(0,0,math.degrees(J['root'].rotation_euler[2])))]); ph=(sum(map(ord,J['root'].name))*37+int(abs(lo[0][1][0])*53))%480
@@ -457,6 +461,7 @@ def act(C,n,loc=None,mood=None,gaze=None,hold_=None,reach=(),fn=over,**T):
         for f in range(1,n+1):
             pose(J,f,{j:track(T[j],f,fn) for j in('hpL','hpR','knL','knR') if j in T})
             for k in'LR': key(J['ft'+k],'rotation_euler',(0,0,0),f)
+        if FILM: film.seat(C,n)
     return M
 def stroll(C,f0,f1,a,b,amp=26,cad=.32,lean=0,gait=None):
     """Walk from a to b between two frames, on what act() set up for the arms and face"""
@@ -466,11 +471,15 @@ def stroll(C,f0,f1,a,b,amp=26,cad=.32,lean=0,gait=None):
     def mod(f,Q,H):
         w=M.w_walk(f); q,h=old(f,*samp('Stand',M.L[0]['a']+f+50,True)); up_=[I[j] for j in('head','neck')]; Q=Q.copy(); Q[up_]=qm(qm(Q[I['chest']],qc(q[I['chest']])),q[up_]); return Q,H
     M.mod=mod; M.bake(); C.M=M; return M
-_MINE=dict(body=body,make_barry=make_barry,act=act,stroll=stroll)      # kept safe: people.install() overwrites these names in every module
+if FILM:
+    import film
+    from film import fbody as body,fbarry as make_barry,fman as man,fpip as make_pip,check
+_MINE=dict(body=body,make_barry=make_barry,act=act,stroll=stroll,**(dict(man=man,make_pip=make_pip) if FILM else {}))      # kept safe: people.install() overwrites these names in every module
 def install2():
     globals().update(_MINE)
     for q in list(sys.modules.values()):
         f=getattr(q,'__file__',None) or ''
         if getattr(q,'__name__','')=='rig2' or not isinstance(f,str) or os.path.dirname(os.path.abspath(f))!=HERE_: continue
-        for nm in('body','make_barry','act','stroll'):
+        if getattr(q,'__name__','')=='film': continue
+        for nm in _MINE:
             if hasattr(q,nm): setattr(q,nm,globals()[nm])
