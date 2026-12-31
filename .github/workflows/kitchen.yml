@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p out; set -o pipefail; set -a; . ./job.env; set +a
           [ -n "$STILLS" ] || export FRAMES="${{ matrix.k }}"
-          python scene.py 2>&1 | grep -vE "^Fra:|Saved|Time:|^$" | tee "out/log-${{ strategy.job-index }}.txt"
+          python ${SCENE:-scene.py} 2>&1 | grep -vE "^Fra:|Saved|Time:|^$" | tee "out/log-${{ strategy.job-index }}.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "r-${{ strategy.job-index }}", path: "o*t", retention-days: 5 }
