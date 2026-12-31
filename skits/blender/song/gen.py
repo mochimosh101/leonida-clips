@@ -13,7 +13,7 @@ print(l.initialize(checkpoint_dir=ace+"/checkpoints",lm_model_path="acestep-5Hz-
 os.makedirs(out,exist_ok=True); ok=0
 for seed in [int(q) for q in sys.argv[4:]]:
     t=time.time()
-    p=GenerationParams(caption=st["caption"],lyrics=S["lyrics"],vocal_language="en",bpm=st["bpm"],keyscale=st["key"],timesignature="4",duration=st.get("duration",32),inference_steps=8,shift=3.0,seed=seed,thinking=True,use_cot_caption=False,use_cot_metas=False,use_cot_language=False)
+    p=GenerationParams(caption=st["caption"],lyrics=st.get("lyrics") or S["lyrics"],vocal_language="en",bpm=st["bpm"],keyscale=st["key"],timesignature="4",duration=st.get("duration",32),inference_steps=8,shift=3.0,seed=seed,thinking=True,use_cot_caption=False,use_cot_metas=False,use_cot_language=False)
     try:
         r=generate_music(d,l,p,GenerationConfig(batch_size=1,use_random_seed=False,seeds=[seed],audio_format="wav"),save_dir=out+"/tmp")
         print(style,seed,r.success,r.error,round(time.time()-t),"s",flush=True)
