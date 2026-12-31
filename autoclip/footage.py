@@ -6,7 +6,11 @@ credit ran out every pick fell back to "the most viewed clip" and the parkour. T
   1. title: words shared with what the script wants to show ("police chase" also matches "cops", "wanted", ...)
   2. picture: small copies of the candidates are measured in the part of the frame that ends up on screen
      (bright enough, moving, no cutscene bars, no big still overlay or menu, no facecam in the middle)
-  3. views only break ties, so the list's order still counts a little.
+  3. views only break ties, so the list's order still counts a little
+  4. the winner's frames go through the free nudity detector (censor.py); a hit moves on to the next clip
+
+Checked on Dec 30, 2026 against 36 earlier picks and that day's 15 most viewed clips: bright driving and street clips
+scored 0.8 to 1.0; night scenes, menus, facecam-only and strip club clips 0 to 0.4.
 
     python -m autoclip.footage clip.mp4 [top|bottom|full]     # print one file's measurements
 """
@@ -119,10 +123,30 @@ def rank(clips: list, want: str, view: str, work: str, look_at: int = 15) -> lis
     return sorted(out, key=lambda x: -x[0])
 
 
+def exposed(path: str) -> bool:
+    """True if the free detector sees exposed body parts in a frame. If it can't run, the picture score decides."""
+    try:
+        import cv2
+        from . import censor
+        cap = cv2.VideoCapture(path)
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        for k in range(12):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * (k + 0.5) / 12))
+            ok, frame = cap.read()
+            if ok and censor._detect(frame):
+                return True
+    except Exception as e:  # noqa: BLE001
+        print(f"footage: nudity check couldn't run ({type(e).__name__})")
+    return False
+
+
 def pick(clips: list, want: str, view: str, work: str, min_picture: float = 0.0):
     """The best clip, or None if nothing reaches min_picture (or nothing could be read)."""
     for s, c, m in rank(clips, want, view, work):
         if m["picture"] >= min_picture:
+            if exposed(os.path.join(work, f"small-{c.id}.mp4")):
+                print(f"footage: skipping {c.title} (exposed body parts)")
+                continue
             print(f"footage ({view}): {c.title} by {c.broadcaster_name} (score {s}, picture {m['picture']:.2f}, "
                   f"title {m['title']:.1f})")
             return c
