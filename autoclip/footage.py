@@ -119,7 +119,7 @@ def rank(clips: list, want: str, view: str, work: str, look_at: int = 15) -> lis
         if m is None:
             continue
         t, p = title_score(c.title, want), picture_score(m)
-        out.append((round(p + 0.35 * t + 0.10 * (1 - i / max(1, len(clips))), 3), c, {**m, "title": t, "picture": p}))
+        out.append((round(p + 0.50 * t + 0.05 * (1 - i / max(1, len(clips))), 3), c, {**m, "title": t, "picture": p}))
     return sorted(out, key=lambda x: -x[0])
 
 
