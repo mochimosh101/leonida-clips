@@ -22,6 +22,10 @@ def june(n,x=0,y=0,yaw=0,sit=False,seat=False,**T):
     tube([(-.62,-.42,2.02),(0,-.66,1.92),(.62,-.42,2.02),(.70,.35,2.08),(0,.60,2.10),(-.70,.35,2.08),(-.62,-.42,2.02)],.24,scarfR,t); sheet(.42,1.15,scarfR,(.36,-.70,1.90),t,2,.1,cols=8,rows=10)
     if sit: T={**dict(hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(84,0,0))],knR=[(1,(84,0,0))]),**T}
     if not seat: trim(J,boots)
+    else:                                                              # nothing of her may hang out under the bus
+        trim(J,boots,-9)
+        for o in list(J['root'].children)+list(J['ftL'].children)+list(J['ftR'].children):
+            if o.type=='MESH' and (o.parent!=J['root'] or max((v.co.z for v in o.data.vertices),default=9)<1.2): o.hide_render=True
     C.softlid=1; act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
 # ---- movement on the new skeleton
 def mo(C,n,x,y,yaw,**k): C.J['root'].scale=(1,)*3; return Mo(C,n,(x,y),yaw,**{**dict(idle='Stand',rate=1.5),**k})
@@ -103,7 +107,7 @@ def bus(n,xs,y=3.4,words=(),wm=8.2,sway=True,light_=1.0,clear=None,driver=True):
     ws=[word(t,amber,1.75,b,(-.9 if wm<7 else 0,-1.53,7.92),wmax=wm) for t,_,_ in words]; only(ws,[(p,r) for _,p,r in words],n)
     if words:
         l=light('AREA',(0,0,0),(0,-1,0),0,(1,.52,.14),6); o=[o for o in S.objects if o.type=='LIGHT' and o.data==l][0]; o.parent=b; o.location=(0,-1.8,7.9); o.rotation_euler=(D(-60),0,0); l.shape='RECTANGLE'; l.size=8; l.size_y=1.5; le(l,[k for _,p,r in words for k in((max(1,p-1),0),(p,520),(r,520),(r+1,0))])
-    if driver: D_=guy('tom',n,0,0,90,False,hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(70,0,0))],knR=[(1,(70,0,0))],shL=[(1,(-70,0,-6))],shR=[(1,(-70,0,6))]); D_.J['root'].parent=b; [key(D_.J['root'],'location',(5.75,-.6,2.05),f) for f in(1,)]; q((.95,1.5,.28),seatm,(5.6,-.6,3.55),.10)
+    if driver: D_=guy('tom',n,0,0,90,False,hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(70,0,0))],knR=[(1,(70,0,0))],shL=[(1,(-70,0,-6))],shR=[(1,(-70,0,6))]); D_.J['root'].parent=empty('cab',(5.75,-.6,.85),b); q((.95,1.5,.28),seatm,(5.6,-.6,2.6),.10)
     for f,x in xs: key(e,'location',(x,y,0),f)
     if sway: [key(b,'location',(0,0,.022*math.sin(f*1.3)+.03*math.sin(f*.31)),f) for f in range(1,n+1,2)]
     return e,b
@@ -125,7 +129,7 @@ PALM_=(0,0,90)
 def wag(a,b,base,amp=16,per=9): return [(f,(0,base+(amp if (i%2) else -amp),0)) for i,f in enumerate(range(a,b,per))]
 def rider(b,n,x,wave=((1,9999),),look_=None,**T):
     """She stands at the window of the bus and waves"""
-    C=june(n,0,0,0,seat=True,**A(dict(mood=[(1,'happy')],mouth=[(1,.5)],hold_=dict(R=[(1,'open')],L=[(1,'relax')])),T)); l=light('AREA',(0,0,0),(0,1,0),70,(1,.80,.58),1.2); o=[o for o in S.objects if o.type=='LIGHT' and o.data==l][0]; o.parent=b; o.location=(x-.5,-3.6,5.6); o.rotation_euler=(D(84),0,0)
+    C=june(n,0,0,0,seat=True,**A(dict(mood=[(1,'joy')],mouth=[(1,.7)],hold_=dict(R=[(1,'open')],L=[(1,'relax')])),T)); l=light('AREA',(0,0,0),(0,1,0),70,(1,.80,.58),1.2); o=[o for o in S.objects if o.type=='LIGHT' and o.data==l][0]; o.parent=b; o.location=(x-.5,-3.6,5.6); o.rotation_euler=(D(84),0,0)
     h=empty('seat',(x,-1.18,.62),b); r=C.J['root']; M=rock(mo(C,n,0,0,0),n,.05,40); r.parent=h
     for a,z in wave: hi(M,'R',a,min(z,n+9),lift=.30,out=.92,fwd=.30,amp=20,per=14)
     M.look(look_ or [(1,(1.2,-7,2.6))]); done(M); return C
