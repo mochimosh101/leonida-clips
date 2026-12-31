@@ -4,8 +4,8 @@ Layout (copied from what's working on TikTok, Mochi 2026-11-19): big series titl
 middle, "Part N" under it and the tip in a dark caption box. Rico reads the tip.
 
 Tips come from a web search (GTA 6 launched after the model's training data, so Claude must not guess),
-gameplay comes from today's top Twitch clips. The series plan is kept in state/series.json so each run
-posts the next part.
+gameplay comes from today's top Twitch clips (chosen by footage.py, no Claude call). The series plan is kept in
+state/series.json so each run posts the next part.
 """
 from autoclip.usage import log_usage
 import json
@@ -15,7 +15,7 @@ import random
 import anthropic
 from pydantic import BaseModel, Field
 
-from . import edit, twitch, voice
+from . import edit, footage as gameplay, twitch, voice
 
 W, H = 1080, 1920
 GAME_W, GAME_H, GAME_Y = 1080, 608, 640
@@ -54,10 +54,6 @@ class SeriesPlan(BaseModel):
     series_title: str = Field(description="Top banner, max 40 characters, e.g. '10 Mistakes to avoid in GTA 6'")
     item_word: str = Field(description="How Rico counts them: 'Mistake', 'Tip', 'Secret', 'Trick'...")
     tips: list[Tip] = Field(description="Exactly as many tips as the title promises, best first")
-
-
-class FootagePick(BaseModel):
-    index: int = Field(description="Number of the clip that best fits the tip")
 
 
 RESEARCH_PROMPT = """GTA 6 (Grand Theft Auto VI) is out now. Search the web for the best current, real,
@@ -110,25 +106,6 @@ def _research(client: anthropic.Anthropic, model: str, topic: str, done: list[st
     if plan:
         plan.tips = [t for t in plan.tips if t.source_url.startswith("http")]
     return plan if plan and len(plan.tips) >= 3 else None
-
-
-def _pick_footage(client: anthropic.Anthropic, model: str, tip: Tip, clips: list) -> int:
-    listing = "\n".join(f"{i}. {c.title} ({c.broadcaster_name})" for i, c in enumerate(clips))
-    try:
-        pick = client.messages.parse(
-            model=model, max_tokens=2000, output_config={"effort": "low"},
-            messages=[{"role": "user", "content":
-                       f"Which GTA 6 Twitch clip would make the best background gameplay for this tip?\n"
-                       f"Tip: {tip.caption}\nIdeal footage: {tip.footage}\n\nClips:\n{listing}\n"
-                       f"Prefer driving, chases, action or city footage; avoid anything sexual or story cutscenes."}],
-            output_format=FootagePick,
-        ).parsed_output
-        log_usage(pick, "autoclip.listicle._pick_footage")
-        if pick and 0 <= pick.index < len(clips):
-            return pick.index
-    except anthropic.APIError as e:
-        print(f"footage pick failed ({e}); using the top clip")
-    return 0
 
 
 def _ass_text(s: str) -> str:
@@ -223,8 +200,6 @@ def next_part(cfg: dict, series_path: str, footage: list, work: str, out_dir: st
     Returns (meta, path) or None. `meta` has title/description/tags and fields for posted.json.
     Call mark_posted() after a successful upload so a failed upload retries the same part.
     """
-    client = anthropic.Anthropic()
-    model = cfg["writer_model"]
     data = load_series(series_path)
     cur = data.get("current")
     if not cur or cur["next_part"] > len(cur["tips"]):
@@ -235,7 +210,7 @@ def next_part(cfg: dict, series_path: str, footage: list, work: str, out_dir: st
         print(f"planning a new series: {topic}")
         from . import learned  # daily reviewer's odds: the banner style with more views is picked more
         title_style = learned.pick(cfg, "title_style", TITLE_STYLES)
-        plan = _research(client, model, topic, data["done"], title_style)
+        plan = _research(anthropic.Anthropic(), cfg["writer_model"], topic, data["done"], title_style)
         if plan is None:
             print("series research came back empty; skipping this slot")
             return None
@@ -250,7 +225,7 @@ def next_part(cfg: dict, series_path: str, footage: list, work: str, out_dir: st
     part = cur["next_part"]
     tip = Tip(**cur["tips"][part - 1])
     total = len(cur["tips"])
-    clip = footage[_pick_footage(client, model, tip, footage)]
+    clip = gameplay.pick(footage, f"{tip.footage} {tip.caption} {cur['series_title']}", "full", work) or footage[0]
     src = twitch.download(clip, os.path.join(work, f"{clip.id}.mp4"))
 
     from . import learned
