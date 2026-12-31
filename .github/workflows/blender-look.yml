@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/crumbs-full"]
+    branches: ["blender-look/rig-test"]
 
 permissions:
   contents: write
@@ -15,9 +15,9 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 8
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        k: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,13 +26,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
-      - name: Render the frames still missing
-        env: { SHUT: "0.22", K: "${{ matrix.k }}", SPP: "14", PCT: "125", OUT: frames }
+      - name: Render old and new
+        env: { J: "${{ matrix.k }}", SPP: "11", PCT: "100", BLUR: "1" }
         run: |
           set -o pipefail
-          export FR=$(sed -n "$((K+1))p" skits/blender/lab/missing.txt)
-          [ -n "$FR" ] || exit 0
-          python skits/blender/lab/crumbs.py | grep FRAME
+          export OLD=$((J%2)); export FR=$(python -c "import os;j=int(os.environ['J'])//2;print(','.join(map(str,range(1+75*j,76+75*j))))"); export OUT=$PWD/frames/$OLD
+          python skits/blender/lab/rigtest.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
@@ -46,8 +45,7 @@ jobs:
         with: { path: frames, pattern: "f-*", merge-multiple: true }
       - name: Save the frames to a preview branch
         run: |
-          git clone -q --depth 1 -b previews/crumbs-full "https://github.com/${{ github.repository }}" old
-          mkdir out && cd out && git init -q && cp -r ../old/frames . && cp -r ../frames .
+          mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/crumbs-full"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/rig-test"
