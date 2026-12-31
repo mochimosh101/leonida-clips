@@ -1,0 +1,36 @@
+name: Barry song test
+
+# Makes song tries with the open ACE-Step 1.5 model (MIT) and saves them to a preview branch. Never posts.
+on:
+  push:
+    branches: ["song/**"]
+permissions:
+  contents: write
+jobs:
+  song:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { style: [ballad, folk, night] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo fallocate -l 16G /swp && sudo chmod 600 /swp && sudo mkswap /swp && sudo swapon /swp
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          git clone -q https://github.com/ace-step/ACE-Step-1.5 $RUNNER_TEMP/ace
+          git -C $RUNNER_TEMP/ace checkout -q 2e59c9d00d62c86ddb3d3b779203a20663f001f7
+          pip install -q torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v -i 'torch==\|torchaudio\|torchvision\|extra-index\|^mlx\|^triton\|flash-attn\|gradio\|tensorboard\|lightning' $RUNNER_TEMP/ace/requirements.txt > r.txt
+          pip install -q -r r.txt lightning faster-whisper
+      - run: python skits/blender/song/gen.py ${{ matrix.style }} $RUNNER_TEMP/ace out 2>&1 | tail -150; test -n "$(ls out/*.wav)"
+      - run: python skits/blender/song/listen.py out
+      - run: |
+          cd out; git init -q
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          for f in *.wav; do ffmpeg -v error -i $f -c:a flac ${f%.wav}.flac; done; rm *.wav
+          git add . && git commit -qm "Song tries"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/barry-song-${{ matrix.style }}"
