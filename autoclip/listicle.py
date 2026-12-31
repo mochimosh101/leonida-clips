@@ -225,7 +225,7 @@ def next_part(cfg: dict, series_path: str, footage: list, work: str, out_dir: st
     part = cur["next_part"]
     tip = Tip(**cur["tips"][part - 1])
     total = len(cur["tips"])
-    clip = gameplay.pick(footage, f"{tip.footage} {tip.caption}", "full", work) or footage[0]
+    clip = gameplay.pick(footage, f"{tip.footage} {tip.caption} {cur['series_title']}", "full", work) or footage[0]
     src = twitch.download(clip, os.path.join(work, f"{clip.id}.mp4"))
 
     from . import learned
