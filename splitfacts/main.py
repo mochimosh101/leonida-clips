@@ -407,76 +407,24 @@ def pick_clip(cfg: dict, used: set[str]):
     return clips[:15]
 
 
-def choose_clip(cfg: dict, fact: Fact, clips: list):
-    from types import SimpleNamespace
-    from autoclip import listicle
-    import anthropic
-    hint = SimpleNamespace(caption=fact.hook, footage=fact.footage + " (open-world gameplay only, never a story cutscene)")
-    return clips[listicle._pick_footage(anthropic.Anthropic(), cfg["writer_model"], hint, clips)]
+def choose_clip(fact: Fact, clips: list, work: str):
+    """Top half: the clip that fits the fact's footage idea and looks best (autoclip/footage.py, free)."""
+    from autoclip import footage
+    return footage.pick(clips, f"{fact.footage} {fact.hook}", "top", work) or clips[0]
 
 
-class BottomPick(BaseModel):
-    index: int = Field(description="Number of the best clip, or -1 if none of them is usable")
-    reason: str
-
-
-def _thumbs(path: str) -> list[str]:
-    import base64
-    n = edit.probe_duration(path)
-    out = []
-    for f in (0.2, 0.5, 0.8):
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n * f:.2f}", "-i", path, "-frames:v", "1",
-                              "-vf", "scale=480:-2", "-f", "image2", "-c:v", "mjpeg", "-q:v", "5", "-"],
-                             capture_output=True).stdout
-        if raw:
-            out.append(base64.b64encode(raw).decode())
-    return out
-
-
-def choose_bottom(cfg: dict, clips: list, top, work: str):
+def choose_bottom(clips: list, top, work: str):
     """Real GTA 6 gameplay for the bottom half (Mochi 2026-12-05: the code-drawn parkour looked AI-made).
-    A different streamer's clip from the top one. Titles say little about what's on screen, so a few
-    candidates are downloaded and Claude looks at frames of each: bright, moving gameplay wins; dark scenes,
-    big facecams/overlays, menus and cutscenes are out. Returns (clip, local file) or (None, None)."""
-    from autoclip import twitch
-    import anthropic
+    A different streamer's clip from the top one, and only one that looks good: bright, moving, no menu or overlay
+    in the middle. Returns (clip, local file), or (None, None) and the parkour is used."""
+    from autoclip import footage, twitch
     pool = [c for c in clips if c.id != top.id and c.broadcaster_login != top.broadcaster_login]
-    pool = ([c for c in pool if c.duration >= 20] or pool)[:4]  # long enough not to loop visibly
-    cands = []
-    for c in pool:
-        try:
-            path = twitch.download(c, os.path.join(work, f"b-{c.id}.mp4"))
-        except Exception as e:  # noqa: BLE001
-            print(f"couldn't download {c.id} ({e})")
-            continue
-        thumbs = _thumbs(path)
-        if thumbs:
-            cands.append((c, path, thumbs))
-    if not cands:
+    pool = [c for c in pool if c.duration >= 20] or pool  # long enough not to loop visibly
+    c = footage.pick(pool, "driving cruising street", "bottom", work, min_picture=0.6)
+    if not c:
+        print("no clean bottom gameplay; using parkour")
         return None, None
-    content = [{"type": "text", "text":
-                "Pick the best background gameplay for the BOTTOM half of a GTA 6 facts Short (shown zoomed in "
-                "1.3x, centre-cropped to a wide strip). Want: bright daytime, steady motion like driving, "
-                "cruising, running or a chase, the game filling the screen. Not usable: dark/night scenes you "
-                "can barely see, a big facecam or streamer overlay/banner covering the middle or bottom, menus, "
-                "maps, loading or death screens, cutscenes, anything sexual or gory. Three frames per clip."}]
-    for i, (c, _, thumbs) in enumerate(cands):
-        content.append({"type": "text", "text": f"Clip {i}: {c.title}"})
-        content += [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": t}}
-                    for t in thumbs]
-    try:
-        pick = anthropic.Anthropic().messages.parse(
-            model=cfg["writer_model"], max_tokens=3000, output_config={"effort": "low"},
-            messages=[{"role": "user", "content": content}], output_format=BottomPick).parsed_output
-        log_usage(pick, "splitfacts.main.choose_bottom")
-    except anthropic.APIError as e:
-        print(f"bottom pick failed ({e}); using parkour")
-        return None, None
-    if not pick or not 0 <= pick.index < len(cands):
-        print(f"no clean bottom gameplay ({pick.reason if pick else 'no answer'}); using parkour")
-        return None, None
-    print(f"bottom gameplay: {cands[pick.index][0].title} ({pick.reason})")
-    return cands[pick.index][0], cands[pick.index][1]
+    return c, twitch.download(c, os.path.join(work, f"b-{c.id}.mp4"))
 
 
 def main() -> int:
@@ -527,11 +475,11 @@ def main() -> int:
         if not clips:
             print("no GTA 6 Twitch clips for the top half right now; skipping")
             return 0
-        clip = choose_clip(cfg, fact, clips)
+        clip = choose_clip(fact, clips, work)
         top = twitch.download(clip, os.path.join(work, f"{clip.id}.mp4"))
         if cfg.get("bottom", "gameplay") == "gameplay" and not bottom:
             try:
-                bottom_clip, bottom = choose_bottom(cfg, clips, clip, work)
+                bottom_clip, bottom = choose_bottom(clips, clip, work)
             except Exception as e:  # noqa: BLE001  (fall back to the parkour rather than skip the slot)
                 print(f"bottom gameplay failed ({e}); using parkour")
                 bottom_clip = bottom = None
