@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -95,16 +96,20 @@ def _small_copy(clip, out: str) -> str:
 
 def rank(clips: list, want: str, view: str, work: str, look_at: int = 15) -> list[tuple]:
     """[(score, clip, measurements)], best first. A clip that can't be fetched or read is left out."""
-    out = []
-    for i, c in enumerate(clips[:look_at]):
+    def look(c):
         path = os.path.join(work, f"small-{c.id}.mp4")
         try:
             if not os.path.exists(path):
                 _small_copy(c, path)
-            m = measure(path, view)
+            return measure(path, view)
         except Exception as e:  # noqa: BLE001 - one bad clip must not cost the slot
             print(f"footage: couldn't look at {c.id} ({type(e).__name__})")
-            continue
+            return None
+
+    clips, out = clips[:look_at], []
+    with ThreadPoolExecutor(4) as ex:
+        looks = list(ex.map(look, clips))
+    for i, (c, m) in enumerate(zip(clips, looks)):
         if m is None:
             continue
         t, p = title_score(c.title, want), picture_score(m)
