@@ -61,9 +61,10 @@ STYLE = ("Same real Roblox Studio render as this picture: classic R6 Roblox avat
          "long shadows, soft haze, rich colour, wet ground mirrors the lights, background a little softer than the people. "
          "A whole living world fills the frame to the horizon: detailed ground, buildings or nature in the middle distance, more town and hills "
          "behind them, clouds in the sky. Never an empty plain, a blank backdrop or a floating edge. Vertical 9:16. No text, letters, signs or logos.")
-QUIET = ("Every arm and leg is one rigid block that turns only at the shoulder or the hip, like a real Roblox walk or jump animation: it never bends in "
-         "the middle, stretches, twists, melts or passes through a body or an object, and the head sits firmly on the torso. Whoever stands keeps both feet planted, "
-         "with no sliding. Whoever walks or runs swings opposite arm and leg, and each foot lands on the ground. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The action "
+QUIET = ("Whoever moves, moves with the whole body, like a well animated Roblox character: the weight shifts first, the torso leans and turns, the arms "
+         "swing against it and the head follows a moment later. Never a stiff figure with only one arm moving. The limbs keep their solid block shape: they do not "
+         "stretch, melt, grow fingers, come off the shoulder or hip, or pass through a body or an object. Whoever stands keeps both feet planted, "
+         "with no sliding; whoever runs pushes off the ground with each foot. Clothes stay exactly the same, nothing is added. Nobody talks and faces stay flat printed. No music, no text. The action "
          "starts at once with a tiny wind-up, bursts fast, and is finished by second four; then dust and cloth settle. ")
 CAMERA = {
     "hold": "The camera holds still.",
