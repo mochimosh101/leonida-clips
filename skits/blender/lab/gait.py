@@ -15,6 +15,11 @@ GAITS=dict(
  March=dict(n=22,S=1.9,duty=.58,dn=.02,bob=.10,sway=.10,roll=3,yaw=6,tw=8,lean=-3,arm=44,el=10,elx=60,out=9,lift=.62,toe=8,heel=34,hd=-3),
  Kid=dict(n=16,S=1.75,duty=.56,dn=.05,bob=.15,sway=.12,roll=7,yaw=12,tw=14,lean=3,arm=38,el=20,elx=30,out=18,lift=.30,toe=16,heel=46,nod=6,hd=-2),
  Run=dict(n=14,S=4.0,duty=.36,dn=.13,bob=-.15,sway=.05,roll=5,yaw=13,tw=17,lean=15,arm=50,el=82,elx=16,out=9,lift=.55,toe=6,heel=62,nod=3,hd=-9))
+if r.BLOCK:                                                                                                  # solid blocks with long legs: big straight steps, arms like pendulums
+ BASE.update(n=24,S=3.0,duty=.56,bob=.15,sway=.10,roll=4,yaw=10,tw=12,lean=3,arm=60,fwd=2,el=5,elx=13,out=3,lift=.14,toe=20,heel=40,nod=2,turn=2,wide=1.0)
+ GAITS.update(Big=dict(stiff=1,shift=.10,S=3.2,n=24,duty=.53,toe=18,heel=34,lift=.03,bob=.05,arm=56,el=2,elx=5,out=5,lean=1,sway=.07,roll=3,yaw=7,tw=9,nod=1),Mid=dict(stiff=1,shift=.06,S=2.8,n=24,duty=.53,toe=18,heel=28,lift=.03,bob=.05,arm=50,el=2,elx=5,out=5,lean=1,sway=.07,roll=3,yaw=7,tw=9,nod=1))
+ GAITS['Run'].update(S=4.8,n=14,lean=13,arm=62,el=62,elx=14,out=4,bob=-.18,dn=.06,lift=.50)
+ if r.DZ: GAITS['Run'].update(S=6.2,n=15,dn=.08); GAITS.update(Big=dict(shift=.02,S=4.7,n=27,arm=62,lift=.2,heel=30,el=4,elx=9,lean=2))
 def _sm(a,s,n):
     """soft in a circle"""
     k=np.exp(-(np.arange(-n//2,n//2+1)/s)**2/2); k/=k.sum(); return np.array([sum(a[(i+j-n//2)%n]*k[j] for j in range(len(k))) for i in range(n)])
@@ -43,9 +48,9 @@ def make(nm):
         m=9.
         for k in'LR':
             a=T[k][i][0]; st=((i/n+(0 if k=='R' else .5))%1)<du*.97
-            if st: rr=Lg*.992; dh=math.hypot(a[0]-r.SG[k]*r.HX-sx[i],a[1]); m=min(m,a[2]+math.sqrt(max(.01,rr*rr-dh*dh))-r.HZ)
+            if st: rr=Lg*(.999 if g.get('stiff') else .992); dh=math.hypot(a[0]-r.SG[k]*r.HX-sx[i],a[1]); m=min(m,a[2]+math.sqrt(max(.01,rr*rr-dh*dh))-r.HZ)
         hz.append(m)
-    hz=np.array(hz); z=np.minimum(zd,hz); z=_sm(np.minimum(z,_sm(z,n*.03,n)),n*.035,n)
+    hz=np.array(hz); z=np.minimum(zd,hz) if not g.get('stiff') else hz; z=_sm(np.minimum(z,_sm(z,n*.03,n)),n*.035,n) if not g.get('stiff') else _sm(z,n*.02,n)
     la=g['late']; Q=np.zeros((n+1,len(r.JO),4)); H=np.zeros((n+1,3)); sn=lambda i,l=0.: math.sin(TAU*(i/n-l)); cs=lambda i,l=0.: math.cos(TAU*(i/n-l)); 
     for i in range(n):
         # at i=0 the right foot lands: right hip in front, left arm in front

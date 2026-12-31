@@ -10,9 +10,14 @@ from people import softbox as _sb
 HERE_=os.path.dirname(os.path.abspath(__file__))
 SX,SZ,L1,L2=1.17,3.70,.88,.80          # shoulder, upper arm, forearm
 HX,HZ,G1,G2,AZ=.46,2.15,1.02,.90,.23   # hip joint, thigh, shin, ankle height
+BODY_=os.environ.get('BODY','soft'); BLOCK=BODY_!='soft'      # solid Roblox blocks: small head, wide square arms, long square legs
+HS=1.; DZ=0.
+if BLOCK: SX,SZ,L1,L2=1.43,3.72,.93,.72; HX,HZ,G1,G2,AZ=.49,2.12,.99,.88,.25; HS=.80
+if BODY_=='tall': DZ=.86; HZ+=DZ; G1+=.44; G2+=.42; L1+=.08; L2+=.08; HS=.76      # the same blocks on legs as long as a grown-up's
 def ss(a,b,x): t=max(0,min(1,(x-a)/(b-a))); return t*t*(3-2*t)
 # ------------------------------------------------------------------ body
 def wt_torso(v):
+    if DZ: v=Vector((v.x,v.y,v.z-DZ))
     if v.z<2.42 and v.y<-.44: t=ss(2.42,1.75,v.z)*.90*(1-.42*ss(1.75,1.15,v.z)); r=ss(-.42,.42,v.x); u=ss(2.42,2.0,v.z); return dict(torso=(1-u)*.25,hip=1-t-(1-u)*.25*(1-t),hpR=t*r,hpL=t*(1-r))
     w=ss(2.05,3.15,v.z); return dict(torso=w,hip=1-w)
 def wt_arm(k):
@@ -56,16 +61,31 @@ def prof(pts,z0,z1,n,top=0,bot=0,e=4.2):
             if hh and d<hh: s=math.sqrt(max(.0,1-(1-d/hh)**2)); a-=hh*(1-s)*.8; b-=hh*(1-s)*.8
         out.append((z,x,y,max(.02,a),max(.02,b),e))
     return out
-def body(name,mt,ms,ml,mskin,p=None,barry=False):
-    root=empty(name,p=p); hip=empty('hip',(0,0,2),root); to=empty('torso',(0,0,0),hip); head=empty('head',(0,0,2),to); J=dict(root=root,hip=hip,torso=to,head=head); bare=ms==mskin
+def limbs(J,mt,ms,ml,mskin,bare):
+    """The block body: every part a clean box with small round edges; elbows and knees bend in a short stretch"""
+    root=J['root']; T=lambda a,b,q,e_=.07:prof([(a,)+q,(b,)+q],a,b,34,e_,e_,11)
+    skin(tube_(T(2.10+DZ,4.04+DZ,(0,0,.98,.50)),mt,56),J,wt_torso); skin(tube_(T(1.96+DZ,2.30+DZ,(0,0,.965,.485)),ml,56),J,lambda v:dict(hip=1)); skin(lathe([(.34,3.85+DZ),(.32,4.16+DZ)],mskin,(0,0,0),root,seg=24),J,lambda v:dict(torso=1))
+    def two(z0,a,b,w=.13 if not DZ else .20): return lambda v:(lambda t:{a:1-t,b:t})(ss(z0+w,z0-w,v.z))
     for s,k in((-1,'L'),(1,'R')):
-        sh=empty('sh'+k,(s*SX,0,SZ-2),to); el=empty('el'+k,(0,0,-L1),sh); hd=empty('hd'+k,(0,0,-L2),el); hp=empty('hp'+k,(s*HX,0,HZ-2),hip); kn=empty('kn'+k,(0,0,-G1),hp); ft=empty('ft'+k,(0,0,-G2),kn); tt=empty('to'+k,(0,-.42,-.15),ft); J.update({'sh'+k:sh,'el'+k:el,'hd'+k:hd,'hp'+k:hp,'kn'+k:kn,'ft'+k:ft,'to'+k:tt})
+        x=s*SX; Z=SZ+DZ; w=Z-L1-L2; skin(tube_(T(w+.16,Z+.32,(x,0,.435,.46)),ms,48),J,two(Z-L1,'sh'+k,'el'+k))
+        if not bare: skin(tube_(T(w+.12,w+.36,(x,0,.465,.49),.05),ms,48),J,lambda v,k=k:{'el'+k:1})
+        J['fg'+k]=hand(J['hd'+k],k,mskin); [bpy.data.objects.remove(o) for o in list(J['hd'+k].children_recursive) if o.type=='MESH']; softbox((.80,.86,.62),mskin,(0,0,-.17 if not DZ else -.33),J['hd'+k],.15,None,cuts=8)
+        x=s*HX; J['leg'+k]=skin(tube_(T(AZ-.05,HZ+.02,(x,0,.475,.48)),ml,48),J,two(HZ-G1,'hp'+k,'kn'+k))
+        ft=J['ft'+k]; skin(softbox((.97,1.20,.42),leather,(0,-.10,-.02),ft,.13,None),J,wt_foot(k)); skin(softbox((1.0,1.24,.13),_pe.solem,(0,-.10,-.185),ft,.05,None,cuts=11),J,wt_foot(k))
+def body(name,mt,ms,ml,mskin,p=None,barry=False):
+    root=empty(name,p=p); hip=empty('hip',(0,0,2+DZ),root); to=empty('torso',(0,0,0),hip); head=empty('head',(0,0,2),to); J=dict(root=root,hip=hip,torso=to,head=head); bare=ms==mskin
+    for s,k in((-1,'L'),(1,'R')):
+        sh=empty('sh'+k,(s*SX,0,SZ-2),to); el=empty('el'+k,(0,0,-L1),sh); hd=empty('hd'+k,(0,0,-L2),el); hp=empty('hp'+k,(s*HX,0,HZ-2-DZ),hip); kn=empty('kn'+k,(0,0,-G1),hp); ft=empty('ft'+k,(0,0,-G2),kn); tt=empty('to'+k,(0,-.42,-.15),ft); J.update({'sh'+k:sh,'el'+k:el,'hd'+k:hd,'hp'+k:hp,'kn'+k:kn,'ft'+k:ft,'to'+k:tt})
     bpy.context.view_layer.update(); A_=bpy.data.armatures.new('rig'); arm=link(bpy.data.objects.new('rig',A_),root); arm.hide_render=True; J['arm']=arm; bpy.context.view_layer.objects.active=arm; bpy.ops.object.mode_set(mode='EDIT'); W=root.matrix_world.inverted()
     for n,o in list(J.items()):
         if n in('root','arm'): continue
         b=A_.edit_bones.new(n); q=(W@o.matrix_world).translation; b.head=q; b.tail=q+Vector((0,.3,0)); b.roll=0
     bpy.ops.object.mode_set(mode='OBJECT')
     for n,b in arm.pose.bones.items(): c=b.constraints.new('COPY_TRANSFORMS'); c.target=J[n]
+    if BLOCK:
+        limbs(J,mt,ms,ml,mskin,bare); head.scale=(HS,)*3
+        for k in'LR': shape(J['fg'+k],'relax',1)
+        J['mats']=[mt,ml,ms]; return J
     fold=lambda k0,a: (lambda z,t:a*math.sin(15*z+1.7*math.sin(2*t+k0))*(.35+.65*math.exp(-((z-(SZ-L1))/.35)**2)))
     chest=[(1.95,0,0,.86,.47),(2.35,0,0,.86,.47),(3.0,0,-.01,.95,.52),(3.42,0,0,1.0,.53),(3.68,0,0,1.10,.52),(3.88,0,.0,1.06,.48),(4.03,0,0,.84,.42)]
     skin(tube_(prof(chest,1.98,4.03,40,.24,.05,5),mt,48,lambda z,t:.012*ss(2.9,2.2,z)*math.sin(16*z+2*math.sin(2*t))),J,wt_torso); skin(tube_(prof([(1.72,0,0,.84,.46),(1.95,0,0,.88,.49),(2.3,0,0,.85,.46)],1.72,2.14,14,.03,.18,5),ml,48),J,lambda v:dict(hip=1)); skin(lathe([(.34,3.85),(.32,4.16)],mskin,(0,0,0),root,seg=24),J,lambda v:dict(torso=1))
@@ -82,12 +102,24 @@ def body(name,mt,ms,ml,mskin,p=None,barry=False):
 def fit(C):
     """After the clothes are on: everything on the torso and hips bends with the body"""
     J=C.J
+    if BLOCK:                                                        # shorter skirts: the legs must show
+        bpy.context.view_layer.update(); W=J['root'].matrix_world.inverted()
+        for p_ in(J['torso'],J['hip']):
+            for o in list(p_.children_recursive):
+                if o.type=='MESH' and not any(m.type=='ARMATURE' for m in o.modifiers):
+                    M=W@o.matrix_world; me=o.data.copy(); lo=min(((M@v.co).z for v in me.vertices),default=9)
+                    if lo<1.7+DZ:
+                        I_=M.inverted()
+                        for v in me.vertices:
+                            q=M@v.co
+                            if q.z<2.1+DZ: q.z=2.1+DZ-(2.1+DZ-q.z)*.72; v.co=I_@q
+                        o.data=me
     for p_ in(J['torso'],J['hip']):
         for o in list(p_.children):
             if o.type=='MESH' and o.location.y>.45 and max(o.dimensions)>.5: o.location.y+=.03
             if o.type=='MESH' and not any(m.type=='ARMATURE' for m in o.modifiers):
                 skin(o,J,wt_torso)
-                if min((v.co.z for v in o.data.vertices),default=9)<1.95 and len(o.data.vertices)>60:       # aprons, coats, skirts: a knee pushes the cloth out instead of coming through
+                if min((v.co.z for v in o.data.vertices),default=9)<1.95+DZ and len(o.data.vertices)>60:       # aprons, coats, skirts: a knee pushes the cloth out instead of coming through
                     for k in'LR': m=o.modifiers.new('leg'+k,'SHRINKWRAP'); m.target=J['leg'+k]; m.wrap_method='NEAREST_SURFACEPOINT'; m.wrap_mode='OUTSIDE'; m.offset=.07; o.modifiers.move(len(o.modifiers)-1,1)
     return C
 _mkb0=_pe.make_barry; _mkp0=_pe.make_pip
@@ -95,7 +127,7 @@ def make_barry():
     C=_mkb0(); J=C.J
     for o in list(J['torso'].children):
         if o.type=='MESH' and max((v.co.x for v in o.data.vertices),default=0)>1.0 and o.data.materials[0]==green: bpy.data.objects.remove(o)      # old flat belt
-    lathe([(.79,1.36),(.80,1.46),(.70,1.57),(.42,1.66),(1e-4,1.69)],hair,(0,.02,0),J['head'],seg=28); skin(tube_(prof([(2.02,0,0,.90,.525),(2.22,0,0,.90,.525)],2.02,2.20,6,.05,.05,5),green,48),J,wt_torso); return fit(C)
+    lathe([(.79,1.36),(.80,1.46),(.70,1.57),(.42,1.66),(1e-4,1.69)],hair,(0,.02,0),J['head'],seg=28); w_=(1.0,.535,11) if BLOCK else (.90,.525,5); skin(tube_(prof([(2.02+DZ,0,0)+w_[:2],(2.22+DZ,0,0)+w_[:2]],2.02+DZ,2.20+DZ,6,.05,.05,w_[2]),green,48),J,wt_torso); return fit(C)
 def install2():
     for q in list(sys.modules.values()):
         f=getattr(q,'__file__',None) or ''
@@ -119,12 +151,12 @@ def stand_():
     """A calm way to stand: the weight goes from one leg to the other, the hips tilt, the chest answers, it breathes. 480 frames, repeats"""
     n=480; Q=np.zeros((n+1,len(JO),4)); H=np.zeros((n+1,3)); t=np.arange(n+1)/n*2*math.pi; w=np.tanh(2.2*np.sin(2*t)+1.1*np.sin(5*t+1)); g=np.exp(-(np.arange(-20,21)/9.)**2); g/=g.sum(); w=np.convolve(np.r_[w[-21:-1],w,w[1:21]],g,'valid'); br=np.sin(8*t); tw=np.sin(3*t+.7)
     for i in range(n+1):
-        a=w[i]; hp=qm(ax((0,1,0),3.4*a),ax((0,0,1),4*a+3*tw[i])); ch=qm(ax((0,1,0),-2.4*a),qm(ax((0,0,1),-3*a),ax((1,0,0),1.2+1.5*br[i]))); q={}
+        a=w[i]; hp=qm(ax((0,1,0),(2. if BLOCK else 3.4)*a),ax((0,0,1),4*a+3*tw[i])); ch=qm(ax((0,1,0),-2.4*a),qm(ax((0,0,1),-3*a),ax((1,0,0),1.2+1.5*br[i]))); q={}
         for j in JO: q[j]=hp if j=='hips' else slerp(hp,ch,.35 if j=='sp1' else .7) if j in('sp1','sp2') else ch if j=='chest' else qm(ax((0,1,0),.9*a),ax((0,0,1),2*tw[i-14]))
         for k,s_ in SG.items():
-            R1=ax((0,1,0),90*s_); cl=qm(ch,ax((0,1,0),-s_*(1.2*br[i]))); ua=qm(ch,qm(ax((0,1,0),-s_*7),ax((1,0,0),3+1.5*br[i-10]))); q['cl'+k]=cl; q['ua'+k]=qm(ua,R1); q['fa'+k]=qm(qm(ua,ax((1,0,0),-15-2*br[i-16])),R1); q['ha'+k]=qm(qm(ua,ax((1,0,0),-19)),R1)
-            ft=ax((0,0,1),s_*9); q['th'+k]=q['sn'+k]=ft; q['ft'+k]=q['to'+k]=ft
-        Q[i]=[q[j] for j in JO]; H[i]=(.17*a,.0,-.035-.012*br[i])
+            R1=ax((0,1,0),90*s_); cl=qm(ch,ax((0,1,0),-s_*(1.2*br[i]))); ua=qm(ch,qm(ax((0,1,0),-s_*(3 if BLOCK else 7)),ax((1,0,0),3+1.5*br[i-10]))); q['cl'+k]=cl; q['ua'+k]=qm(ua,R1); q['fa'+k]=qm(qm(ua,ax((1,0,0),-15-2*br[i-16])),R1); q['ha'+k]=qm(qm(ua,ax((1,0,0),-19)),R1)
+            ft=ax((0,0,1),s_*(3 if BLOCK else 9)); q['th'+k]=q['sn'+k]=ft; q['ft'+k]=q['to'+k]=ft
+        Q[i]=[q[j] for j in JO]; H[i]=(.08*a,.0,-.010-.004*br[i]) if BLOCK else (.17*a,.0,-.035-.012*br[i])
     return Q,H
 def clip(nm):
     if nm=='Stand' and nm not in _C: _C[nm]=stand_()
@@ -147,6 +179,11 @@ def palmq(k,fingers,palm):
     """Hand turn from where the fingers point and where the palm looks"""
     x=np.array(fingers,float)*SG[k]; x/=np.linalg.norm(x); z=-np.array(palm,float); z=z-x*(z@x); z/=np.linalg.norm(z); y=np.cross(z,x); return np.array([*Matrix(np.stack([x,y,z],1).tolist()).to_quaternion()])
 def yawq(d): return ax((0,0,1),d)
+def stretch(A,t,q,air):
+    """A leg that is nearly straight becomes straight (the foot gives way by a few hundredths)"""
+    d=t-A; l=np.linalg.norm(d); m=(G1+G2)*.9995-l
+    if m<=0: return t
+    a,b=((.045,.12) if DZ else (.11,.24)) if air else (.008,.03); r=t+d/l*m*(1-ss(a,b,m)); lo=min(qr(q,BALL)[2],qr(q,HEEL)[2]); r[2]=max(r[2],min(t[2],-lo)); return r
 class Mo:
     """One person's movement for a whole shot. Times are frames; places are floor positions; yaw 0 looks at -y."""
     def __init__(s,C,n,at=(0,0),yaw=0,idle='Idle_Loop',rate=1.,abd=7): s.C,s.n,s.at,s.yaw0,s.abd=C,n,np.array(at,float),yaw,abd; s.L=[]; s.W=[]; s.T=[]; s.R=[]; s.K=[]; s.off=[]; s.add=[]; s.hh=[]; s.mod=None; s.path=None; s.up=None; s.L.append(dict(nm=idle,f0=-50,f1=9999,a=0,rate=rate,loop=True,bi=1,bo=1,mask=None))
@@ -239,7 +276,7 @@ class Mo:
                             while g<=n and inwalk(g) and not cw[k][g]: g+=1
                             e=g
                             while e<n and inwalk(e+1) and cw[k][e+1]: e+=1
-                            m=(g+e)//2 if inwalk(min(n,g)) else min(n,g+3); m=min(n,m); g=max(g,f+5); t=D_[k][m]; air[k]=(f,g,st[k],t,1)
+                            m=(g+e)//2 if inwalk(min(n,g)) else min(n,g+3); m=min(n,m); g=max(g,f+(5 if f else 1)); t=D_[k][m]; air[k]=(f,g,st[k],t,1)
                     else:
                         t=D_[k][min(n,f+9)]; d=np.linalg.norm(t[0]-st[k][0]); a=abs((t[1]-st[k][1]+180)%360-180); do=np.linalg.norm(D_[o][min(n,f+9)][0]-st[o][0]); ao=abs((D_[o][min(n,f+9)][1]-st[o][1]+180)%360-180)
                         if air[o] is None and (d>.30 or a>24) and d+a/60>=do+ao/60-.001: g=f+max(7,min(11,int(6+d*3.5))); air[k]=(f,g,st[k],D_[k][min(n,g+1)],0)
@@ -277,11 +314,22 @@ class Mo:
         for f in range(s.n+1):
             for k in'LR':
                 A=F[f][1]['hp'+k]+np.array([*dxy[f],0]); t=T[f][k][0]; r=(G1+G2)*.99; h=np.linalg.norm(A[:2]-t[:2]); need=A[2]-(t[2]+math.sqrt(max(.01,r*r-h*h))); dz[f]=min(dz[f],-max(0,need))
-        lo_=np.array([dz[max(0,i-3):i+4].min() for i in range(s.n+1)]); dz=sm(lo_); tz=dict(L=0.,R=0.); s.out=[]; s.maxslip=0
+        if BLOCK:                                                                       # block people stand on straight legs: the hips ride as high as the standing leg allows
+            up_=np.zeros(s.n+1)
+            for f in range(s.n+1):
+                v=[]
+                for k in'LR':
+                    if isinstance(s.lock[k][f][0],str): continue
+                    A=F[f][1]['hp'+k]+np.array([*dxy[f],0]); t=T[f][k][0]; r=(G1+G2)*.9995; h=np.linalg.norm(A[:2]-t[:2]); v.append(t[2]+math.sqrt(max(.01,r*r-h*h))-A[2])
+                q_=min(v) if v else min(0,dz[f]); up_[f]=q_*(1-ss(.14,.28,q_)) if q_>0 else q_
+            g1=np.exp(-(np.arange(-3,4)/1.1)**2/2); g1/=g1.sum(); u1=np.array([up_[max(0,i-1):i+2].min() for i in range(s.n+1)]); dz=np.convolve(np.r_[[u1[0]]*3,u1,[u1[-1]]*3],g1,'valid')
+        else:
+            lo_=np.array([dz[max(0,i-3):i+4].min() for i in range(s.n+1)]); dz=sm(lo_)
+        tz=dict(L=0.,R=0.); s.out=[]; s.maxslip=0
         for f in range(s.n+1):
             Q,P=F[f]; Q=Q.copy(); mv=np.array([*dxy[f],dz[f]]); P={k:v+mv for k,v in P.items()}
             for k in'LR':
-                a_,q=T[f][k]; fw=qr(q,(0,-1,0))+qr(Q[I['hips']],(SG[k]*.12,-1,0)); fw[2]=0; mid=P['hp'+k]; ax_=a_-mid; ax_=ax_/np.linalg.norm(ax_); pf=P['kn'+k]-P['hp'+k]; pf=pf-ax_*(pf@ax_); K,E_=ik(P['hp'+k],a_,G1,G2,P['hp'+k]+ax_*.5+fw*.35+pf*.5+np.array([0,0,.12])); Q[I['sn'+k]]=qm(between(P['ft'+k]-P['kn'+k],E_-K),Q[I['sn'+k]]); Q[I['th'+k]]=qm(between(P['kn'+k]-P['hp'+k],K-P['hp'+k]),Q[I['th'+k]]); Q[I['ft'+k]]=q; P['kn'+k],P['ft'+k]=K,E_
+                a_,q=T[f][k]; a_=stretch(P['hp'+k],a_,q,isinstance(s.lock[k][f][0],str)) if BLOCK else a_; fw=qr(q,(0,-1,0))+qr(Q[I['hips']],(SG[k]*.12,-1,0)); fw[2]=0; mid=P['hp'+k]; ax_=a_-mid; ax_=ax_/np.linalg.norm(ax_); pf=P['kn'+k]-P['hp'+k]; pf=pf-ax_*(pf@ax_); K,E_=ik(P['hp'+k],a_,G1,G2,P['hp'+k]+ax_*.5+fw*.35+pf*.5+np.array([0,0,.12])); Q[I['sn'+k]]=qm(between(P['ft'+k]-P['kn'+k],E_-K),Q[I['sn'+k]]); Q[I['th'+k]]=qm(between(P['kn'+k]-P['hp'+k],K-P['hp'+k]),Q[I['th'+k]]); Q[I['ft'+k]]=q; P['kn'+k],P['ft'+k]=K,E_
                 b=a_[2]+qr(q,BALL)[2]; tw=(1-ss(.02,.22,b))*.7*ss(.0,.25,qr(q,HEEL)[2]-qr(q,BALL)[2]); tz[k]+=max(-.22,min(.22,tw-tz[k])); Q[I['to'+k]]=slerp(q,yawq(math.degrees(math.atan2(*(lambda v:(v[0],-v[1]))(qr(q,(0,-1,0)))))),tz[k])
             s.out.append((Q,P))
         s._look(); [s._reach(*r) for r in s.R]; return s
@@ -321,7 +369,7 @@ class Mo:
             if w:
                 tt=np.array(t(f) if callable(t) else t,float); d=qr(qc(Q[I['chest']]),tt-P['head']-np.array([0,0,.75])); yy=math.degrees(math.atan2(d[0],-d[1])); pp=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1]))); e=np.array([max(-75,min(75,yy)),max(-24,min(38,pp)),1.])
             v=v+(e-a)*.10-v*.52; a=a+v; w=max(0,min(1,a[2])); q=qm(yawq(a[0]*.8),ax((1,0,0),-a[1])); c=Q[I['chest']].copy(); Q[I['head']]=slerp(Q[I['head']],qm(qm(c,yawq(a[0]*.18)),q),w); Q[I['neck']]=slerp(Q[I['neck']],qm(c,slerp(np.array([1.,0,0,0]),q,.5)),w)
-    def grip(s,k): return np.array([SG[k]*.40,0,-.20])
+    def grip(s,k): return np.array([SG[k]*(.30 if BLOCK else .40),0,-.18 if BLOCK else -.20])
     def _reach(s,k,ks,target,rot):
         for f in range(s.n+1):
             w=track(ks,f)
@@ -339,7 +387,7 @@ class Mo:
         s.solve(); J=s.C.J; R0={k:ax((0,1,0),-90*g) for k,g in SG.items()}; s.M={}; prev={}
         for f in range(1,s.n+1):
             Q,P=s.out[f]; x,y=s.root(f); M={}; mk=lambda q,p:Matrix.LocRotScale(Vector(p),Quaternion(q),None); g=lambda n:Q[I[n]]
-            M['root']=mk(yawq(y),(*x,s.up(f) if s.up else 0)); dn=M['root'].translation.z; M['hip']=mk(g('hips'),P['p0']+qr(g('hips'),(0,0,-.15))); M['torso']=mk(g('chest'),P['chest']+qr(g('chest'),(0,0,-1.15))); M['head']=mk(g('head'),P['head'])
+            M['root']=mk(yawq(y),(*x,s.up(f) if s.up else 0)); dn=M['root'].translation.z; M['hip']=mk(g('hips'),P['p0']+qr(g('hips'),(0,0,-(HZ-DZ-2) if BLOCK else -.15))); M['torso']=mk(g('chest'),P['chest']+qr(g('chest'),(0,0,-1.15))); M['head']=mk(g('head'),P['head'])
             for k in'LR': M['sh'+k]=mk(qm(g('ua'+k),R0[k]),P['sh'+k]); M['el'+k]=mk(qm(g('fa'+k),R0[k]),P['el'+k]); M['hd'+k]=mk(qm(g('ha'+k),R0[k]),P['hd'+k]); M['hp'+k]=mk(g('th'+k),P['hp'+k]); M['kn'+k]=mk(g('sn'+k),P['kn'+k]); M['ft'+k]=mk(g('ft'+k),P['ft'+k]); M['to'+k]=mk(g('to'+k),P['ft'+k]+qr(g('ft'+k),(0,-.42,-.15)))
             for q_ in M: M[q_].translation.z+=dn if q_!='root' else 0
             s.M[f]=M; par=dict(hip='root',torso='hip',head='torso'); par.update({a+k:b+k if len(b)==2 and b!='to' else b for k in'LR' for a,b in(('el','sh'),('hd','el'),('kn','hp'),('ft','kn'),('to','ft'))}); par.update({'sh'+k:'torso' for k in'LR'}); par.update({'hp'+k:'hip' for k in'LR'}); sc=J['root'].scale[0]
@@ -418,7 +466,9 @@ def stroll(C,f0,f1,a,b,amp=26,cad=.32,lean=0,gait=None):
     def mod(f,Q,H):
         w=M.w_walk(f); q,h=old(f,*samp('Stand',M.L[0]['a']+f+50,True)); up_=[I[j] for j in('head','neck')]; Q=Q.copy(); Q[up_]=qm(qm(Q[I['chest']],qc(q[I['chest']])),q[up_]); return Q,H
     M.mod=mod; M.bake(); C.M=M; return M
+_MINE=dict(body=body,make_barry=make_barry,act=act,stroll=stroll)      # kept safe: people.install() overwrites these names in every module
 def install2():
+    globals().update(_MINE)
     for q in list(sys.modules.values()):
         f=getattr(q,'__file__',None) or ''
         if getattr(q,'__name__','')=='rig2' or not isinstance(f,str) or os.path.dirname(os.path.abspath(f))!=HERE_: continue
