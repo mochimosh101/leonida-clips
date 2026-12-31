@@ -5,6 +5,10 @@ name: Channel checkup
 
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: "en, es, roblox, or empty for all"
+        default: ""
 
 permissions:
   contents: write
@@ -20,18 +24,26 @@ jobs:
           python-version: "3.12"
       - run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" requests
       - name: English channel
+        if: inputs.channel == '' || inputs.channel == 'en'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/diagnose.py --state state/posted.json --name en
       - name: Spanish channel
-        if: always()
+        if: always() && (inputs.channel == '' || inputs.channel == 'es')
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ES || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ES || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
         run: python scripts/diagnose.py --state state/posted-es.json --name es
+      - name: Roblox channel
+        if: always() && (inputs.channel == '' || inputs.channel == 'roblox')
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
+        run: python scripts/diagnose.py --state state/posted-roblox.json --name roblox
       - name: Save
         if: always()
         run: |
