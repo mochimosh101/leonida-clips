@@ -18,6 +18,8 @@ GAP = 2.5            # hours between any two Shorts (about 5-6 a day)
 STORY_GAP = 4.0      # hours between two Barry stories of any style (2026-12-29: two posted a minute apart, one got 2 views)
 SKIP_AFTER = 5.0     # hours after which a stuck format's turn passes to the next one
 DAY = (7, 22)        # local posting hours
+STORY_DAY = (11, 17) # Barry stories: public stories and skits since Nov, median views: 11-17 h 930 (16 videos, none
+                     # under 60), 17-23 h 225 (15), 6-11 h 136 (10, four under 60). Checked 2026-12-31.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -79,6 +81,8 @@ def decide(fmt, now=None):
     local = now.astimezone(ZoneInfo("America/Los_Angeles"))
     if not DAY[0] <= local.hour < DAY[1]:
         return False, f"outside posting hours ({local:%H:%M} PT)"
+    if fmt == "story" and not STORY_DAY[0] <= local.hour < STORY_DAY[1]:
+        return False, f"stories go out {STORY_DAY[0]}:00-{STORY_DAY[1]}:00 PT, when they do best ({local:%H:%M} PT)"
     ps = posts()
     if not ps:
         return True, "no Shorts yet"
