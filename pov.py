@@ -37,7 +37,7 @@ light("POINT",(.1,DY-.5,2.2),1.1,COLD,.2,vis=False)
 # the drawing: a paper-flat figure that keeps its own colours but takes a little of the room's light
 def card(name,file,w,h):
     m=D.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); t=n.new("ShaderNodeTexImage"); t.image=D.images.load(os.path.abspath(file)); t.extension="CLIP"; e=n.new("ShaderNodeEmission"); d=n.new("ShaderNodeBsdfDiffuse"); a=n.new("ShaderNodeAddShader"); tr=n.new("ShaderNodeBsdfTransparent"); mx=n.new("ShaderNodeMixShader"); out=n.new("ShaderNodeOutputMaterial")
-    l.new(t.outputs[0],e.inputs[0]); e.inputs[1].default_value=.62; l.new(t.outputs[0],d.inputs[0]); l.new(e.outputs[0],a.inputs[0]); l.new(d.outputs[0],a.inputs[1]); l.new(t.outputs[1],mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(a.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
+    hs=n.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=1.28; l.new(t.outputs[0],hs.inputs['Color']); l.new(hs.outputs[0],e.inputs[0]); e.inputs[1].default_value=.62; l.new(hs.outputs[0],d.inputs[0]); l.new(e.outputs[0],a.inputs[0]); l.new(d.outputs[0],a.inputs[1]); l.new(t.outputs[1],mx.inputs[0]); l.new(tr.outputs[0],mx.inputs[1]); l.new(a.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],out.inputs[0])
     me=D.meshes.new(name); me.from_pydata([(-w/2,0,-h*.121),(w/2,0,-h*.121),(w/2,0,h*.879),(-w/2,0,h*.879)],[],[(0,1,2,3)]); uv=me.uv_layers.new(); 
     for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[i].uv=c
     me.materials.append(m); return link(D.objects.new(name,me)),t,e
@@ -49,7 +49,7 @@ for v,c in zip(eye.data.vertices,((-1,-1),(1,-1),(1,1),(-1,1))): v.co=(c[0]*.006
 eye.parent=hinge; bpy.context.view_layer.update(); eye.matrix_parent_inverse=hinge.matrix_world.inverted(); eye.location=(0,-.01655,CT+.0595)
 cam=link(D.objects.new("cam",D.cameras.new("cam"))); S.camera=cam; cam.data.clip_start=.004; cam.data.lens=24; cam.data.dof.use_dof=True
 HOME=Vector((-.035,-.35,CT)); GATE=Vector((0,-.030,CT))
-KEY=[(0,(.16,-3.42,1.50),(.20,-3.0,1.42)),(.8,(.12,-3.34,1.50),(.12,-2.4,1.36)),(1.8,(.08,-2.85,1.50),(.0,-.35,1.12)),(4.9,(.02,-.98,1.33),(-.03,-.35,1.05)),(5.2,(.02,-.93,1.30),(-.035,-.35,1.045)),(6.9,(.01,-.78,1.18),(-.035,-.35,1.040)),(7.10,(.01,-.78,1.18),(-.035,-.35,1.06)),(7.28,(.02,-.96,1.23),(-.035,-.35,1.11)),(8.5,(.02,-.93,1.22),(-.035,-.35,1.09)),(9.3,(.01,-.80,1.14),(.0,-.05,.98)),(10.1,(.0,-.62,1.08),(.0,-.02,.965)),(11.6,(.0,-.185,.976),(.0,-.01,.970)),(13.0,(.0,-.118,.979),(.0,-.01,.977))]
+KEY=[(0,(.16,-3.42,1.50),(.20,-3.0,1.42)),(.8,(.12,-3.34,1.50),(.12,-2.4,1.36)),(1.8,(.08,-2.85,1.50),(.0,-.35,1.12)),(4.9,(.02,-.98,1.33),(-.03,-.35,1.05)),(5.2,(.02,-.93,1.30),(-.035,-.35,1.045)),(6.9,(.01,-.78,1.18),(-.035,-.35,1.040)),(7.10,(.01,-.78,1.18),(-.035,-.35,1.06)),(7.28,(.02,-.96,1.23),(-.035,-.35,1.11)),(8.5,(.02,-.93,1.22),(-.035,-.35,1.09)),(9.3,(.01,-.80,1.14),(.0,-.05,.98)),(10.1,(.0,-.62,1.08),(.0,-.02,.965)),(11.5,(.0,-.165,.977),(.0,-.01,.973)),(13.0,(.0,-.080,.980),(.0,-.01,.9795))]
 def track(t):
     i=0
     while i<len(KEY)-2 and t>=KEY[i+1][0]: i+=1
@@ -69,7 +69,7 @@ def tick(t):
     if t>E["pop"]-.05: u=P(E["pop"]-.05,E["pop"]+.05,t); sx*=1-.95*u; sz*=1-.75*u; pos.y=mix(-.030,-.0145,u)
     nib.location=pos; nib.scale=(sx,1,sz); nib.hide_render=t>E["pop"]+.05; nib.rotation_euler=(0,0,0 if t>E["run"] else math.atan2(cam.location.y-pos.y,cam.location.x-pos.x)+math.pi/2)
     hp=.35*(E["yell"]<t<E["drop"]); blob.location=(pos.x,pos.y-.002,CT+.0009); blob.scale=(.085*sx*(1+hp),.040*sx*(1+hp),1); blob.hide_render=nib.hide_render
-    left.location=HOME+Vector((0,.006,0)); left.hide_render=t<7.83; left.rotation_euler=(0,0,0)
+    left.location=HOME+Vector((.048,.006,0)); left.hide_render=t<7.83; left.rotation_euler=(0,0,0)
     op=io(P(8.66,8.84,t))*(1-P(E["pop"]+.03,E["slam"]+.02,t)); hinge.rotation_euler=(0,0,math.radians(-112*op)); glow_in.data.energy=.10*op
     dark=t>E["slam"]; lit=t>=E["lit"]; PB.inputs["Emission Strength"].default_value=1.5 if not dark else 0.; PB.inputs["Base Color"].default_value=(1,.7,.3,1) if not dark else (.03,.02,.02,1); eye.hide_render=not lit
     big.rotation_euler=(0,0,math.radians(mix(16,104,io(P(.0,1.15,t)))))
