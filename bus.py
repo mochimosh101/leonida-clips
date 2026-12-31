@@ -113,4 +113,5 @@ if os.environ.get("STILLS"):
     for q in os.environ["STILLS"].split(","): shoot(float(q),f"s{float(q):05.2f}.png")
 else:
     k,n=map(int,os.environ["FRAMES"].split("/"))
-    for f in range(k,384,n): shoot(f/24,f"f{f:04d}.png")
+    done=set(open('have.txt').read().split()) if os.path.exists('have.txt') else set(); todo=[f for f in range(384) if 'f%04d'%f not in done]
+    for f in todo[k::n]: shoot(f/24,f"f{f:04d}.png")
