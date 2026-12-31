@@ -3,7 +3,7 @@ import json, os, subprocess, sys, yaml
 sys.path.insert(0, os.getcwd())
 from autoclip import footage, twitch
 from splitfacts.main import pick_clip
-W="/tmp/w"; os.makedirs(W, exist_ok=True); OUT="previews/footage"
+W="/tmp/w"; os.makedirs(W, exist_ok=True); OUT="previews/footage"; os.makedirs(OUT, exist_ok=True)
 cfg=yaml.safe_load(open("config.facts.yaml"))
 pool=pick_clip(cfg,set())
 f=json.load(open("state/facts.json"))["posted"]
