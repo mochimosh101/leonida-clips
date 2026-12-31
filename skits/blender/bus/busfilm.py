@@ -6,29 +6,35 @@ from rig2 import *
 rig2.install2()
 # ---- the passenger: same build as the other townspeople, yellow coat, red scarf
 coat=mat('coatY',(.72,.36,.035),.85,bump=('knit',26,.35)); coat2=mat('coatY2',(.50,.22,.02),.85,bump=('knit',26,.35)); aub=mat('aub',(.23,.055,.02),.5,bump=('noise',26,.5)); scarfR=mat('scarfR',(.62,.03,.03),.9,bump=('knit',18,.6)); boots=mat('bootsk',(.10,.05,.03),.6)
-def wt_skirt(v): t=ss(2.05,1.0,v.z)*.62; r=ss(-.55,.55,v.x); w=ss(2.05,3.15,v.z); return dict(hip=1-t-w,hpR=t*r,hpL=t*(1-r),torso=w)
+def wt_skirt(v): t=ss(2.05,1.0,v.z)*.85; r=ss(-.5,.5,v.x); w=ss(2.05,3.15,v.z); return dict(hip=1-t-w,hpR=t*r,hpL=t*(1-r),torso=w)
+def trim(J,m,z0=1.5):
+    """No trousers under the skirt, so nothing can poke through it"""
+    for o in list(J['root'].children):
+        if o.type=='MESH' and o.data.materials and o.data.materials[0]==m:
+            bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>z0],context='VERTS'); bm.to_mesh(o.data); bm.free()
 def atroot(J,o,fn): bpy.context.view_layer.update(); o.matrix_world=J['root'].matrix_world.copy(); return skin(o,J,fn)
 def june(n,x=0,y=0,yaw=0,sit=False,seat=False,**T):
     C=_lk._man('june',coat,coat,boots,pskin,x,y,yaw,.97); C.done=1; J=C.J; h=J['head']; t=J['torso']
     for i,(o,sc) in enumerate(C.eyes): s=-1 if i==0 else 1; o.location.x=s*.28; o.location.z=.79; ball(.036,white,(.030,-.088,.042),o,(1.2,1.6,.8),8); ball(.018,white,(-.03,-.09,-.045),o,(1.2,1.6,.8),6); C.eyes[i]=(o,(1.35,.34,1.9)); tube([(s*.02,-.06,.13),(s*.12,-.05,.10),(s*.19,-.02,.03)],.014,black,o)
     face(C,pskin,aub); [ball(.12,blush2,(s*.49,-.635,.50),h,(1.1,.12,.6),10) for s in(-1,1)]; softbox((.16,.12,.14),pskin,(0,-.67,.62),h,.055,None,cuts=5); [fibre(m) for m in(coat,coat2)]
     crop(h,aub,12,'swept'); [clump(h,aub,(x_,.45,1.3),(x_*1.35,1.05,.6),(x_*1.2,.72,-.35-.08*(i%2)),.2) for i,x_ in enumerate((-.62,-.38,-.14,.1,.34,.6))]; [clump(h,aub,(s*.62,-.2,1.35),(s*.98,-.42,.7),(s*.80,-.50,-.05),.15) for s in(-1,1)]
-    atroot(J,tube_([(.98,0,.02,1.04,.80,4.2),(1.02,0,.02,1.06,.82,4.2),(1.35,0,.01,1.02,.74,4.2),(1.7,0,0,.97,.65,4.4),(2.0,0,0,.925,.57,4.6),(2.25,0,0,.90,.525,5),(2.32,0,0,.885,.51,5)],coat,48,lambda z,a:.03*ss(2.0,1.0,z)*math.sin(9*a)),wt_skirt) if not seat else 0; atroot(J,tube_([(2.06,0,0,.93,.56,5),(2.09,0,0,.945,.575,5),(2.21,0,0,.945,.575,5),(2.24,0,0,.93,.56,5)],coat2,48),wt_torso); [ball(.075,brass,(.0,-.56,1.45-.40*q),t,(1,.5,1),10) for q in range(3)]
+    atroot(J,tube_([(.98,0,.02,1.04,.80,4.2),(1.02,0,.02,1.06,.82,4.2),(1.35,0,.01,1.04,.82,4.0),(1.7,0,0,1.0,.74,4.2),(2.0,0,0,.94,.61,4.6),(2.25,0,0,.90,.525,5),(2.32,0,0,.885,.51,5)],coat,48,lambda z,a:.03*ss(2.0,1.0,z)*math.sin(9*a)),wt_skirt) if not seat else 0; atroot(J,tube_([(2.06,0,0,.93,.56,5),(2.09,0,0,.945,.575,5),(2.21,0,0,.945,.575,5),(2.24,0,0,.93,.56,5)],coat2,48),wt_torso); [ball(.075,brass,(.0,-.56,1.45-.40*q),t,(1,.5,1),10) for q in range(3)]
     tube([(-.62,-.42,2.02),(0,-.66,1.92),(.62,-.42,2.02),(.70,.35,2.08),(0,.60,2.10),(-.70,.35,2.08),(-.62,-.42,2.02)],.24,scarfR,t); sheet(.42,1.15,scarfR,(.36,-.70,1.90),t,2,.1,cols=8,rows=10)
     if sit: T={**dict(hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(84,0,0))],knR=[(1,(84,0,0))]),**T}
+    if not seat: trim(J,boots)
     C.softlid=1; act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
 # ---- movement on the new skeleton
-def mo(C,n,x,y,yaw,**k): C.J['root'].scale=(1,)*3; return Mo(C,n,(x,y),yaw,**k)
+def mo(C,n,x,y,yaw,**k): C.J['root'].scale=(1,)*3; return Mo(C,n,(x,y),yaw,**{**dict(idle='Stand',rate=1.5),**k})
 _rch=Mo._reach
 def _reach_(s,*a):
     if len(a)==1: [a[0](f) for f in range(s.n+1)]
     else: _rch(s,*a)
 Mo._reach=_reach_
-def hi(M,k,a,z,lift=.75,out=.55,amp=23,per=15,din=13,dout=18,fwd=.22,lean=5):
+def hi(M,k,a,z,lift=.75,out=.55,amp=23,per=15,din=13,dout=18,fwd=.22,lean=5,pal=(0,-1,.05)):
     """Waves with hand k from frame a to z: the elbow stays up, the forearm swings, the hand follows a moment later, the body rocks along"""
     g=SG[k]; wt=[(a-din,0.),(a,1.),(z,1.),(z+dout,0.)] if a>1 else [(1,1.),(z,1.),(z+dout,0.)]
     ph=lambda f:2*math.pi*(f-a)/per; A_=lambda f:amp*(.8+.2*math.sin(f*.11+a))
-    def rot0(f): th=D(6+A_(f)*math.sin(ph(f))+.62*A_(f)*math.sin(ph(f)-1.0)); return palmq(k,(g*math.sin(th),-.10,math.cos(th)),(0,-1,.05))
+    def rot0(f): th=D(6+A_(f)*math.sin(ph(f))+.62*A_(f)*math.sin(ph(f)-1.0)); return palmq(k,(g*math.sin(th),-.10,math.cos(th)),pal)
     def rot(f): return qm(yawq(M.root(f)[1]),rot0(f))
     def arm(f):
         Q,P=M.out[f]; w=track(wt,f)
@@ -39,7 +45,7 @@ def hi(M,k,a,z,lift=.75,out=.55,amp=23,per=15,din=13,dout=18,fwd=.22,lean=5):
         Q[ha]=slerp(slerp(Q[ha],Q[fa],w),rot(f),w); M._refk(f)
     M.R.append((arm,)); q=[(max(1,a-din-7),0),(max(2,a-din+3),-.4),(max(3,a+3),1.)]; q=[(1,1.)] if a<=1 else q
     M.nudge('spine',[(f,(-3*v,-g*lean*v,0)) for f,v in q]+[(f,(-3,-g*(lean+(2.2 if i%2 else -2.2)),(1.6 if i%2 else -1.6))) for i,f in enumerate(range(max(5,a+9),z-3,max(4,per//2)))]+[(z,(-2,-g*lean,0)),(z+dout,(0,0,0))]); M.nudge('clav'+k,[(f,(0,-g*13*max(0,v),0)) for f,v in q]+[(z,(0,-g*13,0)),(z+dout,(0,0,0))]); return M
-def rock(M,n,a=.07,per=46,ph=0): M.hip([(f,(a*math.sin(2*math.pi*(f/per)+ph),0,-.02*abs(math.sin(2*math.pi*(f/per)+ph)))) for f in range(1,n+7,6)]); return M
+def rock(M,n,a=.05,per=46,ph=0): M.hip([(f,(a*math.sin(2*math.pi*(f/per)+ph),0,-.02*abs(math.sin(2*math.pi*(f/per)+ph)))) for f in range(1,n+7,6)]); return M
 def hop(M,f,h=.42):
     """A small jump of joy: knees bend, up, land soft"""
     M.hip([(f-8,(0,0,0)),(f-2,(0,0,-.26)),(f+4,(0,0,h*.3)),(f+9,(0,0,-.22)),(f+16,(0,0,0))])
@@ -130,9 +136,10 @@ def words(i,j,t0,n):
     """Word groups i..j as (text, first, last frame) inside a shot that starts at t0; each stays until the next one starts"""
     o=[]
     for k in range(i,j+1): a=max(1,fr_(LN[k][1]-t0)-1); b=fr_(LN[k+1][1]-t0)-2 if k<j else n; o.append((LN[k][0],a,max(a+4,min(b,n))))
+    if o[0][1]<=6: o[0]=(o[0][0],1,o[0][2])
     return o
 T0=lambda i:LN[i][1]
-CUT=[0,T0(6)-.25,T0(7)-.12,T0(8)-.18,T0(9)-.12,T0(10)-.12,T0(10)+(T0(11)-T0(10))*.50,T0(11)-.12,T0(13)-.22,T0(15)-.12,T0(17)-.12,T0(19)-.12,TM['end']]
+CUT=[0,T0(6)-.25,T0(7)-.12,T0(8)-.18,T0(9)-.12,T0(10)-.12,T0(10)+(T0(11)-T0(10))*.50,T0(11)-.12,T0(13)-.22,T0(15)-.12,T0(16)+(T0(17)-T0(16))*.47,T0(17)-.12,T0(19)-.12,TM['end']]
 CUT=[fr_(t)/24 for t in CUT]
 MIX=dict(shL=[(1,(6,0,-8))])
 def barry_(n,x,y,yaw,**T): B=bar(n,x,y,yaw,**A(dict(hold_=dict(R=[(1,'open')],L=[(1,'relax')])),T)); return B,rock(mo(B,n,x,y,yaw),n,.07,44,1)
@@ -194,7 +201,7 @@ def bulbs(txt,x,y,z,size,g,n,p=None,wmax=9.6):
     l=light('AREA',(x,y-1.6,z),(x,y-9,z-7),0,(1,.56,.20),7); le(l,[(max(1,g-1),0),(g+2,2400),(g+9,1500)]); return o
 def shopdoor(F,n,g=1,e=1500): swing(F[2],[(1,104)]); glowroom(F[2],[(1,e)]); return F
 def c3(n,L):                                                           # the bus pulls away: she is standing in his door
-    t0=CUT[8]; w=words(13,14,t0,n); F=town(n,-.36); shopdoor(F,n); stop(5.0,-.9); go=int(n*.62); e,b=bus(n,ride(-90,0,-40,0,1,24,go)+[(f,30) for f in range(go+1,n+1)],3.4,(),light_=.6); C=june(n,0,8.3,0,hold_=dict(R=[(1,'open')],L=[(1,'relax')]),mood=[(1,'joy')],mouth=[(1,.8)]); J_=rock(mo(C,n,0,8.3,0),n,.08,30); hi(J_,'R',1,n+20,lift=1.0,out=.45,per=13,amp=26); J_.look([(1,(1.6,-3,4.4))]); done(J_); light('AREA',(-2.5,2,7),(0,8.3,4),420,(1,.80,.58),2.5)
+    t0=CUT[8]; w=words(13,14,t0,n); F=town(n,-.36); shopdoor(F,n); stop(5.0,-.9); go=int(n*.62); e,b=bus(n,ride(-90,0,-40,0,1,24,go)+[(f,30) for f in range(go+1,n+1)],3.4,(),light_=.6); C=june(n,0,8.3,0,hold_=dict(R=[(1,'open')],L=[(1,'relax')]),mood=[(1,'joy')],mouth=[(1,.8)]); J_=rock(mo(C,n,0,8.3,0),n,.08,30); hi(J_,'R',1,n+20,lift=1.0,out=.45,per=13,amp=26); J_.look([(1,(1.6,-3,4.4))]); done(J_); l_=light('AREA',(-2.5,2,7),(0,8.3,4),0,(1,.80,.58),2.5); le(l_,[(1,0),(int(go*.72),0),(go,420)])
     g_=w[1][1]+14; B,M=barry_(n,2.3,-3.0,150); M.nudge('spine',[(1,(12,0,0)),(12,(12,0,0)),(20,(-7,0,0)),(32,(-2,0,0))]); M.look([(1,None),(9,(0,8.3,4.6))]); M.turn(18,32,172,(2.05,-2.5)); hi(M,'R',g_,n+30,lift=1.0,out=.42); done(M); rim(2.3,-3.0,5,.9,.5)
     bulbs(w[0][0],0,9.0,18.4,3.0,w[0][1]+3,n,wmax=9.4); bulbs(w[1][0],0,9.0,15.6,3.0,w[1][1],n,wmax=9.4); frame_(0,9.6,17.0)
     vw(n,((-.4,-10.0,4.0),(.2,6,5.2)),((-.1,-14.5,4.6),(.1,8,9.4)),27,3.6,push=.8,foc=None)
@@ -204,20 +211,25 @@ def c4(n,L):                                                           # the han
     for (t,a,z_) in w: o=word(t,amber,1.10,None,(0,9.18,8.45),wmax=5.9); o.hide_render=True; only([o],[(a,z_)],n)
     [bpy.data.objects.remove(o) for o in list(F[2].e.children) if o.type=='FONT' and "BARRY" in o.data.body]
     vw(n,((.8,-2.2,5.2),(-.05,8,6.1)),((.4,-1.2,5.2),(-.05,8,6.1)),29,2.4,push=.3)
+def d2(n,L):                                                           # he cannot believe it; then he can
+    k=int(n*.36); F=town(n,-.36); B,M=barry_(n,0,-3.0,-6,mood=[(1,'shock'),(k,'joy')],gaze=[(1,(-.1,.1))],mouth=[(1,.9),(k-3,.6),(k+3,1.1)],blink=[(1,.02),(k-7,.02),(k-4,-.16),(k-1,.02)],hold_=[(1,'open')])
+    M.nudge('spine',[(1,(-5,0,0)),(k-6,(-7,0,0)),(k,(6,0,0)),(k+8,(-3,0,0))]); M.nudge('head',[(1,(-2,-4,0)),(k-6,(-3,-6,0)),(k,(6,0,0)),(k+8,(-3,5,0)),(n,(-2,-4,0))]); [M.nudge('clav'+q,[(1,(0,-SG[q]*9,0)),(k-3,(0,-SG[q]*9,0)),(k+4,(0,0,0))]) for q in'LR']; hop(M,k+4,.5); hi(M,'R',k+7,n+20,lift=.55,out=.85,amp=20,per=13); done(M)
+    light('AREA',(-4,-9,6),(0,-3,4.6),420,(.50,.66,1),2.4); l=light('AREA',(3.5,-8,4.8),(0,-3,4.4),0,(1,.66,.34),2.4); le(l,[(1,330),(k,430),(k+8,600)])
+    vw(n,((.35,-10.3,4.7),(0,-3,4.8)),((-.1,-9.6,4.7),(0,-3,4.8)),36,1.8,push=.3)
 def c5(n,L):                                                           # the whole town lights up and waves
-    t0=CUT[10]; w=words(17,18,t0,n); light('AREA',(0,-25,60),(0,18,0),9000,(.32,.48,1),30); F=town(n,-.36); shopdoor(F,n,1,1600); bulbs(w[0][0],0,9.0,18.4,3.0,1,n,wmax=9.4); bulbs(w[1][0],0,9.0,15.6,3.0,w[1][1],n,wmax=9.4); frame_(0,9.6,17.0); h_=w[1][1]; C=june(n,-1.75,5.4,0,hold_=dict(R=[(1,'open')],L=[(1,'relax')]),mood=[(1,'joy')],mouth=[(1,1.0)]); M=rock(mo(C,n,-1.75,5.4,-8),n,.07,34); hi(M,'R',1,n+20,lift=1.0,out=.45,per=13,amp=25); M.look([(1,(0,-12,5)),(h_+10,(1.75,5.0,4.6))]); hop(M,h_); done(M); B,M=barry_(n,1.75,5.3,8,mood=[(1,'joy')],mouth=[(1,1.0)],hold_=[(1,'open')]); hi(M,'L',1,n+20,lift=1.0,out=.45,per=14,amp=25); hi(M,'R',h_+2,n+20,lift=1.0,out=.45,per=14,lean=0); M.look([(1,(0,-12,5)),(h_+22,(-1.75,5.0,4.6))]); hop(M,h_+3); done(M)
+    t0=CUT[11]; w=words(17,18,t0,n); light('AREA',(0,-25,60),(0,18,0),9000,(.32,.48,1),30); F=town(n,-.36); shopdoor(F,n,1,1600); bulbs(w[0][0],0,9.0,18.4,3.0,1,n,wmax=9.4); bulbs(w[1][0],0,9.0,15.6,3.0,w[1][1],n,wmax=9.4); frame_(0,9.6,17.0); h_=w[1][1]; C=june(n,-1.75,5.4,0,hold_=dict(R=[(1,'open')],L=[(1,'relax')]),mood=[(1,'joy')],mouth=[(1,1.0)]); M=rock(mo(C,n,-1.75,5.4,-8),n,.07,34); hi(M,'R',1,n+20,lift=1.0,out=.45,per=13,amp=25); M.look([(1,(0,-12,5)),(h_+10,(1.75,2.6,4.6))]); hop(M,h_); done(M); B,M=barry_(n,1.75,5.3,8,mood=[(1,'joy')],mouth=[(1,1.0)],hold_=[(1,'open')]); hi(M,'L',1,n+20,lift=1.0,out=.45,per=14,amp=25); hi(M,'R',h_+2,n+20,lift=1.0,out=.45,per=14,lean=0); M.look([(1,(0,-12,5)),(h_+22,(-1.75,2.6,4.6))]); hop(M,h_+3); done(M)
     light('AREA',(-3,-7,8),(0,5.5,4),900,(1,.80,.60),5)
-    XE=(-4.6,4.6,-7.2,7.2); [remat(o_,win) for o_ in S.objects if o_.type=='MESH' and o_.data.materials and o_.data.materials[0]==navy and o_.parent and o_.parent.name.startswith('front')]; sk_=win.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; [kv(sk_,v_,f_) for f_,v_ in((1,.9),(10,.9),(26,2.0))]
-    for i,(q,x) in enumerate((('teacher',X(1)),('tom',X(3)),('zed',X(0)),('baker',X(4)))): f0=4+i*5; swing(F[(1,3,0,4)[i]],[(1,0),(f0,0),(f0+8,112),(f0+13,104)]); glowroom(F[(1,3,0,4)[i]],[(1,0),(f0,60),(f0+6,1500)]); G=guy(q,n,x,12.4,0,False,mood=[(1,'joy')],mouth=[(1,1.1)],hold_=[(1,'open')]); M=mo(G,n,x,12.4,0); e_=M.walk(f0+3,[(x,9.4),(XE[i],6.6+.5*(i>1))],nm='Jog_Fwd_Loop'); M.turn(e_,e_+10,-math.copysign(9,XE[i])); hi(M,'LR'[i%2],e_-4,n+20,lift=1.0,out=.45,per=13+i%3); M.look([(1,None),(e_-6,(0,-12,5))]); hop(M,e_+22+5*i,.35); done(M)
-    [firework((x,30+i*3,z),f,i,14,70,i+3,n) for i,(x,z,f) in enumerate(((-9,28,w[1][1]),(9,31,w[1][1]+6),(-3,37,w[1][1]+14),(13,25,w[1][1]+20),(-13,34,w[1][1]+26)))]
+    XE=(-4.6,4.6,-7.2,7.2); XS=(-8.4,8.4,-12.2,12.2); [remat(o_,win) for o_ in S.objects if o_.type=='MESH' and o_.data.materials and o_.data.materials[0]==navy and o_.parent and o_.parent.name.startswith('front')]; sk_=win.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; [kv(sk_,v_,f_) for f_,v_ in((1,.9),(10,.9),(26,2.0))]
+    for i,(q,x) in enumerate((('teacher',X(1)),('tom',X(3)),('zed',X(0)),('baker',X(4)))): f0=4+i*5; swing(F[(1,3,0,4)[i]],[(1,0),(f0,0),(f0+8,112),(f0+13,104)]); glowroom(F[(1,3,0,4)[i]],[(1,0),(f0,60),(f0+6,1500)]); G=guy(q,n,XS[i],7.6,0,False,mood=[(1,'joy')],mouth=[(1,1.1)],hold_=[(1,'open')]); M=mo(G,n,XS[i],7.6,-math.copysign(80,x)); e_=M.walk((1,5,10,16)[i],[(XE[i],6.6+.5*(i>1))],rate=1.45); M.turn(e_,e_+10,-math.copysign(9,XE[i])); hi(M,'LR'[i%2],e_-4,n+20,lift=1.0,out=.45,per=13+i%3); M.look([(1,None),(e_-6,(0,-12,5))]); hop(M,e_+22+5*i,.35); done(M)
+    [firework((x*1.05,30+i*3,z+6),f,i,14,70,i+3,n) for i,(x,z,f) in enumerate(((-9,28,w[1][1]),(9,31,w[1][1]+6),(-3,37,w[1][1]+14),(13,25,w[1][1]+20),(-13,34,w[1][1]+26),(4,33,w[1][1]+38),(-7,30,w[1][1]+48),(11,35,w[1][1]+56)))]
     vw(n,((.2,-9.5,3.4),(0,8,9.8)),((0,-15.5,5.6),(0,9,10.2)),24,5,push=.6,roll=(-1.5,1.0),foc=None)
 def c6(n,L):                                                           # one step apart, still waving
-    t0=CUT[11]; w=words(19,20,t0,n); k=int(n*.60); F=town(n,-.32); shopdoor(F,n,1,1300); OP=[(1,'open')]; MZ=lambda f:4.35+.03*math.sin(f*.12)
-    C=june(n,-3.3,5.2,90,hold_=dict(L=[(1,'relax')],R=OP),mood=[(1,'joy'),(k+6,'happy')],mouth=[(1,.8),(k,.2)]); M=mo(C,n,-3.3,5.2,90); e_=M.walk(1,[(-1.50,5.2)],rate=1.0); hi(M,'R',1,k-6,lift=.35,out=.60,fwd=.75,amp=18,per=14); M.reach('R',[(k-10,0.),(k+8,1.)],lambda f:(-.07,5.75,MZ(f)),palmq('R',(0,-.05,1),(1,0,0))); M.turn(e_-2,e_+12,58); M.look([(1,(1.5,5.0,4.7)),(e_,(1.5,3.6,4.8))]); M.nudge('head',[(k,(0,0,0)),(k+12,(0,-7,0))]); done(M)
-    B,M=barry_(n,3.4,5.2,-90,hold_=dict(R=[(1,'relax')],L=OP),mood=[(1,'joy'),(k+8,'shy')],mouth=[(1,.8),(k,.2)]); e_=M.walk(1,[(1.50,5.2)],rate=.95); hi(M,'L',1,k-4,lift=.35,out=.60,fwd=.75,amp=18,per=15); M.reach('L',[(k-7,0.),(k+9,1.)],lambda f:(.07,5.75,MZ(f)),palmq('L',(0,-.05,1),(-1,0,0))); M.turn(e_-2,e_+12,-58); M.look([(1,(-1.5,5.0,4.7)),(e_,(-1.5,3.6,4.7))]); M.nudge('head',[(k+4,(0,0,0)),(k+16,(5,6,0))]); done(M)
+    t0=CUT[12]; w=words(19,20,t0,n); k=int(n*.60); F=town(n,-.32); shopdoor(F,n,1,1300); OP=[(1,'open')]; MZ=lambda f:4.35+.03*math.sin(f*.12)
+    C=june(n,-3.3,5.2,90,hold_=dict(L=[(1,'relax')],R=OP),mood=[(1,'joy'),(k+6,'happy')],mouth=[(1,.8),(k,.2)]); M=mo(C,n,-3.3,5.2,90); e_=M.walk(1,[(-1.64,5.2)],rate=1.0); hi(M,'R',1,k-6,lift=.35,out=.60,fwd=.75,amp=18,per=14,pal=(-.95,-.6,0)); M.reach('R',[(k-10,0.),(k+8,1.)],lambda f:(-.20,5.6,MZ(f)),palmq('R',(.12,-.05,1),(1,-.75,0))); M.turn(e_-2,e_+12,58); M.look([(1,(1.5,5.0,4.7)),(e_,(1.5,3.6,4.8))]); M.nudge('head',[(k,(0,0,0)),(k+12,(0,-7,0))]); done(M)
+    B,M=barry_(n,3.4,5.2,-90,hold_=dict(R=[(1,'relax')],L=OP),mood=[(1,'joy'),(k+8,'shy')],mouth=[(1,.8),(k,.2)]); e_=M.walk(1,[(1.64,5.2)],rate=.95); hi(M,'L',1,k-4,lift=.35,out=.60,fwd=.75,amp=18,per=15,pal=(.95,-.6,0)); M.reach('L',[(k-7,0.),(k+9,1.)],lambda f:(.20,5.6,MZ(f)),palmq('L',(-.12,-.05,1),(-1,-.75,0))); M.turn(e_-2,e_+12,-58); M.look([(1,(-1.5,5.0,4.7)),(e_,(-1.5,3.6,4.7))]); M.nudge('head',[(k+4,(0,0,0)),(k+16,(5,6,0))]); done(M)
     for (t,a,z_) in w: o=word(t,amber,1.10,None,(0,9.18,8.45),wmax=5.9); o.hide_render=True; only([o],[(a,z_)],n)
     [bpy.data.objects.remove(o) for o in list(F[2].e.children) if o.type=='FONT' and "BARRY" in o.data.body]; light('AREA',(0,-4,6.5),(0,5.2,4.4),420,(1,.80,.60),2.6); light('AREA',(-5,2,6),(-1.7,5.2,4.4),200,(.42,.60,1),2)
     snowfall(n,(0,0),700,(20,20,14),.05) if 0 else petals(n,None,1.0,150); vw(n,((.3,-6.6,4.6),(0,6,5.5)),((-.1,-5.2,4.7),(0,6,5.6)),29,2.6,push=.4)
-FN=[a1,b1,b2,b3,b4,c1,c2,d1,c3,c4,c5,c6]
+FN=[a1,b1,b2,b3,b4,c1,c2,d1,c3,c4,d2,c5,c6]
 SCRIPT=[(f.__name__,f,[],CUT[i+1]-CUT[i]-1e-6) for i,f in enumerate(FN)]
 if __name__=='__main__': run(SCRIPT)
