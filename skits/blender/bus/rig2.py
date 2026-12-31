@@ -1,0 +1,353 @@
+"""Rig 2: one bending body on a real skeleton, moved by recorded clips, with feet that stay planted and hands that reach things.
+body() keeps the old joint names (shL, elL, hdL, hpL, knL ...), so act()/pose() still work; ftL/toL (ankle, toes) are new. Mo() is the new way to move somebody.
+Clips: moves/ual.npz (Quaternius Universal Animation Library, CC0) and moves/cmu.npz (CMU motion capture, free for any use)."""
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+from mathutils import Quaternion
+import people as _pe,kit
+from people import *
+from people import softbox as _sb
+HERE_=os.path.dirname(os.path.abspath(__file__))
+SX,SZ,L1,L2=1.17,3.70,.88,.80          # shoulder, upper arm, forearm
+HX,HZ,G1,G2,AZ=.46,2.15,1.02,.90,.23   # hip joint, thigh, shin, ankle height
+def ss(a,b,x): t=max(0,min(1,(x-a)/(b-a))); return t*t*(3-2*t)
+# ------------------------------------------------------------------ body
+def wt_torso(v):
+    if v.z<2.12 and v.y<-.44: t=ss(2.1,1.25,v.z)*.8; r=ss(-.5,.5,v.x); return dict(hip=1-t,hpR=t*r,hpL=t*(1-r))
+    w=ss(2.05,3.15,v.z); return dict(torso=w,hip=1-w)
+def wt_arm(k):
+    def g(v): w=ss(SZ-L1+.26,SZ-L1-.26,v.z); return {'sh'+k:1-w,'el'+k:w}
+    return g
+def wt_leg(k):
+    kz=HZ-G1
+    def g(v): w=ss(kz+.30,kz-.30,v.z); return {'hp'+k:1-w,'kn'+k:w}
+    return g
+def wt_foot(k):
+    def g(v): w=ss(-.30,-.52,v.y); return {'ft'+k:1-w,'to'+k:w}
+    return g
+def skin(o,J,fn):
+    """Hang a mesh on the skeleton: fn(vertex at rest) -> {joint: weight}"""
+    bpy.context.view_layer.update(); M=J['root'].matrix_world.inverted()@o.matrix_world; me=o.data.copy(); me.transform(M)
+    if len(me.vertices)<400 and max(o.dimensions)>.6:                 # long plain pieces need points in between, or they cut through the bend
+        bm=bmesh.new(); bm.from_mesh(me); e=[q for q in bm.edges if q.calc_length()>.3]; bmesh.ops.subdivide_edges(bm,edges=e,cuts=7,use_grid_fill=True); bm.to_mesh(me); bm.free()
+    o.data=me; o.parent=J['root']; o.matrix_parent_inverse=Matrix(); o.matrix_basis=Matrix(); G={}
+    for v in me.vertices:
+        for b,w in fn(v.co).items():
+            if w>.001:
+                if b not in G: G[b]=o.vertex_groups.new(name=b)
+                G[b].add((v.index,),w,'REPLACE')
+    m=o.modifiers.new('rig','ARMATURE'); m.object=J['arm']; m.use_deform_preserve_volume=True; o.modifiers.move(len(o.modifiers)-1,0); return o
+def tube_(rings,m,k=36,wr=None):
+    """rings: (z, x centre, y centre, half width, half depth, squareness); closed at both ends"""
+    vs=[];fs=[]
+    for z,cx,cy,a,b,e in rings:
+        for i in range(k):
+            t=2*math.pi*i/k; c,s=math.cos(t),math.sin(t); x=a*abs(c)**(2/e)*(1 if c>=0 else -1); y=b*abs(s)**(2/e)*(1 if s>=0 else -1); q=1+(wr(z,t) if wr else 0); vs.append((cx+x*q,cy+y*q,z))
+    n=len(rings)
+    for j in range(n-1):
+        for i in range(k): a=j*k+i; b=j*k+(i+1)%k; fs.append((a,a+k,b+k,b))
+    fs.append(tuple(range(k))); fs.append(tuple(reversed(range((n-1)*k,n*k)))); me=bpy.data.meshes.new('skin'); me.from_pydata(vs,[],fs); me.materials.append(m); [setattr(f,'use_smooth',True) for f in me.polygons]; me.update(); return link(bpy.data.objects.new('skin',me))
+def prof(pts,z0,z1,n,top=0,bot=0,e=4.2):
+    """Rings between two heights; pts: (z,x,y,half width,half depth); rounded over top / bot"""
+    P=sorted(pts); out=[]
+    for i in range(n+1):
+        z=z0+(z1-z0)*i/n; j=max(0,min(len(P)-2,sum(z>=p[0] for p in P)-1)); u=ss(0,1,(z-P[j][0])/(P[j+1][0]-P[j][0])) if P[j+1][0]>P[j][0] else 0; x,y,a,b=[P[j][q]+(P[j+1][q]-P[j][q])*u for q in(1,2,3,4)]
+        for hh,d in((top,z1-z),(bot,z-z0)):
+            if hh and d<hh: s=math.sqrt(max(.0,1-(1-d/hh)**2)); a-=hh*(1-s)*.8; b-=hh*(1-s)*.8
+        out.append((z,x,y,max(.02,a),max(.02,b),e))
+    return out
+def body(name,mt,ms,ml,mskin,p=None,barry=False):
+    root=empty(name,p=p); hip=empty('hip',(0,0,2),root); to=empty('torso',(0,0,0),hip); head=empty('head',(0,0,2),to); J=dict(root=root,hip=hip,torso=to,head=head); bare=ms==mskin
+    for s,k in((-1,'L'),(1,'R')):
+        sh=empty('sh'+k,(s*SX,0,SZ-2),to); el=empty('el'+k,(0,0,-L1),sh); hd=empty('hd'+k,(0,0,-L2),el); hp=empty('hp'+k,(s*HX,0,HZ-2),hip); kn=empty('kn'+k,(0,0,-G1),hp); ft=empty('ft'+k,(0,0,-G2),kn); tt=empty('to'+k,(0,-.42,-.15),ft); J.update({'sh'+k:sh,'el'+k:el,'hd'+k:hd,'hp'+k:hp,'kn'+k:kn,'ft'+k:ft,'to'+k:tt})
+    bpy.context.view_layer.update(); A_=bpy.data.armatures.new('rig'); arm=link(bpy.data.objects.new('rig',A_),root); arm.hide_render=True; J['arm']=arm; bpy.context.view_layer.objects.active=arm; bpy.ops.object.mode_set(mode='EDIT'); W=root.matrix_world.inverted()
+    for n,o in list(J.items()):
+        if n in('root','arm'): continue
+        b=A_.edit_bones.new(n); q=(W@o.matrix_world).translation; b.head=q; b.tail=q+Vector((0,.3,0)); b.roll=0
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for n,b in arm.pose.bones.items(): c=b.constraints.new('COPY_TRANSFORMS'); c.target=J[n]
+    fold=lambda k0,a: (lambda z,t:a*math.sin(15*z+1.7*math.sin(2*t+k0))*(.35+.65*math.exp(-((z-(SZ-L1))/.35)**2)))
+    chest=[(1.95,0,0,.86,.47),(2.35,0,0,.86,.47),(3.0,0,-.01,.95,.52),(3.55,0,0,1.0,.53),(3.85,0,.0,.98,.50),(4.03,0,0,.80,.44)]
+    skin(tube_(prof(chest,1.98,4.03,40,.24,.05,5),mt,48,lambda z,t:.012*ss(2.9,2.2,z)*math.sin(16*z+2*math.sin(2*t))),J,wt_torso); skin(tube_(prof([(1.72,0,0,.84,.46),(1.95,0,0,.88,.49),(2.3,0,0,.85,.46)],1.72,2.14,14,.03,.18,5),ml,48),J,lambda v:dict(hip=1)); skin(lathe([(.34,3.85),(.32,4.16)],mskin,(0,0,0),root,seg=24),J,lambda v:dict(torso=1))
+    for s,k in((-1,'L'),(1,'R')):
+        x=s*SX; w=SZ-L1-L2; a0=[(w,x,0,.29,.30),(w+.3,x,0,.315,.325),(SZ-L1,x,0,.325,.335),(SZ-.3,x,0,.35,.38),(SZ+.36,x,0,.36,.39)]
+        skin(tube_(prof(a0,w-.02,SZ+.34,40,.34,.05,3.4),ms,30,None if bare else fold(s,.035)),J,wt_arm(k))
+        if not bare: skin(tube_(prof([(w-.06,x,0,.335,.345),(w+.16,x,0,.335,.345)],w-.06,w+.14,8,.05,.05,3.4),ms,30),J,lambda v,k=k:{'el'+k:1})
+        J['fg'+k]=hand(J['hd'+k],k,mskin); pl=J['fg'+k]['f'][0][0].parent; pl.scale=(.90,.80,.92); pl.location=(0,0,.10)
+        x=s*HX; l0=[(AZ,x,.0,.37,.38),(HZ-G1,x,0,.385,.41),(HZ-.35,x,0,.41,.45),(HZ+.1,x,0,.41,.45)]; kz=HZ-G1
+        skin(tube_(prof(l0,AZ-.05,HZ+.10,42,.22,.05,4),ml,30,lambda z,t:.028*math.sin(12*z+1.8*math.sin(2*t+s))*(.3+.7*math.exp(-((z-kz)/.35)**2)+.8*ss(.7,.25,z))),J,wt_leg(k))
+        ft=J['ft'+k]; skin(softbox((.80,1.26,.40),leather,(0,-.18,-.02),ft,.19,None),J,wt_foot(k)); skin(softbox((.86,1.34,.13),_pe.solem,(0,-.18,-.17),ft,.06,None,cuts=11),J,wt_foot(k)); [box((.36,.05,.05),_pe.lacem,(0,-.46-.12*q,.165-.018*q),ft,.02,1) for q in range(2)]
+    for k in'LR': shape(J['fg'+k],'relax',1)
+    J['mats']=[mt,ml,ms]; return J
+def fit(C):
+    """After the clothes are on: everything on the torso and hips bends with the body"""
+    J=C.J
+    for p_ in(J['torso'],J['hip']):
+        for o in list(p_.children):
+            if o.type=='MESH' and o.location.y>.45 and max(o.dimensions)>.5: o.location.y+=.07
+            if o.type=='MESH' and not any(m.type=='ARMATURE' for m in o.modifiers): skin(o,J,wt_torso)
+    return C
+_mkb0=_pe.make_barry; _mkp0=_pe.make_pip
+def make_barry():
+    C=_mkb0(); J=C.J
+    for o in list(J['torso'].children):
+        if o.type=='MESH' and max((v.co.x for v in o.data.vertices),default=0)>1.0 and o.data.materials[0]==green: bpy.data.objects.remove(o)      # old flat belt
+    skin(tube_(prof([(2.02,0,0,.90,.525),(2.22,0,0,.90,.525)],2.02,2.20,6,.05,.05,5),green,48),J,wt_torso); return fit(C)
+def install2():
+    for q in list(sys.modules.values()):
+        f=getattr(q,'__file__',None) or ''
+        if getattr(q,'__name__','')=='rig2' or not isinstance(f,str) or os.path.dirname(os.path.abspath(f))!=HERE_: continue
+        for nm in('body','make_barry'):
+            if hasattr(q,nm) and nm not in(): setattr(q,nm,globals()[nm])
+# ------------------------------------------------------------------ rotations as arrays (w,x,y,z)
+def qm(a,b): w,x,y,z=np.moveaxis(a,-1,0); W,X,Y,Z=np.moveaxis(b,-1,0); return np.stack([w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W],-1)
+def qc(a): return a*np.array([1,-1,-1,-1.])
+def qr(q,v): v=np.asarray(v,float); u=q[...,1:]; t=2*np.cross(u,v); return v+q[...,:1]*t+np.cross(u,t)
+def ax(a,d): a=np.asarray(a,float); r=math.radians(d)/2; return np.array([math.cos(r),*(a/np.linalg.norm(a)*math.sin(r))])
+def slerp(a,b,t):
+    d=(a*b).sum(-1,keepdims=True); b=np.where(d<0,-b,b); d=np.abs(d).clip(0,1); o=np.arccos(d); s=np.sin(o); t=np.asarray(t,float); far=s>1e-3; s_=np.where(far,s,1); q=np.where(far,np.sin((1-t)*o)/s_*a+np.sin(t*o)/s_*b,(1-t)*a+t*b); return q/np.linalg.norm(q,axis=-1,keepdims=True)
+def between(a,b):
+    a=a/np.linalg.norm(a); b=b/np.linalg.norm(b); q=np.array([1+a@b,*np.cross(a,b)]); n=np.linalg.norm(q); return q/n if n>1e-6 else np.array([0,1.,0,0])
+def m2q(R): return np.array([[*Matrix(r.tolist()).to_quaternion()] for r in R.reshape(-1,3,3)]).reshape(R.shape[:-2]+(4,))
+JO=['hips','sp1','sp2','chest','neck','head']+[b+s for s in'RL' for b in('cl','ua','fa','ha','th','sn','ft','to')]; I={n:i for i,n in enumerate(JO)}
+UP=[I[n] for n in JO if n not in('hips',) and n[:2] not in('th','sn','ft','to')]; ARM={k:[I[b+k] for b in('cl','ua','fa','ha')] for k in'LR'}
+_C={}
+def clip(nm):
+    if nm not in _C:
+        for f in('ual','cmu'):
+            z=np.load(f'{HERE_}/moves/{f}.npz')
+            if 'Q_'+nm in z: Q=m2q(z['Q_'+nm][:,:len(JO)].astype(float)); H=z['H_'+nm].astype(float); _C[nm]=(Q,(H-np.array([0,.05,.917]) if f=='ual' else H-np.array([H[0][0],H[0][1],.917]))*HZ/.932); break
+        else: raise KeyError(nm)
+    return _C[nm]
+def samp(nm,t,loop):
+    Q,H=clip(nm); n=len(Q); t=t%(n-1) if loop else max(0,min(n-1.001,t)); i=int(t); return slerp(Q[i],Q[min(i+1,n-1)],t-i),H[i]+(H[min(i+1,n-1)]-H[i])*(t-i)
+SG=dict(L=-1,R=1); BALL=np.array([0,-.42,-AZ]); HEEL=np.array([0,.36,-AZ]); DN=np.array([0,0,-1.])
+def ik(A,T,l1,l2,mid):
+    """Where the elbow or knee goes so that the end lands on T"""
+    d=T-A; r=np.linalg.norm(d); r_=min(max(r,abs(l1-l2)+.05),(l1+l2)*.9985); u=d/r; T=A+u*r_; a=(l1*l1-l2*l2+r_*r_)/(2*r_); h=math.sqrt(max(0,l1*l1-a*a)); p=mid-A; p=p-u*(p@u); n=np.linalg.norm(p); return A+u*a+(p/n if n>1e-5 else np.array([0,-1.,0]))*h,T
+def palmq(k,fingers,palm):
+    """Hand turn from where the fingers point and where the palm looks"""
+    x=np.array(fingers,float)*SG[k]; x/=np.linalg.norm(x); z=-np.array(palm,float); z=z-x*(z@x); z/=np.linalg.norm(z); y=np.cross(z,x); return np.array([*Matrix(np.stack([x,y,z],1).tolist()).to_quaternion()])
+def yawq(d): return ax((0,0,1),d)
+class Mo:
+    """One person's movement for a whole shot. Times are frames; places are floor positions; yaw 0 looks at -y."""
+    def __init__(s,C,n,at=(0,0),yaw=0,idle='Idle_Loop',rate=1.,abd=7): s.C,s.n,s.at,s.yaw0,s.abd=C,n,np.array(at,float),yaw,abd; s.L=[]; s.W=[]; s.T=[]; s.R=[]; s.K=[]; s.off=[]; s.add=[]; s.hh=[]; s.L.append(dict(nm=idle,f0=-50,f1=9999,a=0,rate=rate,loop=True,bi=1,bo=1,mask=None))
+    def play(s,nm,f0,f1=None,a=0,b=None,rate=1.,bi=8,bo=8,loop=False,mask=None,hips=1): # a,b: part of the clip
+        N=len(clip(nm)[0]); b=N-1 if b is None else b; f1=f1 or f0+(b-a)/rate; s.L.append(dict(nm=nm,f0=f0,f1=f1,a=a,b=b,rate=rate,loop=loop,bi=bi,bo=bo,mask=mask,hips=hips)); return f1
+    def walk(s,f0,pts,nm='Walk_Loop',f1=None,rate=1.,yaw_end=None): # pts: floor points after the current place
+        s.W.append(dict(f0=f0,f1=f1,pts=pts,nm=nm,rate=rate)); s._cache=None; return s._plan(s.W[-1])
+    def turn(s,f0,f1,yaw,to=None): s.T.append((f0,f1,yaw,to))
+    def reach(s,k,ks,target,rot=None): s.R.append((k,ks,target,rot))      # ks: [(frame, 0..1)]; target(f) -> where the palm goes; rot(f): hand turn
+    def look(s,ks): s.K=ks                                               # [(frame, point or None)]
+    def nudge(s,j,ks): s.add.append((j,ks))                               # [(frame,(x,y,z) degrees)] on top, in the person's own directions
+    def hip(s,ks): s.hh.append(ks)                                        # [(frame,(x,y,z))] extra hip movement
+    # ---- walking path
+    def _start(s,f):
+        p,y=s.at.copy(),s.yaw0; ev=[(w['f0'],0,w) for w in s.W if w['f0']<f]+[(t[0],1,t) for t in s.T if t[0]<f]
+        for _,k,e in sorted(ev,key=lambda q:q[0]):
+            if k: y=e[2]; p=np.array(e[3],float) if e[3] is not None else p
+            elif 'P' in e: p,y=e['P'][-1],e['Y'][-1]
+        return p,y
+    def _plan(s,w):
+        p0,y0=s._start(w['f0']); P=[p0]+[np.array(q,float) for q in w['pts']]; E=[P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; c=[]
+        d0=np.array([math.sin(math.radians(y0)),-math.cos(math.radians(y0))]); L_=np.linalg.norm(P[1]-P[0]); E[0]=P[1]-d0*L_*1.2 if len(P)>2 or True else E[0]
+        for i in range(1,len(E)-2):
+            for q in range(40): u=q/40; a,b,c_,d=E[i-1:i+3]; c.append(.5*((2*b)+(-a+c_)*u+(2*a-5*b+4*c_-d)*u*u+(-a+3*b-3*c_+d)*u**3))
+        c.append(P[-1]); c=np.array(c); sl=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c,axis=0),axis=1))]; D_=sl[-1]; st=stride(w['nm']); N=len(clip(w['nm'])[0])-1; ph0=w.get('ph',st[1]); cyc=max(.5,round(D_/st[0]*2)/2); k=D_/(cyc*st[0]); T=int(round(cyc*N/w['rate']))+6; w['f1']=w['f0']+T if not w['f1'] else w['f1']; T=w['f1']-w['f0']; r=min(8,T/3); v=np.array([min(1,(i+.5)/r,(T-i-.5)/r) for i in range(T)]); v=v/v.sum(); q=np.r_[0,np.cumsum(v)]
+        w['P']=np.stack([np.interp(q*D_,sl,c[:,a]) for a in(0,1)],-1); w['ph']=ph0+q*cyc*N; w['v']=np.r_[v,0]/v.max(); tg=np.gradient(c,axis=0); y=np.unwrap(np.arctan2(tg[:,0],-tg[:,1])); y=y+2*math.pi*round((math.radians(y0)-y[0])/(2*math.pi)); Y=np.interp(q*D_,sl,y); Y[0]=math.radians(y0); g=np.array([math.exp(-(i/4)**2) for i in range(-9,10)]); g/=g.sum(); Y=np.convolve(np.r_[[Y[0]]*9,Y,[Y[-1]]*9],g,'valid'); w['Y']=np.degrees(Y); print('walk',w['f0'],w['f1'],'dist %.1f steps %.1f stride x%.2f'%(D_,cyc*2,k)); return w['f1']
+    def root(s,f):
+        p,y=s._start(f)
+        for w in s.W:
+            if w['f0']<=f<=w['f1']: i=f-w['f0']; j=min(int(i),len(w['P'])-1); return w['P'][j],w['Y'][j]
+        for a,b,yy,to in s.T:
+            if a<=f<=b: p0,y0=s._start(a); u=ease((f-a)/(b-a)); return (p0+(np.array(to)-p0)*u if to is not None else p0),y0+(yy-y0)*u
+        return p,y
+    # ---- body pose before feet and hands
+    def pose(s,f):
+        Q=H=None
+        for l in s.L:
+            if not(l['f0']-1<=f and (f<=l['f1']+l['bo'] or not l['bo'])): continue
+            t=l['a']+(f-l['f0'])*l['rate']
+            if not l['loop']: t=min(t,l['b'])
+            q,h=samp(l['nm'],t,l['loop'])
+            if Q is None: Q,H=q.copy(),h.copy(); continue
+            w=ease((f-l['f0'])/max(1,l['bi']))*(1-ease((f-l['f1'])/l['bo']) if l['bo'] else 1)
+            if l['mask'] is None: Q=slerp(Q,q,w); H=H+(h*l['hips']-H)*w
+            else:
+                m=l['mask']; q=q if I['chest'] in m else qm(qm(Q[I['chest']],qc(q[I['chest']])),q); Q[m]=slerp(Q[m],q[m],w)
+        for w in s.W:
+            if w['f0']<=f<=w['f1']:
+                i=int(f-w['f0']); q,h=samp(w['nm'],w['ph'][i],True); a=ease(w['v'][i]*1.15); Q=slerp(Q,q,a); H=H+(h-H)*a
+        for k,g in SG.items():                              # arms a little away from the wide body
+            d=qr(Q[I['ua'+k]],(g,0,0)); a=s.abd*max(0,-d[2]); r=ax((0,1,0),-g*a); [Q.__setitem__(I[b+k],qm(r,Q[I[b+k]])) for b in('ua','fa','ha')]
+        for j,ks in s.add:
+            e=track(ks,f); r=qm(qm(ax((0,0,1),e[2]),ax((0,1,0),e[1])),ax((1,0,0),e[0])); g={'spine':['sp1','sp2','chest','neck','head']+[b+k for k in'LR' for b in('cl','ua','fa','ha')],'hips':JO,'head':['head'],'neck':['neck','head']}.get(j) or {'arm':['ua','fa','ha'],'fore':['fa','ha'],'hand':['ha'],'leg':['th','sn','ft','to'],'shin':['sn','ft','to'],'foot':['ft','to'],'clav':['cl','ua','fa','ha']}[j[:-1]]
+            for n in g: n=n if n in I else n+j[-1]; r_=r if n not in('sp1','sp2') or j!='spine' else slerp(np.array([1.,0,0,0]),r,.35 if n=='sp1' else .7); Q[I[n]]=qm(r_,Q[I[n]])
+        for ks in s.hh: H=H+np.array(track(ks,f))
+        return Q,H
+    def fk(s,Q,H,x,y):
+        q=yawq(y); Q=qm(np.broadcast_to(q,Q.shape),Q); P={}; P['p0']=np.array([x[0],x[1],HZ])+qr(q,H); g=lambda n:Q[I[n]]
+        P['chest']=P['p0']+qr(g('hips'),(0,0,.35))+qr(g('sp1'),(0,0,.35))+qr(g('sp2'),(0,0,.3)); P['head']=P['chest']+qr(g('chest'),(0,0,.78))+qr(g('neck'),(0,0,.07))
+        for k,a in SG.items():
+            P['sh'+k]=P['chest']+qr(g('chest'),(a*.32,0,.50))+qr(g('cl'+k),(a*(SX-.32),0,.05)); P['el'+k]=P['sh'+k]+qr(g('ua'+k),(a*L1,0,0)); P['hd'+k]=P['el'+k]+qr(g('fa'+k),(a*L2,0,0))
+            P['hp'+k]=P['p0']+qr(g('hips'),(a*HX,0,0)); P['kn'+k]=P['hp'+k]+qr(g('th'+k),(0,0,-G1)); P['ft'+k]=P['kn'+k]+qr(g('sn'+k),(0,0,-G2)); P['ball'+k]=P['ft'+k]+qr(g('ft'+k),BALL); P['heel'+k]=P['ft'+k]+qr(g('ft'+k),HEEL)
+        return Q,P
+    # ---- feet
+    def feet(s,F):
+        """Decide when each foot stands, and where. Walking: from the clip. Standing: a step is taken only when the body has moved off"""
+        n=s.n; yw=lambda q:math.degrees(math.atan2(*(lambda v:(v[0],-v[1]))(qr(q,(0,-1,0))))); inwalk=lambda f:any(w['f0']<=f<=w['f1'] for w in s.W)
+        D_={k:[(F[f][1]['ball'+k][:2].copy(),yw(F[f][0][I['ft'+k]])) for f in range(n+1)] for k in'LR'}; low={k:np.array([min(F[f][1]['ball'+k][2],F[f][1]['heel'+k][2]) for f in range(n+1)]) for k in'LR'}; s.lock={k:[None]*(n+1) for k in'LR'}; air=dict(L=None,R=None); st={k:(D_[k][0][0],D_[k][0][1]) for k in'LR'}; plan=dict(L=[],R=[]); cw={k:[False]*(n+1) for k in'LR'}
+        for k in'LR':
+            for f in range(n+1):
+                if inwalk(f): o='R' if k=='L' else 'L'; cw[k][f]=low[k][f]<.10 and low[k][f]<=low[o][f]+.14 or low[k][f]<low[o][f]-.02
+        f=0; last=dict(L=-99,R=-99); s.steps=[]
+        while f<=n:
+            for k in'LR':
+                o='R' if k=='L' else 'L'
+                if air[k] is None:
+                    s.lock[k][f]=st[k]
+                    if inwalk(f):
+                        if not cw[k][f] and air[o] is None:
+                            g=f+1
+                            while g<=n and inwalk(g) and not cw[k][g]: g+=1
+                            e=g
+                            while e<n and inwalk(e+1) and cw[k][e+1]: e+=1
+                            m=(g+e)//2 if inwalk(min(n,g)) else min(n,g+3); m=min(n,m); g=max(g,f+5); t=D_[k][m]; air[k]=(f,g,st[k],t,1)
+                    else:
+                        t=D_[k][min(n,f+9)]; d=np.linalg.norm(t[0]-st[k][0]); a=abs((t[1]-st[k][1]+180)%360-180); do=np.linalg.norm(D_[o][min(n,f+9)][0]-st[o][0]); ao=abs((D_[o][min(n,f+9)][1]-st[o][1]+180)%360-180)
+                        if air[o] is None and (d>.30 or a>24) and d+a/60>=do+ao/60-.001: g=f+max(7,min(11,int(6+d*3.5))); air[k]=(f,g,st[k],D_[k][min(n,g+1)],0)
+                else:
+                    a,b,p,t,kind=air[k]; u=(f-a)/(b-a)
+                    if u>=1: st[k]=t; s.steps.append((k,a,b)); air[k]=None; s.lock[k][f]=st[k]
+                    else: s.lock[k][f]=('air',a,b,p,t,kind,u)
+            f+=1
+        return D_
+    def solve(s):
+        F=[]; 
+        for f in range(s.n+1): Q,H=s.pose(f); x,y=s.root(f); F.append(s.fk(Q,H,x,y))
+        D_=s.feet(F); T=[]; dz=np.zeros(s.n+1); dxy=np.zeros((s.n+1,2))
+        for f in range(s.n+1):
+            Q,P=F[f]; t={}
+            for k in'LR':
+                l=s.lock[k][f]; qf=Q[I['ft'+k]]; y0=D_[k][f][1]
+                if l[0] is None or not isinstance(l[0],str): p,yy=l; c=1.; z=None
+                else:
+                    _,a,b,p0,t0,kind,u=l; e=ease(u); c=0.
+                    if kind: A,B=D_[k][a],D_[k][min(s.n,b)]; o0=p0[0]-A[0]; o1=t0[0]-B[0]; p=D_[k][f][0]+o0*(1-e)+o1*e; dy=lambda q:(q+180)%360-180; yy=y0+dy(p0[1]-A[1])*(1-e)+dy(t0[1]-B[1])*e
+                    else: p=p0[0]+(t0[0]-p0[0])*e; yy=p0[1]+((t0[1]-p0[1]+180)%360-180)*e
+                    z=(math.sin(math.pi*u)**.8*(.17+.08*np.linalg.norm(t0[0]-p0[0]))) if not kind else None
+                q=qm(yawq((yy-y0+180)%360-180),qf); flat=yawq(yy)
+                w=ease((s.w_walk(f)))
+                if l[0] is not None and not isinstance(l[0],str): q=slerp(flat,q,w)
+                elif not l[5]: q=qm(yawq(yy),ax((1,0,0),14*math.sin(math.pi*min(1,l[6]*1.3)))) 
+                b,h=qr(q,BALL),qr(q,HEEL); lo=min(b[2],h[2]); zb=F[f][1]['ball'+k][2]; za=-lo if c or z is None and P['ft'+k][2]+lo<0 else (-lo+z if z is not None else P['ft'+k][2])
+                a_=np.array([p[0]-b[0],p[1]-b[1],za]); t[k]=(a_,q)
+            sup=[k for k in'LR' if not isinstance(s.lock[k][f][0],str)]
+            if len(sup)==1 and s.w_walk(f)<.3: c_=(t[sup[0]][0][:2]-P['p0'][:2]); dxy[f]=c_*.30
+            T.append(t)
+        g=np.exp(-(np.arange(-8,9)/3.5)**2); g/=g.sum(); sm=lambda v:np.convolve(np.r_[[v[0]]*8,v,[v[-1]]*8],g,'valid'); dxy=np.stack([sm(dxy[:,0]),sm(dxy[:,1])],-1)
+        for f in range(s.n+1):
+            for k in'LR':
+                A=F[f][1]['hp'+k]+np.array([*dxy[f],0]); t=T[f][k][0]; r=(G1+G2)*.99; h=np.linalg.norm(A[:2]-t[:2]); need=A[2]-(t[2]+math.sqrt(max(.01,r*r-h*h))); dz[f]=min(dz[f],-max(0,need))
+        lo_=np.array([dz[max(0,i-3):i+4].min() for i in range(s.n+1)]); dz=sm(lo_); tz=dict(L=0.,R=0.); s.out=[]; s.maxslip=0
+        for f in range(s.n+1):
+            Q,P=F[f]; Q=Q.copy(); mv=np.array([*dxy[f],dz[f]]); P={k:v+mv for k,v in P.items()}
+            for k in'LR':
+                a_,q=T[f][k]; fw=qr(q,(0,-1,0))+qr(Q[I['hips']],(SG[k]*.12,-1,0)); fw[2]=0; mid=P['hp'+k]; ax_=a_-mid; ax_=ax_/np.linalg.norm(ax_); pf=P['kn'+k]-P['hp'+k]; pf=pf-ax_*(pf@ax_); K,E_=ik(P['hp'+k],a_,G1,G2,P['hp'+k]+ax_*.5+fw*.35+pf*.5+np.array([0,0,.12])); Q[I['sn'+k]]=qm(between(P['ft'+k]-P['kn'+k],E_-K),Q[I['sn'+k]]); Q[I['th'+k]]=qm(between(P['kn'+k]-P['hp'+k],K-P['hp'+k]),Q[I['th'+k]]); Q[I['ft'+k]]=q; P['kn'+k],P['ft'+k]=K,E_
+                b=a_[2]+qr(q,BALL)[2]; tw=(1-ss(.02,.22,b))*.7*ss(.0,.25,qr(q,HEEL)[2]-qr(q,BALL)[2]); tz[k]+=max(-.22,min(.22,tw-tz[k])); Q[I['to'+k]]=slerp(q,yawq(math.degrees(math.atan2(*(lambda v:(v[0],-v[1]))(qr(q,(0,-1,0)))))),tz[k])
+            s.out.append((Q,P))
+        s._look(); [s._reach(*r) for r in s.R]; return s
+    def w_walk(s,f):
+        for w in s.W:
+            if w['f0']<=f<=w['f1']: return w['v'][int(f-w['f0'])]
+        return 0
+    def _up(s,f,r,g=(.35,.7,1)):
+        """Turn the upper body by r (world), spread along the spine"""
+        Q,P=s.out[f]; o=dict(P); e=np.array([1.,0,0,0]); Q[I['sp1']]=qm(slerp(e,r,g[0]),Q[I['sp1']]); Q[I['sp2']]=qm(slerp(e,r,g[1]),Q[I['sp2']]); [Q.__setitem__(i,qm(slerp(e,r,g[2]),Q[i])) for i in UP if JO[i] not in('sp1','sp2')]; s._refk(f)
+    def _refk(s,f):
+        Q,P=s.out[f]; g=lambda n:Q[I[n]]; P['chest']=P['p0']+qr(g('hips'),(0,0,.35))+qr(g('sp1'),(0,0,.35))+qr(g('sp2'),(0,0,.3)); P['head']=P['chest']+qr(g('chest'),(0,0,.78))+qr(g('neck'),(0,0,.07))
+        for k,a in SG.items(): P['sh'+k]=P['chest']+qr(g('chest'),(a*.32,0,.50))+qr(g('cl'+k),(a*(SX-.32),0,.05)); P['el'+k]=P['sh'+k]+qr(g('ua'+k),(a*L1,0,0)); P['hd'+k]=P['el'+k]+qr(g('fa'+k),(a*L2,0,0))
+    def _look(s):
+        """Head and a little of the chest follow what they look at, eyes and head first, like a spring"""
+        if not s.K: return
+        a=v=np.zeros(3); 
+        for f in range(s.n+1):
+            i=max([0]+[j for j,(q,_) in enumerate(s.K) if q<=f]); t=s.K[i][1]; Q,P=s.out[f]; w=1. if t is not None and f>=s.K[i][0] else 0.; e=np.zeros(3)
+            if w:
+                tt=np.array(t(f) if callable(t) else t,float); d=qr(qc(Q[I['chest']]),tt-P['head']-np.array([0,0,.75])); yy=math.degrees(math.atan2(d[0],-d[1])); pp=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1]))); e=np.array([max(-75,min(75,yy)),max(-24,min(38,pp)),1.])
+            v=v+(e-a)*.10-v*.52; a=a+v; w=max(0,min(1,a[2])); q=qm(yawq(a[0]*.8),ax((1,0,0),-a[1])); c=Q[I['chest']].copy(); Q[I['head']]=slerp(Q[I['head']],qm(qm(c,yawq(a[0]*.18)),q),w); Q[I['neck']]=slerp(Q[I['neck']],qm(c,slerp(np.array([1.,0,0,0]),q,.5)),w)
+    def grip(s,k): return np.array([SG[k]*.40,0,-.20])
+    def _reach(s,k,ks,target,rot):
+        for f in range(s.n+1):
+            w=track(ks,f)
+            if w<=.001: continue
+            T=np.array(target(f) if callable(target) else target,float); Q,P=s.out[f]
+            for _ in range(3):
+                qh=Q[I['ha'+k]]; r=(rot(f) if callable(rot) else rot) if rot is not None else None; qt=slerp(qh,r,w) if r is not None else qh; W=T-qr(qt,s.grip(k)); d=np.linalg.norm(W-P['sh'+k])-(L1+L2)*.97
+                if d<=.01 or _==2: break
+                S_=P['sh'+k]-P['p0']; to=W-P['sh'+k]; axs=np.cross(S_,to); a=math.degrees(d/np.linalg.norm(S_)*1.25)*w; s._up(f,ax(axs,min(28,a)))
+            W=P['hd'+k]+(W-P['hd'+k])*w; E_,H_=ik(P['sh'+k],W,L1,L2,P['el'+k]+np.array([0,0,-.25])*w+qr(yawq(s.root(f)[1]),(SG[k]*.25,.1,0))*w)
+            u=between(P['el'+k]-P['sh'+k],E_-P['sh'+k]); Q[I['ua'+k]]=qm(u,Q[I['ua'+k]]); Q[I['fa'+k]]=qm(between(P['hd'+k]-P['el'+k],H_-E_),Q[I['fa'+k]]); Q[I['ha'+k]]=qt; P['el'+k],P['hd'+k]=E_,H_
+    # ---- write it all down on the joints
+    def bake(s):
+        s.solve(); J=s.C.J; R0={k:ax((0,1,0),-90*g) for k,g in SG.items()}; s.M={}; prev={}
+        for f in range(1,s.n+1):
+            Q,P=s.out[f]; x,y=s.root(f); M={}; mk=lambda q,p:Matrix.LocRotScale(Vector(p),Quaternion(q),None); g=lambda n:Q[I[n]]
+            M['root']=mk(yawq(y),(*x,0)); M['hip']=mk(g('hips'),P['p0']+qr(g('hips'),(0,0,-.15))); M['torso']=mk(g('chest'),P['chest']+qr(g('chest'),(0,0,-1.15))); M['head']=mk(g('head'),P['head'])
+            for k in'LR': M['sh'+k]=mk(qm(g('ua'+k),R0[k]),P['sh'+k]); M['el'+k]=mk(qm(g('fa'+k),R0[k]),P['el'+k]); M['hd'+k]=mk(qm(g('ha'+k),R0[k]),P['hd'+k]); M['hp'+k]=mk(g('th'+k),P['hp'+k]); M['kn'+k]=mk(g('sn'+k),P['kn'+k]); M['ft'+k]=mk(g('ft'+k),P['ft'+k]); M['to'+k]=mk(g('to'+k),P['ft'+k]+qr(g('ft'+k),(0,-.42,-.15)))
+            s.M[f]=M; par=dict(hip='root',torso='hip',head='torso'); par.update({a+k:b+k if len(b)==2 and b!='to' else b for k in'LR' for a,b in(('el','sh'),('hd','el'),('kn','hp'),('ft','kn'),('to','ft'))}); par.update({'sh'+k:'torso' for k in'LR'}); par.update({'hp'+k:'hip' for k in'LR'}); sc=J['root'].scale[0]
+            for n,m in M.items():
+                m=m if n=='root' else M[par[n]].inverted()@m; e=m.to_euler('XYZ',prev[n]) if n in prev else m.to_euler('XYZ'); prev[n]=e.copy(); o=J[n]; o.location=m.translation; o.rotation_euler=e; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
+        return s
+    def palm(s,k,f): Q,P=s.out[max(0,min(s.n,int(f)))]; return P['hd'+k]+qr(Q[I['ha'+k]],s.grip(k))
+    def carry(s,o,ks,f0,f1,rest=None):
+        """o moves with the hand (or between both hands) from f0 to f1"""
+        def fr(f):
+            if len(ks)==1: return s.M[f]['hd'+ks]
+            a,b=s.palm('L',f),s.palm('R',f); x=Vector(b-a).normalized(); up=Vector((0,0,1)); u=(s.M[f]['torso'].to_3x3()@up); y=u.cross(x).normalized(); z=x.cross(y); return Matrix.Translation(Vector((a+b)/2))@Matrix((x,y,z)).transposed().to_4x4()
+        M0=o.matrix_basis.copy(); rel=(fr(f0).inverted()@M0) if rest is None else rest; pv=None
+        for f in range(f0,f1+1): m=fr(f)@rel; e=m.to_euler('XYZ',pv) if pv else m.to_euler('XYZ'); pv=e.copy(); o.location=m.translation; o.rotation_euler=e; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
+        return rel
+_S={}
+def stride(nm):
+    """Distance per cycle and the best starting moment, from the feet of the clip on our own legs"""
+    if nm not in _S:
+        q=Mo(None,1,abd=0); Q,H=clip(nm); B=[]
+        for i in range(len(Q)): _,P=q.fk(Q[i],H[i],(0,0),0); B.append([min(P['ball'+k][2],P['heel'+k][2]) for k in'LR']+[P['ft'+k][1] for k in'LR'])
+        B=np.array(B); n=len(B)-1; d=0
+        for i in range(n): k=0 if B[i][0]<=B[i][1] else 1; d+=B[i+1][2+k]-B[i][2+k]
+        ph=min(range(n),key=lambda i:abs(B[i][2]-B[i][3])+3*abs(B[i][0]-B[i][1])); _S[nm]=(abs(d),ph); print('stride',nm,n,round(abs(d),2),ph)
+    return _S[nm]
+def check(M,feet=True):
+    """Numbers for a finished movement: sliding of planted feet, sudden jumps, overstretched arms"""
+    P=[{k:np.array(v) for k,v in o[1].items()} for o in M.out]; n=len(P); bad=[]
+    for k in'LR':
+        sl=[np.linalg.norm((P[f+1]['ft'+k]+qr(M.out[f+1][0][I['ft'+k]],BALL)-P[f]['ft'+k]-qr(M.out[f][0][I['ft'+k]],BALL))[:2]) for f in range(1,n-1) if not isinstance(M.lock[k][f][0],str) and not isinstance(M.lock[k][f+1][0],str)]; lo=[min((P[f]['ft'+k]+qr(M.out[f][0][I['ft'+k]],o))[2] for o in(BALL,HEEL)) for f in range(1,n)]; print('foot',k,'max slide per frame %.3f'%max(sl+[0]),'lowest point %.3f'%min(lo),'steps',sum(1 for a in M.steps if a[0]==k))
+    for j in('p0','chest','head','hdL','hdR','elL','elR','knL','knR','ftL','ftR'):
+        x=np.array([p[j] for p in P[1:]]); a=np.linalg.norm(x[2:]-2*x[1:-1]+x[:-2],axis=1); i=np.argsort(-a)[:3]; print('%-6s'%j,'jerk',[(int(q)+2,round(float(a[q]),2)) for q in i])
+    for i,n_ in enumerate(JO):
+        q=np.array([o[0][i] for o in M.out[1:]]); d=np.degrees(2*np.arccos(np.abs((q[1:]*q[:-1]).sum(-1)).clip(0,1))); m=int(d.argmax()); 
+        if d[m]>28: print('turn ',n_,'%.0f degrees in one frame at'%d[m],m+2)
+# ------------------------------------------------------------------ the old way of moving, on the new body
+_act2=_pe.act
+def act(C,n,loc=None,mood=None,gaze=None,hold_=None,**T):
+    """act() for everyone: clothes join the skeleton on the first call, sleeves stay clear of the body, shoes stay flat, and nobody stands like a statue"""
+    if 'arm' in C.J and not getattr(C,'fitted',0): C.fitted=1; fit(C) if C.kind!='barry' else None
+    if 'arm' in C.J:
+        for k,g in SG.items():
+            v=T.get('sh'+k,[(1,(0,0,0))]); T['sh'+k]=[(f,(a[0],a[1]-g*8*max(0,math.cos(D(a[0])))*max(0,1-abs(a[1])/40),a[2])) for f,a in v]
+    _act2(C,n,loc,mood=mood,gaze=gaze,hold_=hold_,**T)
+    if 'arm' not in C.J: return
+    J=C.J; ph=(hash(J['root'].name)%97)*.4; still=bool(T.get('still'))
+    for f in range(1,n+1):
+        g=lambda j:track(T[j],f)[0] if j in T else 0.
+        for k in'LR': key(J['ft'+k],'rotation_euler',(D(-(g('hip')+g('hp'+k)+g('kn'+k))),0,0),f)
+        if not still:
+            w=math.sin(f*.047+ph)+.5*math.sin(f*.081+2*ph); t=track(T['torso'],f,over) if 'torso' in T else (0,0,0); h=track(T['head'],f,over) if 'head' in T else (0,0,0)
+            key(J['torso'],'rotation_euler',(D(t[0]+1.0*math.sin(f*.13+ph)),D(t[1]+1.5*w),D(t[2]+1.3*math.sin(f*.039+ph))),f); key(J['head'],'rotation_euler',(D(h[0]+.8*math.sin(f*.13+ph-.7)),D(h[1]-1.3*w),D(h[2]+1.6*math.sin(f*.029+2*ph))),f)
+def install2():
+    for q in list(sys.modules.values()):
+        f=getattr(q,'__file__',None) or ''
+        if getattr(q,'__name__','')=='rig2' or not isinstance(f,str) or os.path.dirname(os.path.abspath(f))!=HERE_: continue
+        for nm in('body','make_barry','act'):
+            if hasattr(q,nm): setattr(q,nm,globals()[nm])
