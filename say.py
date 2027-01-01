@@ -9,12 +9,8 @@ def go(tag,model,opts):
             try: w=model.generate(t,**o); n=f"out/{k}_{tag}{i}.wav"; sf.write(n,w.squeeze().cpu().numpy(),model.sr); print(n,round(w.shape[-1]/model.sr,2),flush=True)
             except Exception as e: print("FAIL",k,tag,i,repr(e)[:200],flush=True)
 try:
-    from chatterbox.tts_turbo import ChatterboxTurboTTS
-    m=ChatterboxTurboTTS.from_pretrained(device="cpu"); print("turbo built-in voice:",m.conds is not None); go("t",m,[dict(temperature=.8),dict(temperature=.95),dict(temperature=1.05)]); del m
-except Exception as e: print("turbo",repr(e)[:400])
-try:
     from chatterbox.tts import ChatterboxTTS
-    m=ChatterboxTTS.from_pretrained(device="cpu"); L=[[k,__import__("re").sub(r"\[[a-z ]+\]\s*","",t)] for k,t in L]; go("c",m,[dict(exaggeration=.5,cfg_weight=.5),dict(exaggeration=.8,cfg_weight=.3),dict(exaggeration=1.1,cfg_weight=.3)]); del m
+    m=ChatterboxTTS.from_pretrained(device="cpu"); L=[[k,__import__("re").sub(r"\[[a-z ]+\]\s*","",t)] for k,t in L]; go("c",m,[dict(exaggeration=.6,cfg_weight=.5),dict(exaggeration=.8,cfg_weight=.4),dict(exaggeration=.95,cfg_weight=.35)]); del m
 except Exception as e: print("classic",repr(e)[:400])
 from faster_whisper import WhisperModel
 import glob
