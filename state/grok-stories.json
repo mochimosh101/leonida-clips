@@ -1,5 +1,810 @@
 {
- "current": null,
+ "current": {
+  "id": "2701010900",
+  "status": "clips",
+  "title": "In THIS town, everyone has a HEALTH BAR ❤️",
+  "description": "In this town, the longer your health bar, the scarier you are. Barry's doesn't fit on the screen. Then the Champion comes looking for a real boss.",
+  "tags": [
+   "health bar",
+   "boss fight",
+   "final boss",
+   "phase two",
+   "roblox animation",
+   "barry"
+  ],
+  "story": "2701010900",
+  "part": 1,
+  "parts": 1,
+  "plan": "One-off. Barry survives every attack; one customer asking for the manager empties his bar and starts phase two.",
+  "before": [],
+  "shots": [
+   {
+    "lines": [
+     {
+      "who": "narrator",
+      "say": "In this town, everyone has a health bar.",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.5
+     },
+     {
+      "who": "kevin",
+      "say": "Ow.",
+      "seconds": 0
+     }
+    ],
+    "picture": "everyone strolling with a small red bar over the head, Kevin kicking a stone",
+    "clip": "everyone strolling with a small red bar over the head, Kevin kicking a stone",
+    "camera": "hold",
+    "must_show": "everyone strolling with a small red bar over the head, Kevin kicking a stone",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "c77ae003-7be1-446c-9c29-64ce0baf51c3",
+    "music": "town",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.2,
+       "use_to": 3.9,
+       "zoom": 1.3,
+       "x": 0.5,
+       "y": 0.62,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 4.9,
+       "use_to": 7.2,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hit": 5.9
+      },
+      {
+       "use_from": 7.5,
+       "use_to": 9.6,
+       "zoom": 1.6,
+       "x": 0.52,
+       "y": 0.64,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.7
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "narrator",
+      "say": "The longer the bar, the scarier the person.",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.5
+     }
+    ],
+    "picture": "a tiny old lady with a very long bar scaring big men",
+    "clip": "a tiny old lady with a very long bar scaring big men",
+    "camera": "hold",
+    "must_show": "a tiny old lady with a very long bar scaring big men",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "9a0c3e91-a3cb-4b34-83cb-89a10bf8477b",
+    "music": "town",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.3,
+       "use_to": 3.3,
+       "zoom": 1.25,
+       "x": 0.5,
+       "y": 0.58,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 3.3,
+       "use_to": 5.3,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "shake",
+       "caption": "low",
+       "hit": 3.6
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "narrator",
+      "say": "Then the Champion came to town.",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.9
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.6
+     }
+    ],
+    "picture": "the black knight landing and blowing the crowd away",
+    "clip": "the black knight landing and blowing the crowd away",
+    "camera": "hold",
+    "must_show": "the black knight landing and blowing the crowd away",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "6b444856-2dce-414e-aae1-5d0337c410fa",
+    "music": [
+     "dread",
+     "dread",
+     "dread"
+    ],
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.05,
+       "use_to": 1.45,
+       "zoom": 1.2,
+       "x": 0.5,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 1.45,
+       "use_to": 4.0,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "shake",
+       "caption": "low",
+       "hit": 1.6
+      },
+      {
+       "use_from": 5.0,
+       "use_to": 8.2,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [
+        {
+         "zoom": 1.7,
+         "x": 0.5,
+         "y": 0.5
+        }
+       ],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "narrator",
+      "say": "Mine doesn't fit on the screen.",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.1
+     }
+    ],
+    "picture": "Barry under a bar that runs off both sides of the picture",
+    "clip": "Barry under a bar that runs off both sides of the picture",
+    "camera": "hold",
+    "must_show": "Barry under a bar that runs off both sides of the picture",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "30718083-dfe4-4179-9a38-1a52c8778362",
+    "music": [
+     "sneak",
+     "sneak"
+    ],
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.9,
+       "use_to": 3.6,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 4.4,
+       "use_to": 5.9,
+       "zoom": 1.6,
+       "x": 0.47,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.7
+     }
+    ],
+    "picture": "the red bar running over the whole town to the horizon",
+    "clip": "the red bar running over the whole town to the horizon",
+    "camera": "hold",
+    "must_show": "the red bar running over the whole town to the horizon",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "3c599336-8362-46c0-8e8f-eb61350b3672",
+    "music": "sneak",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.7,
+       "use_to": 5.9,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "villain",
+      "say": "Finally. A real boss.",
+      "seconds": 0
+     }
+    ],
+    "picture": "the knight with glowing red eyes leaning over Barry",
+    "clip": "the knight with glowing red eyes leaning over Barry",
+    "camera": "hold",
+    "must_show": "the knight with glowing red eyes leaning over Barry",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "bb38b544-85f8-427f-b719-870f4a03642b",
+    "music": "dread",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 2.7,
+       "use_to": 5.9,
+       "zoom": 1.15,
+       "x": 0.5,
+       "y": 0.5,
+       "more": [
+        {
+         "zoom": 1.8,
+         "x": 0.72,
+         "y": 0.42
+        }
+       ],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.3
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 0.6
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.5
+     }
+    ],
+    "picture": "the knight's burning punch stopping dead on Barry",
+    "clip": "the knight's burning punch stopping dead on Barry",
+    "camera": "hold",
+    "must_show": "the knight's burning punch stopping dead on Barry",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "2baa2eed-bb35-49a7-84c5-37fe5cdd33b3",
+    "music": "boss",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0,
+       "use_to": 0.46,
+       "zoom": 1.45,
+       "x": 0.55,
+       "y": 0.62,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 1.5,
+       "use_to": 4.4,
+       "zoom": 1.38,
+       "x": 0.5,
+       "y": 0.64,
+       "more": [],
+       "move": "shake",
+       "caption": "low",
+       "hit": 1.7
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "barry",
+      "say": "Just looking?",
+      "seconds": 0
+     }
+    ],
+    "picture": "Barry close up, unimpressed",
+    "clip": "Barry close up, unimpressed",
+    "camera": "hold",
+    "must_show": "Barry close up, unimpressed",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "783e492a-b02a-4749-8888-3319893549f4",
+    "music": "boss",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 4.3,
+       "use_to": 5.9,
+       "zoom": 1.3,
+       "x": 0.45,
+       "y": 0.58,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.35
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.1
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.8
+     }
+    ],
+    "picture": "a giant boulder bursting on Barry's hat",
+    "clip": "a giant boulder bursting on Barry's hat",
+    "camera": "hold",
+    "must_show": "a giant boulder bursting on Barry's hat",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "79bbcf85-b0f4-4bd9-a846-68066e5d16b3",
+    "music": "boss",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 1.0,
+       "use_to": 2.5,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.5,
+       "use_to": 5.3,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "shake",
+       "caption": "low",
+       "hit": 2.6
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.3
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.5
+     }
+    ],
+    "picture": "the knight diving like a comet onto the town",
+    "clip": "the knight diving like a comet onto the town",
+    "camera": "hold",
+    "must_show": "the knight diving like a comet onto the town",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "3eae9e8f-0cfd-4ffe-8332-5f84ecf55740",
+    "music": "boss",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.4,
+       "use_to": 2.25,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.25,
+       "use_to": 5.3,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hit": 3.75
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.5
+     },
+     {
+      "who": "barry",
+      "say": "Mind the flowers.",
+      "seconds": 0
+     }
+    ],
+    "picture": "Barry on one untouched pillar with flowers in a giant crater",
+    "clip": "Barry on one untouched pillar with flowers in a giant crater",
+    "camera": "hold",
+    "must_show": "Barry on one untouched pillar with flowers in a giant crater",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "1c27bfb2-ed0e-45ba-9f43-732d770e8613",
+    "music": "calm",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.1,
+       "use_to": 2.5,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.9,
+       "use_to": 5.9,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "villain",
+      "say": "What are you?",
+      "seconds": 0
+     },
+     {
+      "who": "barry",
+      "say": "Retail.",
+      "seconds": 0
+     }
+    ],
+    "picture": "the beaten knight on his knees before Barry",
+    "clip": "the beaten knight on his knees before Barry",
+    "camera": "hold",
+    "must_show": "the beaten knight on his knees before Barry",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "dc130218-abe2-46c7-b4c1-7d2aae99b952",
+    "music": "calm",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 1.7,
+       "use_to": 3.0,
+       "zoom": 1.3,
+       "x": 0.6,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.2
+      },
+      {
+       "use_from": 3.0,
+       "use_to": 4.1,
+       "zoom": 2.0,
+       "x": 0.33,
+       "y": 0.44,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.7
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "mia",
+      "say": "Excuse me. Can I speak to the manager?",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.7
+     }
+    ],
+    "picture": "Mia asking, Barry freezing",
+    "clip": "Mia asking, Barry freezing",
+    "camera": "hold",
+    "must_show": "Mia asking, Barry freezing",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "b7dddc86-fa14-4caf-908d-68f91afe711c",
+    "music": [
+     "town",
+     "silence"
+    ],
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.1,
+       "use_to": 3.3,
+       "zoom": 1.2,
+       "x": 0.45,
+       "y": 0.55,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 3.7,
+       "use_to": 5.9,
+       "zoom": 1.1,
+       "x": 0.55,
+       "y": 0.5,
+       "more": [
+        {
+         "zoom": 1.7,
+         "x": 0.7,
+         "y": 0.45
+        }
+       ],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.2
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 1.9
+     }
+    ],
+    "picture": "the endless bar emptying and the town going dark",
+    "clip": "the endless bar emptying and the town going dark",
+    "camera": "hold",
+    "must_show": "the endless bar emptying and the town going dark",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "b18cd549-6e73-46e1-b24b-929e6efba1b0",
+    "music": [
+     "drain",
+     "silence"
+    ],
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0,
+       "use_to": 1.3,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 3.6,
+       "use_to": 5.9,
+       "zoom": 1.1,
+       "x": 0.5,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.6
+     },
+     {
+      "who": "barry",
+      "say": "I am the manager.",
+      "seconds": 0
+     }
+    ],
+    "picture": "Barry as a golden final boss",
+    "clip": "Barry as a golden final boss",
+    "camera": "hold",
+    "must_show": "Barry as a golden final boss",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "ff714b2a-f63c-4501-b7aa-d1da695d8ba7",
+    "music": "phase2",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.3,
+       "use_to": 3.9,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hit": 3.5
+      },
+      {
+       "use_from": 3.9,
+       "use_to": 5.95,
+       "zoom": 1.1,
+       "x": 0.5,
+       "y": 0.5,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hold": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "kevin",
+      "say": "Phase two! Run!",
+      "seconds": 0
+     },
+     {
+      "who": "action",
+      "say": "",
+      "seconds": 2.6
+     }
+    ],
+    "picture": "everybody running from golden Barry",
+    "clip": "everybody running from golden Barry",
+    "camera": "hold",
+    "must_show": "everybody running from golden Barry",
+    "same_as": 0,
+    "take": 1,
+    "redo": "picture",
+    "picture_post": "1bb7db0a-50d4-453b-adc7-faa4d3069c86",
+    "music": "phase2",
+    "check": {
+     "cuts": [
+      {
+       "use_from": 0.4,
+       "use_to": 2.5,
+       "zoom": 1.25,
+       "x": 0.45,
+       "y": 0.58,
+       "more": [],
+       "move": "none",
+       "caption": "low"
+      },
+      {
+       "use_from": 2.9,
+       "use_to": 5.95,
+       "zoom": 1.0,
+       "x": 0.5,
+       "y": 0.45,
+       "more": [],
+       "move": "none",
+       "caption": "low",
+       "hit": 3.9,
+       "hold": 0.1
+      }
+     ]
+    }
+   }
+  ],
+  "redos": 0
+ },
  "posted": [
   {
    "id": "2612240317",
