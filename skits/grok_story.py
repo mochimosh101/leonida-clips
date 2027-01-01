@@ -688,6 +688,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
     from autoclip import pronounce
     work = tempfile.mkdtemp(prefix="grokstory-")
     args, fc, caps, script, starts, t, i = [], [], [], [], [], 0.0, 0
+    moods, hits = [], []            # a story with `music` on its shots gets a score that follows them
     rows = [(n, s, k) for n, s in enumerate(cur["shots"], 1) for k in range(len(s["lines"]))]
     wide = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.5,setsar=1"
     for i, (n, s, k) in enumerate(rows):
@@ -698,6 +699,10 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
         dur = round(dur * FPS) / FPS
         if k == 0:
             starts.append(t)
+        if s.get("music"):
+            moods.append((t, s["music"] if isinstance(s["music"], str) else s["music"][k]))
+        if c.get("hit") is not None:       # the big moment, in the clip's own time
+            hits.append(t + max(0.0, c["hit"] - a) / speed)
         args += ["-i", src, *(["-f", "lavfi", "-t", f"{dur:.4f}", "-i", "anullsrc=r=48000:cl=mono"] if silent else ["-i", mp3])]
         v, m, z = 2 * i, 2 * i + 1, max(1.0, min(2.2, c.get("zoom", 1.0)))
         frames = [(z, c.get("x", 0.5), c.get("y", 0.45))]
@@ -725,7 +730,11 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
             script.append(dict(t0=t + min(x + 0.3, (x + y) / 2 - 0.05), t1=t + max(y - 0.31, (x + y) / 2 + 0.05), text=text, who=line["who"]))
         t += dur
     total = len(rows)
-    bed(t, starts, f"{work}/bed.wav")
+    if moods:
+        from skits.story_score import score
+        score(t, moods, starts, hits, f"{work}/bed.wav")
+    else:
+        bed(t, starts, f"{work}/bed.wav")
     args += ["-i", f"{work}/bed.wav"]
     fc.append("".join(f"[v{i}]" for i in range(total)) + f"concat=n={total}[v]")
     fc.append("".join(f"[fx{i}]" for i in range(total)) + f"concat=n={total}:v=0:a=1[fxc]")

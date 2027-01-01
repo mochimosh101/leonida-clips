@@ -100,3 +100,9 @@ take fails too, ask for a simpler move (a hop or one straight arm going up) or c
 4. Watch the finished `ready-<id>.mp4`. It never posts before you have: when it is good, run the workflow with
    `-f 'inputs[watched]=<id>'`, and it posts on the next story turn. Until then the regular story keeps the slot.
 5. Set the clip length back to 10s, close every tab opened, and stop.
+
+## Music that follows the scenes
+
+Give each shot in `state/grok-stories.json` a `music` word, or a list with one word per line: `town`, `sneak`, `calm`, `dread`, `boss`,
+`phase2`, `silence` (a hard stop) or `drain` (the power going out). Add `hit` to a cut, in the clip's own seconds, for a boom on the
+big moment. Stories without `music` keep the quiet tiptoe loop. Code: `skits/story_score.py`, all synthesized, nothing to license.
