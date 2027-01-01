@@ -8,7 +8,7 @@ import numpy as np
 
 SR = 48000
 MOODS = ("sneak", "town", "dread", "boss", "calm", "silence", "drain", "phase2")
-LEVEL = {"sneak": 0.10, "town": 0.17, "dread": 0.20, "boss": 0.24, "calm": 0.14, "silence": 0.0, "drain": 0.24, "phase2": 0.30}
+LEVEL = {"sneak": 0.16, "town": 0.22, "dread": 0.28, "boss": 0.34, "calm": 0.19, "silence": 0.0, "drain": 0.26, "phase2": 0.42}
 RNG = np.random.default_rng(7)
 
 
