@@ -1,7 +1,7 @@
 {
  "current": {
   "id": "2701010900",
-  "status": "ready",
+  "status": "clips",
   "title": "In THIS town, everyone has a HEALTH BAR ❤️",
   "description": "In this town, the longer your health bar, the scarier you are. Barry's doesn't fit on the screen. Then the Champion comes looking for a real boss.",
   "tags": [
@@ -313,8 +313,8 @@
        "more": [
         {
          "zoom": 1.8,
-         "x": 0.72,
-         "y": 0.42
+         "x": 0.8,
+         "y": 0.3
         }
        ],
        "move": "none",
@@ -585,15 +585,15 @@
        "hold": 0.2
       },
       {
-       "use_from": 3.0,
-       "use_to": 4.1,
+       "use_from": 3.25,
+       "use_to": 3.95,
        "zoom": 2.0,
-       "x": 0.33,
-       "y": 0.44,
+       "x": 0.3,
+       "y": 0.43,
        "more": [],
        "move": "none",
        "caption": "low",
-       "hold": 0.7
+       "hold": 0.6
       }
      ]
     }
@@ -672,7 +672,7 @@
     "camera": "hold",
     "must_show": "the endless bar emptying and the town going dark",
     "same_as": 0,
-    "take": 1,
+    "take": 3,
     "redo": "picture",
     "picture_post": "b18cd549-6e73-46e1-b24b-929e6efba1b0",
     "music": [
@@ -692,9 +692,9 @@
        "caption": "low"
       },
       {
-       "use_from": 3.6,
-       "use_to": 5.9,
-       "zoom": 1.1,
+       "use_from": 1.47,
+       "use_to": 3.5,
+       "zoom": 1.0,
        "x": 0.5,
        "y": 0.5,
        "more": [],
@@ -803,9 +803,7 @@
     }
    }
   ],
-  "redos": 0,
-  "qa": "median 10/10 over [10]\nscore 10/10; no problems found | code check, no AI review",
-  "watched": false
+  "redos": 0
  },
  "posted": [
   {

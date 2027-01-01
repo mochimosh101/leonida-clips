@@ -719,7 +719,7 @@ def cut(cfg: dict, cur: dict, clips: str, out: str) -> list[dict]:
                 fc.append(f"[s{i}_{q}]trim=start_frame={marks[q]}:end_frame={marks[q + 1]},setpts=PTS-STARTPTS,{cr}{wide}"
                           f"{moving(c, (marks[q + 1] - marks[q]) / FPS) if q == 0 else ''}[p{i}_{q}]")
             fc.append("".join(f"[p{i}_{q}]" for q in range(len(frames))) + f"concat=n={len(frames)}[v{i}]")
-        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume={1.3 if silent else 0.5},"
+        fc.append(f"[{v}:a]atrim={a:.3f}:{a + used:.3f},asetpts=PTS-STARTPTS,atempo={speed:.4f},aresample=48000,volume={(0.9 if s.get('music') else 1.3) if silent else 0.5},"
                   f"afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[fx{i}]")
         fc.append(f"[{m}:a]aresample=48000,volume=1.6,apad,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[n{i}]")
         for j, (x, y, text) in enumerate([] if silent else chunks(line["say"], words, dur)):
