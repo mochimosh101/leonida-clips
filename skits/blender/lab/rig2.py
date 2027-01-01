@@ -381,7 +381,7 @@ class Mo:
             for _ in range(3):
                 qh=Q[I['ha'+k]]; r=(rot(f) if callable(rot) else rot) if rot is not None else None; qt=slerp(qh,r,w) if r is not None else qh; W=T-qr(qt,s.grip(k)); d=np.linalg.norm(W-P['sh'+k])-(L1+L2)*.97
                 if d<=.01 or _==2: break
-                S_=P['sh'+k]-P['p0']; to=W-P['sh'+k]; axs=np.cross(S_,to); a=math.degrees(d/np.linalg.norm(S_)*1.25)*w; s._up(f,ax(axs,min(28,a)))
+                S_=P['sh'+k]-P['p0']; to=W-P['sh'+k]; axs=np.cross(S_,to); a=math.degrees(d/np.linalg.norm(S_)*1.25)*w; s._up(f,ax(axs,min(10 if FILM else 28,a)))
             va,vb=P['hd'+k]-P['sh'+k],W-P['sh'+k]; ra,rb=np.linalg.norm(va),np.linalg.norm(vb); ua_,ub=va/ra,vb/rb; fw=qr(yawq(s.root(f)[1]),(SG[k]*.42,-.9,0)); dr=ua_*(1-w)+ub*w+fw*(1-ua_@ub)*.9*w*(1-w)*2; W=P['sh'+k]+dr/np.linalg.norm(dr)*(ra+(rb-ra)*w) if w<.999 else W   # swings around the shoulder, never straight past it
             E_,H_=ik(P['sh'+k],W,L1,L2,P['sh'+k]+(P['el'+k]-P['sh'+k])*(1-.85*w)+qr(yawq(s.root(f)[1]),(SG[k]*.55,.12,-.72))*.85*w)
             u=between(P['el'+k]-P['sh'+k],E_-P['sh'+k]); Q[I['ua'+k]]=qm(u,Q[I['ua'+k]]); Q[I['fa'+k]]=qm(between(P['hd'+k]-P['el'+k],H_-E_),Q[I['fa'+k]]); Q[I['ha'+k]]=qt; P['el'+k],P['hd'+k]=E_,H_
@@ -436,6 +436,7 @@ def act(C,n,loc=None,mood=None,gaze=None,hold_=None,reach=(),fn=over,**T):
     """act() for everyone on the new body. The keyed poses stay, but on a body that lives: weight on one leg or the other, chest and shoulders that go
     along with the arms and head, planted feet that step when the person moves. reach=[(hand,[(frame,0..1)],target or function,hand turn or None)]"""
     if FILM: film.face_act(C,n,mood,gaze,T)
+    if FILM and 'hatz' in T: T['hatz']=[(f,v-1.33) for f,v in T['hatz']]                # the new hat sits on its own joint
     if 'arm' not in C.J: return _act2(C,n,loc,mood=mood,gaze=gaze,hold_=hold_,fn=fn,**T)
     if not getattr(C,'fitted',0): C.fitted=1; fit(C) if C.kind!='barry' else None
     J=C.J; _act2(C,n,loc,mood=mood,gaze=gaze,hold_=hold_,fn=fn,**T); sc=J['root'].scale[0]; seated=any(j in T for j in('hpL','hpR','knL','knR')); lo=loc or [(1,tuple(J['root'].location))]; ro=T.get('root',[(1,(0,0,math.degrees(J['root'].rotation_euler[2])))]); ph=(sum(map(ord,J['root'].name))*37+int(abs(lo[0][1][0])*53))%480

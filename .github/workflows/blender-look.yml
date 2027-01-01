@@ -4,7 +4,7 @@ name: Blender look test
 # 14 machines at most: the account has 20, and the posting workflows need the rest.
 on:
   push:
-    branches: ["blender-look/bodies"]
+    branches: ["blender-look/crumbs-film"]
 
 permissions:
   contents: write
@@ -27,12 +27,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
           pip install -q bpy==5.3.1
       - name: Render the frames still missing
-        env: { SHUT: "0.22", K: "${{ matrix.k }}", SPP: "12", PCT: "85", OUT: frames }
+        env: { SHUT: "0.22", K: "${{ matrix.k }}", SPP: "3", PCT: "45", BODY: film, OUT: frames }
         run: |
           set -o pipefail
-          L=$(sed -n "$((K+1))p" skits/blender/lab/missing.txt)
-          export BODY=${L%%:*} FR=${L#*:}; export OUT=frames/$BODY
-          python skits/blender/lab/bodytest.py | grep FRAME
+          STEP=3 OF=8 python skits/blender/lab/crumbs.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
@@ -49,4 +47,4 @@ jobs:
           mkdir out && cd out && git init -q && cp -r ../frames .
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Blender story frames"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/bodies"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/previews/crumbs-film"

@@ -6,6 +6,10 @@ import look as _lk, rig2 as _rg; from rig2 import palmq,yawq,qm
 lil=mat('lil',(.20,.17,.42),.85,bump=('knit',26,.35)); nav2=mat('nav2',(.035,.075,.26),.85,bump=('knit',26,.35)); inkh=mat('inkh',(.035,.04,.11),.5,bump=('noise',26,.5)); skirt=mat('skirt2',(.09,.08,.22),.85); paper=mat('paper2',(.58,.52,.38),.9,noise=.2); bagm=mat('bagm',(.46,.29,.14),.9,noise=.3); inkg=mat('inkg',(.01,.10,.025),.95); inkb=mat('inkb',(.012,.025,.22),.95); quilt=mat('quilt',(.55,.10,.09),.95,bump=('knit',16,.6)); wallg=mat('wallg',(.33,.22,.13),.85,noise=.35); flame_=em('flame_',(1,.55,.18),14); skyb=None
 SLEEP=dict(blink=[(1,.0)],mood=[(1,'calm')],mouth=[(1,.1)])
 def nell(n,x=3.0,y=3.0,yaw=0,sit=True,**T):
+    if _rg.FILM:
+        C=_rg.film.fman('nell',x=x,y=y,yaw=yaw,scale=.97)
+        if sit: T={**dict(hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(84,0,0))],knR=[(1,(84,0,0))]),**T}
+        act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
     C=_lk._man('nell',lil,lil,skirt,pskin,x,y,yaw,.97); C.done=1; J=C.J; h=J['head']; t=J['torso']
     for i,(o,sc) in enumerate(C.eyes): s=-1 if i==0 else 1; o.location.x=s*.28; o.location.z=.79; ball(.036,white,(.030,-.088,.042),o,(1.2,1.6,.8),8); ball(.018,white,(-.03,-.09,-.045),o,(1.2,1.6,.8),6); C.eyes[i]=(o,(1.35,.34,1.9)); tube([(s*.02,-.06,.13),(s*.12,-.05,.10),(s*.19,-.02,.03)],.014,black,o)
     face(C,pskin,inkh); [ball(.12,blush2,(s*.49,-.635,.50),h,(1.1,.12,.6),10) for s in(-1,1)]; softbox((.16,.12,.14),pskin,(0,-.67,.62),h,.055,None,cuts=5); [fibre(m) for m in(lil,nav2,skirt)]
@@ -98,7 +102,7 @@ def w5(n,L):                                                           # I run t
 def w6(n,L):                                                           # Nell runs it by night
     B,C=duo(n,[(1,1)],A(NAP,blink=[(1,-.16)],mood=[(1,'calm')]),dict(mood=[(1,'happy')],shL=[(1,(-150,0,14)),(8,(-150,0,-10)),(16,(-150,0,14)),(24,(-150,0,-10)),(36,(6,0,-8))],hold_=dict(L=[(1,'open')]),mouth=[(1,.5)])); hat_(B,[(1,13)]); vw(n,((2.2,-5.2,4.5),(1.6,3,4.2)),((2.9,-4.6,4.4),(2.6,3,4.3)),30,2.2,push=.3,roll=(0,2))
 def w7(n,L):                                                           # same counter, eleven years
-    k=int(n*.52); room(n,[(1,0)]); B=bar(n,.9,3.2,38,mood=[(1,'happy'),(k,'shy')],shL=[(1,(-96,0,6))]+[(f,(-96,0,6+22*(f//6%2))) for f in range(k,k+36,6)]+[(k+38,(-96,0,14)),(k+52,(-6,0,-8))],elL=[(1,(-20,0,0))],hold_=dict(L=[(1,'open')]),head=[(1,(6,0,14)),(k+42,(6,0,14)),(k+50,(2,0,-40))],mouth=[(1,.2),(k,.7),(k+30,.2)]); C=nell(n,**A(SLEEP,**NAP)); blanket(C)
+    k=int(n*.52); room(n,[(1,0)]); B=bar(n,.35,3.2,46,reach=[('R',[(1,1.),(k+38,1.),(k+52,0.)],lambda f:(2.05,3.6,4.5+.30*math.sin(f*.62)),None)],mood=[(1,'happy'),(k,'shy')],shR=[(1,(-96,0,6))]+[(f,(-96,0,6+22*(f//6%2))) for f in range(k,k+36,6)]+[(k+38,(-96,0,14)),(k+52,(-6,0,8))],elR=[(1,(-20,0,0))],hold_=dict(L=[(1,'open')]),head=[(1,(4,0,0)),(k+42,(4,0,0)),(k+50,(2,0,-44))],mouth=[(1,.2),(k,.7),(k+30,.2)]); C=nell(n,**A(SLEEP,**NAP)); blanket(C)
     vw(n,((0,-8.4,4.9),(0,3,4.1)),((0,-7.4,4.8),(.2,3,4.1)),27,2.2,end=k-1); vw(n,((1.2,-3.6,4.7),(2.0,3,4.4)),((1.4,-3.0,4.6),(2.0,3,4.4)),30,1.8,start=k,push=.3)
 def insert(n,lines,m,v,a=1,b=None,crumb=True,who=None,seed=1,size=.30,**k):
     """Close on a note on the counter, the shop soft behind it"""
@@ -110,12 +114,13 @@ def w8(n,L):                                                           # so we l
     for q,(p,r_) in zip(N,((1,a),(a+1,b),(b+1,n+5))): [key(q,'scale',(.8*(1+.12*max(0,1-(f-p)/4)),)*3 if p<=f<=r_ else (.001,)*3,f) for f in range(1,n+1)]
     CRUMBS(-1.2,.5,k=18); vw(n,((-.2,-2.7,4.0),(0,1.5,3.45)),((-.1,-2.4,3.95),(0,1.5,3.42)),30,2.4,end=a,push=.2); vw(n,((.25,-2.7,4.0),(0,1.5,3.45)),((.15,-2.4,3.95),(0,1.5,3.42)),30,2.4,start=a+1,end=b,push=.2); vw(n,((-.1,-2.5,3.9),(0,1.5,3.42)),((0,-2.0,3.75),(0,1.2,3.3)),30,2.4,start=b+1,push=.2)
 def w9(n,L):                                                           # her blanket, and my hat
-    k=int(n*.46); room(n,[(1,0)]); B=bar(n,.95,3.2,52,mood=[(1,'happy')],torso=[(1,(8,0,0))],shL=[(1,(-86,0,-14)),(14,(-84,0,0)),(30,(-70,0,-14)),(k,(-60,0,-14))],shR=[(1,(-86,0,14)),(14,(-84,0,0)),(30,(-70,0,14)),(k,(-60,0,14))],reach=[(k_,[(1,1.),(34,1.),(46,0.)],lambda f,p_=p_:(p_[0],p_[1],p_[2]+track([(1,-.55),(14,-.30),(26,.04),(32,0)],f)),None) for k_,p_ in(('L',(2.05,2.45,3.45)),('R',(2.15,3.55,3.75)))],head=[(1,(10,0,0)),(k,(10,0,0)),(k+12,(0,0,-34))],blink=[(1,-.02),(n-22,-.02),(n-19,-.16),(n-15,.02)]); C=nell(n,**A(SLEEP,**NAP)); e=blanket(C); [key(e,'location',(0,0,z),f) for f,z in((1,-.55),(14,-.30),(26,.04),(32,0))]
-    vw(n,((-1.2,-4.0,4.9),(1.9,3,4.2)),((-.7,-3.4,4.8),(1.9,3,4.3)),30,2,end=k,push=.3,roll=(-2,1)); vw(n,((-.2,-1.6,5.0),(.95,3.2,4.75)),((.1,-1.0,5.05),(.95,3.2,4.9)),34,1.6,start=k+1,push=.3)
+    k=int(n*.46); room(n,[(1,0)]); B=bar(n,.70,3.2,58,mood=[(1,'happy')],torso=[(1,(8,0,0))],shL=[(1,(-86,0,-14)),(14,(-84,0,0)),(30,(-70,0,-14)),(k,(-60,0,-14))],shR=[(1,(-86,0,14)),(14,(-84,0,0)),(30,(-70,0,14)),(k,(-60,0,14)),(k+1,(6,0,8))],reach=[(k_,[(1,1.),(34,1.),(46,0.)],lambda f,p_=p_:(p_[0],p_[1],p_[2]+track([(1,-.55),(14,-.30),(26,.04),(32,0)],f)),None) for k_,p_ in(('L',(1.35,2.25,3.15)),('R',(1.9,3.7,3.7)))],head=[(1,(10,0,0)),(k,(10,0,0)),(k+12,(0,0,-34))],blink=[(1,-.02),(n-22,-.02),(n-19,-.16),(n-15,.02)]); C=nell(n,**A(SLEEP,**NAP)); e=blanket(C); [key(e,'location',(0,0,z),f) for f,z in((1,-.55),(14,-.30),(26,.04),(32,0))]
+    vw(n,((1.5,-4.6,5.7),(1.75,3,4.15)),((1.6,-3.9,5.6),(1.8,3,4.2)),30,2,end=k,push=.3,roll=(2,-1)); vw(n,((-.2,-1.6,5.0),(.95,3.2,4.75)),((.1,-1.0,5.05),(.95,3.2,4.9)),34,1.6,start=k+1,push=.3)
 def w10(n,L):                                                          # I have never straightened my hat
     room(n,[(1,0)]); B=bar(n,.0,3.0,0,mood=[(1,'shock'),(int(n*.6),'shy')],gaze=[(1,(0,0)),(8,(0,0)),(13,(0,1)),(n,(0,1))],head=[(1,(0,0,0)),(8,(0,0,0)),(14,(-9,0,0)),(int(n*.7),(-4,0,26))],mouth=[(1,.3)]); nell(n,x=3.75,**A(SLEEP,**NAP)); vw(n,((-.3,-2.6,4.7),(.3,3,4.6)),((-.2,-2.1,4.7),(.35,3,4.7)),30,1.7,push=.3)
 # ---- the clock room at the top of the tower
 beamw=mat('beamw',(1,.8,.5),1)
+KZ=2.66 if _rg.FILM else 3.2                                          # how high the key sits
 def works(n,turns,v=((1,0),),stuck=None,**T):
     """turns: [(frame, key angle)]. The town clock from the inside, with the big key he winds it with"""
     sk,bg=make_sky(); [kv(sk.inputs[0],q,f) for f,q in v]; [kv(bg.inputs[1],.9+.7*q,f) for f,q in v]
@@ -132,19 +137,34 @@ def works(n,turns,v=((1,0),),stuck=None,**T):
         h=empty('gr',(x,y,z)); h.rotation_euler=(D(90),0,0); q=empty('gq',(0,0,0),h); gear(ro,t,m,q,(0,0,0),.28)
         for f,a in turns: key(q,'rotation_euler',(0,0,D(a*(1 if i%2 else -1)*1.2)),f)
     for x in(-9.5,9.5): box((.8,.8,16),wood,(x,5,8),None,.06,1); box((22,.8,.8),wood,(0,4.6,13),None,.06,1)
-    box((2.2,1.5,2.2),wood,(1.9,3.4,1.1),None,.08,2); box((2.4,1.7,.2),brass,(1.9,3.4,2.25),None,.04,2); box((1.4,1.0,1.7),brass,(2.3,3.4,3.1),None,.12,3); K=empty('wk',(1.05,3.4,3.2)); K.rotation_euler=(0,0,0); q=empty('wq',p=K); tube([(.4,0,0),(-.55,0,0)],.13,gold,q); [lathe([(.34,-.10),(.60,-.13),(.60,.13),(.34,.10),(.34,-.10)],gold,(-.62,0,s*.62),q,seg=24,rot=(0,D(90),0)) for s in(-1,1)]
+    g_=KZ-3.2; box((2.2,1.5,2.2+g_),wood,(1.9,3.4,1.1+g_/2),None,.08,2); box((2.4,1.7,.2),brass,(1.9,3.4,2.25+g_),None,.04,2); box((1.4,1.0,1.7),brass,(2.3,3.4,3.1+g_),None,.12,3); K=empty('wk',(1.05,3.4,KZ)); K.rotation_euler=(0,0,0); q=empty('wq',p=K); tube([(.4,0,0),(-.55,0,0)],.13,gold,q); [lathe([(.34,-.10),(.60,-.13),(.60,.13),(.34,.10),(.34,-.10)],gold,(-.62,0,s*.62),q,seg=24,rot=(0,D(90),0)) for s in(-1,1)]
     for f,a in turns: key(q,'rotation_euler',(D(a),0,0),f)
     le(light('AREA',(0,16,11),(0,2,2),0,(1,.80,.52),4),[(f,6500*(1-q)+60) for f,q in v]); le(light('AREA',(1,16,12),(0,2,2),0,(.36,.56,1),4),[(f,4600*q) for f,q in v]); light('AREA',(-5,-6,8),(0,3,4),620,(1,.78,.52),3); light('AREA',(6,-4,7),(1,3,4),260,(1,.7,.4),3)
     r_=random.Random(4); [ball(r_.uniform(.012,.028),flame_ if i%9==0 else cream,(r_.uniform(-4,4),r_.uniform(-1,5),r_.uniform(1,8)),None,(1,1,1),6) for i in range(70)]
-    return bar(n,-1.42,3.0,72,**T)
+    return bar(n,*((-.92,3.3,74) if _rg.FILM else (-1.42,3.0,72)),**T)
 def onkey(tr,both=False,off=None):
     """The right hand stays on the key's handle through every turn; the left one on the other handle, or on the box"""
-    def h(s_): return lambda f:(lambda a:(.43,3.4-s_*.70*math.sin(a),3.2+s_*.70*math.cos(a)))(D(track(tr,f,lambda t:t if len(tr)==2 else ease(t))))
+    def h(s_): return lambda f:(lambda a:(.43,3.4-s_*.70*math.sin(a),KZ+s_*.70*math.cos(a)))(D(track(tr,f,lambda t:t if len(tr)==2 else ease(t))))
     w=[(1,1.)]+([(off,1.),(off+10,0.)] if off else []); return [('R',w,h(1),None),('L',w,h(-1) if both else (.72,2.55,2.95),None)]
+def pulls(ss_):
+    """Winding in strokes: half a turn each, near hand pulls down, far hand pushes up, then both go back for the next grip. ss_=[(from,to)]"""
+    tr=[(1,0)]
+    for i,(a,b) in enumerate(ss_): tr+=[(a,180*i),(b,180*i+180)]
+    def ph(f):
+        q=0.
+        for i,(a,b) in enumerate(ss_):
+            c=ss_[i+1][0] if i+1<len(ss_) else 9999
+            if f<a: return 0.,0.
+            if f<=b: return 180*ease((f-a)/(b-a)),0.
+            if f<c: u=(f-b)/(c-b); return 180*(1-ease(u)),math.sin(math.pi*u)
+        return 180.,0.
+    def h(s_): return lambda f:(lambda q:(.43-.34*q[1],3.4-s_*(.66*math.sin(D(q[0]))+.12+.25*q[1]),KZ+s_*.66*math.cos(D(q[0]))))(ph(f))
+    return dict(reach=[('R',[(1,1.)],h(-1),None),('L',[(1,1.)],h(1),None)],torso=[(1,(2,0,0))]+[x for a,b in ss_ for x in((a,(2,-3,0)),(b,(11,4,0)))],head=[(1,(0,0,0))]+[x for a,b in ss_ for x in((a,(-4,0,0)),(b,(6,0,0)))],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],shL=[(1,(-86,0,-6))],shR=[(1,(-86,0,6))],hold_=[(1,'grip')]),tr
+def every(n,p,t,a=1): return [(f,f+t) for f in range(a,n+p,p)]
 def crank(f0,k,per=11): return [(f0+per*i,(-66 if i%2 else -90,0,6 if i%2 else -6)) for i in range(k*2+1)]
 def w11(n,L):                                                          # I wind the town clock, ten turns
-    tr=[(1,0),(n,900)]; B=works(n,tr,reach=onkey(tr),shL=crank(1,9),shR=[(f,(-156-a[0],0,-a[2])) for f,a in crank(1,9)],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],torso=[(1,(8,0,0))]+[(f,(8+6*(i%2),0,0)) for i,(f,_) in enumerate(crank(1,9))],hold_=[(1,'grip')],mood=[(1,'happy')],mouth=[(1,.3)])
-    k=int(n*.55); vw(n,((-3.4,-7.4,4.4),(.2,5,5.0)),((-2.4,-6.2,4.2),(.3,5,4.7)),24,2.6,end=k,push=.3,roll=(-3,0)); vw(n,((-.6,-1.6,3.9),(.6,3.4,3.7)),((-.2,-1.2,3.9),(.7,3.4,3.7)),30,2,start=k+1,push=.3,roll=(2,0))
+    T,tr=pulls(every(n,17,11)); B=works(n,tr,mood=[(1,'happy')],mouth=[(1,.3)],**T)
+    k=int(n*.55); vw(n,((-3.4,-7.4,4.4),(.2,5,5.0)),((-2.4,-6.2,4.2),(.3,5,4.7)),24,2.6,end=k,push=.3,roll=(-3,0)); vw(n,((1.7,-2.2,4.9),(-.35,3.4,3.95)),((1.4,-1.7,4.7),(-.35,3.4,3.95)),30,2,start=k+1,push=.3,roll=(2,0))
 def w12(n,L):                                                          # one day there was a line outside
     F=sq(n); g=int(n*.62); swing(F[2],[(1,112)]); glowroom(F[2],None,900); clearpanes(F[2]); B=bar(n,0,8.4,0,mood=[(1,'shock')],head=[(1,(0,0,0)),(20,(0,0,34)),(44,(0,0,0))],mouth=[(1,.5)])
     for i,q in enumerate(('kev','teacher','mayor','tom','kev','teacher','tom')): x,y=1.2+i*.95,6.0-i*1.35; C=guy(q,n,x,y,150-i*4,False,mood=[(1,'meh')],head=[(1,(0,0,10*(-1)**i)),(n//2,(0,0,-12*(-1)**i))],shR=[(f,((-150 if (f//10+i)%3==0 else 6),0,8)) for f in range(1,n+10,10)])
@@ -155,9 +175,9 @@ def w13(n,L):                                                          # so I ga
     pp(n,-1.2,2.4,0,mood=[(1,'joy')],mouth=[(1,1.2)],**UP); B=bar(n,.7,3.4,0,mood=[(1,'proud')],mouth=[(1,.4)],hatz=[(1,1.33)]); [confetti(60,4+i*12,n,(-5+i*3.4,2,.8),(0,-.02,.34),.10,60+i) for i in range(4)]
     vw(n,((-1.4,-7.4,1.8),(0,4,4.0)),((-.7,-6.0,1.8),(.2,4,4.2)),24,3,push=.3,roll=(-3,2))
 def w14(n,L):                                                          # so I gave it eleven: the turn itself
-    tr=[(1,0),(8,0),(20,70),(34,360),(n,364)]; works(n,tr,reach=onkey(tr),shL=[(1,(-86,0,-6)),(8,(-86,0,-6)),(20,(-66,0,6)),(34,(-86,0,-6))],shR=[(1,(-70,0,6)),(8,(-70,0,6)),(20,(-90,0,-6)),(34,(-70,0,6))],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],hold_=[(1,'grip')],torso=[(1,(8,0,0)),(20,(18,0,0)),(34,(6,0,0))],mood=[(1,'firm'),(30,'proud')],mouth=[(1,.2)],hatz=[(1,1.33)]); vw(n,((-.3,-2.4,3.8),(.7,3.4,3.7)),((-.1,-1.8,3.8),(.8,3.4,3.7)),30,2,push=.3,roll=(2,-2),sh=(34,.07))
+    T,tr=pulls([(6,17),(23,34)]); works(n,tr,mood=[(1,'firm'),(30,'proud')],mouth=[(1,.2)],hatz=[(1,1.33),(34,1.33),(37,1.50),(41,1.33)],**T); vw(n,((1.9,-1.9,4.3),(-.15,3.4,3.95)),((1.75,-1.5,4.3),(-.15,3.4,4.0)),30,2,push=.3,roll=(2,-2),sh=(34,.07))
 def w15(n,L):                                                          # again. and again.
-    a,b=L['zb3']; tr=[(1,0),(n,760)]; works(n,tr,reach=onkey(tr),shL=crank(1,6,7),shR=[(f,(-156-q[0],0,-q[2])) for f,q in crank(1,6,7)],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],hold_=[(1,'grip')],torso=[(f,(8+8*(i%2),0,0)) for i,(f,_) in enumerate(crank(1,6,7))],mood=[(1,'happy')],mouth=[(1,.4)]); vw(n,((2.6,-4.8,5.6),(.2,4,3.9)),((1.8,-3.8,5.2),(.3,4,3.9)),28,2.2,push=.2,roll=(3,-2))
+    a,b=L['zb3']; T,tr=pulls(every(n,12,8)); works(n,tr,mood=[(1,'happy')],mouth=[(1,.4)],**T); vw(n,((2.6,-4.8,5.6),(.2,4,3.9)),((1.8,-3.8,5.2),(.3,4,3.9)),28,2.2,push=.2,roll=(3,-2))
 def w16(n,L):                                                          # her notes got shorter / busy night? / short one / half a letter
     a=L['zb5'][0]-4; b=L['zb6'][0]-4; c=L['zb7'][0]-4; sk_=[(1,0),(b-1,0),(b,1),(c-1,1),(c,0)]; duo(n,sk_,dict(mood=[(1,'happy'),(a,'shy'),(c,'sad')],blink=lids([(1,1),(b-1,1),(b,0),(c-1,0),(c,1)]),head=[(1,(12,0,24))],mouth=[(1,.2)]),dict(mood=[(1,'sad')],blink=[(1,0),(b-1,0),(b,.62),(c-1,.62),(c,0)],head=[(1,(12,0,-16))]),near=1)
     N=[note(['CRUMBS','AGAIN.'],inkb,None,(0,.75,3.18),(-12,0,-3),.8),note(['BUSY','NIGHT?','- BARRY'],inkg,None,(0,.75,3.18),(-12,0,4),.8),note(['SHORT','ONE.'],inkb,None,(0,.75,3.18),(-12,0,-4),.8),note(['I'],inkb,None,(0,.75,3.18),(-12,0,-2),.8,.42)]
@@ -173,8 +193,8 @@ def w17(n,L):                                                          # the mat
     G.location.x=60; [key(G,'location',(60 if g<c-6 else 0,.7,3.62),g) for g in range(1,n+1)]
     vw(n,((-.4,-3.4,5.0),(-1.0,3,4.1)),((-.6,-2.8,4.9),(-1.0,3,4.2)),30,2,end=k,push=.3,roll=(-2,0)); vw(n,((-1.1,-1.9,4.6),(-1.2,3,4.5)),((-.8,-1.5,4.6),(-.9,3,4.5)),30,1.7,start=k+1,end=c-7,push=.3); vw(n,((.1,-2.9,4.2),(0,1.4,3.72)),((0,-2.3,4.0),(0,1.2,3.66)),30,2.2,start=c-6,push=.3)
 def w18(n,L):                                                          # the key only goes one way
-    k=int(n*.40); j=[(1,0),(k+2,0)]+[(k+4+i*5,(-7 if i%2==0 else 0)) for i in range(6)]+[(n,0)]; works(n,j,v=[(1,.35)],reach=onkey(j,True,k+44),shL=[(1,(-88,0,-6))]+[(k+4+i*5,(-88+(9 if i%2==0 else 0),0,-6)) for i in range(6)]+[(k+44,(-88,0,-6)),(k+54,(-20,0,-6))],shR=[(1,(-72,0,6))]+[(k+4+i*5,(-72-(9 if i%2==0 else 0),0,6)) for i in range(6)]+[(k+44,(-72,0,6)),(k+54,(-20,0,6))],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],hold_=[(1,'grip'),(k+50,'relax')],torso=[(1,(6,0,0)),(k+4,(2,0,0)),(k+40,(0,0,0)),(k+54,(12,0,0))],head=[(1,(0,0,0)),(k+44,(0,0,0)),(k+54,(24,0,0))],mood=[(1,'scared'),(k,'angry'),(k+44,'sad')],mouth=[(1,.6),(k,1.0),(k+40,.2)])
-    vw(n,((-4.6,-6.6,3.0),(0,4,4.6)),((-3.0,-5.0,3.4),(.2,4,4.3)),24,2.6,end=k,push=.3,roll=(-4,0)); vw(n,((.2,-3.0,4.4),(.1,3.3,4.0)),((.0,-2.2,4.4),(-.1,3.3,4.2)),30,1.9,start=k+1,push=.3,roll=(2,0),sh=[(k+4+i*10,.05) for i in range(3)])
+    k=int(n*.40); j=[(1,0),(k+2,0)]+[(k+4+i*5,(-7 if i%2==0 else 0)) for i in range(6)]+[(n,0)]; j=[(f,-90-a) for f,a in j]; works(n,j,v=[(1,.35)],reach=onkey(j,True,k+44),shL=[(1,(-88,0,-6))]+[(k+4+i*5,(-88+(9 if i%2==0 else 0),0,-6)) for i in range(6)]+[(k+44,(-88,0,-6)),(k+54,(-20,0,-6))],shR=[(1,(-72,0,6))]+[(k+4+i*5,(-72-(9 if i%2==0 else 0),0,6)) for i in range(6)]+[(k+44,(-72,0,6)),(k+54,(-20,0,6))],elL=[(1,(-16,0,0))],elR=[(1,(-16,0,0))],hold_=[(1,'grip'),(k+50,'relax')],torso=[(1,(6,0,0)),(k+4,(2,0,0)),(k+40,(0,0,0)),(k+54,(12,0,0))],head=[(1,(0,0,0)),(k+44,(0,0,0)),(k+54,(24,0,0))],mood=[(1,'scared'),(k,'angry'),(k+44,'sad')],mouth=[(1,.6),(k,1.0),(k+40,.2)])
+    vw(n,((-4.6,-6.6,3.0),(0,4,4.6)),((-3.0,-5.0,3.4),(.2,4,4.3)),24,2.6,end=k,push=.3,roll=(-4,0)); vw(n,((1.9,-2.4,4.6),(-.4,3.3,4.0)),((1.7,-1.6,4.6),(-.5,3.3,4.15)),30,1.9,start=k+1,push=.3,roll=(2,0),sh=[(k+4+i*10,.05) for i in range(3)])
 def w19(n,L):                                                          # so I told her the truth
     room(n,[(1,.55)]); B=bar(n,-1.45,3.1,0,mood=[(1,'sad')],head=[(1,(12,0,24))],mouth=[(1,.2)]); nell(n,x=1.5,y=3.1,**A(SLEEP,**NAP)); note(['IT WAS ME.','- BARRY'],inkg,None,(0,.75,3.18),(-12,0,2),.8); vw(n,((-.5,-3.0,4.2),(-.5,1.5,3.6)),((-.25,-2.5,4.0),(-.2,1.5,3.5)),30,2.6,push=.3)
 LAMPS=[(-6.2,3.2,5.08),(-5.0,5.4,3.5),(-6.6,5.4,3.5),(-5.6,5.4,5.1),(-7.0,5.4,5.1),(5.0,5.4,3.5),(6.6,5.4,3.5),(5.6,5.4,5.1),(7.0,5.4,5.1),(-1.9,5.9,3.35),(-.6,5.9,3.35),(.8,5.9,3.35),(2.0,5.9,3.35),(-2.2,1.6,2.58),(1.5,1.7,2.58),(-3.0,.45,2.58)][1:]
