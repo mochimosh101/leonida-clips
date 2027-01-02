@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: barry-grok
+  group: barry-grok-winner
   cancel-in-progress: false
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
+        with: { ref: claude/giveaway-winner }
       - name: Get the clips
         run: |
           git fetch -q --depth 1 origin grok/clips && git worktree add -q /tmp/clips FETCH_HEAD && exit 0
@@ -44,27 +44,19 @@ jobs:
           mkdir -p ~/.fonts
           curl -sfL -o ~/.fonts/Montserrat-ExtraBold.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-ExtraBold.ttf"
           pip install -q "anthropic>=2.10" "pydantic>=2" "pyyaml>=6" "requests>=2.31" "edge-tts>=6.1" pillow numpy "google-api-python-client>=2.100" "google-auth>=2.23"
-      - name: Move the story on
+      - name: Cut, or post the watched cut
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID_ROBLOX || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET_ROBLOX || secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ROBLOX }}
-          WATCHED: ${{ inputs.watched }}
-        run: python -m skits.grok_story /tmp/clips --watched "$WATCHED" ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: Save the story and its cut
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m skits.grok_winner /tmp/clips /tmp/winner.mp4
+          else git fetch -q --depth 1 origin previews/giveaway-winner && git show FETCH_HEAD:winner.mp4 > /tmp/winner.mp4 && python -m skits.grok_winner /tmp/clips /tmp/winner.mp4 --post; fi
+      - name: Keep the cut on a preview branch
         if: always()
         run: |
-          git config user.name "autoclip-bot"
-          git config user.email "autoclip-bot@users.noreply.github.com"
-          cd /tmp/clips
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -qm "Barry Grok story cut"
-            for i in 1 2 3; do git push -q origin HEAD:refs/heads/grok/clips && break; git pull -q --rebase origin grok/clips; done
-          fi
-          cd "$GITHUB_WORKSPACE"
-          git add state/grok-stories.json state/grok-jobs.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -qm "Record Barry Grok story"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; done
+          mkdir -p /tmp/pv && cp /tmp/winner.mp4 /tmp/pv/ && cp /tmp/winner-posted.json /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b pv && git config user.name autoclip-bot && git config user.email autoclip-bot@users.noreply.github.com
+          git add -A && git commit -qm "Giveaway winner cut"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git push -qf origin pv:refs/heads/previews/giveaway-winner
