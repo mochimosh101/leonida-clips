@@ -23,7 +23,7 @@ from skits.story_score import score
 
 W, H, FPS = 1080, 1920, 30
 STORY, WINNER = "2701020900", "@Imfindingu"
-WATCHED = ""         # sha256 of the cut whose frames were looked at: nothing else may be posted
+WATCHED = "ca29a718fa6ba6bfb2e1bf2023434d000ab3981c7b40977d5d365b9a76c5b82c"         # sha256 of the cut whose frames were looked at: nothing else may be posted
 TITLE = "The WINNER of Barry's New Year giveaway is... 🎉 #roblox #shorts"
 GOLD, WHITE = (255, 214, 64), (255, 255, 255)
 # clip, words, from, to, back and forth, zoom, x, y, captions, hold
