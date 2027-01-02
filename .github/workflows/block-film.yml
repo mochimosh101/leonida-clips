@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           export FR="$(sed -n "$((${{ matrix.k }}+1))p" skits/blender/block/slices.txt)"
-          cd skits/blender/block && OUT=$GITHUB_WORKSPACE/frames python win.py | grep FRAME
+          cd skits/blender/block && OUT=$GITHUB_WORKSPACE/frames python boat.py | grep FRAME
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "f-${{ matrix.k }}", path: frames, retention-days: 3 }
