@@ -355,7 +355,8 @@ def fman(name,top=None,arm=None,leg=None,skin_=None,x=0,y=0,yaw=0,scale=1,price=
     elif kind=='nell':
         hair_long(h,hm,-.42); G=F((44,72,140)); Gd=F((32,54,110)); sv=flat('sv',(226,230,240),.25,.6); P((1.42,.07,1.20),G,(0,-.525,.86),.03); P((2.08,1.08,.62),G,(0,0,.33),.05); P((2.12,1.12,.13),Gd,(0,0,.66),.03); P((.72,.07,.44),Gd,(0,-.575,1.0),.03)
         for s in(-1,1): P((.20,.06,.62),G,(s*.58,-.525,1.72)); P((.20,1.10,.06),G,(s*.58,0,2.02)); P((.20,.06,1.50),G,(s*.58,.525,1.27)); ball(.07,sv,(s*.58,-.575,1.36),T,(1,.6,1))
-        collar(T,w); st=onface('star',-.33,.93,h); decal(st,[([((.15 if q%2==0 else .062)*math.sin(q*math.pi/5),(.15 if q%2==0 else .062)*math.cos(q*math.pi/5)) for q in range(10)],sv,0)],rad=.89); st.rotation_euler=(0,0,-.40)
+        collar(T,w); st=empty('star',(-.64,-.30,.98),h); st.rotation_euler=(D(4),D(-10),D(-58)); _pe.poly([((.20 if q%2==0 else .09)*math.sin(q*math.pi/5),(.20 if q%2==0 else .09)*math.cos(q*math.pi/5)) for q in range(10)],sv,st,-.05)
+        for s in(-1,1): lock(h,hm,(s*.34,-.10,1.20),(s*.72,-.52,1.10),(s*.63,-.42,.52),.24,.10); lock(h,hm,(s*.40,.02,1.20),(s*.80,-.30,1.02),(s*.67,-.24,.30),.22,.10)
     elif kind=='gym': fringe(h,hm,low=.6); [P((.20,.05,2.0),w,(s*.86,-.505,1.0)) for s in(-1,1)]; kit.text('1',w,.9,T,(0,-.505,1.05),(D(90),0,0),.02,.01)
     elif kind=='nan': hair_bun(h,hm); glasses(h,go); vest(T,F((156,120,190)),.70); [ball(.05,go,(0,-.52,1.6-.35*q),T,(1,.5,1)) for q in range(4)]
     else:

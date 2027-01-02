@@ -19,6 +19,10 @@ def nell(n,x=3.0,y=3.0,yaw=0,sit=True,**T):
     if sit: T={**dict(hpL=[(1,(-84,0,0))],hpR=[(1,(-84,0,0))],knL=[(1,(84,0,0))],knR=[(1,(84,0,0))]),**T}
     C.softlid=1; act(C,n,**A(REST,dict(loc=[(1,(x,y,0))],root=[(1,(0,0,yaw))]),T)); return C
 def blanket(C,on=True):
+    if _rg.FILM:                                                       # a blocky shawl that stays clear of the arms
+        e=empty('bl',(0,0,0),C.J['torso']); P=lambda sz,loc: _rg.film.pbox(sz,quilt,loc,e,.045,3); P((2.06,.15,1.75),(0,.60,1.24)); P((1.20,.17,.15),(0,.52,2.08))
+        for s in(-1,1): P((.34,1.27,.13),(s*.86,.03,2.07)); P((.30,.12,1.22),(s*.86,-.575,1.50)); [P((.07,.09,.16),(s*.86+d,-.575,.83)) for d in(-.10,0,.10)]
+        return e
     e=empty('bl',(0,0,0),C.J['torso']); tube([(-1.18,-.35,1.2),(-1.05,.1,1.75),(-.6,.45,2.02),(0,.55,2.08),(.6,.45,2.02),(1.05,.1,1.75),(1.18,-.35,1.2)],.24,quilt,e); sheet(2.5,2.3,quilt,(0,.62,2.0),e,3,.12); return e
 def note(lines,m,p=None,loc=(0,0,0),rot=(0,0,0),s=1,size=.30,back=None,w=2.5,h=1.5,pm=None):
     """A paper note; its front looks to -y"""
